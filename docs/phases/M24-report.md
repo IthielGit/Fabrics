@@ -45,7 +45,13 @@ Avant les optimisations, pour 1 000 éléments :
 Le détail des corrections est dans `docs/PROGRESS.md` (24.5). Aucun résultat n'a changé : toutes les
 références figées sont restées identiques.
 
-**Écarts restants, avec une proposition** :
+**Décision de l'utilisateur (2026-11-30)** : option (b) pour le PDF, réalisée. Un PDF des métrés par
+niveau, dans un `.zip`, est proposé d'office au-delà de 5 000 éléments. Chaque niveau sort en 5 à 6 s,
+pour un seuil de 10 s. L'IFC a été remesuré PC branché : 35,7 s, mais la mesure n'est pas concluante,
+car la machine était ralentie de 15 à 35 % par le service `hotkeyserviceuwp`. Il faut la refaire après
+un redémarrage.
+
+**Écarts relevés avant la décision** :
 - **PDF des métrés au-delà de 5 000 éléments : environ 11 % au-dessus du seuil.** Le document fait
   environ 2 000 pages à 10 000 éléments. Le temps restant est dans jsPDF (écriture du texte et
   compression). L'export ne fige plus l'écran et montre sa progression.

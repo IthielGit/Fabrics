@@ -42,7 +42,7 @@ export interface ExportOptions {
   orientation: Orientation
   scale: ScaleChoice
   /** Réglages de l'export des métrés (type `csv`). */
-  metres: Pick<MetresExportOptions, 'format' | 'version' | 'scope' | 'includeFurniture'>
+  metres: Pick<MetresExportOptions, 'format' | 'version' | 'scope' | 'includeFurniture' | 'pdfPerLevel'>
   /** Export DXF : niveau affiché ou tous les niveaux (un fichier par niveau, dans un zip). */
   dxfScope: DxfScope
   /** Avancement (0 à 1) des exports qui le donnent (PDF des métrés), pour la barre de progression. */

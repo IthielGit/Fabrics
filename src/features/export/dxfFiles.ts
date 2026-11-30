@@ -1,8 +1,8 @@
-import { strToU8, zipSync } from 'fflate'
+import { strToU8 } from 'fflate'
 import type { FabricsDocument } from '../../types/document'
 import { sortLevels } from '../documents/levels'
 import { levelDxf, type DxfPlanOptions } from './dxfPlan'
-import { sanitizeFileName } from './fileName'
+import { levelFileNames, packFiles } from './levelFiles'
 
 export type DxfScope = 'level' | 'building'
 
@@ -29,22 +29,11 @@ export function buildDxfFiles(
 ): DxfFile[] {
   const levels = sortLevels(document.levels ?? [])
   const chosen = scope === 'level' ? levels.filter((l) => l.id === activeLevelId) : levels
-  const used = new Set<string>()
-  return chosen.map((level) => {
-    let name = sanitizeFileName(`${baseName} - ${level.name}`, baseName)
-    // Deux niveaux du même nom : on ajoute un numéro pour ne pas écraser un fichier dans le zip.
-    for (let n = 2; used.has(name.toLowerCase()); n++) name = sanitizeFileName(`${baseName} - ${level.name} ${n}`, baseName)
-    used.add(name.toLowerCase())
-    return { name: `${name}.dxf`, text: levelDxf(document, level.id, options) }
-  })
+  const names = levelFileNames(baseName, chosen, 'dxf')
+  return chosen.map((level, i) => ({ name: names[i], text: levelDxf(document, level.id, options) }))
 }
 
 /** Un seul fichier : tel quel ; plusieurs : réunis dans un `.zip`. */
 export function packDxfFiles(files: readonly DxfFile[], zipName: string): { name: string; blob: Blob } | null {
-  if (files.length === 0) return null
-  if (files.length === 1) {
-    return { name: files[0].name, blob: new Blob([files[0].text], { type: 'application/dxf' }) }
-  }
-  const zipped = zipSync(Object.fromEntries(files.map((f) => [f.name, strToU8(f.text)])))
-  return { name: zipName, blob: new Blob([zipped as BlobPart], { type: 'application/zip' }) }
+  return packFiles(files.map((f) => ({ name: f.name, bytes: strToU8(f.text) })), zipName, 'application/dxf')
 }

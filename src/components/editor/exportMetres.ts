@@ -1,7 +1,8 @@
 import { buildMetresPdf, type PlanThumbnail } from '../../features/export/metresPdf'
 import { exportFileName } from '../../features/export/fileName'
 import { sheetSize, type Orientation, type SheetFormat } from '../../features/export/pdfLayout'
-import { elementsOfLevel } from '../../features/documents/levels'
+import { elementsOfLevel, sortLevels } from '../../features/documents/levels'
+import { levelFileNames, packFiles, type NamedFile } from '../../features/export/levelFiles'
 import {
   measurementsToCsv,
   measurementsToFlatCsv,
@@ -70,6 +71,11 @@ export interface MetresExportOptions {
   orientation: Orientation
   /** Avancement du PDF (0 à 1), pour la barre de progression (M24, 24.5). */
   onProgress?: (fraction: number) => void
+  /**
+   * PDF du bâtiment : un fichier par niveau, réunis dans un `.zip` (choix de l'utilisateur du
+   * 2026-11-30 pour les grands bâtiments). Chaque fichier est celui de l'export « Niveau affiché ».
+   */
+  pdfPerLevel?: boolean
 }
 
 /**
@@ -149,21 +155,48 @@ export async function exportMetres(project: Project, options: MetresExportOption
 
   if (options.format === 'pdf') {
     const sheet = sheetSize(options.sheet, options.orientation)
-    const blob = await buildMetresPdf(tables, sheet, {
-      title: client ? fr.measurements.client.pdfTitle : fr.measurements.pdf.title,
-      units: `${labels.meta?.units ?? ''} : ${labels.meta?.unitsValue ?? ''}`,
-      note: client ? fr.measurements.client.pdfNote : (labels.meta?.noteValue ?? ''),
-      continued: fr.measurements.pdf.continued,
-      cartouche: {
-        projectName: project.name,
-        subtitle: client ? fr.measurements.client.pdfTitle : fr.measurements.pdf.title,
-        dateLabel: fr.measurements.pdf.dateLabel,
-        date,
-        sheetLabel: fr.measurements.pdf.sheetLabel,
-        sheet: options.sheet.toUpperCase(),
-        pageLabel: fr.measurements.pdf.pageLabel,
-      },
-    }, client ? planThumbnails(project, building) : [], options.onProgress)
+    const title = client ? fr.measurements.client.pdfTitle : fr.measurements.pdf.title
+    const pdfOf = (
+      part: { building: typeof building; tables: MetresTable[]; subtitle: string },
+      onProgress?: (fraction: number) => void,
+    ) =>
+      buildMetresPdf(part.tables, sheet, {
+        title,
+        units: `${labels.meta?.units ?? ''} : ${labels.meta?.unitsValue ?? ''}`,
+        note: client ? fr.measurements.client.pdfNote : (labels.meta?.noteValue ?? ''),
+        continued: fr.measurements.pdf.continued,
+        cartouche: {
+          projectName: project.name,
+          subtitle: part.subtitle,
+          dateLabel: fr.measurements.pdf.dateLabel,
+          date,
+          sheetLabel: fr.measurements.pdf.sheetLabel,
+          sheet: options.sheet.toUpperCase(),
+          pageLabel: fr.measurements.pdf.pageLabel,
+        },
+      }, client ? planThumbnails(project, part.building) : [], onProgress)
+
+    const levels = sortLevels(project.document.levels ?? [])
+    if (options.pdfPerLevel && options.scope === 'building' && levels.length > 1) {
+      // Un PDF par niveau (celui de l'export « Niveau affiché »), du plus bas au plus haut, dans un zip.
+      // Même nom que le PDF du bâtiment (suffixe de version compris), sans son extension.
+      const stem = exportFileName(options.fileName.replace(/\.zip$/i, ''), 'pdf', fr.measurements.csvFallbackName, suffix).replace(/\.pdf$/i, '')
+      const names = levelFileNames(stem, levels, 'pdf')
+      const files: NamedFile[] = []
+      for (const [i, level] of levels.entries()) {
+        const part = prepareMetres(project, { ...options, scope: 'level', activeLevelId: level.id })
+        const partTables = metresTables(part.building, part.furniture, version, 'level', part.quantities)
+        const blob = await pdfOf(
+          { building: part.building, tables: partTables, subtitle: `${title} — ${level.name}` },
+          options.onProgress && ((f) => options.onProgress?.((i + f) / levels.length)),
+        )
+        files.push({ name: names[i], bytes: new Uint8Array(await blob.arrayBuffer()) })
+      }
+      const packed = packFiles(files, `${stem}.zip`, 'application/pdf')
+      if (packed) downloadBlob(packed.blob, packed.name)
+      return
+    }
+    const blob = await pdfOf({ building, tables, subtitle: title }, options.onProgress)
     downloadBlob(blob, exportFileName(options.fileName, 'pdf', fr.measurements.csvFallbackName, suffix))
     return
   }

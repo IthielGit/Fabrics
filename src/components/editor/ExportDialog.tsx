@@ -27,6 +27,7 @@ import { exportIfcFile, exportProject } from './exportProject'
 import MetresWarningList from './MetresWarningList'
 import { VERSION_FILE_SUFFIX, type MetresFormat, type MetresScope, type MetresVersion } from './exportMetres'
 import ExportProgressBar from './ExportProgressBar'
+import { suggestPdfPerLevel } from '../../features/export/levelFiles'
 
 /** Fenêtre « Exporter » : PNG, JPG, PDF et, pour un plan, CSV des métrés. */
 export default function ExportDialog({ onClose }: { onClose: () => void }) {
@@ -95,6 +96,8 @@ function ExportForm({ onClose }: { onClose: () => void }) {
   // DXF : un fichier par niveau (D60) ; le niveau affiché, ou tous dans un zip.
   const [dxfScope, setDxfScope] = useState<DxfScope>('level')
   const levelCount = document?.levels?.length ?? 0
+  // Grand bâtiment : un PDF des métrés par niveau, proposé d'office (choix de l'utilisateur, M24).
+  const [pdfPerLevel, setPdfPerLevel] = useState(() => suggestPdfPerLevel(document?.elements.length ?? 0, levelCount))
   const [busy, setBusy] = useState(false)
   // Avancement de l'export en cours (null : inconnu) ; la barre n'apparaît qu'après 1 s (M24, 24.5).
   const [progress, setProgress] = useState<number | null>(null)
@@ -179,7 +182,7 @@ function ExportForm({ onClose }: { onClose: () => void }) {
         sheet,
         orientation,
         scale,
-        metres: { format: metresFormat, version: metresVersion, scope: metresScope, includeFurniture },
+        metres: { format: metresFormat, version: metresVersion, scope: metresScope, includeFurniture, pdfPerLevel },
         dxfScope,
         onProgress: setProgress,
       })
@@ -314,6 +317,15 @@ function ExportForm({ onClose }: { onClose: () => void }) {
                 {fr.export.metres.level}
               </Choice>
             </Group>
+            {metresFormat === 'pdf' && metresScope === 'building' && levelCount > 1 && (
+              <div className="space-y-1">
+                <label className="flex items-center gap-2 text-sm text-slate-700">
+                  <input type="checkbox" checked={pdfPerLevel} onChange={(event) => setPdfPerLevel(event.target.checked)} />
+                  {fr.export.metres.pdfPerLevel}
+                </label>
+                <p className="text-xs text-slate-500">{fr.export.metres.pdfPerLevelHint}</p>
+              </div>
+            )}
             {/* La version Client n'a pas de mobilier : l'option n'a pas de sens. */}
             {metresVersion === 'execution' && (
               <label className="flex items-center gap-2 text-sm text-slate-700">

@@ -1124,6 +1124,9 @@ export const fr = {
       level: 'Niveau affiché',
       levelMissing: 'Ce niveau n’existe plus : choisissez « Tout le bâtiment » ou affichez un autre niveau.',
       furniture: 'Inclure le mobilier et les équipements',
+      pdfPerLevel: 'Un PDF par niveau (fichier .zip)',
+      pdfPerLevelHint:
+        'Conseillé pour un grand bâtiment : chaque niveau a son propre PDF, plus rapide à produire et à ouvrir.',
     },
     fileName: 'Nom du fichier',
     resolution: 'Résolution',

@@ -53,6 +53,11 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-11-30 — M24 · décision sur les seuils manqués : PDF des métrés par niveau ; IFC remesuré
+
+- **Choix de l'utilisateur (« (b) ») : un PDF Exécution par niveau pour les grands bâtiments.** Fenêtre Exporter → Métrés → PDF → Tout le bâtiment : case **« Un PDF par niveau (fichier .zip) »**, cochée d'office au-delà de 5 000 éléments (`export/levelFiles.ts`, `suggestPdfPerLevel`), décochable. Chaque PDF est celui de l'export « Niveau affiché » de ce niveau (sous-titre du cartouche « Métrés — R+1 »), du plus bas au plus haut, dans `<nom>-execution.zip` ; une seule barre de progression pour tous les niveaux. Le DXF par niveau (D60) partage maintenant le même nommage et la même mise en zip (`levelFileNames`, `packFiles`). Un niveau de 2 500 éléments donne son PDF en 5 à 6 s (seuil : 10 s). Tests : `levelFiles.test.ts`, `exportMetres.test.ts` (zip de 4 PDF pour IMM-01, PDF du R+1 identique à l'export du R+1 seul, progression jusqu'à 1).
+- **IFC à 10 000 éléments, remesuré PC branché** (`npx vitest run --config vitest.perf.config.ts -t 10000`) : 35,7 s pour 30 s. Mesure non concluante : le service `hotkeyserviceuwp` occupait encore un cœur à 100 %, et tout le passage était 15 à 35 % plus lent que le meilleur (métrés et DQE 920 ms au lieu de 668 ms ; PDF du bâtiment 25,7 s au lieu de 22,5 s). Au meilleur passage, l'IFC était à 31,0 s (+3 %). À refaire après un redémarrage du PC (le service retrouve un usage normal) ; si l'écart reste, l'exportateur IFC de Pascal sera à optimiser (hors de ce jalon).
+
 ### 2026-11-30 — M24 · 24.6 Dossier de revue et rapport : fait (G7 ouvert : essai de l'utilisateur, décision sur deux seuils, revue humaine)
 
 - **Dossier de revue unique G3 / G4 / G7** (D24-6) : `npm run review:dossier` (`src/review/reviewDossier.review.ts`, hors de `npm test`) écrit dans `tmp/review-M24/` la planche de chaque niveau de HOUSE-01 et IMM-01 (PDF vectoriel à 1:50 sur A2, cotation Exécution, tableau des surfaces), les métrés Client et Exécution en PDF, le classeur XLSX et l'IFC. Mêmes fonctions que l'application. Le DQE s'exporte depuis l'application avec la bibliothèque de l'utilisateur (aucun prix inventé). Grille à cocher et limites connues : `docs/phases/M24-review.md`.
