@@ -68,3 +68,40 @@ export declare function collectSheetGeometry(options: {
   unit?: 'metric' | 'imperial'
   metricNotation?: 'meters' | 'millimeters'
 }): SheetGeometryEntry[]
+
+/** Mode du plan de Pascal (« Par défaut » cache les cotes automatiques), par projet. */
+export interface FloorplanModeState {
+  mode: 'default' | 'expert'
+  projectId: string | null
+  modesByProject: Record<string, 'default' | 'expert'>
+  setMode(mode: 'default' | 'expert'): void
+}
+export declare const useFloorplanMode: {
+  getState(): FloorplanModeState
+  subscribe(listener: (state: FloorplanModeState, previous: FloorplanModeState) => void): () => void
+}
+/** Affichage → Dimensions, et catégories d'annotations du mode Expert. */
+export interface FloorplanAnnotationVisibilityState {
+  showDimensions: boolean
+  visibility: Record<
+    | 'automaticDimensions'
+    | 'contextualDimensions'
+    | 'manualDimensions'
+    | 'measurements'
+    | 'openingMarks'
+    | 'structuralGrids'
+    | 'roomLabels'
+    | 'roomDetails'
+    | 'roofPlan'
+    | 'stairAnnotations',
+    boolean
+  >
+  setShowDimensions(shown: boolean): void
+  setCategory(category: keyof FloorplanAnnotationVisibilityState['visibility'], visible: boolean): void
+}
+export declare const useFloorplanAnnotationVisibility: {
+  getState(): FloorplanAnnotationVisibilityState
+  subscribe(
+    listener: (state: FloorplanAnnotationVisibilityState, previous: FloorplanAnnotationVisibilityState) => void,
+  ): () => void
+}

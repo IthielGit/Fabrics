@@ -32,6 +32,9 @@ import { EditorPage } from './lazyPages'
 import { useAuthStore } from '../stores/authStore'
 import { pushPascalScene, useEditorStore } from '../stores/editorStore'
 import { useViewsStore } from '../stores/viewsStore'
+import { setPlanFocusHost } from '../components/editor/warningActions'
+import { showOnPascalPlan } from '../pascal/showOnPlan'
+import { useDimensioningBridge } from '../pascal/useDimensioningBridge'
 
 // Façades, coupes et planche : chargées quand on ouvre les Vues (lot Performance).
 const ViewsScreen = lazy(() => import('../components/views/ViewsScreen'))
@@ -90,6 +93,9 @@ export default function PascalEditorPage({ isOwner = true }: { isOwner?: boolean
   usePendingRestore(projectId, ready)
   useComments(projectId, ready)
   usePascalLevelSync(ready)
+  // Cotation de Fabrics ↔ plan de Pascal ; « Voir sur le plan » cadre la vue de Pascal (2026-11-30).
+  useDimensioningBridge(ready)
+  useEffect(() => (ready ? setPlanFocusHost(showOnPascalPlan) : undefined), [ready])
   const handleThumbnail = usePascalThumbnail(projectId, ready)
   const viewsOpen = useViewsStore((state) => state.open)
   const webXRInstalled = useWebXRInstalled()

@@ -7,6 +7,22 @@ import { fr } from '../../i18n/fr'
 import { useEditorStore } from '../../stores/editorStore'
 import { metresWarningTargets } from './metresWarningText'
 
+/** Zone d'un point en mm de plan (pour le cadrage de l'éditeur Pascal). */
+export type PlanFocusBox = { minX: number; minY: number; maxX: number; maxY: number }
+type PlanFocusHost = (targets: readonly string[], levelId: string | null, box: PlanFocusBox | null) => void
+let planFocusHost: PlanFocusHost | null = null
+
+/**
+ * L'éditeur Pascal se déclare ici (correction du 2026-11-30) : « Voir sur le plan » y sélectionne les
+ * nœuds et cadre sa vue, en plus de la sélection de Fabrics. Rend la fonction qui le retire.
+ */
+export function setPlanFocusHost(host: PlanFocusHost): () => void {
+  planFocusHost = host
+  return () => {
+    if (planFocusHost === host) planFocusHost = null
+  }
+}
+
 /** Affiche le niveau, sélectionne l'élément, entoure la zone et centre le plan dessus. */
 export function focusWarning(warning: MetresWarning): void {
   const state = useEditorStore.getState()
@@ -17,6 +33,7 @@ export function focusWarning(warning: MetresWarning): void {
   state.setSelection(targets)
   const box = warningFocusBox(warning, targets, elements)
   const levelId = 'levelId' in warning ? warning.levelId : state.activeLevelId
+  planFocusHost?.(targets, levelId ?? null, box ? { minX: box.x, minY: box.y, maxX: box.x + box.width, maxY: box.y + box.height } : null)
   if (box && levelId) {
     state.setSurfaceHighlight({
       levelId,

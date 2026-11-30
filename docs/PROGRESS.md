@@ -53,6 +53,14 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-11-30 — M24 · corrections après l'essai de l'utilisateur : « Voir sur le plan » et cotation automatique
+
+Signalé par l'utilisateur : « Voir sur le plan » ne fait rien ; les cotations automatiques ne marchent pas ; les métrés sont remplis mais aucune cote.
+- **Cause des cotes absentes** : le plan de l'éditeur Pascal (D80) ne montre ses cotes automatiques qu'en mode « Expert » ; en mode « Par défaut », il les cache toujours. Le sélecteur « Cotation » de Fabrics ne réglait que l'ancien canevas (`AutoDimensionsLayer`), plus affiché. Les métrés, eux, sont calculés par Fabrics à part : ils étaient justes.
+- **Corrigé** (`pascal/useDimensioningBridge.ts`, `dimensioning/pascalDimensioning.ts`) : « Cotation » règle le plan de Pascal. **Client** = mode Expert, cotes automatiques ; **Technique** = cotes, repères d'ouvertures et quadrillage ; **Aucune** = Affichage → Dimensions coupé (le mode du plan reste). Un changement fait dans Pascal se relit dans le sélecteur. Un plan jamais ouvert dans Pascal s'ouvre en **Technique** : les cotes se voient d'emblée.
+- **Cause de « Voir sur le plan »** : le bouton réglait la sélection et le zoom de l'ancien canevas Fabrics. **Corrigé** (`pascal/showOnPlan.ts`, `scene/view/pascalTargets.ts`, `setPlanFocusHost` dans `warningActions.ts`) : il affiche le niveau, sélectionne les nœuds Pascal de l'élément (identifiant Fabrics gardé dans `metadata.fabrics.id`) et cadre la vue par la demande de cadrage de Pascal, en 3D comme sur le plan 2D seul ; un point sans élément (manque entre des murs) cadre sa zone, placée par le niveau et le bâtiment.
+- Vérifié dans Chromium (maison d'exemple) : cotes et repères en Technique dès l'ouverture, repères retirés en Client ; « Voir sur le plan » sélectionne le mur M03 et zoome dessus en 2D, le mur M04 en 3D. Tests : `pascalDimensioning.test.ts`, `pascalTargets.test.ts`.
+
 ### 2026-11-30 — M24 · décision sur les seuils manqués : PDF des métrés par niveau ; IFC remesuré
 
 - **Choix de l'utilisateur (« (b) ») : un PDF Exécution par niveau pour les grands bâtiments.** Fenêtre Exporter → Métrés → PDF → Tout le bâtiment : case **« Un PDF par niveau (fichier .zip) »**, cochée d'office au-delà de 5 000 éléments (`export/levelFiles.ts`, `suggestPdfPerLevel`), décochable. Chaque PDF est celui de l'export « Niveau affiché » de ce niveau (sous-titre du cartouche « Métrés — R+1 »), du plus bas au plus haut, dans `<nom>-execution.zip` ; une seule barre de progression pour tous les niveaux. Le DXF par niveau (D60) partage maintenant le même nommage et la même mise en zip (`levelFileNames`, `packFiles`). Un niveau de 2 500 éléments donne son PDF en 5 à 6 s (seuil : 10 s). Tests : `levelFiles.test.ts`, `exportMetres.test.ts` (zip de 4 PDF pour IMM-01, PDF du R+1 identique à l'export du R+1 seul, progression jusqu'à 1).
