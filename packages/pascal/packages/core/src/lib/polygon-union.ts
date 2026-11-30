@@ -2,12 +2,86 @@ export type Point2D = [number, number]
 
 const EPSILON = 1e-7
 const KEY_SCALE = 1e6
+// Fabrics (M24): margin of the bounding-box pre-checks. Far above EPSILON, so a pair or a point the
+// exact tests could still accept is never skipped; only clearly separated ones are.
+const BOX_MARGIN = 1e-3
 
 type Edge = {
   start: Point2D
   end: Point2D
   polygonIndex: number
   splits: number[]
+}
+
+type Box = { minX: number; minY: number; maxX: number; maxY: number }
+
+function boxOf(points: readonly Point2D[]): Box {
+  let minX = Number.POSITIVE_INFINITY
+  let minY = Number.POSITIVE_INFINITY
+  let maxX = Number.NEGATIVE_INFINITY
+  let maxY = Number.NEGATIVE_INFINITY
+  for (const [x, y] of points) {
+    if (x < minX) minX = x
+    if (y < minY) minY = y
+    if (x > maxX) maxX = x
+    if (y > maxY) maxY = y
+  }
+  return { minX, minY, maxX, maxY }
+}
+
+function boxesApart(a: Box, b: Box) {
+  return (
+    a.maxX + BOX_MARGIN < b.minX ||
+    b.maxX + BOX_MARGIN < a.minX ||
+    a.maxY + BOX_MARGIN < b.minY ||
+    b.maxY + BOX_MARGIN < a.minY
+  )
+}
+
+/**
+ * Fabrics (M24): the indices of the boxes that may contain a point (the point is within each one,
+ * margin included), found through a uniform grid instead of a scan of every box.
+ */
+function boxGrid(boxes: readonly Box[]): (point: Point2D) => number[] {
+  if (boxes.length === 0) return () => []
+  const all = boxes.reduce(
+    (acc, box) => ({
+      minX: Math.min(acc.minX, box.minX),
+      minY: Math.min(acc.minY, box.minY),
+      maxX: Math.max(acc.maxX, box.maxX),
+      maxY: Math.max(acc.maxY, box.maxY),
+    }),
+    boxes[0]!,
+  )
+  const side = Math.max(1, Math.ceil(Math.sqrt(boxes.length)))
+  const cellX = Math.max((all.maxX - all.minX) / side, BOX_MARGIN)
+  const cellY = Math.max((all.maxY - all.minY) / side, BOX_MARGIN)
+  const column = (x: number) => Math.min(side - 1, Math.max(0, Math.floor((x - all.minX) / cellX)))
+  const row = (y: number) => Math.min(side - 1, Math.max(0, Math.floor((y - all.minY) / cellY)))
+  const cells = new Map<number, number[]>()
+  boxes.forEach((box, index) => {
+    for (let c = column(box.minX - BOX_MARGIN); c <= column(box.maxX + BOX_MARGIN); c++) {
+      for (let r = row(box.minY - BOX_MARGIN); r <= row(box.maxY + BOX_MARGIN); r++) {
+        const key = c * side + r
+        const list = cells.get(key)
+        if (list) list.push(index)
+        else cells.set(key, [index])
+      }
+    }
+  })
+  return (point) => {
+    const list = cells.get(column(point[0]) * side + row(point[1])) ?? []
+    return list.filter((index) => !outsideBox(point, boxes[index]!))
+  }
+}
+
+function outsideBox(point: Point2D, box: Box) {
+  return (
+    point[0] < box.minX - BOX_MARGIN ||
+    point[0] > box.maxX + BOX_MARGIN ||
+    point[1] < box.minY - BOX_MARGIN ||
+    point[1] > box.maxY + BOX_MARGIN
+  )
 }
 
 type Segment = {
@@ -169,11 +243,23 @@ function buildEdges(polygons: Point2D[][]) {
     }
   })
 
-  for (let i = 0; i < edges.length; i++) {
-    for (let j = i + 1; j < edges.length; j++) {
+  // Fabrics (M24): sweep along x. Edges whose boxes are apart cannot meet; only pairs whose x ranges
+  // overlap are tested, instead of every pair (a level of a few hundred walls). Each pair is still
+  // tested once, lower index first, as before.
+  const boxes = edges.map((edge) => boxOf([edge.start, edge.end]))
+  const order = edges.map((_, index) => index).sort((a, b) => boxes[a]!.minX - boxes[b]!.minX)
+  for (let k = 0; k < order.length; k++) {
+    const a = order[k]!
+    const boxA = boxes[a]!
+    for (let m = k + 1; m < order.length; m++) {
+      const b = order[m]!
+      const boxB = boxes[b]!
+      if (boxB.minX > boxA.maxX + BOX_MARGIN) break
+      const [i, j] = a < b ? [a, b] : [b, a]
       const left = edges[i]!
       const right = edges[j]!
       if (left.polygonIndex === right.polygonIndex) continue
+      if (boxesApart(boxA, boxB)) continue
       addIntersectionSplits(left, right)
     }
   }
@@ -183,6 +269,9 @@ function buildEdges(polygons: Point2D[][]) {
 
 function buildBoundarySegments(edges: Edge[], polygons: Point2D[][]) {
   const segments: Segment[] = []
+  // Fabrics (M24): a point outside a polygon's box is not inside it (same answer, no ray cast); a
+  // grid of the boxes gives the few polygons near each point.
+  const near = boxGrid(polygons.map((polygon) => boxOf(polygon)))
 
   for (const edge of edges) {
     const splits = [...edge.splits].sort((a, b) => a - b)
@@ -195,8 +284,8 @@ function buildBoundarySegments(edges: Edge[], polygons: Point2D[][]) {
       const start = interpolate(edge.start, edge.end, startT)
       const end = interpolate(edge.start, edge.end, endT)
       const mid = interpolate(edge.start, edge.end, (startT + endT) / 2)
-      const insideAnother = polygons.some(
-        (polygon, index) => index !== edge.polygonIndex && pointInPolygon(mid, polygon),
+      const insideAnother = near(mid).some(
+        (index) => index !== edge.polygonIndex && pointInPolygon(mid, polygons[index]!),
       )
 
       if (!insideAnother) {

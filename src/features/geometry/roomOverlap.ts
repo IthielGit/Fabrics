@@ -86,10 +86,27 @@ function interiorMeetsInterior(a: readonly Pt[], b: readonly Pt[]): boolean {
 
 /** Vrai si deux pièces se superposent sur une surface réelle (côté commun ou simple contact : non). */
 export function roomsOverlap(first: RoomElement, second: RoomElement): boolean {
-  const a = absolutePoints(first)
-  const b = absolutePoints(second)
+  return shapesOverlap(absolutePoints(first), absolutePoints(second))
+}
+
+function shapesOverlap(a: readonly Pt[], b: readonly Pt[]): boolean {
   if (a.length < 3 || b.length < 3) return false
   return interiorMeetsInterior(a, b) || interiorMeetsInterior(b, a)
+}
+
+/** [minX, minY, maxX, maxY] d'un contour. */
+function boundsOf(points: readonly Pt[]): [number, number, number, number] {
+  let minX = Infinity
+  let minY = Infinity
+  let maxX = -Infinity
+  let maxY = -Infinity
+  for (const [x, y] of points) {
+    if (x < minX) minX = x
+    if (y < minY) minY = y
+    if (x > maxX) maxX = x
+    if (y > maxY) maxY = y
+  }
+  return [minX, minY, maxX, maxY]
 }
 
 /**
@@ -98,13 +115,23 @@ export function roomsOverlap(first: RoomElement, second: RoomElement): boolean {
  */
 export function overlappingRoomIds(elements: readonly CanvasElement[]): ReadonlySet<string> {
   const rooms = elements.filter((el): el is RoomElement => el.type === 'room')
+  // Contours et boîtes calculés une fois ; deux boîtes qui ne font au plus que se toucher ne peuvent
+  // pas porter deux surfaces qui se recouvrent (M24, 24.5 : plus de test détaillé pour ces paires).
+  const shapes = rooms.map((room) => {
+    const points = absolutePoints(room)
+    return { points, bounds: boundsOf(points) }
+  })
   const ids = new Set<string>()
   for (let i = 0; i < rooms.length; i++) {
     for (let j = i + 1; j < rooms.length; j++) {
       const a = rooms[i]
       const b = rooms[j]
       const sameLevel = a.levelId === undefined || b.levelId === undefined || a.levelId === b.levelId
-      if (sameLevel && roomsOverlap(a, b)) {
+      if (!sameLevel) continue
+      const p = shapes[i].bounds
+      const q = shapes[j].bounds
+      if (p[2] <= q[0] || q[2] <= p[0] || p[3] <= q[1] || q[3] <= p[1]) continue
+      if (shapesOverlap(shapes[i].points, shapes[j].points)) {
         ids.add(a.id)
         ids.add(b.id)
       }

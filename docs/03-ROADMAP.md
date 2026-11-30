@@ -1494,15 +1494,15 @@ rappelle s'il tourne sur un autre modèle).
 | 24.2 Imports et exports sûrs — **fait le 2026-11-28** | Limites (IFC 100 Mo), validation avant lecture, formules échappées | `/model opus` |
 | 24.3 Ne rien perdre — **fait le 2026-11-28** | Sauvegarde `.fabrics`, restauration, journal d'audit, export de la bibliothèque | `/model opus` |
 | 24.4 Plans d'essai et anti-régression — **fait le 2026-11-30** | Référence étendue (PDF, 3D), générateur 1K / 5K / 10K éléments, petit immeuble | `/model sonnet` |
-| 24.5 Performance | Mesures contre les seuils D24-1, optimisations ciblées, barre de progression | `/model opus` |
+| 24.5 Performance — **fait le 2026-11-30** (PDF au-delà de 5 000 éléments : écart montré, décision au test de fin de jalon) | Mesures contre les seuils D24-1, optimisations ciblées, barre de progression | `/model opus` |
 | 24.6 Revue et gate G7 | Dossier unique (G3, G4, G7), rapport, `capabilities.md`, `regression-checklist.md` | `/model sonnet` |
 
 - [x] Panneau unique de contrôles qualité (prolonge la pastille « points à vérifier ») : géométrie,
       propriétés manquantes, unités incompatibles, postes sans prix — fait le 2026-11-28 (onglet « Contrôles »)
 - [x] Régression visuelle 2D, 3D et PDF ; tests par propriétés sur la géométrie et les quantités — fait le 2026-11-30 (3D : `npm run check:visual`, hors `check:all`)
 - [x] Épreuves : maison simple, villa à plusieurs niveaux, petit immeuble, modèles invalides, IFC externes — fait le 2026-11-30 (IMM-01, `testing/epreuves.test.ts`)
-- [ ] Performance mesurée sur 1 000, 5 000 et 10 000 éléments : chargement, modification, recalcul,
-      export
+- [x] Performance mesurée sur 1 000, 5 000 et 10 000 éléments : chargement, modification, recalcul,
+      export — fait le 2026-11-30 (`npm run check:perf` ; PDF à 5 000 et 10 000 éléments 11 % au-dessus du seuil : décision au test de fin de jalon)
 - [x] Imports IFC et fichiers externes sécurisés (taille, validation, aucun contenu exécuté) — fait le 2026-11-28 (24.2)
 - [x] Exports atomiques, reprise après plantage, sauvegarde et restauration, journal d'audit — fait le 2026-11-28 (24.3 ; script `m24-audit.sql` à lancer par l'utilisateur)
 - [ ] Revue par un architecte ou dessinateur BIM et par un métreur indépendant

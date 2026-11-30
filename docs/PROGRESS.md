@@ -48,10 +48,35 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 | M21 Quantitatif automatique et traçabilité (G4) | sous-lots faits, essai OK ; revue d'un métreur à faire (gate G4 ouvert) | |
 | M22 Échanges IFC (G5) | terminé, gate G5 validé | 2026-11-24 |
 | M23 Bibliothèque de prix et DQE (G6) | terminé, gate G6 validé le 2026-11-27 | |
-| M24 Contrôles qualité, performance et sécurité (G7) | en cours (contrôles, imports et exports sûrs, sauvegarde faits) | |
+| M24 Contrôles qualité, performance et sécurité (G7) | en cours (24.1 à 24.5 faits ; reste la revue 24.6) | |
 | M25 Assistant IA (G8) | à faire | |
 
 ## Journal
+
+### 2026-11-30 — M24 · 24.5 Performance : fait (deux écarts montrés, décision au test de fin de jalon)
+
+- **Mesures** (`npm run check:perf`, `src/perf/performance.perf.ts`) sur les plans générés de 24.4, médiane de 3, PC branché ou non (voir plus bas). Avant → après, 1 000 éléments : métrés et DQE après une modification **1 129 → 111 ms**, contrôles **2 474 → 157 ms**, PDF des métrés **13,9 → 2,4 s**.
+
+  | Éléments | Ouvrir | Métrés et DQE | Contrôles (différés) | XLSX | PDF | IFC |
+  |---|---|---|---|---|---|---|
+  | 1 000 | 196 / 1 000 | 111 / 200 | 157 | 345 / 1 000 | 2 373 / 3 000 | 790 / 5 000 |
+  | 5 000 | 1 464 / 3 000 | 386 / 500 | 695 | 1 804 / 3 000 | **11 059 / 10 000** | 10 231 / 15 000 |
+  | 10 000 | 3 289 / 6 000 | 668 / 1 000 | 1 233 | 4 181 / 6 000 | **22 506 / 20 000** | **30 979 / 30 000** |
+
+  Temps mesuré / seuil D24-1, en ms. Les contrôles sont calculés en différé (« Métrés et DQE » seuls ont un seuil).
+- **Cause des lenteurs** : plusieurs calculs comparaient chaque élément à tous les autres (temps × 4 quand le plan double) et chaque panneau refaisait les mêmes calculs. Corrigé sans changer un seul résultat (toutes les références figées identiques) :
+  - grille de boîtes englobantes (`geometry/boxGrid.ts`) : zones fermées entre les murs, recherche des pièces d'un point (noms automatiques), portes au sol d'une pièce (plinthes) ; boîtes avant les tests exacts pour les chevauchements de pièces et la couverture ;
+  - union de polygones de Pascal (emprise des niveaux) : boîtes, balayage et grille (`polygon-union.ts`, noté dans `FABRICS_CHANGES.md`, tests de Pascal verts) ; l'emprise d'un niveau non modifié est reprise ;
+  - derniers résultats gardés tant que le plan est le même objet (`lib/memoizeRecent.ts`) : métrés, noms automatiques, contrôles, quantitatif partagés par tous les panneaux ;
+  - PDF : largeurs de texte mémorisées et coupe des textes trop longs par dichotomie (jsPDF repassait chaque mesure dans son analyseur d'écriture arabe).
+- **Rien ne fige l'écran** : panneau Métrés et DQE recalculés en différé (`useDeferredValue`, comme les contrôles) ; **barre de progression** des exports (`ExportProgressBar.tsx`), visible après 1 s seulement : chiffrée pour le PDF des métrés (le calcul rend la main toutes les 250 lignes), animée pour les autres formats.
+- **`check:all`** : nouvelle étape « croissance du temps de calcul » (`PERF_QUICK=1`) : un plan de 1 000 éléments ne doit pas coûter plus de 3,5 fois un plan de 500 (un calcul tout-à-tout donne × 4 ; l’IFC de Pascal monte à × 2,8). Pas de seuil en millisecondes dans `check:all` : sur ce PC, sur batterie et avec le service `hotkeyserviceuwp` bloqué à 99 % d'un cœur, les mêmes mesures variaient d'un facteur 1 à 4. Le test « 600 murs en moins de 200 ms » (`building/model.test.ts`), dépendant de la machine, ne vérifie plus le temps.
+- **Écarts restants (D24-1 : montrés avec une proposition)** :
+  - **PDF des métrés au-delà de 5 000 éléments : ~11 % au-dessus** (11,1 s pour 10 s ; 22,5 s pour 20 s). Le PDF de 10 000 éléments fait environ 2 000 pages ; le temps restant est dans jsPDF (écriture du texte, compression). L'export ne fige plus l'écran et montre sa progression. Propositions : (a) accepter l'écart pour ces tailles ; (b) un PDF Exécution par niveau pour les grands bâtiments (chaque fichier sous le seuil).
+  - **IFC à 10 000 éléments : 31,0 s pour 30 s** (3 %, dans le bruit de mesure ; exportateur de Pascal). Proposition : le mesurer de nouveau PC branché.
+  - Non mesuré dans Node : « une modification apparaît à l'écran » (100 ms) et la machine lente simulée (D24-2) ; à vérifier dans le navigateur au test de fin de jalon.
+  - Ouvrir croît un peu plus vite que la taille (× 2,5 entre 500 et 1 000 éléments) : graphe des pièces de Pascal (`room-graph`), déjà indexé ; sous les seuils, laissé tel quel.
+- Tests : `boxGrid.test.ts` (même réponse et même ordre qu'une comparaison à toutes), `memoizeRecent.test.ts`, `metresPdf.test.ts` (+2 : progression jusqu'à 1 sans changer le contenu ; coupe identique à l'ancienne), suite complète verte.
 
 ### 2026-11-30 — M24 · 24.4 Plans d'essai et filet anti-régression : fait
 

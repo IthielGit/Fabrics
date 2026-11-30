@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { MetresTable } from '../measurements/tables'
 import { buildMetresPdf, packThumbnails, type MetresPdfLabels } from './metresPdf'
 import { sheetSize } from './pdfLayout'
+import { pdfContentStreams } from './pdfText'
 
 const labels: MetresPdfLabels = {
   title: 'Métrés',
@@ -67,6 +68,32 @@ describe('buildMetresPdf', () => {
   it('gère un bâtiment sans aucun tableau', async () => {
     const blob = await buildMetresPdf([], sheet, labels)
     expect(blob.size).toBeGreaterThan(500)
+  })
+
+  // M24, 24.5 : barre de progression de l'export.
+  it('donne son avancement jusqu’à 1, sans changer le contenu dessiné', async () => {
+    const steps: number[] = []
+    const tracked = new Uint8Array(await (await buildMetresPdf([table(1200)], sheet, labels, [], (f) => steps.push(f))).arrayBuffer())
+    const plain = new Uint8Array(await (await buildMetresPdf([table(1200)], sheet, labels)).arrayBuffer())
+    expect(steps.length).toBeGreaterThan(3)
+    expect(steps.at(-1)).toBe(1)
+    expect([...steps].sort((a, b) => a - b)).toEqual(steps)
+    expect(pdfContentStreams(tracked)).toEqual(pdfContentStreams(plain))
+  })
+
+  it('coupe un texte trop long avec « … », au plus long début qui tient', async () => {
+    const { createPdf, textWidth, truncate } = await import('./pdf')
+    const pdf = await createPdf(sheet)
+    pdf.setFontSize(7.5)
+    const long = 'Mur extérieur Séjour, Cuisine, Chambre 1 et Chambre 2 +3'
+    const cut = truncate(pdf, long, 30)
+    expect(cut.endsWith('…')).toBe(true)
+    expect(textWidth(pdf, cut)).toBeLessThanOrEqual(30)
+    // Un caractère de plus ne tiendrait pas (même coupe qu'en retirant un caractère à la fois).
+    const kept = cut.slice(0, -1)
+    expect(pdf.getTextWidth(`${long.slice(0, kept.length + 1).trimEnd()}…`)).toBeGreaterThan(30)
+    // Un texte court n'est pas touché.
+    expect(truncate(pdf, '12,50', 30)).toBe('12,50')
   })
 })
 

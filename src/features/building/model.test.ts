@@ -273,7 +273,9 @@ describe('buildBuildingModel', () => {
     expect(bounds?.max.z).toBeCloseTo(3000)
   })
 
-  it('un bâtiment de 3 niveaux et 600 murs avec ouvertures se calcule en moins de 200 ms', () => {
+  // Le temps n'est plus vérifié ici (il dépendait de la machine) : la croissance du temps de calcul est
+  // contrôlée par `src/perf/performance.perf.ts` (M24, 24.5), lancé par `check:all`.
+  it('un bâtiment de 3 niveaux et 600 murs avec ouvertures se calcule en entier', () => {
     const l2 = createLevel('Étage 2', 5000, 2500, 200)
     const levels = [ground, upper, l2]
     const elements: CanvasElement[] = []
@@ -284,11 +286,8 @@ describe('buildBuildingModel', () => {
       }
       elements.push(roomOn(level, rect(0, 0, 6000, 4000)))
     }
-    const start = performance.now()
     const model = buildBuildingModel({ elements, levels })
-    const elapsed = performance.now() - start
     expect(model.walls.length).toBeGreaterThan(2000)
-    expect(elapsed).toBeLessThan(200)
   })
 
   it('3 niveaux : un mur par niveau, aux bonnes altitudes', () => {

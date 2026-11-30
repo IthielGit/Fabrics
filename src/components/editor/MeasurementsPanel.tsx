@@ -1,5 +1,5 @@
 import { Download, FileSpreadsheet } from 'lucide-react'
-import { Fragment, useMemo } from 'react'
+import { Fragment, useDeferredValue, useMemo } from 'react'
 import { buildClientTables } from '../../features/measurements/clientView'
 import {
   computeBuildingMeasurements,
@@ -73,15 +73,19 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
   // Version affichée et exportée : un réglage d'interface partagé avec la fenêtre Exporter, pas une donnée du document.
   const version = useEditorStore((state) => state.metresVersion)
   const setVersion = useEditorStore((state) => state.setMetresVersion)
-  // Recalculé à chaque modification du document : le panneau est toujours à jour.
+  // Recalculé à chaque modification du document, en différé (M24, 24.5) : pendant une saisie, le plan
+  // se met à jour d'abord ; les métrés suivent sans bloquer la frappe ni le glisser.
+  const deferredElements = useDeferredValue(elements)
+  const deferredLevels = useDeferredValue(levels)
+  const deferredQuantities = useDeferredValue(pascalQuantities)
   const building = useMemo(
-    () => computeBuildingMeasurements({ elements: elements ?? [], levels, pascalQuantities }),
-    [elements, levels, pascalQuantities],
+    () => computeBuildingMeasurements({ elements: deferredElements ?? [], levels: deferredLevels, pascalQuantities: deferredQuantities }),
+    [deferredElements, deferredLevels, deferredQuantities],
   )
   // Surfaces douteuses (superpositions, trémies, espace non couvert entre les murs) : signalées, jamais corrigées.
   const surfaceWarnings = useMemo(
-    () => metresWarnings({ elements: elements ?? [], levels }, building).filter(isSurfaceWarning),
-    [elements, levels, building],
+    () => metresWarnings({ elements: deferredElements ?? [], levels: deferredLevels }, building).filter(isSurfaceWarning),
+    [deferredElements, deferredLevels, building],
   )
 
   if (!isPlan) return null

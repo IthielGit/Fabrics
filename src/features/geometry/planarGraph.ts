@@ -1,5 +1,6 @@
 import type { Point } from './viewport'
 import { segmentIntersection, type Segment } from './walls'
+import { createBoxGrid } from './boxGrid'
 
 // Graphe plan partagé par `regions.ts` (zones fermées par les murs) et `polygonPieces.ts`
 // (différence de polygones) : segments découpés à chaque croisement, bouts élagués, faces
@@ -56,8 +57,8 @@ export interface PlanarGraph {
 
 /**
  * Découpe les segments à chaque croisement (et là où ils se recouvrent), fusionne les points
- * confondus, puis élague les nœuds de degré 1. Coût O(n²) sur le nombre de segments ; une boîte
- * englobante écarte d'abord les paires qui ne peuvent pas se toucher.
+ * confondus, puis élague les nœuds de degré 1. Une grille de boîtes englobantes ne donne à
+ * chaque segment que ceux qui peuvent le toucher (M24, 24.5 : plus de comparaison de tous à tous).
  */
 export function buildPlanarGraph(segments: readonly Segment[]): PlanarGraph {
   const nodes: Point[] = []
@@ -80,6 +81,7 @@ export function buildPlanarGraph(segments: readonly Segment[]): PlanarGraph {
     minY: Math.min(s.a.y, s.b.y) - ON_SEGMENT_TOLERANCE,
     maxY: Math.max(s.a.y, s.b.y) + ON_SEGMENT_TOLERANCE,
   }))
+  const grid = createBoxGrid(boxes)
 
   segments.forEach((segment, i) => {
     const dx = segment.b.x - segment.a.x
@@ -95,18 +97,17 @@ export function buildPlanarGraph(segments: readonly Segment[]): PlanarGraph {
       cuts.push({ t: Math.max(0, Math.min(1, t)), point })
     }
 
-    segments.forEach((other, j) => {
-      if (i === j) return
-      const a = boxes[i]
-      const b = boxes[j]
-      if (a.maxX < b.minX || b.maxX < a.minX || a.maxY < b.minY || b.maxY < a.minY) return
+    // Voisins par la grille (mêmes segments, même ordre qu'en parcourant tout : M24, 24.5).
+    for (const j of grid.query(boxes[i])) {
+      if (i === j) continue
+      const other = segments[j]
       const crossing = segmentIntersection(segment, other)
       if (crossing) addCut(crossing)
       // Segments qui se recouvrent (murs sur la même ligne) : les extrémités de l'autre coupent celui-ci.
       for (const end of [other.a, other.b]) {
         if (distanceToSegment(end, segment) <= ON_SEGMENT_TOLERANCE) addCut(end)
       }
-    })
+    }
 
     cuts.sort((p, q) => p.t - q.t)
     for (let k = 1; k < cuts.length; k++) {

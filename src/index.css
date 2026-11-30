@@ -92,7 +92,39 @@ html {
   animation: swap 0.22s var(--ease-out-strong) both;
 }
 
+/* Barre de progression d'un export (M24, 24.5) : apparaît après 1 s d'attente seulement. Animations
+   d'opacité et de déplacement, jouées par le navigateur même quand un calcul occupe la page. */
+@keyframes appear-late {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.appear-late {
+  opacity: 0;
+  animation: appear-late 0.2s ease-out 1s forwards;
+}
+
+@keyframes slide-across {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+.slide-across {
+  animation: slide-across 1.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .slide-across {
+    animation: none;
+  }
   .rise {
     animation: none;
   }

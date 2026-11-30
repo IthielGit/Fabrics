@@ -68,6 +68,8 @@ export interface MetresExportOptions {
   /** Réglages du PDF. */
   sheet: SheetFormat
   orientation: Orientation
+  /** Avancement du PDF (0 à 1), pour la barre de progression (M24, 24.5). */
+  onProgress?: (fraction: number) => void
 }
 
 /**
@@ -161,7 +163,7 @@ export async function exportMetres(project: Project, options: MetresExportOption
         sheet: options.sheet.toUpperCase(),
         pageLabel: fr.measurements.pdf.pageLabel,
       },
-    }, client ? planThumbnails(project, building) : [])
+    }, client ? planThumbnails(project, building) : [], options.onProgress)
     downloadBlob(blob, exportFileName(options.fileName, 'pdf', fr.measurements.csvFallbackName, suffix))
     return
   }

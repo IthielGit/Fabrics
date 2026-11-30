@@ -26,6 +26,7 @@ import { downloadProjectBackup } from './backupActions'
 import { exportIfcFile, exportProject } from './exportProject'
 import MetresWarningList from './MetresWarningList'
 import { VERSION_FILE_SUFFIX, type MetresFormat, type MetresScope, type MetresVersion } from './exportMetres'
+import ExportProgressBar from './ExportProgressBar'
 
 /** Fenêtre « Exporter » : PNG, JPG, PDF et, pour un plan, CSV des métrés. */
 export default function ExportDialog({ onClose }: { onClose: () => void }) {
@@ -95,6 +96,8 @@ function ExportForm({ onClose }: { onClose: () => void }) {
   const [dxfScope, setDxfScope] = useState<DxfScope>('level')
   const levelCount = document?.levels?.length ?? 0
   const [busy, setBusy] = useState(false)
+  // Avancement de l'export en cours (null : inconnu) ; la barre n'apparaît qu'après 1 s (M24, 24.5).
+  const [progress, setProgress] = useState<number | null>(null)
   // Contrôle avant export : métrés (selon le périmètre) ou plan (niveau affiché). Un manque ou un
   // débord bloque l'export (D55) ; les autres points sont seulement listés, pour les métrés.
   const warnings = useMemo(() => {
@@ -156,8 +159,11 @@ function ExportForm({ onClose }: { onClose: () => void }) {
 
   const handleSubmit = async () => {
     setBusy(true)
+    setProgress(null)
     setFailed(false)
     setNotes([])
+    // Laisse l'écran afficher « Export en cours » et la barre avant un calcul qui occupe la page.
+    await new Promise((resolve) => setTimeout(resolve, 0))
     try {
       if (type === 'ifc') {
         const found = await exportIfcFile(project, { fileName })
@@ -175,6 +181,7 @@ function ExportForm({ onClose }: { onClose: () => void }) {
         scale,
         metres: { format: metresFormat, version: metresVersion, scope: metresScope, includeFurniture },
         dxfScope,
+        onProgress: setProgress,
       })
       void logAuditEvent('export', project.id, { format: type, file: fileName })
       onClose()
@@ -429,6 +436,7 @@ function ExportForm({ onClose }: { onClose: () => void }) {
           </>
         )}
         {emptyMessage && <p className="text-sm text-slate-600">{emptyMessage}</p>}
+        {busy && <ExportProgressBar fraction={progress} />}
         {failed && (
           <p role="alert" className="text-sm text-red-600">
             {fr.export.failed}

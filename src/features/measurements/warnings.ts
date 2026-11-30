@@ -8,6 +8,7 @@ import { computeBuildingMeasurements, type BuildingMeasurements } from './measur
 import { qualityChecks, type QualityWarning } from './qualityChecks'
 import { createCoverageChecker } from './roomCoverage'
 import { withDisplayNames } from '../naming/autoNames'
+import { memoizeRecent } from '../../lib/memoizeRecent'
 
 /** Éléments mesurés dans les métrés : sans niveau, ils n'y apparaissent pas. */
 const MEASURED_TYPES: readonly CanvasElement['type'][] = ['room', 'wall', 'opening', 'platform', 'stair', 'chimney', 'roof']
@@ -169,7 +170,17 @@ function wallChecks(
  * éléments sans niveau (absents des métrés), ouvertures hors de leur segment ou qui se chevauchent.
  * Avec `levelId`, seulement ce niveau (les éléments sans niveau sont toujours signalés).
  */
-export function metresWarnings(
+export const metresWarnings = memoizeRecent(
+  (document: Pick<FabricsDocument, 'elements' | 'levels'>, building: BuildingMeasurements, levelId?: string | null) => [
+    document.elements,
+    document.levels,
+    building,
+    levelId ?? null,
+  ],
+  metresWarningsOnce,
+)
+
+function metresWarningsOnce(
   document: Pick<FabricsDocument, 'elements' | 'levels'>,
   building: BuildingMeasurements,
   levelId?: string | null,

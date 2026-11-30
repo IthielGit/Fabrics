@@ -135,3 +135,12 @@ l'hôte, Pascal se comporte exactement comme avant (mètres, 1 décimale, menu d
   `P` (Peinture) ; la Peinture est maintenant le code `PT`, et un déplacement en 3D garde `T` pour pivoter
   l'objet tenu. Le test appelle `runShortcutCommand('paint')`. Limite connue : pendant un déplacement en 3D,
   taper `P` `T` pivote l'objet au lieu d'ouvrir la Peinture.
+
+## M24 (2026-11-30) — performance de l'union de polygones (24.5)
+
+- `packages/core/src/lib/polygon-union.ts` : tests de boîtes englobantes avant les tests exacts, avec
+  une marge de 1 mm (`BOX_MARGIN`), bien plus large que la tolérance `EPSILON` : deux arêtes dont les
+  boîtes sont séparées ne sont plus comparées en détail (`buildEdges`), un milieu de morceau hors de la
+  boîte d'un polygone n'est plus testé contre lui (`buildBoundarySegments`). Résultat inchangé ;
+  l'emprise d'un niveau de 250 murs est calculée plusieurs fois plus vite (emprises, dalles de niveau,
+  quantitatif et DQE de Fabrics). Tests existants de `polygon-union.test.ts` inchangés et verts.

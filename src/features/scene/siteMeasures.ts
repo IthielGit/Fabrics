@@ -9,6 +9,7 @@ import { footprintOutline, levelFootprintLoops } from '@pascal-app/core'
 import { BUILDING_ID, type PlanScene, type SceneNodeData } from './sceneTypes'
 import { roundMm } from './migrate/geometry'
 import { mToMm } from './units'
+import { memoizeRecent } from '../../lib/memoizeRecent'
 
 type Pt = readonly [number, number]
 
@@ -161,14 +162,36 @@ export function levelFootprintAreas(scene: PlanScene): Map<string, number> {
  * Contour extérieur des murs de chaque niveau (M22 : dalle de niveau exportée en IFC), en points de
  * plan Pascal (m), par identifiant de niveau Fabrics, avec l'identifiant du nœud de niveau.
  */
-export function levelFootprintRings(scene: PlanScene): Map<string, { levelNodeId: string; rings: Pt[][] }> {
+export const levelFootprintRings = memoizeRecent((scene: PlanScene) => [scene.nodes], levelFootprintRingsOnce)
+
+function levelFootprintRingsOnce(scene: PlanScene): Map<string, { levelNodeId: string; rings: Pt[][] }> {
   const { nodes } = scene
   const building = (nodes[BUILDING_ID] ?? Object.values(nodes).find((n) => n.type === 'building')) as SceneNodeData | undefined
   const out = new Map<string, { levelNodeId: string; rings: Pt[][] }>()
   for (const { node, altitude } of levelAltitudes(nodes)) {
-    const loops = levelFootprintLoops(nodes as never, node as never, (building ?? null) as never)
-    const rings = (loops.length > 0 ? footprintOutline(loops) : []) as Pt[][]
-    out.set(altitude.id, { levelNodeId: node.id, rings })
+    out.set(altitude.id, { levelNodeId: node.id, rings: levelRings(nodes, node, building) })
   }
   return out
+}
+
+/** Dernière emprise calculée pour chaque nœud de niveau, avec les objets dont elle dépend. */
+const ringsByLevel = new WeakMap<SceneNodeData, { building: SceneNodeData | undefined; walls: SceneNodeData[]; rings: Pt[][] }>()
+
+/**
+ * Emprise d'un niveau. Elle ne dépend que du nœud du niveau, de ses murs et du bâtiment (position) :
+ * tant que ces objets sont les mêmes, l'emprise déjà calculée est reprise. Une modification ne
+ * recalcule ainsi que le niveau qu'elle touche (M24, 24.5 : l'union des murs est le plus long calcul
+ * du quantitatif).
+ */
+function levelRings(nodes: PlanScene['nodes'], level: SceneNodeData, building: SceneNodeData | undefined): Pt[][] {
+  const children = (level.children ?? []).map((id) => nodes[id])
+  const walls = children.filter((child): child is SceneNodeData => child?.type === 'wall')
+  const known = ringsByLevel.get(level)
+  if (known && known.building === building && known.walls.length === walls.length && known.walls.every((wall, i) => wall === walls[i])) {
+    return known.rings
+  }
+  const loops = levelFootprintLoops(nodes as never, level as never, (building ?? null) as never)
+  const rings = (loops.length > 0 ? footprintOutline(loops) : []) as Pt[][]
+  ringsByLevel.set(level, { building, walls, rings })
+  return rings
 }

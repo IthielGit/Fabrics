@@ -17,6 +17,7 @@ import { openingCentre } from '../references'
 import { deductedOpeningsArea, measureOpenings, type BuildingMeasurements, type PlacedOpening } from '../measurements'
 import { DEFAULT_TAKEOFF_SETTINGS, ruleOf, type TakeoffSettings, type ThresholdCategory } from './rules'
 import { QUANTITY_DIMENSIONS, categoryOf, quantityKey, type QuantityCode, type QuantityResult } from './types'
+import { createBoxGrid, type BoxGrid } from '../../geometry/boxGrid'
 
 export interface TakeoffContext {
   building: BuildingMeasurements
@@ -75,13 +76,60 @@ export function floorOpeningsOfRoom(
   openings: readonly OpeningElement[],
   wallById: ReadonlyMap<string, WallElement>,
 ): OpeningElement[] {
-  return openings.filter((opening) => {
-    const wall = wallById.get(opening.wallId)
+  const index = floorOpeningIndex(openings, wallById)
+  let minX = Infinity
+  let minY = Infinity
+  let maxX = -Infinity
+  let maxY = -Infinity
+  for (let i = 0; i + 1 < room.points.length; i += 2) {
+    minX = Math.min(minX, room.points[i])
+    maxX = Math.max(maxX, room.points[i])
+    minY = Math.min(minY, room.points[i + 1])
+    maxY = Math.max(maxY, room.points[i + 1])
+  }
+  const r = index.reach
+  // Candidats proches du contour (dans l'ordre d'origine), puis le contrôle exact.
+  return index.grid.query({ minX: minX - r, minY: minY - r, maxX: maxX + r, maxY: maxY + r }).flatMap((i) => {
+    const { opening, wall, centre } = index.items[i]
     // Même niveau seulement : une porte du dessous, à la même place en plan, n'est pas dans la pièce.
-    if (!wall || opening.sillHeight !== 0 || (opening.levelId ?? null) !== (room.levelId ?? null)) return false
-    const c = openingCentre(opening, wall)
-    return distanceToOutline(c.x, c.y, room.points) <= wall.thickness / 2 + 1
+    if ((opening.levelId ?? null) !== (room.levelId ?? null)) return []
+    return distanceToOutline(centre.x, centre.y, room.points) <= wall.thickness / 2 + 1 ? [opening] : []
   })
+}
+
+interface FloorOpeningIndex {
+  items: { opening: OpeningElement; wall: WallElement; centre: { x: number; y: number } }[]
+  grid: BoxGrid
+  /** Plus grande portée (demi-épaisseur de mur + 1 mm) : élargit la boîte d'une pièce. */
+  reach: number
+}
+
+const floorOpeningIndexes = new WeakMap<readonly OpeningElement[], WeakMap<ReadonlyMap<string, WallElement>, FloorOpeningIndex>>()
+
+/**
+ * Ouvertures qui partent du sol, avec leur centre, rangées dans une grille (M24, 24.5) : chaque pièce
+ * ne regarde que les ouvertures proches, au lieu de toutes celles du bâtiment. Préparé une fois par
+ * liste d'ouvertures.
+ */
+function floorOpeningIndex(openings: readonly OpeningElement[], wallById: ReadonlyMap<string, WallElement>): FloorOpeningIndex {
+  let byWalls = floorOpeningIndexes.get(openings)
+  if (!byWalls) {
+    byWalls = new WeakMap()
+    floorOpeningIndexes.set(openings, byWalls)
+  }
+  const known = byWalls.get(wallById)
+  if (known) return known
+  const items: FloorOpeningIndex['items'] = []
+  let reach = 0
+  for (const opening of openings) {
+    const wall = wallById.get(opening.wallId)
+    if (!wall || opening.sillHeight !== 0) continue
+    items.push({ opening, wall, centre: openingCentre(opening, wall) })
+    reach = Math.max(reach, wall.thickness / 2 + 1)
+  }
+  const index = { items, grid: createBoxGrid(items.map(({ centre }) => ({ minX: centre.x, minY: centre.y, maxX: centre.x, maxY: centre.y }))), reach }
+  byWalls.set(wallById, index)
+  return index
 }
 
 /** Pourtour des tableaux d'une ouverture (mm) : deux côtés et le haut, plus le bas si elle a une allège. */

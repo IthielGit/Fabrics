@@ -26,6 +26,7 @@ import { buildReferences, type References } from './references'
 import { levelAboveOf, stairStatus } from '../stairs/stairs'
 import { collectStairVoids, voidsOfRoom, type StairVoid } from '../stairs/voids'
 import { type WallLayerMeasure, wallLayerMeasures } from './wallLayers'
+import { memoizeRecent } from '../../lib/memoizeRecent'
 
 export interface RoomMeasure {
   id: string
@@ -656,7 +657,18 @@ function withPascalQuantities(measurements: Measurements, quantities: PascalQuan
   }
 }
 
-export function computeBuildingMeasurements(
+/** Même plan (mêmes objets) : même résultat, calculé une fois pour tous les panneaux (M24, 24.5). */
+export const computeBuildingMeasurements = memoizeRecent(
+  (document: Pick<FabricsDocument, 'elements' | 'levels' | 'pascalQuantities'>, reuse?: ReadonlyMap<string, Measurements>) => [
+    document.elements,
+    document.levels,
+    document.pascalQuantities,
+    reuse,
+  ],
+  computeBuildingMeasurementsOnce,
+)
+
+function computeBuildingMeasurementsOnce(
   document: Pick<FabricsDocument, 'elements' | 'levels' | 'pascalQuantities'>,
   /**
    * Recalcul ciblé (M21, 21.5) : métrés déjà calculés d'un niveau, repris tels quels. Seuls les

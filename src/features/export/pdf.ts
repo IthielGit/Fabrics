@@ -97,12 +97,59 @@ export interface ColumnSheet {
 export const pdfText = (text: string) => text.replace(/−/g, '-')
 
 /** Texte raccourci avec « … » pour tenir dans `maxWidth` (mm) avec la police courante. */
+/**
+ * Largeur d'un caractère au plus, en cadratins, dans les polices Helvetica de jsPDF (« @ » : 1,015 ;
+ * « W », « Æ », « — » : 1 au plus), avec une marge. Sert de borne sûre pour ne pas mesurer un texte
+ * court (M24, 24.5).
+ */
+const WIDEST_GLYPH_EM = 1.1
+
 export function truncate(pdf: Pdf, text: string, maxWidth: number): string {
   const full = pdfText(text)
-  if (pdf.getTextWidth(full) <= maxWidth) return full
-  let cut = full
-  while (cut.length > 1 && pdf.getTextWidth(`${cut}…`) > maxWidth) cut = cut.slice(0, -1)
-  return `${cut.trimEnd()}…`
+  // Texte court : même fait de son caractère le plus large, il tient ; inutile de le mesurer.
+  if (full.length * WIDEST_GLYPH_EM * (pdf.getFontSize() / pdf.internal.scaleFactor) <= maxWidth) return full
+  if (textWidth(pdf, full) <= maxWidth) return full
+  // Le plus long début qui tient avec « … » (au moins un caractère). La largeur de « début + … » croît
+  // avec la longueur du début : une dichotomie trouve la même coupe qu'en retirant un caractère à la
+  // fois, en quelques mesures au lieu d'une par caractère (M24, 24.5).
+  const fits = (length: number) => textWidth(pdf, `${full.slice(0, length)}…`) <= maxWidth
+  let low = 1
+  let high = full.length
+  while (low < high) {
+    const middle = Math.ceil((low + high) / 2)
+    if (fits(middle)) low = middle
+    else high = middle - 1
+  }
+  return `${full.slice(0, low).trimEnd()}…`
+}
+
+/** Largeurs déjà mesurées : par police (objet de jsPDF, propre au document), puis taille, puis texte. */
+const widthCache = new WeakMap<object, Map<number, Map<string, number>>>()
+
+/**
+ * Largeur d'un texte (mm) dans la police et la taille courantes, mémorisée pour ce document
+ * (M24, 24.5). jsPDF repasse chaque mesure dans son analyseur d'écriture arabe : sans mémoire, un
+ * tableau de métrés de 10 000 lignes passait l'essentiel de son export à mesurer les mêmes textes.
+ */
+export function textWidth(pdf: Pdf, text: string): number {
+  const font = pdf.getFont()
+  let bySize = widthCache.get(font)
+  if (!bySize) {
+    bySize = new Map()
+    widthCache.set(font, bySize)
+  }
+  const size = pdf.getFontSize()
+  let byText = bySize.get(size)
+  if (!byText) {
+    byText = new Map()
+    bySize.set(size, byText)
+  }
+  let width = byText.get(text)
+  if (width === undefined) {
+    width = pdf.getTextWidth(text)
+    byText.set(text, width)
+  }
+  return width
 }
 
 const MAX_FIELD_WIDTH = 44

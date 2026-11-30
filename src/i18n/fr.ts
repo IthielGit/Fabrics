@@ -1150,6 +1150,9 @@ export const fr = {
     csvEmpty: 'Rien à exporter : dessinez d’abord une pièce ou un mur.',
     submit: 'Exporter',
     working: 'Export en cours…',
+    /** Barre de progression (M24, 24.5) : pourcentage connu (PDF des métrés) ou non. */
+    progress: (percent: number | null) =>
+      percent === null ? 'Export en cours… le fichier se prépare.' : `Export en cours… ${percent} %`,
     failed:
       'L’export a échoué. Essayez une résolution plus basse, puis recommencez.',
     designFallbackName: 'visuel',

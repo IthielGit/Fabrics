@@ -15,6 +15,7 @@ import { takeoffQuantities } from './takeoff'
 import { quantitySummary, unsupportedQuantities, withStatus, type Quantity, type QuantitySummary } from './status'
 import { traceQuantities } from './trace'
 import type { QuantityResult } from './types'
+import { memoizeRecent } from '../../../lib/memoizeRecent'
 
 export interface QuantitySet {
   geometric: Quantity[]
@@ -37,7 +38,20 @@ export interface QuantityInput {
 }
 
 /** Les deux familles de quantités d'un plan. */
-export function computeQuantities(input: QuantityInput): QuantitySet {
+export const computeQuantities = memoizeRecent(
+  (input: QuantityInput) => [
+    input.document.elements,
+    input.document.levels,
+    input.document.pascalQuantities,
+    input.document.plan,
+    input.scene ?? null,
+    input.building,
+    input.only,
+  ],
+  computeQuantitiesOnce,
+)
+
+function computeQuantitiesOnce(input: QuantityInput): QuantitySet {
   const building = input.building ?? computeBuildingMeasurements(input.document)
   const slabs = input.scene ? slabMeasures(input.scene) : []
   // Dalle de niveau : lue dans l'emprise des murs de la scène ; sans scène, pas de dalle de niveau.

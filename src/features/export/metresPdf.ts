@@ -1,6 +1,6 @@
 import { cellText, type MetresCell, type MetresTable } from '../measurements/tables'
 import type { Drawing } from '../building/views/drawing'
-import { createPdf, drawCartouche, drawDrawing, pdfText, truncate, type Pdf, type PlanPdfLabels } from './pdf'
+import { createPdf, drawCartouche, drawDrawing, pdfText, textWidth, truncate, type Pdf, type PlanPdfLabels } from './pdf'
 import { cartoucheArea, PDF_MARGIN_MM, type SheetSize } from './pdfLayout'
 
 type Rgb = [number, number, number]
@@ -18,6 +18,8 @@ const HEADER_LINE = 3
 const TITLE_BLOCK = 7
 const TABLE_GAP = 7
 const CELL_PAD = 1.6
+/** Lignes dessinées entre deux mises à jour de la barre de progression (M24, 24.5). */
+const ROWS_PER_STEP = 250
 const TEXT_PT = 7.5
 const HEADER_PT = 6.5
 const TITLE_PT = 9.5
@@ -119,18 +121,18 @@ function layoutTable(pdf: Pdf, table: MetresTable, available: number): Layout {
     pdf.setFont('helvetica', 'normal')
     pdf.setFontSize(TEXT_PT)
     const cells = table.rows.map((row) => cellText(row[index] ?? ''))
-    let content = Math.max(0, ...cells.map((cell) => pdf.getTextWidth(pdfText(cell))))
+    let content = Math.max(0, ...cells.map((cell) => textWidth(pdf, pdfText(cell))))
     // La ligne de total est en gras : mesurée en gras, pour qu'un total ne soit jamais tronqué.
     const total = cellText(table.total?.[index] ?? '')
     if (total) {
       pdf.setFont('helvetica', 'bold')
-      content = Math.max(content, pdf.getTextWidth(pdfText(total)))
+      content = Math.max(content, textWidth(pdf, pdfText(total)))
     }
     contentWidths.push(content)
     pdf.setFont('helvetica', 'bold')
     pdf.setFontSize(HEADER_PT)
     // Le plus long mot de l'intitulé : l'en-tête peut passer à la ligne, pas un mot.
-    const longestWord = Math.max(...column.header.split(/\s+/).map((word) => pdf.getTextWidth(pdfText(word))))
+    const longestWord = Math.max(...column.header.split(/\s+/).map((word) => textWidth(pdf, pdfText(word))))
     let width = Math.max(longestWord, content) + CELL_PAD * 2
     // On élargit jusqu'à ce que l'intitulé tienne sur 3 lignes au plus (dans la limite de 30 mm).
     while (
@@ -193,7 +195,15 @@ export async function buildMetresPdf(
   labels: MetresPdfLabels,
   /** Vignettes du plan (vectorielles), sous l'en-tête de la première page ; une rangée de plus si la place manque. */
   plans: readonly PlanThumbnail[] = [],
+  /**
+   * Avancement (0 à 1), pour la barre de progression de l'export (M24, 24.5). Fourni, le calcul rend
+   * la main au navigateur toutes les `ROWS_PER_STEP` lignes : la barre avance et l'écran ne se fige
+   * pas. Le fichier produit est le même.
+   */
+  onProgress?: (fraction: number) => void,
 ): Promise<Blob> {
+  const totalRows = tables.reduce((sum, table) => sum + table.rows.length, 0) || 1
+  let doneRows = 0
   const pdf = await createPdf(sheet)
   pdf.setProperties({
     title: `${labels.title} — ${labels.cartouche.projectName}`,
@@ -239,7 +249,7 @@ export async function buildMetresPdf(
       plans.map(({ drawing, caption }) => ({
         width: drawing.width,
         height: drawing.height,
-        captionWidth: Math.min(CAPTION_MAX_WIDTH, pdf.getTextWidth(pdfText(caption))),
+        captionWidth: Math.min(CAPTION_MAX_WIDTH, textWidth(pdf, pdfText(caption))),
       })),
       width,
     )
@@ -339,6 +349,12 @@ export async function buildMetresPdf(
       pdf.setLineWidth(0.12)
       pdf.line(left, y, right, y)
       rowIndex++
+      doneRows++
+      if (onProgress && doneRows % ROWS_PER_STEP === 0) {
+        // La dernière étape (assemblage du fichier) compte pour le dernier dixième.
+        onProgress((doneRows / totalRows) * 0.9)
+        await new Promise((resolve) => setTimeout(resolve, 0))
+      }
     }
 
     if (table.total) {
@@ -371,5 +387,7 @@ export async function buildMetresPdf(
       scaleBarUnit: '',
     })
   }
-  return pdf.output('blob')
+  const blob = pdf.output('blob')
+  onProgress?.(1)
+  return blob
 }

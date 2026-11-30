@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useDeferredValue, useEffect, useMemo, useState } from 'react'
 import { EXAMPLE_SETTINGS, type EstimateSettings } from '../../features/pricing/estimate'
 import {
   fingerprintSource,
@@ -64,8 +64,9 @@ export function useProjectEstimate() {
     [a1Bp, a2Bp, a3Bp, vatRateBp],
   )
   const overrides = useMemo(() => record?.overrides ?? [], [record])
-  const document = project?.document
-  const scene = project?.scene
+  // Plan différé (M24, 24.5) : le DQE se recalcule juste après une modification, sans bloquer la saisie.
+  const document = useDeferredValue(project?.document)
+  const scene = useDeferredValue(project?.scene)
   const { rules, workItems } = pricing
 
   // Recalculé à chaque modification du plan, des prix, des règles ou des réglages.

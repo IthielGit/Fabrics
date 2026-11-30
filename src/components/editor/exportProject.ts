@@ -45,6 +45,8 @@ export interface ExportOptions {
   metres: Pick<MetresExportOptions, 'format' | 'version' | 'scope' | 'includeFurniture'>
   /** Export DXF : niveau affiché ou tous les niveaux (un fichier par niveau, dans un zip). */
   dxfScope: DxfScope
+  /** Avancement (0 à 1) des exports qui le donnent (PDF des métrés), pour la barre de progression. */
+  onProgress?: (fraction: number) => void
 }
 
 /**
@@ -118,6 +120,7 @@ export async function exportProject(project: Project, options: ExportOptions): P
       fileName: options.fileName,
       sheet: options.sheet,
       orientation: options.orientation,
+      onProgress: options.onProgress,
     })
     return
   }

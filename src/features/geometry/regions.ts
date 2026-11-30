@@ -9,6 +9,7 @@ import {
   traceCycles,
 } from './planarGraph'
 import { wallFaceSegments, type Segment, type WallGeometry } from './walls'
+import { createBoxGrid } from './boxGrid'
 
 /** Cherche la zone entièrement fermée par les murs autour d'un point (voir `createRegionFinder`). */
 export interface RegionFinder {
@@ -91,10 +92,22 @@ export function createRegionFinder(walls: readonly WallGeometry[]): RegionFinder
     cycles.push({ polygon, area: traced.signedArea, minX, minY, maxX, maxY })
   }
 
+  // Boîte de chaque corps de mur élargie de sa demi-épaisseur : seuls les murs proches d'un point
+  // sont mesurés (M24, 24.5).
+  const bodyGrid = createBoxGrid(
+    bodies.map(({ segment, half }) => ({
+      minX: Math.min(segment.a.x, segment.b.x) - half,
+      minY: Math.min(segment.a.y, segment.b.y) - half,
+      maxX: Math.max(segment.a.x, segment.b.x) + half,
+      maxY: Math.max(segment.a.y, segment.b.y) + half,
+    })),
+  )
+
   return {
     find(point: Point): Point[] | null {
       // Dans l'épaisseur d'un mur : pas une zone.
-      for (const { segment, half } of bodies) {
+      for (const index of bodyGrid.query({ minX: point.x, minY: point.y, maxX: point.x, maxY: point.y })) {
+        const { segment, half } = bodies[index]
         if (distanceToSegment(point, segment) < half - ON_SEGMENT_TOLERANCE) return null
       }
       // Le plus petit cycle qui contient le point est la zone la plus proche.
