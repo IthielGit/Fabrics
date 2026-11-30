@@ -19,7 +19,9 @@
     "check:sql": "node scripts/check-sql.mjs",
     "preview": "vite preview",
     "check:security": "node --env-file=.env.local scripts/check-security.mjs",
-    "migrate:plans": "vite build --ssr scripts/migrate-plans-m18.ts --outDir scripts/.build --emptyOutDir --logLevel warn && node --env-file=.env.local scripts/.build/migrate-plans-m18.js"
+    "migrate:plans": "vite build --ssr scripts/migrate-plans-m18.ts --outDir scripts/.build --emptyOutDir --logLevel warn && node --env-file=.env.local scripts/.build/migrate-plans-m18.js",
+    "check:visual": "node scripts/visual-3d.mjs",
+    "check:perf": "vitest run --config vitest.perf.config.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

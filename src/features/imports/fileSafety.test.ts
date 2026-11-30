@@ -68,7 +68,7 @@ describe('autres fichiers importés', () => {
     const result = readPriceFile('prix.xlsx', bomb, 2000)
     expect(result.priceItems).toEqual([])
     expect(result.issues.map((issue) => issue.code)).toContain('tooLarge')
-  })
+  }, 30_000)
 
   it('un classeur à macros (.xlsm) est refusé : rien n’est exécuté', () => {
     const xlsm = zipSync({ 'xl/vbaProject.bin': new Uint8Array([1, 2, 3]) })

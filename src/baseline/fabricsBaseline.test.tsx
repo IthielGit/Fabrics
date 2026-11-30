@@ -16,7 +16,10 @@ import { planOverlay } from '../features/dimensioning/planOverlay'
 import type { DimensioningMode } from '../features/dimensioning/types'
 import { createExamplePlanProject, createLargeHouseProject } from '../features/documents/createProject'
 import { buildFabricsIfc } from '../features/ifc/exportIfc'
+import { buildMetresPdf } from '../features/export/metresPdf'
 import { buildMetresXlsx } from '../features/export/metresXlsx'
+import { sheetSize } from '../features/export/pdfLayout'
+import { pdfContentStreams } from '../features/export/pdfText'
 import { clientMetaLabels } from '../features/measurements/clientView'
 import { measurementsToCsv, measurementsToFlatCsv, type CsvLabels } from '../features/measurements/csv'
 import type { MetresVersion } from '../features/measurements/tables'
@@ -163,7 +166,61 @@ describe.each(FIXTURES)('baseline $key ($route)', ({ key, create }) => {
     await expect(`${ifc}\n`).toMatchFileSnapshot(file('export.ifc'))
   })
 
+  // M24, 24.4 : référence étendue au PDF des métrés (contenu dessiné de chaque page : textes, positions, traits).
+  it('PDF des métrés Exécution', async () => {
+    const { building, furniture, quantities } = prepareMetres(project, { scope: 'building', includeFurniture: true, activeLevelId: null })
+    const tables = metresTables(building, furniture, 'execution', 'building', quantities)
+    const blob = await buildMetresPdf(tables, sheetSize('a4', 'landscape'), {
+      title: fr.measurements.pdf.title,
+      units: `${fr.measurements.csv.meta?.units ?? ''} : ${fr.measurements.csv.meta?.unitsValue ?? ''}`,
+      note: fr.measurements.csv.meta?.noteValue ?? '',
+      continued: fr.measurements.pdf.continued,
+      cartouche: {
+        projectName: project.name,
+        subtitle: fr.measurements.pdf.title,
+        dateLabel: fr.measurements.pdf.dateLabel,
+        date: DATE_TEXT,
+        sheetLabel: fr.measurements.pdf.sheetLabel,
+        sheet: 'A4',
+        pageLabel: fr.measurements.pdf.pageLabel,
+      },
+    })
+    const bytes = new Uint8Array(await blob.arrayBuffer())
+    const pages = pdfContentStreams(bytes).filter((stream) => /\bT[jJ]\b/.test(stream))
+    expect(pages.length, `flux : ${pdfContentStreams(bytes).length}, octets : ${bytes.length}`).toBeGreaterThan(0)
+    await expect(pages.map((page, i) => `=== page ${i + 1}\n${page}\n`).join('')).toMatchFileSnapshot(file('metres-execution.pdf.txt'))
+  })
+
   it.each<DimensioningMode>(['none', 'client', 'execution'])('planche SVG, cotation %s', async (mode) => {
     await expect(sheetSvg(project, mode)).toMatchFileSnapshot(file(`sheet-${mode}.svg`))
+  })
+})
+
+// M24, 24.4 : le filet tient. Une modification qui change un métré fait échouer la comparaison à la
+// référence ; une modification sans effet sur les métrés (couleur) la laisse passer.
+describe('filet anti-régression (M24, 24.4)', () => {
+  it('un mur allongé de 100 mm change la référence ; une couleur de pièce non', async () => {
+    const { readFile } = await import('node:fs/promises')
+    const reference = await readFile(new URL(`${DIR}/example/measurements.json`, import.meta.url), 'utf8')
+    const measure = (edit: (project: Project) => Project) => {
+      resetIds()
+      const project = edit(createExamplePlanProject(NOW))
+      return json(prepareMetres(project, { scope: 'building', includeFurniture: true, activeLevelId: null }).building)
+    }
+    expect(measure((p) => p)).toBe(reference)
+    const recolored = measure((p) => ({ ...p, document: { ...p.document, elements: p.document.elements.map((el) => (el.type === 'room' ? { ...el, fill: '#123456' } : el)) } }))
+    expect(recolored).toBe(reference)
+    const longer = measure((p) => {
+      let done = false
+      const elements = p.document.elements.map((el) => {
+        if (done || el.type !== 'wall') return el
+        done = true
+        const points = [...el.points]
+        points[points.length - 2] += 100
+        return { ...el, points }
+      })
+      return { ...p, document: { ...p.document, elements } }
+    })
+    expect(longer).not.toBe(reference)
   })
 })

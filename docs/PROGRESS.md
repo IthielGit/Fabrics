@@ -53,6 +53,15 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-11-30 — M24 · 24.4 Plans d'essai et filet anti-régression : fait
+
+- **Petit immeuble IMM-01** (`fixtures/IMM-01/spec.json`) : R+3, deux appartements par niveau séparés par un mur mitoyen ; calcul à la main (pièces 54,72 m², murs, ouvertures 10,78 m² par niveau, volumes, dalles découpées par les murs du dessous : 448,32 m² et 89,664 m³ au total). `building01.test.ts` : **toutes les valeurs retrouvées** par la scène Pascal. À relire par l'utilisateur, puis par le métreur (dossier de 24.6).
+- **Générateur de plans reproductible** (`src/features/testing/planGenerator.ts`) : même graine = même plan ; 1 000, 5 000, 10 000 éléments (niveaux de 2 500 éléments au plus), sans aucun avertissement.
+- **Tests par propriétés** (graines fixes, sans bibliothèque) : réordonner les éléments ou déplacer tout le plan ne change aucun total (métrés et quantitatif) ; surface des pièces = calcul indépendant.
+- **Épreuves** (`testing/epreuves.test.ts`) : HOUSE-01, HOUSE-02, villa ROOMIT, IMM-01 et un plan de 1 000 éléments traversent toute la chaîne (métrés, Contrôles sans point « à corriger », sauvegarde puis restauration aux mêmes métrés, IFC exporté accepté par le contrôle d'import) ; les IFC d'exemple de Pascal passent le contrôle avant lecture. Modèles abîmés : EDGE-01 (déjà couvert) et fichiers piégés de 24.2.
+- **Référence étendue au PDF** : contenu dessiné de chaque page du PDF des métrés Exécution (`baseline/fabrics/*/metres-execution.pdf.txt`, `export/pdfText.ts`). **Preuve du filet** : un mur allongé de 100 mm change la référence, une couleur de pièce non.
+- **3D** : `npm run check:visual` (`scripts/visual-3d.mjs`, hors `check:all`) ouvre la maison d'exemple dans Chromium en mode local, cadre la vue (`Z` `F`), capture et compare à `baseline/visual/example-3d.png` (tolérance : 3 % de pixels au-delà de 40 niveaux d'écart sur un canal). Deux captures successives : **0,00 %** d'écart. Sans cadrage fixe, la caméra variait (5,6 %) : corrigé. Les meubles apparaissent en contours rouges dans Chromium sans écran (modèles 3D non chargés) : la référence est prise ainsi.
+
 ### 2026-11-28 — M24 · 24.3 Ne rien perdre : fait (script SQL à lancer, essai à la fin du jalon)
 
 - **Sauvegarde `.fabrics`** (`src/features/backup/backup.ts`, D24-3) : archive ZIP (projet ou scène, images, devis et versions figées), version de format, empreinte SHA-256 de chaque fichier. Bouton **« Télécharger une sauvegarde »** dans la fenêtre Exporter ; prix et montants seulement pour un admin de l’espace (sinon quantités et postes sans prix). **« Restaurer une sauvegarde »** sur l’accueil : contrôle avant toute création (taille 100 Mo, format, version, empreintes, identifiants en double), puis toujours une copie « … (restauré le JJ/MM/AAAA) » ; réglages et corrections du devis repris dans l’espace ouvert si la personne en est admin (les versions figées restent dans le fichier).

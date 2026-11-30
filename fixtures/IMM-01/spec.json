@@ -1,0 +1,73 @@
+{
+  "id": "IMM-01",
+  "status": "Calcul à la main rédigé par Claude le 2026-11-28 (M24, 24.4). À relire par l'utilisateur, puis par le métreur du dossier de revue (24.6).",
+  "units": { "length": "mm", "area": "m² (2 décimales)", "volume": "m³ (3 décimales)" },
+  "role": "Petit immeuble R+3 : quatre niveaux identiques de deux appartements, séparés par un mur mitoyen. Épreuve de M24 (plusieurs niveaux, mêmes valeurs à chaque niveau, totaux du bâtiment = 4 × un niveau).",
+  "conventions": {
+    "axis": "coordonnées en mm, axe y vers le nord (comme HOUSE-01)",
+    "rooms": "pièces tracées sur les faces intérieures des murs",
+    "slabs": "même règle que HOUSE-02 : dessus de la dalle = altitude du niveau ; la dalle d'un étage est découpée par l'emprise des murs du niveau du dessous ; la dalle du rez-de-chaussée est entière"
+  },
+  "levels": [
+    { "name": "Rez-de-chaussée", "elevation": 0, "height": 3000, "slabThickness": 200 },
+    { "name": "R+1", "elevation": 3000, "height": 3000, "slabThickness": 200 },
+    { "name": "R+2", "elevation": 6000, "height": 3000, "slabThickness": 200 },
+    { "name": "R+3", "elevation": 9000, "height": 3000, "slabThickness": 200 }
+  ],
+  "walls": [
+    { "ref": "ENV", "role": "enveloppe, mur fermé", "thickness": 200, "height": 3000, "axis": [100, 100, 11900, 100, 11900, 9900, 100, 9900, 100, 100] },
+    { "ref": "MIT", "role": "mur mitoyen nord-sud entre les deux appartements", "thickness": 200, "height": 3000, "axis": [6000, 200, 6000, 9800] }
+  ],
+  "openings": [
+    { "ref": "PA", "kind": "door", "wall": "ENV", "side": "sud", "centerX": 3000, "width": 1000, "height": 2150, "sillHeight": 0 },
+    { "ref": "PB", "kind": "door", "wall": "ENV", "side": "sud", "centerX": 9000, "width": 1000, "height": 2150, "sillHeight": 0 },
+    { "ref": "FA1", "kind": "window", "wall": "ENV", "side": "nord", "centerX": 3000, "width": 1200, "height": 1350, "sillHeight": 900 },
+    { "ref": "FB1", "kind": "window", "wall": "ENV", "side": "nord", "centerX": 9000, "width": 1200, "height": 1350, "sillHeight": 900 },
+    { "ref": "FA2", "kind": "window", "wall": "ENV", "side": "ouest", "centerY": 5000, "width": 1200, "height": 1350, "sillHeight": 900 },
+    { "ref": "FB2", "kind": "window", "wall": "ENV", "side": "est", "centerY": 5000, "width": 1200, "height": 1350, "sillHeight": 900 }
+  ],
+  "rooms": [
+    { "name": "Appartement A", "polygon": [200, 200, 5900, 200, 5900, 9800, 200, 9800] },
+    { "name": "Appartement B", "polygon": [6100, 200, 11800, 200, 11800, 9800, 6100, 9800] }
+  ],
+  "expected": {
+    "perLevel": {
+      "rooms": [
+        { "name": "Appartement A", "dims": "5700 × 9600", "area_m2": 54.72, "perimeter_mm": 30600 },
+        { "name": "Appartement B", "dims": "5700 × 9600", "area_m2": 54.72, "perimeter_mm": 30600 }
+      ],
+      "roomsTotal_m2": 109.44,
+      "roomsTotalCheck": "intérieur 11600 × 9600 = 111,36 m² − mitoyen 9600 × 200 = 1,92 m² → 109,44 m²",
+      "walls": {
+        "ENV": {
+          "axisLength_mm": 43200,
+          "axisLengthCheck": "2 × (11800 + 9800) = 43200",
+          "grossArea_m2": 129.6,
+          "openingsArea_m2": 10.78,
+          "openingsCheck": "2 portes × 1,00 × 2,15 = 4,30 + 4 fenêtres × 1,20 × 1,35 = 6,48 → 10,78 m²",
+          "netArea_m2": 118.82,
+          "volumeGross_m3": 25.92,
+          "volumeGrossCheck": "(12000 × 10000 − 11600 × 9600) × 3000 = 8,64 m² × 3 m = 25,92 m³",
+          "volumeNet_m3": 23.764,
+          "volumeNetCheck": "25,92 − 10,78 × 0,2 = 23,764 m³"
+        },
+        "MIT": { "axisLength_mm": 9600, "grossArea_m2": 28.8, "volume_m3": 5.76, "volumeCheck": "9600 × 200 × 3000 = 5,76 m³" }
+      },
+      "openings": { "doors": 2, "windows": 4, "total_m2": 10.78 }
+    },
+    "building": {
+      "levels": 4,
+      "roomsTotal_m2": 437.76,
+      "wallsAxisLength_mm": 211200,
+      "wallsAxisLengthCheck": "4 × (43200 + 9600)",
+      "openingsTotal_m2": 43.12,
+      "envVolumeNet_m3": 95.056,
+      "mitVolume_m3": 23.04
+    },
+    "slabs": {
+      "groundFloor": { "area_m2": 120.0, "volume_m3": 24.0 },
+      "upperFloor": { "area_m2": 109.44, "volume_m3": 21.888, "check": "120 − emprise des murs du dessous (ENV 8,64 + MIT 1,92 = 10,56) = 109,44 m² ; × 0,2 = 21,888 m³" },
+      "total": { "area_m2": 448.32, "volume_m3": 89.664, "check": "120 + 3 × 109,44 ; 24 + 3 × 21,888" }
+    }
+  }
+}

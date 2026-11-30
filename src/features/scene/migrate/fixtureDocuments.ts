@@ -81,3 +81,10 @@ export function house02(): FabricsDocument {
   for (const sec of s.sections) elements.push({ ...BASE, id: `section-${sec.label}`, type: 'section', name: sec.label, points: sec.points, label: sec.label, lookLeft: false })
   return planDocument(levels, elements)
 }
+
+/** Petit immeuble R+3 (M24, 24.4) : quatre niveaux identiques de deux appartements. */
+export function building01(): FabricsDocument {
+  const s = spec('IMM-01')
+  const levels: Level[] = s.levels.map((l: Omit<Level, 'id'>, i: number) => ({ id: `L${i}`, ...l }))
+  return planDocument(levels, levels.flatMap((level, i) => houseElements(s, level.id, i === 0 ? '' : `n${i}-`)))
+}
