@@ -17,6 +17,8 @@ Les gates restent **ouverts** tant que cette revue n'est pas faite. Cela ne bloq
    - `metres-execution.xlsx` : le même tableau, dans un classeur ;
    - `HOUSE-01.ifc`, `IMM-01.ifc` : à ouvrir dans une visionneuse IFC gratuite (BIMcollab Zoom, ou une
      visionneuse en ligne).
+   - `tmp/review-M24/essai-5000-elements.fabrics` : un grand plan généré (5 000 éléments), à restaurer
+     depuis l'accueil (« Restaurer une sauvegarde ») pour l'essai de fluidité et de la barre de progression.
 2. **DQE** (prix jamais inventés) : dans l'application, ouvrir l'exemple concerné, onglet **DQE**, avec
    **votre** bibliothèque de prix. Pour avoir les plans du dossier dans l'application, importer l'IFC du
    dossier (Accueil → Importer un IFC). Exporter le DQE en PDF et en XLSX, et le joindre au dossier.

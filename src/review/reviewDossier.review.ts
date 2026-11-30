@@ -11,6 +11,7 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { describe, it } from 'vitest'
+import { buildBackup } from '../features/backup/backup'
 import { metresTables, prepareMetres } from '../components/editor/exportMetres'
 import { buildBuildingModel } from '../features/building/model'
 import { levelAreaTable, withAreaTable } from '../features/building/views/areaTable'
@@ -24,10 +25,12 @@ import { buildFabricsIfc } from '../features/ifc/exportIfc'
 import { clientMetaLabels } from '../features/measurements/clientView'
 import type { MetresVersion } from '../features/measurements/tables'
 import { building01, house01 } from '../features/scene/migrate/fixtureDocuments'
+import { planToScene } from '../features/scene/sceneBinding'
 import { fabricsToScene } from '../features/scene/migrate/fromFabrics'
 import { settleScene } from '../features/scene/settle'
 import { pascalLevelSymbols } from '../features/scene/view/levelPlanSymbols'
 import { sceneToFabricsView } from '../features/scene/view/toFabricsView'
+import { generatePlan } from '../features/testing/planGenerator'
 import { EXECUTION_LABELS } from '../i18n/dimensioningLabels'
 import { fr } from '../i18n/fr'
 import type { FabricsDocument, Project } from '../types/document'
@@ -135,3 +138,12 @@ describe.each(PROJECTS)('dossier de revue $key', ({ key, name, document }) => {
     await save(`${dir}/${key}.ifc`, ifc)
   }, 300_000)
 })
+
+// Essai de fin de jalon (M24) : un grand plan généré, à restaurer depuis l'accueil (« Restaurer une
+// sauvegarde ») pour vérifier dans le navigateur que tout reste fluide et que l'export montre sa progression.
+it('plan d’essai de 5 000 éléments en sauvegarde .fabrics', async () => {
+  const scene = planToScene(generatePlan({ seed: 24, elements: 5000 }))
+  const project: Project = { id: 'essai-5000', name: 'Essai 5 000 éléments', kind: 'plan', document: sceneToFabricsView(scene), scene, createdAt: NOW.toISOString(), updatedAt: NOW.toISOString() }
+  mkdirSync(OUT, { recursive: true })
+  await save(`${OUT}/essai-5000-elements.fabrics`, await buildBackup({ project, estimate: null, assets: {} }, NOW))
+}, 300_000)
