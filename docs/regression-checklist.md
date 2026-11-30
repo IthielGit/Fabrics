@@ -438,3 +438,19 @@ Cochée le 2026-11-27 : l'utilisateur confirme que chaque effet fonctionne comme
 | Exports XLSX / PDF : mêmes totaux qu'à l'écran, aucun total tronqué ; classeur des métrés inchangé | Auto : `estimateTables.test.ts`, `gateG6.test.ts`, baseline `metres-*.xlsx.txt` ; Nav. (DQE → Excel / PDF) |
 | Accès : admin / membre / personne hors de l'espace (RLS) | Auto : `npm run check:sql` (PGlite, 55 contrôles, dans `check:all`) ; Manuel : essai à deux comptes |
 
+
+### M24 — Contrôles qualité, performance et sécurité (gate G7)
+| Critère | Vérification |
+|---|---|
+| Onglet « Contrôles » : trois groupes, « Voir sur le plan », « Corriger », EDGE-01, identifiants en double, points du DQE | Auto : `features/measurements/controls.test.ts` ; Nav. (éditeur → onglet Contrôles, pastille du plan) |
+| Fichiers importés contrôlés avant lecture (IFC, DXF, classeur, sauvegarde) ; exports échappés (CSV, SVG, DXF, IFC) | Auto : `features/imports/fileSafety.test.ts` ; Nav. (Accueil → Importer un IFC avec un fichier piégé) |
+| Sauvegarde `.fabrics` et restauration en copie : mêmes métrés, même DQE, prix seulement pour un admin | Auto : `features/backup/backup.test.ts`, `components/editor/backupActions.test.ts` ; Nav. (Exporter → Télécharger une sauvegarde ; Accueil → Restaurer) |
+| Enregistrement refusé : copie de secours, Réessayer, bandeau de reprise | Auto : `persistence/autosave.test.ts`, `persistence/rescue.test.ts` ; Nav. |
+| Journal d'audit (RLS, 1 an) | Auto : `npm run check:sql` (dans `check:all`) ; Nav. (onglet Journal du projet et de la bibliothèque) |
+| IMM-01 calculé à la main ; plans générés ; épreuves sur toute la chaîne | Auto : `scene/migrate/building01.test.ts`, `testing/planGenerator.test.ts`, `testing/epreuves.test.ts` |
+| PDF des métrés figé page par page ; le filet attrape un mur allongé de 100 mm | Auto : baseline `metres-execution.pdf.txt`, `fabricsBaseline.test.tsx` |
+| Vue 3D de la maison d'exemple | Manuel : `npm run check:visual` (référence `baseline/visual/example-3d.png`, tolérance 3 %) |
+| Croissance du temps de calcul (500 → 1 000 éléments ≤ × 3,5) | Auto : `check:all` (`PERF_QUICK=1 npm run check:perf`) |
+| Seuils D24-1 sur 1 000 / 5 000 / 10 000 éléments | Manuel, PC branché : `npm run check:perf` (rapport `tmp/perf/perf.md`) |
+| Barre de progression des exports, métrés et DQE sans bloquer la saisie | Auto : `features/export/metresPdf.test.ts` ; Nav. (Exporter → métrés PDF d'un grand plan) |
+| Dossier de revue G3 / G4 / G7 | Manuel : `npm run review:dossier` (fichiers dans `tmp/review-M24/`), grille `docs/phases/M24-review.md` |

@@ -1495,7 +1495,7 @@ rappelle s'il tourne sur un autre modèle).
 | 24.3 Ne rien perdre — **fait le 2026-11-28** | Sauvegarde `.fabrics`, restauration, journal d'audit, export de la bibliothèque | `/model opus` |
 | 24.4 Plans d'essai et anti-régression — **fait le 2026-11-30** | Référence étendue (PDF, 3D), générateur 1K / 5K / 10K éléments, petit immeuble | `/model sonnet` |
 | 24.5 Performance — **fait le 2026-11-30** (PDF au-delà de 5 000 éléments : écart montré, décision au test de fin de jalon) | Mesures contre les seuils D24-1, optimisations ciblées, barre de progression | `/model opus` |
-| 24.6 Revue et gate G7 | Dossier unique (G3, G4, G7), rapport, `capabilities.md`, `regression-checklist.md` | `/model sonnet` |
+| 24.6 Revue et gate G7 — **fait le 2026-11-30** sauf l'essai de l'utilisateur et la revue humaine (`docs/phases/M24-report.md`, `M24-review.md`) | Dossier unique (G3, G4, G7), rapport, `capabilities.md`, `regression-checklist.md` | `/model sonnet` |
 
 - [x] Panneau unique de contrôles qualité (prolonge la pastille « points à vérifier ») : géométrie,
       propriétés manquantes, unités incompatibles, postes sans prix — fait le 2026-11-28 (onglet « Contrôles »)

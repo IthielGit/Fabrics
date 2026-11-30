@@ -48,10 +48,16 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 | M21 Quantitatif automatique et traçabilité (G4) | sous-lots faits, essai OK ; revue d'un métreur à faire (gate G4 ouvert) | |
 | M22 Échanges IFC (G5) | terminé, gate G5 validé | 2026-11-24 |
 | M23 Bibliothèque de prix et DQE (G6) | terminé, gate G6 validé le 2026-11-27 | |
-| M24 Contrôles qualité, performance et sécurité (G7) | en cours (24.1 à 24.5 faits ; reste la revue 24.6) | |
+| M24 Contrôles qualité, performance et sécurité (G7) | 24.1 à 24.6 faits ; essai de l'utilisateur et revue humaine à faire (G7 ouvert) | |
 | M25 Assistant IA (G8) | à faire | |
 
 ## Journal
+
+### 2026-11-30 — M24 · 24.6 Dossier de revue et rapport : fait (G7 ouvert : essai de l'utilisateur, décision sur deux seuils, revue humaine)
+
+- **Dossier de revue unique G3 / G4 / G7** (D24-6) : `npm run review:dossier` (`src/review/reviewDossier.review.ts`, hors de `npm test`) écrit dans `tmp/review-M24/` la planche de chaque niveau de HOUSE-01 et IMM-01 (PDF vectoriel à 1:50 sur A2, cotation Exécution, tableau des surfaces), les métrés Client et Exécution en PDF, le classeur XLSX et l'IFC. Mêmes fonctions que l'application. Le DQE s'exporte depuis l'application avec la bibliothèque de l'utilisateur (aucun prix inventé). Grille à cocher et limites connues : `docs/phases/M24-review.md`.
+- Relu par Claude : planche R+1 d'IMM-01 juste (54,72 m² par appartement, cotes 12000 × 10000), métrés Exécution justes (437,76 m² au total). Point à regarder par le relecteur : sur les planches, les traits de la cote « 1000 » des portes passent sur le repère « PP: 1000 x 2150 » (ligne A4 de la grille).
+- **Rapport** `docs/phases/M24-report.md` : critères du gate G7 et leurs preuves, mesures de performance et écarts, inventaire des entrées et sorties (24.2), limites connues. `docs/regression-checklist.md` : section M24. `docs/capabilities.md` : à jour.
 
 ### 2026-11-30 — M24 · 24.5 Performance : fait (deux écarts montrés, décision au test de fin de jalon)
 
