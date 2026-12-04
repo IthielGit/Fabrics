@@ -5,6 +5,14 @@ import type { MessageDescriptor, PascalI18n } from '@pascal-app/core'
  * The core keeps its English `label` (MCP, tests); the UI shows these translated names.
  */
 const WALL_PRESET_LABELS: Record<string, MessageDescriptor> = {
+  'fabrics-brick-200-rendered': /* i18n */ {
+    id: 'editor.wallPreset.fabricsBrick200Rendered',
+    message: 'Brick 200 mm — render both faces',
+  },
+  'fabrics-cmu-200-rendered': /* i18n */ {
+    id: 'editor.wallPreset.fabricsCmu200Rendered',
+    message: 'Concrete block 200 mm — render both faces',
+  },
   'exterior-2x4-siding': /* i18n */ {
     id: 'editor.wallPreset.exterior2x4Siding',
     message: 'Exterior 2x4 — lap siding',

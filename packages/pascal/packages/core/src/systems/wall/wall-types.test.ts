@@ -63,6 +63,8 @@ describe('wall type placement, read from the stack', () => {
       isExteriorWallAssembly(preset.assembly),
     ).map((preset) => preset.id)
     expect(exterior).toEqual([
+      'fabrics-brick-200-rendered',
+      'fabrics-cmu-200-rendered',
       'exterior-2x4-siding',
       'exterior-2x6-siding',
       'exterior-2x6-stucco',

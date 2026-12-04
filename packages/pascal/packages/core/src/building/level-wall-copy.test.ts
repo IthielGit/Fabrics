@@ -160,7 +160,7 @@ test('foundation walls copied up from a basement are plain walls, walls copied d
     )
   const foundation = foundationWallConstruction(Object.values(FOUNDATION_CONSTRUCTIONS)[0]!)
   for (const wall of walls(basement.id, foundation)) nodes[wall.id] = wall
-  const siding = wallAssemblyPatch(structuredClone(WALL_ASSEMBLY_PRESETS[0]!.assembly))
+  const siding = wallAssemblyPatch(structuredClone(WALL_ASSEMBLY_PRESETS.find((p) => p.id === 'exterior-2x4-siding')!.assembly))
   const up = buildExteriorWallCopy({ nodes, fromLevelId: basement.id, toLevelId: main.id })
   expect(up).toHaveLength(4)
   for (const { node } of up) {

@@ -17,7 +17,7 @@ import {
 import { useViewer } from '@pascal-app/viewer'
 import { createWallOnCurrentLevel } from '../components/tools/wall/wall-drafting'
 import type { WallPlanPoint } from '../components/tools/wall/wall-snap-geometry'
-import useEditor from '../store/use-editor'
+import useEditor, { fabricsDefaultWallToolDefaults } from '../store/use-editor'
 import { selectWallDrawVariant } from './wall-draw-variant'
 import {
   endWallPullRun,
@@ -156,7 +156,8 @@ describe('pulling the next wall from a wall end', () => {
     expect(useWallPullRun.getState().run).toBeNull()
     expect(useEditor.getState().mode).toBe('select')
     expect(useEditor.getState().getContinuation('wall')).toBe('room')
-    expect(useEditor.getState().toolDefaults.wall).toBeUndefined()
+    // Fabrics: back to the default brick wall, not to no defaults at all.
+    expect(useEditor.getState().toolDefaults.wall).toEqual(fabricsDefaultWallToolDefaults())
   })
 
   test('the type patch keeps a plain wall plain and a storey-high wall on the storey', () => {

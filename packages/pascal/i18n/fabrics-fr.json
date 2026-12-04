@@ -660,5 +660,7 @@
   "editor.wallPreset.interior2x4Drywall": "Cloison ossature bois 89 mm — plaque de plâtre deux faces",
   "editor.wallPreset.interior2x6Plumbing": "Cloison technique ossature bois 140 mm — passage des réseaux",
   "editor.wallPreset.exteriorCmuStucco": "Mur extérieur en parpaing 194 mm — enduit",
-  "editor.wallPreset.cmu8FurredDrywall": "Mur en parpaing 194 mm — doublage plaque de plâtre"
+  "editor.wallPreset.cmu8FurredDrywall": "Mur en parpaing 194 mm — doublage plaque de plâtre",
+  "editor.wallPreset.fabricsBrick200Rendered": "Mur en briques 200 mm — enduit 10 mm deux faces (220 mm)",
+  "editor.wallPreset.fabricsCmu200Rendered": "Mur en parpaings 200 mm — enduit 10 mm deux faces (220 mm)"
 }

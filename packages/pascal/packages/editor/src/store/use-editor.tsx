@@ -10,6 +10,8 @@ import {
   type ChimneyMaterialRole,
   DEFAULT_BRUSH_SETTINGS,
   type DormerSurfaceMaterialRole,
+  FABRICS_DEFAULT_WALL_PRESET_ID,
+  getWallAssemblyPreset,
   isMoveLocked,
   type LevelNode,
   nodeRegistry,
@@ -18,6 +20,7 @@ import {
   type StairSurfaceMaterialRole,
   type TerrainVerb,
   useScene,
+  wallAssemblyPatch,
   type WallSurfaceSide,
 } from '@pascal-app/core'
 import { useViewer } from '@pascal-app/viewer'
@@ -263,6 +266,16 @@ export type ToolMode =
  * is the real type gate, so unknown keys are simply ignored.
  */
 export type ToolDefaults = Record<string, unknown>
+
+/**
+ * Fabrics (2026-12-04): what the wall tool draws when no preset is picked —
+ * brick 200 mm rendered 10 mm on each face (220 mm), instead of a bare 100 mm
+ * wall with no assembly. Leaving the wall tool returns to it.
+ */
+export function fabricsDefaultWallToolDefaults(): ToolDefaults {
+  const preset = getWallAssemblyPreset(FABRICS_DEFAULT_WALL_PRESET_ID)
+  return preset ? wallAssemblyPatch(structuredClone(preset.assembly)) : {}
+}
 
 export type MaterialTargetRole =
   | WallSurfaceSide
@@ -1219,11 +1232,13 @@ const useEditor = create<EditorState>()(
         }
         get().armToolMode(materializeToolMode(get().mode, null, get().phase))
       },
-      toolDefaults: {},
+      toolDefaults: { wall: fabricsDefaultWallToolDefaults() },
       setToolDefaults: (tool, defaults) =>
         set((state) => {
           const next = { ...state.toolDefaults }
-          if (defaults === null) {
+          if (defaults === null && tool === 'wall') {
+            next.wall = fabricsDefaultWallToolDefaults()
+          } else if (defaults === null) {
             delete next[tool]
           } else {
             next[tool] = defaults

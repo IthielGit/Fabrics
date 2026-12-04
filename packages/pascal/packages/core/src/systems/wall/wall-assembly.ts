@@ -626,12 +626,58 @@ export type WallAssemblyPreset = Omit<LegacyWallAssemblyPreset, 'assembly'> & {
   assembly: Assembly
 }
 
-/** WS5's cited presets, as F2 stacks (`wallAssemblyFromLegacy`). */
-export const WALL_ASSEMBLY_PRESETS: readonly WallAssemblyPreset[] =
-  LEGACY_WALL_ASSEMBLY_PRESETS.map((preset) => ({
+/** Render coat on each face of the Fabrics masonry presets (10 mm, user's choice of 2026-12-04). */
+const FABRICS_RENDER = 0.01
+/** Solid brick or concrete block wall body of the Fabrics masonry presets (200 mm). */
+const FABRICS_MASONRY = 0.2
+
+/**
+ * Fabrics (2026-12-04): the walls built in Madagascar, brick or concrete block
+ * (parpaing) 200 mm with a 10 mm render on each face, 220 mm in all. Listed
+ * from the exterior face like WS5's presets; the brick body is the core.
+ */
+const FABRICS_WALL_ASSEMBLY_PRESETS: readonly WallAssemblyPreset[] = [
+  {
+    id: 'fabrics-brick-200-rendered',
+    label: 'Brick 200 mm — render both faces',
+    category: 'masonry',
+    assembly: {
+      layers: [
+        { id: 'exterior', role: 'finish', material: 'stucco', thickness: FABRICS_RENDER },
+        { id: 'framing', role: 'structure', core: true, material: 'brick', thickness: FABRICS_MASONRY },
+        { id: 'interior', role: 'lining', material: 'plaster', thickness: FABRICS_RENDER },
+      ],
+      face: 'exterior',
+      presetId: 'fabrics-brick-200-rendered',
+    },
+  },
+  {
+    id: 'fabrics-cmu-200-rendered',
+    label: 'Concrete block 200 mm — render both faces',
+    category: 'masonry',
+    assembly: {
+      layers: [
+        { id: 'exterior', role: 'finish', material: 'stucco', thickness: FABRICS_RENDER },
+        { id: 'framing', role: 'structure', core: true, material: 'cmu', thickness: FABRICS_MASONRY },
+        { id: 'interior', role: 'lining', material: 'plaster', thickness: FABRICS_RENDER },
+      ],
+      face: 'exterior',
+      presetId: 'fabrics-cmu-200-rendered',
+    },
+  },
+]
+
+/** Id of the preset every new wall is drawn with in Fabrics. */
+export const FABRICS_DEFAULT_WALL_PRESET_ID = 'fabrics-brick-200-rendered'
+
+/** WS5's cited presets, as F2 stacks (`wallAssemblyFromLegacy`), then Fabrics' masonry ones. */
+export const WALL_ASSEMBLY_PRESETS: readonly WallAssemblyPreset[] = [
+  ...FABRICS_WALL_ASSEMBLY_PRESETS,
+  ...LEGACY_WALL_ASSEMBLY_PRESETS.map((preset) => ({
     ...preset,
     assembly: wallAssemblyFromLegacy(preset.assembly),
-  }))
+  })),
+]
 
 /**
  * The catalog material the 3D exterior face is skinned with for each

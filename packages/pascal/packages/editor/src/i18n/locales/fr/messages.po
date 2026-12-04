@@ -22844,6 +22844,14 @@ msgstr "monter"
 msgid "editor.wallPreset.cmu8FurredDrywall"
 msgstr "Mur en parpaing 194 mm — doublage plaque de plâtre"
 
+#: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
+msgid "editor.wallPreset.fabricsBrick200Rendered"
+msgstr "Mur en briques 200 mm — enduit 10 mm deux faces (220 mm)"
+
+#: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
+msgid "editor.wallPreset.fabricsCmu200Rendered"
+msgstr "Mur en parpaings 200 mm — enduit 10 mm deux faces (220 mm)"
+
 # Source-Hash: a5e5524b9bdf0372
 # Review: required
 # AI-Provider: claude-code

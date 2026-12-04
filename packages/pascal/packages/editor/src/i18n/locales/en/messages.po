@@ -9167,6 +9167,14 @@ msgid "editor.walkthroughHud.drone.up"
 msgstr "up"
 
 #: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
+msgid "editor.wallPreset.fabricsBrick200Rendered"
+msgstr "Brick 200 mm — render both faces"
+
+#: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
+msgid "editor.wallPreset.fabricsCmu200Rendered"
+msgstr "Concrete block 200 mm — render both faces"
+
+#: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
 msgid "editor.wallPreset.cmu8FurredDrywall"
 msgstr "CMU 8\" — furring + drywall"
 
