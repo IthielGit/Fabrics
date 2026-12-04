@@ -6,7 +6,7 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 - **Jalon en cours :** M24 Contrôles qualité, performance et sécurité (gate G7), en cours depuis le 2026-11-28 (plan replanifié : `docs/phases/M24-plan.md`, décisions `M24-decisions.md`). Fait : contrôles (24.1), imports et exports sûrs (24.2), ne rien perdre (24.3, sauvegarde, journal d'audit). **Reste** (plan à six sous-lots, `docs/03-ROADMAP.md`) : 24.4 plans d'essai et anti-régression, 24.5 performance (seuils D24-1), 24.6 revue et gate G7. **À faire de l'utilisateur** : lancer `supabase/m24-audit.sql` dans Supabase ; valider D24-1 à D24-9. M23 Bibliothèque de prix et DQE **terminé et validé par l'utilisateur le 2026-11-27 : gate G6 validé** ; contrôle des scripts SQL ajouté à `npm run check:all` (PGlite). M22 Échanges IFC **terminé et validé par l'utilisateur le 2026-11-24** (essai dans le navigateur et HOUSE-01 dans 2 visionneuses : **gate G5 validé**). M21 : sous-lots faits, essai de l'utilisateur OK le 2026-11-24 ; **gate G4 encore ouvert** (revue d'un métreur à faire). M20 : tous les sous-lots faits, essai de l'utilisateur OK le 2026-11-23 ; **gate G3 encore ouvert** (mesure à la règle confirmée et revue d'un professionnel à faire). M19 terminé, **gate G2 validé PASS par l'utilisateur le 2026-11-21**.
 - **Branche :** depuis le 2026-11-21, tout le travail Pascal se fait sur la branche `pascal` (commit + push sur `pascal`). `main` (version en ligne) n'est pas touché tant que l'utilisateur n'a pas déclaré les mises à jour Pascal terminées. Note : contrairement à ce que disent les entrées de M17 et M18, le travail de M17 à M19 n'est **pas** dans `main` (branche `pascal` partie de `8032c19`).
-- **Lot Performance :** lot 1 fait ; lots 2 et 3 remis à plus tard par l'utilisateur le 2026-11-18 (voir « Idées »).
+- **Lot Performance :** lots 1 et 2 faits (lot 2 le 2026-12-04, essai de l'utilisateur à faire) ; lot 3 remis à plus tard (voir « Idées »).
 - **Mise en ligne de M18 :** base faite le 2026-11-18 (sauvegarde `supabase/m18-backup.sql` vérifiée à 10/10 projets et 40/40 versions ; projets tests supprimés, aucune conversion lancée). Commande de build Cloudflare Pages changée par l'utilisateur et essayée sur l'aperçu de la branche (`docs/05-INSTALLATION.md`). Les tables `projects_backup_m18` et `project_versions_backup_m18` restent dans Supabase jusqu'à décision de l'utilisateur.
 - **Installation (depuis M17) :** `npm install` puis `npm run install:pascal` (Bun) ; vérification complète : `npm run check:all`
 - **Avant M18 :** relire les calculs à la main de `fixtures/HOUSE-01`, `HOUSE-02`, `EDGE-01`
@@ -53,9 +53,33 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-04 — Lot Performance 2 « Alléger » (demande de l'utilisateur : l'éditeur fige à l'ouverture)
+
+Hors jalon, à la demande de l'utilisateur (« ça fige quand je crée un nouveau plan ou clique sur un projet »). Tâches 1 à 7 enchaînées, essai de l'utilisateur à la fin.
+- **1 Mesure** : `npm run measure:load` (`scripts/measure-load.mjs`) ouvre Fabrics en mode local dans Chromium (accueil, « Nouveau plan », maison R+1 ; développement et production) et note fichiers, poids JS, moteur chargé ou non, blocages de la page. Serveur de mesure avec son propre cache Vite (`tmp/vite-measure`, variable `FABRICS_VITE_CACHE`) pour ne pas refaire celui du `npm run dev` de l'utilisateur ; les fichiers publics de Pascal suivent le dossier de sortie du build.
+- **2 Accueil sans moteur** : les conversions de scène (`planToScene`, `sceneToFabricsView`) sont chargées à la demande par `storedScene.ts` ; `migrateProject`, `migrateDocument`, `toStoredProject`, `toStoredDocument`, `projectToRow` et `parseSharedResponse` deviennent asynchrones (`migrateFabricsDocument` reste synchrone pour les anciens documents). Fenêtres « Importer un IFC » et « Restaurer une sauvegarde » chargées au clic. Test d'architecture : ce que `main.tsx` importe sans `import()` ne contient ni Pascal ni three.js (la chaîne fautive est affichée).
+- **3 Modules d'extension** : dans Pascal (`viewer/.../registered-systems.tsx`, noté dans `FABRICS_CHANGES.md`, test ajouté), le système d'un module (arbres, environnement, paysage, piscine…) ne se monte qu'avec le premier élément de ce module dans la scène. Un plan vide ne charge plus `ez-tree` (environ 4 Mo). Les modules restent installés : rien ne change dans l'interface. Non fait : les données de végétation de l'environnement et du paysage (environ 2 Mo) restent chargées, elles servent au décor affiché.
+- **4 Développement** : modules d'extension déclarés d'avance (`optimizeDeps.include`), plus de nouvelle préparation ni de rechargement à la première ouverture d'un plan. **Regroupement essayé puis écarté** : Pascal en un seul fichier ramène l'éditeur de 957 à 705 fichiers, mais un fichier de 37 Mo se compile d'un bloc (blocages aussi longs) et, sans exclure les modules d'extension, leurs ~540 vignettes et sons seraient demandés d'un coup.
+- **5 Production** : regroupement essayé puis écarté aussi. Nouveau plan : sans regroupement 612 fichiers / 13,9 Mo de JS ; three.js regroupé 605 / 15,4 Mo ; three.js + cœur de Pascal 442 / 16,6 Mo. Moins de fichiers mais plus de poids ; sur Cloudflare, les petits fichiers partent en parallèle et restent en cache un an (`public/_headers`), le poids pèse sur une connexion lente.
+- **6 Budget** : `npm run check:weight` (étape de `check:all` après le build) : JavaScript chargé d'office par l'accueil ≤ 1,5 Mo, sans three.js ni moteur de Pascal (contrôle sur les fichiers, indépendant de la machine).
+- **Mesures** (Chromium sans carte graphique, mode local, PC à 100 % de processeur pendant les mesures : durées indicatives seulement) :
+
+  | | Avant | Après |
+  |---|---|---|
+  | Production, accueil | 214 fichiers, 10,4 Mo JS, moteur chargé, 3,8 s | 32 fichiers, 0,9 Mo JS, sans moteur, 2,0 s |
+  | Production, accueil + nouveau plan (JS total) | 18,9 Mo | 14,8 Mo |
+  | Production, nouveau plan : plus long blocage | 823 ms | 648 ms (aucun > 1 s) |
+  | Développement, accueil | 364 fichiers, 92 Mo, 4,6 s | 116 fichiers, 17 Mo, 2,6 s |
+  | Développement, nouveau plan | 770 fichiers (moteur déjà chargé par l'accueil), 3 blocages > 1 s | 957 fichiers (moteur compris), 4 blocages > 1 s |
+
+- **Limite** : en développement (`npm run dev`), l'ouverture d'un plan reste lente (environ 14 s ici, blocages de 2 à 3 s) : Vite sert Pascal en centaines de fichiers non compressés. Pour essayer l'application de façon fluide : `npm run build` puis `npm run preview` (http://localhost:4173). Ce qui reste est le lot 3 « Fluidité » (démarrage de la 3D, recalculs).
+- Vérification : build ✓ lint ✓ tests Fabrics ✓ (3 653) ; tests du rendu de Pascal ✓ (3 échecs déjà présents avant, identiques sans la modification) ; Biome ✓ ; `check:weight` ✓ ; `check:all` : voir le commit de fin de lot.
+
 ### 2026-12-04 — Correctif : liste « Préréglage » du mur en français
 
 Signalé par l'utilisateur (capture) : dans le panneau « Mur », section « Composition », la liste « Préréglage » affichait des noms anglais (« Exterior 2x6 — brick veneer »…). Ces noms étaient écrits en dur dans Pascal. Corrigé : `wallPresetLabel` (`packages/pascal/packages/editor/src/components/ui/wall-type/wall-preset-labels.ts`) les passe par Lingui ; noms français avec épaisseurs en mm (ex. « Mur extérieur ossature bois 140 mm — parement brique », « Mur extérieur en parpaing 194 mm — enduit »). Le guide « mur sans matériau » reprend ces noms et n'a plus de tableau de traduction. Vérification : build ✓ lint ✓ tests Fabrics ✓ Biome ✓ ; `check:all` arrêté par un test Pascal trop lent sur ce PC (`raw-legacy-load`, délai de 5 s dépassé, moteur non modifié).
+
+Mis en ligne le 2026-12-04, mais les noms restaient en anglais : Fabrics ne lit pas le catalogue compilé de Pascal mais `src/i18n/pascalTexts.ts`, qu'il faut régénérer (`node scripts/compile-pascal-texts.mjs`) après tout ajout au catalogue français. Régénéré (8 textes ajoutés, rien d'autre), remis en ligne (`ee6ce50`). Vérification : build ✓ lint ✓ 3 659 tests ✓.
 
 ### 2026-12-04 — Mise en production de Fabrics + Pascal (M17 à M24)
 
@@ -2575,7 +2599,7 @@ Docs mises à jour : `CLAUDE.md`, `docs/01-PRODUIT.md`, `docs/02-ARCHITECTURE.md
 - **Trémies tracées au plafond (M22 22.5)** : les déduire de la dalle du niveau du dessus (`drawnOn: 'ceiling'`).
 - **IFC, quantités des toitures et escaliers (M22)** : écrire leurs `Qto_RoofBaseQuantities` / `Qto_StairFlightBaseQuantities` depuis les quantités de M21.
 - **Essai dans Revit (M22, D22-3)** : ouvrir HOUSE-01 dans Revit quand une licence est disponible.
-- **Performance, lot 2 Alléger (remis à plus tard le 2026-11-18)** : l'accueil charge encore le moteur de Pascal (1,7 Mo) par le chemin enregistrement → conversion des scènes (`storedScene` → `sceneBinding` / `toFabricsView`) ; modules arbres, environnement et ossature chargés même quand le projet ne les utilise pas ; regrouper les ~1 100 petits fichiers JavaScript ; budget de poids dans `npm run check:all`.
+- ~~**Performance, lot 2 Alléger**~~ : fait le 2026-12-04 (voir le journal). Restent : données de végétation de l'environnement et du paysage chargées même sans décor (environ 2 Mo) ; regroupement des fichiers écarté après mesure.
 - **Performance, lot 3 Fluidité (remis à plus tard le 2026-11-18)** : mesurer avec le profileur de React ce que Fabrics refait à chaque modification dans Pascal (métrés, enregistrement, collaboration), regrouper les calculs, supprimer les rendus inutiles ; mesures sur une machine avec carte graphique.
 - Saisie de longueur au clavier pour les autres outils de tracé (pièce, cote, plateforme, rectangle largeur × hauteur).
 - Accrochage de Pascal sur les traits d'un fond DXF importé (nœud `fabrics:annotation`) et sur le niveau de référence (comme l'ancien plan, M11 bis lots A et C).
