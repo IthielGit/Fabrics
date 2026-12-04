@@ -7,6 +7,8 @@ import { useEditorStore } from '../../stores/editorStore'
 import { metresWarningAdvice, metresWarningText } from './metresWarningText'
 import { canFixWarning, fixWarning, focusWarning } from './warningActions'
 import { fr } from '../../i18n/fr'
+import type { MetresWarning } from '../../features/measurements/warnings'
+import { useGuideStore } from '../../stores/guideStore'
 
 /** Nombre de lignes montrées par groupe avant « … autres points ». */
 const MAX_SHOWN = 25
@@ -18,6 +20,11 @@ const GROUP_TONE: Record<ControlGroup, string> = {
 }
 const BUTTON =
   'rounded border border-border bg-background px-1.5 py-px text-xs font-medium text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-ring'
+/** « Me guider » : mis en avant, c'est le chemin conseillé à un débutant. */
+const GUIDE_BUTTON =
+  'rounded border border-primary/60 bg-primary px-1.5 py-px text-xs font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-ring'
+
+type WallNoMaterial = Extract<MetresWarning, { kind: 'wallNoMaterial' }>
 
 function extraText(extra: ExtraControl, t: Translate): { text: string; advice: string } {
   switch (extra.kind) {
@@ -36,6 +43,9 @@ function extraText(extra: ExtraControl, t: Translate): { text: string; advice: s
 
 function ControlRow({ item, t }: { item: ControlItem; t: Translate }) {
   const setSelection = useEditorStore((state) => state.setSelection)
+  const openGuide = useGuideStore((state) => state.openGuide)
+  const wallWarning: WallNoMaterial | null =
+    item.source === 'plan' && item.warning.kind === 'wallNoMaterial' ? item.warning : null
   const text = item.source === 'plan' ? metresWarningText(item.warning) : extraText(item.extra, t).text
   const advice = item.source === 'plan' ? metresWarningAdvice(item.warning) : extraText(item.extra, t).advice
   const selectIds =
@@ -50,6 +60,11 @@ function ControlRow({ item, t }: { item: ControlItem; t: Translate }) {
         {item.source === 'plan' && (
           <button type="button" className={BUTTON} onClick={() => focusWarning(item.warning)}>
             {t('controls.seeOnPlan')}
+          </button>
+        )}
+        {wallWarning && (
+          <button type="button" className={GUIDE_BUTTON} onClick={() => openGuide({ kind: 'wallMaterial', warning: wallWarning })}>
+            {t('guide.open')}
           </button>
         )}
         {item.source === 'plan' && canFixWarning(item.warning) && (

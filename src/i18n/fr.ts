@@ -754,6 +754,7 @@ export const fr = {
         'Export impossible : une pièce laisse un manque ou déborde des murs, les métrés seraient faux. Corrigez les points de la liste « À corriger » ci-dessous (cliquez pour voir la zone), puis exportez.',
       toFix: 'À corriger avant d’exporter',
       seeOnPlan: 'Voir sur le plan',
+      guideMe: 'Me guider',
       whatToDo: 'Que faire :',
       advice: {
         roomOverlap: 'Redessinez l’une des deux pièces pour qu’elle s’arrête au bord de l’autre.',
@@ -778,7 +779,8 @@ export const fr = {
         openingInvalidSize: 'Donnez une largeur et une hauteur à l’ouverture dans l’onglet Propriétés.',
         roomSelfIntersecting: 'Redessinez la pièce : son contour se croise, sa surface est fausse.',
         roofInvalid: 'Vérifiez le contour et la pente de la toiture : ses quantités ne peuvent pas être calculées.',
-        wallNoMaterial: 'Choisissez un matériau ou une composition pour ce mur (panneau du mur) : il en faut un pour le chiffrer.',
+        wallNoMaterial:
+          'Dites de quoi ce mur est fait (parpaing, brique, plaques de plâtre…) : sans cela, il ne peut pas être chiffré. « Me guider » vous montre où cliquer et quoi choisir.',
         roomNoName: 'Donnez un nom à la pièce dans l’onglet Propriétés.',
         suspiciousUnit: 'Vérifiez la valeur : les dimensions se saisissent en mm (200, pas 0,2 ni 20).',
       },

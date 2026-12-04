@@ -418,7 +418,111 @@ export const fabricsFr = {
   'dqe.noWorkspace': ['Pour chiffrer ce plan, créez un espace et importez vos prix dans la bibliothèque de prix.'],
   'dqe.openLibrary': ['Ouvrir la bibliothèque de prix'],
   'dqe.workspace': ['Espace : ', ['name'], ' · bibliothèque version ', ['version']],
-  'dqe.noRules': ['Aucune règle dans cet espace : ajoutez des règles (onglet « Règles » de la bibliothèque) pour relier le plan aux postes.'],
+  // Mise en route du DQE (guide du 2026-12-04) : remplace l'ancien « Aucune règle dans cet espace ».
+  'dqe.start.title': ['Votre devis est vide : reliez le plan à vos prix'],
+  'dqe.start.intro': [
+    'Fabrics mesure déjà votre plan (surfaces, longueurs, volumes). Pour en faire un devis, il lui faut vos prix, puis des « règles » qui disent quel prix appliquer à quelle quantité. Trois étapes, à faire une seule fois : elles servent ensuite à tous les projets de l’espace.',
+  ],
+  'dqe.start.prices.title': ['Vos prix de base'],
+  'dqe.start.prices.text': [
+    'Matériaux, matériel et main-d’œuvre, avec leur prix unitaire : un parpaing, un sac de ciment, une heure de maçon…',
+  ],
+  'dqe.start.work.title': ['Vos postes de travaux'],
+  'dqe.start.work.text': [
+    'Un poste est une ligne du devis, avec son unité : par exemple « Maçonnerie en parpaing de 200 mm », au m². Son prix vient des prix de base qui le composent.',
+  ],
+  'dqe.start.rules.title': ['Vos règles'],
+  'dqe.start.rules.text': [
+    'Une règle relie une quantité du plan à un poste : « la surface des murs en parpaing va dans le poste Maçonnerie en parpaing ». Sans règle, le devis reste vide.',
+  ],
+  'dqe.start.count': ['Fait (', ['count'], ')'],
+  'dqe.start.todo': ['À faire'],
+  'dqe.start.next': ['À faire maintenant'],
+  'dqe.start.open': ['Ouvrir'],
+  'dqe.start.example': ['Voir un exemple pas à pas'],
+  'dqe.start.askAdmin': [
+    'Seul un administrateur de l’espace peut ajouter des prix, des postes et des règles : demandez-lui de faire ces étapes.',
+  ],
+
+  // Guide pas à pas (2026-12-04).
+  'guide.step': ['Étape ', ['n'], ' sur ', ['total']],
+  'guide.previous': ['Précédent'],
+  'guide.next': ['Suivant'],
+  'guide.finish': ['Terminer'],
+  'guide.close': ['Fermer le guide'],
+  'guide.open': ['Me guider'],
+
+  'guide.pricing.title': ['Comment le plan devient un devis'],
+  'guide.pricing.s1.title': ['1. Le plan donne les quantités'],
+  'guide.pricing.s1.text': [
+    'Vous dessinez des murs : Fabrics mesure chacun. Par exemple, vos murs extérieurs en parpaing de 200 mm font 85,40 m² de surface nette (portes et fenêtres déduites). Ces quantités sont dans l’onglet « Métrés ».',
+  ],
+  'guide.pricing.s2.title': ['2. La bibliothèque donne les prix'],
+  'guide.pricing.s2.text': [
+    'Dans la bibliothèque de prix, vous créez le poste « Maçonnerie en parpaing de 200 mm », au m². Son prix vient de vos prix de base : parpaings, mortier, main-d’œuvre.',
+  ],
+  'guide.pricing.s3.title': ['3. La règle fait le lien'],
+  'guide.pricing.s3.text': [
+    'Dans l’onglet « Règles », bouton « Ajouter une règle », vous remplissez :',
+  ],
+  'guide.pricing.s3.quantity': ['Quantité du métré : « Surface nette (une face) »'],
+  'guide.pricing.s3.filter': ['Matériau de la couche : « Bloc béton » ; épaisseur au moins : 200 mm'],
+  'guide.pricing.s3.work': ['Poste : « Maçonnerie en parpaing de 200 mm »'],
+  'guide.pricing.s3.waste': ['Perte ajoutée : 5 %'],
+  'guide.pricing.s4.title': ['4. Le devis se remplit tout seul'],
+  'guide.pricing.s4.text': [
+    'Le DQE affiche alors la ligne « Maçonnerie en parpaing de 200 mm : 89,67 m² » (85,40 m² + 5 % de perte), multipliée par le prix de votre poste. Si vous modifiez le plan, la ligne suit. La règle sert à tous les projets de l’espace : on la crée une seule fois.',
+  ],
+  'guide.pricing.s4.flow1': ['Plan : 85,40 m² de murs en parpaing'],
+  'guide.pricing.s4.flow2': ['Règle : + 5 % de perte = 89,67 m²'],
+  'guide.pricing.s4.flow3': ['Devis : 89,67 m² × prix de votre poste'],
+  'guide.pricing.s4.action': ['Créer ma première règle'],
+
+  'guide.wall.title': ['Donner une composition au mur ', ['wall']],
+  'guide.wall.s1.title': ['Pourquoi c’est nécessaire'],
+  'guide.wall.s1.text': [
+    'Fabrics mesure le mur, mais ne sait pas de quoi il est fait : parpaing, brique, béton, bois, plaques de plâtre… Sans cette information, il ne peut ni le chiffrer dans le devis, ni le dessiner avec la bonne hachure. On l’appelle la « composition » du mur : ses couches, de l’extérieur vers l’intérieur.',
+  ],
+  'guide.wall.s2.title': ['Sélectionnez le mur'],
+  'guide.wall.s2.text': [
+    'Cliquez sur le bouton ci-dessous : Fabrics sélectionne le mur ', ['wall'], ' et le centre sur le plan. Le panneau « Mur » s’ouvre en haut à droite de l’écran.',
+  ],
+  'guide.wall.s2.action': ['Sélectionner le mur ', ['wall']],
+  'guide.wall.s2.selected': [
+    'Mur sélectionné. Vous ne voyez pas le panneau « Mur » ? Cliquez une fois sur le mur, dans le plan.',
+  ],
+  'guide.wall.s3.title': ['Trouvez la section « Composition »'],
+  'guide.wall.s3.text': [
+    'Dans le panneau « Mur », juste sous « Type de mur », la section « Composition » contient la liste « Préréglage ». Elle affiche « Aucun (couche unique) » : c’est pour cela que le mur n’a pas de matériau.',
+  ],
+  'guide.wall.sketch.wall': ['Mur'],
+  'guide.wall.sketch.type': ['Type de mur'],
+  'guide.wall.sketch.standard': ['Standard'],
+  'guide.wall.sketch.composition': ['Composition'],
+  'guide.wall.sketch.preset': ['Préréglage'],
+  'guide.wall.sketch.none': ['Aucun (couche unique)'],
+  'guide.wall.sketch.dimensions': ['Dimensions'],
+  'guide.wall.sketch.here': ['Cliquez ici'],
+  'guide.wall.s4.title': ['Choisissez la composition de votre mur'],
+  'guide.wall.s4.text': [
+    'Ouvrez la liste « Préréglage » et choisissez la ligne qui ressemble à votre mur. Les noms de la liste sont encore en anglais : voici leur traduction.',
+  ],
+  'guide.wall.s4.colWall': ['Votre mur'],
+  'guide.wall.s4.colPick': ['Dans la liste, choisissez'],
+  'guide.wall.s4.cmuExterior': ['Mur extérieur en parpaing (bloc béton), enduit'],
+  'guide.wall.s4.cmuInterior': ['Mur en parpaing doublé de plaques de plâtre'],
+  'guide.wall.s4.brick': ['Mur extérieur avec parement en brique'],
+  'guide.wall.s4.drywall': ['Cloison légère (plaques de plâtre sur ossature)'],
+  'guide.wall.s4.timber': ['Mur extérieur en ossature bois'],
+  'guide.wall.s4.note': [
+    '« CMU » veut dire parpaing (bloc béton) ; « 8" », un bloc d’environ 200 mm. Ensuite, dans la même section, vous pouvez changer le matériau ou l’épaisseur de chaque couche.',
+  ],
+  'guide.wall.s5.title': ['Vérifiez'],
+  'guide.wall.s5.text': [
+    'Dès que le mur a une composition, le point disparaît tout seul de l’onglet « Contrôles » et le mur peut être chiffré dans le devis. Vous vous êtes trompé ? Ctrl + Z annule le choix.',
+  ],
+  'guide.wall.done': ['C’est fait : le mur ', ['wall'], ' a maintenant une composition.'],
+  'guide.wall.notDone': ['Le mur ', ['wall'], ' n’a pas encore de composition.'],
   'dqe.loadError': ['Impossible de charger le devis. Vérifiez votre connexion, puis réessayez.'],
   'dqe.settings': ['Coefficient de vente K1'],
   'dqe.a1': ['Frais généraux (%)'],

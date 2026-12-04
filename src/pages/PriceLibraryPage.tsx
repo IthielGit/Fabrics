@@ -1,6 +1,7 @@
 import { ArrowLeft, FileDown, FileUp, Plus } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
+import { libraryTabFromQuery } from '../features/pricing/setupSteps'
 import AccountButton from '../components/home/AccountButton'
 import CreateWorkspaceForm from '../components/pricing/CreateWorkspaceForm'
 import ImportDialog from '../components/pricing/ImportDialog'
@@ -38,7 +39,9 @@ export default function PriceLibraryPage() {
   const library = usePricingStore((state) => state.library)
   const load = usePricingStore((state) => state.load)
   const selectWorkspace = usePricingStore((state) => state.selectWorkspace)
-  const [tab, setTab] = useState<Tab>('material')
+  // `/prix?onglet=rules` (mise en route du DQE) ouvre directement le bon onglet.
+  const [searchParams] = useSearchParams()
+  const [tab, setTab] = useState<Tab>(() => (libraryTabFromQuery(searchParams.get('onglet')) as Tab | null) ?? 'material')
   const [creating, setCreating] = useState(false)
   const [importing, setImporting] = useState(false)
 

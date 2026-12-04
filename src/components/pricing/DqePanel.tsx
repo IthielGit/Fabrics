@@ -4,6 +4,7 @@ import { useEditorStore } from '../../stores/editorStore'
 import { usePricingStore } from '../../stores/pricingStore'
 import DqeChecks from './DqeChecks'
 import DqeExportSection from './DqeExportSection'
+import DqeGettingStarted from './DqeGettingStarted'
 import DqeLines from './DqeLines'
 import DqeOutline from './DqeOutline'
 import DqeOverrides from './DqeOverrides'
@@ -56,14 +57,7 @@ export default function DqePanel() {
         </p>
         {!dqe.canEdit && <p className="mt-1 text-xs text-muted-foreground">{t('dqe.readOnly')}</p>}
       </div>
-      {dqe.rules.length === 0 && (
-        <p className="text-xs text-amber-600">
-          {t('dqe.noRules')}{' '}
-          <Link to="/prix" className={LINK_BUTTON}>
-            {t('dqe.openLibrary')}
-          </Link>
-        </p>
-      )}
+      {dqe.rules.length === 0 && <DqeGettingStarted canEdit={dqe.canEdit} />}
       <DqeSettingsSection
         settings={dqe.settings}
         isExample={dqe.record === null}

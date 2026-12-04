@@ -8,6 +8,8 @@ import ControlsPanel from '../components/editor/ControlsPanel'
 import MeasurementsPanel from '../components/editor/MeasurementsPanel'
 import ProjectJournalPanel from '../components/editor/ProjectJournalPanel'
 import DqePanel from '../components/pricing/DqePanel'
+import GuideHost from '../components/guide/GuideHost'
+import { useGuideStore } from '../stores/guideStore'
 import Notice from '../components/editor/Notice'
 import PlanSignals from '../components/editor/PlanSignals'
 import RescueBanner from '../components/editor/RescueBanner'
@@ -83,6 +85,8 @@ export default function PascalEditorPage({ isOwner = true }: { isOwner?: boolean
     document.body.classList.add('dark', 'pascal-tokens')
     return () => document.body.classList.remove('dark', 'pascal-tokens')
   }, [])
+  // Un guide ouvert ne revient pas quand on rouvre l'éditeur (par exemple après la bibliothèque de prix).
+  useEffect(() => () => useGuideStore.getState().closeGuide(), [])
 
   // Un projet Visuel ouvert à cette adresse garde son éditeur (`not-plan`).
   const loadState = useProjectLoader(projectId, { planOnly: true })
@@ -251,6 +255,8 @@ export default function PascalEditorPage({ isOwner = true }: { isOwner?: boolean
           <ViewsScreen />
         </Suspense>
       )}
+      {/* Guide pas à pas (« Me guider », mise en route du DQE) : flotte au-dessus du plan sans le bloquer. */}
+      <GuideHost />
       {/* Messages de Fabrics (enregistrement, export, versions) par-dessus l'éditeur. */}
       <div className="pointer-events-none absolute inset-x-0 top-14 z-50 [&>*]:pointer-events-auto">
         <Notice />

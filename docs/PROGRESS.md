@@ -53,6 +53,15 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-04 — M24 · après l'essai de l'utilisateur : guides pas à pas (mur sans composition, devis vide)
+
+Signalé par l'utilisateur : « Le mur M05 n'a ni matériau ni composition » et « Aucune règle dans cet espace » ne disent ni quoi choisir, ni où cliquer, ni pourquoi. Choix de l'utilisateur : option A (guide pas à pas), seulement ces deux messages pour commencer.
+- **Guide réutilisable** (`components/guide/GuideCard.tsx`, `stores/guideStore.ts`, `GuideHost.tsx`) : carte « Étape n sur N » qui flotte au-dessus du plan sans le bloquer, Précédent / Suivant, Échap pour fermer ; elle reste ouverte quand on change d'onglet et se ferme quand on quitte l'éditeur.
+- **Mur sans composition** : bouton « Me guider » dans l'onglet Contrôles et dans les signaux du plan. 5 étapes : pourquoi, sélectionner le mur (bouton), trouver la section « Composition » (croquis du panneau, liste « Préréglage » entourée), quoi choisir (tableau mur courant → nom anglais de la liste de Pascal), vérifier. Le guide voit tout seul quand le mur a reçu une composition.
+- **Devis vide** : la phrase orange est remplacée par la carte « Votre devis est vide : reliez le plan à vos prix », qui liste 3 étapes cochées d'après la bibliothèque (prix de base, postes, règles), chacune avec un bouton qui ouvre le bon onglet (`/prix?onglet=…`), plus « Voir un exemple pas à pas » (85,40 m² de parpaing → règle + 5 % → 89,67 m² × prix du poste ; aucun prix inventé). Message adapté si l'utilisateur n'est pas administrateur de l'espace.
+- Fichiers : `features/pricing/setupSteps.ts` (+ test), `components/guide/*`, `DqeGettingStarted.tsx`, `DqePanel.tsx`, `ControlsPanel.tsx`, `MetresWarningList.tsx`, `PascalEditorPage.tsx`, `PriceLibraryPage.tsx`, `fabricsMessages.ts`, `fr.ts`.
+- Limite : les noms de la liste « Préréglage » restent en anglais et américains (voir Idées).
+
 ### 2026-12-04 — M24 · correction après l'essai de l'utilisateur : cotes Client trop détaillées
 
 Signalé par l'utilisateur : « les cotations client sont trop détaillées ».
@@ -2517,6 +2526,8 @@ Docs mises à jour : `CLAUDE.md`, `docs/01-PRODUIT.md`, `docs/02-ARCHITECTURE.md
 - Correctif : `image.crossOrigin = 'anonymous'` dans `useAssetImage.ts` (Supabase Storage renvoie bien `Access-Control-Allow-Origin: *`). La cause d'un échec est désormais écrite dans la console (`ExportDialog.tsx`). Build, lint, 2978 tests OK.
 
 ## Idées (hors jalon en cours)
+- **Compositions de mur en français et adaptées aux chantiers locaux (option B du 2026-12-04)** : traduire la liste « Préréglage » de Pascal (aujourd'hui « Exterior CMU 8" — stucco », etc.) et ajouter parpaing 150 mm et 200 mm enduit, brique, cloison en briquette… Touche le code de Pascal (`wall-assembly.ts`) et les métrés (baseline) : à planifier.
+- **Guides pas à pas pour les autres points de l'onglet Contrôles (2026-12-04)** : le guide existe pour « mur sans composition » et « devis vide » ; l'étendre aux autres points si l'essai convainc.
 - **PDF des tableaux (M23)** : faire passer à la ligne une désignation trop longue au lieu de la couper par « … » (mise en page commune aux métrés et au DQE).
 - **Console de l'éditeur (vu en M23)** : 5 messages React « Attempted to synchronously unmount a root while React was already rendering » à l'ouverture d'un plan, présents avant M23 ; à examiner (sans effet visible constaté).
 - **DQE (M23)** : correction à la main « changer de poste » et « ajouter une ligne » (la logique existe, `QuantityOverride`) ; l'écran ne propose aujourd'hui que « Retirer de ce poste ».
