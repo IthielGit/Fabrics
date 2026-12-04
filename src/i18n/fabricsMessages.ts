@@ -802,7 +802,7 @@ export const fabricsFr = {
   'guide.wall.sketch.here': ['Cliquez ici'],
   'guide.wall.s4.title': ['Choisissez la composition de votre mur'],
   'guide.wall.s4.text': [
-    'Ouvrez la liste « Préréglage » et choisissez la ligne qui ressemble à votre mur. Les noms de la liste sont encore en anglais : voici leur traduction.',
+    'Ouvrez la liste « Préréglage » et choisissez la ligne qui ressemble à votre mur. Voici la ligne à choisir selon votre mur.',
   ],
   'guide.wall.s4.colWall': ['Votre mur'],
   'guide.wall.s4.colPick': ['Dans la liste, choisissez'],
@@ -812,7 +812,7 @@ export const fabricsFr = {
   'guide.wall.s4.drywall': ['Cloison légère (plaques de plâtre sur ossature)'],
   'guide.wall.s4.timber': ['Mur extérieur en ossature bois'],
   'guide.wall.s4.note': [
-    '« CMU » veut dire parpaing (bloc béton) ; « 8" », un bloc d’environ 200 mm. Ensuite, dans la même section, vous pouvez changer le matériau ou l’épaisseur de chaque couche.',
+    'Ensuite, dans la même section, vous pouvez changer le matériau ou l’épaisseur de chaque couche.',
   ],
   'guide.wall.s5.title': ['Vérifiez'],
   'guide.wall.s5.text': [

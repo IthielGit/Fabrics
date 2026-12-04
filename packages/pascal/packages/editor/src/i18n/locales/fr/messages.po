@@ -22834,6 +22834,86 @@ msgstr "ralentir"
 msgid "editor.walkthroughHud.drone.up"
 msgstr "monter"
 
+# Source-Hash: 10bd6bff8fea585f
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-sonnet-5-5
+# English: "CMU 8\" — furring + drywall"
+#: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
+#, fuzzy
+msgid "editor.wallPreset.cmu8FurredDrywall"
+msgstr "Mur en parpaing 194 mm — doublage plaque de plâtre"
+
+# Source-Hash: a5e5524b9bdf0372
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-sonnet-5-5
+# English: "Exterior 2x4 — lap siding"
+#: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
+#, fuzzy
+msgid "editor.wallPreset.exterior2x4Siding"
+msgstr "Mur extérieur ossature bois 89 mm — bardage à clin"
+
+# Source-Hash: 3653c5315fb0f2d0
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-sonnet-5-5
+# English: "Exterior 2x6 — brick veneer"
+#: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
+#, fuzzy
+msgid "editor.wallPreset.exterior2x6Brick"
+msgstr "Mur extérieur ossature bois 140 mm — parement brique"
+
+# Source-Hash: e3fac46e3051e176
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-sonnet-5-5
+# English: "Exterior 2x6 — lap siding"
+#: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
+#, fuzzy
+msgid "editor.wallPreset.exterior2x6Siding"
+msgstr "Mur extérieur ossature bois 140 mm — bardage à clin"
+
+# Source-Hash: e057a0e6bd6109c8
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-sonnet-5-5
+# English: "Exterior 2x6 — stucco"
+#: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
+#, fuzzy
+msgid "editor.wallPreset.exterior2x6Stucco"
+msgstr "Mur extérieur ossature bois 140 mm — enduit"
+
+# Source-Hash: 7fa60b9b97977655
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-sonnet-5-5
+# English: "Exterior CMU 8\" — stucco"
+#: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
+#, fuzzy
+msgid "editor.wallPreset.exteriorCmuStucco"
+msgstr "Mur extérieur en parpaing 194 mm — enduit"
+
+# Source-Hash: 4f83cbf3aca45ba2
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-sonnet-5-5
+# English: "Interior 2x4 — drywall both sides"
+#: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
+#, fuzzy
+msgid "editor.wallPreset.interior2x4Drywall"
+msgstr "Cloison ossature bois 89 mm — plaque de plâtre deux faces"
+
+# Source-Hash: cc92b16428f56154
+# Review: required
+# AI-Provider: claude-code
+# AI-Model: claude-sonnet-5-5
+# English: "Interior 2x6 — plumbing wall"
+#: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
+#, fuzzy
+msgid "editor.wallPreset.interior2x6Plumbing"
+msgstr "Cloison technique ossature bois 140 mm — passage des réseaux"
+
 # Source-Hash: 57c1428fe2d28745
 # Review: required
 # AI-Provider: claude-code

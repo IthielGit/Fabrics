@@ -502,6 +502,7 @@ export {
   SnapTargetBadge,
   SnapTargetIcon,
 } from './components/ui/snap-target-badge'
+export { wallPresetLabel } from './components/ui/wall-type/wall-preset-labels'
 // A wall's project wall types: new, edit, duplicate (the wall panel's Assembly).
 export { WallTypeMenu } from './components/ui/wall-type/wall-type-menu'
 export type { SaveStatus } from './hooks/use-auto-save'

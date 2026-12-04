@@ -24,6 +24,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@pascal-app/viewer/ui'
+import { wallPresetLabel } from './wall-preset-labels'
 import { type WallTypeEditorRequest, WallTypeEditorDialog } from './wall-type-editor-dialog'
 
 /**
@@ -54,7 +55,7 @@ export function WallTypeMenu({
   const preset = presetId ? getWallAssemblyPreset(presetId) : undefined
   const label =
     project?.label ??
-    preset?.label ??
+    (preset ? wallPresetLabel(i18n, preset) : undefined) ??
     (assembly
       ? i18n._({ id: 'editor.wallTypeMenu.custom', message: 'Custom' })
       : i18n._({ id: 'editor.buildPanel.wallTypes.plainWall', message: 'Plain wall' }))

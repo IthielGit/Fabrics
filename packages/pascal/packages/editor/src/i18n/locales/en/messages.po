@@ -9166,6 +9166,38 @@ msgstr "slow"
 msgid "editor.walkthroughHud.drone.up"
 msgstr "up"
 
+#: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
+msgid "editor.wallPreset.cmu8FurredDrywall"
+msgstr "CMU 8\" — furring + drywall"
+
+#: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
+msgid "editor.wallPreset.exterior2x4Siding"
+msgstr "Exterior 2x4 — lap siding"
+
+#: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
+msgid "editor.wallPreset.exterior2x6Brick"
+msgstr "Exterior 2x6 — brick veneer"
+
+#: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
+msgid "editor.wallPreset.exterior2x6Siding"
+msgstr "Exterior 2x6 — lap siding"
+
+#: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
+msgid "editor.wallPreset.exterior2x6Stucco"
+msgstr "Exterior 2x6 — stucco"
+
+#: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
+msgid "editor.wallPreset.exteriorCmuStucco"
+msgstr "Exterior CMU 8\" — stucco"
+
+#: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
+msgid "editor.wallPreset.interior2x4Drywall"
+msgstr "Interior 2x4 — drywall both sides"
+
+#: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
+msgid "editor.wallPreset.interior2x6Plumbing"
+msgstr "Interior 2x6 — plumbing wall"
+
 #: packages/editor/src/components/ui/wall-type/wall-type-editor-dialog.tsx
 msgid "editor.wallTypeEditorDialog.listTheLayersAppliedToThisWall"
 msgstr "List the layers from the outside in, around one framing core. The type is saved with the project and applied to this wall; other walls keep their layers."

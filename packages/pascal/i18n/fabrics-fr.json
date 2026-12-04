@@ -652,5 +652,13 @@
   "editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.camArrowsNote": "Quand rien n’est sélectionné ; avec un mur sélectionné, les flèches le décalent.",
   "editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.camPan": "Déplacer la vue (en glissant)",
   "editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.camPanNote": "Ou maintenez Espace et glissez avec le bouton gauche.",
-  "editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.camOrbit": "Tourner autour de la scène (en glissant)"
+  "editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.camOrbit": "Tourner autour de la scène (en glissant)",
+  "editor.wallPreset.exterior2x4Siding": "Mur extérieur ossature bois 89 mm — bardage à clin",
+  "editor.wallPreset.exterior2x6Siding": "Mur extérieur ossature bois 140 mm — bardage à clin",
+  "editor.wallPreset.exterior2x6Stucco": "Mur extérieur ossature bois 140 mm — enduit",
+  "editor.wallPreset.exterior2x6Brick": "Mur extérieur ossature bois 140 mm — parement brique",
+  "editor.wallPreset.interior2x4Drywall": "Cloison ossature bois 89 mm — plaque de plâtre deux faces",
+  "editor.wallPreset.interior2x6Plumbing": "Cloison technique ossature bois 140 mm — passage des réseaux",
+  "editor.wallPreset.exteriorCmuStucco": "Mur extérieur en parpaing 194 mm — enduit",
+  "editor.wallPreset.cmu8FurredDrywall": "Mur en parpaing 194 mm — doublage plaque de plâtre"
 }

@@ -164,3 +164,12 @@ l'hôte, Pascal se comporte exactement comme avant (mètres, 1 décimale, menu d
   `display: none` mais gardée à sa taille, invisible et inerte (`hidden3dStyle`). Ouvert directement en 2D,
   le canevas 3D ne démarrait jamais : `ToolManager` (outils Porte, Fenêtre…) n'était pas monté et ces
   outils ne posaient rien sur le plan 2D.
+
+## M24 (2026-12-04) — noms des préréglages de mur en français
+
+- `packages/editor/src/components/ui/wall-type/wall-preset-labels.ts` : `wallPresetLabel(i18n, preset)`, noms
+  des préréglages de `WALL_ASSEMBLY_PRESETS` passés par Lingui (ids `editor.wallPreset.*`) ; exporté par
+  `editor/src/index.tsx`. Le `label` anglais de `core` reste inchangé (MCP, tests).
+- `nodes/src/wall/panel.tsx` (liste « Préréglage ») et `editor/.../wall-type-menu.tsx` (nom affiché) l'utilisent.
+- Traductions dans `i18n/fabrics-fr.json` (épaisseurs en mm : montant 2x4 = 89 mm, 2x6 = 140 mm,
+  bloc CMU 8" = 194 mm) ; seules ces 8 entrées sont ajoutées à `locales/fr/messages.po`.

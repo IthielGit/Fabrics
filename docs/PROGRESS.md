@@ -53,6 +53,10 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-04 — Correctif : liste « Préréglage » du mur en français
+
+Signalé par l'utilisateur (capture) : dans le panneau « Mur », section « Composition », la liste « Préréglage » affichait des noms anglais (« Exterior 2x6 — brick veneer »…). Ces noms étaient écrits en dur dans Pascal. Corrigé : `wallPresetLabel` (`packages/pascal/packages/editor/src/components/ui/wall-type/wall-preset-labels.ts`) les passe par Lingui ; noms français avec épaisseurs en mm (ex. « Mur extérieur ossature bois 140 mm — parement brique », « Mur extérieur en parpaing 194 mm — enduit »). Le guide « mur sans matériau » reprend ces noms et n'a plus de tableau de traduction. Vérification : build ✓ lint ✓ tests Fabrics ✓ Biome ✓ ; `check:all` arrêté par un test Pascal trop lent sur ce PC (`raw-legacy-load`, délai de 5 s dépassé, moteur non modifié).
+
 ### 2026-12-04 — Mise en production de Fabrics + Pascal (M17 à M24)
 
 L'utilisateur a déclaré les mises à jour Pascal terminées et demandé la version officielle.

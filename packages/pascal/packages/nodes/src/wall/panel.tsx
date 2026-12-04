@@ -58,6 +58,7 @@ import {
   useProjectWallTypes,
   WallPaintRegionList,
   WallTypeMenu,
+  wallPresetLabel,
 } from '@pascal-app/editor'
 import { useViewer } from '@pascal-app/viewer'
 import { Spline } from 'lucide-react'
@@ -1013,7 +1014,7 @@ function WallAssemblySection({
           </option>
           {WALL_ASSEMBLY_PRESETS.map((preset) => (
             <option key={preset.id} value={preset.id}>
-              {preset.label}
+              {wallPresetLabel(i18n, preset)}
             </option>
           ))}
           {projectTypes.length > 0 ? (
