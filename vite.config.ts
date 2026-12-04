@@ -136,7 +136,24 @@ export default defineConfig({
   optimizeDeps: {
     // `@pascal-app/editor` est en source TypeScript : il faut autoriser ces extensions.
     extensions: ['.ts', '.tsx'],
-    include: ['@pascal-app/core/i18n', '@pascal-app/editor', '@pascal-app/core', '@pascal-app/viewer', '@pascal-app/nodes'],
+    include: [
+      '@pascal-app/core/i18n',
+      '@pascal-app/editor',
+      '@pascal-app/core',
+      '@pascal-app/viewer',
+      '@pascal-app/nodes',
+      // Lot Performance 2 : modules d'extension déclarés d'avance (sinon Vite les découvre à la première
+      // ouverture d'un plan, refait le regroupement et recharge la page).
+      '@pascal-app/plugin-bones',
+      '@pascal-app/plugin-environment',
+      '@pascal-app/plugin-trees',
+      '@pascal-app/plugin-pool',
+      '@pascal-app/plugin-landscape',
+      '@pascal-app/plugin-bath-space',
+      '@pascal-app/plugin-streetscape',
+      '@webxr/plugin',
+      '@webxr/plugin/pascal-editor',
+    ],
   },
   // collab-server/ a ses propres dépendances et ses propres tests (npm test dans ce dossier).
   // packages/pascal/ : tests de Pascal sous bun (npm run test:pascal), jamais sous Vitest (ADR 0002).
