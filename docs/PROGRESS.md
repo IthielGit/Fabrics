@@ -53,6 +53,10 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-04 — M24 · correctif : portes et fenêtres impossibles à poser en 2D
+
+Signalé par l'utilisateur (capture) : en vue 2D seule, l'outil Porte (ou Fenêtre) montre son icône sur le mur mais ne pose rien. Reproduit dans le navigateur : arrive quand le projet s'ouvre directement en 2D (rouvert après enregistrement). Cause (présente aussi dans Pascal d'origine) : la vue 3D cachée était en `display: none` ; sans taille, son canevas ne démarrait jamais, donc les outils de pose de Pascal (montés dans la 3D, `ToolManager`) n'existaient pas et le plan 2D envoyait ses évènements `wall:*` à personne. Corrigé (`packages/pascal/.../editor/index.tsx`) : la vue 3D cachée garde sa taille, invisible et sans clic, son rendu restant en pause. Vérification : script navigateur (plan rouvert en 2D, porte posée : 0 → 1 porte), build ✓ lint ✓ 3 652 tests ✓.
+
 ### 2026-12-04 — M24 · correctif : cotes visibles sur chaque plan de l'écran « Vues »
 
 Signalé par l'utilisateur (capture du plan de plafond, case « Cotes » cochée mais aucune cote) : « on doit toujours pouvoir voir les cotations des plans pour chaque vue ». Causes : (1) le plan de plafond ne dessinait que les hauteurs sous plafond, jamais les cotes ; (2) les plans de niveau et la planche démarraient sur la cotation « Aucune ». Corrigé : cotation **Client par défaut** (`DEFAULT_SHEET_DIMENSIONING`, `sheetViews.ts`) sur la planche, les plans de niveau et les plans de plafond ; le plan de plafond reçoit les cotes du niveau (sans les étiquettes de pièce, il garde les siennes : nom, HSP, faux plafond), le même choix Aucune / Client / Exécution que le plan de niveau, et le choix de version dans le PDF. Façades et coupes avaient déjà leurs cotes de niveaux, la toiture ses chaînes. Nouveau test `sheetViews.test.ts`. Vérification : build ✓ lint ✓ 3 652 tests ✓.

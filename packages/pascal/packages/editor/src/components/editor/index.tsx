@@ -1333,6 +1333,16 @@ const ViewerCanvas = memo(function ViewerCanvas({
   // canvas keeps its WebGL context and the plan its session through a swap.
   const paneStyle = (pane: ViewPaneIndex | null): CSSProperties =>
     pane === null ? { display: 'none' } : { gridColumn: pane + 1, gridRow: 1 }
+  // Fabrics: a hidden 3D view keeps its size, invisible and inert. With `display: none` a project
+  // opened straight in 2D never started its canvas, so `ToolManager` (door, window, … placement
+  // tools, which the plan drives through `wall:*` events) was never mounted and the plan's door and
+  // window tools did nothing. Its rendering stays paused (`renderPaused`).
+  const hidden3dStyle: CSSProperties = {
+    position: 'absolute',
+    inset: 0,
+    visibility: 'hidden',
+    pointerEvents: 'none',
+  }
   const hostPanes = ([0, 1] as const).filter(
     (pane) => (pane === 0 || layout.split) && !isSceneView(layout.panes[pane]),
   )
@@ -1381,7 +1391,7 @@ const ViewerCanvas = memo(function ViewerCanvas({
             data-view-pane={pane3d ?? undefined}
             onPointerDownCapture={pane3d === null ? undefined : focusPane(pane3d)}
             ref={viewer3dRef}
-            style={paneStyle(pane3d)}
+            style={pane3d === null ? hidden3dStyle : paneStyle(pane3d)}
           >
             <div className="relative isolate h-full">
               <DeleteCursorLayer

@@ -160,3 +160,7 @@ l'hôte, Pascal se comporte exactement comme avant (mètres, 1 décimale, menu d
   `setDimensionDetail`.
 - `editor-2d/renderers/floorplan-registry-layer.tsx` et `lib/floorplan/floorplan-export.tsx` : le réglage est
   transmis au contexte du plan (dépendances du cache comprises) et à l'export PDF du plan.
+- `packages/editor/src/components/editor/index.tsx` (2026-12-04) : la vue 3D cachée n'est plus en
+  `display: none` mais gardée à sa taille, invisible et inerte (`hidden3dStyle`). Ouvert directement en 2D,
+  le canevas 3D ne démarrait jamais : `ToolManager` (outils Porte, Fenêtre…) n'était pas monté et ces
+  outils ne posaient rien sur le plan 2D.
