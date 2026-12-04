@@ -109,6 +109,15 @@ type EditTarget = {
 
 const MIN_INPUT_WIDTH_PX = 76
 const CLICK_SLOP_PX = 4
+/**
+ * Fabrics (2026-12-04): a blur this soon after the box opened is the rest of
+ * a double-click (the plan taking focus back), not the user leaving it — the
+ * box keeps focus instead of closing. Users double-click to edit a value.
+ */
+const OPEN_GRACE_MS = 600
+
+/** Fabrics: the box's own clicks stay in it (React bubbles a portal's events to the plan). */
+const stopPlanEvent = (event: { stopPropagation: () => void }) => event.stopPropagation()
 
 export function FloorplanDimensionEditOverlay(): React.ReactElement | null {
   const i18n = usePascalI18n()
@@ -116,6 +125,7 @@ export function FloorplanDimensionEditOverlay(): React.ReactElement | null {
   const [draft, setDraft] = useState('')
   const [error, setError] = useState<string | null>(null)
   const inputRef = useRef<HTMLInputElement | null>(null)
+  const openedAtRef = useRef(0)
   const unit = useViewer((state) => state.unit)
   const locale = useLocale()
 
@@ -166,6 +176,7 @@ export function FloorplanDimensionEditOverlay(): React.ReactElement | null {
       })
       setDraft(text)
       setError(null)
+      openedAtRef.current = performance.now()
     }
 
     // Document, not window: drag and marquee handlers swallow the click that
@@ -220,11 +231,22 @@ export function FloorplanDimensionEditOverlay(): React.ReactElement | null {
     >
       <div
         className="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2"
+        onClick={stopPlanEvent}
+        onDoubleClick={stopPlanEvent}
+        onMouseDown={stopPlanEvent}
+        onPointerDown={stopPlanEvent}
+        onPointerUp={stopPlanEvent}
         style={{ left: target.rect.left, top: target.rect.top, width: target.rect.width }}
       >
         <input
           className="w-full rounded-sm border border-primary bg-card px-1 py-0.5 text-center font-mono text-foreground text-xs shadow-sm outline-none"
-          onBlur={() => setTarget(null)}
+          onBlur={() => {
+            if (performance.now() - openedAtRef.current < OPEN_GRACE_MS) {
+              requestAnimationFrame(() => inputRef.current?.focus())
+              return
+            }
+            setTarget(null)
+          }}
           onChange={(event) => {
             setDraft(event.target.value)
             setError(null)

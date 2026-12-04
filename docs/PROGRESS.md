@@ -53,6 +53,17 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-04 — Correctifs après essai de l'utilisateur (8 points : cotes, raccourcis, murs, couleurs)
+
+- **Pastilles « à corriger » en haut à droite** : retirées (`PlanSignals.tsx` supprimé). La pastille « N points à vérifier » de la barre du haut reste et ouvre l'onglet Contrôles.
+- **Couleurs illisibles dans l'éditeur sombre** : nuances manquantes ajoutées à `.fabrics-on-dark` (rouge, orange, bleu, vert 300 / 600 / 900…), texte blanc des boutons pleins gardé blanc, fond et survol des boutons pleins gardés saturés (`src/pascal-theme.css`).
+- **Cotation Client par défaut** : chaque plan s'ouvre en cotation Client (`DEFAULT_PLAN_DIMENSIONING`, `useDimensioningBridge.ts`) ; Technique et Aucune restent dans le sélecteur.
+- **Raccourcis en double** : pendant la pose d'une porte ou d'une fenêtre, `O` et `L` changent son type et son style sans ouvrir le catalogue d'objets ; sur une toiture, `P` n'ouvre plus l'outil Pièce (`isToolOwnedLetter`, Pascal).
+- **Mur par défaut** (choix de l'utilisateur) : **enduit 10 mm + brique 200 mm + enduit 10 mm = 220 mm**. Nouveaux préréglages « Mur en briques 200 mm » et « Mur en parpaings 200 mm » (en tête de la liste « Préréglage ») ; un mur tracé est reconnu « brique » (plus de message « ni matériau ni composition »). Les murs déjà dessinés ne changent pas.
+- **Trait du mur = face extérieure** (comme Revit) : une forme fermée (Rectangle, Polygone, Murs refermés sur leur premier point) met l'épaisseur de ses nouveaux murs à l'intérieur du trait ; un rectangle tracé de 2000 mm mesure 2000 mm dehors. Un mur seul ou une suite ouverte reste centré. Fabrics lit ces murs à leur axe pour ses métrés (`wallJustification.ts`, + tests) et remet leur trait quand il les modifie (`nativeNodes.ts`). Limite : un ancien mur venu de Fabrics dont on changerait la justification dans Pascal serait mesuré à son trait.
+- **Modifier une longueur par la cote** : la case de saisie restait fermée après un double-clic (l'utilisateur double-clique, outil Sélection). Ses clics ne remontent plus au plan, et elle garde le curseur juste après son ouverture. À vérifier dans le navigateur.
+- Détail des fichiers de Pascal touchés : `packages/pascal/FABRICS_CHANGES.md`. `node scripts/compile-pascal-texts.mjs` relancé.
+
 ### 2026-12-04 — Lot Performance 2 « Alléger » (demande de l'utilisateur : l'éditeur fige à l'ouverture)
 
 Hors jalon, à la demande de l'utilisateur (« ça fige quand je crée un nouveau plan ou clique sur un projet »). Tâches 1 à 7 enchaînées, essai de l'utilisateur à la fin.
@@ -2590,7 +2601,7 @@ Docs mises à jour : `CLAUDE.md`, `docs/01-PRODUIT.md`, `docs/02-ARCHITECTURE.md
 - Correctif : `image.crossOrigin = 'anonymous'` dans `useAssetImage.ts` (Supabase Storage renvoie bien `Access-Control-Allow-Origin: *`). La cause d'un échec est désormais écrite dans la console (`ExportDialog.tsx`). Build, lint, 2978 tests OK.
 
 ## Idées (hors jalon en cours)
-- **Compositions de mur en français et adaptées aux chantiers locaux (option B du 2026-12-04)** : traduire la liste « Préréglage » de Pascal (aujourd'hui « Exterior CMU 8" — stucco », etc.) et ajouter parpaing 150 mm et 200 mm enduit, brique, cloison en briquette… Touche le code de Pascal (`wall-assembly.ts`) et les métrés (baseline) : à planifier.
+- **Compositions de mur en français et adaptées aux chantiers locaux (option B du 2026-12-04)** — *en partie fait le 2026-12-04 : brique et parpaing 200 mm enduits ; restent parpaing 150 mm, cloison en briquette* : traduire la liste « Préréglage » de Pascal (aujourd'hui « Exterior CMU 8" — stucco », etc.) et ajouter parpaing 150 mm et 200 mm enduit, brique, cloison en briquette… Touche le code de Pascal (`wall-assembly.ts`) et les métrés (baseline) : à planifier.
 - ~~**Guides pas à pas pour les autres points de l'onglet Contrôles**~~ : fait le 2026-12-04.
 - **PDF des tableaux (M23)** : faire passer à la ligne une désignation trop longue au lieu de la couper par « … » (mise en page commune aux métrés et au DQE).
 - **Console de l'éditeur (vu en M23)** : 5 messages React « Attempted to synchronously unmount a root while React was already rendering » à l'ouverture d'un plan, présents avant M23 ; à examiner (sans effet visible constaté).

@@ -192,3 +192,23 @@ l'hôte, Pascal se comporte exactement comme avant (mètres, 1 décimale, menu d
   lui-même n'est plus prise par les raccourcis à une lettre : pendant la pose d'une porte ou d'une fenêtre,
   `O` (type) et `L` (style) ; pendant le tracé d'une toiture, `P` (surface de pose). Avant, `O` ouvrait le
   catalogue d'objets et `P` l'outil Pièce. Test ajouté dans `use-keyboard.test.ts`.
+- `packages/core/src/systems/wall/wall-assembly.ts` : deux préréglages en tête de `WALL_ASSEMBLY_PRESETS`,
+  `fabrics-brick-200-rendered` (enduit 10 mm + brique 200 mm + enduit 10 mm = 220 mm) et
+  `fabrics-cmu-200-rendered` (même chose en parpaing), au format F2 ; `FABRICS_DEFAULT_WALL_PRESET_ID`
+  (exporté par `core/src/index.ts`). Noms français dans `wall-preset-labels.ts`, `i18n/fabrics-fr.json` et les
+  deux `messages.po`. Tests adaptés : `wall-types.test.ts` (liste des préréglages extérieurs),
+  `level-wall-copy.test.ts` (préréglage cherché par son id au lieu du premier de la liste).
+- `packages/editor/src/store/use-editor.tsx` : `fabricsDefaultWallToolDefaults()`. L'outil Mur part de la
+  composition brique 220 mm (avant : mur nu de 100 mm, sans composition) ; quitter l'outil Mur y revient au lieu
+  de vider ses réglages. `wall-pull.test.ts` adapté.
+- Trait du mur = face extérieure (comme « face de finition extérieure » de Revit) :
+  `core/src/systems/wall/wall-inside-justification.ts` (`justificationInsidePolygon`,
+  `justifyWallsInsidePolygon`, + tests). Une forme fermée validée met l'épaisseur de ses nouveaux murs à
+  l'intérieur du trait (`justification`) : `nodes/src/wall/rectangle-command.ts` (Rectangle),
+  `editor/src/lib/wall-polygon-draft.ts` (Polygone fermé), `editor/src/lib/wall-chain-inside.ts`
+  (`justifyClosedWallChain`, Murs refermés sur leur premier point, appelé par `floorplan-panel.tsx` et
+  `nodes/src/wall/tool.tsx`, historique en pause : un seul Ctrl+Z). Un mur seul ou une suite ouverte reste centré.
+- `packages/editor/src/components/editor-2d/renderers/floorplan-dimension-edit-overlay.tsx` : la case de saisie
+  d'une cote reste ouverte après un double-clic (l'utilisateur double-clique pour modifier une cote) : ses clics ne
+  remontent plus au plan (portail React), et une perte du curseur dans les 600 ms qui suivent l'ouverture
+  (`OPEN_GRACE_MS`) la remet dans la case au lieu de la fermer.
