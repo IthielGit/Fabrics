@@ -27,7 +27,8 @@ const INCHES_PER_METER = 1 / 0.0254
  *   - `12'-6"`, `12' 6"`, `12'6"`, `12'`, `6"`, `12'-6 1/2"`, `6 1/2"`
  *   - `3810mm`, `381cm`, `3.81m`, `3810 mm`
  *   - bare number — `12.5` — interpreted in the caller's unit system:
- *     imperial → feet, metric → metres.
+ *     imperial → feet, metric → MILLIMETRES (Fabrics, 2026-12-04: lengths are
+ *     typed in mm, as in Revit's architectural metric; `2500` was 2.5 km).
  *
  * Returns null for anything unparseable or non-positive.
  */
@@ -79,12 +80,13 @@ export function parseDimensionInput(
     )
   }
 
-  // Bare number — unit system decides.
-  const bare = /^([+-]?\d+(?:\.\d+)?)$/.exec(text)
+  // Bare number — unit system decides. Fabrics: metric means millimetres, and a
+  // thousands space (`8 200`) is part of the number.
+  const bare = /^([+-]?\d+(?:\.\d+)?)$/.exec(unit === 'metric' ? text.replace(/(\d) (?=\d)/g, '$1') : text)
   if (bare) {
     const value = Number.parseFloat(bare[1]!)
     if (!Number.isFinite(value)) return null
-    return positive(unit === 'imperial' ? (value * 12) / INCHES_PER_METER : value)
+    return positive(unit === 'imperial' ? (value * 12) / INCHES_PER_METER : value / 1000)
   }
 
   return null

@@ -212,3 +212,7 @@ l'hôte, Pascal se comporte exactement comme avant (mètres, 1 décimale, menu d
   d'une cote reste ouverte après un double-clic (l'utilisateur double-clique pour modifier une cote) : ses clics ne
   remontent plus au plan (portail React), et une perte du curseur dans les 600 ms qui suivent l'ouverture
   (`OPEN_GRACE_MS`) la remet dans la case au lieu de la fermer.
+- `packages/editor/src/lib/floorplan/dimension-drive.ts` : `parseDimensionInput`, un nombre tapé sans unité en
+  métrique est en **mm** (règle de Fabrics) et non plus en mètres : `2500` tapé dans une cote envoyait le mur à
+  2,5 km. Une espace entre milliers (`8 200`) est acceptée. Sert aussi à la saisie de taille d'une pièce
+  (`room-handles.tsx`). Tests de `dimension-drive.test.ts` adaptés.

@@ -21,13 +21,16 @@ describe('parseDimensionInput', () => {
     expect(parseDimensionInput('381cm')).toBeCloseTo(3.81, 9)
   })
 
-  test('bare numbers follow the unit system', () => {
-    expect(parseDimensionInput('12.5', 'metric')).toBeCloseTo(12.5, 9)
+  test('bare numbers follow the unit system (Fabrics: metric is millimetres)', () => {
+    expect(parseDimensionInput('2500', 'metric')).toBeCloseTo(2.5, 9)
+    expect(parseDimensionInput('8 200', 'metric')).toBeCloseTo(8.2, 9)
+    expect(parseDimensionInput('12.5', 'metric')).toBeCloseTo(0.0125, 9)
     expect(parseDimensionInput('12.5', 'imperial')).toBeCloseTo(12.5 * FOOT, 9)
   })
 
   test('decimal commas follow the scoped locale', () => {
-    expect(parseDimensionInput('2,75', 'metric', 'fr')).toBe(2.75)
+    expect(parseDimensionInput('2,75m', 'metric', 'fr')).toBe(2.75)
+    expect(parseDimensionInput('2750,5', 'metric', 'fr')).toBeCloseTo(2.7505, 9)
     expect(parseDimensionInput('2,75', 'metric', 'en')).toBeNull()
   })
 
