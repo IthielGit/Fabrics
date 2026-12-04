@@ -73,7 +73,7 @@ Hors jalon, à la demande de l'utilisateur (« ça fige quand je crée un nouvea
   | Développement, nouveau plan | 770 fichiers (moteur déjà chargé par l'accueil), 3 blocages > 1 s | 957 fichiers (moteur compris), 4 blocages > 1 s |
 
 - **Limite** : en développement (`npm run dev`), l'ouverture d'un plan reste lente (environ 14 s ici, blocages de 2 à 3 s) : Vite sert Pascal en centaines de fichiers non compressés. Pour essayer l'application de façon fluide : `npm run build` puis `npm run preview` (http://localhost:4173). Ce qui reste est le lot 3 « Fluidité » (démarrage de la 3D, recalculs).
-- Vérification : build ✓ lint ✓ tests Fabrics ✓ (3 653) ; tests du rendu de Pascal ✓ (3 échecs déjà présents avant, identiques sans la modification) ; Biome ✓ ; `check:weight` ✓ ; `check:all` : voir le commit de fin de lot.
+- Vérification : build ✓ lint ✓ tests Fabrics ✓ (3 653) ; tests du rendu de Pascal ✓ (3 échecs déjà présents avant, identiques sans la modification) ; Biome ✓ ; `check:weight` ✓ ; `check:all` ✓ toutes étapes (2 tests Pascal de `core` trop lents pendant la suite complète, délai de 5 s dépassé sur ce PC très chargé ; ils passent relancés seuls, moteur non concerné).
 
 ### 2026-12-04 — Correctif : liste « Préréglage » du mur en français
 

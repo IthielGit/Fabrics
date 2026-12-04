@@ -451,6 +451,8 @@ Cochée le 2026-11-27 : l'utilisateur confirme que chaque effet fonctionne comme
 | PDF des métrés figé page par page ; le filet attrape un mur allongé de 100 mm | Auto : baseline `metres-execution.pdf.txt`, `fabricsBaseline.test.tsx` |
 | Vue 3D de la maison d'exemple | Manuel : `npm run check:visual` (référence `baseline/visual/example-3d.png`, tolérance 3 %) |
 | Croissance du temps de calcul (500 → 1 000 éléments ≤ × 3,5) | Auto : `check:all` (`PERF_QUICK=1 npm run check:perf`) |
+| Accueil léger : ni Pascal ni three.js importés sans `import()` ; JavaScript de l'accueil ≤ 1,5 Mo (lot Performance 2) | Auto : `architecture.test.ts`, `npm run check:weight` (dans `check:all`) ; mesure indicative `npm run measure:load` |
+| Système d'un module de Pascal monté au premier élément de ce module (lot Performance 2) | Auto : `viewer/.../registered-systems.test.tsx` (`test:pascal`) ; Nav. : poser un arbre dans un plan vide, il s'affiche |
 | Seuils D24-1 sur 1 000 / 5 000 / 10 000 éléments | Manuel, PC branché : `npm run check:perf` (rapport `tmp/perf/perf.md`) |
 | Barre de progression des exports, métrés et DQE sans bloquer la saisie ; PDF des métrés par niveau (zip) | Auto : `features/export/metresPdf.test.ts`, `components/editor/exportMetres.test.ts`, `export/levelFiles.test.ts` ; Nav. (Exporter → métrés PDF d'un grand plan) |
 | Dossier de revue G3 / G4 / G7 | Manuel : `npm run review:dossier` (fichiers dans `tmp/review-M24/`), grille `docs/phases/M24-review.md` |
