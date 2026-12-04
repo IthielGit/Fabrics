@@ -8,6 +8,10 @@ import { migrateDocument, migrateProject, toStoredProject, UnsupportedDocumentVe
 import { computeBuildingMeasurements } from '../measurements/measurements'
 import { projectToRow, rowToStoredProject } from '../persistence/cloudMapping'
 import { isSceneDocument, toStoredDocument } from './storedScene'
+// Conversions chargées à la demande par `storedScene` (lot Performance 2) : préchargées ici pour que
+// leur premier chargement ne compte pas dans le délai d'un test.
+import './sceneBinding'
+import './view/toFabricsView'
 
 const idb = new Map<string, unknown>()
 vi.mock('idb-keyval', () => ({
@@ -26,25 +30,25 @@ const NOW = new Date('2026-11-18T00:00:00Z')
 beforeEach(() => idb.clear())
 
 describe('enregistrement d’un projet Plan (scène Pascal)', () => {
-  it('enregistre la scène, jamais la vue ; un projet Visuel garde son document', () => {
+  it('enregistre la scène, jamais la vue ; un projet Visuel garde son document', async () => {
     const plan = createExamplePlanProject(NOW)
-    const stored = toStoredProject(plan)
+    const stored = (await toStoredProject(plan))
     expect(isSceneDocument(stored.document)).toBe(true)
     expect(stored.document).toMatchObject({ format: 'pascal-scene', version: 5 })
     expect('elements' in stored.document).toBe(false)
     expect('scene' in stored).toBe(false)
 
     const design = createDesignProject('a4', 'Affiche', NOW)
-    expect(toStoredDocument(design)).toBe(design.document)
+    expect((await toStoredDocument(design))).toBe(design.document)
   })
 
   it.each([
     ['exemple', createExamplePlanProject],
     ['grande maison', createLargeHouseProject],
-  ])('le plan « %s » se rouvre avec les mêmes métrés (Supabase : JSON aller-retour)', (_, create) => {
+  ])('le plan « %s » se rouvre avec les mêmes métrés (Supabase : JSON aller-retour)', async (_, create) => {
     const project = create(NOW)
-    const row = JSON.parse(JSON.stringify(projectToRow(project)))
-    const reopened = migrateProject(rowToStoredProject({ ...row, updated_at: row.created_at }))
+    const row = JSON.parse(JSON.stringify((await projectToRow(project))))
+    const reopened = (await migrateProject(rowToStoredProject({ ...row, updated_at: row.created_at })))
     expect(reopened.document).toStrictEqual(project.document)
     expect(reopened.scene).toBeDefined()
     expect(computeBuildingMeasurements(reopened.document)).toStrictEqual(computeBuildingMeasurements(project.document))
@@ -67,7 +71,7 @@ describe('enregistrement d’un projet Plan (scène Pascal)', () => {
 
   it('le résumé de l’accueil ne contient ni le document ni la scène', async () => {
     const repo = new LocalRepository()
-    const plan = migrateProject(toStoredProject(createExamplePlanProject(NOW)))
+    const plan = (await migrateProject((await toStoredProject(createExamplePlanProject(NOW)))))
     await repo.save(plan)
     const [summary] = await repo.list()
     expect(summary).not.toHaveProperty('document')
@@ -76,7 +80,7 @@ describe('enregistrement d’un projet Plan (scène Pascal)', () => {
 
   it('dupliquer un plan donne un projet indépendant, avec la même scène et les mêmes métrés', async () => {
     const repo = new LocalRepository()
-    const plan = migrateProject(toStoredProject(createExamplePlanProject(NOW)))
+    const plan = (await migrateProject((await toStoredProject(createExamplePlanProject(NOW)))))
     await repo.save(plan)
     const copy = duplicateProject((await repo.get(plan.id))!, 'Copie', NOW)
     await repo.save(copy)
@@ -86,15 +90,15 @@ describe('enregistrement d’un projet Plan (scène Pascal)', () => {
     expect(reopened.scene).toStrictEqual(plan.scene)
   })
 
-  it('une version enregistrée (ancien ou nouveau format) s’affiche par sa vue', () => {
+  it('une version enregistrée (ancien ou nouveau format) s’affiche par sa vue', async () => {
     const plan = createExamplePlanProject(NOW)
-    const sceneVersion = JSON.parse(JSON.stringify(toStoredDocument(plan)))
-    expect(migrateDocument(sceneVersion)).toStrictEqual(plan.document)
-    expect(migrateDocument(structuredClone(plan.document))).toStrictEqual(plan.document)
+    const sceneVersion = JSON.parse(JSON.stringify((await toStoredDocument(plan))))
+    expect((await migrateDocument(sceneVersion))).toStrictEqual(plan.document)
+    expect((await migrateDocument(structuredClone(plan.document)))).toStrictEqual(plan.document)
   })
 
-  it('un document plus récent que cette version de Fabrics est refusé proprement', () => {
+  it('un document plus récent que cette version de Fabrics est refusé proprement', async () => {
     const plan = createExamplePlanProject(NOW)
-    expect(() => migrateDocument({ ...plan.document, version: 6 })).toThrow(UnsupportedDocumentVersionError)
+    await expect(migrateDocument({ ...plan.document, version: 6 })).rejects.toThrow(UnsupportedDocumentVersionError)
   })
 })

@@ -77,7 +77,7 @@ export function backupEstimate(input: Omit<BackupEstimate, 'versions'> & { versi
 }
 
 export async function buildBackup(content: BackupContent, now: Date = new Date()): Promise<Uint8Array> {
-  const files: Record<string, Uint8Array> = { [PROJECT_FILE]: strToU8(JSON.stringify(toStoredProject(content.project))) }
+  const files: Record<string, Uint8Array> = { [PROJECT_FILE]: strToU8(JSON.stringify(await toStoredProject(content.project))) }
   if (content.estimate) files[ESTIMATE_FILE] = strToU8(JSON.stringify(content.estimate))
   for (const [id, bytes] of Object.entries(content.assets)) files[`${ASSET_DIR}${id}`] = bytes
   const hashes: Record<string, string> = {}
@@ -132,7 +132,7 @@ export async function readBackup(bytes: Uint8Array): Promise<BackupReadResult> {
   if (!stored || (stored.kind !== 'plan' && stored.kind !== 'design') || !stored.document) return { ok: false, reason: 'damaged' }
   let project: Project
   try {
-    project = migrateProject(stored)
+    project = await migrateProject(stored)
   } catch {
     return { ok: false, reason: 'damaged' }
   }

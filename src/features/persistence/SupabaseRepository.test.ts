@@ -175,15 +175,15 @@ describe('SupabaseRepository', () => {
 })
 
 describe('cloudMapping', () => {
-  it('ne met ni owner_id ni updated_at dans la ligne à enregistrer', () => {
-    const row = projectToRow(makeProject('a'))
+  it('ne met ni owner_id ni updated_at dans la ligne à enregistrer', async () => {
+    const row = (await projectToRow(makeProject('a')))
     expect(Object.keys(row).sort()).toEqual(
       ['created_at', 'document', 'id', 'kind', 'name', 'thumbnail_path'].sort(),
     )
     expect(row.thumbnail_path).toBeNull()
   })
 
-  it('reprend la miniature dans le résumé', () => {
+  it('reprend la miniature dans le résumé', async () => {
     const summary = rowToSummary({
       id: 'a',
       name: 'N',
@@ -196,7 +196,7 @@ describe('cloudMapping', () => {
     expect(summary.updatedAt).toBe('u')
   })
 
-  it('assetPath et unusedAssetIds', () => {
+  it('assetPath et unusedAssetIds', async () => {
     expect(assetPath('u1', 'x')).toBe('u1/x')
     expect(unusedAssetIds([image('a'), image('b')], [{ elements: [image('b')] }])).toEqual(['a'])
     // M18 : une image utilisée par un plan enregistré en scène Pascal est aussi gardée.

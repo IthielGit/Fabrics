@@ -70,7 +70,7 @@ export type SharedResult =
   | { status: 'unavailable' | 'password_required' | 'wrong_password' | 'unsupported' }
 
 /** Lit la réponse de la fonction `get_shared_project` ; tout ce qui est inattendu devient « unavailable ». */
-export function parseSharedResponse(data: unknown): SharedResult {
+export async function parseSharedResponse(data: unknown): Promise<SharedResult> {
   if (!data || typeof data !== 'object') return { status: 'unavailable' }
   const { status, project } = data as { status?: unknown; project?: unknown }
   if (status === 'password_required' || status === 'wrong_password') return { status }
@@ -90,7 +90,7 @@ export function parseSharedResponse(data: unknown): SharedResult {
     updatedAt: stamp,
   } as StoredProject
   try {
-    return { status: 'ok', project: migrateProject(stored) }
+    return { status: 'ok', project: await migrateProject(stored) }
   } catch {
     return { status: 'unsupported' }
   }

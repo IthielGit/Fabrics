@@ -79,7 +79,7 @@ function open() {
 }
 
 describe('ROOMIT-RDC : le plan suit le modèle Pascal (20.1a étape 4)', () => {
-  it('avant : SDB 1475 mm de large, 6,47 m² ; Séjour 36,18 m²', () => {
+  it('avant : SDB 1475 mm de large, 6,47 m² ; Séjour 36,18 m²', async () => {
     const { editor } = open()
     expect(roomWidth(editor.document, 'SDB')).toBe(1475)
     expect(roomArea(editor.document, 'SDB')).toBe(6.47)
@@ -87,7 +87,7 @@ describe('ROOMIT-RDC : le plan suit le modèle Pascal (20.1a étape 4)', () => {
     expect(roomLabel(editor.document, 'SDB').join(' ')).toContain('6,47')
   })
 
-  it('mur déplacé de 500 mm dans Pascal : cote, étiquette et surfaces suivent, sans autre action', () => {
+  it('mur déplacé de 500 mm dans Pascal : cote, étiquette et surfaces suivent, sans autre action', async () => {
     const { editor, binding } = open()
     binding.pushScene(movedInPascal(binding.getScene()!))
     const doc = editor.document
@@ -99,7 +99,7 @@ describe('ROOMIT-RDC : le plan suit le modèle Pascal (20.1a étape 4)', () => {
     expect(roomLabel(doc, 'Séjour').join(' ')).toContain('38,37')
   })
 
-  it('annuler (Ctrl+Z) remet la cote et les surfaces d’avant', () => {
+  it('annuler (Ctrl+Z) remet la cote et les surfaces d’avant', async () => {
     const { editor, binding } = open()
     binding.pushScene(movedInPascal(binding.getScene()!))
     binding.undo()
@@ -107,10 +107,10 @@ describe('ROOMIT-RDC : le plan suit le modèle Pascal (20.1a étape 4)', () => {
     expect(roomArea(editor.document, 'SDB')).toBe(6.47)
   })
 
-  it('aucune donnée de plan enregistrée à part : le projet enregistré est la scène seule', () => {
+  it('aucune donnée de plan enregistrée à part : le projet enregistré est la scène seule', async () => {
     const { editor, binding } = open()
     binding.pushScene(movedInPascal(binding.getScene()!))
-    const stored = toStoredDocument({ kind: 'plan', document: editor.document, scene: binding.getScene()! })
+    const stored = (await toStoredDocument({ kind: 'plan', document: editor.document, scene: binding.getScene()! }))
     expect(Object.keys(stored).sort()).toEqual(['format', 'scene', 'sceneFormat', 'version'])
     const json = JSON.stringify(stored)
     expect(json).not.toContain('-width"')

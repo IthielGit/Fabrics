@@ -97,7 +97,7 @@ export class ResilientRepository implements ProjectRepository {
       result = await this.inner.save(project)
     } catch (error) {
       if (!isNetworkError(error)) throw error
-      await set(this.projectKey(project.id), toStoredProject(project))
+      await set(this.projectKey(project.id), await toStoredProject(project))
       this.pendingProjects.add(project.id)
       this.changed()
       return { updatedAt: null } // gardé sur cet appareil : le serveur ne l'a pas encore reçu
@@ -221,7 +221,7 @@ export class ResilientRepository implements ProjectRepository {
 
   private async readPending(id: string): Promise<Project | null> {
     const stored = await get<StoredProject>(this.projectKey(id))
-    return stored ? migrateProject(stored) : null
+    return stored ? await migrateProject(stored) : null
   }
 
   private changed(): void {

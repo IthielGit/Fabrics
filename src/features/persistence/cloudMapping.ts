@@ -43,13 +43,13 @@ export function rowToStoredProject(row: ProjectRow): StoredProject {
  * Ligne à enregistrer. `owner_id` n'y figure pas : la base le remplit avec le compte connecté.
  * `updated_at` non plus : la base le met à jour elle-même.
  */
-export function projectToRow(project: Project) {
+export async function projectToRow(project: Project) {
   return {
     id: project.id,
     name: project.name,
     kind: project.kind,
     // Projet Plan : la scène Pascal (M18) ; projet Visuel : son document.
-    document: toStoredDocument(project),
+    document: await toStoredDocument(project),
     thumbnail_path: project.thumbnail ?? null,
     created_at: project.createdAt,
   }

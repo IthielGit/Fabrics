@@ -13,9 +13,9 @@ export type StoredDocument = Omit<FabricsDocument, 'version'> & { version: numbe
 export type StoredProject = Omit<Project, 'document' | 'scene'> & { document: StoredDocument | SceneDocument }
 
 /** Projet à enregistrer : un projet Plan l'est par sa scène Pascal (M18, ADR 0001), jamais par sa vue. */
-export function toStoredProject(project: Project): StoredProject {
+export async function toStoredProject(project: Project): Promise<StoredProject> {
   const { scene: _scene, ...rest } = project
-  return { ...rest, document: toStoredDocument(project) }
+  return { ...rest, document: await toStoredDocument(project) }
 }
 
 /** Erreur levée quand un document vient d'une version plus récente de Fabrics. */
@@ -33,9 +33,14 @@ export class UnsupportedDocumentVersionError extends Error {
  * Met un document au format actuel, une version après l'autre.
  * Ne modifie pas le document reçu : renvoie une copie si une migration est nécessaire.
  */
-export function migrateDocument(document: StoredDocument | SceneDocument): FabricsDocument {
+export async function migrateDocument(document: StoredDocument | SceneDocument): Promise<FabricsDocument> {
   // M18 : un plan enregistré en scène Pascal s'affiche par sa vue calculée (ADR 0004).
   if (isSceneDocument(document)) return viewOfStoredScene(document)
+  return migrateFabricsDocument(document)
+}
+
+/** Document Fabrics (Visuel, plan d'avant M18) mis au format actuel ; sans conversion de scène. */
+export function migrateFabricsDocument(document: StoredDocument): FabricsDocument {
   const { version } = document
   if (!Number.isInteger(version) || version < 1 || version > CURRENT_DOCUMENT_VERSION) {
     throw new UnsupportedDocumentVersionError(version)
@@ -83,11 +88,11 @@ function migrateV3ToV4(document: StoredDocument): StoredDocument {
 }
 
 /** Met le document d'un projet au format actuel (même objet si rien ne change). */
-export function migrateProject(project: StoredProject): Project {
+export async function migrateProject(project: StoredProject): Promise<Project> {
   if (isSceneDocument(project.document)) {
-    return { ...project, document: viewOfStoredScene(project.document), scene: project.document.scene }
+    return { ...project, document: await viewOfStoredScene(project.document), scene: project.document.scene }
   }
-  const document = migrateDocument(project.document)
+  const document = migrateFabricsDocument(project.document)
   if (document === project.document) return project as Project
   return { ...project, document }
 }

@@ -58,7 +58,7 @@ export async function fetchVersionContent(versionId: string): Promise<{ document
   if (error) throw error
   if (!data) return null
   const stored = data.document
-  return { document: migrateDocument(stored), scene: isSceneDocument(stored) ? stored.scene : null }
+  return { document: await migrateDocument(stored), scene: isSceneDocument(stored) ? stored.scene : null }
 }
 
 /** Nomme l'état enregistré du projet ; renvoie l'identifiant de la nouvelle version. */

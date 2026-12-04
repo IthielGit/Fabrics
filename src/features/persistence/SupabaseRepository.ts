@@ -58,13 +58,13 @@ export class SupabaseRepository implements ProjectRepository {
     if (!data) return null
     // Projet d'un autre compte : ses images sont dans le dossier de son propriétaire.
     if (data.owner_id && data.owner_id !== this.userId) this.assetOwners.add(data.owner_id)
-    return migrateProject(rowToStoredProject(data))
+    return await migrateProject(rowToStoredProject(data))
   }
 
   async save(project: Project): Promise<SaveResult> {
     const { data, error } = await this.client
       .from('projects')
-      .upsert(projectToRow(project))
+      .upsert(await projectToRow(project))
       .select('updated_at')
       .single()
     if (error) throw error

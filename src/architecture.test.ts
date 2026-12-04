@@ -5,6 +5,8 @@
  *    (`@pascal-app/*`), jamais par un chemin vers `packages/pascal/` ni vers leur `src/`.
  * 2. Aucun module retiré (voir `docs/adr/0003-doublons.md`) n'est importé. La liste grandit à
  *    chaque retrait (M19 : vue 3D de Fabrics, M20 : `jspdf` ou `pdfkit`, M22 : export IFC de Fabrics).
+ * 3. Lot Performance 2 : l'accueil (tout ce que `main.tsx` importe sans `import()`) ne charge ni le
+ *    moteur de Pascal ni three.js ; l'éditeur et les conversions de scène viennent à la demande.
  */
 import { describe, expect, it } from 'vitest'
 
@@ -59,6 +61,52 @@ describe('architecture de Fabrics', () => {
         RETIRED.filter((r) => r.pattern.test(spec)).map((r) => `${file} → ${spec} (${r.reason})`),
       ),
     )
+    expect(offenders).toEqual([])
+  })
+})
+
+/** Imports chargés avec le fichier (ni `import()` ni `import type`, effacés ou différés). */
+const STATIC_IMPORT = /^\s*(?:import|export)(?!\s+type\s)\s[^'"]*?from\s*['"]([^'"]+)['"]|^\s*import\s*['"]([^'"]+)['"]/gm
+
+function resolveRelative(from: string, spec: string): string | undefined {
+  const parts = from.split('/').slice(0, -1)
+  for (const piece of spec.split('/')) {
+    if (piece === '..') parts.pop()
+    else if (piece !== '.') parts.push(piece)
+  }
+  const base = parts.join('/')
+  return [base, `${base}.ts`, `${base}.tsx`, `${base}/index.ts`, `${base}/index.tsx`].find((candidate) => candidate in SOURCES)
+}
+
+/** Moteur de Pascal et 3D : interdits à l'accueil. Les traductions seules (`@pascal-app/core/i18n`) sont permises. */
+const ENGINE = /^(?:@pascal-app\/(?:core|editor|viewer|nodes|plugin-[a-z-]+)|three|three\/.*|@react-three\/.*)$/
+
+describe('poids de l’accueil (lot Performance 2)', () => {
+  it('ce que main.tsx charge sans import() ne contient ni le moteur de Pascal ni three.js', () => {
+    const seen = new Set<string>()
+    const parent = new Map<string, string>()
+    const queue = ['./main.tsx']
+    const offenders: string[] = []
+    while (queue.length > 0) {
+      const file = queue.shift() as string
+      if (seen.has(file)) continue
+      seen.add(file)
+      for (const match of SOURCES[file].matchAll(STATIC_IMPORT)) {
+        const spec = match[1] ?? match[2]
+        if (ENGINE.test(spec)) {
+          const chain = [file]
+          while (parent.has(chain[0])) chain.unshift(parent.get(chain[0]) as string)
+          offenders.push(`${chain.join(' → ')} → ${spec}`)
+        }
+        if (!spec.startsWith('.')) continue
+        const target = resolveRelative(file, spec)
+        if (target && !seen.has(target)) {
+          if (!parent.has(target)) parent.set(target, file)
+          queue.push(target)
+        }
+      }
+    }
+    expect(seen.size).toBeGreaterThan(20)
     expect(offenders).toEqual([])
   })
 })

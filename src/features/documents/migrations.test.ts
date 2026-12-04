@@ -56,14 +56,14 @@ function v1PlanDocument(): StoredDocument {
 }
 
 describe('migrateDocument', () => {
-  it('la version actuelle est 4', () => {
+  it('la version actuelle est 4', async () => {
     expect(CURRENT_DOCUMENT_VERSION).toBe(4)
   })
 
-  it('un document v1 passe en v4 sans perdre aucun élément', () => {
+  it('un document v1 passe en v4 sans perdre aucun élément', async () => {
     const source = v1PlanDocument()
     const snapshot = structuredClone(source)
-    const migrated = migrateDocument(source)
+    const migrated = (await migrateDocument(source))
 
     expect(migrated.version).toBe(4)
     expect(migrated.elements).toHaveLength(snapshot.elements.length)
@@ -74,8 +74,8 @@ describe('migrateDocument', () => {
     expect(migrated.unit).toBe('mm')
   })
 
-  it('un plan reçoit un niveau « Rez-de-chaussée » qui porte tous ses éléments', () => {
-    const migrated = migrateDocument(v1PlanDocument())
+  it('un plan reçoit un niveau « Rez-de-chaussée » qui porte tous ses éléments', async () => {
+    const migrated = (await migrateDocument(v1PlanDocument()))
     expect(migrated.levels).toHaveLength(1)
     const [level] = migrated.levels!
     expect(level.name).toBe('Rez-de-chaussée')
@@ -84,47 +84,47 @@ describe('migrateDocument', () => {
     expect(migrated.elements.every((el) => el.levelId === level.id)).toBe(true)
   })
 
-  it('un visuel change de version sans recevoir de niveau', () => {
+  it('un visuel change de version sans recevoir de niveau', async () => {
     const design: StoredDocument = {
       version: 2,
       unit: 'px',
       page: { width: 1080, height: 1080, background: '#ffffff' },
       elements: [],
     }
-    const migrated = migrateDocument(design)
+    const migrated = (await migrateDocument(design))
     expect(migrated.version).toBe(4)
     expect(migrated.levels).toBeUndefined()
   })
 
-  it('un plan v3 reçoit un nord en haut (0°) sans autre changement', () => {
+  it('un plan v3 reçoit un nord en haut (0°) sans autre changement', async () => {
     const { northAngle: _omit, ...oldPlan } = v1PlanDocument().plan!
     const v3 = { ...v1PlanDocument(), version: 3, plan: oldPlan } as unknown as StoredDocument
-    const migrated = migrateDocument(v3)
+    const migrated = (await migrateDocument(v3))
     expect(migrated.version).toBe(4)
     expect(migrated.plan).toEqual({ ...oldPlan, northAngle: 0 })
     expect(migrated.elements).toEqual(v3.elements)
   })
 
-  it('un nord déjà réglé est conservé', () => {
+  it('un nord déjà réglé est conservé', async () => {
     const v3 = { ...v1PlanDocument(), version: 3 }
     v3.plan!.northAngle = 135
-    expect(migrateDocument(v3).plan?.northAngle).toBe(135)
+    expect((await migrateDocument(v3)).plan?.northAngle).toBe(135)
   })
 
-  it('ne modifie pas le document reçu', () => {
+  it('ne modifie pas le document reçu', async () => {
     const source = v1PlanDocument()
     const snapshot = structuredClone(source)
-    migrateDocument(source)
+    await migrateDocument(source)
     expect(source).toEqual(snapshot)
   })
 
-  it('un document déjà à jour est renvoyé tel quel', () => {
+  it('un document déjà à jour est renvoyé tel quel', async () => {
     const current = { ...v1PlanDocument(), version: 4 }
-    expect(migrateDocument(current)).toBe(current)
+    expect((await migrateDocument(current))).toBe(current)
   })
 
-  it.each([0, 5, 1.5, Number.NaN])('refuse la version %s', (version) => {
-    expect(() => migrateDocument({ ...v1PlanDocument(), version })).toThrow(
+  it.each([0, 5, 1.5, Number.NaN])('refuse la version %s', async (version) => {
+    await expect(migrateDocument({ ...v1PlanDocument(), version })).rejects.toThrow(
       UnsupportedDocumentVersionError,
     )
   })
@@ -139,15 +139,15 @@ describe('migrateProject', () => {
     updatedAt: '2026-01-02T00:00:00.000Z',
   }
 
-  it('migre le document et garde le reste du projet', () => {
-    const project = migrateProject({ ...base, document: v1PlanDocument() })
+  it('migre le document et garde le reste du projet', async () => {
+    const project = (await migrateProject({ ...base, document: v1PlanDocument() }))
     expect(project.document.version).toBe(4)
     expect(project.name).toBe('Maison')
     expect(project.updatedAt).toBe(base.updatedAt)
   })
 
-  it('renvoie le même objet si rien ne change', () => {
+  it('renvoie le même objet si rien ne change', async () => {
     const project: StoredProject = { ...base, document: { ...v1PlanDocument(), version: 4 } }
-    expect(migrateProject(project)).toBe(project)
+    expect((await migrateProject(project))).toBe(project)
   })
 })

@@ -1,10 +1,8 @@
 import { ArchiveRestore, BookOpen, Building2, ChevronRight, Coins, FileUp, Image, Loader2, Plus, Ruler, Search, Settings } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import AccountButton from '../components/home/AccountButton'
 import DeleteDialog from '../components/home/DeleteDialog'
-import ImportIfcDialog from '../components/home/ImportIfcDialog'
-import RestoreBackupDialog from '../components/home/RestoreBackupDialog'
 import { fr } from '../i18n/fr'
 import ImportLocalDialog from '../components/home/ImportLocalDialog'
 import LeaveDialog from '../components/home/LeaveDialog'
@@ -24,6 +22,10 @@ import type { SharedProjectSummary } from '../features/sharing/membersLogic'
 import { useT } from '../i18n/useT'
 import { useAuthStore } from '../stores/authStore'
 import { useProjectsStore } from '../stores/projectsStore'
+
+// Fenêtres rarement ouvertes (lot Performance 2) : chargées au clic, pas avec l'accueil.
+const ImportIfcDialog = lazy(() => import('../components/home/ImportIfcDialog'))
+const RestoreBackupDialog = lazy(() => import('../components/home/RestoreBackupDialog'))
 
 type Dialog =
   | { type: 'rename'; project: ProjectSummary }
@@ -283,12 +285,14 @@ export default function HomePage() {
           }}
         />
       )}
-      {dialog?.type === 'importIfc' && (
-        <ImportIfcDialog onImport={importPlan} onClose={closeDialog} onOpen={(id) => navigate(`/p/${id}`)} />
-      )}
-      {dialog?.type === 'restoreBackup' && (
-        <RestoreBackupDialog onImport={importPlan} onClose={closeDialog} onOpen={(id) => navigate(`/p/${id}`)} />
-      )}
+      <Suspense fallback={null}>
+        {dialog?.type === 'importIfc' && (
+          <ImportIfcDialog onImport={importPlan} onClose={closeDialog} onOpen={(id) => navigate(`/p/${id}`)} />
+        )}
+        {dialog?.type === 'restoreBackup' && (
+          <RestoreBackupDialog onImport={importPlan} onClose={closeDialog} onOpen={(id) => navigate(`/p/${id}`)} />
+        )}
+      </Suspense>
       {dialog?.type === 'newDesign' && (
         <NewDesignDialog
           onClose={closeDialog}

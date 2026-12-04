@@ -7,10 +7,11 @@
  * écart, le projet est laissé intact et signalé.
  */
 import type { FabricsDocument } from '../../../types/document'
-import { migrateDocument, type StoredProject } from '../../documents/migrations'
+import { migrateFabricsDocument, type StoredProject } from '../../documents/migrations'
 import { computeBuildingMeasurements } from '../../measurements/measurements'
-import { deepEqual } from '../sceneBinding'
-import { isSceneDocument, toStoredDocument, viewOfStoredScene, type SceneDocument } from '../storedScene'
+import { deepEqual, planToScene } from '../sceneBinding'
+import { isSceneDocument, sceneDocumentOf, type SceneDocument } from '../storedScene'
+import { sceneToFabricsView } from '../view/toFabricsView'
 
 export type PlanMigrationOutcome =
   | { status: 'skipped'; reason: 'design' | 'already-scene' }
@@ -23,13 +24,13 @@ export function migrateStoredPlan(project: Pick<StoredProject, 'kind' | 'documen
   let before: FabricsDocument
   let document: SceneDocument
   try {
-    before = migrateDocument(project.document)
-    document = toStoredDocument({ kind: 'plan', document: before }) as SceneDocument
+    before = migrateFabricsDocument(project.document)
+    document = sceneDocumentOf(planToScene(before))
   } catch (error) {
     return { status: 'refused', reason: 'error', detail: error instanceof Error ? error.message : String(error) }
   }
   const measuredBefore = computeBuildingMeasurements(before)
-  const measuredAfter = computeBuildingMeasurements(viewOfStoredScene(JSON.parse(JSON.stringify(document)) as SceneDocument))
+  const measuredAfter = computeBuildingMeasurements(sceneToFabricsView((JSON.parse(JSON.stringify(document)) as SceneDocument).scene))
   if (!deepEqual(measuredBefore, measuredAfter)) {
     return { status: 'refused', reason: 'measurements-changed', detail: firstDifference(measuredBefore, measuredAfter) }
   }

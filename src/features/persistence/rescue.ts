@@ -29,14 +29,14 @@ export function isRescueNewer(rescue: Pick<Project, 'updatedAt'> | null, opened:
 const key = (projectId: string) => `rescue:${projectId}`
 
 export async function keepRescueCopy(project: Project): Promise<void> {
-  await set(key(project.id), toStoredProject(project))
+  await set(key(project.id), await toStoredProject(project))
 }
 
 export async function readRescueCopy(projectId: string): Promise<Project | null> {
   const stored = await get<StoredProject>(key(projectId))
   if (!stored) return null
   try {
-    return migrateProject(stored)
+    return await migrateProject(stored)
   } catch {
     return null
   }

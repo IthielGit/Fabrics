@@ -4,11 +4,13 @@
  *
  * `version: 5` suit les versions de `FabricsDocument` (1 à 4) : une ancienne version de Fabrics qui
  * ouvre ce document le refuse proprement (« version plus récente »), sans l'écraser.
+ *
+ * Lot Performance 2 : ce fichier reste léger (l'accueil et l'enregistrement l'importent). Les deux
+ * conversions, qui tirent le moteur de Pascal, sont chargées à la demande (`import()` dynamique) :
+ * `toStoredDocument` (ancien plan sans scène) et `viewOfStoredScene`. `architecture.test.ts` le vérifie.
  */
 import type { CanvasElement, FabricsDocument, Project } from '../../types/document'
-import { planToScene } from './sceneBinding'
 import type { PlanScene } from './sceneTypes'
-import { sceneToFabricsView } from './view/toFabricsView'
 import { SCENE_FORMAT } from './yScene'
 
 export const SCENE_DOCUMENT_VERSION = 5
@@ -26,18 +28,21 @@ export function isSceneDocument(value: unknown): value is SceneDocument {
 }
 
 /** Document à enregistrer : la scène pour un projet Plan, le document Fabrics pour un Visuel. */
-export function toStoredDocument(project: Pick<Project, 'kind' | 'document' | 'scene'>): FabricsDocument | SceneDocument {
+export async function toStoredDocument(project: Pick<Project, 'kind' | 'document' | 'scene'>): Promise<FabricsDocument | SceneDocument> {
   if (project.kind !== 'plan') return project.document
-  return {
-    format: 'pascal-scene',
-    version: SCENE_DOCUMENT_VERSION,
-    sceneFormat: SCENE_FORMAT,
-    scene: project.scene ?? planToScene(project.document),
-  }
+  // Ancien plan encore sans scène : conversion chargée seulement dans ce cas.
+  const scene = project.scene ?? (await import('./sceneBinding')).planToScene(project.document)
+  return sceneDocumentOf(scene)
+}
+
+/** Document enregistré d'une scène Pascal. */
+export function sceneDocumentOf(scene: PlanScene): SceneDocument {
+  return { format: 'pascal-scene', version: SCENE_DOCUMENT_VERSION, sceneFormat: SCENE_FORMAT, scene }
 }
 
 /** Vue affichée par l'éditeur actuel (ADR 0004) depuis une scène enregistrée. */
-export function viewOfStoredScene(document: SceneDocument): FabricsDocument {
+export async function viewOfStoredScene(document: SceneDocument): Promise<FabricsDocument> {
+  const { sceneToFabricsView } = await import('./view/toFabricsView')
   return sceneToFabricsView(document.scene)
 }
 

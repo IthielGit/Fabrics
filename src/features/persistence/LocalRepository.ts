@@ -34,13 +34,13 @@ export class LocalRepository implements ProjectRepository {
   async get(id: string): Promise<Project | null> {
     // Les projets enregistrés par une ancienne version sont mis au format actuel à la lecture.
     const stored = await get<StoredProject>(projectKey(id))
-    return stored ? migrateProject(stored) : null
+    return stored ? await migrateProject(stored) : null
   }
 
   async save(project: Project): Promise<void> {
     await setMany([
       // Projet Plan : enregistré par sa scène (M18).
-      [projectKey(project.id), toStoredProject(project)],
+      [projectKey(project.id), await toStoredProject(project)],
       [metaKey(project.id), toSummary(project)],
     ])
   }

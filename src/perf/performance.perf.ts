@@ -86,7 +86,7 @@ async function measure(size: number): Promise<Measured> {
   const scene = planToScene(generated)
   const document = sceneToFabricsView(scene)
   const project: Project = { id: 'p', name: `Essai ${size}`, kind: 'plan', document, scene, createdAt: NOW.toISOString(), updatedAt: NOW.toISOString() }
-  const stored = JSON.stringify(toStoredProject(project))
+  const stored = JSON.stringify(await toStoredProject(project))
   {
     // Bloc gardé pour l'ordre des mesures (ouvrir, recalcul, contrôles, exports).
     const open = await median(() => migrateProject(JSON.parse(stored)))

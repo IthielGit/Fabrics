@@ -9,7 +9,7 @@ import type { Project } from '../../types/document'
 /** Images du projet lues depuis le dépôt ; une image illisible est laissée de côté. */
 async function projectAssets(project: Project): Promise<Record<string, Uint8Array>> {
   const assets: Record<string, Uint8Array> = {}
-  for (const id of collectAssetIds(toStoredProject(project).document as never)) {
+  for (const id of collectAssetIds((await toStoredProject(project)).document as never)) {
     try {
       const response = await fetch(await repository.getAssetUrl(id))
       if (response.ok) assets[id] = new Uint8Array(await response.arrayBuffer())

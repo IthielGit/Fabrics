@@ -16,12 +16,12 @@ describe('migration de la base (plan M18, point 3 B)', () => {
     if (outcome.status === 'ready') expect(outcome.document).toMatchObject({ format: 'pascal-scene', version: 5 })
   })
 
-  it('ne touche ni aux visuels ni aux plans déjà convertis', () => {
+  it('ne touche ni aux visuels ni aux plans déjà convertis', async () => {
     expect(migrateStoredPlan(createDesignProject('a4', 'Affiche', NOW))).toEqual({ status: 'skipped', reason: 'design' })
-    expect(migrateStoredPlan(toStoredProject(createExamplePlanProject(NOW)))).toEqual({ status: 'skipped', reason: 'already-scene' })
+    expect(migrateStoredPlan((await toStoredProject(createExamplePlanProject(NOW))))).toEqual({ status: 'skipped', reason: 'already-scene' })
   })
 
-  it('laisse intact et signale un plan dont une pièce changerait de surface', () => {
+  it('laisse intact et signale un plan dont une pièce changerait de surface', async () => {
     const project = createExamplePlanProject(NOW)
     const doc = project.document
     // Une pièce tracée sur la moitié d'un espace fermé : Pascal l'étendrait à tout l'espace (ADR 0006).
@@ -35,7 +35,7 @@ describe('migration de la base (plan M18, point 3 B)', () => {
     expect(outcome).toMatchObject({ status: 'refused', reason: 'measurements-changed' })
   })
 
-  it('refuse avec une erreur claire un plan aux identifiants en double', () => {
+  it('refuse avec une erreur claire un plan aux identifiants en double', async () => {
     const project = createExamplePlanProject(NOW)
     const wall = project.document.elements.find((el): el is WallElement => el.type === 'wall')!
     const outcome = migrateStoredPlan({ ...project, document: { ...project.document, elements: [...project.document.elements, { ...wall }] } })

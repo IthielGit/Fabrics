@@ -33,13 +33,13 @@ const topTotal = (scene: PlanScene) => {
 }
 
 describe('plan de toiture lié au modèle (ROOMIT)', () => {
-  it('pente 1 % → 2 % : les flèches affichent la nouvelle pente', () => {
+  it('pente 1 % → 2 % : les flèches affichent la nouvelle pente', async () => {
     expect(pascalRoofPlan(base.nodes, 'R1')!.slopes.map((s) => Math.round(s.percent * 100) / 100)).toEqual([1, 1])
     const edited = editedInPascal(base, 2, 0.3)
     expect(pascalRoofPlan(edited.nodes, 'R1')!.slopes.map((s) => Math.round(s.percent * 100) / 100)).toEqual([2, 2])
   })
 
-  it('débord 300 → 400 mm : contour, cote d’ensemble (15072 → 15272 mm) et surface en plan suivent', () => {
+  it('débord 300 → 400 mm : contour, cote d’ensemble (15072 → 15272 mm) et surface en plan suivent', async () => {
     expect(topTotal(base)).toBe(15072)
     const edited = editedInPascal(base, 1, 0.4)
     expect(topTotal(edited)).toBe(15272)
@@ -47,8 +47,8 @@ describe('plan de toiture lié au modèle (ROOMIT)', () => {
     expect(plan(edited)).toBeGreaterThan(plan(base))
   })
 
-  it('le projet enregistré ne contient que la scène : aucun plan de toiture gardé à part', () => {
-    const stored = JSON.stringify(toStoredDocument({ kind: 'plan', document: sceneToFabricsView(base), scene: base } as never))
+  it('le projet enregistré ne contient que la scène : aucun plan de toiture gardé à part', async () => {
+    const stored = JSON.stringify((await toStoredDocument({ kind: 'plan', document: sceneToFabricsView(base), scene: base } as never)))
     expect(stored).not.toContain('Pente')
     expect(stored).not.toContain('roof-top')
   })
