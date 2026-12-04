@@ -79,7 +79,7 @@ Hors jalon, à la demande de l'utilisateur (« ça fige quand je crée un nouvea
 
 Signalé par l'utilisateur (capture) : dans le panneau « Mur », section « Composition », la liste « Préréglage » affichait des noms anglais (« Exterior 2x6 — brick veneer »…). Ces noms étaient écrits en dur dans Pascal. Corrigé : `wallPresetLabel` (`packages/pascal/packages/editor/src/components/ui/wall-type/wall-preset-labels.ts`) les passe par Lingui ; noms français avec épaisseurs en mm (ex. « Mur extérieur ossature bois 140 mm — parement brique », « Mur extérieur en parpaing 194 mm — enduit »). Le guide « mur sans matériau » reprend ces noms et n'a plus de tableau de traduction. Vérification : build ✓ lint ✓ tests Fabrics ✓ Biome ✓ ; `check:all` arrêté par un test Pascal trop lent sur ce PC (`raw-legacy-load`, délai de 5 s dépassé, moteur non modifié).
 
-Mis en ligne le 2026-12-04, mais les noms restaient en anglais : Fabrics ne lit pas le catalogue compilé de Pascal mais `src/i18n/pascalTexts.ts`, qu'il faut régénérer (`node scripts/compile-pascal-texts.mjs`) après tout ajout au catalogue français. Régénéré (8 textes ajoutés, rien d'autre), remis en ligne (`ee6ce50`). Vérification : build ✓ lint ✓ 3 659 tests ✓.
+Mis en ligne le 2026-12-04, mais les noms restaient en anglais : Fabrics ne lit pas le catalogue compilé de Pascal mais `src/i18n/pascalTexts.ts`, qu'il faut régénérer (`node scripts/compile-pascal-texts.mjs`) après tout ajout au catalogue français. Régénéré (8 textes ajoutés, rien d'autre), remis en ligne (`ee6ce50`). Vérification : build ✓ lint ✓ 3 659 tests ✓. **Validé en ligne par l'utilisateur le 2026-12-04.**
 
 ### 2026-12-04 — Mise en production de Fabrics + Pascal (M17 à M24)
 
