@@ -188,6 +188,30 @@ describe('B2 : objets dessinés avec les outils de Pascal', () => {
     expect(sceneToFabricsView(rebuilt).page.background).toBe('#fafafa')
   })
 
+  it('une pièce de Pascal qui suit les murs, redessinée par Fabrics, garde le nouveau contour', () => {
+    const scene = withNative()
+    const nodes = { ...scene.nodes, zone_native1: { ...scene.nodes.zone_native1, autoFromWalls: true } }
+    const auto = { ...scene, nodes }
+    const view = sceneToFabricsView(auto)
+    // Autre modification (nom) : la pièce suit toujours les murs.
+    const renamed: FabricsDocument = {
+      ...view,
+      elements: view.elements.map((el) => (el.id === 'zone_native1' ? { ...el, name: 'Séjour' } : el)),
+    }
+    expect(rebuildScene(auto, view, renamed).nodes.zone_native1.autoFromWalls).toBe(true)
+    const fitted: FabricsDocument = {
+      ...view,
+      elements: view.elements.map((el) =>
+        el.id === 'zone_native1' && el.type === 'room' ? { ...el, points: [0, 0, 4500, 0, 4500, 3000, 0, 3000] } : el,
+      ),
+    }
+    const rebuilt = rebuildScene(auto, view, fitted)
+    expect(rebuilt.nodes.zone_native1.autoFromWalls).toBe(false)
+    expect(rebuilt.nodes.zone_native1.polygon).toEqual([[0, 0], [4.5, 0], [4.5, 3], [0, 3]])
+    const room = sceneToFabricsView(rebuilt).elements.find((el) => el.id === 'zone_native1')
+    expect(room?.type === 'room' && room.points).toEqual([0, 0, 4500, 0, 4500, 3000, 0, 3000])
+  })
+
   it('un mur de Pascal déplacé par Fabrics garde son identité et ses propriétés propres', () => {
     const scene = withNative()
     const view = sceneToFabricsView(scene)

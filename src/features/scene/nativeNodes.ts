@@ -75,6 +75,12 @@ export function keepNativeNodes(
       if (changed?.height !== edited.height) keys.push('height')
     } else if (node.type === 'door' || node.type === 'window') keys.push('height')
     nodes[node.id] = { ...node, ...pick(rebuilt, keys), metadata: node.metadata, children: node.children }
+    // Pièce de Pascal qui suit les murs (`autoFromWalls`) : son contour affiché est recalculé depuis les
+    // murs, son `polygon` est ignoré. Un contour redessiné par Fabrics (« Ajuster aux murs », poignées)
+    // la détache des murs, sinon la modification serait sans effet (correction du 2026-12-04).
+    if (node.type === 'zone' && node.autoFromWalls === true && !deepEqual(changed?.points, edited.points)) {
+      nodes[node.id] = { ...nodes[node.id], autoFromWalls: false }
+    }
   }
 
   // Nœuds venus de Fabrics : ils gardent les propriétés que seul Pascal connaît (composition du mur,
