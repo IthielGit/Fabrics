@@ -185,3 +185,10 @@ l'hôte, Pascal se comporte exactement comme avant (mètres, 1 décimale, menu d
   chaque plan. Les nœuds intégrés (`pascal:core` et ceux enregistrés sans module) ne changent pas.
 - Test ajouté dans `registered-systems.test.tsx` (rien n'est chargé sans nœud, chargement au premier nœud,
   système gardé après suppression).
+
+## Correctifs du 2026-12-04 (retours de l'utilisateur)
+
+- `packages/editor/src/hooks/use-keyboard.ts` : `isToolOwnedLetter(letter)`. Une lettre qu'un outil armé lit
+  lui-même n'est plus prise par les raccourcis à une lettre : pendant la pose d'une porte ou d'une fenêtre,
+  `O` (type) et `L` (style) ; pendant le tracé d'une toiture, `P` (surface de pose). Avant, `O` ouvrait le
+  catalogue d'objets et `P` l'outil Pièce. Test ajouté dans `use-keyboard.test.ts`.

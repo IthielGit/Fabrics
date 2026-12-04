@@ -30,6 +30,7 @@ import {
   canRunGlobalRotationShortcut,
   hasSceneKeyboardFocus,
   isToolOwnedCanopyForm,
+  isToolOwnedLetter,
   isToolOwnedRotation,
   markToolCancelConsumed,
   openItemCatalogFromShortcut,
@@ -199,6 +200,21 @@ describe('rotation shortcut ownership', () => {
     expect(isToolOwnedCanopyForm()).toBe(true)
     useEditor.getState().armToolMode({ mode: 'build', tool: 'wall' })
     expect(isToolOwnedCanopyForm()).toBe(false)
+  })
+
+  test('leaves O and L to door and window placement, P to the roof tool (Fabrics)', () => {
+    useEditor.getState().armToolMode({ mode: 'build', tool: 'door' })
+    expect(isToolOwnedLetter('o')).toBe(true)
+    expect(isToolOwnedLetter('l')).toBe(true)
+    expect(isToolOwnedLetter('w')).toBe(false)
+    useEditor.getState().armToolMode({ mode: 'build', tool: 'window' })
+    expect(isToolOwnedLetter('o')).toBe(true)
+    useEditor.getState().armToolMode({ mode: 'build', tool: 'roof' })
+    expect(isToolOwnedLetter('p')).toBe(true)
+    expect(isToolOwnedLetter('o')).toBe(false)
+    useEditor.getState().armToolMode({ mode: 'build', tool: 'wall' })
+    expect(isToolOwnedLetter('o')).toBe(false)
+    expect(isToolOwnedLetter('p')).toBe(false)
   })
 })
 

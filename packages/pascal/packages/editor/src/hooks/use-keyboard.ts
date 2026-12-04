@@ -381,6 +381,23 @@ export const isToolOwnedCanopyForm = () => {
   return editor.mode === 'build' && editor.tool === 'lean-to-extension'
 }
 
+/**
+ * Fabrics (2026-12-04): letters an armed tool reads itself, kept from the
+ * single-letter shortcuts. Placing a door or window, O cycles its type and L
+ * its style (O alone would open the catalog); drawing a roof, P cycles the
+ * placement surface (P alone would arm the Room tool).
+ */
+export const isToolOwnedLetter = (letter: string): boolean => {
+  const editor = useEditor.getState()
+  const moving = getMovingNode()
+  const placingOpening =
+    (editor.mode === 'build' && (editor.tool === 'door' || editor.tool === 'window')) ||
+    moving?.type === 'door' ||
+    moving?.type === 'window'
+  if (placingOpening && (letter === 'o' || letter === 'l')) return true
+  return editor.mode === 'build' && editor.tool === 'roof' && letter === 'p'
+}
+
 export const canRunGlobalRotationShortcut = () =>
   useInteractionScope.getState().scope.kind !== 'mesh-editing'
 
@@ -928,7 +945,8 @@ export const useKeyboard = ({
         !isTypingTarget(e.target) &&
         !useDeleteConfirmation.getState().request &&
         // The canopy tool's form owns F.
-        !(letter === 'f' && isToolOwnedCanopyForm())
+        !(letter === 'f' && isToolOwnedCanopyForm()) &&
+        !isToolOwnedLetter(letter)
       if (!ours) {
         if (e.key === 'Escape' || isTypingTarget(e.target) || letter !== null) dropPending()
         else if (!MODIFIER_KEYS.has(e.key) && pendingPrefix) flushPending()
