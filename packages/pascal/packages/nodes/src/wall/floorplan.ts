@@ -91,6 +91,8 @@ export type WallFloorplanLevelData = {
   documentLayerMiters: WallLayerMiterData
   /** Built on first read: a level whose plan shows no automatic dimensions never pays for it. */
   readonly constructionDimensions: WallConstructionDimensionPlan
+  /** The client plan's strings (overall sizes only), also built on first read. */
+  readonly overallConstructionDimensions: WallConstructionDimensionPlan
 }
 
 // --- Assembly layer lines ---------------------------------------------------
@@ -252,6 +254,7 @@ export function computeWallFloorplanLevelData({
   const miters = calculateLevelMiters(walls)
   const documentMiters = calculateLevelMiters(documentWalls)
   let constructionDimensions: WallConstructionDimensionPlan | undefined
+  let overallConstructionDimensions: WallConstructionDimensionPlan | undefined
   return {
     miters,
     documentMiters,
@@ -264,6 +267,15 @@ export function computeWallFloorplanLevelData({
         constructionDimensionStandard(FINISHED_FACE_DIMENSIONS),
       )
       return constructionDimensions
+    },
+    get overallConstructionDimensions() {
+      overallConstructionDimensions ??= buildLevelWallConstructionDimensionPlan(
+        siblings,
+        nodes,
+        constructionDimensionStandard(FINISHED_FACE_DIMENSIONS),
+        'overall',
+      )
+      return overallConstructionDimensions
     },
   }
 }
@@ -286,7 +298,7 @@ export function computeWallFloorplanLevelData({
  * direct builder callers.
  */
 export function buildWallFloorplan(node: WallNode, ctx: GeometryContext): FloorplanGeometry | null {
-  const { automaticDimensions, metricNotation, purpose, wallDimensionFaces } =
+  const { automaticDimensions, dimensionDetail, metricNotation, purpose, wallDimensionFaces } =
     readFloorplanContext(ctx)
   const documentMode = purpose === 'document'
   const wallForPurpose = (wall: WallNode) => (documentMode ? wall : exaggerateWallThickness(wall))
@@ -414,7 +426,11 @@ export function buildWallFloorplan(node: WallNode, ctx: GeometryContext): Floorp
         }),
       )
     } else {
-      const planned = levelData?.constructionDimensions.get(node.id)
+      const planned = (
+        dimensionDetail === 'overall'
+          ? levelData?.overallConstructionDimensions
+          : levelData?.constructionDimensions
+      )?.get(node.id)
       if (planned) {
         children.push(
           ...renderPlannedConstructionDimensions(

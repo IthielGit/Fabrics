@@ -144,3 +144,19 @@ l'hôte, Pascal se comporte exactement comme avant (mètres, 1 décimale, menu d
   boîte d'un polygone n'est plus testé contre lui (`buildBoundarySegments`). Résultat inchangé ;
   l'emprise d'un niveau de 250 murs est calculée plusieurs fois plus vite (emprises, dalles de niveau,
   quantitatif et DQE de Fabrics). Tests existants de `polygon-union.test.ts` inchangés et verts.
+
+## M24 (2026-12-04) — détail des cotes automatiques (plan Client de Fabrics)
+
+- `packages/core/src/lib/floorplan/context.ts` : `FloorplanDimensionDetail` (`complete` | `overall`),
+  `DEFAULT_FLOORPLAN_DIMENSION_DETAIL`, `normalizeFloorplanDimensionDetail` ; champ `dimensionDetail` dans
+  l'extension de contexte du plan et dans `FloorplanViewState`.
+- `packages/nodes/src/wall/construction-dimensions.ts` : `buildLevelWallConstructionDimensionPlan` prend un
+  4e paramètre `detail`. En `overall`, une façade ne garde que sa cote `overall` (placée sur la première
+  ligne), un mur intérieur seulement sa cote `interior-overall`, et un mur extérieur n'a plus de cotes
+  intérieures. Test ajouté dans `construction-dimensions.test.ts`.
+- `packages/nodes/src/wall/floorplan.ts` : `WallFloorplanLevelData.overallConstructionDimensions`
+  (construit à la première lecture) ; `buildWallFloorplan` le lit quand `dimensionDetail === 'overall'`.
+- `packages/editor/src/store/use-floorplan-annotation-visibility.ts` : `dimensionDetail` mémorisé +
+  `setDimensionDetail`.
+- `editor-2d/renderers/floorplan-registry-layer.tsx` et `lib/floorplan/floorplan-export.tsx` : le réglage est
+  transmis au contexte du plan (dépendances du cache comprises) et à l'export PDF du plan.

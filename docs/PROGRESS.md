@@ -53,6 +53,13 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-04 — M24 · correction après l'essai de l'utilisateur : cotes Client trop détaillées
+
+Signalé par l'utilisateur : « les cotations client sont trop détaillées ».
+- **Cause** : en Client, le plan de Pascal dessinait les mêmes chaînes de cotes qu'en Technique (largeurs de baies, positions des baies, cloisons, poteaux, décrochements, cote totale, et à l'intérieur chaque tronçon entre baies) ; seuls les repères d'ouvertures et le quadrillage étaient retirés.
+- **Corrigé** : nouveau réglage Pascal « détail des cotes » (`complete` / `overall`, `FloorplanDimensionDetail`, mémorisé avec les autres réglages d'affichage). **Client** = `overall` : une seule cote totale par façade, posée sur la première ligne (près du mur), et une seule cote par mur intérieur ; plus de cote intérieure sur les murs extérieurs. **Technique** = `complete`, inchangé. Le PDF du plan de Pascal suit le même réglage. Un plan déjà réglé en Client avant ce jour passe en détail global à l'ouverture.
+- Fichiers : Pascal `core/lib/floorplan/context.ts`, `nodes/wall/construction-dimensions.ts`, `nodes/wall/floorplan.ts`, `editor/store/use-floorplan-annotation-visibility.ts`, `editor/…/floorplan-registry-layer.tsx`, `editor/lib/floorplan/floorplan-export.tsx` (noté dans `FABRICS_CHANGES.md`) ; Fabrics `pascalDimensioning.ts`, `useDimensioningBridge.ts`, `editor-types.d.ts`. Tests : `construction-dimensions.test.ts` (Pascal), `pascalDimensioning.test.ts`.
+
 ### 2026-11-30 — M24 · corrections après l'essai de l'utilisateur : « Voir sur le plan » et cotation automatique
 
 Signalé par l'utilisateur : « Voir sur le plan » ne fait rien ; les cotations automatiques ne marchent pas ; les métrés sont remplis mais aucune cote.

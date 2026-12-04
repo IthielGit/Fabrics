@@ -2,6 +2,7 @@ import {
   type AnyNode,
   type ColumnNode,
   type DoorNode,
+  type FloorplanDimensionDetail,
   type FloorplanGeometry,
   type FloorplanPoint,
   type GeometryContext,
@@ -103,7 +104,9 @@ export function buildLevelWallConstructionDimensionPlan(
   walls: ReadonlyArray<WallNode>,
   nodes: Record<string, AnyNode>,
   standard: ConstructionDimensionDrawingStandard = DEFAULT_CONSTRUCTION_DIMENSION_STANDARD,
+  detail: FloorplanDimensionDetail = 'complete',
 ): WallConstructionDimensionPlan {
+  const overallOnly = detail === 'overall'
   const dimensionsByWallId = new Map<string, PlannedConstructionDimension[]>()
   const wallNetworkById = buildWallNetworkIndex(walls)
   const interiorWallIds = new Set(
@@ -272,7 +275,14 @@ export function buildLevelWallConstructionDimensionPlan(
       )
       dimensionsByWallId.set(
         representative.wall.id,
-        finalizeDimensionTiers(pending, tangent, normal, structuralFaceCoordinate, standard),
+        finalizeDimensionTiers(
+          // The client plan keeps only the overall size, drawn on the first tier.
+          overallOnly ? pending.filter((entry) => entry.tier === 'overall') : pending,
+          tangent,
+          normal,
+          structuralFaceCoordinate,
+          standard,
+        ),
       )
     }
   }
@@ -283,10 +293,20 @@ export function buildLevelWallConstructionDimensionPlan(
     const roomSideNormal = interiorWallIds.has(wall.id)
       ? undefined
       : enclosedRoomSideNormal(wall, walls)
-    if (!interiorWallIds.has(wall.id) && (openings.length === 0 || roomSideNormal === null)) {
+    // An exterior wall gets inside spans only to place its openings: none on the client plan.
+    if (
+      !interiorWallIds.has(wall.id) &&
+      (overallOnly || openings.length === 0 || roomSideNormal === null)
+    ) {
       continue
     }
-    const planned = buildInteriorWallDimensions(wall, walls, openings, standard, roomSideNormal)
+    const planned = buildInteriorWallDimensions(
+      wall,
+      walls,
+      overallOnly ? [] : openings,
+      standard,
+      roomSideNormal,
+    )
     if (planned.length === 0) continue
     dimensionsByWallId.set(wall.id, [...(dimensionsByWallId.get(wall.id) ?? []), ...planned])
   }

@@ -9,9 +9,17 @@ import type { DimensioningMode } from './types'
  */
 export type PascalFloorplanMode = 'default' | 'expert'
 
+/**
+ * Détail des cotes automatiques de Pascal (ajout Fabrics du 2026-12-04) : `complete` dessine toutes
+ * les chaînes (baies, cloisons, poteaux, décrochements) ; `overall` seulement les cotes totales du
+ * bâtiment et une cote par mur intérieur. Le plan Client était trop détaillé.
+ */
+export type PascalDimensionDetail = 'complete' | 'overall'
+
 export interface PascalDimensionState {
   mode: PascalFloorplanMode
   showDimensions: boolean
+  dimensionDetail: PascalDimensionDetail
   visibility: { automaticDimensions: boolean; openingMarks: boolean; structuralGrids: boolean }
 }
 
@@ -25,6 +33,7 @@ export function pascalDimensionsFor(mode: DimensioningMode, current: PascalDimen
   return {
     mode: 'expert',
     showDimensions: true,
+    dimensionDetail: technical ? 'complete' : 'overall',
     visibility: { automaticDimensions: true, openingMarks: technical, structuralGrids: technical },
   }
 }
@@ -40,6 +49,7 @@ export function samePascalDimensions(a: PascalDimensionState, b: PascalDimension
   return (
     a.mode === b.mode &&
     a.showDimensions === b.showDimensions &&
+    a.dimensionDetail === b.dimensionDetail &&
     a.visibility.automaticDimensions === b.visibility.automaticDimensions &&
     a.visibility.openingMarks === b.visibility.openingMarks &&
     a.visibility.structuralGrids === b.visibility.structuralGrids

@@ -5,6 +5,7 @@ import {
   type AnyNodeId,
   type ConstructionDrawingType,
   FLOORPLAN_VIEW_ROTATION_DEG,
+  type FloorplanDimensionDetail,
   type FloorplanGeometry,
   type FloorplanMetricNotation,
   type FloorplanPalette,
@@ -126,6 +127,7 @@ export function resolveFloorplanExportViewState(
   metricNotation: FloorplanMetricNotation,
   wallDimensionFaces?: FloorplanWallDimensionFaces,
   automaticDimensions = true,
+  dimensionDetail?: FloorplanDimensionDetail,
 ) {
   return {
     ...NEUTRAL_VIEW_STATE,
@@ -133,6 +135,7 @@ export function resolveFloorplanExportViewState(
     unit,
     metricNotation,
     wallDimensionFaces,
+    dimensionDetail,
   }
 }
 
@@ -224,6 +227,7 @@ export async function exportFloorplanPdf(scope: FloorplanExportScope): Promise<v
         drawingType,
         expertAnnotationState.wallDimensionFaces,
         installedPlugins,
+        expertAnnotationState.dimensionDetail,
       )
       const schedules = collectFloorplanSchedules(nodes, level.id, unit, scope)
       if (geometries.length === 0 && schedules.length === 0) continue
@@ -782,6 +786,8 @@ export function collectFloorplanGeometry(
   wallDimensionFaces: FloorplanWallDimensionFaces,
   /** `undefined` = legacy scene without install state: every loaded kind draws. */
   installedPlugins: readonly string[] | undefined,
+  /** The plan's dimension detail (Fabrics: the client plan draws overall sizes only). */
+  dimensionDetail?: FloorplanDimensionDetail,
 ): ExportGeometry[] {
   const noLiveOverrides = new Map<string, LiveNodeOverrides>()
   const levelNodeIdsByType = new Map<string, AnyNodeId[]>()
@@ -903,6 +909,7 @@ export function collectFloorplanGeometry(
         metricNotation,
         wallDimensionFaces,
         annotationVisibility.automaticDimensions,
+        dimensionDetail,
       ),
       levelData,
     )

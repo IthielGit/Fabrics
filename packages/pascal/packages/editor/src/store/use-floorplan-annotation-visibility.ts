@@ -1,8 +1,11 @@
 'use client'
 
 import {
+  DEFAULT_FLOORPLAN_DIMENSION_DETAIL,
   DEFAULT_FLOORPLAN_WALL_DIMENSION_FACES,
+  type FloorplanDimensionDetail,
   type FloorplanWallDimensionFaces,
+  normalizeFloorplanDimensionDetail,
   normalizeFloorplanWallDimensionFaces,
 } from '@pascal-app/core'
 import { create } from 'zustand'
@@ -18,12 +21,14 @@ type PersistedFloorplanAnnotationState = {
   visibility: FloorplanAnnotationVisibility
   showDimensions: boolean
   wallDimensionFaces: FloorplanWallDimensionFaces
+  dimensionDetail: FloorplanDimensionDetail
 }
 
 type FloorplanAnnotationVisibilityState = PersistedFloorplanAnnotationState & {
   setCategory: (category: FloorplanAnnotationCategory, visible: boolean) => void
   setShowDimensions: (shown: boolean) => void
   setWallDimensionFaces: (faces: FloorplanWallDimensionFaces) => void
+  setDimensionDetail: (detail: FloorplanDimensionDetail) => void
   reset: () => void
 }
 
@@ -31,6 +36,7 @@ const defaultState = (): PersistedFloorplanAnnotationState => ({
   visibility: { ...DEFAULT_FLOORPLAN_ANNOTATION_VISIBILITY },
   showDimensions: true,
   wallDimensionFaces: DEFAULT_FLOORPLAN_WALL_DIMENSION_FACES,
+  dimensionDetail: DEFAULT_FLOORPLAN_DIMENSION_DETAIL,
 })
 
 /**
@@ -47,6 +53,7 @@ function normalizeFloorplanAnnotationState(persisted: unknown): PersistedFloorpl
     visibility: normalizeFloorplanAnnotationVisibility(record.visibility),
     showDimensions: record.showDimensions !== false,
     wallDimensionFaces: normalizeFloorplanWallDimensionFaces(record.wallDimensionFaces),
+    dimensionDetail: normalizeFloorplanDimensionDetail(record.dimensionDetail),
   }
 }
 
@@ -64,6 +71,7 @@ const useFloorplanAnnotationVisibility = create<FloorplanAnnotationVisibilitySta
         set((state) => ({ visibility: { ...state.visibility, [category]: visible } })),
       setShowDimensions: (showDimensions) => set({ showDimensions }),
       setWallDimensionFaces: (wallDimensionFaces) => set({ wallDimensionFaces }),
+      setDimensionDetail: (dimensionDetail) => set({ dimensionDetail }),
       reset: () => set(defaultState()),
     }),
     {
@@ -77,6 +85,7 @@ const useFloorplanAnnotationVisibility = create<FloorplanAnnotationVisibilitySta
           visibility: state.visibility,
           showDimensions: state.showDimensions,
           wallDimensionFaces: state.wallDimensionFaces,
+          dimensionDetail: state.dimensionDetail,
         }) as FloorplanAnnotationVisibilityState,
     },
   ),

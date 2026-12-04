@@ -83,6 +83,8 @@ export declare const useFloorplanMode: {
 /** Affichage → Dimensions, et catégories d'annotations du mode Expert. */
 export interface FloorplanAnnotationVisibilityState {
   showDimensions: boolean
+  /** Détail des cotes automatiques (ajout Fabrics du 2026-12-04) : toutes les chaînes ou cotes totales. */
+  dimensionDetail: 'complete' | 'overall'
   visibility: Record<
     | 'automaticDimensions'
     | 'contextualDimensions'
@@ -97,6 +99,7 @@ export interface FloorplanAnnotationVisibilityState {
     boolean
   >
   setShowDimensions(shown: boolean): void
+  setDimensionDetail(detail: 'complete' | 'overall'): void
   setCategory(category: keyof FloorplanAnnotationVisibilityState['visibility'], visible: boolean): void
 }
 export declare const useFloorplanAnnotationVisibility: {

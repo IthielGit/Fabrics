@@ -11,10 +11,11 @@ import { useEditorStore } from '../stores/editorStore'
 
 function readPascal(): PascalDimensionState {
   const { mode } = useFloorplanMode.getState()
-  const { showDimensions, visibility } = useFloorplanAnnotationVisibility.getState()
+  const { showDimensions, dimensionDetail, visibility } = useFloorplanAnnotationVisibility.getState()
   return {
     mode,
     showDimensions,
+    dimensionDetail,
     visibility: {
       automaticDimensions: visibility.automaticDimensions,
       openingMarks: visibility.openingMarks,
@@ -29,6 +30,7 @@ function writePascal(next: PascalDimensionState): void {
   const annotations = useFloorplanAnnotationVisibility.getState()
   if (current.mode !== next.mode) useFloorplanMode.getState().setMode(next.mode)
   if (current.showDimensions !== next.showDimensions) annotations.setShowDimensions(next.showDimensions)
+  if (current.dimensionDetail !== next.dimensionDetail) annotations.setDimensionDetail(next.dimensionDetail)
   for (const category of ['automaticDimensions', 'openingMarks', 'structuralGrids'] as const) {
     if (current.visibility[category] !== next.visibility[category]) annotations.setCategory(category, next.visibility[category])
   }
@@ -55,9 +57,12 @@ export function useDimensioningBridge(enabled: boolean): void {
     }
     const fromPascal = () =>
       sync(() => {
-        const mode = dimensioningFromPascal(readPascal())
+        const current = readPascal()
+        const mode = dimensioningFromPascal(current)
         const store = useEditorStore.getState()
         if (store.dimensioningMode !== mode) store.setDimensioningMode(mode)
+        // Le détail suit la cotation (un plan Client enregistré avant le 2026-12-04 était complet).
+        writePascal(pascalDimensionsFor(mode, current))
       })
     const toPascal = () => sync(() => writePascal(pascalDimensionsFor(useEditorStore.getState().dimensioningMode, readPascal())))
 
@@ -79,7 +84,12 @@ export function useDimensioningBridge(enabled: boolean): void {
       else if (state.mode !== previous.mode) fromPascal()
     })
     const offAnnotations = useFloorplanAnnotationVisibility.subscribe((state, previous) => {
-      if (state.showDimensions !== previous.showDimensions || state.visibility !== previous.visibility) fromPascal()
+      if (
+        state.showDimensions !== previous.showDimensions ||
+        state.dimensionDetail !== previous.dimensionDetail ||
+        state.visibility !== previous.visibility
+      )
+        fromPascal()
     })
     const offFabrics = useEditorStore.subscribe((state, previous) => {
       if (state.dimensioningMode !== previous.dimensioningMode) toPascal()

@@ -22,6 +22,19 @@ export function normalizeFloorplanWallDimensionFaces(value: unknown): FloorplanW
     ? value
     : DEFAULT_FLOORPLAN_WALL_DIMENSION_FACES
 }
+
+/**
+ * How much the Expert plan's automatic wall dimensions show (Fabrics, 2026-12-04):
+ * `complete` draws every chain (opening widths, openings, partitions, columns,
+ * jogs, overall sizes, interior spans); `overall` draws only the overall
+ * outside sizes and one clear span per interior wall — the client plan.
+ */
+export type FloorplanDimensionDetail = 'complete' | 'overall'
+export const DEFAULT_FLOORPLAN_DIMENSION_DETAIL: FloorplanDimensionDetail = 'complete'
+
+export function normalizeFloorplanDimensionDetail(value: unknown): FloorplanDimensionDetail {
+  return value === 'overall' ? 'overall' : DEFAULT_FLOORPLAN_DIMENSION_DETAIL
+}
 export type FloorplanAnnotationRole =
   | 'automatic-dimension'
   | 'contextual-dimension'
@@ -83,6 +96,7 @@ type FloorplanContextExtension = {
   roomLabelOverlay: boolean
   metricNotation: FloorplanMetricNotation
   wallDimensionFaces: FloorplanWallDimensionFaces
+  dimensionDetail: FloorplanDimensionDetail
 }
 
 export function floorplanGeometryMetadata(
@@ -149,6 +163,7 @@ export function createFloorplanContextExtensions(
       roomLabelOverlay: values.roomLabelOverlay === true,
       metricNotation: values.metricNotation === 'millimeters' ? 'millimeters' : 'meters',
       wallDimensionFaces: normalizeFloorplanWallDimensionFaces(values.wallDimensionFaces),
+      dimensionDetail: normalizeFloorplanDimensionDetail(values.dimensionDetail),
     } satisfies FloorplanContextExtension,
   }
 }
@@ -164,6 +179,7 @@ export function readFloorplanContext(ctx: GeometryContext): FloorplanContextExte
       roomLabelOverlay: extension.roomLabelOverlay === true,
       metricNotation: extension.metricNotation === 'millimeters' ? 'millimeters' : 'meters',
       wallDimensionFaces: normalizeFloorplanWallDimensionFaces(extension.wallDimensionFaces),
+      dimensionDetail: normalizeFloorplanDimensionDetail(extension.dimensionDetail),
     }
   }
   return {
@@ -173,6 +189,7 @@ export function readFloorplanContext(ctx: GeometryContext): FloorplanContextExte
     roomLabelOverlay: false,
     metricNotation: 'meters',
     wallDimensionFaces: DEFAULT_FLOORPLAN_WALL_DIMENSION_FACES,
+    dimensionDetail: DEFAULT_FLOORPLAN_DIMENSION_DETAIL,
   }
 }
 
@@ -198,6 +215,7 @@ export type FloorplanViewState = {
   /** Room labels drawn as screen pills (see `FloorplanContextExtension.roomLabelOverlay`). */
   roomLabelOverlay?: boolean
   wallDimensionFaces?: FloorplanWallDimensionFaces
+  dimensionDetail?: FloorplanDimensionDetail
   highlighted: boolean
   hovered: boolean
   moving: boolean
@@ -249,6 +267,7 @@ export function buildFloorplanContext(
       drafting: viewState.drafting === true,
       roomLabelOverlay: viewState.roomLabelOverlay === true,
       wallDimensionFaces: viewState.wallDimensionFaces,
+      dimensionDetail: viewState.dimensionDetail,
     }),
     viewState: viewState.palette
       ? {

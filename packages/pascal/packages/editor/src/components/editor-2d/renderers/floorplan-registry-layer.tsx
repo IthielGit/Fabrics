@@ -10,6 +10,7 @@ import {
   emitter,
   type FloorplanAffordanceSession,
   type FloorplanAnnotationRole,
+  type FloorplanDimensionDetail,
   type FloorplanGeometry,
   type FloorplanPalette,
   type FloorplanPoint,
@@ -413,6 +414,7 @@ type NodeDeps = {
   unit: 'metric' | 'imperial'
   metricNotation: 'meters' | 'millimeters'
   wallDimensionFaces?: FloorplanWallDimensionFaces
+  dimensionDetail?: FloorplanDimensionDetail
   selected: boolean
   highlighted: boolean
   hovered: boolean
@@ -655,6 +657,7 @@ export const FloorplanRegistryLayer = memo(function FloorplanRegistryLayer() {
   const annotationVisibility = useFloorplanAnnotationVisibility((s) => s.visibility)
   const showDimensions = useFloorplanAnnotationVisibility((s) => s.showDimensions)
   const wallDimensionFaces = useFloorplanAnnotationVisibility((s) => s.wallDimensionFaces)
+  const dimensionDetail = useFloorplanAnnotationVisibility((s) => s.dimensionDetail)
   const floorplanMode = useFloorplanMode((s) => s.mode)
   // Elevator builders read runtime state imperatively, so entries include this
   // rare-changing ref in their cache deps.
@@ -1679,6 +1682,7 @@ export const FloorplanRegistryLayer = memo(function FloorplanRegistryLayer() {
         unit={unit}
         metricNotation={metricNotation}
         wallDimensionFaces={wallDimensionFaces}
+        dimensionDetail={dimensionDetail}
         visibilityRootId={
           entry.visibilityRootId ?? (entry.ctxOverrides ? undefined : (levelId as AnyNodeId))
         }
@@ -1769,6 +1773,7 @@ function FloorplanAnnotationLayoutResolver({ active }: { active: boolean }) {
   const annotationVisibility = useFloorplanAnnotationVisibility((state) => state.visibility)
   const showDimensions = useFloorplanAnnotationVisibility((state) => state.showDimensions)
   const wallDimensionFaces = useFloorplanAnnotationVisibility((state) => state.wallDimensionFaces)
+  const dimensionDetail = useFloorplanAnnotationVisibility((state) => state.dimensionDetail)
   const floorplanMode = useFloorplanMode((state) => state.mode)
   const layoutInputs = useMemo(
     () => ({
@@ -1779,6 +1784,7 @@ function FloorplanAnnotationLayoutResolver({ active }: { active: boolean }) {
       settledLayoutEpoch,
       showDimensions,
       wallDimensionFaces,
+      dimensionDetail,
       floorplanMode,
     }),
     [
@@ -1789,6 +1795,7 @@ function FloorplanAnnotationLayoutResolver({ active }: { active: boolean }) {
       settledLayoutEpoch,
       showDimensions,
       wallDimensionFaces,
+      dimensionDetail,
       floorplanMode,
     ],
   )
@@ -2061,6 +2068,7 @@ type FloorplanRegistryEntryProps = {
   unit: 'metric' | 'imperial'
   metricNotation: 'meters' | 'millimeters'
   wallDimensionFaces: FloorplanWallDimensionFaces
+  dimensionDetail: FloorplanDimensionDetail
   visibilityRootId: AnyNodeId | undefined
 }
 
@@ -2099,6 +2107,7 @@ const FloorplanRegistryEntry = memo(function FloorplanRegistryEntry({
   unit,
   metricNotation,
   wallDimensionFaces,
+  dimensionDetail,
   visibilityRootId,
 }: FloorplanRegistryEntryProps): React.ReactElement | null {
   // A node an agent just built is drawn on its construction-reveal turn, as in 3D.
@@ -2293,6 +2302,7 @@ const FloorplanRegistryEntry = memo(function FloorplanRegistryEntry({
     unit,
     metricNotation,
     wallDimensionFaces,
+    dimensionDetail,
     visibilityRootId,
   })
   const rawGeometry = cacheEntry ? cacheEntry[pass] : null
@@ -2366,6 +2376,7 @@ type BuildFloorplanEntryGeometryArgs = {
   unit: 'metric' | 'imperial'
   metricNotation: 'meters' | 'millimeters'
   wallDimensionFaces?: FloorplanWallDimensionFaces
+  dimensionDetail?: FloorplanDimensionDetail
   visibilityRootId: AnyNodeId | undefined
 }
 
@@ -2426,6 +2437,7 @@ export function buildFloorplanEntryGeometry({
   unit,
   metricNotation,
   wallDimensionFaces,
+  dimensionDetail,
   visibilityRootId,
 }: BuildFloorplanEntryGeometryArgs): CacheEntry | null {
   const def = nodeRegistry.get(node.type)
@@ -2454,6 +2466,7 @@ export function buildFloorplanEntryGeometry({
     unit,
     metricNotation,
     wallDimensionFaces,
+    dimensionDetail,
     selected,
     highlighted,
     hovered,
@@ -2541,6 +2554,7 @@ export function buildFloorplanEntryGeometry({
     metricNotation,
     roomLabelOverlay: true,
     wallDimensionFaces,
+    dimensionDetail,
     highlighted,
     hovered,
     moving,
@@ -2567,6 +2581,7 @@ export function buildFloorplanEntryGeometry({
           purpose: 'edit',
           roomLabelOverlay: true,
           wallDimensionFaces,
+          dimensionDetail,
         }),
         viewState: palette
           ? {
@@ -3928,6 +3943,7 @@ function nodeDepsEqual(a: NodeDeps, b: NodeDeps): boolean {
     'unit',
     'metricNotation',
     'wallDimensionFaces',
+    'dimensionDetail',
     'selected',
     'highlighted',
     'hovered',

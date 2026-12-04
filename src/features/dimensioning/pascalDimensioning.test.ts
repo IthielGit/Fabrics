@@ -5,6 +5,7 @@ import { dimensioningFromPascal, pascalDimensionsFor, samePascalDimensions, type
 const cleanPlan: PascalDimensionState = {
   mode: 'default',
   showDimensions: true,
+  dimensionDetail: 'complete',
   visibility: { automaticDimensions: true, openingMarks: true, structuralGrids: true },
 }
 
@@ -13,8 +14,10 @@ describe('cotation de Fabrics sur le plan de Pascal', () => {
     expect(pascalDimensionsFor('client', cleanPlan)).toEqual({
       mode: 'expert',
       showDimensions: true,
+      dimensionDetail: 'overall',
       visibility: { automaticDimensions: true, openingMarks: false, structuralGrids: false },
     })
+    expect(pascalDimensionsFor('execution', cleanPlan).dimensionDetail).toBe('complete')
     expect(pascalDimensionsFor('execution', cleanPlan).visibility).toEqual({ automaticDimensions: true, openingMarks: true, structuralGrids: true })
   })
 

@@ -336,6 +336,40 @@ describe('buildLevelWallConstructionDimensionPlan', () => {
     })
   })
 
+  test('overall detail keeps only the overall size, on the first tier (Fabrics client plan)', () => {
+    const exterior = wall()
+    const partition = wall({
+      id: 'wall_partition',
+      start: [4, 0],
+      end: [4, -4],
+      frontSide: 'interior',
+      backSide: 'interior',
+    })
+    const door = DoorNode.parse({
+      id: 'door_entry',
+      parentId: exterior.id,
+      position: [2, 1.05, 0],
+      width: 1,
+    })
+    const nodes = { [door.id]: door } satisfies Record<string, AnyNode>
+
+    const plan = buildLevelWallConstructionDimensionPlan(
+      [exterior, partition],
+      nodes,
+      undefined,
+      'overall',
+    )
+    const exteriorPlanned = plan.get(exterior.id) ?? []
+    expect(exteriorPlanned.map((entry) => entry.tier)).toEqual(['overall'])
+    expect(Number(exteriorPlanned[0]?.offsetDistance.toFixed(2))).toBe(0.55)
+    expect(dimensionTexts(renderPlannedConstructionDimensions(exteriorPlanned, 'metric'))).toEqual([
+      '10m',
+    ])
+    expect(
+      (plan.get(partition.id) ?? []).every((entry) => entry.tier === 'interior-overall'),
+    ).toBe(true)
+  })
+
   test('spaces the opening-width tier from the wall like the following dimension tiers', () => {
     const exterior = wall()
     const door = DoorNode.parse({
