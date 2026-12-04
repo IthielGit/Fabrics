@@ -2,7 +2,7 @@ import { AlertTriangle } from 'lucide-react'
 import type { MetresWarning } from '../../features/measurements/warnings'
 import { fr } from '../../i18n/fr'
 import { metresWarningAdvice, metresWarningText } from './metresWarningText'
-import { focusWarning, fixWarning } from './warningActions'
+import { fixButtonText, focusWarning, fixWarning } from './warningActions'
 import { useGuideStore } from '../../stores/guideStore'
 import { WARNING_GROUP } from '../../features/measurements/controls'
 
@@ -82,10 +82,10 @@ export default function MetresWarningList({
                   <button
                     type="button"
                     onClick={() => fixWarning(warning)}
-                    title={warning.kind === 'wallGap' ? t.fixGapHint : t.fixOverlapHint}
+                    title={fixButtonText(warning).hint}
                     className="rounded border border-amber-500 bg-white px-1.5 py-px font-medium text-amber-900 hover:bg-amber-100"
                   >
-                    {warning.kind === 'wallGap' ? t.fixGap : t.fixOverlap}
+                    {fixButtonText(warning).label}
                   </button>
                 )}
               </div>

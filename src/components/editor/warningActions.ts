@@ -49,16 +49,32 @@ export function focusWarning(warning: MetresWarning): void {
   }
 }
 
-/** Vrai si le point propose une correction sûre (raccorder deux murs). */
+/** Vrai si le point propose une correction sûre (raccorder deux murs, ajuster une pièce aux murs). */
 export function canFixWarning(warning: MetresWarning): boolean {
   return 'fix' in warning && Boolean(warning.fix)
 }
 
+/** Libellé du bouton de correction et son infobulle. */
+export function fixButtonText(warning: MetresWarning): { label: string; hint: string } {
+  const t = fr.measurements.warnings
+  if (warning.kind === 'wallGap') return { label: t.fixGap, hint: t.fixGapHint }
+  if (warning.kind === 'coverageGap' || warning.kind === 'coverageOverflow') return { label: t.fixRoom, hint: t.fixRoomHint }
+  return { label: t.fixOverlap, hint: t.fixOverlapHint }
+}
+
 /** Applique la correction proposée (annulable avec Ctrl+Z) ; le contrôle se recalcule tout seul. */
 export function fixWarning(warning: MetresWarning): void {
-  if (!('fix' in warning) || !warning.fix) return
-  const { fix } = warning
   const state = useEditorStore.getState()
+  if (warning.kind === 'coverageGap' || warning.kind === 'coverageOverflow') {
+    const fix = warning.fix
+    if (!fix) return
+    state.updateElements([fix.roomId], (el) => (el.type === 'room' ? { ...el, points: fix.points } : el))
+    state.setNotice(fr.measurements.warnings.roomFixed, 'success')
+    return
+  }
+  if (warning.kind !== 'wallGap' && warning.kind !== 'wallOverlap') return
+  const { fix } = warning
+  if (!fix) return
   state.updateElements([fix.wallId], (el) => (el.type === 'wall' ? applyWallFix(el, fix) : el))
   state.setNotice(fr.measurements.warnings.fixed, 'success')
 }

@@ -761,9 +761,9 @@ export const fr = {
         voidOverflow: 'Déplacez l’escalier ou agrandissez la pièce pour que la trémie reste à l’intérieur.',
         hiddenRoom: 'Réaffichez la pièce dans l’onglet « Scène » (œil barré), ou supprimez-la si elle est inutile.',
         coverageGap:
-          'Ramenez les coins de la pièce contre les murs (Alt + clic sur la pièce), ou redessinez-la : onglet « Construire », groupe « Pièces ». La zone orangée n’est pas couverte.',
+          'Cliquez « Ajuster aux murs » (annulable), ou ramenez vous-même les coins de la pièce contre les murs (Alt + clic sur la pièce), ou redessinez-la : onglet « Construire », groupe « Pièces ». La zone orangée n’est pas couverte.',
         coverageOverflow:
-          'Glissez ses coins jusqu’à la face intérieure des murs (Alt + clic sur la pièce), ou redessinez-la. La zone orangée dépasse.',
+          'Cliquez « Ajuster aux murs » (annulable), ou glissez ses coins jusqu’à la face intérieure des murs (Alt + clic sur la pièce), ou redessinez-la. La zone orangée dépasse.',
         noLevel: 'Coupez-le (Ctrl + X), choisissez le niveau voulu, puis collez-le (Ctrl + V).',
         openingOutside:
           'Glissez l’ouverture le long de son mur, ou réduisez sa « Largeur » dans son panneau (section « Dimensions »).',
@@ -827,6 +827,10 @@ export const fr = {
       fixOverlap: 'Corriger',
       fixOverlapHint: 'Met les deux murs bout à bout, sans superposition. Vous pouvez annuler avec Ctrl+Z.',
       fixed: 'Mur corrigé.',
+      fixRoom: 'Ajuster aux murs',
+      fixRoomHint:
+        'Redessine le contour de la pièce contre les faces des murs qui l’entourent, sans empiéter sur les pièces voisines. Vous pouvez annuler avec Ctrl+Z.',
+      roomFixed: 'Pièce ajustée aux murs.',
       types: {
         room: 'Pièce',
         wall: 'Mur',

@@ -3,8 +3,7 @@ import { CONTROL_GROUPS, countByGroup, type ControlGroup, type ControlItem } fro
 import { useT, type Translate } from '../../i18n/useT'
 import { useEditorStore } from '../../stores/editorStore'
 import { controlAdvice, controlText } from './controlText'
-import { canFixWarning, fixWarning, focusWarning } from './warningActions'
-import { fr } from '../../i18n/fr'
+import { canFixWarning, fixButtonText, fixWarning, focusWarning } from './warningActions'
 import { useGuideStore } from '../../stores/guideStore'
 import { usePlanControls } from './usePlanControls'
 
@@ -48,10 +47,10 @@ function ControlRow({ item, t }: { item: ControlItem; t: Translate }) {
           <button
             type="button"
             className={BUTTON}
-            title={item.warning.kind === 'wallGap' ? fr.measurements.warnings.fixGapHint : fr.measurements.warnings.fixOverlapHint}
+            title={fixButtonText(item.warning).hint}
             onClick={() => fixWarning(item.warning)}
           >
-            {item.warning.kind === 'wallGap' ? fr.measurements.warnings.fixGap : fr.measurements.warnings.fixOverlap}
+            {fixButtonText(item.warning).label}
           </button>
         )}
         {selectIds && (

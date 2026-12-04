@@ -8,8 +8,7 @@ import { useEditorStore } from '../../stores/editorStore'
 import { usePricingStore } from '../../stores/pricingStore'
 import { controlText } from '../editor/controlText'
 import { usePlanControls } from '../editor/usePlanControls'
-import { canFixWarning, fixWarning, focusWarning } from '../editor/warningActions'
-import { fr } from '../../i18n/fr'
+import { canFixWarning, fixButtonText, fixWarning, focusWarning } from '../editor/warningActions'
 import Button from '../ui/Button'
 import { controlGuideContent, controlGuideKind } from './controlGuides'
 import GuideCard, { type GuideStep } from './GuideCard'
@@ -102,7 +101,7 @@ export default function ControlGuide({
             <div className="rounded-md border border-border bg-muted/40 p-2 text-xs">
               <p className="mb-1.5">{t('guide.control.autoFix')}</p>
               <Button variant="primary" className="px-3 py-1.5" onClick={() => fixWarning(item.warning)}>
-                {item.warning.kind === 'wallGap' ? fr.measurements.warnings.fixGap : fr.measurements.warnings.fixOverlap}
+                {fixButtonText(item.warning).label}
               </Button>
             </div>
           )}

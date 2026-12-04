@@ -106,3 +106,41 @@ describe('pièces qui se partagent une zone', () => {
     expect(found[0].area).toBeCloseTo(100 * 2800)
   })
 })
+
+describe('ajustement automatique aux murs (fitted)', () => {
+  const area = (ps: { x: number; y: number }[]) =>
+    Math.abs(ps.reduce((s, p, i) => s + p.x * ps[(i + 1) % ps.length].y - ps[(i + 1) % ps.length].x * p.y, 0)) / 2
+
+  it('pièce trop courte : contour ramené aux faces des murs, 4 coins en mm entiers', () => {
+    const checker = createCoverageChecker(BOX)
+    const salon = room(rect(100, 100, 3800, 2900))
+    const fitted = checker.fitted(salon)
+    expect(fitted).not.toBeNull()
+    expect(fitted).toHaveLength(4)
+    expect(area(fitted ?? [])).toBe(3800 * 2800)
+    expect(fitted?.every((p) => Number.isInteger(p.x) && Number.isInteger(p.y))).toBe(true)
+    // Après correction, plus rien à signaler.
+    expect(createCoverageChecker(BOX).check(room((fitted ?? []).flatMap((p) => [p.x, p.y])))).toEqual([])
+  })
+
+  it('pièce qui dépasse : ramenée aux faces', () => {
+    const fitted = createCoverageChecker(BOX).fitted(room(rect(-300, 100, 3900, 2900)))
+    expect(area(fitted ?? [])).toBe(3800 * 2800)
+  })
+
+  it('pièce déjà bonne : rien à corriger', () => {
+    expect(createCoverageChecker(BOX).fitted(room(rect(100, 100, 3900, 2900)))).toBeNull()
+  })
+
+  it('zone partagée : la pièce prend la bande oubliée sans empiéter sur sa voisine', () => {
+    const kitchen = room(rect(100, 100, 1500, 2900))
+    const living = room(rect(1600, 100, 3900, 2900))
+    const fitted = createCoverageChecker(BOX).fitted(living, [kitchen, living])
+    expect(area(fitted ?? [])).toBe(2400 * 2800)
+    expect(Math.min(...(fitted ?? []).map((p) => p.x))).toBe(1500)
+  })
+
+  it('sans murs fermés autour : pas de correction', () => {
+    expect(createCoverageChecker(BOX.slice(0, 3)).fitted(room(rect(100, 100, 3800, 2900)))).toBeNull()
+  })
+})

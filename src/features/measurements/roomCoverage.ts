@@ -69,6 +69,31 @@ function boxesMeet(p: Box, q: Box): boolean {
   return p.minX <= q.maxX && q.minX <= p.maxX && p.minY <= q.maxY && q.minY <= p.maxY
 }
 
+/** Retire les points en double et les sommets alignés (après arrondi au mm). */
+function dropCollinear(ring: readonly Point[]): Point[] {
+  let points = ring.filter((p, i) => {
+    const q = ring[(i + 1) % ring.length]
+    return p.x !== q.x || p.y !== q.y
+  })
+  let changed = true
+  while (changed && points.length > 3) {
+    changed = false
+    for (let i = 0; i < points.length; i++) {
+      const a = points[(i + points.length - 1) % points.length]
+      const b = points[i]
+      const c = points[(i + 1) % points.length]
+      const cross = (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x)
+      const span = Math.hypot(c.x - a.x, c.y - a.y)
+      if (span === 0 || Math.abs(cross) / span < 0.5) {
+        points = points.filter((_, j) => j !== i)
+        changed = true
+        break
+      }
+    }
+  }
+  return points
+}
+
 /** Points d'essai à l'intérieur de la pièce : son centre de gravité, puis un point près de chaque côté. */
 function probes(polygon: readonly Point[]): Point[] {
   const result: Point[] = []
@@ -96,6 +121,13 @@ export interface CoverageChecker {
    * n'est signalé qu'une fois, pour la première pièce contrôlée dans cette zone.
    */
   check(room: RoomShape, others?: readonly RoomShape[]): CoveragePiece[]
+  /**
+   * Correction automatique : contour de la pièce **ajusté aux faces des murs** qui l'entourent, moins
+   * les autres pièces de la même zone (cuisine et séjour sans mur entre eux). Points absolus en mm
+   * entiers, sans trou. `null` quand aucun ajustement sûr n'existe (pas de murs fermés autour, zone
+   * coupée en plusieurs morceaux, contour à trous, ou contour déjà bon).
+   */
+  fitted(room: RoomShape, others?: readonly RoomShape[]): Point[] | null
 }
 
 /**
@@ -179,6 +211,34 @@ export function createCoverageChecker(walls: readonly WallShape[]): CoverageChec
       }
       keep('overflow', polygonDifference(polygon, outer))
       return pieces
+    },
+    fitted(room, others = []) {
+      if (placed.length === 0) return null
+      const polygon = toPoints(shifted(room.points, room.x, room.y))
+      if (polygon.length < 3) return null
+      faces ??= createRegionFinder(placed)
+      const candidates = probes(polygon)
+      const inner = candidates.map((p) => faces?.find(p) ?? null).find((r) => r !== null) ?? null
+      if (!inner) return null
+      // Zone entre les faces, moins les autres pièces qui la partagent.
+      let zone: Point[][][] = [[inner]]
+      const innerBox = boxOf(inner)
+      for (const other of others) {
+        if (other === room) continue
+        const { polygon: otherPolygon, box } = shapeOf(other)
+        if (otherPolygon.length < 3 || !boxesMeet(innerBox, box)) continue
+        zone = zone.flatMap((rings) => polygonDifference(rings, otherPolygon).map((piece) => piece.rings))
+      }
+      // Le morceau qui contient la pièce (un de ses points d'essai) ; sans trou, sinon le choix revient à l'utilisateur.
+      const inside = (rings: Point[][], p: Point) => pointInRing(p, rings[0]) && !rings.slice(1).some((hole) => pointInRing(p, hole))
+      const target = zone.find((rings) => candidates.some((p) => inside(rings, p)))
+      if (!target || target.length !== 1) return null
+      const result = dropCollinear(target[0].map((p) => ({ x: Math.round(p.x), y: Math.round(p.y) })))
+      if (result.length < 3) return null
+      // Contour déjà bon (au mm près) : rien à corriger.
+      const lost = polygonDifference(result, polygon).reduce((sum, piece) => sum + piece.area, 0)
+      const extra = polygonDifference(polygon, result).reduce((sum, piece) => sum + piece.area, 0)
+      return lost + extra < 1 ? null : result
     },
   }
 }

@@ -32,6 +32,8 @@ export type MetresWarning =
       wallRef: string | null
       /** Zone à surligner sur le plan : contour puis trous. */
       rings: Point[][]
+      /** Correction proposée : contour de la pièce ajusté aux murs, ou `null` (absent : pas calculée). */
+      fix?: RoomFix | null
     }
   | { kind: 'noLevel'; elementId: string; elementName: string; elementType: CanvasElement['type'] }
   | { kind: 'openingOutside'; levelId: string; openingId: string; openingRef: string; wallRef: string }
@@ -63,6 +65,12 @@ export type MetresWarning =
     }
   // M21 21.7 : contrôles qualité (géométrie incohérente, propriétés manquantes, unités douteuses).
   | QualityWarning
+
+/** Correction d'une pièce mal couverte : son nouveau contour (points relatifs à `x`, `y` de la pièce, mm). */
+export interface RoomFix {
+  roomId: string
+  points: number[]
+}
 
 /** Nom affiché d'une pièce (le nom vide reste reconnaissable). */
 const roomLabel = (room: RoomElement, index: number) => room.name.trim() || `#${index + 1}`
@@ -209,7 +217,13 @@ function metresWarningsOnce(
     }
     const checker = createCoverageChecker(elements.filter((el): el is WallElement => el.type === 'wall'))
     for (const room of rooms) {
-      for (const piece of checker.check(room, rooms)) {
+      const pieces = checker.check(room, rooms)
+      let fix: RoomFix | null = null
+      if (pieces.length > 0) {
+        const fitted = checker.fitted(room, rooms)
+        if (fitted) fix = { roomId: room.id, points: fitted.flatMap((p) => [p.x - room.x, p.y - room.y]) }
+      }
+      for (const piece of pieces) {
         warnings.push({
           kind: piece.kind === 'gap' ? 'coverageGap' : 'coverageOverflow',
           levelId: level.id,
@@ -218,6 +232,7 @@ function metresWarningsOnce(
           area: piece.area,
           wallRef: piece.wallId ? (building.refs.walls.get(piece.wallId) ?? null) : null,
           rings: piece.rings,
+          fix,
         })
       }
     }

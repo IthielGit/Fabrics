@@ -95,3 +95,18 @@ describe('blockingSurfaceWarnings', () => {
     expect(blockingSurfaceWarnings(document, 'L1')).toEqual([])
   })
 })
+
+describe('correction automatique d’une pièce mal couverte', () => {
+  it('le manque propose un contour ajusté aux murs (points relatifs à la pièce)', () => {
+    const salon = room('Salon', [0, 0, 3700, 0, 3700, 2800, 0, 2800], { x: 100, y: 100 })
+    const [w] = check([...BOX, salon])
+    expect(w.kind).toBe('coverageGap')
+    if (w.kind !== 'coverageGap') return
+    expect(w.fix?.roomId).toBe('Salon')
+    const xs = (w.fix?.points ?? []).filter((_, i) => i % 2 === 0)
+    expect(Math.min(...xs)).toBe(0)
+    expect(Math.max(...xs)).toBe(3800)
+    const fixed = { ...salon, points: w.fix?.points ?? [] }
+    expect(check([...BOX, fixed])).toEqual([])
+  })
+})
