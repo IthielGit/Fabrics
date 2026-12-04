@@ -88,6 +88,31 @@
   color-scheme: dark;
 }
 
+/*
+ * Écran clair ouvert par-dessus l'éditeur sombre de Pascal (écran « Vues », sa fenêtre PDF) :
+ * il reprend les jetons clairs, et le navigateur dessine ses listes déroulantes en clair (sinon
+ * texte foncé sur menu noir, illisible ; correctif du 2026-12-04).
+ */
+.fabrics-light {
+  --background: #ffffff;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --muted: #f4f4f5;
+  --muted-foreground: #6b6b77;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --border: #e4e4e7;
+  --input: #d4d4d8;
+  --ring: #9f9faa;
+  color: #18181b;
+  color-scheme: light;
+}
+
 /* Comme `* { @apply border-border }` de Pascal : bordures discrètes par défaut dans ses écrans sombres. */
 @layer base {
   .pascal-tokens *,

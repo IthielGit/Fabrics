@@ -220,7 +220,7 @@ function ScreenBody() {
   ]
 
   return (
-    <div role="dialog" aria-label={fr.views.title} className="fixed inset-0 z-50 flex flex-col bg-slate-50">
+    <div role="dialog" aria-label={fr.views.title} className="fabrics-light fixed inset-0 z-50 flex flex-col bg-slate-50">
       <header className="flex h-12 shrink-0 items-center gap-3 border-b border-slate-200 bg-white px-3">
         <h2 className="font-semibold text-slate-900">{fr.views.title}</h2>
         <div role="tablist" aria-label={fr.views.tabs} className="flex min-w-0 items-center gap-1 overflow-x-auto">
