@@ -1,5 +1,5 @@
 import { Download, FileSpreadsheet } from 'lucide-react'
-import { Fragment, useMemo } from 'react'
+import { Fragment, useDeferredValue, useMemo } from 'react'
 import { buildClientTables } from '../../features/measurements/clientView'
 import {
   computeBuildingMeasurements,
@@ -9,21 +9,35 @@ import { buildCeilingTable, cellText } from '../../features/measurements/tables'
 import { type MetresWarning, isBlockingWarning, isSurfaceWarning, metresWarnings } from '../../features/measurements/warnings'
 import { formatArea, formatLength, formatVolume } from '../../features/units/format'
 import { fr } from '../../i18n/fr'
+import { useT } from '../../i18n/useT'
 import { useEditorStore } from '../../stores/editorStore'
 import Button from '../ui/Button'
 import { SEGMENTED_BAR, segmentClass } from '../ui/segmented'
 import { exportMetres } from './exportMetres'
-import MetresWarningList from './MetresWarningList'
+import SiteMeasuresTable from './SiteMeasuresTable'
+import SlabsTable from './SlabsTable'
+import QuantitiesSection from './QuantitiesSection'
+import TakeoffRulesSection from './TakeoffRulesSection'
+import WallLayersTable from './WallLayersTable'
+import MeasureTable from './MeasureTable'
 
-/** À corriger (manque, débord : bloque l'export) en rouge, puis le reste à vérifier en orange. */
-function SurfaceWarnings({ warnings }: { warnings: readonly MetresWarning[] }) {
-  const blocking = warnings.filter(isBlockingWarning)
-  const others = warnings.filter((w) => !isBlockingWarning(w))
+/** Les points à vérifier ont leur onglet « Contrôles » : ici, seulement leur nombre et un bouton. */
+function SurfaceWarnings({ warnings, onOpenControls }: { warnings: readonly MetresWarning[]; onOpenControls?: () => void }) {
+  const t = useT()
+  if (warnings.length === 0 || !onOpenControls) return null
+  const blocked = warnings.some(isBlockingWarning)
   return (
-    <div className="space-y-2">
-      <MetresWarningList warnings={blocking} title={fr.measurements.warnings.toFix} tone="error" interactive />
-      <MetresWarningList warnings={others} title={fr.measurements.warnings.title} interactive />
-    </div>
+    <p
+      role="status"
+      className={`flex items-center justify-between gap-2 rounded border px-2 py-1.5 text-xs ${
+        blocked ? 'border-red-200 bg-red-50 text-red-800' : 'border-amber-200 bg-amber-50 text-amber-900'
+      }`}
+    >
+      {t('controls.summary', { count: warnings.length })}
+      <button type="button" onClick={onOpenControls} className="rounded border border-current px-1.5 py-px font-medium hover:bg-white/60">
+        {t('controls.openTab')}
+      </button>
+    </p>
   )
 }
 
@@ -45,11 +59,12 @@ function clientColumnOrder(columns: readonly { header: string; align: string }[]
 const NUMBER = 'whitespace-nowrap px-1 py-1 text-right tabular-nums'
 
 /** Panneau « Métrés » d'un plan : tableau des pièces, tableau des murs, totaux, export Excel et CSV. */
-export default function MeasurementsPanel() {
+export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?: () => void } = {}) {
   const projectName = useEditorStore((state) => state.project?.name ?? '')
   const isPlan = useEditorStore((state) => state.project?.kind === 'plan')
   const elements = useEditorStore((state) => state.project?.document.elements)
   const levels = useEditorStore((state) => state.project?.document.levels)
+  const pascalQuantities = useEditorStore((state) => state.project?.document.pascalQuantities)
   const activeLevelId = useEditorStore((state) => state.activeLevelId)
   const selectedIds = useEditorStore((state) => state.selectedIds)
   const setSelection = useEditorStore((state) => state.setSelection)
@@ -58,15 +73,19 @@ export default function MeasurementsPanel() {
   // Version affichée et exportée : un réglage d'interface partagé avec la fenêtre Exporter, pas une donnée du document.
   const version = useEditorStore((state) => state.metresVersion)
   const setVersion = useEditorStore((state) => state.setMetresVersion)
-  // Recalculé à chaque modification du document : le panneau est toujours à jour.
+  // Recalculé à chaque modification du document, en différé (M24, 24.5) : pendant une saisie, le plan
+  // se met à jour d'abord ; les métrés suivent sans bloquer la frappe ni le glisser.
+  const deferredElements = useDeferredValue(elements)
+  const deferredLevels = useDeferredValue(levels)
+  const deferredQuantities = useDeferredValue(pascalQuantities)
   const building = useMemo(
-    () => computeBuildingMeasurements({ elements: elements ?? [], levels }),
-    [elements, levels],
+    () => computeBuildingMeasurements({ elements: deferredElements ?? [], levels: deferredLevels, pascalQuantities: deferredQuantities }),
+    [deferredElements, deferredLevels, deferredQuantities],
   )
   // Surfaces douteuses (superpositions, trémies, espace non couvert entre les murs) : signalées, jamais corrigées.
   const surfaceWarnings = useMemo(
-    () => metresWarnings({ elements: elements ?? [], levels }, building).filter(isSurfaceWarning),
-    [elements, levels, building],
+    () => metresWarnings({ elements: deferredElements ?? [], levels: deferredLevels }, building).filter(isSurfaceWarning),
+    [deferredElements, deferredLevels, building],
   )
 
   if (!isPlan) return null
@@ -182,7 +201,7 @@ export default function MeasurementsPanel() {
       {version === 'client' && (
         <div className="mt-3 space-y-4">
           {buildingEmpty && <p className="text-sm text-slate-500">{fr.measurements.empty}</p>}
-          <SurfaceWarnings warnings={surfaceWarnings} />
+          <SurfaceWarnings warnings={surfaceWarnings} onOpenControls={onOpenControls} />
           {buildClientTables(building, fr.measurements.client).map((table) => {
             const order = clientColumnOrder(table.columns)
             return (
@@ -243,22 +262,20 @@ export default function MeasurementsPanel() {
 
       {levelWarnings.length > 0 && (
         <div className="mt-3">
-          <SurfaceWarnings warnings={levelWarnings} />
+          <SurfaceWarnings warnings={levelWarnings} onOpenControls={onOpenControls} />
         </div>
       )}
 
       {rooms.length > 0 && (
-        <table className="mt-3 w-full text-sm">
-          <caption className="pb-1 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
-            {fr.measurements.rooms}
-          </caption>
-          <thead>
-            <tr>
-              <th className={HEAD}>{fr.measurements.name}</th>
-              <th className={`${HEAD} text-right`}>{fr.measurements.area}</th>
-              <th className={`${HEAD} text-right`}>{fr.measurements.perimeter}</th>
-            </tr>
-          </thead>
+        <MeasureTable
+          className="mt-3"
+          title={fr.measurements.rooms}
+          columns={[
+            fr.measurements.name,
+            fr.measurements.area,
+            fr.measurements.perimeter,
+          ]}
+        >
           <tbody>
             {rooms.map((room) => (
               <Fragment key={room.id}>
@@ -292,7 +309,7 @@ export default function MeasurementsPanel() {
               <td />
             </tr>
           </tfoot>
-        </table>
+        </MeasureTable>
       )}
       {rooms.length > 0 && <p className="mt-1 text-xs text-slate-500">{fr.measurements.areaNote}</p>}
       {ceilingTable && (
@@ -336,18 +353,16 @@ export default function MeasurementsPanel() {
       )}
 
       {walls.length > 0 && (
-        <table className="mt-4 w-full text-sm">
-          <caption className="pb-1 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
-            {fr.measurements.walls}
-          </caption>
-          <thead>
-            <tr>
-              <th className={HEAD}>{fr.measurements.name}</th>
-              <th className={`${HEAD} text-right`}>{fr.measurements.length}</th>
-              <th className={`${HEAD} text-right`}>{fr.measurements.wallGrossArea}</th>
-              <th className={`${HEAD} text-right`}>{fr.measurements.wallNetArea}</th>
-            </tr>
-          </thead>
+        <MeasureTable
+          className="mt-4"
+          title={fr.measurements.walls}
+          columns={[
+            fr.measurements.name,
+            fr.measurements.length,
+            fr.measurements.wallGrossArea,
+            fr.measurements.wallNetArea,
+          ]}
+        >
           <tbody>
             {walls.map((wall) => (
               <tr key={wall.id} onClick={() => setSelection([wall.id])} className={rowClass(wall.id)}>
@@ -366,25 +381,26 @@ export default function MeasurementsPanel() {
               <td className={NUMBER}>{formatArea(totals.wallNetArea)}</td>
             </tr>
           </tfoot>
-        </table>
+        </MeasureTable>
       )}
       {walls.length > 0 && openings.length > 0 && (
         <p className="mt-1 text-xs text-slate-500">{fr.measurements.netAreaNote}</p>
       )}
+      <WallLayersTable walls={walls} />
+      <SlabsTable levelId={active?.level.id ?? null} />
+      <SiteMeasuresTable />
 
       {stairs.length > 0 && (
-        <table className="mt-4 w-full text-sm">
-          <caption className="pb-1 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
-            {fr.measurements.stairs}
-          </caption>
-          <thead>
-            <tr>
-              <th className={HEAD}>{fr.measurements.name}</th>
-              <th className={`${HEAD} text-right`}>{fr.measurements.stairRisers}</th>
-              <th className={`${HEAD} text-right`}>{fr.measurements.stairRiserHeight}</th>
-              <th className={`${HEAD} text-right`}>{fr.measurements.stairTreads}</th>
-            </tr>
-          </thead>
+        <MeasureTable
+          className="mt-4"
+          title={fr.measurements.stairs}
+          columns={[
+            fr.measurements.name,
+            fr.measurements.stairRisers,
+            fr.measurements.stairRiserHeight,
+            fr.measurements.stairTreads,
+          ]}
+        >
           <tbody>
             {stairs.map((stair) => (
               <tr
@@ -410,21 +426,19 @@ export default function MeasurementsPanel() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </MeasureTable>
       )}
 
       {platforms.length > 0 && (
-        <table className="mt-4 w-full text-sm">
-          <caption className="pb-1 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
-            {fr.measurements.platforms}
-          </caption>
-          <thead>
-            <tr>
-              <th className={HEAD}>{fr.measurements.name}</th>
-              <th className={`${HEAD} text-right`}>{fr.measurements.area}</th>
-              <th className={`${HEAD} text-right`}>{fr.measurements.platformVolume}</th>
-            </tr>
-          </thead>
+        <MeasureTable
+          className="mt-4"
+          title={fr.measurements.platforms}
+          columns={[
+            fr.measurements.name,
+            fr.measurements.area,
+            fr.measurements.platformVolume,
+          ]}
+        >
           <tbody>
             {platforms.map((platform) => (
               <tr
@@ -446,21 +460,19 @@ export default function MeasurementsPanel() {
               <td className={NUMBER}>{formatVolume(totals.platformVolume)}</td>
             </tr>
           </tfoot>
-        </table>
+        </MeasureTable>
       )}
 
       {roofs.length > 0 && (
-        <table className="mt-4 w-full text-sm">
-          <caption className="pb-1 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
-            {fr.measurements.roofs}
-          </caption>
-          <thead>
-            <tr>
-              <th className={HEAD}>{fr.measurements.name}</th>
-              <th className={`${HEAD} text-right`}>{fr.measurements.roofRealArea}</th>
-              <th className={`${HEAD} text-right`}>{fr.measurements.roofRidge}</th>
-            </tr>
-          </thead>
+        <MeasureTable
+          className="mt-4"
+          title={fr.measurements.roofs}
+          columns={[
+            fr.measurements.name,
+            fr.measurements.roofRealArea,
+            fr.measurements.roofRidge,
+          ]}
+        >
           <tbody>
             {roofs.map((roof) => (
               <tr
@@ -491,21 +503,19 @@ export default function MeasurementsPanel() {
               <td className={NUMBER}>{formatLength(Math.round(totals.roofRidgeLength))}</td>
             </tr>
           </tfoot>
-        </table>
+        </MeasureTable>
       )}
 
       {openings.length > 0 && (
-        <table className="mt-4 w-full text-sm">
-          <caption className="pb-1 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
-            {fr.measurements.openings}
-          </caption>
-          <thead>
-            <tr>
-              <th className={HEAD}>{fr.measurements.name}</th>
-              <th className={`${HEAD} text-right`}>{fr.measurements.openingSize}</th>
-              <th className={`${HEAD} text-right`}>{fr.measurements.area}</th>
-            </tr>
-          </thead>
+        <MeasureTable
+          className="mt-4"
+          title={fr.measurements.openings}
+          columns={[
+            fr.measurements.name,
+            fr.measurements.openingSize,
+            fr.measurements.area,
+          ]}
+        >
           <tbody>
             {openings.map((opening) => (
               <tr
@@ -529,7 +539,7 @@ export default function MeasurementsPanel() {
               <td className={NUMBER}>{formatArea(totals.openingsArea)}</td>
             </tr>
           </tfoot>
-        </table>
+        </MeasureTable>
       )}
       {openings.length > 0 && (
         <p className="mt-1 text-xs text-slate-500">
@@ -538,18 +548,16 @@ export default function MeasurementsPanel() {
       )}
 
       {building.levels.length > 1 && (
-        <table className="mt-5 w-full text-sm">
-          <caption className="pb-1 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
-            {fr.measurements.buildingTitle}
-          </caption>
-          <thead>
-            <tr>
-              <th className={HEAD}>{fr.measurements.level}</th>
-              <th className={`${HEAD} text-right`}>{fr.measurements.levelRoomArea}</th>
-              <th className={`${HEAD} text-right`}>{fr.measurements.levelWallLength}</th>
-              <th className={`${HEAD} text-right`}>{fr.measurements.levelWallNetArea}</th>
-            </tr>
-          </thead>
+        <MeasureTable
+          className="mt-5"
+          title={fr.measurements.buildingTitle}
+          columns={[
+            fr.measurements.level,
+            fr.measurements.levelRoomArea,
+            fr.measurements.levelWallLength,
+            fr.measurements.levelWallNetArea,
+          ]}
+        >
           <tbody>
             {building.levels.map(({ level, measurements: m }) => (
               <tr
@@ -575,13 +583,15 @@ export default function MeasurementsPanel() {
               <td className={NUMBER}>{formatArea(building.total.totals.wallNetArea)}</td>
             </tr>
           </tfoot>
-        </table>
+        </MeasureTable>
       )}
       {building.levels.length > 1 && (
         <p className="mt-1 text-xs text-slate-500">{fr.measurements.buildingNote}</p>
       )}
         </>
       )}
+      <QuantitiesSection building={building} levelId={active?.level.id ?? null} />
+      <TakeoffRulesSection />
     </section>
   )
 }

@@ -802,7 +802,7 @@ extérieure. Aucun changement du format du document. Lots à valider un par un.
 
 - [x] **Lot A — Barre d'outils lisible** : libellés visibles à côté des icônes de base, flèche des familles
       bien visible, menu des familles aussi accessible au clic simple (2026-11-12). Raccourcis plus logiques :
-      non modifiés, à fixer avec l'utilisateur.
+      faits le 2026-11-27 (D82) : lettre de l'ancien Fabrics et code Revit à deux lettres, vue aux flèches.
 - [x] **Lot B — Accueil qui guide** (version « plan seulement » demandée par l'utilisateur le 2026-11-12 : deux cartes, « Dessiner un plan » et « Voir un exemple » ; plus de création de visuel depuis l'accueil) : cartes « Dessiner un plan », « Créer une affiche », « Voir un
       exemple » ; un plan d'exemple créé pour Fabrics ; rappel que les projets restent dans ce navigateur
       (2026-11-12).
@@ -819,7 +819,8 @@ extérieure. Aucun changement du format du document. Lots à valider un par un.
 - [ ] **Lot H — Test avec une vraie personne** : 3 tâches en 5 minutes, corrections qui en sortent.
 
 - [x] **Lot I — Tablette** : déplacer la vue à deux doigts, zoom par pincement, boutons assez grands ; les
-      outils actuels doivent rester utilisables au doigt (2026-11-12, à essayer sur une vraie tablette).
+      outils actuels doivent rester utilisables au doigt (2026-11-12). Essai sur une vraie tablette
+      **abandonné** le 2026-11-27 (choix de l'utilisateur : la tablette est peu utilisée).
 - [x] **Lot J — Signaux en haut à droite** (demande du 2026-11-12, choix 1) : pastilles ou bandeau
       permanent en haut à droite qui signale tout de suite les erreurs et avertissements du plan (pièce qui
       ne remplit pas l'espace, export bloqué, etc.), avec le nombre et un clic qui mène à l'élément concerné.
@@ -1018,10 +1019,560 @@ notifications dans ce jalon. Lots à valider un par un, après M15.
 
 ---
 
+## Phase « Fabrics + Pascal » (M17 → M25)
+
+Décidée le 2026-11-17 (D75 à D80, voir `docs/PROGRESS.md`). Ce fichier reste le **seul roadmap
+officiel** : la roadmap Pascal / IfcOpenShell téléchargée par l'utilisateur est intégrée ici et n'a
+plus de valeur de référence.
+
+**Principe : Fabrics + Pascal Editor + amélioration.**
+
+- **Fabrics garde ses fonctions** : métrés Client / Exécution, Supabase (comptes, partage),
+  collaboration, historique, commentaires, projets Visuel, déploiement Vite / Cloudflare.
+- **L'interface et la prise en main viennent de Pascal** (D80) : accueil, éditeur, réglages, import,
+  connexion, aide ; les fonctions de Fabrics y sont reconstruites. On reste sur Vite (pas de Next.js).
+- **On prend tout ce qu'on peut de Pascal Editor** (MIT, clone local
+  `C:\Users\My PC\Documents\Projects\BIM Project`, commit `7f30521`) : applications, paquets,
+  scripts, configurations, conventions, moteur 3D (Three.js / WebGPU), modèle de scène BIM, objets
+  et opérations, import / export, MCP, composants d'interface.
+- **On ajoute ou améliore**, selon les lacunes constatées : documents professionnels, métrés
+  calculés sur le modèle Pascal et contrôlés avec IfcOpenShell, DQE, IA intégrée (le service IA
+  hébergé de Pascal n'est **pas** dans le dépôt public : l'orchestration manquante est à écrire),
+  améliorations BIM ciblées.
+- **Objectif** : des livrables architecturaux de qualité comparable à Revit sur le périmètre défini
+  (`docs/01-PRODUIT.md`), sans prétendre à la parité Revit.
+
+**Source de vérité unique (D79).** La scène Pascal est le seul modèle des projets Plan. Elle est
+stockée en mètres et **toujours affichée en mm, m², m³**. Vues 2D, 3D, nomenclatures, métrés, IFC et
+DQE en dérivent. Les projets Visuel gardent `FabricsDocument`.
+
+**Règle de décision : RÉUTILISER → ÉTENDRE → REMPLACER (exceptionnel).** Chaque capacité a une
+ligne dans `docs/capabilities.md` :
+`Capacité | Emplacement dans Fabrics | Emplacement dans Pascal | EXISTANT / PARTIEL / ABSENT | Preuve (fichier / test / UI) | Réutiliser / Étendre / Remplacer | Justification | Tests de non-régression`.
+- EXISTANT et fonctionnel : réutiliser tel quel, renforcer les tests si besoin.
+- PARTIEL : étendre le composant existant, sans duplication.
+- ABSENT : ajouter un module intégré aux modèles, états et commandes de Pascal.
+- REMPLACER : seulement après étude de plusieurs options, ADR argumentée et accord de l'utilisateur.
+
+**Règle de compatibilité.** Chaque jalon vérifie que les scénarios préexistants de **Fabrics et de
+Pascal** fonctionnent toujours. Si une capacité disparaît, le gate est **FAIL** jusqu'à correction
+ou accord documenté.
+
+### Mécanisme anti-duplication (chaque jalon)
+
+1. **Registre unique** `docs/capabilities.md` : une capacité = un seul module propriétaire. Claude le
+   consulte avant de coder ; une capacité nouvelle y est inscrite avant d'être codée.
+2. **Doublon Fabrics / Pascal = une décision** : on garde une seule version (en général celle qui
+   travaille sur la scène Pascal), étendue avec le meilleur de l'autre ; l'autre est retirée dans le
+   même jalon. Jamais deux implémentations actives. Doublons déjà repérés, à trancher en M17 :
+   `jspdf` / `pdfkit`, oxlint / Biome, `crypto.randomUUID()` / `nanoid`, export IFC de Fabrics /
+   `ifc-converter`, vue 3D de Fabrics / `viewer` de Pascal, `src/i18n/fr.ts` / Lingui, composants
+   d'interface de Fabrics / de Pascal (D80).
+3. **Garde des imports** : un test d'architecture (comme `core/src/architecture.test.ts` de Pascal)
+   et des règles d'import du lint interdisent d'utiliser un module retiré.
+4. **Détection de copier-coller** (`jscpd`, à faire approuver) dans `npm run check:all`.
+
+### Mécanisme anti-régression (chaque jalon)
+
+1. **Baseline figée en M17**, avant tout changement : résultats des tests Fabrics et Pascal,
+   **métrés de référence** (JSON) du plan d'exemple et des fixtures, **dessins de référence** (SVG :
+   façades, coupes, plans cotés Client et Exécution), exports de référence (CSV, XLSX, IFC).
+2. **`docs/regression-checklist.md`** : chaque critère d'acceptation de M0 à M16 et chaque fonction
+   native de Pascal, avec sa façon de le vérifier (test automatique ou geste dans le navigateur).
+3. **`npm run check:all`** : build, lint, Vitest, `test:pascal`, `lint:pascal`, comparaison aux
+   références, test d'architecture, détection de doublons. Lancé aussi par GitHub Actions à chaque push.
+4. **Règle du gate** : un écart avec la référence = **FAIL**, sauf s'il est voulu et documenté
+   (raison dans `docs/PROGRESS.md`, référence mise à jour dans un commit séparé, accord de
+   l'utilisateur). La baseline ne fait que grandir : on améliore, on ne recule pas.
+
+### Fonctionnalités finales (définition de terminé de la phase)
+
+En plus de tout ce que Fabrics a déjà :
+
+| Module | Fonctionnalités finales | Jalon |
+|---|---|---|
+| Éditeur 2D | Dessiner et modifier murs, portes, fenêtres, pièces, niveaux ; accrochages, alignements, saisie précise des dimensions | M19 |
+| Maquette 3D BIM | Modéliser murs, dalles, toitures, escaliers, ouvertures ; modifier dimensions, matériaux, propriétés | M19 |
+| Synchronisation 2D/3D | Une modification du bâtiment se répercute en 2D, en 3D et dans les quantités | M18, M19 |
+| Terrain et implantation | Modéliser le terrain, positionner le bâtiment, gérer les altitudes des niveaux | M19 |
+| Matériaux et compositions | Matériaux et couches des ouvrages : maçonnerie, isolation, enduit, revêtement… | M19 |
+| Plans professionnels | Plans d'étage, coupes, façades, avec cotes, annotations, repères, nomenclatures | M20 |
+| Mise en page | Feuilles avec cartouche, échelle, légende, numérotation, indice de révision ; PDF | M20 |
+| Quantitatif automatique | Longueurs, surfaces, volumes, nombres ; brut et net, ouvertures déduites | M21 |
+| Traçabilité des métrés | Éléments à l'origine de chaque quantité, règle de calcul, données manquantes | M21 |
+| Bibliothèque de prix | Postes de travaux, unités, prix des matériaux, main-d'œuvre, compositions de prix | M23 |
+| DQE | Quantités associées aux postes, montants, regroupement par lot, paramètres de chiffrage | M23 |
+| Actualisation du devis | Recalcul des quantités et montants après modification ; comparaison des versions du devis | M23 |
+| Échanges IFC | Import et export des éléments pris en charge, identifiants et propriétés conservés, contrôle IfcOpenShell | M22 |
+| Exports | Plans PDF, quantitatifs et DQE Excel / PDF, IFC, modèles 3D | M20 à M23 |
+| Assistant IA | Créer ou modifier par instruction, interroger le modèle, expliquer les métrés, proposer des postes de prix | M25 |
+| Gestion des projets | Créer, ouvrir, sauvegarder, dupliquer ; annuler / rétablir ; versions | existe, étendu en M18 |
+| Contrôles qualité | Géométrie incohérente, propriétés manquantes, unités incompatibles, postes sans prix | M21, M23, M24 |
+
+### Jeux de tests de référence (fixés dans `fixtures/` avant le code)
+
+- **HOUSE-01** : emprise 8000 × 10000 mm, 1 niveau, hauteur 3000 mm ; murs d'enveloppe, 3 cloisons,
+  1 dalle, 1 porte extérieure, 4 fenêtres, 4 pièces. Valeurs exactes dans `fixtures/HOUSE-01/spec.json`,
+  avec un calcul à la main indépendant (périmètres, surfaces, volumes, total DQE).
+- **HOUSE-02** : 2 niveaux, escalier, toiture simple, ouverture traversante ; coupes, façades,
+  feuilles numérotées, métrés par étage et par lot.
+- **EDGE-01** : fenêtre hors mur, ouvertures qui se chevauchent, mur de hauteur 0, mm mêlés à des m,
+  matériau manquant, identifiant en double, IFC à placements imbriqués. Attendu : erreur claire ou
+  exclusion signalée, **jamais** un résultat faux en silence.
+
+| Domaine | Vérification automatique | Vérification humaine |
+|---|---|---|
+| Modèle | schémas, identifiants, annuler, versions | lisibilité, prise en main |
+| Géométrie | dimensions, intersections, ouvertures | revue des détails |
+| 2D / 3D | projections, régression SVG / images | dessin architectural |
+| Documents | cotes, échelle, cartouche, révisions | qualité des feuilles |
+| Quantités | calcul à la main, traçabilité | validation d'un métreur |
+| DQE | multiplications, totaux, prix manquants | prix et règles locales |
+| IFC | schéma, IDS, aller-retour | ouverture dans des logiciels tiers |
+| IA | droits, aperçu, annulation | pertinence des modifications |
+
+**GO / NO-GO** : l'échec d'un test critique de calcul, d'identité ou de cohérence des documents
+bloque la publication. Un contrôle visuel ne remplace pas la vérification des dimensions.
+
+### Déroulé de chaque jalon (M17 à M25)
+
+1. Lire `CLAUDE.md`, ce roadmap, `docs/PROGRESS.md`, `docs/capabilities.md` et, pour le code de
+   Pascal, ses `AGENTS.md`, `DECISIONS.md`, `CONTRIBUTING.md`.
+2. Écrire `docs/phases/M<n>-plan.md` (existant, modifications, points à confirmer, tests, risques,
+   définition de terminé) et attendre le feu vert.
+   Chaque jalon est découpé en sous-lots, chacun avec la commande `/model` à taper avant de le
+   commencer (`/model opus` : architecture, géométrie, calculs, sécurité ; `/model sonnet` : interface,
+   imports, exports, tests de routine). Claude ne change pas de modèle lui-même : il rappelle la commande.
+3. Coder par petits lots testés ; `npm run check:all` après chaque lot. Demander l'accord avant toute
+   migration destructive ou service payant.
+4. Écrire `docs/phases/M<n>-report.md` (fichiers, tests, preuves, limites, suite) ; mettre à jour la
+   traçabilité exigence → fonction → test → preuve.
+5. S'arrêter au gate : **PASS** ou **FAIL**, avec les écarts restants. Une réussite partielle n'est
+   pas une livraison.
+
+Pour commencer : écrire « Commence le jalon M17 » dans Claude Code. Pour une revue indépendante :
+« Agis comme auditeur BIM / QA indépendant, vérifie le jalon M<n> contre ce roadmap, sans modifier le
+code ; liste les écarts Bloquant / Majeur / Mineur et décide GO / NO-GO. »
+
+---
+
+## M17 — Audit et intégration de Pascal (gate G0)
+
+**Terminé le 2026-11-18, gate G0 validé PASS par l'utilisateur** (rapport : `docs/phases/M17-report.md`).
+
+Prérequis : Git, Node.js, **Bun**, Python 3.11+ (pour IfcOpenShell), Docker facultatif ; WSL2 seulement
+si un script de Pascal l'exige ; navigateur compatible WebGPU, avec repli WebGL2. Travail sur une
+branche dédiée.
+
+- [x] Vérifier les outils (`node -v`, `npm -v`, `git --version`, `bun --version`, `python --version`) ;
+      guider les installations manquantes (2026-11-17 : Node 26.13.1, Bun 1.4.4 installés)
+- [x] Lancer Pascal tel quel dans son dossier (`bun install`, `bun run test`, `bun run build`) ; noter
+      commit, versions et résultats (`docs/phases/M17-pascal-baseline.md`)
+- [x] Figer la baseline Fabrics : tests, métrés de référence du plan d'exemple, dessins SVG, exports
+      CSV / XLSX / IFC (`baseline/fabrics/`, `src/baseline/`)
+- [x] Remplir `docs/capabilities.md` (matrice complète : UI, vues 2D / 3D, moteur, objets, édition,
+      annuler, stockage, IFC, API, MCP, IA, quantités, exports) et `docs/regression-checklist.md`
+- [x] **Carte des écrans** (D80) : pour chaque écran et geste de Fabrics (accueil, éditeur, panneaux,
+      barre d'outils, barre d'état, aide, partage, versions, commentaires…), l'écran Pascal qui le
+      remplace ou le panneau à reconstruire dedans ; aucune fonction de Fabrics sans destination
+      (`docs/screen-map.md`)
+- [x] `docs/adr/0001-source-of-truth.md` (scène Pascal, D79) ; `docs/adr/0002-monorepo.md` (workspaces
+      npm, tests Pascal sous bun, lint) ; trancher les doublons repérés (ADR 0003, Lingui retenu)
+- [x] Copier tous les paquets et apps de Pascal dans `packages/pascal/` et `apps/` ; ressources de
+      `apps/editor/public` dans `public/pascal/` ; workspaces npm ; `patch-package` pour les correctifs ;
+      alias Vite pour `next/image` ; catalogue Lingui en français. **Fait autrement (ADR 0002)** : dépôt
+      copié tel quel dans `packages/pascal/` (apps et ressources comprises), installé par Bun (`bun.lock`
+      gelé, correctifs appliqués par Bun) car npm changeait les résultats ; catalogue `fr` présent mais
+      non traduit (M19)
+- [x] Scripts `test:pascal`, `lint:pascal`, `check:all` ; GitHub Actions (+ `install:pascal`,
+      `check:duplicates` avec jscpd)
+- [x] Tester IfcOpenShell (environnement Python isolé) sur un IFC de référence ; noter version et API
+      (0.9.0.post1, `tools/ifc/validate.py`)
+- [x] `THIRD_PARTY_NOTICES.md` (Pascal MIT, polices OFL, médias CC BY 4.0, IfcOpenShell LGPL) ; fichiers
+      IFC d'exemple de Pascal pour les tests locaux seulement
+- [x] `docs/risks.md` (risques et parades, voir la fin de cette phase)
+
+**Critères d'acceptation (G0)**
+- `npm install`, `npm run build`, `npm run lint`, `npm test` et `npm run test:pascal` passent ; les
+  résultats de Pascal sont identiques à ceux obtenus dans son propre dossier
+- L'application en ligne reste identique pour l'utilisateur ; aucun nouvel éditeur ni moteur créé
+- Chaque capacité de la matrice a un état, une preuve et une action ; aucune API inventée
+
+## M18 — Modèle BIM unifié (gate G1)
+
+Plan validé le 2026-11-18 (`docs/phases/M18-plan.md`, lots A à F ; décisions 1 A, 2 A, 3 B, 4 A, 5 A).
+**Lot A (branchement technique) fait le 2026-11-18** : `@pascal-app/core` lu par `src/features/scene/`
+(alias Vite, `paths` TypeScript, `npm run build:pascal`), ADR 0004 et 0005, test d'architecture.
+**Lot B (conversion plan ↔ scène) fait le 2026-11-18** : `src/features/scene/` (migration pure, vue
+calculée, nœuds Fabrics, chargement par Pascal) ; modèle de pièces de Pascal (ADR 0006) ; baseline M17,
+HOUSE-01, HOUSE-02 et EDGE-01 vérifiés par la scène.
+**Lot C (la scène devient le document de l'éditeur) fait le 2026-11-18** : `SceneBinding` (scène dans un
+`Y.Doc`, local quand on travaille seul), un seul historique `Y.UndoManager` pour les plans, événement
+« modèle changé », pièces qui suivent leurs murs.
+**Lot D (enregistrement, versions, duplication) fait le 2026-11-18** : un plan est enregistré par sa
+scène (format `pascal-scene`, version 5), localement et dans Supabase ; script `npm run migrate:plans`
+(essai à blanc, sauvegarde exigée, métrés comparés) prêt, **à lancer à la mise en ligne de M18**.
+**Lot E (collaboration et commentaires) fait le 2026-11-18** : en collaboration, un plan partage sa scène
+(`SceneBinding` sur la salle, seul historique) ; commentaires ancrés sur les nœuds (`wall_<id>__0` pour un
+mur à plusieurs côtés), anciens commentaires gardés.
+**Lot F (métrés et gate G1) fait le 2026-11-18** : métrés, cotes Client / Exécution et repères lus à travers la
+scène (baseline M17 identique) ; EDGE-01 corrigé (fenêtre hors du mur non déduite, union des ouvertures
+qui se chevauchent, avertissement « hauteur nulle ») ; rapport `docs/phases/M18-report.md`.
+
+- [x] La scène Pascal (`@pascal-app/core`) devient le document des projets Plan, enregistré dans Supabase
+      (lots C et D, 2026-11-18 ; conversion des plans de la base : à la mise en ligne de M18)
+- [x] Migration testée des plans existants vers des nœuds Pascal : niveaux, murs, ouvertures, pièces,
+      dalles, toitures, escaliers, cheminées, plateformes, axes, cotes, coupes, mobilier, fonds DXF
+      (lot B, 2026-11-18 ; migration de la base elle-même : lot D)
+- [x] Identifiants stables ; événement `ModelChanged` ; un seul historique annuler / rétablir
+      (lot C, 2026-11-18 ; les projets Visuel gardent leur historique local, sans scène)
+- [x] Collaboration Yjs, historique de versions et commentaires passés sur les nœuds Pascal
+      (lots D et E, 2026-11-18)
+- [x] Métrés, cotes Client / Exécution et repères `M01`, `P01`, `F01` branchés sur la scène Pascal
+      (lot F, 2026-11-18 ; baseline M17 identique à travers la scène ; EDGE-01 corrigé)
+- [x] Sauvegarde et restauration ; projets dupliqués (lot D, 2026-11-18)
+
+**Critères d'acceptation (G1)**
+- Un plan créé avant M18 se rouvre avec les mêmes métrés (comparaison à la baseline, au mm et au
+  centième de m² près)
+- Créer, modifier, supprimer puis annuler garde identifiants et dimensions ; aucun élément fantôme
+- Deux navigateurs modifient le même plan en direct ; un commentaire reste attaché à son élément
+- Changer de vue ne modifie pas le document ; les scénarios natifs de Pascal passent toujours
+
+## M19 — Interface Pascal et édition 2D/3D professionnelle (gate G2) — **terminé, gate G2 validé PASS par l'utilisateur le 2026-11-21**
+
+**Découpage en sous-lots validé par l'utilisateur le 2026-11-18.** Ordre : A1 → A7, puis B1 → B5 ;
+test dans le navigateur par l'utilisateur après chaque sous-lot (indispensable après A2 et B1).
+Avant chaque sous-lot, taper dans Claude Code la commande `/model` indiquée (Claude ne peut pas
+changer de modèle lui-même : il la rappelle au début du sous-lot si le modèle actif ne correspond pas).
+
+| Sous-lot | Contenu | Modèle |
+|---|---|---|
+| A1 Routes et accueil — **validé le 2026-11-18** | Accueil des projets, routes `react-router`, connexion Supabase, textes en Lingui | `/model sonnet` |
+| A2 Éditeur et panneaux — **découpé le 2026-11-18** en A2a (ouvrir et enregistrer les vrais projets), A2b (Métrés), A2c (Commentaires), A2d (Historique et aperçu de version) — **validés le 2026-11-18** | Mise en page de l'éditeur Pascal, barre d'outils, panneaux ; panneaux Fabrics reconstruits (Métrés Client / Exécution, Commentaires, Historique et aperçu de version) | `/model opus` |
+| A3 Collaboration et partage — **validé le 2026-11-18** | Présence et avatars, partage et invitations, Exporter, points à vérifier, cotation Aucune / Client / Exécution | `/model opus` |
+| A4 Projets Visuel — **validé le 2026-11-18** | Éditeur Visuel habillé dans le style de Pascal, accessible depuis le même accueil | `/model sonnet` |
+| A5 Rendu — **validé le 2026-11-18** | WebGPU (repli WebGL2), occlusion ambiante, bloom, anticrénelage, contours encrés, surlignage, lumière du jour, HDRI, animation de construction ; modules de Pascal (Mint essayé puis retiré à la demande de l'utilisateur) ; textes de Pascal en un seul fichier français | `/model opus` |
+| A6 Navigation, sons et aide — **validé le 2026-11-18** | Perspective / orthographique, première personne, suivi de caméra, WebXR, niveaux empilés / éclatés / seuls, coupe 3D, sons (`howler`) avec réglage, accrochages visibles, palette de commandes, aide et parcours de découverte | `/model sonnet` |
+| A7 Nettoyage — **validé le 2026-11-18** | Anciens composants Fabrics remplacés retirés, registre mis à jour, `docs/regression-checklist.md` passé en entier | `/model sonnet` |
+| B1 Outils 2D — **fait le 2026-11-18**, test par l'utilisateur à la fin de B5 (son choix) | Outils, vue en plan et accrochages de Pascal, saisie précise en mm, alignements, fusion sans doublon | `/model opus` |
+| B2 Édition 3D — **fait en partie le 2026-11-18** (voir la case du lot B), test à la fin de B5 | Murs, dalles, toitures, escaliers, ouvertures en 3D ; jonctions propres ; synchronisation 2D ↔ 3D sur le même objet | `/model opus` |
+| B3 Matériaux — **fait le 2026-11-18**, test à la fin de B5 | Couches de mur, bibliothèque de matériaux, quantités par couche sans double comptage | `/model opus` |
+| B4 Terrain — **fait le 2026-11-18**, test à la fin de B5 | Terrain, limite de propriété, implantation du bâtiment, altitudes des niveaux | `/model opus` |
+| B5 Cas difficiles et preuves — **fait le 2026-11-18**, gate G2 proposé (rapport `docs/phases/M19-report.md`), test par l'utilisateur ; T1 / T2 vérifiés par l'utilisateur (`docs/phases/M19-fixtures-review.md`) | Jonctions, collisions, ouvertures, épaisseur nulle ou invalide ; exemples T1 / T2 ; tests 2D → 3D et 3D → 2D ; rapport de précision ; gate G2 | `/model opus` |
+| B6 Toitures, escaliers, dalles de Pascal — **fait et vérifié par l'utilisateur le 2026-11-20** | Toitures, escaliers et dalles natifs de Pascal dans les métrés ; toitures et escaliers des anciens plans convertis en nœuds Pascal (visibles et modifiables en 3D) | `/model opus` |
+| B7 Textes de Pascal en français — **fait et vérifié par l'utilisateur le 2026-11-20** (noms par défaut et boîtes de suppression compris ; `apps/editor` non utilisé, non traduit) | Les ≈ 660 textes anglais écrits en dur dans le code de Pascal passés par sa traduction, en français (noms par défaut « Mur 1 »…) | `/model sonnet` |
+
+### Lot A — Interface et prise en main de Pascal (D80)
+
+- [x] Pages de `apps/editor` reprises dans l'app Vite : accueil des projets, éditeur, réglages,
+      import, connexion (Supabase Auth), aide et prise en main ; routes `react-router` (`/`,
+      `/p/:projectId`, `/s/…`, `/i/…`, `/bienvenue` conservées)
+- [x] Fonctions de Fabrics reconstruites dans ce cadre, d'après la carte des écrans : panneau Métrés
+      (Client / Exécution, en direct), Commentaires, Historique et aperçu de version, présence et
+      avatars, partage et invitations, Exporter, points à vérifier, cotation Aucune / Client / Exécution
+- [x] Projets Visuel : leur éditeur reste à part, habillé dans le style de Pascal, accessible depuis
+      le même accueil
+- [x] **Expérience Pascal conservée telle quelle** (D81), reprise sans simplification :
+      - effets visuels : rendu WebGPU (repli WebGL2), occlusion ambiante, bloom, anticrénelage,
+        contours encrés, surlignage de sélection, lumière du jour et atmosphère, environnement HDRI,
+        animation de construction, transitions et animations d'interface (`motion`) ;
+      - effets sonores (`howler`, sons de `public/pascal/audios`), avec un réglage pour les couper ;
+      - navigation : perspective et orthographique, visite à la première personne, suivi de caméra,
+        réalité virtuelle (WebXR), niveaux empilés / éclatés / seuls, coupe 3D ;
+      - options de navigation et gestes : modes d'accrochage visibles (Maj pour changer, Alt pour
+        ignorer), palette de commandes, raccourcis, sélection, un geste = une annulation ;
+      - prise en main : aide et parcours de découverte de Pascal
+- [x] Tous les textes en français (Lingui) ; unités affichées en mm, m², m³ (B7, vérifié le 2026-11-20 ;
+      `apps/editor`, non utilisé par Fabrics, non traduit)
+- [x] Anciens composants d'interface de Fabrics retirés une fois remplacés (registre mis à jour)
+
+**Critères d'acceptation (lot A)**
+- Chaque ligne de la carte des écrans est cochée : aucune fonction de Fabrics n'a disparu
+  (`docs/regression-checklist.md` passe en entier)
+- Un projet Plan et un projet Visuel existants s'ouvrent depuis le nouvel accueil
+- Aucun texte en anglais visible ; aucune longueur affichée en m
+- Chaque effet visuel et sonore, mode de navigation et option de la liste ci-dessus fonctionne comme
+  dans Pascal lancé seul (comparaison côte à côte, notée dans `docs/regression-checklist.md`)
+
+### Lot B — Édition 2D/3D professionnelle
+
+- [x] Outils, vue en plan et viewer 3D de Pascal ; fusion outil par outil selon la matrice, sans
+      doublon (B1, 2026-11-18 : onglet Construire de Pascal ; aucun outil de plan Fabrics dans l'éditeur)
+- [x] Saisie précise des dimensions en mm, accrochages, alignements, modes d'accrochage visibles
+      (B1, 2026-11-18 : Pascal réglé en mm, `src/pascal/millimetreUnits.ts`)
+- [x] Édition directe en 3D : murs, dalles, toitures, escaliers, ouvertures ; jonctions de murs propres ;
+      synchronisation 2D ↔ 3D par commandes sur le **même** objet
+      (B2, 2026-11-18 : fait pour murs, ouvertures, pièces et niveaux, y compris ceux dessinés dans
+      Pascal ; **reste** : toitures, escaliers et dalles natifs de Pascal dans les métrés, et toitures /
+      escaliers des anciens plans affichés et modifiables dans la 3D de Pascal ; **fait en B6**, vérifié par
+      l'utilisateur le 2026-11-20)
+- [x] **Matériaux et compositions** : couches de mur (maçonnerie, isolation, enduit, revêtement),
+      bibliothèque de matériaux et objets 3D de Pascal (B3, 2026-11-18 : quantités par couche dans
+      les métrés Technique, `measurements/wallLayers.ts` ; couches des toitures et dalles : M21)
+- [x] **Terrain et implantation** : terrain, limite de propriété, position du bâtiment, altitudes des niveaux
+      (B4, 2026-11-18 : outils de Pascal ; parcelle, emprise, coefficient d'emprise, recul, altitudes
+      dans les métrés Technique, `scene/siteMeasures.ts`)
+- [x] Cas difficiles : jonctions, collisions, ouvertures, épaisseur nulle ou invalide
+      (B5, 2026-11-18 : `scene/hardCases.test.ts`, avertissements « épaisseur invalide », « longueur nulle »)
+- [x] Exemple T1 / T2 ; tests 2D → 3D et 3D → 2D ; rapport de précision
+      (B5, 2026-11-18 : `fixtures/T1`, `fixtures/T2`, `scene/precision.test.ts`, `docs/phases/M19-report.md`)
+
+**Critères d'acceptation (G2)**
+- Allonger un mur de 4000 à 5000 mm en 3D l'affiche à 5000 mm sur le plan et dans les métrés
+- Un mur de 200 mm composé de 20 + 160 + 20 mm donne ses quantités par couche, sans double comptage
+- Aucune surface ni aucun volume incohérent après la pose ou la suppression d'une ouverture
+
+## M20 — Plans professionnels et mise en page (gate G3)
+
+À décider avec l'utilisateur avant de commencer : normes de représentation (usages retenus en M10
+ter : Madagascar, héritage français), échelles, formats et livrables contractuels.
+
+**Décisions 20.0 prises par l'utilisateur le 2026-11-21** (`docs/phases/M20-decisions.md`) : mm partout,
+usages français, gabarit de feuille de Villa ROOMIT (A2 paysage par défaut), échelles 1:50 / 1:100 /
+1:20 / 1:10 (1:200 disponible), plans de niveau d'abord (feuille RDC comme premier cas de comparaison),
+façades en trait avec ombres en option, fondations / réseaux / fosse dessinés seulement, avec une fiche
+« Données à fournir par l'ingénieur ».
+
+**Découpage en sous-lots proposé le 2026-11-18, à confirmer au plan du jalon.** Ordre : 20.0 → 20.9 ; test par
+l'utilisateur après chaque sous-lot. Taper la commande `/model` indiquée avant le sous-lot (Claude la
+rappelle s'il tourne sur un autre modèle).
+
+| Sous-lot | Contenu | Modèle |
+|---|---|---|
+| 20.0 Décisions — **fait le 2026-11-21** | Normes de représentation, échelles, formats et livrables contractuels proposés en options, choisis par l'utilisateur | `/model opus` |
+| 20.1 Vues liées au modèle — découpé le 2026-11-21 en 20.1a plan de niveau RDC (**fait le 2026-11-22**, `docs/phases/M20-plan.md`), 20.1b toiture et R+1 (**fait le 2026-11-22** : exemple ROOMIT-R1, plan de niveau R+1, tableau des surfaces, plan de toiture, surfaces de toiture sur demande, lien au modèle, exactitude imprimée), 20.1c coupes et façades (**fait le 2026-11-22** : toitures de Pascal dans les façades et coupes, critère « 2500 mm = 50 mm » testé) | Plans de niveau, coupes, façades, détails ; planche et cotes Client / Exécution étendues au modèle Pascal | `/model opus` |
+| 20.2 Annotations — **fait le 2026-11-22** (conflits d'annotations détectés et corrigés, axes, légende) | Cotes chaînées, repères portes et fenêtres, noms et surfaces de pièces, axes, symboles, légendes | `/model opus` |
+| 20.3 Nomenclatures et plans dérivés — **fait le 2026-11-22** (menuiseries, pièces, plan de plafond ; plan de toiture en 20.1b) | Nomenclatures, plan de plafond, plan de toiture | `/model sonnet` |
+| 20.4 Feuilles — **fait le 2026-11-22** (gabarit de la référence : colonne de droite, rose des vents, cartouche avec statut ; A4 à A1) | Formats A4 à A1, cartouche, échelle, unités, orientation, nord, indice, date, émetteur, statut | `/model sonnet` |
+| 20.5 Styles graphiques — **fait le 2026-11-22** (épaisseurs ISO selon l'échelle, catégories et visibilité, masques sous les noms de pièces) | Épaisseurs de traits, éléments coupés et vus, hachures, calques, masques, visibilité | `/model sonnet` |
+| 20.6 PDF et SVG à l'échelle — **fait le 2026-11-22** (Liberation Sans intégrée au PDF, export SVG à l'échelle en calques) | Sorties vectorielles exactes à 1:50, 1:100, 1:200 ; polices intégrées si la licence le permet | `/model opus` |
+| 20.7 Révisions — **fait le 2026-11-22** (jeu de feuilles numéroté, gardé dans chaque version, comparé au précédent dans l'aperçu d'une version) | Jeu de feuilles figé par version (M15), numérotation, comparaison avec le jeu précédent | `/model opus` |
+| 20.8 Étude `ifcopenshell.draw` — **fait le 2026-11-22** (outil de contrôle des IFC hors application ; moteur de feuilles inchangé, `docs/phases/M20-ifcopenshell-draw.md`) | Essai comme outil complémentaire, limites documentées | `/model sonnet` |
+| 20.9 Vérification et gate G3 — **fait le 2026-11-23** sauf l'essai de l'utilisateur et la revue d'un professionnel (`docs/phases/M20-report.md`, `docs/phases/M20-review-checklist.md`) | Impression à 100 %, mise à jour des vues après modification d'un mur, liste de contrôle pour la revue d'un professionnel, rapport | `/model opus` |
+
+- [x] Vues liées au modèle : plans de niveau, coupes, façades, détails ; façades, coupes, planche et
+      cotes Client / Exécution de Fabrics étendues au modèle Pascal — fait (2026-11-22)
+- [x] Annotations : cotes chaînées, repères portes et fenêtres, noms et surfaces de pièces, axes,
+      symboles, légendes, **nomenclatures** ; plan de plafond, plan de toiture — fait (2026-11-22)
+- [x] Feuilles A4, A3, A2, A1 : cartouche, échelle, unités, orientation, nord, indice, date, émetteur,
+      statut — fait (2026-11-22)
+- [x] Styles graphiques : épaisseurs de traits, éléments coupés et vus, hachures, calques, masques,
+      visibilité — fait (2026-11-22)
+- [x] PDF et SVG vectoriels à l'échelle, polices intégrées si la licence le permet — fait (2026-11-22)
+- [x] Révisions : jeu de feuilles figé par version (M15), numérotation, comparaison avec le jeu précédent — fait (2026-11-22)
+- [x] Étude de `ifcopenshell.draw` comme outil complémentaire (limites documentées) — fait le 2026-11-22
+
+**Critères d'acceptation (G3)**
+- Imprimées à 100 %, les cotes sont justes à 1:50, 1:100 et 1:200
+- Une hauteur d'étage de 2500 mm mesure 50 mm sur une façade à 1:50
+- Modifier un mur met à jour plans, coupes, façades et nomenclatures ; aucun conflit d'annotations critique
+- Revue d'un professionnel du bâtiment réussie (liste de contrôle)
+
+## M21 — Quantitatif automatique et traçabilité (gate G4)
+
+À décider avant de commencer : conventions de métré, seuils de déduction des ouvertures.
+
+**Découpage en sous-lots proposé le 2026-11-18, à confirmer au plan du jalon.** Ordre : 21.0 → 21.8 ; test par
+l'utilisateur après chaque sous-lot. Taper la commande `/model` indiquée avant le sous-lot (Claude la
+rappelle s'il tourne sur un autre modèle).
+
+| Sous-lot | Contenu | Modèle |
+|---|---|---|
+| 21.0 Décisions — **fait le 2026-11-23** (`docs/phases/M21-decisions.md`, option recommandée partout) | Conventions de métré et seuils de déduction des ouvertures, en options, choisis par l'utilisateur | `/model opus` |
+| 21.1 Deux familles de quantités — **fait le 2026-11-23** (`measurements/quantities/`) | Quantités géométriques et quantités de métré distinguées dans le modèle de données | `/model opus` |
+| 21.2 Règles versionnées — **fait le 2026-11-23** (`quantities/rules.ts`) | Par catégorie et composition : longueurs, surfaces brutes et nettes, volumes, nombres, revêtements, déductions (union des ouvertures) | `/model opus` |
+| 21.3 Traçabilité — **fait le 2026-11-23** (`quantities/trace.ts`, tableau « Quantitatif ») | Quantité → éléments sources → dimensions → formule → déductions → règle et version | `/model opus` |
+| 21.4 Statut des quantités — **fait le 2026-11-23** (`quantities/status.ts`) | Validé, provisoire, non pris en charge, données manquantes ; un quantitatif incomplet n'est jamais présenté comme fiable | `/model sonnet` |
+| 21.5 Recalcul ciblé — **fait le 2026-11-24** (`quantities/incremental.ts`) | Seules les quantités touchées par un élément modifié sont recalculées | `/model opus` |
+| 21.6 Comparaison IFC — **fait le 2026-11-24** (`docs/phases/M21-ifc-comparison.md`) | Quantités comparées avec IfcOpenShell sur un jeu d'échange | `/model sonnet` |
+| 21.7 Contrôles qualité — **fait le 2026-11-24** (`measurements/qualityChecks.ts`) | Géométrie incohérente, propriétés manquantes, unités incompatibles | `/model sonnet` |
+| 21.8 Vérification et gate G4 — **fait le 2026-11-24** sauf l'essai de l'utilisateur et la revue d'un métreur (`docs/phases/M21-report.md`) | Toutes les fixtures (HOUSE-01, HOUSE-02, EDGE-01), tolérances, sources visibles dans les exports, rapport | `/model opus` |
+
+- [x] Quantités géométriques et quantités de métré distinguées — fait (2026-11-23)
+- [x] Règles versionnées par catégorie et composition : longueur, surface brute et nette, volume brut
+      et net, nombre, pièces, revêtements, déductions ; volume d'ouvrage et surface de pose
+- [x] Traçabilité : quantité → éléments sources → dimensions → formule → déductions → règle et version
+- [x] Statut de chaque quantité : validé, provisoire, non pris en charge, données manquantes ; un
+      quantitatif incomplet n'est jamais présenté comme fiable
+- [x] Recalcul ciblé après la modification d'un élément
+- [x] Comparaison avec les quantités IFC (IfcOpenShell) sur un jeu d'échange
+- [x] Contrôles qualité : géométrie incohérente, propriétés manquantes, unités incompatibles
+
+**Critères d'acceptation (G4)**
+- Mur 5000 × 3000 × 200 mm avec une ouverture 900 × 2100 mm : brut 15,00 m², ouverture 1,89 m², net
+  13,11 m², volume net 2,622 m³
+- Deux ouvertures qui se chevauchent : déduction de leur **union**, pas de la somme
+- Ouverture qui dépasse du mur, toujours signalée et jamais « validée » : **en hauteur**, seule la
+  partie dans le mur est déduite ; **en longueur**, l'ouverture est rejetée et rien n'est déduit
+  (décision 1 d'EDGE-01 ; texte précisé le 2026-11-24, option A choisie par l'utilisateur)
+- Écart de ±1 mm au plus sur les longueurs et de moins de 0,1 % sur les quantités simples (tolérances
+  à confirmer par un métreur)
+- 100 % des fixtures passent ; chaque quantité exportée montre ses sources et sa règle
+
+## M22 — Échanges IFC (gate G5) — **terminé, gate G5 validé par l'utilisateur le 2026-11-24**
+
+À décider avant de commencer : IFC4 ou IFC4x3, classification, échange avec Revit.
+
+**Découpage en sous-lots proposé le 2026-11-18, à confirmer au plan du jalon.** Ordre : 22.0 → 22.5 ; test par
+l'utilisateur après chaque sous-lot. Taper la commande `/model` indiquée avant le sous-lot (Claude la
+rappelle s'il tourne sur un autre modèle).
+
+| Sous-lot | Contenu | Modèle |
+|---|---|---|
+| 22.0 Décisions — **fait le 2026-11-24** (`docs/phases/M22-decisions.md`, option recommandée partout) | IFC4 ou IFC4x3, classification, échange avec Revit, en options, choisis par l'utilisateur | `/model opus` |
+| 22.1 Classes et correspondances — **fait le 2026-11-24** (`docs/phases/M22-classes.md`) | Projet, site, bâtiment, niveau, mur, dalle, porte, fenêtre, ouverture, pièce ; table nœud Pascal → classe IFC | `/model opus` |
+| 22.2 Export — **fait le 2026-11-24** | Par l'`ifc-converter` de Pascal : placements, unités, relations spatiales, matériaux et compositions, types, propriétés, quantités | `/model opus` |
+| 22.3 Identifiants stables — **fait le 2026-11-24** | Correspondance `elementId ↔ GlobalId` identique d'un export à l'autre | `/model sonnet` |
+| 22.4 Import contrôlé — **fait le 2026-11-24** | Rapport d'import : objets inconnus et géométries non prises en charge signalés, jamais modifiés en silence | `/model opus` |
+| 22.5 Contrôles et gate G5 — **fait le 2026-11-24** (`docs/phases/M22-report.md`) | Schéma, IDS si applicable, réimport et comparaison géométrique (IfcOpenShell), ouverture dans 2 visionneuses, rapport | `/model opus` |
+
+- [x] Classes cibles : projet, site, bâtiment, niveau, mur, dalle, porte, fenêtre, ouverture, pièce
+- [x] Export par l'`ifc-converter` de Pascal : placements, unités, relations spatiales, matériaux et
+      compositions, ouvertures, types, propriétés, quantités
+- [x] Correspondance `elementId ↔ GlobalId` stable d'un export à l'autre
+- [x] Import contrôlé avec rapport : objets inconnus et géométries non prises en charge signalés,
+      jamais modifiés en silence
+- [x] Contrôle de schéma, IDS si applicable, réimport et comparaison géométrique (script IfcOpenShell)
+
+**Critères d'acceptation (G5)**
+- HOUSE-01 exporté s'ouvre dans 2 visionneuses indépendantes avec les mêmes niveaux, hauteurs,
+  ouvertures, matériaux et quantités
+- Exporter deux fois le même plan donne les mêmes `GlobalId`
+- Aucune perte silencieuse : chaque écart figure dans le rapport
+
+## M23 — Bibliothèque de prix et DQE (gate G6) — **terminé, gate G6 validé par l'utilisateur le 2026-11-27** (`docs/phases/M23-report.md`)
+
+À décider avant de commencer : nomenclature des postes, base de prix, devise, taxes.
+
+**Découpage en sous-lots proposé le 2026-11-18, à confirmer au plan du jalon.** Ordre : 23.0 → 23.8 ; test par
+l'utilisateur après chaque sous-lot. Taper la commande `/model` indiquée avant le sous-lot (Claude la
+rappelle s'il tourne sur un autre modèle).
+
+| Sous-lot | Contenu | Modèle |
+|---|---|---|
+| 23.0 Décisions — **fait le 2026-11-26** (`docs/phases/M23-decisions.md`) | Nomenclature des postes, base de prix, devise, taxes, en options, choisies par l'utilisateur | `/model opus` |
+| 23.1 Bibliothèque de prix — **fait le 2026-11-26** | Postes, prix des matériaux, main-d'œuvre, matériel, compositions, date d'effet, fournisseur, région, version ; tables Supabase avec RLS | `/model opus` |
+| 23.2 Import des prix — **fait le 2026-11-27** | CSV et XLSX avec contrôle des unités et des devises ; aucun prix inventé ni implicite | `/model sonnet` |
+| 23.3 Correspondance vers les postes — **fait le 2026-11-27** | Élément + matériau + règle → poste ; plusieurs postes par élément sans double comptage | `/model opus` |
+| 23.4 Calcul des montants — **fait le 2026-11-27** | Pertes, frais, marge, taxes ; arrondis documentés ; montants exacts, sans nombres à virgule flottante | `/model opus` |
+| 23.5 Versions du DQE — **fait le 2026-11-27** (écran en 23.6) | DQE figé par version du modèle et du bordereau ; recalcul après modification ; comparaison des versions | `/model opus` |
+| 23.6 Panneau DQE — **fait le 2026-11-27** | Lots, postes, quantité, prix unitaire, montant, origine, couverture, avertissements | `/model sonnet` |
+| 23.7 Exports — **fait le 2026-11-27** | XLSX et PDF : en-tête, cartouche, synthèse, détail, hypothèses, date des prix | `/model sonnet` |
+| 23.8 Contrôles et gate G6 — **fait le 2026-11-27** (`docs/phases/M23-report.md`) | Postes sans prix bloquants, totaux identiques à l'écran, en XLSX et en PDF, rapport | `/model opus` |
+
+- [x] Bibliothèque de prix : postes (code, libellé, unité, lot, ouvrage type), prix des matériaux,
+      main-d'œuvre, matériel, compositions de prix, date d'effet, fournisseur, région, version ;
+      tables Supabase avec RLS
+- [x] Import CSV et XLSX avec contrôle des unités et devises ; **aucun prix inventé ni implicite**
+- [x] Correspondance élément + matériau + règle → poste ; un élément peut alimenter plusieurs postes
+      (maçonnerie, enduit, peinture) sans double comptage dans un poste
+- [x] Paramètres de chiffrage : pertes, frais, marge, taxes ; arrondis documentés ; montants exacts
+      (jamais de nombres à virgule flottante)
+- [x] DQE figé par version du modèle et du bordereau ; recalcul après modification ; comparaison des
+      versions du devis
+- [x] Panneau DQE : lots, postes, quantité, prix unitaire, montant, origine, couverture, avertissements
+- [x] Exports XLSX et PDF : en-tête, cartouche, synthèse, détail, hypothèses, date des prix
+- [x] Contrôle : postes sans prix
+
+**Critères d'acceptation (G6)**
+- 13,11 m² × 45 000,0 Ar/m² HT (prix d'exemple) = 589 950 Ar, arrondi à la centaine supérieure : 590 000 Ar HT
+  (D23-1 et D23-5, exemple remplacé le 2026-11-26)
+- Même révision + même bordereau = même DQE
+- Un poste sans prix empêche de marquer le devis comme définitif
+- Les totaux sont identiques à l'écran, en XLSX et en PDF ; chaque poste affiche sa source et son unité
+
+## M24 — Contrôles qualité, performance et sécurité (gate G7)
+
+**Découpage en sous-lots proposé le 2026-11-18, à confirmer au plan du jalon.** Ordre : 24.1 → 24.7 ; test par
+l'utilisateur après chaque sous-lot. Taper la commande `/model` indiquée avant le sous-lot (Claude la
+rappelle s'il tourne sur un autre modèle).
+
+| Sous-lot | Contenu | Modèle |
+|---|---|---|
+| 24.1 Onglet « Contrôles » — **fait le 2026-11-28** (`measurements/controls.ts`) | Regrouper tous les contrôles en un seul panneau | `/model sonnet` |
+| 24.2 Imports et exports sûrs — **fait le 2026-11-28** | Limites (IFC 100 Mo), validation avant lecture, formules échappées | `/model opus` |
+| 24.3 Ne rien perdre — **fait le 2026-11-28** | Sauvegarde `.fabrics`, restauration, journal d'audit, export de la bibliothèque | `/model opus` |
+| 24.4 Plans d'essai et anti-régression — **fait le 2026-11-30** | Référence étendue (PDF, 3D), générateur 1K / 5K / 10K éléments, petit immeuble | `/model sonnet` |
+| 24.5 Performance — **fait le 2026-11-30** (PDF au-delà de 5 000 éléments : un PDF par niveau, choix de l'utilisateur ; IFC à 10 000 éléments à remesurer après redémarrage) | Mesures contre les seuils D24-1, optimisations ciblées, barre de progression | `/model opus` |
+| 24.6 Revue et gate G7 — **fait le 2026-11-30** sauf l'essai de l'utilisateur et la revue humaine (`docs/phases/M24-report.md`, `M24-review.md`) | Dossier unique (G3, G4, G7), rapport, `capabilities.md`, `regression-checklist.md` | `/model sonnet` |
+
+- [x] Panneau unique de contrôles qualité (prolonge la pastille « points à vérifier ») : géométrie,
+      propriétés manquantes, unités incompatibles, postes sans prix — fait le 2026-11-28 (onglet « Contrôles »)
+- [x] Régression visuelle 2D, 3D et PDF ; tests par propriétés sur la géométrie et les quantités — fait le 2026-11-30 (3D : `npm run check:visual`, hors `check:all`)
+- [x] Épreuves : maison simple, villa à plusieurs niveaux, petit immeuble, modèles invalides, IFC externes — fait le 2026-11-30 (IMM-01, `testing/epreuves.test.ts`)
+- [x] Performance mesurée sur 1 000, 5 000 et 10 000 éléments : chargement, modification, recalcul,
+      export — fait le 2026-11-30 (`npm run check:perf` ; PDF du bâtiment au-delà de 5 000 éléments : un PDF par niveau, choix de l’utilisateur)
+- [x] Imports IFC et fichiers externes sécurisés (taille, validation, aucun contenu exécuté) — fait le 2026-11-28 (24.2)
+- [x] Exports atomiques, reprise après plantage, sauvegarde et restauration, journal d'audit — fait le 2026-11-28 (24.3 ; script `m24-audit.sql` à lancer par l'utilisateur)
+- [ ] Revue par un architecte ou dessinateur BIM et par un métreur indépendant
+
+**Critères d'acceptation (G7)**
+- Les seuils de performance fixés au début du jalon sont atteints
+- Chaque cas d'EDGE-01 est signalé dans le panneau
+- Revue humaine documentée ; dossiers de référence publiables sous supervision professionnelle
+
+## M25 — Assistant IA (gate G8)
+
+À commencer seulement quand le modèle, les métrés et le DQE sont stables.
+
+**Découpage en sous-lots proposé le 2026-11-18, à confirmer au plan du jalon.** Ordre : 25.1 → 25.6 ; test par
+l'utilisateur après chaque sous-lot. Taper la commande `/model` indiquée avant le sous-lot (Claude la
+rappelle s'il tourne sur un autre modèle). Ces commandes choisissent le modèle de Claude Code
+pour développer ; le modèle de l'assistant dans l'application reste un choix séparé (25.1).
+
+| Sous-lot | Contenu | Modèle |
+|---|---|---|
+| 25.1 Serveur et panneau | Worker Cloudflare qui garde les clés ; panneau assistant dans Fabrics ; choix du modèle de l'assistant | `/model opus` |
+| 25.2 Outils typés | Opérations de Pascal (MCP en adaptateur facultatif) : lire le projet, les niveaux, les éléments, proposer un mur, modifier un élément, créer une ouverture, prévisualiser les quantités, comparer des devis, publier | `/model opus` |
+| 25.3 Aperçu et annulation | Plan d'actions proposé, paramètres et droits vérifiés, aperçu avant écriture, un seul Ctrl+Z pour toute l'action | `/model opus` |
+| 25.4 Explications | Expliquer les métrés (traçabilité de M21) ; proposer des postes de prix, validés par l'utilisateur | `/model sonnet` |
+| 25.5 Refus et journal | Refus des demandes impossibles, unités ambiguës, dimensions incompatibles, prix manquants ; journal sans secret | `/model sonnet` |
+| 25.6 Mesures et gate G8 | Taux de réussite, incidents et retours arrière sur les fixtures, rapport | `/model opus` |
+
+- [ ] Panneau assistant dans Fabrics ; modèle au choix ; clés gardées côté serveur (Worker Cloudflare)
+- [ ] Outils typés sur les opérations de Pascal (opérations d'agent, MCP comme adaptateur facultatif) :
+      lire le projet, lister les niveaux, lire les éléments, proposer un mur, modifier un élément,
+      créer une ouverture, prévisualiser les quantités, comparer des devis, publier des documents
+- [ ] L'IA propose un plan d'actions ; Fabrics vérifie paramètres et droits ; **aperçu des changements**
+      avant toute écriture ; une seule étape d'annulation
+- [ ] Expliquer les métrés (traçabilité de M21) ; proposer des postes de prix, validés par l'utilisateur
+- [ ] Refus des demandes impossibles, unités ambiguës, dimensions incompatibles, prix manquants
+- [ ] Journal des demandes et actions (sans secret)
+
+**Critères d'acceptation (G8)**
+- L'IA ne produit jamais de quantité ni de prix : tout vient des calculs déterministes
+- Aucune modification sans accord ; un Ctrl+Z annule toute l'action de l'assistant
+- Taux de réussite, incidents et retours arrière mesurés sur les fixtures
+
+### Risques et parades
+
+| Risque | Parade |
+|---|---|
+| Export IFC de Pascal incomplet | preuve de concept et table de correspondance en M17 et M22 |
+| Écart entre géométrie affichée et métrés | même géométrie source, fixtures, tests d'intersection |
+| Migration des plans Fabrics vers la scène Pascal | migration testée sur tous les types, comparaison à la baseline (M18) |
+| Deux historiques (annuler Pascal / Yjs) | un seul historique décidé par ADR en M18 |
+| Méthodes de métré propres au pays | règles paramétrables, versionnées, validées par un métreur |
+| Licences des dépendances | `THIRD_PARTY_NOTICES.md`, vérification avant diffusion commerciale |
+| Prix périmés | date d'effet, origine, version, avertissements |
+| Paquets Pascal qui évoluent | versions figées, `packages/pascal/FABRICS_CHANGES.md`, CI |
+| Actions IA incorrectes | aperçu, validation, annulation |
+| Performance des grands bâtiments | mesures, tests progressifs, caches ciblés |
+| Documents diffusés sans vérification | statut « brouillon / non validé », revue humaine |
+
+**Règle finale.** Les plans et DQE destinés à une construction réelle restent soumis à la
+vérification d'un professionnel qualifié. On n'annonce jamais « qualité Revit » sans comparaisons
+chiffrées, sorties imprimables, audit des données et revue d'un praticien BIM. Sans les décisions
+métier demandées avant M20, M21 et M23, Claude construit une base générique, marque ses hypothèses
+et interdit de qualifier un devis de définitif.
+
+---
+
 ## Plus tard (non planifié, à prioriser avec l'utilisateur)
 
-- **Assistant IA « Demander quelque chose »** (plan, mise en page, couleurs, textes) — à
-  étudier après M14, à la demande de l'utilisateur
+- Structure calculée, réseaux (MEP) complets, ferraillage, phasage 4D, réglementations par pays
+  (les outils MEP natifs de Pascal restent disponibles sans amélioration)
 - Modèles de visuels originaux, bibliothèque de composants, identité de marque
 - QR code pour les liens de partage
 - Mentions et notifications sur les commentaires (après M16)
@@ -1031,6 +1582,6 @@ notifications dans ce jalon. Lots à valider un par un, après M15.
 - Traductions anglais et malgache, mode sombre, accessibilité avancée
 - Abonnements et paiements, statistiques d'usage, conformité RGPD complète
 - Export DWG
-- Toitures avancées, après M10 bis : demi-croupe, mansarde, sheds, toit courbe, noues (toits
-  en L ou en T d'un seul tenant), lucarnes, fenêtres de toit
-- Fenêtre ronde (œil-de-bœuf) : demande un trou rond dans le mur en 3D et en coupe
+
+Retirés de cette liste le 2026-11-17 car planifiés ou apportés par Pascal : assistant IA (M25),
+toitures avancées et fenêtres de toit, lucarnes, fenêtre ronde (natifs dans Pascal, intégrés en M19).

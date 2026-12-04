@@ -1,19 +1,19 @@
 import clsx from 'clsx'
 import { FileDown, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { drawingFromView, type Drawing } from '../../features/building/views/drawing'
-import { buildElevation } from '../../features/building/views/elevation'
-import { buildSection } from '../../features/building/views/section'
-import { buildSheet } from '../../features/building/views/sheet'
+import type { Drawing } from '../../features/building/views/drawing'
+import { applyVisibility, VISIBILITY_KEYS, type VisibilityKey } from '../../features/building/views/graphicStyles'
 import type { Cardinal } from '../../features/building/north'
-import { planOverlay } from '../../features/dimensioning/planOverlay'
 import type { DimensioningMode } from '../../features/dimensioning/types'
-import { EXECUTION_LABELS } from '../../i18n/dimensioningLabels'
+import { DEFAULT_SHEET_DIMENSIONING, sheetView, type SheetView } from '../../features/sheets/sheetViews'
+import { sheetKey, sheetSet } from '../../features/sheets/sheetSet'
+import { useRoofPlans } from '../../pascal/useRoofPlans'
 import { fr } from '../../i18n/fr'
 import { useEditorStore } from '../../stores/editorStore'
 import { useViewsStore, type ViewsTab } from '../../stores/viewsStore'
 import type { SectionLineElement } from '../../types/document'
 import Button from '../ui/Button'
+import { useLevelPlanSymbols } from '../../pascal/useLevelPlanSymbols'
 import { useBuildingModel } from '../viewer3d/useBuildingModel'
 import ViewDrawing from './ViewDrawing'
 import ViewsPdfDialog from './ViewsPdfDialog'
@@ -24,92 +24,51 @@ function isSameTab(a: ViewsTab, b: ViewsTab): boolean {
   if (a.kind !== b.kind) return false
   if (a.kind === 'elevation' && b.kind === 'elevation') return a.cardinal === b.cardinal
   if (a.kind === 'section' && b.kind === 'section') return a.sectionId === b.sectionId
+  if (a.kind === 'level' && b.kind === 'level') return a.levelId === b.levelId
+  if (a.kind === 'roof' && b.kind === 'roof') return a.levelId === b.levelId
+  if (a.kind === 'ceiling' && b.kind === 'ceiling') return a.levelId === b.levelId
   return true
 }
 
-interface ActiveView {
-  /** Titre de la vue (cartouche et nom du fichier). */
-  title: string
-  note: string
-  /**
-   * Dessin construit avec cette hauteur de texte (mm réels) ; sans argument, hauteur automatique.
-   * `version` impose une cotation à tous les plans de la planche (export PDF) ; absente : réglage de chaque vue.
-   */
-  build: (fontMm?: number, version?: 'client' | 'execution') => Drawing | null
-  /** Message quand il n'y a rien à dessiner. */
-  emptyText: string
-}
+type ActiveView = SheetView
 
-/** Dessin de l'onglet affiché : une façade, une coupe ou la planche. */
+/** Dessin de l'onglet affiché : le plan d'un niveau, une façade, une coupe ou la planche. */
 function useActiveView(tab: ViewsTab, sections: readonly SectionLineElement[]): ActiveView {
   const model = useBuildingModel(undefined)
   const levels = useEditorStore((state) => state.project?.document.levels)
-  const northAngle = useEditorStore((state) => state.project?.document.plan?.northAngle ?? 0)
+  const plan = useEditorStore((state) => state.project?.document.plan)
   const elements = useEditorStore((state) => state.project?.document.elements)
   const sheetDimensioning = useViewsStore((state) => state.sheetDimensioning)
+  const roofAreas = useViewsStore((state) => state.roofAreas)
+  const pascalQuantities = useEditorStore((state) => state.project?.document.pascalQuantities)
+  // Scène de Pascal : escaliers et mobilier dessinés avec sa géométrie de plan (ADR 0007).
+  const levelSymbols = useLevelPlanSymbols()
+  const roofPlans = useRoofPlans()
 
-  return useMemo(() => {
-    const allLevels = levels ?? []
-    if (tab.kind === 'elevation') {
-      const title = fr.views.elevation[tab.cardinal]
-      const view = buildElevation(model, allLevels, tab.cardinal, northAngle)
-      return {
-        title,
-        note: `${title} · ${fr.views.lookFrom(fr.views.sides[tab.cardinal])}`,
-        build: (fontMm) => drawingFromView(view, fontMm),
-        emptyText: fr.views.empty,
-      }
-    }
-    if (tab.kind === 'section') {
-      const section = sections.find((s) => s.id === tab.sectionId)
-      if (!section) {
-        return { title: '', note: '', build: () => null, emptyText: fr.views.sectionMissing }
-      }
-      const view = buildSection(model, allLevels, {
-        points: section.points,
-        lookLeft: section.lookLeft,
-        label: section.label,
-        ridgeLabel: fr.views.ridge,
-      })
-      const title = fr.views.section(section.label)
-      return {
-        title,
-        note: `${title} · ${fr.views.sectionLook}`,
-        build: (fontMm) => (view ? drawingFromView(view, fontMm) : null),
-        emptyText: fr.views.sectionEmpty,
-      }
-    }
-    return {
-      title: fr.views.sheet,
-      note: fr.views.sheetNote,
-      build: (fontMm, version) => {
-        const document = { elements: elements ?? [], levels: allLevels }
-        const sheet = buildSheet({
-          model,
-          levels: allLevels,
-          sections: sections.map((s) => ({ points: s.points, lookLeft: s.lookLeft, label: s.label })),
-          northAngle,
-          labels: { elevation: fr.views.elevation, section: fr.views.section, ridge: fr.views.ridge },
-          fontMm,
-          levelOverlay: (level, font) =>
-            planOverlay(document, level.id, version ?? sheetDimensioning[level.id] ?? 'none', EXECUTION_LABELS, font),
-        })
-        return sheet.drawing.width > 0 ? sheet.drawing : null
-      },
-      emptyText: fr.views.empty,
-    }
-  }, [tab, sections, model, levels, northAngle, elements, sheetDimensioning])
+  return useMemo(
+    () =>
+      sheetView(tab, {
+        model,
+        document: { elements: elements ?? [], levels: levels ?? [], plan, pascalQuantities },
+        sections,
+        levelSymbols,
+        roofPlans,
+        sheetDimensioning,
+        roofAreas,
+      }),
+    [tab, sections, model, levels, plan, elements, sheetDimensioning, levelSymbols, roofPlans, roofAreas, pascalQuantities],
+  )
 }
 
 const MODES: readonly DimensioningMode[] = ['none', 'client', 'execution']
 
 /** Planche : réglage de cotation du plan de chaque niveau (M10 ter lot B), hors document. */
-function SheetDimensioning() {
+function SheetDimensioning({ levelId }: { levelId?: string }) {
   const levels = useEditorStore((state) => state.project?.document.levels)
   const modes = useViewsStore((state) => state.sheetDimensioning)
   const setMode = useViewsStore((state) => state.setSheetDimensioning)
   if (!levels || levels.length === 0) return null
-  const sorted = [...levels].sort((a, b) => a.elevation - b.elevation)
+  const sorted = [...levels].filter((l) => !levelId || l.id === levelId).sort((a, b) => a.elevation - b.elevation)
   return (
     <div
       role="group"
@@ -122,7 +81,7 @@ function SheetDimensioning() {
           {level.name}
           <select
             aria-label={fr.dimensioning.sheetLevel(level.name)}
-            value={modes[level.id] ?? 'none'}
+            value={modes[level.id] ?? DEFAULT_SHEET_DIMENSIONING}
             onChange={(event) => setMode(level.id, event.target.value as DimensioningMode)}
             className="rounded-md border border-slate-300 px-2 py-1 text-sm text-slate-900"
           >
@@ -136,6 +95,57 @@ function SheetDimensioning() {
       ))}
     </div>
   )
+}
+
+/** Plan de toiture : afficher ou non les surfaces de toiture (D20-10 : seulement sur demande). */
+function RoofAreasToggle() {
+  const on = useViewsStore((state) => state.roofAreas)
+  const setOn = useViewsStore((state) => state.setRoofAreas)
+  return (
+    <label className="flex items-center gap-2 px-4 pt-2 text-sm text-slate-700">
+      <input type="checkbox" checked={on} onChange={(event) => setOn(event.target.checked)} className="h-4 w-4" />
+      {fr.views.roofAreasToggle}
+    </label>
+  )
+}
+
+/** Cases « Visibilité » des plans (M20 20.5) : les catégories cochées sont dessinées, à l'écran et dans le PDF. */
+function VisibilityPanel() {
+  const hidden = useViewsStore((state) => state.hidden)
+  const toggle = useViewsStore((state) => state.toggleHidden)
+  return (
+    <fieldset className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 pt-2 text-sm text-slate-700">
+      <legend className="sr-only">{fr.views.visibility.title}</legend>
+      <span aria-hidden="true" className="font-medium text-slate-900">
+        {fr.views.visibility.title}
+      </span>
+      {VISIBILITY_KEYS.map((key) => (
+        <label key={key} className="flex items-center gap-1.5">
+          <input type="checkbox" checked={!hidden.includes(key)} onChange={() => toggle(key)} className="h-4 w-4" />
+          {fr.views.visibility.keys[key]}
+        </label>
+      ))}
+    </fieldset>
+  )
+}
+
+/** Vue dont les dessins (écran et PDF) n'ont plus les catégories masquées (M20 20.5). */
+function withVisibility(view: ActiveView, hidden: readonly VisibilityKey[]): ActiveView {
+  if (hidden.length === 0) return view
+  const set = new Set(hidden)
+  const filter = (drawing: Drawing | null) => (drawing ? applyVisibility(drawing, set) : null)
+  return {
+    ...view,
+    build: (fontMm, version) => filter(view.build(fontMm, version)),
+    ...(view.parts
+      ? {
+          parts: (fontMm, version) => {
+            const { main, side } = view.parts!(fontMm, version)
+            return { main: filter(main), side }
+          },
+        }
+      : {}),
+  }
 }
 
 /** Écran « Vues » : façades, coupes et planche calculées à partir du plan, en lecture seule. */
@@ -152,15 +162,49 @@ function ScreenBody() {
         .sort((a, b) => a.label.localeCompare(b.label, 'fr', { numeric: true })),
     [elements],
   )
-  const active = useActiveView(tab, sections)
+  const hidden = useViewsStore((state) => state.hidden)
+  const viewOfTab = useActiveView(tab, sections)
+  const active = useMemo(() => withVisibility(viewOfTab, hidden), [viewOfTab, hidden])
   // Le dessin n'est calculé qu'une fois par changement de vue, pas à chaque rendu.
   const drawing = useMemo(() => active.build(), [active])
   const view = { ...active, drawing }
   const levels = useEditorStore((state) => state.project?.document.levels)
   const sheetDimensioning = useViewsStore((state) => state.sheetDimensioning)
-  const hasExecution = (levels ?? []).some((level) => sheetDimensioning[level.id] === 'execution')
+  const hasExecution = (levels ?? [])
+    .filter((level) => (tab.kind !== 'level' && tab.kind !== 'ceiling') || level.id === tab.levelId)
+    .some((level) => (sheetDimensioning[level.id] ?? DEFAULT_SHEET_DIMENSIONING) === 'execution')
+  const showsPlans = tab.kind === 'sheet' || tab.kind === 'level' || tab.kind === 'roof'
+  const roofPlans = useRoofPlans()
+  // Numéro automatique de la feuille dans le jeu (M20 20.7) : niveaux, toitures, plafonds, façades…
+  const activeKey = sheetKey(tab)
+  const autoNumber = useMemo(
+    () => sheetSet({ document: { elements: [], levels: levels ?? [] }, sections, roofPlans }).find((e) => e.key === activeKey)?.number ?? '01',
+    [levels, sections, roofPlans, activeKey],
+  )
 
   const tabs: { key: string; label: string; value: ViewsTab }[] = [
+    ...[...(levels ?? [])]
+      .sort((a, b) => a.elevation - b.elevation)
+      .map((level) => ({
+        key: `level-${level.id}`,
+        label: fr.views.levelPlan(level.name),
+        value: { kind: 'level', levelId: level.id } as ViewsTab,
+      })),
+    ...[...(levels ?? [])]
+      .sort((a, b) => a.elevation - b.elevation)
+      .map((level) => ({
+        key: `ceiling-${level.id}`,
+        label: fr.views.ceilingPlan(level.name),
+        value: { kind: 'ceiling', levelId: level.id } as ViewsTab,
+      })),
+    ...[...(levels ?? [])]
+      .sort((a, b) => a.elevation - b.elevation)
+      .filter((level) => roofPlans(level.id) !== null)
+      .map((level) => ({
+        key: `roof-${level.id}`,
+        label: fr.views.roofPlan(level.name),
+        value: { kind: 'roof', levelId: level.id } as ViewsTab,
+      })),
     ...CARDINALS.map((cardinal) => ({
       key: `elevation-${cardinal}`,
       label: fr.views.elevation[cardinal],
@@ -171,11 +215,12 @@ function ScreenBody() {
       label: fr.views.section(section.label),
       value: { kind: 'section', sectionId: section.id } as ViewsTab,
     })),
+    { key: 'schedules', label: fr.views.schedules, value: { kind: 'schedules' } as ViewsTab },
     { key: 'sheet', label: fr.views.sheet, value: { kind: 'sheet' } as ViewsTab },
   ]
 
   return (
-    <div role="dialog" aria-label={fr.views.title} className="fixed inset-0 z-50 flex flex-col bg-slate-50">
+    <div role="dialog" aria-label={fr.views.title} className="fabrics-light fixed inset-0 z-50 flex flex-col bg-slate-50">
       <header className="flex h-12 shrink-0 items-center gap-3 border-b border-slate-200 bg-white px-3">
         <h2 className="font-semibold text-slate-900">{fr.views.title}</h2>
         <div role="tablist" aria-label={fr.views.tabs} className="flex min-w-0 items-center gap-1 overflow-x-auto">
@@ -217,6 +262,9 @@ function ScreenBody() {
       <main className="flex min-h-0 flex-1 flex-col">
         {view.note && <p className="px-4 pt-3 text-sm text-slate-600">{view.note}</p>}
         {tab.kind === 'sheet' && <SheetDimensioning />}
+        {(tab.kind === 'level' || tab.kind === 'ceiling') && <SheetDimensioning levelId={tab.levelId} />}
+        {tab.kind === 'roof' && <RoofAreasToggle />}
+        {(tab.kind === 'level' || tab.kind === 'ceiling' || tab.kind === 'roof' || tab.kind === 'sheet') && <VisibilityPanel />}
         <div className="min-h-0 flex-1 p-4">
           {view.drawing ? (
             <ViewDrawing drawing={view.drawing} />
@@ -230,8 +278,12 @@ function ScreenBody() {
         <ViewsPdfDialog
           build={active.build}
           viewTitle={view.title}
-          showNorth={tab.kind === 'sheet'}
-          dimensioning={tab.kind === 'sheet' ? { hasExecution } : undefined}
+          sheetKind={active.kind}
+          parts={active.parts}
+          sheetKey={activeKey}
+          autoNumber={autoNumber}
+          showNorth={showsPlans}
+          dimensioning={tab.kind === 'sheet' || tab.kind === 'level' || tab.kind === 'ceiling' ? { hasExecution } : undefined}
           onClose={() => setPdfOpen(false)}
         />
       )}

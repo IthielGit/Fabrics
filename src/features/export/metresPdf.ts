@@ -1,6 +1,6 @@
 import { cellText, type MetresCell, type MetresTable } from '../measurements/tables'
 import type { Drawing } from '../building/views/drawing'
-import { createPdf, drawCartouche, drawDrawing, type Pdf, type PlanPdfLabels } from './pdf'
+import { createPdf, drawCartouche, drawDrawing, pdfText, textWidth, truncate, type Pdf, type PlanPdfLabels } from './pdf'
 import { cartoucheArea, PDF_MARGIN_MM, type SheetSize } from './pdfLayout'
 
 type Rgb = [number, number, number]
@@ -18,6 +18,8 @@ const HEADER_LINE = 3
 const TITLE_BLOCK = 7
 const TABLE_GAP = 7
 const CELL_PAD = 1.6
+/** Lignes dessinées entre deux mises à jour de la barre de progression (M24, 24.5). */
+const ROWS_PER_STEP = 250
 const TEXT_PT = 7.5
 const HEADER_PT = 6.5
 const TITLE_PT = 9.5
@@ -81,9 +83,6 @@ export function packThumbnails(
   return rows
 }
 
-/** Le jeu de caractères des polices standard de PDF n'a pas le vrai signe moins : trait d'union. */
-const pdfText = (text: string) => text.replace(/−/g, '-')
-
 export interface MetresPdfLabels {
   /** Titre du document (« Métrés »), en haut de la première page. */
   title: string
@@ -113,21 +112,27 @@ interface Layout {
 }
 
 /** Largeurs des colonnes : celles du contenu, ramenées à la largeur disponible si besoin. */
+/** Largeur minimale de la colonne de texte qui cède la place quand le tableau est trop large, mm. */
+const MIN_FLEX_COLUMN = 40
+
 function layoutTable(pdf: Pdf, table: MetresTable, available: number): Layout {
   const contentWidths: number[] = []
   const widths = table.columns.map((column, index) => {
     pdf.setFont('helvetica', 'normal')
     pdf.setFontSize(TEXT_PT)
-    const cells = [
-      ...table.rows.map((row) => cellText(row[index] ?? '')),
-      cellText(table.total?.[index] ?? ''),
-    ]
-    const content = Math.max(0, ...cells.map((cell) => pdf.getTextWidth(pdfText(cell))))
+    const cells = table.rows.map((row) => cellText(row[index] ?? ''))
+    let content = Math.max(0, ...cells.map((cell) => textWidth(pdf, pdfText(cell))))
+    // La ligne de total est en gras : mesurée en gras, pour qu'un total ne soit jamais tronqué.
+    const total = cellText(table.total?.[index] ?? '')
+    if (total) {
+      pdf.setFont('helvetica', 'bold')
+      content = Math.max(content, textWidth(pdf, pdfText(total)))
+    }
     contentWidths.push(content)
     pdf.setFont('helvetica', 'bold')
     pdf.setFontSize(HEADER_PT)
     // Le plus long mot de l'intitulé : l'en-tête peut passer à la ligne, pas un mot.
-    const longestWord = Math.max(...column.header.split(/\s+/).map((word) => pdf.getTextWidth(pdfText(word))))
+    const longestWord = Math.max(...column.header.split(/\s+/).map((word) => textWidth(pdf, pdfText(word))))
     let width = Math.max(longestWord, content) + CELL_PAD * 2
     // On élargit jusqu'à ce que l'intitulé tienne sur 3 lignes au plus (dans la limite de 30 mm).
     while (
@@ -139,9 +144,26 @@ function layoutTable(pdf: Pdf, table: MetresTable, available: number): Layout {
     return width
   })
   const sum = widths.reduce((a, b) => a + b, 0)
-  // Trop large : on réduit toutes les colonnes dans la même proportion.
-  const factor = sum > available ? available / sum : 1
-  const scaled = widths.map((w) => w * factor)
+  // Trop large : on réduit les colonnes de texte dans la même proportion ; les colonnes de nombres
+  // (alignées à droite) gardent leur largeur, pour qu'un montant ou une quantité ne soit jamais coupé.
+  // Si les nombres seuls dépassent la largeur, tout est réduit (cas limite, comme avant).
+  const numeric = table.columns.reduce((acc, column, i) => acc + (column.align === 'right' ? widths[i] : 0), 0)
+  const textual = sum - numeric
+  let scaled: number[]
+  // La colonne de texte la plus large (souvent la désignation) cède d'abord la place, jusqu'à
+  // MIN_FLEX_COLUMN ; les codes et unités, courts, restent lisibles.
+  const widestText = table.columns.reduce(
+    (best, column, i) => (column.align === 'left' && (best < 0 || widths[i] > widths[best]) ? i : best),
+    -1,
+  )
+  const overflow = sum - available
+  if (sum <= available) scaled = widths
+  else if (widestText >= 0 && widths[widestText] - overflow >= MIN_FLEX_COLUMN) {
+    scaled = widths.map((w, i) => (i === widestText ? w - overflow : w))
+  } else if (numeric < available && textual > 0) {
+    const factor = (available - numeric) / textual
+    scaled = widths.map((w, i) => (table.columns[i].align === 'right' ? w : w * factor))
+  } else scaled = widths.map((w) => w * (available / sum))
   const extra = available - scaled.reduce((a, b) => a + b, 0)
   // L'espace restant va à la colonne de texte au contenu le plus long (souvent « Nom »), pas aux nombres.
   let flex = 0
@@ -162,14 +184,6 @@ function layoutTable(pdf: Pdf, table: MetresTable, available: number): Layout {
   return { widths: scaled, headerLines }
 }
 
-function truncate(pdf: Pdf, text: string, maxWidth: number): string {
-  const full = pdfText(text)
-  if (pdf.getTextWidth(full) <= maxWidth) return full
-  let cut = full
-  while (cut.length > 1 && pdf.getTextWidth(`${cut}…`) > maxWidth) cut = cut.slice(0, -1)
-  return `${cut.trimEnd()}…`
-}
-
 /**
  * PDF des métrés : un bordereau imprimable, tableau par tableau, avec le cadre et le cartouche des
  * autres PDF. Les nombres sont alignés à droite, chaque tableau a sa ligne de total en gras, l'en-tête
@@ -181,7 +195,15 @@ export async function buildMetresPdf(
   labels: MetresPdfLabels,
   /** Vignettes du plan (vectorielles), sous l'en-tête de la première page ; une rangée de plus si la place manque. */
   plans: readonly PlanThumbnail[] = [],
+  /**
+   * Avancement (0 à 1), pour la barre de progression de l'export (M24, 24.5). Fourni, le calcul rend
+   * la main au navigateur toutes les `ROWS_PER_STEP` lignes : la barre avance et l'écran ne se fige
+   * pas. Le fichier produit est le même.
+   */
+  onProgress?: (fraction: number) => void,
 ): Promise<Blob> {
+  const totalRows = tables.reduce((sum, table) => sum + table.rows.length, 0) || 1
+  let doneRows = 0
   const pdf = await createPdf(sheet)
   pdf.setProperties({
     title: `${labels.title} — ${labels.cartouche.projectName}`,
@@ -227,7 +249,7 @@ export async function buildMetresPdf(
       plans.map(({ drawing, caption }) => ({
         width: drawing.width,
         height: drawing.height,
-        captionWidth: Math.min(CAPTION_MAX_WIDTH, pdf.getTextWidth(pdfText(caption))),
+        captionWidth: Math.min(CAPTION_MAX_WIDTH, textWidth(pdf, pdfText(caption))),
       })),
       width,
     )
@@ -327,6 +349,12 @@ export async function buildMetresPdf(
       pdf.setLineWidth(0.12)
       pdf.line(left, y, right, y)
       rowIndex++
+      doneRows++
+      if (onProgress && doneRows % ROWS_PER_STEP === 0) {
+        // La dernière étape (assemblage du fichier) compte pour le dernier dixième.
+        onProgress((doneRows / totalRows) * 0.9)
+        await new Promise((resolve) => setTimeout(resolve, 0))
+      }
     }
 
     if (table.total) {
@@ -359,5 +387,7 @@ export async function buildMetresPdf(
       scaleBarUnit: '',
     })
   }
-  return pdf.output('blob')
+  const blob = pdf.output('blob')
+  onProgress?.(1)
+  return blob
 }

@@ -5,6 +5,8 @@ import { polygonArea, polygonCentroid, toPoints } from '../geometry/polygon'
 import type { Point } from '../geometry/viewport'
 import { openingCentre, readingOrder, wallCentre } from '../measurements/references'
 import { pointInPolygon } from '../stairs/voids'
+import { memoizeRecent } from '../../lib/memoizeRecent'
+import { createBoxGrid, type BoxGrid } from '../geometry/boxGrid'
 
 /**
  * Noms automatiques des murs et des ouvertures (hors jalon, D58). Le nom est tiré des pièces que
@@ -67,18 +69,38 @@ interface RoomInfo {
   area: number
   /** Rang dans l'ordre de lecture du niveau. */
   rank: number
+  /** Boîte englobante du contour : écarte vite les pièces loin du point cherché (M24, 24.5). */
+  box: { minX: number; minY: number; maxX: number; maxY: number }
+}
+
+function boxOf(polygon: readonly Point[]): RoomInfo['box'] {
+  let minX = Infinity
+  let minY = Infinity
+  let maxX = -Infinity
+  let maxY = -Infinity
+  for (const p of polygon) {
+    if (p.x < minX) minX = p.x
+    if (p.y < minY) minY = p.y
+    if (p.x > maxX) maxX = p.x
+    if (p.y > maxY) maxY = p.y
+  }
+  return { minX, minY, maxX, maxY }
 }
 
 /** Pièces d'un niveau : nom affiché (« Pièce 1 » pour un nom vide), surface, ordre de lecture. */
 function roomInfos(rooms: readonly RoomElement[], labels: AutoNameLabels): RoomInfo[] {
   let unnamed = 0
-  const infos = rooms.map((room) => ({
-    room,
-    polygon: toPoints(room.points),
-    label: room.name.trim() === '' ? `${labels.unnamedRoom} ${++unnamed}` : room.name.trim(),
-    area: Math.abs(polygonArea(room.points)),
-    rank: 0,
-  }))
+  const infos = rooms.map((room) => {
+    const polygon = toPoints(room.points)
+    return {
+      room,
+      polygon,
+      label: room.name.trim() === '' ? `${labels.unnamedRoom} ${++unnamed}` : room.name.trim(),
+      area: Math.abs(polygonArea(room.points)),
+      rank: 0,
+      box: boxOf(polygon),
+    }
+  })
   const placed = infos.map((info) => {
     const centre = polygonCentroid(info.room.points) ?? info.polygon[0] ?? { x: 0, y: 0 }
     return { item: { id: info.room.id, info }, x: centre.x, y: centre.y }
@@ -89,10 +111,27 @@ function roomInfos(rooms: readonly RoomElement[], labels: AutoNameLabels): RoomI
   return infos
 }
 
+const roomGrids = new WeakMap<readonly RoomInfo[], BoxGrid>()
+
+/** Grille des boîtes des pièces d'un niveau (M24, 24.5) : un point ne regarde que les pièces proches. */
+function roomGrid(rooms: readonly RoomInfo[]): BoxGrid {
+  let grid = roomGrids.get(rooms)
+  if (!grid) {
+    grid = createBoxGrid(rooms.map(({ box }) => ({ minX: box.minX - 1e-6, minY: box.minY - 1e-6, maxX: box.maxX + 1e-6, maxY: box.maxY + 1e-6 })))
+    roomGrids.set(rooms, grid)
+  }
+  return grid
+}
+
 /** La plus petite pièce qui contient le point (la plus précise quand des pièces se chevauchent). */
 function roomAt(point: Point, rooms: readonly RoomInfo[]): RoomInfo | null {
   let best: RoomInfo | null = null
-  for (const info of rooms) {
+  // Pièces proches, dans l'ordre du niveau : à surface égale, la première l'emporte, comme avant.
+  for (const index of roomGrid(rooms).query({ minX: point.x, minY: point.y, maxX: point.x, maxY: point.y })) {
+    const info = rooms[index]
+    const { box } = info
+    // Le bord compte comme dedans (pointInPolygon) : marge de la même tolérance.
+    if (point.x < box.minX - 1e-6 || point.x > box.maxX + 1e-6 || point.y < box.minY - 1e-6 || point.y > box.maxY + 1e-6) continue
     if (info.polygon.length < 3 || !pointInPolygon(point, info.polygon)) continue
     if (!best || info.area < best.area) best = info
   }
@@ -162,7 +201,12 @@ function openingRoom(opening: OpeningElement, wall: WallElement, rooms: readonly
  * Nom automatique de chaque mur et de chaque ouverture (sur son mur), qu'il soit affiché ou non.
  * Identifiant → nom. Une ouverture dont le mur n'existe pas n'en reçoit pas.
  */
-export function computeAutoNames(
+export const computeAutoNames = memoizeRecent(
+  (elements: readonly CanvasElement[], labels: AutoNameLabels = DEFAULT_AUTO_NAME_LABELS) => [elements, labels],
+  computeAutoNamesOnce,
+)
+
+function computeAutoNamesOnce(
   elements: readonly CanvasElement[],
   labels: AutoNameLabels = DEFAULT_AUTO_NAME_LABELS,
 ): Map<string, string> {

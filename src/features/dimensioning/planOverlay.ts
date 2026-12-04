@@ -1,6 +1,7 @@
 import type { PlanOverlay } from '../building/views/drawing'
 import type { FabricsDocument } from '../../types/document'
 import { annotationGraphics } from './annotationGraphics'
+import { axisGraphics } from './axes'
 import type { ExecutionLabels } from './executionDimensions'
 import { levelAnnotations } from './levelAnnotations'
 import { planDecorations } from './planDecorations'
@@ -20,15 +21,34 @@ export function planOverlay(
   mode: DimensioningMode,
   labels: ExecutionLabels,
   fontMm: number,
+  /** `false` : cotes seules, sans étiquettes de pièce (plan de plafond, qui a les siennes). */
+  roomLabels = true,
 ): PlanOverlay | null {
   // Flèche du nord et repère de niveau (option du plan), quel que soit le réglage « Cotation ».
   const marks = planDecorations(document, levelId, labels, fontMm)
   if (mode === 'none') return marks
-  const annotations = levelAnnotations(document, levelId, mode, labels)
+  const all = levelAnnotations(document, levelId, mode, labels)
+  const annotations = roomLabels ? all : { ...all, labels: [] }
   return mergeOverlays(
     annotationGraphics(annotations, mode === 'client' ? fontMm * CLIENT_TEXT_FACTOR : fontMm),
     marks,
   )
+}
+
+/**
+ * Annotations d'un plan de niveau sur une feuille de l'écran Vues (planche, plan de niveau) : celles de
+ * `planOverlay` plus les axes du quadrillage porteur (M20 20.2). L'éditeur, l'export d'image et le DXF
+ * dessinent déjà les axes eux-mêmes : ils gardent `planOverlay`.
+ */
+export function sheetPlanOverlay(
+  document: Pick<FabricsDocument, 'elements' | 'levels' | 'plan'>,
+  levelId: string,
+  mode: DimensioningMode,
+  labels: ExecutionLabels,
+  fontMm: number,
+  roomLabels = true,
+): PlanOverlay | null {
+  return mergeOverlays(planOverlay(document, levelId, mode, labels, fontMm, roomLabels), axisGraphics(document.elements, levelId, fontMm))
 }
 
 interface Region {

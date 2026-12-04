@@ -1,16 +1,27 @@
-import { useEffect } from 'react'
-import { BrowserRouter, Link, Route, Routes } from 'react-router'
+import { Suspense, useEffect } from 'react'
+import { BrowserRouter, Link, Navigate, Route, Routes, useParams } from 'react-router'
 import RequireAuth from './components/auth/RequireAuth'
 import { fr } from './i18n/fr'
 import HomePage from './pages/HomePage'
-import IntroPage from './pages/IntroPage'
-import InvitePage from './pages/InvitePage'
+import {
+  IntroPage,
+  InvitePage,
+  PriceLibraryPage,
+  ProjectPage,
+  ResetPasswordPage,
+  SettingsPage,
+  SharePage,
+  VersionPreviewPage,
+  WorkspaceInvitePage,
+} from './pages/lazyPages'
 import LoginPage from './pages/LoginPage'
-import ProjectPage from './pages/ProjectPage'
-import VersionPreviewPage from './pages/VersionPreviewPage'
-import ResetPasswordPage from './pages/ResetPasswordPage'
-import SharePage from './pages/SharePage'
 import { useAuthStore } from './stores/authStore'
+
+/** Anciennes adresses (essai de Pascal en A2, ancien éditeur) : tout plan s'ouvre à `/p/:projectId`. */
+function PascalRedirect() {
+  const { projectId = '' } = useParams()
+  return <Navigate to={`/p/${encodeURIComponent(projectId)}`} replace />
+}
 
 export default function App() {
   const initAuth = useAuthStore((state) => state.init)
@@ -18,12 +29,19 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <Suspense fallback={<p className="p-8 text-slate-500">{fr.common.loading}</p>}>
       <Routes>
         <Route element={<RequireAuth />}>
           <Route path="/" element={<HomePage />} />
+          <Route path="/reglages" element={<SettingsPage />} />
           <Route path="/p/:projectId" element={<ProjectPage />} />
+          {/* Ancienne adresse de secours de l'ancien éditeur : une seule version, celle de Pascal. */}
+          <Route path="/p/:projectId/ancien" element={<PascalRedirect />} />
+          <Route path="/p/:projectId/pascal" element={<PascalRedirect />} />
           <Route path="/p/:projectId/versions/:versionId" element={<VersionPreviewPage />} />
           <Route path="/i/:token" element={<InvitePage />} />
+          <Route path="/prix" element={<PriceLibraryPage />} />
+          <Route path="/espace/:token" element={<WorkspaceInvitePage />} />
         </Route>
         <Route path="/bienvenue" element={<IntroPage />} />
         <Route path="/s/:token" element={<SharePage />} />
@@ -41,6 +59,7 @@ export default function App() {
           }
         />
       </Routes>
+      </Suspense>
     </BrowserRouter>
   )
 }

@@ -1,7 +1,8 @@
 import { buildMetresPdf, type PlanThumbnail } from '../../features/export/metresPdf'
 import { exportFileName } from '../../features/export/fileName'
 import { sheetSize, type Orientation, type SheetFormat } from '../../features/export/pdfLayout'
-import { elementsOfLevel } from '../../features/documents/levels'
+import { elementsOfLevel, sortLevels } from '../../features/documents/levels'
+import { levelFileNames, packFiles, type NamedFile } from '../../features/export/levelFiles'
 import {
   measurementsToCsv,
   measurementsToFlatCsv,
@@ -16,6 +17,9 @@ import {
 import { buildClientTables, clientMetaLabels } from '../../features/measurements/clientView'
 import { isBlockingWarning, metresWarnings } from '../../features/measurements/warnings'
 import { buildExecutionTables } from '../../features/measurements/executionView'
+import { computeQuantities } from '../../features/measurements/quantities/quantitySet'
+import { buildQuantityTable } from '../../features/measurements/quantities/quantityTable'
+import { quantitySummary, type Quantity } from '../../features/measurements/quantities/status'
 import type { MetresTable, MetresVersion } from '../../features/measurements/tables'
 import { buildBuildingModel } from '../../features/building/model'
 import { levelPlanDrawing } from '../../features/building/views/drawing'
@@ -65,6 +69,13 @@ export interface MetresExportOptions {
   /** Réglages du PDF. */
   sheet: SheetFormat
   orientation: Orientation
+  /** Avancement du PDF (0 à 1), pour la barre de progression (M24, 24.5). */
+  onProgress?: (fraction: number) => void
+  /**
+   * PDF du bâtiment : un fichier par niveau, réunis dans un `.zip` (choix de l'utilisateur du
+   * 2026-11-30 pour les grands bâtiments). Chaque fichier est celui de l'export « Niveau affiché ».
+   */
+  pdfPerLevel?: boolean
 }
 
 /**
@@ -74,7 +85,8 @@ export interface MetresExportOptions {
  */
 export function prepareMetres(project: Project, options: Pick<MetresExportOptions, 'scope' | 'includeFurniture' | 'activeLevelId'>) {
   const doc = project.document
-  let building = computeBuildingMeasurements(doc)
+  const fullBuilding = computeBuildingMeasurements(doc)
+  let building = fullBuilding
   let furnitureSource = doc.elements
   if (options.scope === 'level') {
     const restricted = options.activeLevelId ? restrictToLevel(building, options.activeLevelId) : null
@@ -84,7 +96,10 @@ export function prepareMetres(project: Project, options: Pick<MetresExportOption
   }
   if (metresWarnings(doc, building).some(isBlockingWarning)) throw new MetresCoverageError()
   const furniture: FurnitureCsvRow[] = options.includeFurniture ? furnitureCsvRows(furnitureSource) : []
-  return { building, furniture }
+  // Quantitatif traçable (M21) : quantités de métré du bâtiment, ou du niveau exporté.
+  const { takeoff } = computeQuantities({ document: doc, scene: project.scene ?? null, building: fullBuilding })
+  const quantities = options.scope === 'level' ? takeoff.filter((q) => q.levelId === options.activeLevelId) : takeoff
+  return { building, furniture, quantities }
 }
 
 /**
@@ -112,44 +127,76 @@ export function metresTables(
   furniture: ReturnType<typeof prepareMetres>['furniture'],
   version: MetresVersion,
   scope: MetresScope = 'building',
+  quantities: readonly Quantity[] = [],
 ): MetresTable[] {
   const labels = fr.measurements.csv
+  const levelNames = new Map(building.levels.map((entry) => [entry.level.id, entry.level.name]))
+  const extra = quantities.length > 0
+    ? [buildQuantityTable(quantities, fr.measurements.quantities, (id) => levelNames.get(id) ?? '', quantitySummary(quantities))]
+    : []
   return version === 'client'
     ? buildClientTables(building, fr.measurements.client, scope)
-    : buildExecutionTables(building, labels, furniture, fr.measurements.execution)
+    : buildExecutionTables(building, labels, furniture, fr.measurements.execution, extra)
 }
 
 /** Exporte les métrés du projet (CSV en tableaux, CSV à plat, Excel ou PDF) et fait télécharger le fichier. */
 export async function exportMetres(project: Project, options: MetresExportOptions): Promise<void> {
-  const { building, furniture } = prepareMetres(project, options)
+  const { building, furniture, quantities } = prepareMetres(project, options)
   const version = options.version ?? 'execution'
   const client = version === 'client'
   // En-tête des fichiers : la version Client a son titre et sa remarque, sans la note technique.
   const labels: CsvLabels = client && fr.measurements.csv.meta
     ? { ...fr.measurements.csv, meta: clientMetaLabels(fr.measurements.csv.meta, fr.measurements.client) }
     : fr.measurements.csv
-  const tables = metresTables(building, furniture, version, options.scope)
+  const tables = metresTables(building, furniture, version, options.scope, quantities)
   const date = formatDate(new Date())
   const meta: CsvMeta = { projectName: project.name, date }
   const suffix = VERSION_FILE_SUFFIX[version]
 
   if (options.format === 'pdf') {
     const sheet = sheetSize(options.sheet, options.orientation)
-    const blob = await buildMetresPdf(tables, sheet, {
-      title: client ? fr.measurements.client.pdfTitle : fr.measurements.pdf.title,
-      units: `${labels.meta?.units ?? ''} : ${labels.meta?.unitsValue ?? ''}`,
-      note: client ? fr.measurements.client.pdfNote : (labels.meta?.noteValue ?? ''),
-      continued: fr.measurements.pdf.continued,
-      cartouche: {
-        projectName: project.name,
-        subtitle: client ? fr.measurements.client.pdfTitle : fr.measurements.pdf.title,
-        dateLabel: fr.measurements.pdf.dateLabel,
-        date,
-        sheetLabel: fr.measurements.pdf.sheetLabel,
-        sheet: options.sheet.toUpperCase(),
-        pageLabel: fr.measurements.pdf.pageLabel,
-      },
-    }, client ? planThumbnails(project, building) : [])
+    const title = client ? fr.measurements.client.pdfTitle : fr.measurements.pdf.title
+    const pdfOf = (
+      part: { building: typeof building; tables: MetresTable[]; subtitle: string },
+      onProgress?: (fraction: number) => void,
+    ) =>
+      buildMetresPdf(part.tables, sheet, {
+        title,
+        units: `${labels.meta?.units ?? ''} : ${labels.meta?.unitsValue ?? ''}`,
+        note: client ? fr.measurements.client.pdfNote : (labels.meta?.noteValue ?? ''),
+        continued: fr.measurements.pdf.continued,
+        cartouche: {
+          projectName: project.name,
+          subtitle: part.subtitle,
+          dateLabel: fr.measurements.pdf.dateLabel,
+          date,
+          sheetLabel: fr.measurements.pdf.sheetLabel,
+          sheet: options.sheet.toUpperCase(),
+          pageLabel: fr.measurements.pdf.pageLabel,
+        },
+      }, client ? planThumbnails(project, part.building) : [], onProgress)
+
+    const levels = sortLevels(project.document.levels ?? [])
+    if (options.pdfPerLevel && options.scope === 'building' && levels.length > 1) {
+      // Un PDF par niveau (celui de l'export « Niveau affiché »), du plus bas au plus haut, dans un zip.
+      // Même nom que le PDF du bâtiment (suffixe de version compris), sans son extension.
+      const stem = exportFileName(options.fileName.replace(/\.zip$/i, ''), 'pdf', fr.measurements.csvFallbackName, suffix).replace(/\.pdf$/i, '')
+      const names = levelFileNames(stem, levels, 'pdf')
+      const files: NamedFile[] = []
+      for (const [i, level] of levels.entries()) {
+        const part = prepareMetres(project, { ...options, scope: 'level', activeLevelId: level.id })
+        const partTables = metresTables(part.building, part.furniture, version, 'level', part.quantities)
+        const blob = await pdfOf(
+          { building: part.building, tables: partTables, subtitle: `${title} — ${level.name}` },
+          options.onProgress && ((f) => options.onProgress?.((i + f) / levels.length)),
+        )
+        files.push({ name: names[i], bytes: new Uint8Array(await blob.arrayBuffer()) })
+      }
+      const packed = packFiles(files, `${stem}.zip`, 'application/pdf')
+      if (packed) downloadBlob(packed.blob, packed.name)
+      return
+    }
+    const blob = await pdfOf({ building, tables, subtitle: title }, options.onProgress)
     downloadBlob(blob, exportFileName(options.fileName, 'pdf', fr.measurements.csvFallbackName, suffix))
     return
   }

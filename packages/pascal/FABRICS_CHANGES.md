@@ -1,0 +1,166 @@
+# Modifications de Fabrics dans ce dossier
+
+Ce dossier est une copie de Pascal Editor (https://github.com/pascalorg/editor, MIT), commit
+`7f30521` (« Initial Pascal Editor source »), faite le 2026-11-17 (jalon M17 de Fabrics).
+La structure du dépôt d'origine est gardée telle quelle : ses tests et scripts utilisent des
+chemins relatifs à sa racine (`apps/editor/public`, `packages/*`…).
+
+Toute modification de Fabrics dans ce dossier est notée ici, la plus récente en haut.
+
+## Non copiés
+
+- `.git`, `node_modules`, `.next`, `.turbo`
+- Réglages d'outils et d'agents : `.claude`, `.claude-plugin`, `.codex`, `.codex-plugin`, `.cursor`,
+  `.cursor-plugin`, `.devcontainer`, `.vscode`, `.githooks`
+- `ROADMAP_CLAUDE_PASCAL_IFCOPENSHELL_REVIT_QUALITY.md` : document de l'utilisateur, pas de Pascal ;
+  intégré à `docs/03-ROADMAP.md` de Fabrics
+
+## Copiés mais non versionnés
+
+- `apps/ifc-converter/public/test-ifc-files/*.ifc` : tests locaux seulement (voir
+  `THIRD_PARTY_NOTICES.md` à la racine de Fabrics)
+
+## Ajoutés par Fabrics
+
+- `FABRICS_CHANGES.md` (ce fichier)
+- `.fabrics/known-failures-win32.json` : référence des tests en échec relevée dans le dossier
+  d'origine, utilisée par `npm run test:pascal` (ADR 0002)
+
+## Modifications
+
+Le code est installé par Bun dans ce dossier (`npm run install:pascal`, `bun.lock` gelé), qui applique
+lui-même ses correctifs (`patches/`). Un essai d'intégration par workspaces npm a été abandonné le
+2026-11-18 (ADR 0002). Après une modification ici : `npm run build:pascal`, puis `npx vite --force`.
+
+### 2026-11-18 — M19 B4 : limite de propriété en mm
+
+- `packages/editor/src/components/ui/sidebar/panels/site-panel/index.tsx` : quand l'hôte impose les
+  millimètres, coordonnées et périmètre de la limite de propriété en mm entiers (pas de 100 mm), surface
+  à 2 décimales. Sans réglage de l'hôte : inchangé.
+
+### 2026-11-18 — M19 B1 : unités d'affichage réglables par l'application hôte
+
+Fabrics affiche toujours les longueurs en mm et les surfaces en m² à 2 décimales. Sans réglage de
+l'hôte, Pascal se comporte exactement comme avant (mètres, 1 décimale, menu d'unités visible).
+
+- `packages/core/src/utils/measurement-format.ts` : `configureMeasurementDisplay()` /
+  `getMeasurementDisplayDefaults()` (notation métrique, décimales des surfaces, `locked`) ; valeurs par
+  défaut de `formatLinearMeasurement` et `formatAreaLabel` lues à chaque appel.
+- `packages/core/src/lib/floorplan/context.ts`, `packages/nodes/src/{beam,item}/floorplan.ts`,
+  `packages/nodes/src/wall/contextual-dimensions.ts` : repli sur la notation de l'hôte au lieu de
+  `'meters'`.
+- `packages/viewer/src/ui/lib/room-area.ts` : décimales des étiquettes de pièces de l'hôte.
+- `packages/editor/src/lib/floorplan/open-wall-ends.ts`,
+  `packages/editor/src/components/editor/node-arrow-handles.tsx`,
+  `packages/editor/src/components/ui/helpers/contextual-helper-panel.tsx` : en mm quand l'hôte
+  l'impose (au lieu de « 4 cm », « 0.5m », « Grille : 0,50 m »).
+- `apps/editor/components/viewer-toolbar.tsx` : sous-menu « Unités » masqué si l'hôte verrouille
+  l'unité.
+
+## M19 B7 — textes en dur de Pascal passés par Lingui
+
+- `scripts/i18n.ts` : fournisseur de traduction `I18N_PROVIDER=file` (+ `I18N_FILE`, `I18N_MODEL`) qui lit
+  `i18n/fabrics-fr.json` (traductions françaises écrites à la main) au lieu d'appeler une IA ; les entrées
+  restent `fuzzy` + `Review: required`. Commande :
+  `I18N_PROVIDER=file I18N_MODEL=claude-sonnet-5-5 I18N_FILE=i18n/fabrics-fr.json bun scripts/i18n.ts translate fr`.
+- `i18n/fabrics-fr.json` : traductions françaises de B7 ; `i18n/literal-baseline.json` réduite.
+- Les catalogues `es`, `ja`, `zh-CN` ne reçoivent pas les nouveaux textes (Fabrics est en français
+  seulement) : `i18n:check` signale ces textes manquants ; `check:all` de Fabrics ne l'appelle pas.
+- Zone `packages/viewer` : textes convertis par le codemod de Pascal (`glb-scene`, `perf-panel`,
+  `unsupported-gpu-fallback`, `scene-loader`, `walkthrough-hud`, `floorplan-dimension-renderer`).
+- Zone `packages/nodes` : `block/{panel,selection}`, `construction-dimension/panel` (libellés des listes en
+  descripteurs `/* i18n */`, rendus par `i18n._(option.label)`), `measurement/{selection,tool}`,
+  `spawn/panel`, `wall/move-endpoint-tool`.
+- Zone `packages/editor` (lot automatique, 321 textes) : palette de commandes, panneaux matériaux et terrain,
+  réglages (export, audio, scène, import), capture de vue, modules, aide du plan d'étage, etc. Les durées
+  en pieds (« 8 ft ») sont affichées en mm (« 2 438 mm »). Restent 76 textes à passer à la main
+  (constantes de module, gabarits à plusieurs valeurs) : voir l'étape suivante.
+- Cas manuels de `editor` et `viewer` : listes de libellés en descripteurs `/* i18n */` (peinture de matériau,
+  terrain, thème, types d'éléments de l'import, animation de construction) ; repli du `ErrorBoundary` en
+  composant fonction ; messages à valeurs nommées (« Réf. {value} », « Cibler l'unité : {name} »…) ;
+  `noticeText` (`lib/floor-region-session.ts`) traduit l'avis « Choisissez d'abord un matériau » à l'affichage ;
+  verbes et noms de repli de la visite guidée (`walkthrough-hud.tsx`).
+- Non traduits volontairement : contenu de catalogue (`catalog-items.tsx`, « Intensity »), panneau de
+  performance pour développeurs (`perf-panel.tsx`), noms de raccourcis souris (déjà traduits par `toolHintKey`).
+- Reste à faire : boîtes de confirmation de suppression (`delete-confirmation-dialog.tsx`, phrases
+  composées avec accords), noms par défaut (« Wall 1 ») de `packages/core`, `apps/editor` (non utilisé).
+- Noms par défaut des outils (« Wall 3 », « Door 1 », « Roof 2 »…) : restent en anglais dans la scène (la
+  numérotation et le MCP les lisent, comme le catalogue des pièces) et s'affichent traduits.
+  `viewer/src/ui/lib/room-name-messages.ts` : `DEFAULT_NODE_NAME_MESSAGES`, consulté par `displayRoomName` et
+  `editedRoomName` après le catalogue des pièces ; exporté par `viewer/src/ui/index.ts`.
+  `editor/src/components/ui/panels/panel-wrapper.tsx` (titre des panneaux) et `node-display.ts`
+  (barre de sélection) passent le nom par `displayRoomName`.
+- `editor/src/components/editor/delete-confirmation-dialog.tsx` : chaque phrase est un message ICU entier
+  (pluriels `one` / `other`, plus `many` en français), au lieu de morceaux anglais assemblés (`count`,
+  pronoms `it/them`). `deleteConfirmationContent` et `hostedSummary` prennent un traducteur facultatif
+  (anglais par défaut : les tests existants vérifient le même texte) ; noms de pièces par `displayRoomName` ;
+  surface perdue formatée selon la langue (`formatNumber`).
+
+## M22 — exportateur IFC : ajouts de l'application hôte
+
+- `packages/ifc-converter/src/export/extensions.ts` (nouveau) : `IfcExportExtensions` (jeux de propriétés,
+  jeux de quantités `IfcElementQuantity` en longueur, surface, volume ou nombre, et classification
+  `IfcClassification` + `IfcClassificationReference`), indexés par identifiant de nœud et écrits sur les
+  produits IFC du nœud. Fabrics y met ses quantités de métré, sa propriété `Fabrics.ElementId` et les
+  codes Uniclass 2015.
+- `scene-to-ifc.ts` : entrée facultative `extensions` ; le résumé donne aussi `products` (classe IFC et
+  GlobalId de chaque produit écrit, par nœud) et `unmatchedExtensions` (nœuds sans produit). Sans
+  `extensions`, le fichier écrit est inchangé.
+- `step.ts` : `StepWriter` retient le type et le premier attribut de chaque entité (`typeOf`,
+  `firstStringOf`) pour ce résumé.
+- Tests : `tests/export-extensions.test.ts` ; `tests/export-step-check.ts` connaît les nouvelles entités.
+- `packages/editor/src/lib/ifc-export.ts` : crochet `setIfcExportHost` (exporté par `src/index.tsx`). L'hôte
+  reçoit les nœuds de la scène et rend la copie à exporter, ses ajouts, des types exclus et ses propres
+  remarques (en français dans Fabrics). Sans hôte, rien ne change.
+
+## Hors jalon (2026-11-27) — raccourcis Fabrics + Revit (D82)
+
+- `packages/editor/src/lib/fabrics-shortcuts.ts` (nouveau) + test : une lettre par outil (anciennes
+  touches de Fabrics : V, W, P/Z, B, F, D, A, O, M, G, X) et les codes Revit à deux lettres (WA, RM, DR,
+  WN, DI, GR, CM, ST, RF, SB, PT, CO, RO, DE, ZF). Une lettre qui commence un code attend 400 ms ; R, C et
+  S gardent leur action immédiate de Pascal et laissent 800 ms pour la seconde lettre.
+- `hooks/use-keyboard.ts` : `handleKeyDown` lit d'abord les lettres et les codes (`decideLetter`,
+  `runShortcutCommand`), puis passe la main à l'ancien gestionnaire (`handleSceneKeyDown`). Les branches
+  `f` (catalogue), `z`, `m`, `v`, `b` (mur), `x`, `p` (peinture), `g` sont retirées de l'ancien gestionnaire.
+  Maj+D, Maj+W, Maj+S, Maj+R restent.
+- `lib/keyboard-pan.ts` : la vue se déplace avec les **flèches** (et non plus W/A/S/D), seulement quand
+  rien n'est sélectionné (sinon les flèches décalent le mur sélectionné). Tests mis à jour.
+- `lib/tool-shortcuts.ts` : `TOOL_SHORTCUT_KEYS` aux lettres de Fabrics, `TOOL_REVIT_CODES` ; les bulles
+  d'aide affichent « Mur (W · WA) ».
+- `components/editor/floorplan-panel.tsx` : `camera-controls:fit-scene` recadre aussi le plan 2D quand la
+  3D n'est pas affichée (code ZF).
+- `keyboard-shortcuts-dialog.tsx` : liste réécrite (outils avec lettre et code Revit en tête), actions et
+  notes passées par Lingui (elles étaient en anglais en dur) ; traductions dans `i18n/fabrics-fr.json`.
+- `nodes/src/__tests__/duplicate-hosted-mounted.test.tsx` : le cas « changer d'outil » passait par la touche
+  `P` (Peinture) ; la Peinture est maintenant le code `PT`, et un déplacement en 3D garde `T` pour pivoter
+  l'objet tenu. Le test appelle `runShortcutCommand('paint')`. Limite connue : pendant un déplacement en 3D,
+  taper `P` `T` pivote l'objet au lieu d'ouvrir la Peinture.
+
+## M24 (2026-11-30) — performance de l'union de polygones (24.5)
+
+- `packages/core/src/lib/polygon-union.ts` : tests de boîtes englobantes avant les tests exacts, avec
+  une marge de 1 mm (`BOX_MARGIN`), bien plus large que la tolérance `EPSILON` : deux arêtes dont les
+  boîtes sont séparées ne sont plus comparées en détail (`buildEdges`), un milieu de morceau hors de la
+  boîte d'un polygone n'est plus testé contre lui (`buildBoundarySegments`). Résultat inchangé ;
+  l'emprise d'un niveau de 250 murs est calculée plusieurs fois plus vite (emprises, dalles de niveau,
+  quantitatif et DQE de Fabrics). Tests existants de `polygon-union.test.ts` inchangés et verts.
+
+## M24 (2026-12-04) — détail des cotes automatiques (plan Client de Fabrics)
+
+- `packages/core/src/lib/floorplan/context.ts` : `FloorplanDimensionDetail` (`complete` | `overall`),
+  `DEFAULT_FLOORPLAN_DIMENSION_DETAIL`, `normalizeFloorplanDimensionDetail` ; champ `dimensionDetail` dans
+  l'extension de contexte du plan et dans `FloorplanViewState`.
+- `packages/nodes/src/wall/construction-dimensions.ts` : `buildLevelWallConstructionDimensionPlan` prend un
+  4e paramètre `detail`. En `overall`, une façade ne garde que sa cote `overall` (placée sur la première
+  ligne), un mur intérieur seulement sa cote `interior-overall`, et un mur extérieur n'a plus de cotes
+  intérieures. Test ajouté dans `construction-dimensions.test.ts`.
+- `packages/nodes/src/wall/floorplan.ts` : `WallFloorplanLevelData.overallConstructionDimensions`
+  (construit à la première lecture) ; `buildWallFloorplan` le lit quand `dimensionDetail === 'overall'`.
+- `packages/editor/src/store/use-floorplan-annotation-visibility.ts` : `dimensionDetail` mémorisé +
+  `setDimensionDetail`.
+- `editor-2d/renderers/floorplan-registry-layer.tsx` et `lib/floorplan/floorplan-export.tsx` : le réglage est
+  transmis au contexte du plan (dépendances du cache comprises) et à l'export PDF du plan.
+- `packages/editor/src/components/editor/index.tsx` (2026-12-04) : la vue 3D cachée n'est plus en
+  `display: none` mais gardée à sa taille, invisible et inerte (`hidden3dStyle`). Ouvert directement en 2D,
+  le canevas 3D ne démarrait jamais : `ToolManager` (outils Porte, Fenêtre…) n'était pas monté et ces
+  outils ne posaient rien sur le plan 2D.

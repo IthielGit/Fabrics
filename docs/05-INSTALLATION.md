@@ -68,6 +68,80 @@ Ne colle jamais une clé secrète dans la conversation ni dans un fichier versio
 uniquement dans `.env.local` (et dans les réglages de Cloudflare). Seule la clé **anon** de
 Supabase est utilisée par l'application.
 
+## Outils Pascal (à partir de M17)
+
+Depuis M17, le dépôt contient Pascal Editor (`packages/pascal/`). Il faut en plus :
+
+| Outil | Version | Installation (terminal de VS Code, PowerShell) | Vérifier |
+|---|---|---|---|
+| Node.js | **≥ 26.12.1** (ou 24.22.1) : Pascal refuse les versions plus anciennes | `winget upgrade --id OpenJS.NodeJS.LTS` | `node -v` → `v26.13.1` |
+| Bun | **1.4.4** (sert aux tests de Pascal) | `powershell -c "irm bun.sh/install.ps1 \| iex"` | `bun --version` → `1.4.4` |
+| Python | 3.11 ou plus (contrôle des fichiers IFC) | https://www.python.org/downloads/ | `python --version` |
+
+Après une installation, **fermer puis rouvrir VS Code** pour que les nouvelles commandes soient
+reconnues. Ensuite, à la racine du projet :
+
+```bash
+npm install              # Fabrics
+npm run install:pascal   # Pascal, avec Bun, aux versions exactes de son bun.lock (~2 min)
+npm run build:pascal     # compile les paquets de Pascal (Fabrics lit @pascal-app/core depuis M18) ; ~5 min la première fois
+npm run check:all        # tout vérifier : build, lint, tests Fabrics, tests Pascal, lint Pascal, doublons
+```
+
+Contrôle IFC avec IfcOpenShell (facultatif, environnement Python séparé) :
+
+```bash
+python -m venv tools/ifc/.venv
+tools/ifc/.venv/Scripts/python.exe -m pip install -r tools/ifc/requirements.txt
+tools/ifc/.venv/Scripts/python.exe -I tools/ifc/validate.py baseline/fabrics/example/export.ifc
+npm run check:ifc-quantities   # M21 : compare le quantitatif avec l'IFC4 de Pascal relu par IfcOpenShell
+npm run check:ifc              # M22 (gate G5) : schéma, IDS, quantités ↔ géométrie, niveaux, matériaux, Uniclass
+```
+
+`npm run check:ifc` écrit les IFC exportés par Fabrics et le rapport dans `tmp/ifc-g5/` (le contrôle IDS demande `ifctester`, installé par `requirements.txt` depuis M22 : relancer la commande `pip install` ci-dessus).
+`npm run check:ifc-quantities` écrit les fichiers de comparaison et le rapport dans `tmp/ifc-exchange/`
+(`report.md`). Il échoue si une quantité validée s'écarte de plus de 0,1 % de l'IFC.
+
+## Mise en ligne de M18 : base de données et Cloudflare Pages
+
+À partir de M18, un projet Plan est enregistré sous forme de scène Pascal. Le 2026-11-18, les
+projets tests de la base ont été supprimés avant la mise en ligne ; il n'y a donc **pas de
+conversion à lancer**. Le script `npm run migrate:plans` reste dans le dépôt, mais il ne doit pas
+être lancé tant qu'il existe des projets à convertir.
+
+Les tables de sauvegarde `projects_backup_m18` et `project_versions_backup_m18` restent dans
+Supabase tant que M18 n'est pas validé. Ne les supprime qu'avec l'accord de l'utilisateur.
+
+### Commande de build de Cloudflare Pages
+
+Depuis M18, l'application importe Pascal. Cloudflare Pages doit donc installer Bun et compiler
+Pascal avant le build de l'application. Dans Cloudflare → Workers & Pages → fabrics → Settings →
+Builds, règle (le projet Pages est celui de `https://fabrics-8zd.pages.dev`) :
+
+| Réglage | Valeur |
+|---|---|
+| Build command | `npm install -g bun@1.4.4 && npm run install:pascal && npm run build:pascal && npm run build` |
+| Build output directory | `dist` |
+| Variable `NODE_VERSION` | `26.13.1` |
+
+Cette commande n'a pas encore été essayée sur Cloudflare. Le premier déploiement doit être
+surveillé : la compilation de Pascal est lourde (environ 5 min, et la construction du paquet
+`nodes` demande environ 6 Go de mémoire). Si le build échoue pour cette raison, le signaler et ne
+pas le relancer en boucle.
+
+## Journal d'audit (M24) : script à lancer dans Supabase
+
+Une seule fois, après `supabase/schema.sql` et `supabase/m23-pricing.sql` :
+
+1. Ouvrir le projet sur https://supabase.com → menu **SQL Editor** → **New query**.
+2. Dans VS Code, ouvrir `supabase/m24-audit.sql`, tout sélectionner (Ctrl+A), copier (Ctrl+C).
+3. Coller dans l'éditeur de Supabase, puis cliquer **Run**. Le message doit être « Success. No rows returned ».
+4. Vérifier dans Fabrics : ouvrir un plan dont vous êtes propriétaire, exporter un PDF, puis ouvrir l'onglet
+   **Journal** de la barre latérale : la ligne « … a exporté le projet (pdf). » apparaît.
+
+Le script peut être relancé sans risque. Avant d'être livré, il est vérifié par `npm run check:sql` (Postgres
+dans Node, 64 contrôles).
+
 ## Problèmes fréquents
 
 | Symptôme | Solution |

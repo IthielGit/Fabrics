@@ -44,15 +44,28 @@ function distanceToPolyline(point: Point, polyline: readonly Point[]): number {
   return best
 }
 
-function boxesMeet(a: readonly Point[], b: readonly Point[]): boolean {
-  const box = (ps: readonly Point[]) => ({
-    minX: Math.min(...ps.map((p) => p.x)),
-    maxX: Math.max(...ps.map((p) => p.x)),
-    minY: Math.min(...ps.map((p) => p.y)),
-    maxY: Math.max(...ps.map((p) => p.y)),
-  })
-  const p = box(a)
-  const q = box(b)
+interface Box {
+  minX: number
+  maxX: number
+  minY: number
+  maxY: number
+}
+
+function boxOf(ps: readonly Point[]): Box {
+  let minX = Infinity
+  let maxX = -Infinity
+  let minY = Infinity
+  let maxY = -Infinity
+  for (const p of ps) {
+    if (p.x < minX) minX = p.x
+    if (p.x > maxX) maxX = p.x
+    if (p.y < minY) minY = p.y
+    if (p.y > maxY) maxY = p.y
+  }
+  return { minX, maxX, minY, maxY }
+}
+
+function boxesMeet(p: Box, q: Box): boolean {
   return p.minX <= q.maxX && q.minX <= p.maxX && p.minY <= q.maxY && q.minY <= p.maxY
 }
 
@@ -114,6 +127,18 @@ export function createCoverageChecker(walls: readonly WallShape[]): CoverageChec
   }
 
   const claimedZones = new Set<string>()
+  // Contour et boîte de chaque pièce, calculés une fois (chaque pièce sert d'« autre » à toutes les
+  // pièces du niveau : sans cela, le contrôle d'un niveau croît avec le carré du nombre de pièces).
+  const shapes = new WeakMap<RoomShape, { polygon: Point[]; box: Box }>()
+  const shapeOf = (room: RoomShape) => {
+    let shape = shapes.get(room)
+    if (!shape) {
+      const polygon = toPoints(shifted(room.points, room.x, room.y))
+      shape = { polygon, box: boxOf(polygon) }
+      shapes.set(room, shape)
+    }
+    return shape
+  }
   const zoneKey = (zone: readonly Point[]) => zone.map((p) => `${Math.round(p.x)},${Math.round(p.y)}`).sort().join(';')
 
   return {
@@ -143,10 +168,11 @@ export function createCoverageChecker(walls: readonly WallShape[]): CoverageChec
       const key = zoneKey(inner)
       if (!claimedZones.has(key)) {
         let gaps = polygonDifference(inner, polygon)
+        const innerBox = boxOf(inner)
         for (const other of others) {
           if (other === room) continue
-          const otherPolygon = toPoints(shifted(other.points, other.x, other.y))
-          if (otherPolygon.length < 3 || !boxesMeet(inner, otherPolygon)) continue
+          const { polygon: otherPolygon, box } = shapeOf(other)
+          if (otherPolygon.length < 3 || !boxesMeet(innerBox, box)) continue
           gaps = gaps.flatMap((piece) => polygonDifference(piece.rings, otherPolygon))
         }
         if (keep('gap', gaps) > 0) claimedZones.add(key)

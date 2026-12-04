@@ -1,5 +1,7 @@
 # 02 — Architecture
 
+À partir de M17, Fabrics intègre Pascal Editor : voir « Intégration de Pascal Editor » plus bas.
+
 Tout est open source et utilisable gratuitement. Pas de serveur à écrire pour le MVP :
 le navigateur fait le rendu, les calculs et les exports ; Supabase stocke les comptes et les
 projets à partir du jalon M13.
@@ -28,6 +30,11 @@ Installe toujours la **dernière version stable** au moment de l'installation, s
 | DXF (import) | `dxf-parser` | M11 | accord de l'utilisateur le 2026-11-12 (D61) ; l'export DXF est écrit à la main (format texte R12), sans bibliothèque |
 | Temps réel | `yjs`, `y-websocket` | M14 | Cloudflare Workers + Durable Objects (D68) ; `y-websocket` côté navigateur (lot D) |
 | Temps réel (serveur) | `yjs`, `y-protocols`, `lib0` ; dev : `wrangler`, `typescript`, `vitest` | M14 lot C | accord de l'utilisateur le 2026-11-13 ; **uniquement dans `collab-server/`** (son propre `package.json`), jamais dans l'application |
+
+| Paquets Pascal Editor | `@pascal-app/core`, `viewer`, `editor`, `nodes`, `ifc-converter`, `geometry-script`, `mcp`, `cli` et **toutes leurs dépendances** (zod, zundo, mitt, nanoid, polygon-clipping, three-bvh-csg, three-mesh-bvh, manifold-3d, web-ifc, pdfkit, Lingui, Radix, cmdk, dnd-kit, motion, howler, SDK MCP, hono…) | M17 | accord D78 du 2026-11-17 ; workspaces npm sous `packages/pascal/` ; doublons avec Fabrics tranchés en M17 (voir « Intégration de Pascal Editor ») |
+| Outils Pascal | `bun` (tests Pascal), `turbo`, Biome, `patch-package`, Playwright | M17 | accord D78 ; outils de développement uniquement |
+| IfcOpenShell | Python 3.11+ (`ifcopenshell`) | M17, M22 | validation IFC hors application (script local et CI), LGPL ; service hébergé seulement par ADR |
+| Contrôle SQL | dev : `@electric-sql/pglite` (version exacte 0.5.15) | M23 | accord de l'utilisateur le 2026-11-27 ; Postgres dans Node pour exécuter `supabase/*.sql` et vérifier les règles d'accès (`npm run check:sql`, dans `check:all`) ; outil de développement, jamais dans l'application |
 
 Interdits sans accord : `html2canvas` (inutile, Konva exporte lui-même), `fabric`, bibliothèques
 d'UI complètes (MUI, Ant…), `uuid` (on utilise `crypto.randomUUID()`), `moment`,
@@ -93,7 +100,9 @@ export interface Project {
   id: string;
   name: string;
   kind: ProjectKind;
-  document: FabricsDocument;
+  document: FabricsDocument; // projet Plan (M18, ADR 0004) : vue calculée de `scene`, jamais enregistrée
+  // M18 (ADR 0001) : scène Pascal d'un projet Plan, seule source de vérité, seule enregistrée.
+  scene?: PlanScene;
   thumbnail?: string;        // data URL (local) ou chemin Storage (cloud)
   createdAt: string;         // ISO 8601
   updatedAt: string;
@@ -288,6 +297,9 @@ du papier (voir « Export »).
   champs de saisie, les cotes, les exports (PDF, CSV) et la grille. Fonctions dans
   `src/features/units/`.
 - Saisie : un nombre sans unité est en mm. `m` et `cm` restent acceptés si l'utilisateur les écrit.
+- **Exception DQE (D23-17, 2026-11-26)** : dans le DQE (panneau, XLSX, PDF), la quantité d'un poste
+  s'écrit dans l'unité de son prix (`ml`, `m²`, `m³`, `U`, `FFT`…), avec 2 décimales pour `ml`, `m²`
+  et `m³`. Les métrés dont elle est tirée restent affichés en mm.
 
 ### Calibrage d'une image de plan
 1. L'utilisateur importe une image (élément `image`).
@@ -438,24 +450,40 @@ pas sur une feuille, ce qui est normal puisque seule l'emprise du contenu est ex
 
 ## Raccourcis clavier
 
-| Touche | Action |
-|---|---|
-| `V` | Sélection |
-| `T` / `R` / `O` / `L` | Texte / Rectangle / Ellipse / Ligne |
-| `W` / `P` / `D` / `A` | Mur / Pièce / Cote / Axe de construction (plan) |
-| `B` / `F` | Porte / Fenêtre (plan) |
-| `Maj + R` | Pivoter la sélection de 90° (autour de son centre) |
-| `Échap` | Annuler le tracé en cours, puis désélectionner |
-| `Entrée` ou double-clic | Terminer un mur ou une pièce |
-| `Suppr` / `Retour arrière` | Supprimer la sélection |
-| `Ctrl/Cmd + Z` / `Ctrl/Cmd + Maj + Z` | Annuler / Rétablir |
-| `Ctrl/Cmd + C` / `V` / `D` | Copier / Coller / Dupliquer |
-| `Ctrl/Cmd + A` | Tout sélectionner |
-| Flèches (`+ Maj`) | Déplacer de 1 (10) unités d'affichage |
-| `Espace` + glisser, molette | Déplacer la vue, zoomer vers le curseur |
-| `Ctrl/Cmd + 0` | Ajuster la page à l'écran |
+**Décision D82 (2026-11-27)** : une lettre pour les débutants (anciennes touches de Fabrics) **et** les codes
+Revit à deux lettres pour les habitués, dans l'éditeur Plan (Pascal). Code : `packages/pascal/packages/editor/src/lib/fabrics-shortcuts.ts`.
 
-Les raccourcis sont ignorés quand le focus est dans un champ de saisie.
+| Lettre | Code Revit | Action |
+|---|---|---|
+| `V` | — | Sélection |
+| `W` | `WA` | Mur |
+| `P` (ou `Z`) | `RM` | Pièce |
+| `B` (ou `Maj + D`) | `DR` | Porte |
+| `F` (ou `Maj + W`) | `WN` | Fenêtre |
+| `D` | `DI` | Cote |
+| `A` | `GR` | Axes de construction |
+| `O` | `CM` | Objets (catalogue) |
+| `Maj + S` | `ST` | Escalier |
+| `Maj + R` | `RF` | Toiture |
+| — | `SB` | Dalle |
+| — | `PT` | Peinture |
+| `M` | — | Mesurer |
+| `G` | — | Terrain |
+| `X` | — | Mode suppression |
+| — | `CO` | Copier la sélection et poser la copie |
+| `R` | `RO` | Pivoter la sélection |
+| `Suppr` | `DE` | Supprimer la sélection |
+| — | `ZF` | Cadrer la vue sur le dessin |
+| Flèches | — | Déplacer la vue (rien de sélectionné) ; décaler le mur sélectionné |
+| `Ctrl + Z` / `Ctrl + Maj + Z` | — | Annuler / Rétablir |
+| `Ctrl + C` / `X` / `V` | — | Copier / Couper / Coller |
+
+Une lettre qui commence un code (`W`, `D`, `P`, `G`, `Z`) attend 400 ms la seconde lettre ; `R`, `C`, `S`
+agissent tout de suite et laissent 800 ms pour la seconde. Les raccourcis sont ignorés quand le focus est
+dans un champ de saisie. La liste complète est dans **Paramètres → Raccourcis clavier**.
+
+L'éditeur Visuel garde ses touches : `V` Sélection, `T` / `R` / `O` / `L` Texte / Rectangle / Ellipse / Ligne,
+`Suppr`, `Ctrl + Z`, `Ctrl + D`, `Ctrl + 0`.
 
 ## Mode bâtiment (jalons M5 à M11)
 
@@ -812,6 +840,67 @@ invitation par lien (D69), annuler / rétablir limité à ses propres modificati
   l'appareil ; la marque ci-dessus règle la réouverture.
 - Code : `src/features/collab/{saveLeader,collabSession}.ts`, `yDocument.ts` (`readSavedAt`, `writeSavedAt`,
   `isSavedAtOnly`, `isLaterThan`), `collabBinding.ts`, `useAutosave.ts`, `useCollaboration.ts`.
+
+## Intégration de Pascal Editor (M17 → M25)
+
+Décisions D75 à D79 du 2026-11-17 ; jalons dans `docs/03-ROADMAP.md`. Les sections « Modèle de
+données » et « Mode bâtiment » ci-dessus décrivent l'état jusqu'à M16 ; pour les projets Plan, elles
+sont remplacées à partir de M18 par la scène Pascal (après migration testée).
+
+- **Source** : clone local `C:\Users\My PC\Documents\Projects\BIM Project`, commit `7f30521`, MIT.
+  Copié dans `packages/pascal/` (paquets `@pascal-app/*` et `@repo/*`), `apps/` (apps de Pascal,
+  comme source de fonctions et de composants) et `public/pascal/` (objets, matériaux, HDRI, polices,
+  sons). Modifications de Fabrics notées dans `packages/pascal/FABRICS_CHANGES.md`.
+- **Monorepo** : workspaces npm ; l'application Fabrics reste à la racine (Vite). Correctifs de Pascal
+  (`three`, `three-bvh-csg`, `iwer`) appliqués par `patch-package`. Tests de Pascal sous bun
+  (`npm run test:pascal`), lint de Pascal sous Biome (`npm run lint:pascal`). `next/image` remplacé
+  par un alias Vite ; Lingui reçoit un catalogue français.
+- **Paquets navigateur** : `core`, `viewer`, `nodes`, `ifc-converter`, `editor` (composants).
+  **Paquets Node** (jamais dans le bundle) : `mcp`, `cli`, `geometry-script` (mode Bun).
+- **Source de vérité (D79)** : la scène Pascal (`Record<id, node>` + `parentId`, schémas zod) est le
+  document des projets Plan, enregistré dans Supabase (`projects.document`), synchronisé par Yjs,
+  versionné (M15), commenté (M16). Stockage en **mètres**, plan XZ, Y vers le haut ; **affichage et
+  saisie toujours en mm, m², m³** (`src/features/units/`). Les projets Visuel gardent `FabricsDocument`.
+  Jamais deux modèles éditables en même temps.
+- **Interface (D80)** : l'interface et la prise en main de Pascal deviennent celles de Fabrics
+  (accueil des projets, éditeur, réglages, import, connexion, aide). Les pages de `apps/editor`
+  (Next.js) sont reprises **dans l'app Vite** : routes `react-router`, alias pour `next/image` et les
+  autres modules `next/*`, textes en français par Lingui. Les fonctions de Fabrics y sont
+  reconstruites (panneaux Métrés Client / Exécution, Commentaires, Historique, présence, partage,
+  Exporter, DQE) ; leurs règles et calculs (`src/features/*`) ne changent pas. L'éditeur des projets
+  Visuel reste à part, habillé dans le même style. Les anciens composants d'interface de Fabrics sont
+  retirés au fur et à mesure (règle anti-duplication) : jamais deux interfaces actives pour un même écran.
+  **D81** : effets visuels et sonores, navigation, options de navigation et UX de Pascal gardés tels
+  quels (WebGPU et post-traitement, `howler`, `motion`, modes de caméra et de niveaux, WebXR, palette
+  de commandes, modes d'accrochage).
+- **Ce qui n'est pas repris** : persistance SQLite et routes serveur Next de Pascal (Supabase fait ce
+  travail) ; la page de connexion de Pascal est reprise mais branchée sur Supabase Auth. Le code
+  d'origine reste disponible dans `packages/pascal/` et `apps/`.
+- **Doublons à trancher en M17** (règle anti-duplication de `docs/03-ROADMAP.md`) : vue 3D Fabrics /
+  `viewer` ; export IFC Fabrics / `ifc-converter` ; `jspdf` / `pdfkit` ; oxlint / Biome ;
+  `crypto.randomUUID()` / `nanoid` ; historique Fabrics + `Y.UndoManager` / `zundo` ; bibliothèque
+  Fabrics / catalogue Pascal (fusion) ; `src/i18n/fr.ts` / Lingui ; composants d'interface Fabrics /
+  Pascal (D80).
+- **Contrats de données** (TypeScript, à préciser en M18 et M21) :
+  `BuildingElementRef` (projet, révision, `elementId` stable, `ifcGlobalId`, type, niveau, version de
+  géométrie, composition) ; `QuantityResult` (éléments sources, code, quantité, unité, règle et
+  version, empreinte de la géométrie, déductions, avertissements, statut `validated | provisional |
+  unsupported | missing_data`) ; `EstimateLine` (poste, libellé, quantités sources, quantité, unité,
+  prix unitaire, devise, version du bordereau, montant).
+- **Quantités (M21, 21.1)** : `src/features/measurements/quantities/`. `QuantityResult` porte une
+  famille (`geometric` : forme exacte, toutes les ouvertures déduites par union ; `takeoff` : quantité
+  de métré selon la convention, `docs/phases/M21-decisions.md`), un code (`wall.netArea`…), une grandeur
+  (longueur, surface, volume, nombre), la valeur exacte en mm, mm², mm³ ou nombre, les éléments sources,
+  la couche éventuelle et le niveau. Les quantités géométriques sont lues dans les métrés
+  (`computeBuildingMeasurements`), sans second calcul de forme ; avec les réglages par défaut, la famille
+  `takeoff` redonne les mêmes valeurs. Règle et version, traçabilité et statut : 21.2 à 21.4.
+- **Règles numériques** : quantités calculées avant tout arrondi d'affichage ; brut et net distingués ;
+  montants exacts (centimes entiers ou décimal exact, jamais de flottants), arrondis aux seuls points
+  documentés.
+- **IfcOpenShell** : script Python de validation (schéma, IDS, quantités) lancé en local et en CI,
+  hors application. Un service hébergé (par exemple FastAPI) ne vient que par ADR.
+- **IA (M25)** : opérations d'agent de Pascal derrière un Worker Cloudflare qui garde les clés ; aperçu
+  des changements avant écriture ; MCP comme adaptateur facultatif.
 
 ## Historique de versions (M15)
 

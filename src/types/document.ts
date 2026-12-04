@@ -1,13 +1,17 @@
 // Modèle de données de Fabrics — source de vérité des types.
 // Copie exacte de docs/02-ARCHITECTURE.md (section « Modèle de données »).
 
+import type { PlanScene } from '../features/scene/sceneTypes';
+
 export type ProjectKind = 'design' | 'plan';
 
 export interface Project {
   id: string;
   name: string;
   kind: ProjectKind;
-  document: FabricsDocument;
+  document: FabricsDocument; // projet Plan (M18, ADR 0004) : vue calculée de `scene`, jamais enregistrée
+  // M18 (ADR 0001) : scène Pascal d'un projet Plan, seule source de vérité, seule enregistrée.
+  scene?: PlanScene;
   thumbnail?: string;        // data URL (local) ou chemin Storage (cloud)
   createdAt: string;         // ISO 8601
   updatedAt: string;
@@ -20,6 +24,52 @@ export interface FabricsDocument {
   elements: CanvasElement[]; // ordre du tableau = ordre d'affichage (dernier = au-dessus)
   plan?: PlanSettings;       // présent seulement si kind = 'plan'
   levels?: Level[];          // M6 : projets Plan uniquement, au moins un niveau, triés par altitude croissante
+  // M19 B6 : toitures et escaliers dessinés dans Pascal, quantifiés à la lecture de la scène (vue
+  // calculée, jamais écrite dans la scène). Ajoutés aux métrés de leur niveau.
+  pascalQuantities?: PascalQuantities;
+  // M20 20.1c : pans des toitures de Pascal que la toiture de Fabrics ne sait pas représenter (plusieurs
+  // pans, pente sous 1°), en toitures dérivées pour les façades et coupes. Vue calculée, jamais écrite ni
+  // comptée dans les métrés (leurs quantités sont dans `pascalQuantities`).
+  nativeRoofs?: RoofElement[];
+}
+
+export interface PascalQuantities {
+  roofs: NativeRoofQuantity[];
+  stairs: NativeStairQuantity[];
+}
+
+// Pan de toiture de Pascal (M19 B6) ; longueurs en mm, surfaces en mm².
+export interface NativeRoofQuantity {
+  id: string;
+  name: string;
+  levelId: string | null;
+  kind: 'flat' | 'shed' | 'gable' | 'hip' | 'gambrel' | 'mansard' | 'dutch' | 'conical' | 'barrel';
+  pitch: number | null;      // degrés ; null pour un toit plat ou une voûte
+  overhang: number;          // débord en plan au droit des égouts, au-delà de l'axe des murs
+  projectedArea: number;
+  realArea: number;
+  ridgeLength: number;
+  eaveLength: number;
+  hipLength: number;
+  gableCount: number;
+  trimmed: boolean;          // pan découpé dans Pascal : quantités du pan entier
+  roofId?: string;           // toiture qui porte le pan (plusieurs pans : comptés sur leur réunion, D20-15)
+  overlapping?: boolean;     // pan recouvert en partie par un autre pan de la même toiture
+  toCheck?: boolean;         // pan recouvert : faîtage, arêtiers ou surface au prorata à vérifier
+}
+
+// Escalier de Pascal (M19 B6) ; longueurs en mm.
+export interface NativeStairQuantity {
+  id: string;
+  name: string;
+  levelId: string | null;
+  shape: 'straight' | 'l' | 'u' | 'curved' | 'spiral';
+  width: number;
+  rise: number;
+  risers: number;
+  treads: number;
+  riserHeight: number;
+  treadDepth: number;
 }
 
 // Niveau (étage) d'un plan (M6).
@@ -45,6 +95,16 @@ export interface PlanSettings {
   defaultWallHeight: number;    // mm, défaut 2500 — plus utilisé depuis M6 (la hauteur d'un nouveau mur vient du niveau actif) ; conservé pour les anciens projets
   showAnnotations?: boolean;    // M11 bis : flèche du nord et repère de niveau sur le plan et dans les exports ; absent = non
   northAngle: number;           // M8 : degrés, de 0 à 359 ; sens horaire depuis le haut du plan vers la direction du nord (0 = le nord est en haut)
+  sheets?: SheetSetSettings;    // M20 20.7 : renseignements du jeu de feuilles, gardés dans chaque version ; absent = valeurs par défaut
+  takeoff?: { thresholds?: Partial<Record<'masonry' | 'plaster' | 'paint', number>> }; // M21 21.2 : seuils de déduction des vides du métré, en mm² (scène : m²) ; absent = 0, tout est déduit
+}
+
+// Jeu de feuilles d'un projet Plan (M20 20.7) : enregistré avec le plan, donc figé dans chaque version.
+export interface SheetSetSettings {
+  issuer: string;            // émetteur (cartouche)
+  revision: string;          // indice du jeu (« 0 », « A »…)
+  status: 'esquisse' | 'aps' | 'apd' | 'pc' | 'dce' | 'exe';
+  numbers?: Record<string, string>; // n° de plan saisi à la main, par feuille (clé `level-<id>`, `elevation-N`…) ; absent = numéro automatique
 }
 
 interface BaseElement {
@@ -119,6 +179,17 @@ export interface WallElement extends BaseElement {
   fill: string;
   // Matériau (M10 bis lot C) : hachure en coupe, texture de façade, couleur 3D. Absent : rendu neutre.
   material?: WallMaterial;
+  // Couches (M19 B3) : composition du mur dans Pascal, de la face de référence vers l'intérieur. Lues
+  // dans la scène, jamais écrites par Fabrics (la scène garde la composition, `nativeNodes.ts`).
+  layers?: WallLayer[];
+}
+
+// Couche d'un mur (M19 B3), d'après `AssemblyLayer` de Pascal ; épaisseur en mm.
+export interface WallLayer {
+  id: string;
+  role: string;              // rôle de Pascal : finish, insulation, structure…
+  material?: string;         // matériau de construction de Pascal (cmu, drywall, plaster…)
+  thickness: number;         // mm
 }
 
 // Matériau d'un mur (M10 bis lot C). Voir `src/features/building/materials.ts`.

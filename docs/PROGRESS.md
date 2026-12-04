@@ -4,11 +4,14 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## État actuel
 
-- **Jalon en cours :** M16 Commentaires ancrés terminé et validé (lots A à E) ; M14 Collaboration temps réel (lots A à F faits et validés : jalon terminé) ; M15 Historique de versions terminé et validé (lots A à D) ; M15 bis Réorganisation de l'éditeur terminé et validé (lots A à D) ; M13 et M12 terminés et validés (MVP terminé) ; M11 bis, M11 et M11 ter terminés, à tester dans le navigateur ; M10 ter terminé et validé
-- **Dernière tâche terminée :** M16 · Lots D et E · commentaires pour les membres lecteurs et en direct (15/11, validés par l'utilisateur) : fin de M16
-- **Prochaine tâche :** à définir avec l'utilisateur (voir « Plus tard » dans `docs/03-ROADMAP.md`) ; M16 est terminé
+- **Jalon en cours :** M24 Contrôles qualité, performance et sécurité (gate G7), en cours depuis le 2026-11-28 (plan replanifié : `docs/phases/M24-plan.md`, décisions `M24-decisions.md`). Fait : contrôles (24.1), imports et exports sûrs (24.2), ne rien perdre (24.3, sauvegarde, journal d'audit). **Reste** (plan à six sous-lots, `docs/03-ROADMAP.md`) : 24.4 plans d'essai et anti-régression, 24.5 performance (seuils D24-1), 24.6 revue et gate G7. **À faire de l'utilisateur** : lancer `supabase/m24-audit.sql` dans Supabase ; valider D24-1 à D24-9. M23 Bibliothèque de prix et DQE **terminé et validé par l'utilisateur le 2026-11-27 : gate G6 validé** ; contrôle des scripts SQL ajouté à `npm run check:all` (PGlite). M22 Échanges IFC **terminé et validé par l'utilisateur le 2026-11-24** (essai dans le navigateur et HOUSE-01 dans 2 visionneuses : **gate G5 validé**). M21 : sous-lots faits, essai de l'utilisateur OK le 2026-11-24 ; **gate G4 encore ouvert** (revue d'un métreur à faire). M20 : tous les sous-lots faits, essai de l'utilisateur OK le 2026-11-23 ; **gate G3 encore ouvert** (mesure à la règle confirmée et revue d'un professionnel à faire). M19 terminé, **gate G2 validé PASS par l'utilisateur le 2026-11-21**.
+- **Branche :** depuis le 2026-11-21, tout le travail Pascal se fait sur la branche `pascal` (commit + push sur `pascal`). `main` (version en ligne) n'est pas touché tant que l'utilisateur n'a pas déclaré les mises à jour Pascal terminées. Note : contrairement à ce que disent les entrées de M17 et M18, le travail de M17 à M19 n'est **pas** dans `main` (branche `pascal` partie de `8032c19`).
+- **Lot Performance :** lot 1 fait ; lots 2 et 3 remis à plus tard par l'utilisateur le 2026-11-18 (voir « Idées »).
+- **Mise en ligne de M18 :** base faite le 2026-11-18 (sauvegarde `supabase/m18-backup.sql` vérifiée à 10/10 projets et 40/40 versions ; projets tests supprimés, aucune conversion lancée). Commande de build Cloudflare Pages changée par l'utilisateur et essayée sur l'aperçu de la branche (`docs/05-INSTALLATION.md`). Les tables `projects_backup_m18` et `project_versions_backup_m18` restent dans Supabase jusqu'à décision de l'utilisateur.
+- **Installation (depuis M17) :** `npm install` puis `npm run install:pascal` (Bun) ; vérification complète : `npm run check:all`
+- **Avant M18 :** relire les calculs à la main de `fixtures/HOUSE-01`, `HOUSE-02`, `EDGE-01`
 - **Hors jalon (demande de l'utilisateur) :** taille de la page modifiable dans Propriétés (largeur, hauteur, formats proposés) pour plans et visuels
-- **Problèmes connus :** le test de durée « 600 murs en moins de 200 ms » (`src/features/building/model.test.ts`) échoue parfois quand toute la suite tourne sur une machine chargée (passe seul) ; aucun test automatisé du rendu Konva (clics, poignées, glisser) : à contrôler à la main ; avertissement de taille de bundle au build (Konva, ~600 Ko, sans conséquence pour M1) ; voir D16 et D17 (lint = oxlint, TypeScript 7)
+- **Problèmes connus :** sur une machine chargée, quelques tests de Pascal dépassent leur délai de 5 s ou Bun s'arrête sans résultat (vu le 2026-11-18, passent seuls) ; le test de durée « 600 murs en moins de 200 ms » (`src/features/building/model.test.ts`) échoue parfois quand toute la suite tourne sur une machine chargée (passe seul) ; aucun test automatisé du rendu Konva (clics, poignées, glisser) : à contrôler à la main ; avertissement de taille de bundle au build (Konva, ~600 Ko, sans conséquence pour M1) ; voir D16 et D17 (lint = oxlint, TypeScript 7)
 
 ## Jalons
 
@@ -30,13 +33,637 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 | M11 Import et export | terminé, à tester dans le navigateur | |
 | M11 bis Dessin précis, bibliothèque et plafonds | terminé, à tester dans le navigateur (lots A à G) | |
 | M11 ter Boussole du plan | terminé, à tester dans le navigateur | |
-| M11 quater Prise en main naturelle | lots A à G, I et J faits ; lot H (test avec une vraie personne) à faire ; à essayer sur une vraie tablette (lot I) | |
+| M11 quater Prise en main naturelle | lots A à G, I et J faits ; lot H (test avec une vraie personne) à faire ; essai sur tablette abandonné (2026-11-27) | |
 | M11 quinquies Couper un mur ici, surface habitable | terminé, à tester dans le navigateur (lots A et B) | |
 | M12 Mise en ligne | terminé | 2026-11-12 |
 | M13 Comptes, sauvegarde cloud et partage | terminé (fin du MVP) | 2026-11-12 |
-| M14 Collaboration temps réel | en cours (lots A à D faits et validés ; lot E validé ; lot F à faire) | |
+| M14 Collaboration temps réel | terminé (lots A à F) | 2026-11-15 |
+| M15 Historique de versions | terminé (lots A à D) | 2026-11-15 |
+| M15 bis Réorganisation de l'éditeur | terminé (lots A à D) | 2026-11-15 |
+| M16 Commentaires ancrés | terminé (lots A à E) | 2026-11-15 |
+| M17 Audit et intégration de Pascal (G0) | terminé, gate G0 validé PASS | 2026-11-18 |
+| M18 Modèle BIM unifié (G1) | en cours (lots A à E faits) | |
+| M19 Interface Pascal et édition 2D/3D professionnelle (G2) | terminé, gate G2 validé PASS | 2026-11-21 |
+| M20 Plans professionnels et mise en page (G3) | sous-lots faits ; gate G3 ouvert (revue d'un professionnel) | |
+| M21 Quantitatif automatique et traçabilité (G4) | sous-lots faits, essai OK ; revue d'un métreur à faire (gate G4 ouvert) | |
+| M22 Échanges IFC (G5) | terminé, gate G5 validé | 2026-11-24 |
+| M23 Bibliothèque de prix et DQE (G6) | terminé, gate G6 validé le 2026-11-27 | |
+| M24 Contrôles qualité, performance et sécurité (G7) | 24.1 à 24.6 faits ; essai de l'utilisateur et revue humaine à faire (G7 ouvert) | |
+| M25 Assistant IA (G8) | à faire | |
 
 ## Journal
+
+### 2026-12-04 — M24 · correctif : portes et fenêtres impossibles à poser en 2D
+
+Signalé par l'utilisateur (capture) : en vue 2D seule, l'outil Porte (ou Fenêtre) montre son icône sur le mur mais ne pose rien. Reproduit dans le navigateur : arrive quand le projet s'ouvre directement en 2D (rouvert après enregistrement). Cause (présente aussi dans Pascal d'origine) : la vue 3D cachée était en `display: none` ; sans taille, son canevas ne démarrait jamais, donc les outils de pose de Pascal (montés dans la 3D, `ToolManager`) n'existaient pas et le plan 2D envoyait ses évènements `wall:*` à personne. Corrigé (`packages/pascal/.../editor/index.tsx`) : la vue 3D cachée garde sa taille, invisible et sans clic, son rendu restant en pause. Vérification : script navigateur (plan rouvert en 2D, porte posée : 0 → 1 porte), build ✓ lint ✓ 3 652 tests ✓.
+
+### 2026-12-04 — M24 · correctif : cotes visibles sur chaque plan de l'écran « Vues »
+
+Signalé par l'utilisateur (capture du plan de plafond, case « Cotes » cochée mais aucune cote) : « on doit toujours pouvoir voir les cotations des plans pour chaque vue ». Causes : (1) le plan de plafond ne dessinait que les hauteurs sous plafond, jamais les cotes ; (2) les plans de niveau et la planche démarraient sur la cotation « Aucune ». Corrigé : cotation **Client par défaut** (`DEFAULT_SHEET_DIMENSIONING`, `sheetViews.ts`) sur la planche, les plans de niveau et les plans de plafond ; le plan de plafond reçoit les cotes du niveau (sans les étiquettes de pièce, il garde les siennes : nom, HSP, faux plafond), le même choix Aucune / Client / Exécution que le plan de niveau, et le choix de version dans le PDF. Façades et coupes avaient déjà leurs cotes de niveaux, la toiture ses chaînes. Nouveau test `sheetViews.test.ts`. Vérification : build ✓ lint ✓ 3 652 tests ✓.
+
+### 2026-12-04 — M24 · correctif : écran « Vues » illisible dans l'éditeur sombre
+
+Signalé par l'utilisateur (captures) : dans l'écran « Vues », les listes déroulantes (cotation Aucune / Client / Exécution) montraient un texte foncé sur un menu noir, et le bouton « PDF » un bloc noir sur la barre blanche. Cause : l'écran est clair mais s'ouvre dans l'éditeur de Pascal, dont le thème sombre (`color-scheme: dark`, jetons sombres) s'appliquait à ses listes et à ses boutons. Corrigé : classe `fabrics-light` (`pascal-theme.css`) posée sur l'écran « Vues » : jetons clairs et listes du navigateur en clair ; sa fenêtre PDF en hérite. Vérification : build ✓ lint ✓ 3 648 tests ✓. **Validé par l'utilisateur le 2026-12-04.**
+
+### 2026-12-04 — M24 · guides pas à pas pour tous les points de l'onglet Contrôles
+
+Demande de l'utilisateur : « fais pareil pour les autres points des Contrôles ».
+- **Chaque point** de l'onglet Contrôles (20 contrôles du plan, identifiants en double, 4 points du DQE) et des signaux du plan a maintenant un bouton « Me guider ». Le guide a 4 étapes : ce qui ne va pas et pourquoi ; trouver l'élément (bouton qui le sélectionne et cadre le plan, ou qui ouvre l'onglet DQE) ; corriger (les clics exacts dans l'éditeur de Pascal, plus le bouton « Joindre » ou « Corriger » quand Fabrics sait corriger seul, ou un lien vers le bon onglet de la bibliothèque de prix) ; vérifier. Le guide voit tout seul quand le point a disparu (`controlKey`, clé stable du point). Le mur sans composition garde son guide détaillé.
+- Libellés relevés dans le catalogue français de Pascal : le panneau de droite s'ouvre replié (cliquer sur son en-tête) ; la hauteur d'un mur se règle après « Hauteur personnalisée » ; contour d'une pièce : Alt + clic ; masquer et afficher : œil de l'onglet « Scène » ; changer de niveau : Ctrl + X, autre niveau, Ctrl + V.
+- Les phrases « Que faire » qui renvoyaient à l'ancien éditeur (« onglet Propriétés », « onglet Calques », « outil Pièce ») sont corrigées.
+- Fichiers : `controls.ts` (`controlKey` + tests), `components/guide/ControlGuide.tsx`, `controlGuides.ts` (+ test : chaque contrôle a son guide, chaque texte existe, aucune unité en m ou cm), `editor/usePlanControls.ts`, `editor/controlText.ts` (sortis de `ControlsPanel.tsx`), `GuideHost.tsx`, `guideStore.ts`, `MetresWarningList.tsx`, `fabricsMessages.ts`, `fr.ts`.
+
+### 2026-12-04 — M24 · après l'essai de l'utilisateur : guides pas à pas (mur sans composition, devis vide)
+
+Signalé par l'utilisateur : « Le mur M05 n'a ni matériau ni composition » et « Aucune règle dans cet espace » ne disent ni quoi choisir, ni où cliquer, ni pourquoi. Choix de l'utilisateur : option A (guide pas à pas), seulement ces deux messages pour commencer.
+- **Guide réutilisable** (`components/guide/GuideCard.tsx`, `stores/guideStore.ts`, `GuideHost.tsx`) : carte « Étape n sur N » qui flotte au-dessus du plan sans le bloquer, Précédent / Suivant, Échap pour fermer ; elle reste ouverte quand on change d'onglet et se ferme quand on quitte l'éditeur.
+- **Mur sans composition** : bouton « Me guider » dans l'onglet Contrôles et dans les signaux du plan. 5 étapes : pourquoi, sélectionner le mur (bouton), trouver la section « Composition » (croquis du panneau, liste « Préréglage » entourée), quoi choisir (tableau mur courant → nom anglais de la liste de Pascal), vérifier. Le guide voit tout seul quand le mur a reçu une composition.
+- **Devis vide** : la phrase orange est remplacée par la carte « Votre devis est vide : reliez le plan à vos prix », qui liste 3 étapes cochées d'après la bibliothèque (prix de base, postes, règles), chacune avec un bouton qui ouvre le bon onglet (`/prix?onglet=…`), plus « Voir un exemple pas à pas » (85,40 m² de parpaing → règle + 5 % → 89,67 m² × prix du poste ; aucun prix inventé). Message adapté si l'utilisateur n'est pas administrateur de l'espace.
+- Fichiers : `features/pricing/setupSteps.ts` (+ test), `components/guide/*`, `DqeGettingStarted.tsx`, `DqePanel.tsx`, `ControlsPanel.tsx`, `MetresWarningList.tsx`, `PascalEditorPage.tsx`, `PriceLibraryPage.tsx`, `fabricsMessages.ts`, `fr.ts`.
+- Limite : les noms de la liste « Préréglage » restent en anglais et américains (voir Idées).
+
+### 2026-12-04 — M24 · correction après l'essai de l'utilisateur : cotes Client trop détaillées
+
+Signalé par l'utilisateur : « les cotations client sont trop détaillées ».
+- **Cause** : en Client, le plan de Pascal dessinait les mêmes chaînes de cotes qu'en Technique (largeurs de baies, positions des baies, cloisons, poteaux, décrochements, cote totale, et à l'intérieur chaque tronçon entre baies) ; seuls les repères d'ouvertures et le quadrillage étaient retirés.
+- **Corrigé** : nouveau réglage Pascal « détail des cotes » (`complete` / `overall`, `FloorplanDimensionDetail`, mémorisé avec les autres réglages d'affichage). **Client** = `overall` : une seule cote totale par façade, posée sur la première ligne (près du mur), et une seule cote par mur intérieur ; plus de cote intérieure sur les murs extérieurs. **Technique** = `complete`, inchangé. Le PDF du plan de Pascal suit le même réglage. Un plan déjà réglé en Client avant ce jour passe en détail global à l'ouverture.
+- Fichiers : Pascal `core/lib/floorplan/context.ts`, `nodes/wall/construction-dimensions.ts`, `nodes/wall/floorplan.ts`, `editor/store/use-floorplan-annotation-visibility.ts`, `editor/…/floorplan-registry-layer.tsx`, `editor/lib/floorplan/floorplan-export.tsx` (noté dans `FABRICS_CHANGES.md`) ; Fabrics `pascalDimensioning.ts`, `useDimensioningBridge.ts`, `editor-types.d.ts`. Tests : `construction-dimensions.test.ts` (Pascal), `pascalDimensioning.test.ts`.
+
+### 2026-11-30 — M24 · corrections après l'essai de l'utilisateur : « Voir sur le plan » et cotation automatique
+
+Signalé par l'utilisateur : « Voir sur le plan » ne fait rien ; les cotations automatiques ne marchent pas ; les métrés sont remplis mais aucune cote.
+- **Cause des cotes absentes** : le plan de l'éditeur Pascal (D80) ne montre ses cotes automatiques qu'en mode « Expert » ; en mode « Par défaut », il les cache toujours. Le sélecteur « Cotation » de Fabrics ne réglait que l'ancien canevas (`AutoDimensionsLayer`), plus affiché. Les métrés, eux, sont calculés par Fabrics à part : ils étaient justes.
+- **Corrigé** (`pascal/useDimensioningBridge.ts`, `dimensioning/pascalDimensioning.ts`) : « Cotation » règle le plan de Pascal. **Client** = mode Expert, cotes automatiques ; **Technique** = cotes, repères d'ouvertures et quadrillage ; **Aucune** = Affichage → Dimensions coupé (le mode du plan reste). Un changement fait dans Pascal se relit dans le sélecteur. Un plan jamais ouvert dans Pascal s'ouvre en **Technique** : les cotes se voient d'emblée.
+- **Cause de « Voir sur le plan »** : le bouton réglait la sélection et le zoom de l'ancien canevas Fabrics. **Corrigé** (`pascal/showOnPlan.ts`, `scene/view/pascalTargets.ts`, `setPlanFocusHost` dans `warningActions.ts`) : il affiche le niveau, sélectionne les nœuds Pascal de l'élément (identifiant Fabrics gardé dans `metadata.fabrics.id`) et cadre la vue par la demande de cadrage de Pascal, en 3D comme sur le plan 2D seul ; un point sans élément (manque entre des murs) cadre sa zone, placée par le niveau et le bâtiment.
+- Vérifié dans Chromium (maison d'exemple) : cotes et repères en Technique dès l'ouverture, repères retirés en Client ; « Voir sur le plan » sélectionne le mur M03 et zoome dessus en 2D, le mur M04 en 3D. Tests : `pascalDimensioning.test.ts`, `pascalTargets.test.ts`.
+
+### 2026-11-30 — M24 · décision sur les seuils manqués : PDF des métrés par niveau ; IFC remesuré
+
+- **Choix de l'utilisateur (« (b) ») : un PDF Exécution par niveau pour les grands bâtiments.** Fenêtre Exporter → Métrés → PDF → Tout le bâtiment : case **« Un PDF par niveau (fichier .zip) »**, cochée d'office au-delà de 5 000 éléments (`export/levelFiles.ts`, `suggestPdfPerLevel`), décochable. Chaque PDF est celui de l'export « Niveau affiché » de ce niveau (sous-titre du cartouche « Métrés — R+1 »), du plus bas au plus haut, dans `<nom>-execution.zip` ; une seule barre de progression pour tous les niveaux. Le DXF par niveau (D60) partage maintenant le même nommage et la même mise en zip (`levelFileNames`, `packFiles`). Un niveau de 2 500 éléments donne son PDF en 5 à 6 s (seuil : 10 s). Tests : `levelFiles.test.ts`, `exportMetres.test.ts` (zip de 4 PDF pour IMM-01, PDF du R+1 identique à l'export du R+1 seul, progression jusqu'à 1).
+- **IFC à 10 000 éléments, remesuré PC branché** (`npx vitest run --config vitest.perf.config.ts -t 10000`) : 35,7 s pour 30 s. Mesure non concluante : le service `hotkeyserviceuwp` occupait encore un cœur à 100 %, et tout le passage était 15 à 35 % plus lent que le meilleur (métrés et DQE 920 ms au lieu de 668 ms ; PDF du bâtiment 25,7 s au lieu de 22,5 s). Au meilleur passage, l'IFC était à 31,0 s (+3 %). À refaire après un redémarrage du PC (le service retrouve un usage normal) ; si l'écart reste, l'exportateur IFC de Pascal sera à optimiser (hors de ce jalon).
+
+### 2026-11-30 — M24 · 24.6 Dossier de revue et rapport : fait (G7 ouvert : essai de l'utilisateur, décision sur deux seuils, revue humaine)
+
+- **Dossier de revue unique G3 / G4 / G7** (D24-6) : `npm run review:dossier` (`src/review/reviewDossier.review.ts`, hors de `npm test`) écrit dans `tmp/review-M24/` la planche de chaque niveau de HOUSE-01 et IMM-01 (PDF vectoriel à 1:50 sur A2, cotation Exécution, tableau des surfaces), les métrés Client et Exécution en PDF, le classeur XLSX et l'IFC. Mêmes fonctions que l'application. Le DQE s'exporte depuis l'application avec la bibliothèque de l'utilisateur (aucun prix inventé). Grille à cocher et limites connues : `docs/phases/M24-review.md`.
+- Relu par Claude : planche R+1 d'IMM-01 juste (54,72 m² par appartement, cotes 12000 × 10000), métrés Exécution justes (437,76 m² au total). Point à regarder par le relecteur : sur les planches, les traits de la cote « 1000 » des portes passent sur le repère « PP: 1000 x 2150 » (ligne A4 de la grille).
+- **Rapport** `docs/phases/M24-report.md` : critères du gate G7 et leurs preuves, mesures de performance et écarts, inventaire des entrées et sorties (24.2), limites connues. `docs/regression-checklist.md` : section M24. `docs/capabilities.md` : à jour.
+
+### 2026-11-30 — M24 · 24.5 Performance : fait (deux écarts montrés, décision au test de fin de jalon)
+
+- **Mesures** (`npm run check:perf`, `src/perf/performance.perf.ts`) sur les plans générés de 24.4, médiane de 3, PC branché ou non (voir plus bas). Avant → après, 1 000 éléments : métrés et DQE après une modification **1 129 → 111 ms**, contrôles **2 474 → 157 ms**, PDF des métrés **13,9 → 2,4 s**.
+
+  | Éléments | Ouvrir | Métrés et DQE | Contrôles (différés) | XLSX | PDF | IFC |
+  |---|---|---|---|---|---|---|
+  | 1 000 | 196 / 1 000 | 111 / 200 | 157 | 345 / 1 000 | 2 373 / 3 000 | 790 / 5 000 |
+  | 5 000 | 1 464 / 3 000 | 386 / 500 | 695 | 1 804 / 3 000 | **11 059 / 10 000** | 10 231 / 15 000 |
+  | 10 000 | 3 289 / 6 000 | 668 / 1 000 | 1 233 | 4 181 / 6 000 | **22 506 / 20 000** | **30 979 / 30 000** |
+
+  Temps mesuré / seuil D24-1, en ms. Les contrôles sont calculés en différé (« Métrés et DQE » seuls ont un seuil).
+- **Cause des lenteurs** : plusieurs calculs comparaient chaque élément à tous les autres (temps × 4 quand le plan double) et chaque panneau refaisait les mêmes calculs. Corrigé sans changer un seul résultat (toutes les références figées identiques) :
+  - grille de boîtes englobantes (`geometry/boxGrid.ts`) : zones fermées entre les murs, recherche des pièces d'un point (noms automatiques), portes au sol d'une pièce (plinthes) ; boîtes avant les tests exacts pour les chevauchements de pièces et la couverture ;
+  - union de polygones de Pascal (emprise des niveaux) : boîtes, balayage et grille (`polygon-union.ts`, noté dans `FABRICS_CHANGES.md`, tests de Pascal verts) ; l'emprise d'un niveau non modifié est reprise ;
+  - derniers résultats gardés tant que le plan est le même objet (`lib/memoizeRecent.ts`) : métrés, noms automatiques, contrôles, quantitatif partagés par tous les panneaux ;
+  - PDF : largeurs de texte mémorisées et coupe des textes trop longs par dichotomie (jsPDF repassait chaque mesure dans son analyseur d'écriture arabe).
+- **Rien ne fige l'écran** : panneau Métrés et DQE recalculés en différé (`useDeferredValue`, comme les contrôles) ; **barre de progression** des exports (`ExportProgressBar.tsx`), visible après 1 s seulement : chiffrée pour le PDF des métrés (le calcul rend la main toutes les 250 lignes), animée pour les autres formats.
+- **`check:all`** : nouvelle étape « croissance du temps de calcul » (`PERF_QUICK=1`) : un plan de 1 000 éléments ne doit pas coûter plus de 3,5 fois un plan de 500 (un calcul tout-à-tout donne × 4 ; l’IFC de Pascal monte à × 2,8). Pas de seuil en millisecondes dans `check:all` : sur ce PC, sur batterie et avec le service `hotkeyserviceuwp` bloqué à 99 % d'un cœur, les mêmes mesures variaient d'un facteur 1 à 4. Le test « 600 murs en moins de 200 ms » (`building/model.test.ts`), dépendant de la machine, ne vérifie plus le temps.
+- **Écarts restants (D24-1 : montrés avec une proposition)** :
+  - **PDF des métrés au-delà de 5 000 éléments : ~11 % au-dessus** (11,1 s pour 10 s ; 22,5 s pour 20 s). Le PDF de 10 000 éléments fait environ 2 000 pages ; le temps restant est dans jsPDF (écriture du texte, compression). L'export ne fige plus l'écran et montre sa progression. Propositions : (a) accepter l'écart pour ces tailles ; (b) un PDF Exécution par niveau pour les grands bâtiments (chaque fichier sous le seuil).
+  - **IFC à 10 000 éléments : 31,0 s pour 30 s** (3 %, dans le bruit de mesure ; exportateur de Pascal). Proposition : le mesurer de nouveau PC branché.
+  - Non mesuré dans Node : « une modification apparaît à l'écran » (100 ms) et la machine lente simulée (D24-2) ; à vérifier dans le navigateur au test de fin de jalon.
+  - Ouvrir croît un peu plus vite que la taille (× 2,5 entre 500 et 1 000 éléments) : graphe des pièces de Pascal (`room-graph`), déjà indexé ; sous les seuils, laissé tel quel.
+- Tests : `boxGrid.test.ts` (même réponse et même ordre qu'une comparaison à toutes), `memoizeRecent.test.ts`, `metresPdf.test.ts` (+2 : progression jusqu'à 1 sans changer le contenu ; coupe identique à l'ancienne), suite complète verte.
+
+### 2026-11-30 — M24 · 24.4 Plans d'essai et filet anti-régression : fait
+
+- **Petit immeuble IMM-01** (`fixtures/IMM-01/spec.json`) : R+3, deux appartements par niveau séparés par un mur mitoyen ; calcul à la main (pièces 54,72 m², murs, ouvertures 10,78 m² par niveau, volumes, dalles découpées par les murs du dessous : 448,32 m² et 89,664 m³ au total). `building01.test.ts` : **toutes les valeurs retrouvées** par la scène Pascal. À relire par l'utilisateur, puis par le métreur (dossier de 24.6).
+- **Générateur de plans reproductible** (`src/features/testing/planGenerator.ts`) : même graine = même plan ; 1 000, 5 000, 10 000 éléments (niveaux de 2 500 éléments au plus), sans aucun avertissement.
+- **Tests par propriétés** (graines fixes, sans bibliothèque) : réordonner les éléments ou déplacer tout le plan ne change aucun total (métrés et quantitatif) ; surface des pièces = calcul indépendant.
+- **Épreuves** (`testing/epreuves.test.ts`) : HOUSE-01, HOUSE-02, villa ROOMIT, IMM-01 et un plan de 1 000 éléments traversent toute la chaîne (métrés, Contrôles sans point « à corriger », sauvegarde puis restauration aux mêmes métrés, IFC exporté accepté par le contrôle d'import) ; les IFC d'exemple de Pascal passent le contrôle avant lecture. Modèles abîmés : EDGE-01 (déjà couvert) et fichiers piégés de 24.2.
+- **Référence étendue au PDF** : contenu dessiné de chaque page du PDF des métrés Exécution (`baseline/fabrics/*/metres-execution.pdf.txt`, `export/pdfText.ts`). **Preuve du filet** : un mur allongé de 100 mm change la référence, une couleur de pièce non.
+- **3D** : `npm run check:visual` (`scripts/visual-3d.mjs`, hors `check:all`) ouvre la maison d'exemple dans Chromium en mode local, cadre la vue (`Z` `F`), capture et compare à `baseline/visual/example-3d.png` (tolérance : 3 % de pixels au-delà de 40 niveaux d'écart sur un canal). Deux captures successives : **0,00 %** d'écart. Sans cadrage fixe, la caméra variait (5,6 %) : corrigé. Les meubles apparaissent en contours rouges dans Chromium sans écran (modèles 3D non chargés) : la référence est prise ainsi.
+
+### 2026-11-28 — M24 · 24.3 Ne rien perdre : fait (script SQL à lancer, essai à la fin du jalon)
+
+- **Sauvegarde `.fabrics`** (`src/features/backup/backup.ts`, D24-3) : archive ZIP (projet ou scène, images, devis et versions figées), version de format, empreinte SHA-256 de chaque fichier. Bouton **« Télécharger une sauvegarde »** dans la fenêtre Exporter ; prix et montants seulement pour un admin de l’espace (sinon quantités et postes sans prix). **« Restaurer une sauvegarde »** sur l’accueil : contrôle avant toute création (taille 100 Mo, format, version, empreintes, identifiants en double), puis toujours une copie « … (restauré le JJ/MM/AAAA) » ; réglages et corrections du devis repris dans l’espace ouvert si la personne en est admin (les versions figées restent dans le fichier).
+- **Enregistrement refusé** (D24-8) : l’enregistreur garde le projet refusé, copie de secours sur l’appareil (`persistence/rescue.ts`), message « Pas enregistré : … » avec la raison (droits, données refusées) et **Réessayer** / **Télécharger une copie**. Le bandeau **« Reprendre là où vous en étiez ? »** ne s’affiche que si cette copie est plus récente que le projet ouvert. L’enregistrement 1 s après chaque modification et la reprise hors ligne existants ne sont pas refaits : prouvés par test (fermeture brutale pendant la saisie → enregistré).
+- **« Exporter la bibliothèque »** (`pricing/libraryExport.ts`, admins) : classeur à trois feuilles « Fabrics - … », montants en texte décimal exact ; « Importer » le reconnaît et le relit **sans perte** (sous-détail compris).
+- **Journal d’audit** (D24-4) : `supabase/m24-audit.sql` (table `audit_events`, RLS, écriture seulement par fonction et déclencheurs : exports, sauvegardes, restaurations, versions de devis figées, entrées et sorties de membres d’un espace et d’un projet ; gardé 1 an). Onglet **Journal** du projet (propriétaire, avec compte) et de la bibliothèque (admins ; imports de M23 compris). `npm run check:sql` : **64 contrôles sur 64** (9 nouveaux). **À lancer par l’utilisateur** dans Supabase (pas à pas dans `docs/05-INSTALLATION.md`).
+- **Exports atomiques** (D24-9) : un fichier est fabriqué en entier avant d’être proposé ; prouvé par test sur la sauvegarde.
+- Tests : `backup.test.ts` (4 : mêmes métrés et même DQE au dixième d’Ariary après restauration, aucun prix pour un non-admin, copie datée, fichiers abîmés / étrangers / modifiés / version future refusés), `libraryExport.test.ts`, `autosave.test.ts` (+2), `rescue.test.ts`, `journal.test.ts`, `backupActions.test.ts`.
+- Limite : la sauvegarde d’un plan ne garde pas les objets 3D importés hors des images du projet (ils viennent du catalogue de Pascal).
+
+### 2026-11-28 — M24 · 24.2 Imports et exports sûrs : fait (essai à la fin du jalon)
+
+- **IFC** (`src/features/imports/fileGuard.ts`, D24-7) : avant toute lecture, seuls la taille et 4 Ko du début et de la fin du fichier sont lus. Refus avec une phrase qui dit quoi faire : fichier vide, plus de **100 Mo**, autre format reconnu (« c’est une image PNG renommée en .ifc », ZIP / .ifcZIP, PDF, .ifcXML), début qui n’est pas « ISO-10303-21 », fichier tronqué (fin manquante). Au-delà de **30 Mo**, une fenêtre prévient que l’import peut prendre plusieurs minutes. Pendant l’import : bouton **Annuler l’import** (aucun projet créé). Limite : la conversion de Pascal tourne toujours dans la page (pas de Web Worker dans ce jalon) ; l’annulation écarte le résultat.
+- **Identifiants en double à l’ouverture** (EDGE-01, gate) : un ancien plan dont deux éléments ou deux niveaux ont le même identifiant n’est pas ouvert ; message clair, rien n’est modifié (`useProjectLoader`, état `duplicate-ids`).
+- **Classeur de prix** : les fichiers autres que `.xlsx`, `.csv`, `.txt` (dont `.xlsm` à macros) sont refusés.
+- **Exports** : la neutralisation des formules dans les CSV et l’échappement des noms dans SVG et DXF existaient déjà ; l’IFC (exportateur de Pascal) double bien les apostrophes. Désormais **prouvés par test**.
+- Tests : `src/features/imports/fileSafety.test.ts` (12) : PNG renommé, IFC tronqué, IFC de 180 Mo (taille simulée), vide, texte, ifcXML, ifcZIP, DXF de 25 000 traits, bombe de décompression, `.xlsm`, `=HYPERLINK(…)` en CSV, `<script>` en SVG, retour à la ligne en DXF, apostrophe en IFC. Build, lint, 3 558 tests OK.
+
+### 2026-11-28 — M24 · 24.1 Onglet « Contrôles » : fait (essai de l'utilisateur à la fin du jalon)
+
+- Feu vert de l'utilisateur pour M24. **Module** `src/features/measurements/controls.ts` : regroupe `warnings.ts`, `qualityChecks.ts` et les écarts de murs, ajoute les **identifiants en double** et les **points du DQE** (éléments sans poste, postes sans prix, lignes provisoires, remarques de règles). Trois groupes : **À corriger**, **À vérifier**, **Pour information** ; le groupe de chaque contrôle est une table typée (un nouveau contrôle non classé ne compile pas).
+- **Onglet « Contrôles »** (`ControlsPanel.tsx`) dans la barre latérale de l'éditeur : pour chaque point, ce qui ne va pas, que faire, « Voir sur le plan » et « Corriger » (raccord de murs) ; filtre « Tout le projet / Ce niveau ». La pastille du haut compte maintenant tous les points à corriger ou à vérifier (pas seulement les murs) et ouvre cet onglet. L'onglet Métrés ne garde qu'une ligne « N points à examiner · Voir les contrôles » ; la liste de la section Quantitatif est retirée (aucun contrôle perdu : tous sont dans l'onglet). Actions partagées dans `warningActions.ts` (aussi utilisées par la fenêtre Exporter et les signaux du haut).
+- Tests : `controls.test.ts` (10) dont EDGE-01 (fenêtre hors du mur, chevauchement, hauteur nulle, matériau manquant, identifiant en double). Build, lint, 3 546 tests OK.
+- **Reste pour le gate** : EDGE-01 « identifiant en double » doit aussi donner un message clair **à l'ouverture** du projet (traité avec les imports, 24.2).
+- Pascal : ses contrôles `validate_scene` / `verify_scene` / `check_collisions` ne sont pas encore repris (décision au vu des plans d'essai de 24.4).
+- Réglage : autorisations sans confirmation pour les modifications de fichiers et les commandes npm / git du projet (`.claude/settings.local.json`, non versionné), à la demande de l'utilisateur.
+
+### 2026-11-28 — M24 replanifié (en attente du feu vert)
+
+- Deux plans de M24 se contredisaient depuis le 2026-11-27 : la version « facile à utiliser » (décisions choisies par Claude à la demande de l'utilisateur) avait été écrasée deux minutes plus tard par une autre, avec d'autres décisions D24-1 à D24-4. Un seul plan maintenant : `docs/phases/M24-plan.md` ; une seule liste de décisions : `docs/phases/M24-decisions.md` (D24-0 à D24-9).
+- Corrigé après relecture du code : l'enregistrement toutes les secondes et la copie hors ligne existent déjà (M24 les prouve par test au lieu de les refaire) ; les limites d'import existantes sont gardées, seule celle de l'IFC manque (100 Mo) ; les prix ne sortent dans une sauvegarde que pour un admin de l'espace ; formules neutralisées dans les CSV exportés.
+- 6 sous-lots : 24.1 onglet « Contrôles », 24.2 imports et exports sûrs, 24.3 ne rien perdre (sauvegarde, restauration, journal), 24.4 plans d'essai et anti-régression (PDF et 3D), 24.5 performance, 24.6 dossier de revue et gate G7. Rien n'est codé.
+
+### 2026-11-27 — Hors jalon · Code en double réduit (demande de l'utilisateur)
+
+- Code recopié dans `src/` : **0,84 % → 0,13 %** (jscpd, seuil 1,2 %) ; 40 doublons → 10. Aucun changement de comportement ; les 3 536 tests passent ; `npm run check:all` réussi.
+- Regroupé : graphe plan (`geometry/planarGraph.ts`, utilisé par `regions.ts` et `polygonPieces.ts`), bloc commun des formes du plan (`shapes/elementNodeProps.ts`, `SelectionHalo`, `LabelBubble`), carte de projet (`ProjectCardBase`), liens de partage (`CopyLinkField`, `LinkExpiryField`, `shareStyles`, `useRunThenReload`), chargement d'un projet (`useProjectLoader`, pour les éditeurs Visuel et Pascal et la page d'un projet partagé), niveau d'un nœud de la scène (`scene/sceneLevels.ts`), tableaux du panneau Métrés (`MeasureTable`), historique d'annulation (`collab/undoStack.ts`), petits utilitaires (`boxOfPoints`, `polygonPerimeterM`, `translatePrimitive`, `truncate` du PDF, `useCompact` de l'introduction, `replaceElements` du magasin).
+- Laissés volontairement : 10 petits doublons (6 à 13 lignes de calcul) dont la fusion rendrait le code moins lisible, et la réception des changements dans `collabBinding` / `sceneBinding` (même forme, règles différentes).
+- À vérifier dans le navigateur : accueil (cartes, menu ⋯), fenêtre Partager (copier, date limite), ouverture d'un plan et d'un visuel, outil Pièce (clic dans une zone fermée), panneau Métrés.
+
+### 2026-11-27 — Hors jalon · Raccourcis Fabrics + Revit (D82) : fait, à tester dans le navigateur
+- Demande de l'utilisateur : des raccourcis entre ceux de l'ancien Fabrics et ceux de Revit. Tableau validé ; fait tout de suite à sa demande (M23 clôturé en parallèle le même jour).
+- Une lettre par outil (anciennes touches) et les codes Revit à deux lettres ; une lettre qui commence un code attend 400 ms la suivante (`D` puis `R` = Porte, sans passer par Cote). La vue se déplace avec les flèches quand rien n'est sélectionné (W/A/S/D libérés). `ZF` cadre la vue, en 3D comme en 2D. Bulles d'aide « Mur (W · WA) ». Fenêtre **Paramètres → Raccourcis clavier** réécrite en français (elle était restée en anglais).
+- Code dans `packages/pascal` (noté dans `FABRICS_CHANGES.md`) ; textes français dans `i18n/fabrics-fr.json`, compilés dans `src/i18n/pascalTexts.ts`. Table à jour dans `docs/02-ARCHITECTURE.md`.
+- Tests : `lib/fabrics-shortcuts.test.ts` (nouveau), `keyboard-pan.test.ts` et `use-keyboard.test.ts` mis à jour.
+
+### 2026-11-27 — M11 quater · Lot I : essai sur tablette abandonné
+
+- Choix de l'utilisateur : la tablette est peu utilisée, l'essai sur une vraie tablette (lot I) n'est plus à faire. Le code du lot I (deux doigts, pincement, boutons agrandis) reste en place. Roadmap et tableau d'état mis à jour. Aucun code modifié.
+- Restent ouverts dans les jalons précédents : gate G3, gate G4, M11 quater lot H (test avec une vraie personne), choix des raccourcis.
+
+### 2026-11-27 — M23 terminé : gate G6 validé par l'utilisateur ; contrôle SQL dans `check:all`
+
+- L'utilisateur a validé M23 (« validé ») et demandé d'ajouter PGlite au projet avant la clôture.
+- **`@electric-sql/pglite` 0.5.15** (version exacte, sortie le 2026-11-03, licence Apache-2.0 ; Postgres en WASM sous licence PostgreSQL) ajouté en **dépendance de développement** ; inscrit dans `docs/02-ARCHITECTURE.md` (dépendances autorisées) et `THIRD_PARTY_NOTICES.md`. La version 0.3.4 essayée au début plantait dès qu'une fonction SQL levait une erreur (Node 26) : écartée.
+- **`npm run check:sql`** (`scripts/check-sql.mjs`) : exécute `supabase/schema.sql` puis `supabase/m23-pricing.sql` (deux fois) dans PGlite, en imitant Supabase (rôles, `auth`, `storage`, droits par défaut), puis vérifie les règles d'accès avec trois comptes. **55 contrôles sur 55.** Ajouté à `npm run check:all` (avant la détection des doublons).
+- **Correction** : les rapports annonçaient « 60 contrôles » (et 42, 48 aux étapes intermédiaires) ; le script en compte réellement **55** (comptes intermédiaires mal additionnés). `M23-report.md` et la liste de non-régression sont corrigés.
+
+### 2026-11-27 — M23 · 23.8 Contrôles et gate G6 : fait (essai de l'utilisateur à faire)
+
+- **Test du gate** (`src/features/pricing/gateG6.test.ts`), plan passé par la scène Pascal : (1) 13,11 m² × 45 000,0 Ar/m² → 590 000 Ar HT ; (2) même révision + même bordereau → même devis figé et même empreinte ; (3) un poste sans prix → « définitif » refusé (brouillon permis) ; (4) totaux identiques dans le calcul, les cellules XLSX et le texte du PDF, source et unité sur chaque ligne. **4 critères sur 4.**
+- **Rapport** `docs/phases/M23-report.md` (critères, livraison, base, essai pas à pas, limites) ; section M23 de `docs/regression-checklist.md`.
+- **`npm run check:all` réussi** (546 s) : build, lint, 3 536 tests Fabrics (référence comprise), tests de Pascal identiques à leur référence, Biome, doublons. Un premier passage avait signalé 2 échecs dans `@pascal-app/core` (tests qui parcourent les dossiers sources) alors que M23 ne touche pas à Pascal : relancé seul, le paquet est identique à la référence, et le second passage complet réussit. Échecs liés à la charge de la machine, à surveiller.
+
+### 2026-11-27 — M23 · 23.7 Exports XLSX et PDF du DQE : fait
+
+- **Réutilisation** des exportateurs des métrés (`buildMetresXlsx`, `buildMetresPdf`, cadre et cartouche) : pas de second exportateur. Tableaux du DQE (`src/features/pricing/estimateTables.ts`) : synthèse par lot, totaux (HT, TVA, TTC), détail (lot, code, désignation, unité, quantité, PU de vente, montant), décomposition (débours sec, frais et marge, K1), hypothèses (projet, espace, **date des prix**, versions de la bibliothèque et du devis, date de l'export, devise, K1, TVA, prix bruts, HT, arrondis, règles de métré, lignes provisoires, postes sans prix, revue par un professionnel). Montants repris tels quels du calcul : **mêmes totaux qu'à l'écran**.
+- **XLSX** : formats en Ariary (`# ##0` et `# ##0,0`) ajoutés **seulement** aux classeurs qui contiennent des montants : le classeur des métrés reste identique octet pour octet (référence inchangée). Totaux en formule SOMME, valeur gardée = total exact.
+- **PDF (correctif de la mise en page commune)** : la ligne de total, en gras, est mesurée en gras ; quand un tableau est trop large, c'est la colonne de texte la plus large qui cède d'abord la place, et **les colonnes de nombres ne sont plus réduites**. Avant, un total pouvait être tronqué (« 9 811 1… »). Profite aussi aux PDF des métrés trop larges.
+- **Boutons** « Excel (.xlsx) » et « PDF » dans le panneau DQE, **réservés aux admins de l'espace** (D23-8).
+- Vérifié dans Chromium sur la maison d'exemple : XLSX relu par un lecteur indépendant (openpyxl) et PDF relu : 9 811 100 / 1 962 300 / 11 773 400 Ar partout, comme à l'écran ; date des prix 01/10/2026 dans l'en-tête et le cartouche. Test automatique : le total HT figure en entier quatre fois dans le PDF.
+- Build, lint, 3 532 tests OK ; doublons 0,85 %.
+
+### 2026-11-27 — M19 · Lot A : suivi mis à jour
+- L'utilisateur confirme que les effets visuels de Pascal fonctionnent dans Fabrics (qualité, occlusion ambiante, bloom, contours encrés, heure et lumière…). Les 5 cases du lot A de M19 (roadmap) et les 12 cases « Fabrics = Pascal » de `docs/regression-checklist.md` sont cochées. Aucun code modifié.
+- Restent ouverts dans les jalons précédents : gate G3 (mesure à la règle, revue d'un professionnel), gate G4 (revue d'un métreur), M11 quater lot H (test avec une vraie personne) et lot I (essai sur tablette) ; choix des raccourcis fait le même jour (D82).
+
+### 2026-11-27 — M23 · 23.6 Panneau DQE : fait
+
+- **Onglet « DQE »** dans la barre latérale de l'éditeur (à côté de « Métrés »), recalculé à chaque modification du plan : espace et version de la bibliothèque ; réglage des parts de K1 pour ce projet (valeurs du classeur signalées « exemple » tant qu'elles ne sont pas réglées) ; points à vérifier (éléments sans poste, avec un bouton qui les sélectionne dans le plan ; postes sans prix ; lignes provisoires ; remarques sur les règles) ; lignes par lot (poste, quantité dans l'unité du poste D23-17, prix de vente, montant) ; **origine** de chaque ligne (quantité du métré, règle, perte, bouton « Sélectionner ») ; **correction à la main** « Retirer de ce poste », listée et annulable ; totaux HT, TVA, TTC et décomposition ; **versions** (figer en brouillon ou en définitif, définitif bloqué s'il manque un prix, « à jour » ou « a changé » selon l'empreinte, comparaison avec l'état actuel).
+- Membre de l'espace : lecture seule. Personne hors de l'espace : postes et quantités de la dernière version figée, sans prix (D23-8).
+- Vérifié dans Chromium (mode local) sur la maison d'exemple R+1, avec la bibliothèque importée et une règle « murs → CAT-05-001 » : 243,68 m² × 40 262,0 Ar = 9 811 100 Ar HT (contrôlé à la main), TVA 1 962 300 Ar, TTC 11 773 400 Ar, débours 8 899 000 Ar, 37 éléments sans poste signalés ; version 1 figée, « À jour », comparaison sans différence. Les 5 messages React « unmount a root » de la console existaient déjà sans le DQE (éditeur de Pascal).
+- Build, lint, 3 528 tests OK ; doublons 0,86 %.
+
+### 2026-11-27 — M23 · 23.5 Versions du devis : fait (écran en 23.6)
+
+- **Devis d'un projet** (table `estimates`, propriété de l'espace, D23-9) : parts de K1 réglées dans ce devis (D23-13) et corrections à la main. Seul un admin de l'espace **qui a accès au projet** peut le créer ou le modifier.
+- **Versions figées** (`estimate_versions`, `src/features/pricing/estimateVersions.ts`) : copie de chaque ligne (quantité, prix brut, prix de vente, montant, sources) et des totaux ; **jamais modifiées ni supprimées** ; numérotées 1, 2, 3… ; empreinte de ce qui a produit le DQE (quantités du métré, prix, règles, corrections, réglages) : même révision + même bordereau = même empreinte. **« Définitif » refusé s'il reste un poste sans prix**, dans le code et par la base (gate G6).
+- **Comparaison de deux versions** : poste ajouté, retiré, quantité ou prix changé, écart de montant, écart des totaux.
+- **Personne hors de l'espace** (D23-8) : fonction `project_estimate_outline` qui ne renvoie que postes, désignations et quantités, aucun prix.
+- Banc d'essai PGlite chargé désormais avec le **schéma complet** de l'application (projets, membres) : 60 contrôles sur 60.
+- Build, lint, 3 528 tests OK ; doublons 0,87 %.
+
+### 2026-11-27 — M23 · 23.4 Calcul des montants : fait
+
+- **Décision de l'utilisateur D23-19** : K1 appliqué **dans chaque prix** (comme le DEVIS_AUTOMATIQUE du classeur) ; sous le total, une décomposition débours sec / frais, bénéfice et aléas. Ordre des arrondis écrit dans `docs/phases/M23-decisions.md`.
+- **Calcul exact** (`src/features/pricing/estimate.ts`) : quantité d'un poste = somme des quantités de métré (perte comprise) convertie dans l'unité du poste, arrondie (2 décimales en m², ml, m ; 3 en m³ ; entier en U, FFT…) ; prix de vente = prix brut × (1 + A1)(1 + A2)(1 + A3) au dixième ; montant = quantité × prix de vente à la centaine d'Ar supérieure ; TVA à la centaine supérieure ; lots par catégorie de poste ; lignes sans prix et lignes provisoires comptées. Tout en `bigint`, aucun flottant.
+- **Gate G6, exemple** : 13,11 m² × 45 000,0 Ar/m² = 589 950 Ar → **590 000 Ar HT**, TVA 118 000 Ar, TTC 708 000 Ar (test). Avec les valeurs du classeur, K1 = 1,1025 et 45 000,0 → 49 612,5 Ar.
+- **Chaîne complète** (`projectEstimate.ts`) : métré de M21 → règles → montants. Testée sur un plan qui passe par la scène Pascal : mur de 5 000 × 3 000 mm avec une fenêtre de 1 000 × 1 200 mm → 13,80 m² → 621 000 Ar.
+- Build, lint, 3 523 tests OK ; doublons 0,87 %. Pas d'écran dans ce sous-lot (le panneau DQE est 23.6).
+
+### 2026-11-27 — M23 · 23.3 Règles élément → postes : fait
+
+- **Règle de l'espace** (`src/features/pricing/rules.ts`, D23-15) : une quantité de métré de M21 (famille « métré », jamais recalculée), un filtre sur l'élément (matériau du mur, matériau et épaisseur de la couche, épaisseur du mur, type d'ouverture), un poste et une perte. Plusieurs postes par élément (maçonnerie, enduit, peinture) ; **une même quantité n'entre jamais deux fois dans un même poste** (doublon écarté et signalé). Unité du poste contrôlée (m² pour une surface, m³ pour un volume, ml ou m pour une longueur, U / FFT / Lot / Ferme / Paire pour un nombre).
+- **Corrections à la main** dans un projet (`QuantityOverride`) : poste remplacé, quantité retirée, ligne ajoutée, chacune tracée ; logique prête et testée, écran avec le panneau DQE (23.6). **Couverture** : éléments avec des quantités mais sans aucun poste.
+- **Base** : table `pricing_rules` (lecture par les membres, écriture par les admins, poste retiré → règle gardée sans poste). Banc d'essai PGlite : 48 contrôles sur 48.
+- **Écran** : onglet « Règles » de la bibliothèque (liste, ajout, modification, activation, suppression ; choix du poste avec recherche). Vérifié dans Chromium sur la bibliothèque importée : poste en FFT refusé pour une surface, règle « Maçonnerie en brique, ≥ 200 mm → CAT-05-001 (m²), perte 5 % » enregistrée, désactivation gardée après rechargement.
+- Build, lint, 3 512 tests OK ; doublons 0,88 %.
+
+### 2026-11-27 — M23 · 23.2 Import des prix : fait
+
+- **Lecteur XLSX maison** (`xlsxRead.ts`, avec `fflate` déjà installé, aucune nouvelle dépendance) : nombres gardés en texte exact, valeurs calculées d'Excel, limites de taille, aucun contenu exécuté.
+- **Import du classeur « Expert BTP »** (`importWorkbook.ts`), colonnes trouvées par leur en-tête : MTX (TTC livré → HT), MTL et MO (en HT, y compris le second tableau de chaque feuille), BIBLIOTHEQUE_TRAVAUX + SDP (prix brut = débours sec, sous-détail gardé). **Import CSV** (`importCsv.ts`) en plus.
+- **Décisions de l'utilisateur prises en cours de route (2026-11-26)** : D23-16 les 53 matériaux dont le classeur donne un HT égal au TTC (bois, sable, gravillons…) sont marqués « sans TVA » (HT = TTC) ; D23-17 dans le DQE, la quantité s'écrit dans l'unité du poste (ml, m²…), seule exception à la règle des mm (CLAUDE.md et 02-ARCHITECTURE mis à jour). Choix de Claude D23-18 : matériel sans location par jour → prix HT de la feuille avec son unité.
+- **Rapport de lecture** (`importReport.ts`) : chaque correction et chaque manque, regroupés avec exemples (bloquant / à vérifier / information). **Plan d'import** (`importPlan.ts`) : ajouts, mises à jour (même ligne, historique gardé), retraits par source, lignes à la main jamais touchées. **Application d'un bloc** dans la base (`apply_price_import`, refus si la version a changé) et journal des imports.
+- **Classeur réel de l'utilisateur** (fichier local, jamais versionné) : 903 matériaux, 86 lignes de matériel, 20 de main-d'œuvre, 320 postes tous chiffrés avec sous-détail, date des prix 01/10/2026 ; seuls 4 matériaux à 0 Ar restent « sans prix ». Essai local `importWorkbook.local.test.ts`, sauté ailleurs.
+- **Écran** : bouton « Importer » (admins), aperçu avant application, journal des imports dans Réglages. Vérifié dans Chromium avec le vrai classeur : lecture 0,4 s, 1 329 lignes ajoutées, version 2, sable « sans TVA » à 70 000,0 Ar, réimport identique → « Rien à changer », aucune erreur.
+- **Script SQL** (`supabase/m23-pricing.sql`) exécuté dans PGlite : 42 contrôles sur 42 (accès, import atomique, version dépassée refusée, lignes à la main gardées, journal).
+- Build, lint, 3 505 tests OK ; doublons 0,87 %.
+
+### 2026-11-26 — M23 · 23.1 Espaces et bibliothèque de prix : fait
+
+- Feu vert de l'utilisateur pour le plan du jalon (« prix brut » = débours sec HT, confirmé implicitement par le feu vert).
+- **Montants exacts** (`src/features/pricing/money.ts`) : prix en dixièmes d'Ariary (`bigint`) ; lecture d'un nombre de tableur sans calcul flottant ; prix saisi refusé au-delà d'une décimale ; HT = TTC ÷ (1 + TVA) au dixième le plus proche ; arrondi d'un montant à la centaine d'Ar supérieure (153 555 → 153 600 ; 589 950 → 590 000).
+- **Modèle et contrôles** (`model.ts`, `validate.ts`, `units.ts`) : matériaux, matériel, main-d'œuvre, postes avec sous-détail ; désignation et unité obligatoires ; « sans prix » signalé ; unités normalisées (« m2 » → « m² »).
+- **Base** (`supabase/m23-pricing.sql`, à lancer par l'utilisateur) : espaces, membres (admin / membre, départ sans effacement), invitations par lien, bibliothèque, lignes, postes, historique par ligne écrit par la base. Le taux de TVA ne change que par une fonction qui recalcule aussi les HT tirés d'un TTC. **Script exécuté dans un vrai Postgres (PGlite, banc d'essai hors dépôt) : 28 contrôles d'accès sur 28 conformes**, script relançable.
+- **Dépôts** : Supabase (connecté) et local (sans compte, un seul espace, IndexedDB).
+- **Page « Bibliothèque de prix »** (`/prix`, icône pièces sur l'accueil) : onglets Matériaux, Matériel, Main-d'œuvre, Postes de travaux (sous-détail dépliable), Membres (liens d'invitation, rôles, départ), Réglages (nom, TVA, date des prix) ; historique de chaque ligne ; lecture seule pour un membre. Page `/espace/<jeton>` pour rejoindre un espace.
+- Vérifié dans Chromium (mode local) : TTC 42 000 → HT 35 000,0 ; « 42 000,55 » refusé ; TVA 10 % → 38 181,8 et ligne d'historique ; poste saisi à la main ; données gardées après rechargement ; aucune erreur dans la console.
+- Build, lint, 3 483 tests OK ; doublons : aucun dans le nouveau code (factorisé), total 0,95 %.
+
+### 2026-11-26 — M23 · 23.0 Décisions : fait
+
+- L'utilisateur a demandé de commencer M23. Quatre réponses ferment 23.0 (`docs/phases/M23-decisions.md`, D23-11 à D23-15) : postes du classeur avec leur sous-détail ; **prix d'un poste = prix brut (débours sec HT)**, modifié par un admin ou par réimport, jamais recalculé tout seul ; **K1 réglé dans chaque devis** (les valeurs du classeur ne sont qu'un exemple) ; matériel et main-d'œuvre en HT ; lien élément → postes par des règles de l'espace, avec correction à la main.
+- Vérifié dans le classeur : le « prix de référence » d'un poste contient déjà le coefficient K = 1,1 de son sous-détail (SDP-001 : 7 844 766,67 × 1,1 → 8 629 300 Ar) ; il n'est donc pas utilisé.
+- Exemple du gate G6 passé en Ariary dans la roadmap : 13,11 m² × 45 000,0 Ar/m² = 589 950 Ar → 590 000 Ar HT.
+- Plan complet du jalon (23.1 à 23.8) écrit dans `docs/phases/M23-plan.md`, en attente du feu vert. Aucun code.
+
+### 2026-11-24 — M22 : validé par l'utilisateur, gate G5 validé
+
+- L'utilisateur a fait l'essai de fin de jalon (export IFC de la grande maison, import IFC avec bilan, HOUSE-01 dans 2 visionneuses) : « tout est validé ». Gate G5 validé. Restent ouverts : G4 (revue d'un métreur), G3 (revue d'un professionnel) ; relecture des codes Uniclass par un praticien BIM et essai Revit notés dans les Idées.
+
+### 2026-11-24 — M22 · 22.5 : contrôles et gate G5
+
+- `tools/ifc/fabrics-g5.ids` (IDS 1.0 : niveaux, murs avec matériau, quantités, Uniclass, `Fabrics.ElementId`, dalles, portes, fenêtres, pièces) ; `tools/ifc/check_g5.py` (schéma, IDS par ifctester, quantités écrites ↔ géométrie relue, niveaux, matériaux, classification) ; `npm run check:ifc` (`scripts/ifc-g5.mjs`, fichiers et rapport dans `tmp/ifc-g5/`). `ifctester==0.9.0` ajouté à `tools/ifc/requirements.txt` (module IDS d'IfcOpenShell, LGPL, environnement Python local seulement).
+- Résultat : HOUSE-01, HOUSE-02, plan d'exemple, grande maison : schéma IFC4 0 erreur, IDS 6/6, niveaux identiques, tous les murs avec matériau, tous les objets classés ; quantités ↔ géométrie dans 0,1 % (au plus 0,020 %), sauf 6 murs « provisoires » de la grande maison (raccords de 3 murs, M21).
+- `reimport.test.ts` : export puis réimport (web-ifc) des quatre plans : mêmes niveaux ; murs, ouvertures, pièces (surface et périmètre) identiques ; dalles à moins de 0,1 %.
+- Corrigé grâce au réimport : la dalle de niveau ajoutée à l'export faisait arrêter les murs du dessous sous elle (HOUSE-02 : 2,80 m au lieu de 3,00 m). Elle est maintenant découpée autour des murs du dessous et percée des trémies (`scene/levelSlabNode.ts`, règle des fixtures), avec 0,2 mm de marge (arrondi des découpes de Pascal) et `boundary: 'auto'` (contour non recalé par Pascal) ; quantité de M21 répartie au prorata des morceaux.
+- Corrigé : les trémies dessinées dans Pascal (`floor-opening`) sont déduites des dalles de leur niveau dans les métrés (`scene/slabMeasures.ts`, test).
+- Rapport : `docs/phases/M22-report.md` ; liste de non-régression (M22) ; `docs/05-INSTALLATION.md`.
+- Baseline : `export.ifc` régénérés (commit séparé).
+
+### 2026-11-24 — M22 · 22.4 : import IFC contrôlé
+
+- Accueil : bouton « Importer un IFC ». Le fichier est lu par la conversion de Pascal (web-ifc, fichiers `.wasm` servis par Vite) et devient un **nouveau projet Plan** (D22-6) ; aucun projet existant n'est modifié.
+- Bilan (`src/features/ifc/importReport.ts`) : le fichier est relu (texte STEP) et chaque objet est retrouvé dans la scène par son GlobalId : repris comme élément de plan, repris avec sa seule forme 3D (ni modifiable comme élément, ni dans les métrés), percement repris avec sa porte ou fenêtre, ou **non importé** (classe, nom, GlobalId). S'y ajoutent les éléments créés par la conversion (trémies…) et ce que la conversion a dû remplacer (unité, origine, altitudes illisibles). Affiché après l'import, téléchargeable en texte.
+- `scene/foreignScene.ts` : le terrain et le bâtiment de la scène importée prennent les identifiants de Fabrics et les réglages d'un plan neuf ; rien d'autre ne change (identifiants et GlobalId d'origine gardés). `fromFabrics.ts` : `documentSettingsOf` (même calcul qu'avant, partagé).
+- Tests (`importIfc.test.ts`, conversion réelle par web-ifc) : aller-retour HOUSE-01, HOUSE-02, grande maison sans aucune perte (mêmes GlobalId) ; IFC d'essai de Pascal (poutres en forme seule, assemblage non importé signalé ; percement compté avec sa porte ; objet générique en forme seule) ; un objet inconnu glissé dans un fichier est listé avec sa classe, son nom et son GlobalId.
+- `architecture.test.ts` : l'ancien `features/export/ifc` est un module retiré (interdit à l'import).
+- Vérifié : build (fichiers `web-ifc*.wasm` dans `dist/assets`), lint, tests ; le test de durée « 600 murs » a échoué une fois machine chargée, réussi seul (problème connu).
+
+### 2026-11-24 — M22 · 22.3 : GlobalId stables
+
+- Le GlobalId d'un objet IFC vient de l'identifiant de son nœud (enregistré avec le projet), ou du GlobalId d'origine d'un élément importé (`metadata.globalId`). Ceux des propriétés, quantités et relations viennent du même nœud.
+- `src/features/ifc/globalIds.ts` : table élément Fabrics ↔ nœud ↔ classe ↔ GlobalId (un mur à plusieurs côtés : une ligne par côté).
+- `globalIds.test.ts` (HOUSE-01, HOUSE-02, grande maison) : deux exports à des dates différentes donnent les mêmes GlobalId partout, tous distincts ; idem après enregistrement et rechargement ; déplacer un mur ne change aucun GlobalId ; un élément importé garde le sien.
+- Incident Git : le commit `2554589` d'une autre session (M23) a emporté la suppression de l'ancien export IFC que j'avais préparée ; la branche ne compilait pas entre ce commit et `7648479`. Désormais, préparation et commit en une seule commande.
+
+### 2026-11-24 — M22 · 22.2 : export IFC4 par Pascal
+
+- Le bouton « Exporter » → IFC (nom affiché « IFC (BIM) ») et le bouton IFC des réglages de Pascal écrivent le même fichier : l'exportateur IFC4 de Pascal, avec les ajouts de Fabrics (`src/features/ifc/exportIfc.ts`, branchés par `src/pascal/ifcExportHost.ts` via le nouveau crochet `setIfcExportHost` de l'éditeur de Pascal) :
+  - pièces au contour tracé (D22-5) : surface de l'`IfcSpace` = surface des métrés ;
+  - dalle de chaque niveau sans dalle dessinée, en `IfcSlab` (surface et volume de M21) ;
+  - quantités de M21 dans `Qto_WallBaseQuantities`, `Qto_DoorBaseQuantities`, `Qto_WindowBaseQuantities`, `Qto_SpaceBaseQuantities`, `Qto_SlabBaseQuantities` (m, m², m³) ; un mur à plusieurs côtés porte ses quantités côté par côté (`segmentQuantities.ts`, somme = mur entier, testé) ;
+  - propriété `Fabrics` (ElementId, QuantityRules `geo-2026.1`, QuantityStatus) ; codes Uniclass 2015 ; annotations exclues.
+- Après l'export, la fenêtre affiche les remarques (objets sans forme 3D laissés de côté, éléments aux quantités provisoires) au lieu de se fermer en silence.
+- Sans vue 3D montée, l'export part de la scène seule : toitures, escaliers et mobilier sont alors signalés « sans forme 3D ».
+- Ancien export IFC2x3 (`src/features/export/ifc.ts` et son test) supprimé (D22-4). **R14 fermé** : `tools/ifc/validate.py` → 0 erreur sur le plan d'exemple et la grande maison.
+- `wallContacts.ts` : un raccord en T dit à quel bout du mur il se trouve (`overlapAtEnd`), pour les quantités côté par côté.
+- `tmp/` exclu de Vitest (brouillons hors de Git ; `tmp/m20-dev/ifc.test.ts` importait l'ancien export).
+- Pascal (`FABRICS_CHANGES.md`) : crochet `setIfcExportHost` dans `editor/src/lib/ifc-export.ts`.
+- Baseline : fichiers `export.ifc` régénérés (commit séparé).
+
+### 2026-11-24 — M22 · 22.1 : classes IFC et correspondances
+
+- `src/features/ifc/classes.ts` : table nœud Pascal → classe IFC4, code Uniclass 2015 (table EF), jeu de quantités et catégorie Revit attendue ; annotations non exportées (cotes, coupes, trames, séparations). `classes.test.ts` : l'exportateur de Pascal écrit bien ces classes sur HOUSE-01, HOUSE-02, le plan d'exemple et la grande maison, avec un GlobalId valide par produit.
+- Pascal (`FABRICS_CHANGES.md`, M22) : l'exportateur IFC reçoit des ajouts de l'hôte (propriétés, quantités, classification) et rend, par nœud, la classe et le GlobalId écrits. Test `tests/export-extensions.test.ts` ; les 23 échecs de `ifc-converter` lancés sans les IFC d'exemple sont ceux de la référence.
+- `@pascal-app/ifc-converter/export` utilisable depuis Fabrics (alias Vite et chemin TypeScript vers la version compilée, comme `core`).
+- Constat : toitures, escaliers, mobilier et plateformes ne sont exportés qu'avec la forme 3D de la vue ; les dalles de niveau de Fabrics n'existent pas dans la scène (ajoutées à l'export en 22.2).
+- Incident : `npx biome` a téléchargé et lancé un paquet npm sans rapport (`biome@0.3.3`) au lieu du Biome de Pascal ; aucun fichier du projet modifié (`git status` vérifié). Biome de Pascal : `packages/pascal/node_modules/.bin/biome`.
+- Vérifié : build, lint, 3435 tests Fabrics.
+
+### 2026-11-24 — M22 · 22.0 : décisions IFC
+
+- Essai de M21 dans le navigateur : OK (utilisateur, 2026-11-24). Gate G4 encore ouvert : revue d'un métreur.
+- Feu vert pour M22. Décisions D22-1 à D22-8 choisies par l'utilisateur, option recommandée partout (`docs/phases/M22-decisions.md`) : IFC4 ; Uniclass 2015 ; deux visionneuses gratuites (pas d'essai Revit) ; ancien export IFC2x3 remplacé par celui de Pascal ; pièces au contour Fabrics ; import en nouveau projet Plan ; quantités de M21 dans l'IFC ; petit IDS au gate G5.
+
+### 2026-11-24 — M21 : contradiction « ouverture qui dépasse » tranchée (option A)
+
+L'utilisateur garde le fonctionnement livré : une ouverture qui dépasse en hauteur ne déduit que sa
+partie dans le mur ; une ouverture qui dépasse en longueur est rejetée (décision 1 d'EDGE-01
+inchangée). Le texte du critère G4 est précisé dans `docs/03-ROADMAP.md` ; rapport et commentaire
+du test du gate mis à jour. Aucun calcul changé.
+
+### 2026-11-24 — M21 · 21.8 : vérification et gate G4
+- `quantities/gateG4.test.ts` : les critères du gate G4 réunis (mur témoin, union, ouverture qui dépasse en hauteur et en longueur, tolérances sur HOUSE-01 et HOUSE-02, sources et règle sur chaque ligne exportée). Cas `missing-material` d'EDGE-01 : test « à faire » devenu vrai test (reste `ifc-nested-placements`, M22).
+- Rapport : `docs/phases/M21-report.md` ; liste de non-régression M21 ; registre des capacités (traçabilité : EXISTANT).
+- **Contradiction signalée** (rapport) : critère G4 « ouverture qui dépasse : partie contenue déduite » contre décision 1 d'EDGE-01 « rejet ». Appliqué : rejet en longueur (EDGE-01), partie contenue en hauteur. Choix à confirmer par l'utilisateur.
+- `npm run check:all` : build, lint, 3426 tests Fabrics OK ; tests Pascal arrêtés par 3 échecs de `@pascal-app/core` dus à la charge (relancé seul : identique à la référence) ; lint Pascal et doublons OK (40 clones, inchangé). `npm run check:ifc-quantities` OK.
+- Reste pour fermer le gate G4 : essai de l'utilisateur dans le navigateur, choix sur la contradiction, revue d'un métreur (seuils, tolérances, règles).
+
+### 2026-11-24 — M21 · 21.7 : contrôles qualité
+- `measurements/qualityChecks.ts`, ajouté au système d'avertissements existant (`warnings.ts`, un seul système) :
+  - **géométrie incohérente** : ouverture plus haute que son mur, ouverture sans largeur ou sans hauteur, contour de pièce qui se croise, toiture impossible à calculer (s'ajoutent aux contrôles existants : mur de hauteur nulle, sans épaisseur, réduit à un point, ouverture hors du mur, chevauchements, murs disjoints ou superposés) ;
+  - **propriétés manquantes** : mur sans matériau ni composition (cas « missing-material » d'EDGE-01), pièce sans nom ;
+  - **unités incompatibles** : épaisseur, hauteur, largeur ou hauteur d'étage hors des valeurs plausibles en mm (ex. épaisseur 0,2 ou 15) : saisie probable en m ou en cm.
+- Panneau Métrés : liste « Contrôles qualité » dans le bloc Quantitatif (cliquer un point sélectionne l'élément) ; aussi dans la fenêtre Exporter, comme les autres avertissements. Rien n'est corrigé ni bloqué.
+- Tests : `qualityChecks.test.ts`. Les tests « aucun avertissement » des fixtures et des plans d'exemple ignorent maintenant « mur sans matériau » : ces plans ont des murs sans matériau (HOUSE-01, T1, T2 ; 5 cloisons de la grande maison), signalés à juste titre (voir Idées).
+- Build, lint, tests OK ; baseline inchangée.
+
+### 2026-11-24 — M21 · 21.6 : comparaison avec IfcOpenShell
+- `npm run check:ifc-quantities` (`scripts/ifc-quantities.mjs`) : quatre jeux d'échange (HOUSE-01, HOUSE-02, plan d'exemple, grande maison) passés par la scène Pascal, exportés en IFC4 par l'exportateur de Pascal (chargé depuis ses sources, dans un test : `quantities/ifcExchange.test.ts`), puis relus par IfcOpenShell (`tools/ifc/compare_quantities.py`). Rapport : `tmp/ifc-exchange/report.md`. Compte rendu : `docs/phases/M21-ifc-comparison.md`.
+- Résultats : volumes nets des murs et surfaces des portes et fenêtres **identiques** (0,000 %) sur HOUSE-01, HOUSE-02 et le plan d'exemple ; 18 murs sur 21 identiques sur la grande maison. Les 3 autres s'écartent de 0,18 à 0,60 % : la règle à l'axe compte deux fois une pointe d'angle quand trois murs se rejoignent au même point. Ces volumes et faces sont maintenant **provisoires** (`multiWallJunction`, `status.ts`), donc le quantitatif de la grande maison est déclaré incomplet.
+- Pièces : l'IfcSpace de Pascal reprend la zone recalculée sur l'axe des murs (5 à 20 % plus grande que la surface au tracé de Fabrics) : différence de convention, listée pour information ; à traiter en M22 (Idées).
+- `fixtureDocuments.ts` : plans HOUSE-01 / HOUSE-02 partagés entre les tests (sortis de `fixtures.test.ts`).
+- **Écart voulu de la baseline** : quantitatif Exécution de la grande maison (statuts provisoires, synthèse « incomplet »). Référence mise à jour dans un commit séparé.
+- Build, lint, tests OK ; `npm run check:ifc-quantities` OK.
+
+### 2026-11-24 — M21 · 21.5 : recalcul ciblé
+- `quantities/incremental.ts` : après une modification, seules les quantités des éléments touchés sont recalculées, les autres sont reprises telles quelles (même objet). Éléments touchés : ajoutés, supprimés ou changés (empreinte de leurs données et de leur nom affiché), puis leurs dépendants (un mur → ses ouvertures, les murs qui le touchent, les pièces de son niveau ; une ouverture → son mur et les pièces du niveau ; escalier, toiture, plateforme → les pièces). Les métrés ne sont refaits que pour les niveaux concernés (`computeBuildingMeasurements` accepte les niveaux à reprendre). Niveaux ou seuils de métré changés : recalcul complet. Dalles et éléments non pris en charge : toujours recalculés.
+- Panneau Métrés : le bloc Quantitatif utilise ce recalcul ciblé (`createQuantityTracker`).
+- Tests (`incremental.test.ts`) : pour chaque modification (mur allongé, fenêtre ajoutée, mur supprimé, pièce renommée, suite de modifications), le recalcul ciblé donne **exactement** le même quantitatif qu'un recalcul complet ; les murs des autres niveaux ne sont pas recalculés.
+- **Défaut corrigé, trouvé par ces tests** : les plinthes d'une pièce déduisaient aussi les portes du niveau du dessus placées au même endroit en plan. Seules les portes du même niveau sont déduites maintenant. **Écart voulu de la baseline** : plinthes du quantitatif Exécution des deux plans d'exemple (ex. Séjour 16 800 → 18 600 mm). Référence mise à jour dans un commit séparé.
+- Build, lint, tests OK.
+
+### 2026-11-23 — M21 · 21.4 : statut des quantités
+- `quantities/status.ts` : chaque quantité a un statut et une raison : **données manquantes** (mur de hauteur nulle, ouverture hors de son mur — rejetée, EDGE-01 —, escalier sans niveau au-dessus, toiture impossible), **provisoire** (ouverture plus haute que le mur — seule la partie dans le mur est déduite —, mur qui porte une ouverture rejetée, escalier trop court, pan de toiture découpé ou recouvert, trémie qui déborde), **non pris en charge** (élément de la scène que le métré ne quantifie pas : une ligne « Élément non pris en charge » par élément, D21-5), **validé** sinon.
+- Synthèse : « Quantitatif complet » seulement si tout est validé, sinon « Quantitatif incomplet, à ne pas utiliser tel quel » avec le nombre de chaque statut. En tête du bloc Quantitatif du panneau (encadré vert ou orange) et du tableau exporté ; nouvelle colonne « Statut » ; pastille de couleur par ligne.
+- Escaliers sans niveau au-dessus : contremarches et girons à 0, statut « données manquantes » (au lieu d'être absents).
+- **Écart voulu de la baseline** : colonne « Statut » et synthèse du tableau « Quantitatif » des exports Exécution (plans d'exemple : quantitatif complet, 268 et 576 quantités). Référence mise à jour dans un commit séparé.
+- Tests : G4 complet, hauteur nulle, ouverture hors du mur, ouverture plus haute que le mur, élément non pris en charge, synthèse du tableau. Build, lint OK.
+
+### 2026-11-23 — M21 · 21.3 : traçabilité
+- `quantities/trace.ts` : chaque quantité porte sa trace (éléments sources sous leur nom affiché, dimensions utilisées, déductions — ouvertures déduites ou gardées sous le seuil, union quand elles se chevauchent, portes des plinthes, murs du dessous et trémies des dalles). Règle et version : déjà sur la quantité (21.2).
+- Tableau « Quantitatif » (`quantities/quantityTable.ts`) : une ligne par quantité de métré avec niveau, élément, quantité, valeur, unité, règle (et seuil), version, sources, dimensions, formule, déductions. Ajouté aux exports **Exécution** (CSV, Excel — nouvel onglet —, PDF). m³ au millième (D21-6) : nouveau format Excel `0.000`.
+- Panneau Métrés : bloc « Quantitatif » (`QuantitiesSection.tsx`) ; un clic sur une ligne ouvre son détail et sélectionne l'élément.
+- **Écart voulu de la baseline** : exports Exécution (nouvel onglet / tableau « Quantitatif ») et styles Excel de tous les classeurs (format `0.000` ajouté). Aucun chiffre existant ne change. Référence mise à jour dans un commit séparé.
+- Tests : trace du mur témoin G4, ouverture sous le seuil, union, tableau (valeurs arrondies), chaque quantité a une source. Build, lint OK.
+
+### 2026-11-23 — M21 · 21.2 : règles versionnées
+- `quantities/rules.ts` : jeu de règles « avant-métré à la française » version `fr-2026.1` (géométrie : `geo-2026.1`) ; chaque quantité porte sa règle (identifiant, version, seuil appliqué).
+- Seuils de déduction des vides par catégorie (maçonnerie, enduits, peinture), 0 m² par défaut (D21-2), enregistrés avec le plan (`plan.takeoff`, mm² ; m² dans la scène Pascal). Réglage dans le panneau Métrés, bloc « Règles de métré » (`TakeoffRulesSection.tsx`).
+- Nouvelles quantités de métré : enduits et peinture des faces des murs, tableaux des ouvertures (pourtour × épaisseur, D21-3), revêtement de sol, plafond, plinthes (portes de la pièce déduites).
+- Dalles : dalles dessinées dans Pascal (`scene/slabMeasures.ts`, réutilisé) et dalle de niveau quand le niveau n'en a pas (emprise du niveau − murs du dessous qui la traversent − trémies ; `quantities/levelSlabs.ts`, emprise par `levelFootprintAreas` de `scene/siteMeasures.ts`, calcul de Pascal).
+- `measurements.ts` : calcul des ouvertures isolé (`measureOpenings`, `deductedOpeningsArea`) pour servir aux métrés et au métré avec seuil, sans doublon ; chiffres inchangés.
+- Tests : seuils, union avec seuil, tableaux, plinthes, aller-retour des seuils par la scène ; HOUSE-01 dalle 80 m² / 16 m³ ; HOUSE-02 volumes nets des murs 48,838 m³, dalles 146,74 m² / 29,348 m³ (test « à faire » de M18 devenu vrai test). Build, lint, 3384 tests OK, baseline identique.
+
+### 2026-11-23 — M21 · 21.1 : deux familles de quantités
+- Nouveau dossier `src/features/measurements/quantities/` (dans le module des métrés, pas de doublon) : `types.ts` (`QuantityResult` : famille `geometric` ou `takeoff`, code, grandeur, valeur exacte en mm / mm² / mm³ / nombre, éléments sources, couche, niveau), `geometric.ts` (métrés actuels mis dans ce format, aucun nouveau calcul de forme), `takeoff.ts` (quantités de métré ; avec la convention par défaut D21-2 / D21-4, mêmes valeurs que la géométrie).
+- Nouvelle quantité : volume brut des murs (volume net + ouvertures × épaisseur).
+- Tests : `quantities/quantities.test.ts` (mur témoin G4 : 15,00 / 1,89 / 13,11 m², 2,622 m³ ; sommes des quantités = totaux des métrés du plan d'exemple et de la grande maison passés par la scène) ; `scene/migrate/fixtures.test.ts` : le test « à faire » des volumes de HOUSE-01 est devenu un vrai test (ENV brut 21,12 m³, net 19,394 m³ ; cloisons 5,13 m³). La dalle de HOUSE-01 reste « à faire » (21.2).
+- Rien ne change à l'écran ; baseline identique. `docs/capabilities.md` et `docs/02-ARCHITECTURE.md` à jour. `npm run check:all` réussi (3375 tests Fabrics, tests Pascal, lint, doublons).
+
+### 2026-11-23 — M21 · 21.0 : décisions de métré
+- Feu vert de l'utilisateur pour M21. Décisions proposées en options et **choisies par l'utilisateur** (option recommandée partout), dans `docs/phases/M21-decisions.md` :
+  usages français (D21-1) ; seuils de déduction des vides réglables par catégorie, 0 m² par défaut, à faire confirmer par un métreur (D21-2) ; tableaux des ouvertures en quantité séparée (D21-3) ; longueur des murs à l'axe, inchangée (D21-4) ; toute la scène, éléments natifs de Pascal compris (D21-5) ; tolérances ±1 mm et < 0,1 % provisoires (D21-6) ; comparaison avec un IFC4 de l'exportateur de Pascal, relu par IfcOpenShell (D21-7) ; traçabilité dans le panneau Métrés et les exports CSV / XLSX (D21-8).
+- Aucun code modifié.
+
+### 2026-11-23 — M20 : essai de fin de jalon
+- L'utilisateur a fait l'essai de fin de M20 dans le navigateur : **tout est correct**. Reste pour fermer le gate G3 : la confirmation de la mesure à la règle sur une feuille imprimée à 100 % et la revue d'un professionnel (`docs/phases/M20-review-checklist.md`).
+
+### 2026-11-23 — M20 : choix D20-16 à D20-19 validés
+- L'utilisateur valide les styles graphiques (D20-16), les sorties vectorielles (D20-17), les révisions (D20-18) et l'étude de `ifcopenshell.draw` (D20-19). Reste avant de fermer le gate G3 : l'essai dans le navigateur, l'impression à 100 % et la revue d'un professionnel.
+
+### 2026-11-23 — M20 · 20.9 : vérification et gate G3
+- Nouveau test : un mur de ROOMIT déplacé dans Pascal met à jour le plan du RDC, son plafond, la coupe, les façades nord et sud et les nomenclatures. Les feuilles du R+1 et de la toiture ne bougent pas.
+- **Liste de contrôle** pour la revue d'un architecte ou d'un ingénieur : `docs/phases/M20-review-checklist.md`. **Rapport** : `docs/phases/M20-report.md`.
+- `npm run check:all` : build, lint et tests de Fabrics réussis. Les tests de Pascal ont 3 échecs de plus que la référence Windows : ce sont des dépassements de délai sur ce poste, et ils réussissent avec un délai plus long (le code de Pascal n'a pas changé).
+- Reste à faire avant de fermer le gate G3 : l'essai dans le navigateur et l'impression à 100 % par l'utilisateur, la revue d'un professionnel, et la validation des choix D20-16 à D20-19 (faite le 2026-11-23).
+
+### 2026-11-22 — M20 · 20.8 : étude de `ifcopenshell.draw`
+- Essai d'IfcOpenShell pour dessiner les plans et façades à partir des fichiers IFC de ROOMIT (exports de Fabrics et de Pascal). L'échelle est juste, mais il n'y a ni cotes, ni repères, ni cartouche, ni hachures, et l'outil plante avec ses réglages par défaut (version 0.9.0.post1).
+- **Les feuilles restent dessinées par Fabrics.** L'outil est gardé pour contrôler un export IFC, hors de l'application : `tools/ifc/draw_plans.py` (un SVG par niveau et par façade).
+- Rapport : `docs/phases/M20-ifcopenshell-draw.md`. Choix proposé par Claude, à valider (D20-19).
+
+### 2026-11-22 — M20 · 20.7 : révisions du jeu de feuilles
+- Les feuilles du projet forment un **jeu numéroté** (01 Plan de niveau RDC, 02 Plan de niveau R+1, 03 Plan de toiture…). Le n° proposé dans la fenêtre d'export suit cet ordre ; un n° saisi à la main est gardé.
+- Émetteur, indice, statut et n° saisis sont **enregistrés avec le projet** : chaque version de l'historique garde les siens.
+- Dans l'**aperçu d'une version**, le bandeau indique l'indice et le statut du jeu, et quelles feuilles ont changé depuis la version précédente.
+- Choix proposés par Claude, à valider (D20-18). Test `features/sheets/sheetSet.test.ts`.
+
+### 2026-11-22 — M20 · 20.6 : PDF et SVG à l'échelle
+- Les PDF de feuilles **intègrent leur police** (Liberation Sans, licence libre OFL) : le texte s'affiche et s'imprime à l'identique sur tous les postes, et reste cherchable et copiable.
+- Nouveau bouton **« Exporter en SVG »** dans la fenêtre d'export : le dessin seul, à l'échelle choisie (1:50, 1:100, 1:200…), rangé en calques (Murs, Cotes, Mobilier…), pour le reprendre dans un logiciel de dessin.
+- Choix proposés par Claude, à valider (D20-17). Test `export/vectorOutput.test.ts`.
+
+### 2026-11-22 — M20 · 20.5 : styles graphiques
+- Les PDF impriment les traits avec des **épaisseurs qui dépendent de l'échelle** (série ISO 128) : murs coupés à 0,5 mm à 1:50, 0,35 mm à 1:100, 0,25 mm à 1:200 ; éléments vus, filets et hachures plus fins.
+- Chaque trait et chaque texte des plans a une **catégorie** (murs, poteaux, portes et fenêtres, escaliers, mobilier, pièces, cotes, repères, axes). Des cases **« Visibilité »** au-dessus des plans masquent une catégorie, ou les hachures, à l'écran et dans le PDF.
+- **Masque blanc** sous les noms et surfaces des pièces : le mobilier ne passe plus à travers le texte.
+- Choix proposés par Claude, à valider (D20-16). Test `building/views/graphicStyles.test.ts`.
+
+### 2026-11-22 — M20 · 20.4 : feuilles au gabarit de la référence
+- Tous les PDF de l'écran Vues prennent le **gabarit de Villa ROOMIT** (D20-3 : A) : colonne de droite avec le type de plan (« PLAN DE NIVEAU »), la rose des vents orientée selon le nord, les tableaux de la feuille (surfaces, légende) et, en bas, l'échelle graphique et le cartouche (projet, émetteur, titre, N° de plan / Indice, Date / Statut, Échelle / Format).
+- Formats A4, A3, A2 et **A1** ; **A2 paysage par défaut**. La fenêtre d'export demande l'émetteur, le n° de plan, l'indice et le statut (Esquisse, APS, APD, PC, DCE, EXE).
+- Les exports de l'éditeur gardent le cartouche en bande (M10).
+- Test `export/sheetTemplate.test.ts` : la feuille R+1 de ROOMIT est relue dans le PDF (tous les traits du plan à ≤ 0,1 mm à 1:50 ; textes du cartouche et de la colonne présents).
+
+### 2026-11-22 — M20 · 20.3 : nomenclatures et plan de plafond
+- Écran Vues, onglet **« Nomenclatures »** : menuiseries regroupées par type identique (genre et style, L x H, allège, quantité, repères `P01`…, niveaux) et pièces (niveau, surface, hauteur sous plafond, faux plafond), tirées des métrés. ROOMIT : 9 fenêtres 1500 x 1000 (allège 1100) sur une ligne, « RDC, R+1 » ; 23 pièces.
+- Onglet **« Plan de plafond … »** par niveau : murs, nom de la pièce, « HSP 2880 », « Faux plafond » s'il y en a un.
+- Le plan de toiture (dérivé) est fait depuis 20.1b.
+- Test `scene/roomitSchedules.test.ts` (dont : aucun conflit de texte sur ces feuilles).
+
+### 2026-11-22 — M20 · 20.2 : annotations (conflits, axes, légende)
+- **Détecteur de conflits d'annotations** (`dimensioning/conflicts.ts`) : deux textes qui se recouvrent à leur **taille imprimée** (le PDF imprime un texte à 7 pt au moins, 10 pt en gras : règle commune `export/printedText.ts`).
+- Sur ROOMIT, 4 conflits trouvés et corrigés :
+  - noms de pièces (« Bibliothèque », « Suite parentale ») sur un chiffre de cote : le nom, en gras, était imprimé 1,4 fois plus grand que ce que le placement prévoyait ; il est maintenant dessiné à cette taille (aussi à l'écran) et placé en conséquence ;
+  - deux chiffres de cotes l'un sur l'autre : le second prend un autre rang (sous la ligne ou un rang plus haut).
+- **Défaut du PDF corrigé** : les textes tournés (cotes verticales, texte de la flèche de pente) étaient décalés d'une demi-longueur par jsPDF. Les traits étaient justes, ce qui explique que les tests d'impression ne le voyaient pas.
+- **Axes** du quadrillage porteur dessinés sur les feuilles de l'écran Vues (trait mixte, bulles, repères).
+- **Légende des hachures** (« Brique »…) sous le tableau des surfaces du plan de niveau.
+- Tests : `conflicts.test.ts`, `roomitAnnotations.test.ts` (0 conflit sur les plans de ROOMIT à 1:50), `axes.test.ts`, `legend.test.ts`, `layout.test.ts` mis à jour (étiquette plus haute). Baseline : positions et tailles de textes des planches mises à jour (commit séparé), même nombre de textes et de traits.
+
+### 2026-11-22 — M20 · 20.1c : coupes et façades avec les toitures de Pascal
+- Les façades et coupes lisaient déjà la scène ; il manquait les toitures de Pascal de plusieurs pans (ou à pente sous 1°), que la toiture de Fabrics ne sait pas représenter.
+- `scene/view/nativeRoofs.ts` : un élément de toiture **dérivé** par pan (champ `nativeRoofs` de la vue, jamais enregistré ni compté dans les métrés). Le modèle du bâtiment les dessine (`computeRoof` accepte toute pente > 0 pour elles) ; les pièces dessous n'ont plus de toit plat automatique.
+- Coupe : une seule cote « Faîtage » quand des faîtages sont à moins de 300 mm (4 cotes superposées sur ROOMIT avant).
+- Tests `scene/roomitViews.test.ts` : façade sud et coupe A–A de ROOMIT avec la toiture ; **critère G3** : un étage de 2500 mm mesure 50,0 mm sur une façade imprimée à 1:50 (PDF relu). Références anti-régression inchangées.
+
+### 2026-11-22 — M20 · 20.1b tâches 7 et 8 : exactitude imprimée, 20.1b terminé
+- Test `src/features/export/printScaleR1.test.ts` : le PDF est relu (`export/printedPdf.ts`, aide commune avec le test du RDC). R+1 à 1:50 sur A2 (plan, cotes, tableau des surfaces) : **tous les traits** à leur place et à l'échelle (≤ 0,1 mm), 4304 mm = 86,08 mm. Toiture à 1:50 (15072 mm = 301,44 mm, 4504 mm = 90,08 mm), 1:100 sur A3 et 1:200 sur A4.
+- **20.1b terminé.** `npm run check:all` et l'essai complet dans le navigateur sont faits à la fin de M20 (demande de l'utilisateur).
+
+### 2026-11-22 — M20 · 20.1b tâche 6 : plan de toiture lié au modèle
+- Demande de l'utilisateur : **terminer tout M20**, commit à chaque fin de tâche, tests dans le navigateur à la fin de M20. Les choix rencontrés en route sont pris par Claude (option la plus sûre), notés « proposé par Claude, à valider » dans `docs/phases/M20-decisions.md`.
+- Test `src/features/scene/roofModelLink.test.ts` (ROOMIT, RDC + R+1) : pente des pans 1 → 2 % dans Pascal → flèches « Pente 2 % » ; débord 300 → 400 mm → cote d'ensemble 15072 → 15272 mm et surface en plan des métrés à jour ; le projet enregistré ne contient que la scène.
+- Aucun code à changer : le plan de toiture est recalculé depuis les pans à chaque affichage.
+
+### 2026-11-22 — M20 · 20.1b tâche 5 : surfaces de toiture sur demande, métrés sur la réunion des pans
+- Choix de l'utilisateur **D20-15 : A** : une toiture de plusieurs pans de Pascal est comptée sur la réunion de ses pans.
+- `src/features/scene/roofUnion.ts` (fonction pure, testée), branché dans `view/pascalQuantities.ts` :
+  - chaque morceau du toit appartient au premier pan qui le couvre ;
+  - surface réelle = surface en plan × facteur de pente du pan ;
+  - égouts : seulement les bouts sur le vrai bord du toit, comptés une fois.
+  - Exact pour plat, un pan, deux pans, croupe. Faîtage, arêtiers, ou forme à plusieurs pentes recouverte : remarque « Pans qui se recouvrent : faîtage et arêtiers à vérifier » dans les métrés.
+  - Une toiture d'un seul pan, ou des pans qui ne se recouvrent pas : métrés inchangés.
+- R+1 de ROOMIT : **161,12 m² en plan** (exactement l'aire du contour de la toiture), 161,13 m² réels, égouts 18065 mm. Avant : les 4 pans entiers, bandes de recouvrement comptées deux fois.
+- **Validé par l'utilisateur le 2026-11-22.**
+- Onglet « Plan de toiture » : case **« Afficher les surfaces de toiture »**, décochée par défaut (D20-10). Cochée : tableau « Toiture R+1 » à droite du plan (une ligne par pan, surface réelle) et « Total toiture » (surface réelle, surface en plan, égouts, périmètre du contour 56288 mm), lus dans les métrés.
+
+### 2026-11-22 — M20 · 20.1b tâche 4c : cotes du plan de toiture
+- Étape 4b validée par l'utilisateur.
+- `src/features/dimensioning/roofChains.ts` (fonction pure, testée) : de chaque côté du plan de toiture, une chaîne dont les graduations sont les extrémités des bords tournés vers ce côté (elle suit les redents), puis la cote d'ensemble plus loin. Mêmes écarts (800 / 600 mm) et même dessin que les cotes des plans de niveau (`annotationGraphics`).
+- R+1 de ROOMIT : **les 4 côtés redonnent exactement les cotes de la page 7** (au cm de la référence) : haut `4504 · 7777 · 2791` / `15072`, bas `5304 · 9768` / `15072`, gauche `1670 · 11402` / `13072`, droite `6688 · 5390 · 994` / `13072`.
+- **Validé par l'utilisateur le 2026-11-22.**
+- Pas encore : les cotes intérieures de la page 7 (`450 · 758`, `510 · 698 · 279`, `1021`, `669`, `519`, `99`), tracées à l'intérieur du contour ; ce qu'elles mesurent reste à lire sur la référence.
+
+### 2026-11-22 — M20 · 20.1b tâche 4b : dessin du plan de toiture
+- Choix de l'utilisateur **D20-14 : A** : l'escalier d'accès au toit est gardé sur le balcon, le canapé du balcon est retiré de ROOMIT-R1.
+- **Écran Vues : onglet « Plan de toiture R+1 »**, pour chaque niveau qui porte une toiture de Pascal ; PDF avec flèche du nord.
+- Lecture dans le modèle (`scene/view/roofPlanData.ts`) : contour de la toiture = réunion des pans, débords compris (fonction `union` de Pascal, aucune nouvelle dépendance) ; **une flèche par sens de pente**, au centre du plus grand pan de ce sens ; la pente en % vient du `pitch` des pans (jamais saisie).
+- Dessin (`building/views/roofPlan.ts`, fonctions pures) : contour en trait fort, bord de 100 mm en second trait (décalage à angles vifs), flèches « Pente 1 % » avec le texte le long de la flèche (lu de bas en haut pour une flèche verticale, comme une cote). Pas de pièce ni de surface.
+- **Escalier d'accès au toit** (`pascalRoofStairSymbols`) : escalier du niveau qui monte jusqu'en haut du niveau sans arriver sur un niveau au-dessus. L'escalier du RDC (qui monte au R+1) n'est donc jamais pris pour un accès au toit (défaut trouvé et corrigé pendant le test).
+- R+1 de ROOMIT, comparé à la page 7 : même contour à redents, double trait, deux flèches « Pente 1 % » (nord et ouest), escalier sur le balcon. Différences : l'escalier de Pascal a moins de marches dessinées que les 14 de la référence ; le texte de la flèche verticale est un peu décalé vers la pointe. Les cotes viennent à l'étape 4c.
+
+### 2026-11-22 — M20 · 20.1b tâche 4a : toiture et escalier d'accès dans le modèle ROOMIT
+- Choix de l'utilisateur **D20-13 : A** : la toiture à 1 % est une toiture **native de Pascal** (la toiture de Fabrics refuse une pente sous 1°).
+- Relevé de la page 7 : la toiture couvre le R+1 sans le balcon, avec un débord de 300 mm de tous les côtés (15072 × 13072 mm, cotes `1507` / `1307`). Elle a deux sens de pente (ouest et nord) et un escalier droit sur le balcon.
+- `fixturePlan.ts` : les exemples acceptent des toitures de Pascal (`roofs` : pans « un pan » sur des rectangles de murs, débord, pente en %, sens de la descente). ROOMIT-R1 a 4 pans à 1 % et l'escalier `ESC_TOIT` (2340 × 6389 mm, monte de 3000 mm).
+- Tests (`scene/roomitBuilding.test.ts`) : pente lue dans le modèle = 1 %, débord 300 mm, emprise −300 → 14772 × −300 → 12772 mm, escalier à sa place sur le plan du R+1.
+- **Incohérence de la référence** : la page 6 ne montre pas l'escalier sur le balcon (des meubles à sa place), la page 7 le montre (2340 mm de large sur un balcon de 2791 mm). **Choix de l'utilisateur D20-14 : A** : escalier gardé, canapé du balcon retiré.
+- À régler à la tâche 5 : les débords des pans se chevauchent aux jonctions ; la somme des surfaces des pans compte ces bandes deux fois.
+- Les façades et coupes de Fabrics ne voient pas encore cette toiture de 4 pans (20.1c).
+
+### 2026-11-22 — M20 · 20.1b étape 3 : tableau des surfaces du niveau
+- Étape 2 (onglets « Plan de niveau … », escalier sur l'étage) **validée par l'utilisateur dans le navigateur**.
+- Nouveau `src/features/building/views/areaTable.ts` (fonctions pures, testées) : tableau « Pièces Niveau R+1 » (colonnes Pièces / Surface, une ligne par pièce), puis un second tableau « Total Niveau R+1 » avec la ligne « Niveau R+1 », comme la colonne droite de la référence (D20-3). Les surfaces viennent des métrés, le total est leur somme, balcon compris (D20-10 : A).
+- Le tableau est posé à droite du plan dans l'onglet « Plan de niveau … » de l'écran Vues et dans son PDF ; le plan ne bouge pas (mêmes coordonnées, même échelle). La planche (tous les niveaux) n'a pas de tableau. Le gabarit de feuille de 20.4 le placera dans la colonne droite.
+- Écart de forme avec la référence : le second tableau s'appelle « Total Niveau R+1 » (la référence répète « Pièces Niveau R+1 ») ; les surfaces s'écrivent `18,63 m²` (virgule française).
+- R+1 de ROOMIT : 11 lignes, total **144,36 m²**. Test : `areaTable.test.ts`, `scene/roomitBuilding.test.ts`. Contrôle visuel du PDF A2 1:50.
+- Vérification : build ✓ lint ✓ 3 236 tests ✓ ; références anti-régression inchangées. **Validé par l'utilisateur dans le navigateur le 2026-11-22.**
+
+### 2026-11-22 — M20 · 20.1b étape 2 : plan de niveau R+1
+- Choix de l'utilisateur **D20-12 : A** : la cloison isolée d'une douche n'est pas déduite de la surface (règle de Pascal), écart de +0,09 m² accepté pour SDB 1 et SDB 2. L'option B est notée dans les Idées.
+- **Écran Vues : un onglet par niveau** (« Plan de niveau RDC », « Plan de niveau R+1 »), avant les façades. Même dessin que sur la planche, avec le choix de cotation du niveau (Aucune / Client / Exécution) ; le bouton PDF exporte ce niveau seul, avec la flèche du nord. C'est la feuille 05 ou 06 de la référence (le gabarit de feuille viendra en 20.4). Fichiers : `ViewsScreen.tsx`, `viewsStore.ts`, `fr.ts`.
+- **Escalier du niveau du dessous** : Pascal ne dessine un escalier que sur son propre niveau. La référence montre l'escalier qui monte du RDC sur le plan du R+1. `levelPlanSymbols.ts` le dessine maintenant sur le niveau où il arrive (escalier dont `toLevelId` est ce niveau, ou qui monte d'au moins 90 % de la hauteur de son niveau). La trémie et ses cotes apparaissent sur le R+1.
+- **Scène à deux niveaux** : `fixtureBuildingScene` (`fixturePlan.ts`) réunit ROOMIT-RDC et ROOMIT-R1 (ids préfixés `R1_…`). L'escalier est retiré de ROOMIT-R1 : il appartient au RDC. Test `src/features/scene/roomitBuilding.test.ts` : niveaux à 0 et 3000 mm, surfaces inchangées, escalier sur le R+1 avec les mêmes traits qu'au RDC, repères `PP: 2000 x 2100`, `All. 800`, surface du balcon.
+- **Baseline mise à jour (commit séparé)** : sur les planches des exemples « example » et « large-house », les escaliers qui montent à l'étage sont maintenant dessinés aussi sur l'étage : +33 et +147 traits, aucun polygone ni métré changé.
+- Vérification : build ✓ lint ✓ 3 231 tests ✓. Contrôle visuel du plan R+1 (PDF A2 1:50) : escalier et trémie à leur place. Limites connues : quelques textes de cotes se chevauchent dans la Bibliothèque (placement des textes : 20.2) ; escalier sans marches balancées (comme au RDC).
+
+### 2026-11-22 — M20 · 20.1b étape 1 : exemple ROOMIT-R1 (R+1 de la Villa ROOMIT)
+- Relevé au mm de la page 6 du PDF (PyMuPDF, outil local hors projet), **dans le même repère que le RDC** (les deux pages ont la même emprise, 14472 × 12472 mm) : 22 murs, 19 ouvertures, 21 poteaux, 11 pièces, une séparation de pièces, l'escalier en L, 8 meubles du catalogue de Pascal. Fichiers : `fixtures/ROOMIT-R1/spec.json`, `README.md` ; test `src/features/scene/roomitR1.test.ts`.
+- Surfaces recalculées à travers la scène Pascal : **7 pièces sur 11 identiques** au tableau « Pièces Niveau R+1 ». Total balcon compris (D20-10 : A) : **144,36 m²** pour 144,16 m².
+  - SDB 1 et SDB 2 : 4,64 au lieu de 4,55 m². La référence déduit la petite cloison de la douche (100 × 912 mm) ; Pascal ne déduit pas une cloison dont un bout est libre. **Écart accepté par l'utilisateur (D20-12 : A).**
+  - BAR : 18,46 au lieu de 18,47 (18,4645 m², arrondi).
+  - Bibliothèque : 21,52 au lieu de 21,50. Bibliothèque et Dégagement forment un seul espace ouvert, sans ligne de séparation sur la référence : la séparation de pièces est placée pour garder 5,65 m² au Dégagement.
+- Appris : Pascal détecte les pièces à partir des **axes** des murs. Un mur arrêté sur la face d'un autre fusionne deux pièces (au premier essai, Bibliothèque et Dégagement donnaient une seule pièce de 27,17 m²). Tous les murs de l'exemple se rejoignent donc sur leurs axes.
+- Hypothèses à vérifier (README) : fenêtre d'angle du BAR modélisée par deux fenêtres de 1400 × 1500 mm, portes sans étiquette, escalier repris du RDC pour dessiner le niveau seul. La toiture viendra avec le plan de toiture (tâche 4).
+- Vérification : build ✓ lint ✓ 3 225 tests ✓. Contrôle visuel : plan R+1 exporté en PDF A2 1:50, comparé à la page 6 (mêmes murs, poteaux, pièces, repères `PP` / `All.`).
+
+### 2026-11-22 — M20 · 20.1a terminé, feu vert pour 20.1b
+- Impression à 100 % à 1:50 mesurée à la règle par l'utilisateur : 20.1a est fait (roadmap, `docs/regression-checklist.md` section 3).
+- Décisions de l'utilisateur pour 20.1b (`docs/phases/M20-decisions.md`) :
+  - **D20-10 : A**, le total d'un niveau inclut le balcon (R+1 de ROOMIT : 144,16 m²) ; surfaces de toiture sur la feuille seulement sur demande.
+  - **D20-11 : A**, l'escalier d'accès au toit est un escalier natif de Pascal, même symbole que sur le plan de niveau.
+- Feu vert pour 20.1b (`docs/phases/M20-plan.md`). Étape suivante : exemple ROOMIT-R1.
+
+### 2026-11-22 — M20 · 20.1a étape 5 : exactitude imprimée (test)
+- Test `src/features/export/printScale.test.ts` : le plan de niveau ROOMIT-RDC (cotes Exécution, escaliers, mobilier) est exporté par `buildDrawingPdf`, puis le **contenu du PDF est relu** (flux décompressés, traits `m` / `l` en points convertis en mm de papier).
+  - 1:50 sur A2 paysage : cote de 1000 mm = 20,0 mm, largeur SDB 1475 mm = 29,5 mm, cote d'ensemble 14473 mm = 289,46 mm ; **les 1 214 traits du plan** sont à leur place et à leur longueur (écart ≤ 0,1 mm).
+  - 1:100 sur A3 paysage : 1000 mm = 10,0 mm, 14473 mm = 144,73 mm. À 1:100, le plan (192 × 173 mm) ne tient pas sur A4.
+- Aucun code à changer. Reste l'impression à 100 % par l'utilisateur (critère « mesuré à la règle »).
+
+### 2026-11-22 — M20 · 20.1a étape 4 : lien au modèle
+- Test `src/features/scene/modelLink.test.ts` sur l'exemple ROOMIT-RDC, par le même chemin que l'éditeur de Pascal (`SceneBinding.pushScene`) : la cloison SDB_G avance de 500 mm.
+  - Cote intérieure de la SDB : 1475 → 975 mm ; surfaces : SDB 6,47 → 4,28 m², Séjour 36,18 → 38,37 m² (500 × 4389 mm = 2,19 m²) ; étiquettes du plan à jour.
+  - Annuler remet la cote et les surfaces d'avant.
+  - Le projet enregistré ne contient que la scène : aucune cote ni repère gardé à part.
+- Aucun code à changer : les pièces de Pascal suivent leurs murs (`autoFromWalls`) et les cotes sont recalculées depuis la vue de la scène.
+- Le plan proposait l'exemple « mur de 4000 à 5000 mm » ; le test utilise une cloison réelle de ROOMIT (même principe, valeurs vérifiables sur la référence).
+- Vérification : build ✓ lint ✓ 3 202 tests ✓ ; `check:all` arrêté aux tests de Pascal, lancés pendant d'autres tests (machine chargée, `EPERM` de liens symboliques) ; relancés seuls : 19 341 réussis, 71 en échec, **identiques à la référence**. Aucun fichier de `packages/pascal/` modifié.
+
+### 2026-11-21 — M20 · 20.1a étape 3 (3/3) : étiquettes, repères des baies, cotes intérieures (D20-9)
+- Choix de l'utilisateur (D20-9, `docs/phases/M20-decisions.md`), qui modifie les usages de M10 ter, lot B :
+  - **Pièces** : nom + surface seulement. Les altitudes (sol, sous plafond, dalle) restent dans les métrés et iront sur les coupes.
+  - **Baies au format ROOMIT, en mm** : porte ou baie `PP: 900 x 2100`, fenêtre `1500 x 1000` + `All. 1100`. Plus de `P01` / `F01` sur le plan (ils restent dans les métrés). Note de la planche mise à jour (`fr.ts`).
+  - **Cotes intérieures** : une largeur et une profondeur par pièce, au nu des murs (`roomChord`, qui gère les pièces en L), au lieu des chaînes par rangée qui répétaient des valeurs.
+- Fichiers : `executionDimensions.ts` (+ tests), `levelAnnotations.ts`, `dimensioningLabels.ts`, `fr.ts` ; planches de référence (baseline) `example` et `large-house` mises à jour en conséquence.
+- Build, lint, 3 198 tests OK.
+
+### 2026-11-21 — M20 · 20.1a étape 3 (2/3) : murs hachurés et poteaux
+- **Murs dessinés dans Pascal** : le matériau de coupe vient de leur composition (couche porteuse : brique, bloc / pierre, béton, bois) ; un mur coupé avec un matériau est hachuré, sinon noir plein (`wallMaterialOfAssembly`, `scene/view/toFabricsView.ts`, testé).
+- **Poteaux de Pascal** sur les plans de niveau : noir plein, peints par-dessus les murs coupés (`cutPolygons`, `planSymbols.ts`, `levelPlanSymbols.ts`, `drawing.ts`).
+- Exemple ROOMIT-RDC : murs en brique, 25 poteaux de 200 × 200 mm. Rendu proche de la référence (murs hachurés, poteaux noirs).
+- Planche de référence (baseline) inchangée. Build, lint, 3 198 tests OK.
+
+### 2026-11-21 — M20 · 20.1a étape 3 (1/3) : escaliers et mobilier de Pascal sur les plans de niveau
+- **Choix de l'utilisateur : moteur de Fabrics** (ADR 0007, `docs/adr/0007-sheet-engine.md`) ; doublon jsPDF / pdfkit tranché (ADR 0003), `docs/capabilities.md` à jour. Code d'essai supprimé.
+- Les plans de niveau (écran Vues, planche, PDF des vues) dessinent les **escaliers et les objets du catalogue de Pascal** avec sa géométrie de plan (`collectSheetGeometry`, sans annotations), convertie en traits de Fabrics : meubles en filet gris, sanitaires en symbole (masque blanc), nez de marche en filet sur leur axe ; étiquettes anglaises (`WC`, `LAV`) et ombrages écartés. Les marches 3D de Fabrics ne sont plus dessinées sur le plan (pas de double dessin).
+- Fichiers : `src/features/scene/view/planSymbols.ts` (+ tests, conversion et chemins SVG), `src/features/scene/view/levelPlanSymbols.ts`, `src/pascal/useLevelPlanSymbols.ts`, `building/views/drawing.ts` (`symbolsOfPascal`), `building/views/sheet.ts`, `components/views/ViewsScreen.tsx`, `src/pascal/editor-types.d.ts`. Exemple ROOMIT-RDC : escalier en L et 4 objets.
+- **Baseline mise à jour volontairement** (`baseline/fabrics/*/sheet-*.svg`, 6 fichiers) : la planche des exemples montre maintenant escalier et mobilier (absents avant) ; murs, ouvertures, cotes, façades et coupes inchangés ; même planche par le plan Fabrics et par la scène Pascal. Build, lint, 3 194 tests OK.
+
+### 2026-11-21 — M20 · 20.1a étape 2 : essai des deux moteurs de dessin (choix de l'utilisateur à venir)
+- Convention des pièces séparées sans mur : **A retenu** par l'utilisateur (séparation au milieu de la poutre, D20-8).
+- Plan RDC de ROOMIT dessiné par Fabrics et par Pascal, A2 à 1:50, comparé à la page 5 (`docs/phases/M20-engine-trial.md`, images dans `tmp/m20-trial/out/`, non versionnées).
+- Fabrics : usages français, 3 chaînes de cotes lisibles, noms et surfaces, façades et coupes ; mais ni escalier ni mobilier de Pascal, murs en noir plein. Pascal : escalier dessiné, mais cotes qui se chevauchent, repères à l'américaine, noms et surfaces absents, texte d'escalier en anglais, ni façades ni coupes.
+- **Recommandation** : moteur de Fabrics, avec reprise du dessin 2D de Pascal pour escaliers et mobilier. Code d'essai non versionné (`tmp/`, `packages/pascal/packages/editor/fabrics-trial.tmp.ts`), supprimé après le choix.
+
+### 2026-11-21 — M20 · 20.1a étape 1 : exemple ROOMIT-RDC (RDC de la Villa ROOMIT)
+- **Relevé au mm** dans le PDF vectoriel de l'utilisateur (page 5) : 22 murs, 20 ouvertures, 12 pièces, une séparation de pièces (`fixtures/ROOMIT-RDC/spec.json`, méthode et hypothèses dans `README.md`).
+- **Surfaces par la scène Pascal : 9 pièces sur 12 identiques au tableau de la référence.** Séjour et Dégagement +0,20 m² : passage ouvert de 2 m sous une poutre, modélisé par une séparation de pièces de Pascal (comme Revit), sans épaisseur ; la référence exclut la bande de 200 mm sous la poutre (convention à choisir par l'utilisateur). SDB −0,01 m² (non expliqué).
+- **Constat** : sans séparation, Pascal fusionne Séjour et Dégagement (65,25 m², chevauchement signalé). Les exemples acceptent désormais des séparations (`separators`).
+- Fichiers : `src/features/scene/fixturePlan.ts` (nouveau, partagé avec `precision.test.ts`), `src/features/scene/roomit.test.ts` (nouveau). Build, lint, 3 182 tests OK.
+
+### 2026-11-21 — M20 · 20.0 Décisions prises par l'utilisateur
+- Détail et raisons : `docs/phases/M20-decisions.md`. Référence de résultat : dossier Villa ROOMIT (`CONTEXT.md`).
+- Retenu : **mm partout** sur les feuilles (la référence est en cm ; la règle de `CLAUDE.md` est gardée) ; usages français (NF / ISO 128) ; gabarit de feuille de la référence (colonne droite, cartouche avec statut), A2 paysage par défaut ; échelles 1:50 / 1:100 / 1:20 / 1:10, 1:200 disponible ; **plans de niveau d'abord**, feuille RDC refaite comme premier cas de comparaison ; façades en trait, ombres en option.
+- Fondations, réseaux, fosse : **dessin seulement**, jamais de dimensionnement par Fabrics ; une **fiche « Données à fournir par l'ingénieur »** dit ce que l'app attend de lui (valeurs, unités, usage) ; objet marqué « à dimensionner par l'ingénieur » tant qu'il manque une valeur.
+
+### 2026-11-21 — M19 terminé (gate G2 PASS) ; règle des branches changée
+- **G2 validé PASS par l'utilisateur** après test dans le navigateur des trois critères (mur allongé de 4000 à 5000 mm en 3D, couches 20 + 160 + 20 mm, pose et suppression d'une ouverture).
+- **Règle des branches** (demande de l'utilisateur) : le travail Pascal se fait sur la branche `pascal` ; `main` n'est plus touché tant que les mises à jour Pascal ne sont pas terminées (`CLAUDE.md`, règle 5).
+- **Suivant :** M20, sous-lot 20.0 Décisions (`docs/phases/M20-decisions.md`).
+
+### 2026-11-20 — M19 · B7 Textes de Pascal en français : fait, vérifié par l'utilisateur dans le navigateur (« c'est en français »)
+- **Noms par défaut** (« Wall 3 », « Door 1 », « Roof 2 »…) : comme les pièces du catalogue de Pascal, ils restent en anglais dans la scène (la numérotation et le MCP de Pascal les lisent) et s'affichent traduits (« Mur 3 »). Pascal : `DEFAULT_NODE_NAME_MESSAGES` dans `viewer/src/ui/lib/room-name-messages.ts`, utilisé par l'arbre, le renommage, le titre des panneaux et la barre de sélection. Fabrics : `src/features/scene/view/pascalDisplayName.ts` (testé) avec `src/i18n/pascalNames.ts`, généré par `scripts/compile-pascal-texts.mjs` (80 noms) : pièces du catalogue (« Bedroom 2 » → « Chambre 2 »), toitures et escaliers natifs dans les vues et métrés.
+- **Boîtes de confirmation de suppression** : phrases réécrites en messages ICU entiers avec pluriels (fini l'assemblage anglais « it/them », « is/are ») ; 50 messages traduits ; noms de pièces traduits ; surface perdue en « 1,50 m² ». Les 65 tests de Pascal qui vérifient le texte anglais passent sans changement.
+- **Recompilation** : Fabrics charge `core`, `viewer` et `nodes` de Pascal depuis leur version compilée (`dist`, non versionnée) : après une mise à jour de la branche, lancer `npm run build:pascal` (≈ 2 min).
+- **Non traduit volontairement** : `apps/editor` (84 textes, pages Next.js de Pascal non utilisées par Fabrics), catalogue d'objets, panneau de performance pour développeurs.
+- Vérification : build ✓ lint ✓ 3 166 tests ✓ ; `test:pascal` : une seule différence avec la référence (`core` › `cut-intent.test.ts`, échec intermittent sous charge : 12/12 lancé seul).
+
+
+### 2026-11-20 — M19 · B7 Textes de Pascal en français (lots précédents : 512 textes sur 656)
+- **Méthode** : codemod de Pascal (`bun run i18n:literals -- convert --apply`) pour passer les textes en dur par Lingui, puis traductions françaises écrites dans `packages/pascal/i18n/fabrics-fr.json` et versées au catalogue par `bun scripts/i18n.ts translate fr` avec un fournisseur `file` ajouté à `scripts/i18n.ts` (aucune clé d'API ; entrées « à relire »). Voir `packages/pascal/FABRICS_CHANGES.md`.
+- **Fait** : zones `viewer` (24), `nodes` (92 + listes d'options de cotes de construction) et `editor` (345 : palette de commandes, matériaux, terrain, réglages, import, capture, modules). Les durées en pieds sont affichées en mm.
+- **Cas manuels faits** (2026-11-20) : peinture de matériau, terrain, thème, types d'éléments de l'import, animation de construction, vitesse d'animation, boîte d'erreur, avis « Choisissez d'abord un matériau », visite guidée (verbes et noms de repli), messages à valeurs nommées. Non traduits volontairement : catalogue d'objets (« Intensity »), panneau de performance pour développeurs.
+- **Reste** : (1) boîtes de confirmation de suppression (`delete-confirmation-dialog.tsx`, 20 textes aux phrases composées avec accords et pronoms) ; (2) noms par défaut « Wall 1 », « Door 1 »… écrits dans la scène par les outils de Pascal (à décider : à la création ou à l'affichage) ; (3) `apps/editor` (84 textes, pages Next.js non utilisées par Fabrics : non prévu).
+- Les catalogues `es`, `ja`, `zh-CN` ne reçoivent pas les nouveaux textes (Fabrics est en français) ; `i18n:check` de Pascal les signale, `check:all` de Fabrics ne l'appelle pas. Les 8 tests de Pascal sur les versions de publication échouent sous Windows avec ou sans ce travail (liens symboliques).
+- Vérification : build ✓ lint ✓ tests de `src/i18n` et `src/features/scene` ✓.
+
+### 2026-11-20 — M19 · B6 Toitures, escaliers, dalles de Pascal (vérifié par l'utilisateur dans le navigateur)
+- **Métrés** : dalles (tableau « Dalles » à part), escaliers et toitures natifs de Pascal comptés dans leur niveau (`scene/slabMeasures.ts`, `scene/roofQuantities.ts` : formules des 9 types de toits ; `view/pascalQuantities.ts`).
+- **Anciens plans → 3D de Pascal** (`scene/migrate/roofStairNodes.ts`) : toitures rectangulaires et escaliers deviennent des nœuds `roof` / `stair` de Pascal, visibles et modifiables en 3D ; l'élément d'origine est gardé. Non modifié : métrés identiques à ceux de Fabrics ; modifié : recalculé depuis la géométrie de Pascal. Formes non convertibles (mansarde, pan découpé, escalier hélicoïdal) : nœud Fabrics, quantités par `pascalQuantities.ts`.
+- **Test de l'utilisateur** : toiture et escalier d'un ancien plan visibles et modifiables en 3D, métrés qui suivent — « ça marche ».
+- Vérification : build ✓ lint ✓ 3 162 tests ✓.
+- Correction du journal : les entrées B1 à B5 étaient restées dans le commentaire de format (invisibles) ; le commentaire est remis à sa place.
+
+### 2026-11-18 — M19 · Décisions de l'utilisateur après B5 (plan seulement)
+- **T1 et T2 vérifiés par l'utilisateur** : rapport de vérification, tout VALIDÉ (`docs/phases/M19-fixtures-review.md`) ; statut mis à jour dans `fixtures/T1/spec.json` et `fixtures/T2/spec.json`. Ses recommandations (contrôles des ouvertures, tests T3 à T10, conventions de métré des finitions, dalles et fondations séparées) y sont notées.
+- **Sous-lot B6 décidé** : toitures, escaliers et dalles de Pascal dans les métrés, et toitures / escaliers des anciens plans dans la 3D de Pascal. Plan proposé, en attente du feu vert.
+- **Textes anglais écrits en dur dans Pascal : à traduire** (sous-lot B7). Plan proposé, en attente du feu vert.
+
+### 2026-11-18 — M19 · B5 Cas difficiles et preuves, gate G2 proposé (test par l'utilisateur)
+- **Cas difficiles** (`src/features/scene/hardCases.test.ts`, 9 tests) : les commandes de Pascal refusent épaisseur nulle et longueur nulle ; un mur sans épaisseur déjà dans la scène compte 0 m³ et est signalé (**nouvel avertissement « épaisseur invalide »**) ; un mur de longueur nulle est retiré par Pascal au chargement (il ne comptait rien ; **nouvel avertissement « longueur nulle »** pour un document hors scène) ; murs superposés signalés avec la longueur commune ; raccord en T sans double comptage ; ouvertures qui dépassent ou se chevauchent (union), porte plus haute que le mur : jamais de surface négative.
+- **Exemples T1 et T2** (`fixtures/T1/spec.json`, `fixtures/T2/spec.json`, calculs à la main **à relire par l'utilisateur**) : studio 6000 × 5000 mm ; séjour + chambre 9000 × 5000 mm. `src/features/scene/precision.test.ts` (15 tests) : métrés par la scène, 2D → 3D (nœuds Pascal aux mêmes cotes), emprise calculée par Pascal, 3D → 2D (mur déplacé avec ses coins, fenêtre élargie). Plus de 30 grandeurs comparées : **aucun écart**.
+- **Rapport** : `docs/phases/M19-report.md` (critères G2, précision, cas difficiles, limites). **G2 proposé PASS** sous réserve du test de l'utilisateur et de sa décision sur les toitures et escaliers natifs de Pascal.
+- Vérification : build ✓ lint ✓ 3 118 tests ✓ ; `check:all` : tout passe (tests de Pascal identiques à la référence) sauf l'étape `jscpd`, non installé sur cette machine.
+
+### 2026-11-18 — M19 · B4 Terrain et implantation (test par l'utilisateur à la fin de B5)
+- **Outils de Pascal réutilisés** : relief du terrain (Construire → Terrain), limite de propriété (onglet Scène, « Limite de propriété », crayon), position et rotation du bâtiment, altitude de base des niveaux. Le panneau de la limite de propriété affiche maintenant ses coordonnées et son périmètre en mm (modification de Pascal notée dans `FABRICS_CHANGES.md`).
+- **Métrés, version Technique : bloc « Terrain et implantation »** (`src/features/scene/siteMeasures.ts`, testé ; `SiteMeasuresTable.tsx`) : surface et périmètre de la parcelle, emprise au sol (contour extérieur des murs du niveau du sol, calculé par Pascal et placé par la position du bâtiment), coefficient d'emprise, recul minimal à la limite, alerte si le bâtiment dépasse la limite, relief modelé ou plat, altitudes et hauteurs des niveaux en mm. Tant que la limite est le carré par défaut de Pascal (30 × 30 m), elle n'est pas comptée comme une parcelle.
+- Tests : maison 8000 × 10000 mm sur une parcelle de 20 × 30 m → 600,00 m², emprise 80,00 m², recul 6000 mm ; déplacée de 5000 mm → recul 1000 mm ; de 8000 mm → hors de la parcelle ; altitudes 0 et +3000 mm.
+- Vérifié dans Chromium (Maison R+1) : emprise 78,66 m², « Limite de propriété non réglée », altitudes 0 et +2700 mm.
+- Limites : reculs réglementaires par côté (avant, latéral, arrière) et altitude du terrain sous chaque niveau non calculés ; le bloc n'est pas encore dans les exports Excel / CSV (M21).
+- Vérification : build ✓ lint ✓ 3 094 tests ✓.
+
+### 2026-11-18 — M19 · B3 Matériaux (test par l'utilisateur à la fin de B5)
+- **Composition et matériaux : ceux de Pascal**, réutilisés tels quels : couches d'un mur dans son panneau (section composition), matériaux dans l'onglet Peinture, objets 3D dans l'onglet Objets.
+- **Couches lues par Fabrics** : `WallElement.layers` (rôle, matériau, épaisseur en mm), lu dans la composition du mur de la scène (`scene/view/toFabricsView.ts`) ; Fabrics ne l'écrit jamais. Quand Fabrics réécrit la scène, chaque nœud garde les propriétés que seul Pascal connaît (composition, matériaux par face…) (`scene/nativeNodes.ts`).
+- **Quantités par couche, sans double comptage** (`src/features/measurements/wallLayers.ts`, testé) : surface d'une couche = surface nette du mur à l'axe ; volume = volume net du mur × épaisseur de la couche / somme des épaisseurs (la somme des couches redonne exactement le volume du mur, ouvertures et raccords en T déduits). Critère G2 vérifié : mur de 200 mm = 20 + 160 + 20 mm avec une fenêtre → 3 couches, volumes 20 / 160 / 20 mm de la surface nette.
+- **Métrés, version Technique** : tableau « Couches des murs » (`WallLayersTable.tsx`), regroupé par couche identique (rôle, matériau, épaisseur), rôles et matériaux de Pascal en français (`fr.ts`).
+- Limites : couches des toitures et dalles, et colonnes « couches » dans les exports Excel / CSV : M21 (quantitatif par lot). Un mur tracé par défaut dans Pascal n'a pas de composition : le tableau n'apparaît qu'une fois la composition donnée.
+- Vérification : build ✓ lint ✓ 3 087 tests ✓ ; Chromium : mur tracé dans Pascal nommé « Mur isolé » dans les métrés.
+
+### 2026-11-18 — M19 · B2 Édition 3D (en partie ; test par l'utilisateur à la fin de B5)
+- **Objets dessinés dans Pascal pris en compte par Fabrics** (`src/features/scene/view/toFabricsView.ts`) : jusqu'ici, la vue de Fabrics (métrés, cotes, repères, exports) ne lisait que les nœuds venus de Fabrics ; un mur tracé avec Construire n'existait pas pour les métrés. Murs, portes, fenêtres, pièces (`zone` de rôle pièce) et niveaux créés dans Pascal sont maintenant lus : identifiant du nœud, épaisseur et hauteur par défaut de Pascal (hauteur du niveau), noms anglais par défaut de Pascal (« Wall 1 ») remplacés par les noms automatiques de Fabrics (« Mur 1 »).
+- **Rien n'est effacé quand Fabrics réécrit la scène** (`src/features/scene/nativeNodes.ts`, `rebuildScene` dans `sceneBinding.ts`) : changer la cotation ou la version des métrés reconstruisait la scène depuis la vue de Fabrics et aurait supprimé dalles, plafonds, objets, toitures et escaliers de Pascal, et retiré aux murs leurs propriétés propres. Ils sont remis tels quels (ou avec leur nouvelle position si Fabrics les a déplacés). `nodeIdOf` garde l'identifiant d'un nœud natif (`migrate/nodeIds.ts`).
+- **Critères G2 vérifiés par les commandes de Pascal** (`src/features/scene/edit3d.test.ts`, 9 tests) : mur allongé de 4000 à 5000 mm en glissant son extrémité (geste de Pascal en 2D comme en 3D) → 5000 mm sur le plan et dans les métrés, le mur raccordé suit le coin ; même chose par le panneau « Longueur » ; identifiants inchangés, aucun élément fantôme ; porte élargie puis supprimée → surfaces nettes et volume cohérents.
+- Vérifié dans Chromium : nouveau plan, mur tracé avec Construire en tapant `4000` → onglet Métrés : 4000 mm, 10,80 m².
+- **Reste à faire (non fait en B2)** : toitures, escaliers et dalles **natifs** de Pascal dans les métrés (leur géométrie par segments demande une conversion dédiée) ; les toitures et escaliers des anciens plans restent des nœuds Fabrics, invisibles et non modifiables dans la 3D de Pascal. Constat : la commande `setWallGeometry` de Pascal ajoute un mur « pont » quand on prolonge un mur dans son axe depuis un coin (mur en double) ; le geste de l'interface, lui, déplace le coin proprement.
+- Vérification : build ✓ lint ✓ 3 081 tests ✓.
 
 <!-- Format d'une entrée (la plus récente en haut) :
 ### AAAA-MM-JJ — M1 · Outil rectangle
@@ -45,6 +672,215 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 - Vérification : build ✓ lint ✓ tests ✓ — testé dans le navigateur : …
 - Commit : feat: outil rectangle
 -->
+
+### 2026-11-18 — M19 · B1 Outils 2D (test par l'utilisateur à la fin de B5)
+- **Onglet « Construire »** de Pascal dans la barre latérale (`src/pascal/pascalTabs.tsx`), repris tel quel depuis l'application Pascal (`@pascal-app-host/build-tab`) : pièces (rectangle, polygone, murs), portes, fenêtres, toit, escalier, étagère, cuisine, clôture, terrain, terrasse, et « Avancé » (dalle, plafond, poteau…). Il s'ouvre par défaut, comme dans Pascal.
+- **Unités en mm partout** (`src/pascal/millimetreUnits.ts`, testé) : Pascal est verrouillé sur sa notation « millimètres » (un réglage mémorisé en mètres ou en pieds revient en mm), surfaces à 2 décimales, menu « Unités » masqué. Un nombre tapé sans unité pendant un tracé est lu en mm (mur tracé en tapant `5000` vérifié). Petites modifications de Pascal pour les affichages qui retombaient sur les mètres (grille « 500mm », étiquettes de pièces, flèches de redimensionnement…), notées dans `packages/pascal/FABRICS_CHANGES.md` ; sans réglage, Pascal reste identique.
+- **Accrochages et alignements** : ceux de Pascal (modes visibles dans l'aide de l'outil, Maj pour changer, Alt pour ignorer, grille réglable avec Ctrl).
+- **Sans doublon** : l'éditeur de plans n'a que les outils de Pascal. Les outils de dessin de l'ancien plan Konva (`snapping`, `typedLength`, `backgroundSnap`) ne servent plus qu'à cet ancien plan, gardé pour les Visuels et les exports jusqu'à M20. Registre mis à jour.
+- Limites : Pascal écrit « 900mm » (sans espace, sa forme, ses tests en dépendent) ; l'heure du panneau soleil reste au format anglais (« 11:45 AM ») ; accrocher sur un fond DXF importé ou sur le niveau de référence n'est pas encore fait (Idées).
+- Vérification : build ✓ lint ✓ 3 072 tests ✓ ; tests Pascal des fichiers touchés ✓ ; Chromium (mode local) : onglet Construire, niveaux « 2700 mm », porte « 900mm », pièces « 14,96 m² », saisie « 5000 » au tracé d'un mur, aucune erreur bloquante.
+
+### 2026-11-18 — M19 · A6 Navigation, sons et aide + A7 Nettoyage (validés avec A5 le 2026-11-18)
+- **A6** : tout ce qui relève de la navigation vient du moteur et de la barre de vue de Pascal, repris en A5 : perspective / orthographique et suivi de caméra (barre de vue), visite à la première personne, niveaux empilés / pleine hauteur / éclatés, coupe 3D, accrochages (Maj / Alt), palette de commandes (Ctrl+K), dialogue des raccourcis et réglages audio (Paramètres), sons `howler` avec le réglage de Fabrics (A1). **Ajouté en A6 : la réalité virtuelle** (`@webxr/plugin`, MIT) : module enregistré à la découverte (`bootstrap.ts`), installé par défaut dans un projet comme dans Pascal ; son environnement (`@react-three/xr`, émulateur de casque) n'est chargé que quand il est installé (`src/pascal/PascalWebXR.tsx`, `useWebXRInstalled.ts`) ; bouton « Entrer en VR » dans la barre de vue.
+- **« Aide et parcours de découverte »** : Pascal n'a pas de parcours guidé. Ce qu'il offre est repris tel quel : carte d'aide de la caméra (Panoramique / Pivoter / Zoom), dialogue des raccourcis clavier, palette de commandes. Le parcours guidé de Fabrics (`EmptyPlanCard`) est retiré.
+- **A7** : lecture seule des plans = éditeur de Pascal en mode aperçu (`src/pascal/PascalReadOnly.tsx` + barre `PascalReadOnlyBar.tsx`) pour le lecteur invité, le lien public et l'aperçu de version ; `ReadOnlyViewer` ne sert plus qu'aux Visuels. Retirés (21 fichiers + leurs tests) : ancienne vue 3D (`viewer3d/*`, `viewer3dStore`), `LiveMetresBar`, `PlanContextBar`, `LevelSelector`, `EmptyPlanCard`, `AuthBrandPanel`, export glTF (`export/gltf.ts`), `measurements/liveSummary`, `building/panelWidth`. `EditorPage` (Visuels) n'affiche plus que ses propres panneaux. Registre (`docs/capabilities.md`), carte des écrans et liste de non-régression mis à jour.
+- **Ce qui reste de l'ancien code de plan, volontairement** : le plan Konva (`EditorStage` et ses couches), nécessaire aux exports PNG / JPG / PDF avec cotes (monté seulement pendant la fenêtre Exporter) et aux Visuels, jusqu'à M20 (exports et mise en page par Pascal). Les modules de calcul `features/*` (métrés, géométrie, vues) restent : ils alimentent métrés, baseline et exports.
+- **À savoir** : 660 textes de l'interface de Pascal sont écrits **en dur en anglais dans son code**, hors de son système de traduction (74 fichiers : Paramètres 83, Plugins 38, palette de commandes 41, « Enter VR », etc.). Le fichier de textes français ne peut pas les traduire ; il faudrait modifier le code de Pascal (à noter dans `FABRICS_CHANGES.md`). À décider.
+- Vérifié dans Chromium : bouton VR présent, module WebXR installé, palette Ctrl+K, dialogue de raccourcis, lecture seule d'un plan (Commentaires, Historique, Métrés, Vues, sans outils de modification), aucune erreur de console. Non vérifié : session VR réelle (casque), sons (pas de carte son dans le navigateur de test), invité / lien public avec un vrai compte.
+
+### 2026-11-18 — Lot Performance (demande de l'utilisateur : « trop lourde et lente »)
+- **Lot 1 Chargement** : pages chargées à la demande (`src/pages/lazyPages.ts`) ; l'éditeur se précharge au survol d'une carte ; l'accueil n'utilise plus que les traductions de Pascal (`@pascal-app/core/i18n`) ; `public/_headers` : cache d'un an pour `/assets` sur Cloudflare Pages. Mint retiré (choix de l'utilisateur).
+- **Une seule version de l'éditeur de plans** : l'ancien plan Konva n'est plus monté à l'ouverture d'un plan. Il est chargé seulement pendant la fenêtre Exporter (`src/pascal/PascalExportDialog.tsx`, exports PNG / JPG / PDF avec cotes), et la miniature est photographiée par Pascal (`src/pascal/usePascalThumbnail.ts`, 640 × 360). L'adresse `/p/:id/ancien` et l'entrée « Ouvrir dans l'ancien éditeur » sont retirées. Vues et Partager sont chargés à l'ouverture. Les projets Visuel gardent leur éditeur (c'est le seul qu'ils ont).
+- **Textes de Pascal** : un seul fichier en français (`src/i18n/pascalTexts.ts`, généré par `node scripts/compile-pascal-texts.mjs`) : 3 960 textes sur 3 962 ; plus aucun autre catalogue de langue chargé.
+- Mesures (`vite preview`, comme en ligne, Chromium sans carte graphique) : accueil 1,6 s → 0,9 s ; ouverture d'un plan 8,6 s → 2,6 s (après survol) ; rafraîchissement 16 s → 5,1 s ; JavaScript de l'éditeur 12,5 → 11,5 Mo.
+- Limites : miniature photographiée après une modification (comme Pascal) ou 20 s après l'ouverture si le projet n'en a pas ; dans le navigateur de test, cette photo d'ouverture peut être mal cadrée (caméra encore en mouvement). L'accueil charge encore le moteur de Pascal (1,7 Mo) par le chemin enregistrement → conversion des scènes : à couper au lot 2.
+- Vérification : build ✓ lint ✓ 3 082 tests ✓ ; Chromium : export PNG téléchargé, Vues, miniature enregistrée, aucune erreur.
+
+### 2026-11-18 — Hors jalon : lenteur du chargement en développement (demande de l'utilisateur)
+- Mesures (Chromium sans carte graphique, `npm run dev`) : ouverture de l'éditeur 35 s, rafraîchissement 18 s, environ 3 300 fichiers servis un par un (dont 2 235 de Pascal, en source TypeScript). Version compilée (`vite preview`, comme en ligne) : accueil 1,6 s, éditeur 8,6 s.
+- Correctif : Pascal (éditeur, moteur, rendu, nœuds) regroupé en quelques fichiers mis en cache par Vite en développement (`optimizeDeps` dans `vite.config.ts`). Après : accueil 2,5 s, éditeur 5,6 à 8,7 s, rafraîchissement 11 s, environ 1 100 fichiers. Après une modification du code de Pascal : `npx vite --force`.
+- Reste (aussi en ligne) : environ 12,5 Mo de JavaScript à exécuter pour l'éditeur (Pascal, three.js WebGPU, modules, ancien éditeur monté hors écran pour les exports) et le démarrage de la 3D. À alléger plus tard (Idées).
+- Vérification : build ✓ lint ✓ tests ✓ ; onglets, Plugins (Mint), menu Affichage vérifiés dans Chromium.
+
+### 2026-11-18 — M19 · A5 suite : Mint et français complet de Pascal (choix de l'utilisateur)
+- **Français de Pascal** : les 3 888 traductions automatiques « à relire » du catalogue français de Pascal sont chargées par Fabrics (2 écartées : variables différentes de l'anglais). Script `scripts/compile-pascal-fr.mjs` → fichier généré `src/i18n/pascalFrReview.ts`, chargé par `src/pascal/bootstrap.ts` avant le catalogue officiel (les traductions relues gardent la main). Pascal n'est pas modifié. À relancer après une mise à jour de Pascal. Des tournures maladroites sont possibles : à corriger au fil de l'eau.
+- **Mint** (objets 3D générés) : module branché (`bootstrap.ts`, désactivé par défaut, à installer par projet dans Plugins → Parcourir), route de connexion `/api/plugins/mint/…` montée dans le serveur de développement (`vite.config.ts`, adaptateur serveur fourni par Mint, jetons en cookies HttpOnly). **La connexion ne marchera qu'après que Mint a autorisé l'adresse de retour de Fabrics** (`http://localhost:5173/api/plugins/mint/oauth/callback`, puis celle du site en ligne) : Mint enregistre ces adresses une par une, aujourd'hui seulement celles de Pascal. En ligne (Cloudflare Pages), il faudra en plus une fonction serveur équivalente.
+- Vérifié dans Chromium : interface de Pascal en français (Empilé, Affichage, Aperçu, Panoramique…) ; Mint listé dans « Parcourir les plugins » ; `/api/plugins/mint/session` répond `{"connected":false}` et `oauth/start` redirige vers `mcp.mint.gg`. Les avertissements React « unmount a root » de la console existaient déjà avant (mêmes 5).
+- Vérification : build ✓ lint ✓ 3 081 tests ✓.
+
+### 2026-11-18 — M19 · A5 Rendu : réglages et barre de vue de Pascal (à tester dans le navigateur)
+- Les effets de rendu sont ceux du moteur de Pascal, actif dans Fabrics depuis A2 : WebGPU avec repli WebGL2 (`three/webgpu`), occlusion ambiante, bloom, anticrénelage (selon la qualité de rendu), contours, surlignage, lumière du jour et atmosphère, HDRI, animation de construction. Il manquait leurs **réglages**, fournis par l'application Pascal :
+  - barre de vue de Pascal (en haut à droite de la 3D : niveaux empilés / pleine hauteur, menu **Affichage** avec qualité, ombres, caméra, couleurs, heure et météo, accrochage ; visite ; aperçu), reprise **telle quelle** depuis `packages/pascal/apps/editor/components/viewer-toolbar.tsx` par l'alias `@pascal-app-host/*` (et `@/` pour ses propres imports), sans copie ni modification de Pascal ;
+  - onglets de Pascal dans la barre latérale : **Scène** (arbre du bâtiment, niveaux, pièces, éléments ; ouvert par défaut), **Peinture**, **Objets** (catalogue), **Paramètres** (rendu, exports 3D, animation de construction, sons, raccourcis) ; « Construire » viendra avec les outils (B1) ;
+  - modules d'extension de Pascal enregistrés comme dans Pascal lancé seul (`src/pascal/bootstrap.ts`) : arbres, environnement, ossature (non installée par défaut), piscine, paysage, salle de bain, rues. Non branchés : Mint (service externe `api.mint.gg`, à décider) et WebXR (A6). Licences vérifiées (MIT) et services externes listés dans `THIRD_PARTY_NOTICES.md`.
+- Liste de comparaison côte à côte des effets avec Pascal lancé seul : `docs/regression-checklist.md` § 2.3 (sur un vrai GPU : le navigateur de test dessine en logiciel, qualité détectée « basse »).
+- Constats : (1) le catalogue français de Pascal a 3 962 messages, dont **3 890 traduits automatiquement et marqués « à relire »**, écartés à la compilation : seuls 72 sont chargés, d'où l'interface de Pascal surtout en anglais ; (2) le menu Affichage règle les unités sur « Meters » (mm en B1).
+- Vérification : build ✓ lint ✓ 3 082 tests ✓ ; essai Chromium (WebGL2 logiciel) : onglets, panneau Paramètres, barre de vue et menu Affichage, sans erreur de console.
+
+### 2026-11-18 — M19 · A4 Projets Visuel dans le style de Pascal (validé le 2026-11-18)
+- Accueil : bouton « Nouveau visuel » dans l'en-tête (et dans l'écran « Aucun projet »), qui ouvre le choix du format (post carré, A4, affiche A3, bannière) dans le style de Pascal (`NewDesignDialog`, textes Lingui). Les Visuels s'affichent parmi les projets, avec miniature. Ils étaient devenus impossibles à créer depuis l'accueil refait en A1.
+- Éditeur Visuel (Konva, reste à part, conforme à la carte des écrans) : thème sombre de Pascal sur toute la page et sur `<body>` pour les menus et fenêtres (`EditorPage`, classes `pascal-tokens` et `fabrics-on-dark`) ; écrans de chargement et d'erreur dans la coque sombre.
+- `ProjectPage` choisit l'éditeur d'après le type du projet (connu par la création, la liste de l'accueil ou le dépôt) : un Visuel ne charge plus l'éditeur de Pascal (lourd).
+- Vérifié dans Chromium : création d'un Visuel (affiche), ajout d'un texte, enregistrement (`kind: design`, élément `text`), miniature sur l'accueil, aucune erreur de console. Non vérifié : images importées, export PDF d'un Visuel, partage / lien d'un Visuel avec un compte.
+- Vérification : build ✓ lint ✓ 3 081 tests ✓.
+
+### 2026-11-18 — M19 · A3 Collaboration, partage, Exporter, points à vérifier, cotation (validé avec A2 le 2026-11-18)
+- **`/p/:id` ouvre maintenant un projet Plan dans l'éditeur de Pascal** (`ProjectPage` → `PascalEditorPage`, chargé à la demande). Un projet Visuel y retrouve son éditeur. L'ancien éditeur reste en secours à `/p/:id/ancien` (entrée « Ouvrir dans l'ancien éditeur » du menu « ⋯ » des cartes Plan) jusqu'au nettoyage d'A7 ; `/p/:id/pascal` renvoie vers `/p/:id`.
+- Barre du haut de Fabrics dans Pascal (`src/pascal/PascalNavbar.tsx`) : retour, nom du projet (renommer), état d'enregistrement, collaboration (indicateur, avatars de présence), points à vérifier (ouvre l'onglet Métrés de Pascal), cotation Aucune / Client / Exécution, Vues (façades, coupes, planche), Partager (propriétaire connecté : lien, invitations, membres), Exporter (PNG, JPG, PDF, métrés, DXF, IFC). Signaux du plan en haut à droite.
+- Le plan de l'ancien éditeur est monté hors de l'écran, en lecture seule et inerte : les exports PNG / JPG / PDF (cotes Client / Exécution comprises) et la miniature se prennent dessus, comme avant.
+- Niveau affiché dans Pascal → niveau actif de Fabrics (`usePascalLevelSync`) : métrés, points à vérifier et exports suivent le niveau regardé.
+- Vérifié dans Chromium (mode local) : éditeur de Pascal à `/p/:id`, miniature enregistrée, export PNG téléchargé, fenêtre Exporter et écran Vues. Non vérifiable sans compte : Partager, invitations, présence à deux, commentaires, historique.
+- Limites connues : les cotes Client / Exécution et les curseurs des autres personnes ne sont pas dessinés dans la vue 2D / 3D de Pascal (seulement dans les exports et les Vues) ; épingles de commentaires absentes de Pascal ; un lecteur invité (rôle « lecture ») garde l'ancienne page de lecture seule ; annuler / rétablir passent par Pascal (Ctrl+Z), pas par l'historique de la scène Fabrics.
+- Vérification : build ✓ lint ✓ 3 081 tests ✓. `check:all` (tests de Pascal sous Bun, ~11 min) non relancé pour A3.
+
+### 2026-11-18 — M19 · A2d Historique et aperçu de version dans l'éditeur de Pascal
+- Onglet « Historique » de la barre de Pascal (avec un compte) : versions, noms, sessions, comme avant ; restaurer passe par `usePendingRestore`, monté dans la page Pascal, et la scène restaurée est appliquée à Pascal.
+- Aperçu d'une version d'un projet Plan (`/p/:id/versions/:versionId`) : éditeur de Pascal en mode aperçu (`previewScene`, `isVersionPreviewMode` : aucune modification possible), bandeau de Fabrics (Restaurer, Faire une copie) en barre du haut, onglets Historique et Métrés de la version (`src/pascal/PascalVersionPreview.tsx`). Un projet Visuel garde l'ancien aperçu.
+- Non vérifié dans le navigateur (il faut un compte Supabase) : à tester par l'utilisateur à la fin d'A3. Limite : les changements depuis la version précédente ne sont pas surlignés dans Pascal (ils l'étaient sur l'ancien plan).
+- Vérification : build ✓ lint ✓ tests ✓.
+
+### 2026-11-18 — M19 · A2b Métrés et A2c Commentaires dans l'éditeur de Pascal
+- Pont entre les deux éditeurs : la page `/p/:id/pascal` ouvre maintenant le projet dans `editorStore`, comme l'ancien éditeur. Chaque enregistrement de Pascal (`onSave`) écrit sa scène dans la scène du projet (`SceneBinding.pushScene`, une étape d'annulation, testé) ; une scène venue d'ailleurs (autre personne, version restaurée) est appliquée à Pascal (`applySceneGraphToEditor`). Enregistrement automatique, collaboration (`useCollaboration`), restauration de version et commentaires suivent sans être réécrits.
+- Correctif `useAutosave` : la scène d'un plan est mise à jour juste après sa vue ; l'enregistrement est reprogrammé avec la scène à jour (sinon l'ancienne scène était enregistrée). Vérifié dans Chromium : mur allongé de 1000 mm dans Pascal → 2900 mm dans la vue de Fabrics, retrouvé après rechargement.
+- A2b : onglet « Métrés » dans la barre latérale de Pascal (panneau Fabrics complet : Client / Technique, Excel, CSV, pièces, plafonds, murs). Les couleurs claires des panneaux Fabrics passent en sombre par la classe `fabrics-on-dark` (variables de couleur de Tailwind réassignées, `src/pascal-theme.css`), sans réécrire les panneaux.
+- A2c : onglet « Commentaires » (avec un compte) : liste, fils, réponses ; « Nouveau » ouvre une bulle dans le panneau, posée sur l'objet sélectionné dans Pascal ou au milieu du plan (`features/scene/commentDraft.ts`, testé ; `src/pascal/PascalCommentsTab.tsx`). Messages de Fabrics (`Notice`) affichés par-dessus l'éditeur.
+- Constats : Pascal étiquette le Séjour à 34,2 m² et les métrés Fabrics donnent 31,85 m² (axe des murs / contour tracé) : règles à trancher en M21 ; épingles de commentaires pas encore affichées dans la vue 3D / 2D de Pascal ; cliquer un fil ne recentre pas la vue de Pascal.
+- Vérification : build ✓ lint ✓ 3 082 tests ✓ ; essai Chromium en mode local (sans compte : commentaires non testés).
+
+### 2026-11-18 — Nettoyage des branches : on travaille sur `main`
+- Demande de l'utilisateur : trop de branches polluaient le dépôt. A2a validé et fusionné dans `main`.
+- Fait : les 45 branches locales et les 2 branches distantes restantes (toutes déjà contenues dans `main`) et les worktrees `Fabrics-m17` et `Fabrics-m19` sont supprimés. Il ne reste que `main`, en local et sur `origin`.
+- Règle : dorénavant, commit puis push directement sur `main` (`CLAUDE.md`, règle 5). Les mentions de branches `feat/…` plus haut dans ce journal sont historiques.
+- Il faut refaire `npm run install:pascal` puis `npm run build:pascal` dans le dossier principal (les paquets de Pascal n'y étaient pas installés).
+
+### 2026-11-18 — M19 · A2a Les vrais projets Plan s'ouvrent dans l'éditeur de Pascal (à tester dans le navigateur)
+- Fait : page `src/pages/PascalEditorPage.tsx`, route `/p/:projectId/pascal` ; elle charge la scène du projet (`project.scene`, ou celle calculée depuis l'ancien document) dans `<Editor>` de Pascal et enregistre chaque modification dans le projet (`repository.save`, scène + vue recalculée). Entrée « Ouvrir dans l'éditeur Pascal (essai) » dans le menu « ⋯ » des cartes Plan de l'accueil. L'essai `/pascal-test` est retiré.
+- L'ancien éditeur reste l'éditeur par défaut de `/p/:id` : collaboration, commentaires, historique et métrés n'existent pas encore dans l'éditeur de Pascal (A2b à A2d), on ne bascule qu'à la fin d'A2.
+- Vérifié dans Chromium : la Maison R+1 s'ouvre avec ses murs, portes, fenêtres, 2 niveaux et ses pièces (Entrée 15,0 m², Cuisine 20,1 m², Séjour 34,2 m²), sans erreur bloquante. Constats : le mobilier de Fabrics apparaît en fils rouges (nœuds sans modèle 3D Pascal) ; Pascal affiche des mètres (« 2,7 m »), à passer en mm (B1) ; une partie de l'interface reste en anglais ; avertissement React « unmount a root » venu du code de Pascal (sans effet visible) ; pas de miniature, ni de renommage dans cette page.
+- Vérification : build ✓ lint ✓ tests ✓.
+
+### 2026-11-18 — M19 · A2 (étape 1) : l'éditeur de Pascal tourne dans Vite (essai `/pascal-test`)
+- Fait : `<Editor layoutVersion="v2">` de `@pascal-app/editor` se monte dans l'application Vite, avec la vue 3D, la vue en plan, la barre d'outils et les panneaux de Pascal. Aucune erreur dans la console (Chromium).
+- Branchement : alias Vite `@pascal-app/editor`, `viewer`, `nodes` (`vite.config.ts`) ; types redirigés vers `src/pascal/editor-types.d.ts` pour que `tsc` ne parcoure pas le code de Pascal (`tsconfig.app.json`) ; remplaçant des modules internes de Next (`src/pascal/NextInternalsShim.ts`) ; `process.env` vide côté navigateur (`index.html`) ; fichiers publics de Pascal (icônes, objets, matières, sons, HDRI : 29 Mo) servis depuis `packages/pascal/apps/editor/public` puis copiés dans `dist` au build, sans doublon dans le dépôt ; thème et sources Tailwind de l'éditeur (`src/index.css`, `src/pascal-theme.css`) ; enregistrement des nœuds et des catalogues de langues (`src/pascal/bootstrap.ts`).
+- Constats pour la suite : (1) le français de Pascal est partiel (« Rez-de-chaussée » traduit, « Plugins » non) : relevé des textes manquants à faire ; (2) Pascal affiche des mètres (« 2,5 m ») : à passer en mm (règle des unités, sous-lot B1) ; (3) les modules d'extension de Pascal (arbres, piscine, WebXR…) ne sont pas encore branchés (A5/A6) ; (4) la route `/pascal-test` est un essai, à retirer quand l'éditeur ouvre les vrais projets.
+- Vérification : build ✓ lint ✓ tests ✓.
+- Branche `feat/m19-a2-editor`.
+
+### 2026-11-18 — M19 · A1 Routes et accueil (à tester dans le navigateur)
+- Fait : thème de Pascal repris dans `src/pascal-theme.css` (jetons clairs par défaut, sombres dans `.pascal-shell` ; police Geist) ; coque `src/components/shell/AppShell.tsx` (en-tête, carte centrée, boutons) ; accueil refait d'après `app/page.tsx` de Pascal (`HomePage.tsx`, cartes, menu compte, boîtes Renommer / Supprimer / Quitter / Importer) ; connexion et nouveau mot de passe en carte centrée sur la coque sombre ; page Réglages (`/reglages`) avec l'interrupteur des sons, mémorisé dans ce navigateur (`features/settings/soundSetting.ts`, testé) ; `Button`, `Modal`, `Menu` suivent le thème (clair dans l'éditeur actuel, sombre sur l'accueil).
+- Textes : système de traduction de Pascal (Lingui, sans macro) branché dans `src/main.tsx` ; textes de l'accueil, des cartes, des boîtes de dialogue, du compte, de la connexion et des réglages versés dans `src/i18n/fabricsMessages.ts` (`useT()`), testés. Restent dans `fr.ts` : messages d'erreur de connexion, boîte « Importer vos projets », éditeur.
+- Test d'architecture : `@pascal-app/core` peut aussi être importé depuis `src/i18n/` (ADR 0004, point 4).
+- Les routes `/`, `/p/:id`, `/s/…`, `/i/…`, `/bienvenue` existaient déjà et sont conservées. **Pas fait en A1** : la route d'import de scène (elle dépend de l'éditeur Pascal, A2) et la création d'un projet Visuel depuis l'accueil (A4 ; `NewDesignDialog` n'était déjà plus branché).
+- Vérification : build ✓ lint ✓ 3 075 tests ✓ ; `check:all` : 3 tests de Pascal en échec en suite complète (machine chargée, erreurs EPERM de liens symboliques sous Windows), verts relancés seuls, aucun fichier de `packages/pascal/` modifié ; accueil, réglages vérifiés dans Chromium sans erreur de console. Connexion : à voir avec Supabase (compte en ligne).
+- Branche `feat/m19-pascal-ui` (dossier `Fabrics-m19`).
+
+### 2026-11-18 — M20 à M25 · Sous-lots et modèle par sous-lot (plan seulement)
+- Demande de l'utilisateur : appliquer à tous les jalons suivants le découpage en sous-lots avec la commande `/model` de chacun, comme pour M19.
+- Fait : `docs/03-ROADMAP.md` : un tableau de sous-lots pour M20 (20.0 à 20.9), M21 (21.0 à 21.8), M22 (22.0 à 22.5), M23 (23.0 à 23.8), M24 (24.1 à 24.7) et M25 (25.1 à 25.6), avec `/model opus` ou `/model sonnet` ; un sous-lot « Décisions » ouvre M20 à M23 (questions métier du roadmap) ; règle ajoutée au déroulé de chaque jalon.
+- Statut : **proposition**, à confirmer dans le plan de chaque jalon. M18 garde son découpage A à F (`docs/phases/M18-plan.md`, branche `feat/m18-bim-model`).
+- Commit : docs(roadmap): sous-lots et modèle par sous-lot de M20 à M25
+
+### 2026-11-18 — M19 · Découpage en sous-lots validé (plan seulement)
+- Décision de l'utilisateur : M19 découpé en 12 sous-lots (A1 à A7 pour l'interface, B1 à B5 pour l'édition 2D/3D), dans cet ordre, avec un test dans le navigateur après chaque sous-lot.
+- Chaque sous-lot porte la commande `/model sonnet` ou `/model opus` à taper avant de le commencer. Claude ne peut pas changer de modèle tout seul : il rappelle la commande au début du sous-lot.
+- Fichier : `docs/03-ROADMAP.md` (section M19). Aucun code ; M19 commence après le gate G1 de M18.
+- Commit : docs(m19): sous-lots et modèle par sous-lot
+
+### 2026-11-18 — M18 · Mise en ligne : base de données et commande de build
+- Fait : sauvegarde `supabase/m18-backup.sql` exécutée (10 projets et 40 versions copiés, nombres égaux). Plan refusé à l'essai à blanc (plan « 16 nov. à 22:10 », écart de 9 mm² sur une surface, lié à l'arrondi du millimètre) : sans objet, car l'utilisateur a choisi de supprimer les projets tests (liste complète : 10 projets, dont 2 « Exemple »). Suppression faite par l'utilisateur dans Supabase (`delete from public.projects`, cascade sur les versions) ; contrôle : 0 projet, 0 version, 10 projets sauvegardés. Aucune conversion lancée (`migrate:plans --apply` non utilisé). Clé `service_role` retirée de `.env.local`.
+- Fait : `docs/05-INSTALLATION.md` décrit la nouvelle commande de build Cloudflare Pages (Bun 1.4.4, `install:pascal`, `build:pascal`, Node 26.13.1) et la section de conversion, devenue sans objet, est remplacée.
+- Fait (par l'utilisateur) : commande réglée dans Cloudflare ; build d'aperçu de la branche `feat/m18-bim-model` sans erreur, vérifié en ligne et validé le 2026-11-18. Branche mergée dans `main`.
+- Commit : docs(m18): commande de build Cloudflare et suivi de la mise en ligne
+
+### 2026-11-18 — M18 · Lot F : métrés sur la scène et corrections EDGE-01
+- Fait : les trois écarts d'EDGE-01 décidés par l'utilisateur sont corrigés dans les métrés. (1) Une ouverture qui dépasse de son mur n'est plus déduite (`isOpeningOutside`, `geometry/openings.ts`, partagé avec l'avertissement existant ; sa surface affichée est 0). (2) Les ouvertures d'un même côté de mur qui se chevauchent sont déduites une seule fois : surface de l'union de leurs rectangles dans l'élévation (`unionArea`, `measurements.ts`). (3) Un mur de hauteur nulle déclenche l'avertissement `wallZeroHeight` (« hauteur nulle », non bloquant) avec texte et conseil français.
+- Écarts voulus : seuls les plans où une ouverture dépasse de son mur ou en chevauche une autre changent de métré (jamais ceux de la baseline M17 : référence inchangée, aucun fichier de référence modifié). Deux anciens tests avaient des ouvertures qui se chevauchaient de 50 mm sans le vouloir : elles sont écartées, valeurs attendues inchangées.
+- Preuves : les trois `it.todo` d'EDGE-01 deviennent des tests (`fixtures.test.ts`) ; 4 tests de `measurements.test.ts` (dépassement, union, recouvrement en hauteur seule, surface jamais négative). Baseline M17 (28 tests : métrés, tableaux Client / Exécution, CSV, XLSX, IFC, SVG, repères `M01` / `P01` / `F01`) identique à travers la scène.
+- Rapport : `docs/phases/M18-report.md` (critères G1, décisions, limites, mise en ligne).
+- Commit : feat(m18): métrés sur la scène et corrections EDGE-01 (lot F)
+
+### 2026-11-18 — M18 · Lot E : collaboration et commentaires sur la scène Pascal
+- Fait : `useCollaboration.ts` : un projet Plan partage sa scène Pascal (`SceneBinding` sur le `Y.Doc` de la salle, clés `sceneMeta` / `sceneNodes`, distinctes de l'ancien format) ; une fois synchronisée, elle remplace la scène locale de l'éditeur (`setSharedPlanBinding`) : un seul historique ; à la fin de la collaboration, retour à une scène locale. Projets Visuel : inchangés (`CollabBinding`).
+- Commentaires (point 5 A) : `src/features/scene/commentAnchors.ts`, `src/features/comments/commentAnchoring.ts` : un commentaire posé sur un élément d'un plan est enregistré sur le nœud qui le porte (premier côté d'un mur à plusieurs côtés), relu sur l'élément affiché ; les commentaires d'avant M18 restent valables.
+- Correctif trouvé par les tests : au retour en scène locale, la scène gardée avec le projet n'est reprise que si elle correspond exactement à l'affichage (sinon le dernier geste aurait été perdu).
+- Preuves : `commentAnchors.test.ts` (ancres, anciens commentaires, épingle qui suit son mur déplacé par un autre éditeur), `editorStore.scene.test.ts` (geste reçu par l'autre personne, annuler ne défait que ses gestes, retour en local sans perte) ; 3063 tests Fabrics OK.
+- À vérifier dans deux navigateurs (serveur temps réel local) à la fin de M18.
+- Commit : feat(m18): collaboration et commentaires sur la scène Pascal (lot E)
+
+### 2026-11-18 — M18 · Lot D : enregistrement de la scène, versions, duplication
+- Fait : `src/features/scene/storedScene.ts` (format enregistré `{ format: 'pascal-scene', version: 5, sceneFormat, scene }`) ; `Project.scene` (scène du projet ouvert, tenue à jour par la liaison) ; lecture : `migrateProject` / `migrateDocument` reconnaissent les deux formats (anciens plans, versions, liens de partage) ; écriture : `toStoredProject` dans `LocalRepository`, `ResilientRepository` et `projectToRow` (Supabase) : un plan n'est enregistré que par sa scène ; suppression d'images : les images d'un plan en scène sont protégées (requête sur le document entier).
+- Version 5 : une ancienne version de Fabrics refuse proprement un plan converti (« version plus récente »), sans l'écraser.
+- Conversion de la base (point 3 B) : `src/features/scene/migrate/bulkMigration.ts` (pure, testée : métrés comparés avant / après, projet laissé intact au moindre écart), `scripts/migrate-plans-m18.ts` (`npm run migrate:plans`, essai à blanc par défaut, `--apply` exige les tables de sauvegarde de `supabase/m18-backup.sql` ; écrit seulement si le projet n'a pas changé depuis sa lecture) ; vérifié dans Node sur la grande maison. **Non lancé** : à faire à la mise en ligne de M18, avec l'accord de l'utilisateur. Les versions déjà enregistrées gardent leur ancien format (lues telles quelles).
+- Preuves : `storedScene.test.ts` (plan enregistré par sa scène, rouvert avec les mêmes métrés, ancien plan rouvert puis réenregistré, duplication, versions des deux formats, refus d'une version plus récente) ; `bulkMigration.test.ts` (une pièce tracée sur une partie d'un espace est refusée et signalée).
+- Vérification : build, lint, 3056 tests Fabrics OK. Tests de Pascal : un premier passage a planté (`nodes` arrêté sans résultat), le second a donné 3 tests du cœur au-delà de 5 s (`architecture.test.ts`, `cut-intent.test.ts`, `registry-isolation.test.ts`) ; relancés seuls : 15 réussis, 0 échec. Machine chargée, aucun fichier de Pascal modifié.
+- Commit : feat(m18): enregistrement des plans en scène Pascal (lot D)
+
+### 2026-11-18 — M18 · Lot C : la scène Pascal devient le document de l'éditeur
+- Fait : `src/features/scene/yScene.ts` (scène dans un `Y.Doc`, une entrée par nœud et par propriété ; fonctions partagées avec `collab/yDocument.ts`) ; `sceneBinding.ts` (`SceneBinding` : chaque geste de l'éditeur → scène chargée par Pascal → seuls les nœuds modifiés écrits ; vue recalculée en gardant les objets inchangés) ; `modelEvents.ts` (« modèle changé ») ; `editorStore.ts` : un projet Plan ouvre sa scène dans un `Y.Doc` local, son historique (`Y.UndoManager`) remplace l'historique local (ADR 0005), les appuis rapides sur les flèches restent une seule étape ; `EditorHeader.tsx` (boutons annuler / rétablir).
+- Comportement nouveau : une pièce fermée par des murs suit un mur déplacé (modèle de Pascal, ADR 0006), à la fin du geste.
+- Preuves : `sceneBinding.test.ts` (créer, modifier, supprimer puis annuler : mêmes identifiants et dimensions, aucun élément fantôme ; geste en direct = une étape ; pièce qui suit son mur ; deux éditeurs : annuler ne défait que ses gestes) ; tests de l'éditeur repris (5 tests comptaient l'ancien historique : ils comptent maintenant les étapes réelles avec `undoDepth()`).
+- Mesures : ~30 ms par geste sur le plan d'exemple, 70 à 90 ms sur la grande maison (machine chargée). Taille : le fichier principal de l'application passe de 1,6 à 2,7 Mo (cœur de Pascal) : chargement à part de l'éditeur de plan à prévoir (risque noté).
+- Transitoire jusqu'au lot E : en collaboration, un plan passe encore par l'ancienne liaison (`CollabBinding`).
+- Commit : feat(m18): la scène Pascal devient le document de l'éditeur (lot C)
+
+### 2026-11-18 — M18 · Lot B : conversion plan Fabrics ↔ scène Pascal
+- Fait : `src/features/scene/` : `migrate/fromFabrics.ts` (plan → scène, fonction pure : niveaux empilés comme Pascal, mur à N côtés → N `wall`, portes / fenêtres / baies → `door` / `window` sur leur côté, pièces → `zone`, mobilier → `item`, axes → `structural-grid`, cotes → `construction-dimension`) ; `nodes/fabricsNodes.ts` (coupe, toiture, escalier, cheminée, plateforme, textes, formes, images, fonds DXF : types déclarés par `registerNode`, sans modifier Pascal) ; `view/toFabricsView.ts` (vue calculée) ; `settle.ts` (chargement par Pascal) ; `view/roomClearFloor.ts`.
+- Une seule conversion m ↔ mm : `mToMm` / `mmToM` de `src/features/units/format.ts` (arrondi au millionième de mm). `zod` lu dans la copie de Pascal (alias).
+- Découvertes : (1) au chargement, Pascal reprend toute pièce fermée par des murs et la redessine à l'axe des murs ; **choix de l'utilisateur : modèle de pièces de Pascal** (ADR 0006), les métrés mesurent le sol intérieur calculé par Pascal ; (2) une dalle Pascal remonte les portes posées dessus (+150 mm sur la terrasse de la grande maison) : les plateformes restent des nœuds Fabrics.
+- Preuves : aller-retour exact (plan de test avec chaque type, exemple, grande maison) ; scène validée par `validateBuildJson` ; 31 pièces sur 31 identiques (surface, périmètre, dimensions) après chargement par Pascal ; **baseline M17 complète identique par la scène** (28 tests) ; HOUSE-01 et HOUSE-02 conformes au calcul à la main pour ce que Fabrics calcule (pièces, murs, ouvertures, trémie ; volumes et dalles en M21) ; EDGE-01 exécuté : identifiants en double refusés avec une erreur claire, unités mêlées OK, 3 écarts de métrés (fenêtre hors du mur déduite, chevauchement non réduit à l'union, pas d'avertissement « hauteur nulle ») **à corriger dans M18, lot F** (choix de l'utilisateur).
+- Commit : feat(m18): conversion plan Fabrics ↔ scène Pascal (lot B)
+
+### 2026-11-18 — M18 · Lot A : branchement technique de Pascal
+- Plan validé par l'utilisateur (`docs/phases/M18-plan.md`) : vue calculée (1 A), `Y.UndoManager` seul historique (2 A), **script de migration de la base Supabase (3 B)**, types de nœuds Fabrics par `registerNode` (4 A), repère du mur d'origine (5 A). Travail dans le dossier séparé `Fabrics-m18`, branche `feat/m18-bim-model`.
+- Fait : `@pascal-app/core` résolu vers sa version compilée (`vite.config.ts`, `paths` dans `tsconfig.app.json`) ; script `npm run build:pascal`, ajouté en tête de `check:all` ; test d'architecture : seul `src/features/scene/` importe `@pascal-app/core` ; premier test (`src/features/scene/smoke.test.ts`) : un mur Pascal validé depuis Fabrics ; ADR 0004 (vue calculée) et 0005 (un seul historique) ; `docs/05-INSTALLATION.md`.
+- À noter : dès que l'application elle-même importera Pascal (lot C), Cloudflare Pages devra aussi installer et compiler Pascal (commande de build à changer, avec l'accord de l'utilisateur).
+- Commit : feat(m18): branchement de @pascal-app/core (lot A)
+
+### 2026-11-18 — M17 · Fixtures : murs pleine hauteur, dalle découpée
+- Décision de l'utilisateur : les murs passent sur toute la hauteur et la dalle est découpée autour (remplace « la dalle prime »).
+- Fait : HOUSE-02 : murs sur 3000 mm aux deux niveaux (nets 294,44 m², 48,838 m³) ; dalle de l'étage 80 − 8,75 (emprise des murs du RdC) − 4,51 (trémie) = 66,74 m², 13,348 m³ ; total murs + dalles 78,186 m³ (inchangé, sans recouvrement). HOUSE-01 inchangé.
+- Commit : docs(m17): fixtures avec murs pleine hauteur et dalle découpée
+
+### 2026-11-18 — M17 · Décisions sur les fixtures
+- Décisions de l'utilisateur : baie hors du mur **rejetée** (jamais déplacée en silence) ; baies qui se chevauchent : chevauchement **signalé**, surface de l'**union** déduite ; dalles placées comme dans Pascal (dessus à l'altitude du niveau, épaisseur vers le bas) et la **dalle prime** sur les murs (murs arrêtés sous la dalle du dessus).
+- Fait : `fixtures/*/spec.json` mis à jour. HOUSE-02 : murs du rez-de-chaussée mesurés sur 2800 mm ; murs et dalles ajoutés aux résultats attendus (murs nets 283,98 m², 47,088 m³ ; dalles 31,098 m³ ; total 78,186 m³ sans recouvrement). EDGE-01 : cas 1 et 2 précisés (hauteur 1350 mm, allège 900 mm ; union 2,70 m²). HOUSE-01 inchangé.
+- Commit : docs(m17): décisions sur les fixtures (rejet, union, altitude des dalles)
+
+### 2026-11-18 — M17 · Relecture des fixtures HOUSE-01, HOUSE-02, EDGE-01
+- Fait : rapport de relecture de l'utilisateur enregistré (`docs/phases/M17-fixtures-review.md`). HOUSE-01 et HOUSE-02 : calculs confirmés, aucune erreur arithmétique. EDGE-01 : sept cas analysés, **aucun test exécuté** (à faire en M18).
+- Décisions à prendre : rejet ou décalage d'une baie hors mur ; déduction des chevauchements de baies ; altitudes des dalles pour éviter le double comptage murs + dalles.
+
+### 2026-11-18 — M17 · CI GitHub verte sur Linux
+- Fait : premier passage de la CI en échec (929 puis 23 échecs). Causes : paquets de Pascal non compilés (étape turbo build ajoutée) ; tests IFC qui lisent des fichiers d'exemple absents de Git (6 fichiers sautés en CI, uniquement quand les fichiers manquent). Diagnostic des échecs ajouté dans `scripts/test-pascal.mjs`.
+- Résultat : `check:all` vert sur Linux (run `a89a7f0`). Pas de fichier de référence Linux : tout échec est bloquant.
+- Détails : `docs/phases/M17-report.md` § 8.
+- Commits : `f5dc4e4`, `edcefca`, `a89a7f0`
+
+### 2026-11-18 — M17 · Audit et intégration de Pascal (gate G0)
+- Fait : outils (Node 26.13.1, Bun 1.4.4) ; Pascal lancé dans son dossier (19 394 réussis, 71 échecs Windows, 8 ignorés) ; baseline Fabrics (`baseline/fabrics/`, 24 fichiers) et fixtures HOUSE-01 / HOUSE-02 / EDGE-01 ; `docs/capabilities.md`, `docs/regression-checklist.md`, `docs/screen-map.md` (D80) ; ADR 0001 à 0003 ; copie de Pascal dans `packages/pascal/` (code inchangé), installée par Bun (`npm run install:pascal`) ; scripts `test:pascal`, `lint:pascal`, `check:duplicates`, `check:all` ; GitHub Actions ; IfcOpenShell (`tools/ifc/`) ; `THIRD_PARTY_NOTICES.md`, `docs/risks.md`.
+- Résultat clé : tests de Pascal intégré **identiques** à ceux de son dossier, paquet par paquet ; lint Biome identique ; `src/` n'importe rien de Pascal (application inchangée).
+- Décisions de l'utilisateur : Lingui retenu pour les traductions (doublon `fr.ts` / Lingui) ; jscpd validé (seuil 1,2 %, mesuré 1,05 %).
+- Constats : workspaces npm abandonnés au profit d'une installation Bun séparée (versions différentes de `bun.lock`, 3 échecs de plus dans `viewer`, ADR 0002) ; export IFC de Fabrics non strictement valide (R14, M22) ; licences des objets 3D, textures et sons de Pascal à vérifier.
+- Détails : `docs/phases/M17-report.md`.
+- Commits : `feat(m17): baseline Fabrics…`, `feat(m17): contrôle IFC…`, `fix(m17): CSV de la baseline…`, `feat(m17): intégration de Pascal Editor…`, `docs(m17): rapport…`
+
+### 2026-11-18 — Roadmap · effets, navigation et UX de Pascal (D81)
+- Fait : décision D81 ; M19 lot A liste les effets visuels et sonores, modes et options de navigation, gestes et prise en main de Pascal à garder tels quels, avec un critère de comparaison côte à côte.
+- Aucun code modifié.
+- Commit : docs: effets, navigation et UX de Pascal (D81)
+
+### 2026-11-17 — Roadmap · interface et prise en main de Pascal (D80)
+- Fait : décision D80 (toute l'interface de Pascal, en restant sur Vite) ; `docs/03-ROADMAP.md` : principe mis à jour, carte des écrans ajoutée en M17, M19 devient « Interface Pascal et édition 2D/3D professionnelle » avec un lot A Interface ; doublons `fr.ts` / Lingui et composants d'interface ajoutés ; `CLAUDE.md`, `docs/01-PRODUIT.md`, `docs/02-ARCHITECTURE.md` alignés.
+- Aucun code modifié.
+- Commit : docs: interface et prise en main de Pascal (D80)
+
+### 2026-11-17 — Roadmap · phase « Fabrics + Pascal » (M17 → M25)
+- Fait : la roadmap Pascal / IfcOpenShell téléchargée par l'utilisateur est adaptée à Fabrics et intégrée dans `docs/03-ROADMAP.md`, **seul roadmap officiel** : principe « Fabrics + Pascal Editor + amélioration », règle RÉUTILISER → ÉTENDRE → REMPLACER, mécanismes anti-duplication et anti-régression, 17 modules finaux, fixtures HOUSE-01 / HOUSE-02 / EDGE-01 en mm, jalons M17 à M25 avec gates G0 à G8, risques.
+- Audit de Pascal (clone local, commit `7f30521`, MIT) : monorepo bun avec `core`, `viewer`, `editor`, `nodes`, `ifc-converter`, `geometry-script`, `mcp`, `cli` ; mêmes versions de three (0.187), React (19.3) et R3F (9.8) que Fabrics ; scène en mètres ; rendu WebGPU avec repli WebGL2 ; IFC import (web-ifc) et export IFC4 ; Fabrics est en avance sur les façades, coupes, cotes Client / Exécution, collaboration, versions et commentaires.
+- Décisions D75 à D79 (ci-dessous). Docs mises à jour : `CLAUDE.md` (périmètre, licences, règles globales, commandes), `docs/01-PRODUIT.md`, `docs/02-ARCHITECTURE.md` (dépendances, « Intégration de Pascal Editor »), `docs/06-BIBLIOTHEQUE.md`.
+- Aucun code modifié.
+- Commit : docs: roadmap Fabrics + Pascal (M17 à M25)
 
 ### 2026-11-16 — Mise en ligne · collaboration en direct activée sur le site publié
 - Constat : le code local, GitHub et le site Cloudflare Pages étaient identiques, mais `VITE_COLLAB_URL` n'existait que dans `.env.local`. Le site en ligne n'avait donc pas d'adresse de serveur temps réel : pas d'édition à plusieurs, pas de présence, pas de « En direct ». Supabase (toutes les tables) et le Worker `fabrics-collab` répondaient normalement.
@@ -1550,6 +2386,14 @@ Docs mises à jour : `CLAUDE.md`, `docs/01-PRODUIT.md`, `docs/02-ARCHITECTURE.md
 | D72 | Conservation des versions | Étapes détaillées (toutes les ~2 min de travail) gardées 24 h ; ensuite la dernière étape de chaque session ; après 30 jours, une version automatique par jour ; versions nommées jamais supprimées automatiquement. (Précisé au lot A le 2026-11-15 : « tout garder 30 jours » aurait pu dépasser l'offre gratuite de Supabase sur un plan très modifié.) | Historique fin pour réparer une erreur récente, place limitée sur l'offre gratuite. |
 | D73 | Qui voit et restaure l'historique | **Choix de l'utilisateur le 2026-11-15** : tous les membres voient l'historique (lecteurs compris) ; seuls les éditeurs et le propriétaire restaurent. « Faire une copie » d'une version : tout membre connecté (la copie lui appartient). | Transparence pour tous ; le contenu ne change que par ceux qui peuvent déjà le modifier. |
 | D74 | Qui peut commenter | **Choix de l'utilisateur le 2026-11-15** : tous les membres, lecteurs compris ; pas de commentaires sur le lien public de partage. | Valider un plan sans pouvoir le modifier. |
+| D75 | Base de la suite du projet | **Choix de l'utilisateur le 2026-11-17** : Fabrics reste l'application (interface et prise en main, métrés, Supabase, collaboration, historique, commentaires) ; on y intègre tout ce qu'on peut de Pascal Editor (applications, paquets, scripts, configurations, conventions, moteur 3D, modèle de scène BIM, objets et opérations, import / export, MCP, composants d'interface). | Profiter d'un moteur BIM open source complet sans perdre ce que Fabrics fait déjà mieux. |
+| D76 | Prix et devis | **Choix de l'utilisateur le 2026-11-17** : l'interdiction « aucun prix, aucun devis » est levée ; DQE chiffré en M23, prix toujours fournis par l'utilisateur, jamais inventés, montants exacts. | Livrer métrés **et** DQE à partir du même modèle. |
+| D77 | Clean room et provenance | **Choix de l'utilisateur le 2026-11-17** : toutes les règles « clean room » et de provenance sont supprimées de `CLAUDE.md` ; on utilise librement les dépôts open source (code, objets, matériaux) en vérifiant les licences avant redistribution commerciale et en gardant les notices (`THIRD_PARTY_NOTICES.md`). | Le projet s'appuie désormais sur des dépôts open source. |
+| D78 | Paquets Pascal | **Choix de l'utilisateur le 2026-11-17** : tous les paquets de Pascal entrent dans Fabrics (workspaces npm, `packages/pascal/`) ; leurs dépendances sont acceptées en bloc ; toute autre dépendance demande toujours un accord. | Réutiliser le code tel quel au lieu de le recopier, et pouvoir reprendre les mises à jour de Pascal. |
+| D79 | Source de vérité | **Choix de l'utilisateur le 2026-11-17** : la scène Pascal devient l'unique modèle des projets Plan (stockage en mètres, affichage toujours en mm, m², m³) ; migration testée des plans existants en M18 ; les projets Visuel gardent `FabricsDocument`. | Une seule source pour la 2D, la 3D, les métrés, l'IFC et le DQE, sans traduction permanente entre deux modèles. |
+| D80 | Interface et prise en main | **Choix de l'utilisateur le 2026-11-17** (précise D75) : on prend aussi **toute l'interface et la prise en main de Pascal** (accueil, éditeur, réglages, import, connexion, aide). Les fonctions de Fabrics y sont reconstruites (métrés Client / Exécution, commentaires, historique, présence, partage, export, DQE) ; l'éditeur Visuel reste à part, dans le même style. **On reste sur Vite** (composants de `apps/editor` repris sans Next.js). Remplace l'interface choisie en M15 bis et la prise en main de M11 quater : leurs **fonctions** restent exigées par la liste de non-régression. | Une seule interface cohérente, celle du moteur repris, sans perdre ce que fait Fabrics. |
+| D81 | Expérience de Pascal | **Souhait de l'utilisateur le 2026-11-18** (précise D80) : tous les effets visuels et sonores, la navigation, les options de navigation et l'UX de Pascal sont gardés tels quels dans Fabrics ; ils entrent dans la liste de non-régression (comparaison avec Pascal lancé seul). Les sons se coupent dans les réglages. | L'utilisateur apprécie l'expérience de Pascal : elle ne doit pas être appauvrie par l'intégration. |
+| D82 | Raccourcis clavier | **Choix de l’utilisateur le 2026-11-27** : entre les anciens raccourcis de Fabrics et ceux de Revit (« une version Revit plus facile pour tous »). Une lettre par outil (W mur, P pièce, B porte, F fenêtre, D cote, A axes, O objets…) **et** les codes Revit (WA, RM, DR, WN, DI, GR, CM…). La vue ne se déplace plus avec W/A/S/D mais avec les flèches, quand rien n’est sélectionné. Fait le même jour, hors jalon. | Les débutants retiennent une lettre ; les habitués de Revit gardent leurs réflexes. |
 | D67 | Miniature dans le cloud | La miniature (image encodée en texte) est stockée telle quelle dans la colonne `thumbnail_path` de `projects`, sans fichier Storage. | Évite une URL signée par carte de l'accueil ; le nom de la colonne est trompeur mais le schéma reste inchangé. À revoir si la base grossit trop. |
 | D66 | Étiquettes de cote automatiques | **Choix de l'utilisateur le 2026-11-12** : calculées à l'affichage et dans les exports, jamais enregistrées ; longueurs de murs et largeurs d'ouvertures ; seule la case `plan.showDimensionLabels` est enregistrée. | Elles suivent le plan sans alourdir le document (même principe que les cotes Client / Technique). |
 
@@ -1702,9 +2546,26 @@ Docs mises à jour : `CLAUDE.md`, `docs/01-PRODUIT.md`, `docs/02-ARCHITECTURE.md
 - Correctif : `image.crossOrigin = 'anonymous'` dans `useAssetImage.ts` (Supabase Storage renvoie bien `Access-Control-Allow-Origin: *`). La cause d'un échec est désormais écrite dans la console (`ExportDialog.tsx`). Build, lint, 2978 tests OK.
 
 ## Idées (hors jalon en cours)
+- **Compositions de mur en français et adaptées aux chantiers locaux (option B du 2026-12-04)** : traduire la liste « Préréglage » de Pascal (aujourd'hui « Exterior CMU 8" — stucco », etc.) et ajouter parpaing 150 mm et 200 mm enduit, brique, cloison en briquette… Touche le code de Pascal (`wall-assembly.ts`) et les métrés (baseline) : à planifier.
+- ~~**Guides pas à pas pour les autres points de l'onglet Contrôles**~~ : fait le 2026-12-04.
+- **PDF des tableaux (M23)** : faire passer à la ligne une désignation trop longue au lieu de la couper par « … » (mise en page commune aux métrés et au DQE).
+- **Console de l'éditeur (vu en M23)** : 5 messages React « Attempted to synchronously unmount a root while React was already rendering » à l'ouverture d'un plan, présents avant M23 ; à examiner (sans effet visible constaté).
+- **DQE (M23)** : correction à la main « changer de poste » et « ajouter une ligne » (la logique existe, `QuantityOverride`) ; l'écran ne propose aujourd'hui que « Retirer de ce poste ».
+- ~~**Contrôle du SQL dans `npm run check:all` (M23)**~~ : fait à la clôture de M23 (`npm run check:sql`, PGlite, accord de l'utilisateur le 2026-11-27).
+- **Plans d'exemple (M21 21.7)** : donner un matériau aux quelques cloisons qui n'en ont pas, pour que le contrôle « mur sans matériau » ne s'y affiche plus (change leurs dessins et la 3D : baseline).
+- **Métrés, raccord de trois murs ou plus (M21 21.6)** : couper la pointe d'angle comme Pascal (volume et faces exacts), au lieu de marquer ces quantités « provisoires ». Change les métrés existants (baseline) : à décider. Voir `docs/phases/M21-ifc-comparison.md`.
+- ~~**M22, IfcSpace**~~ : fait en 22.2 (contour tracé, D22-5).
+- **Pièces et trémies de Pascal (M22 22.5)** : déduire de la surface nette d'une pièce les trémies dessinées dans Pascal (`floor-opening`), comme celles des escaliers de Fabrics ; au réimport d'un IFC, la trémie d'escalier ne revient que comme trou de dalle.
+- **Trémies tracées au plafond (M22 22.5)** : les déduire de la dalle du niveau du dessus (`drawnOn: 'ceiling'`).
+- **IFC, quantités des toitures et escaliers (M22)** : écrire leurs `Qto_RoofBaseQuantities` / `Qto_StairFlightBaseQuantities` depuis les quantités de M21.
+- **Essai dans Revit (M22, D22-3)** : ouvrir HOUSE-01 dans Revit quand une licence est disponible.
+- **Performance, lot 2 Alléger (remis à plus tard le 2026-11-18)** : l'accueil charge encore le moteur de Pascal (1,7 Mo) par le chemin enregistrement → conversion des scènes (`storedScene` → `sceneBinding` / `toFabricsView`) ; modules arbres, environnement et ossature chargés même quand le projet ne les utilise pas ; regrouper les ~1 100 petits fichiers JavaScript ; budget de poids dans `npm run check:all`.
+- **Performance, lot 3 Fluidité (remis à plus tard le 2026-11-18)** : mesurer avec le profileur de React ce que Fabrics refait à chaque modification dans Pascal (métrés, enregistrement, collaboration), regrouper les calculs, supprimer les rendus inutiles ; mesures sur une machine avec carte graphique.
 - Saisie de longueur au clavier pour les autres outils de tracé (pièce, cote, plateforme, rectangle largeur × hauteur).
+- Accrochage de Pascal sur les traits d'un fond DXF importé (nœud `fabrics:annotation`) et sur le niveau de référence (comme l'ancien plan, M11 bis lots A et C).
 
 <!-- Demandes de l'utilisateur ou idées de Claude à prioriser plus tard. -->
+- Déduire de la surface d'une pièce les cloisons dont un bout est libre (cloison de douche), comme Revit (D20-12, option B non retenue le 2026-11-22) : change les métrés de tous les projets.
 - ~~Signaler les irrégularités de dessin qui faussent cotes et métrés~~ : fait en M11 bis, lot H (2026-11-12) pour les écarts et superpositions de murs. Reste à étudier : objets posés à quelques mm d'un mur, murs plus courts que leur épaisseur, bouts de mur sur la face (et pas l'axe) d'un autre mur dessinés en biais, raccords sur un sommet d'un tracé à plusieurs côtés.
 - ~~Aimantation sur les sommets et les traits d'un fond DXF importé~~ : planifié dans M11 bis, lot A (2026-11-12).
 - ~~Reprendre les textes d'un DXF importé et exporter dans le DXF les escaliers, plateformes, toitures et cheminées~~ : planifié dans M11 bis, lot E (2026-11-12).
@@ -1724,7 +2585,7 @@ Docs mises à jour : `CLAUDE.md`, `docs/01-PRODUIT.md`, `docs/02-ARCHITECTURE.md
 - ~~Aimantation des murs et des sommets sur ceux du niveau de référence~~ : planifié dans M11 bis, lot C (2026-11-12).
 - ~~Pivoter un objet de 90° au clavier~~ : fait, `Maj + R` (décidé par l'utilisateur).
 - Régler le nord avec le capteur d'orientation d'un téléphone (boussole réelle) : non fait en M11 ter (autorisations, inutile sur PC), à reprendre si le besoin vient du terrain.
-- Assistant IA « Demander quelque chose » : reporté à la demande de l'utilisateur (après M14, à rediscuter).
+- ~~Assistant IA « Demander quelque chose »~~ : planifié en M25 (2026-11-17).
 - Bibliothèque (voir `docs/06-BIBLIOTHEQUE.md`, section 10), hors M7 : import de symboles SVG / DXF par l'utilisateur, niveau de détail « détaillé », variantes de style. Pose contre un mur, hauteurs 3D, bibliothèque personnelle, étiquettes de cote et annotations de plan sont planifiées dans M11 bis, lot F (2026-11-12).
 - Plafonds : tableau dans les métrés et cote sous plafond (plan Technique) sont planifiés dans M11 bis, lot G (confirmés le 2026-11-12, D63). Faux plafond : confirmé.
 - E-mails Supabase (M13) : l'envoi par défaut est limité à quelques e-mails par heure (atteint pendant les tests). Avant d'ouvrir à de vrais utilisateurs : brancher un service d'envoi (Supabase, Authentication, SMTP Settings). Connexion Google : finalement en place (voir l'entrée « Connexion Google »).

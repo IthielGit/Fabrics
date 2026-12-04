@@ -13,6 +13,13 @@ import { prismsOf, type Prism } from './section'
  */
 export type DrawFill = 'white' | 'black' | 'light' | 'wall' | 'none'
 
+/**
+ * Catégorie (calque) d'un élément dessiné, pour la visibilité (M20 20.5) : murs coupés, poteaux,
+ * menuiseries, escaliers, mobilier, noms de pièces, cotes, repères (portes, fenêtres, nord, niveau),
+ * axes. Absente : toujours visible (sols, découpes des ouvertures, cadres de feuille).
+ */
+export type DrawCategory = 'walls' | 'columns' | 'openings' | 'stairs' | 'furniture' | 'rooms' | 'dimensions' | 'marks' | 'axes'
+
 export interface DrawPolygon {
   points: [number, number][]
   fill: DrawFill
@@ -35,6 +42,8 @@ export interface DrawPolygon {
    * contours. Absente : pas de hachure.
    */
   hatch?: Segment[]
+  /** Catégorie pour la visibilité (M20 20.5). */
+  category?: DrawCategory
 }
 
 /**
@@ -74,6 +83,8 @@ export interface DrawLine {
   weight?: 'heavy' | 'cut' | 'normal' | 'hair'
   /** Trait gris (cotes de niveaux, filets) plutôt que noir. */
   muted?: boolean
+  /** Catégorie pour la visibilité (M20 20.5). */
+  category?: DrawCategory
 }
 
 export interface DrawText {
@@ -88,6 +99,13 @@ export interface DrawText {
   muted?: boolean
   /** Rotation en degrés autour de (x, y), sens horaire à l'écran (texte d'une cote verticale : -90). */
   angle?: number
+  /** Catégorie pour la visibilité (M20 20.5). */
+  category?: DrawCategory
+  /**
+   * Masque (M20 20.5) : fond blanc sous le texte, qui cache les traits dessous (noms de pièces sur le
+   * mobilier).
+   */
+  mask?: boolean
 }
 
 export interface Drawing {
@@ -242,8 +260,10 @@ function planRole(prism: Prism, cutV: number): PlanRole | null {
   switch (prism.kind) {
     case 'slab':
     case 'platform':
-    case 'step':
       return 'floor'
+    // Escaliers : dessinés avec la géométrie de plan de Pascal (ADR 0007), pas par leurs marches 3D.
+    case 'step':
+      return null
     case 'wall':
     case 'chimney':
     case 'frame':
@@ -268,6 +288,10 @@ const PLAN_ORDER: Record<PlanRole, number> = { floor: 0, below: 1, glass: 2, cut
 export interface PlanOverlay {
   lines: DrawLine[]
   texts: DrawText[]
+  /** Fonds (masques blancs des objets), peints sur les sols et sous les murs coupés. */
+  polygons?: DrawPolygon[]
+  /** Matière coupée posée sur les murs (poteaux de Pascal, noir plein), peinte par-dessus les murs coupés. */
+  cutPolygons?: DrawPolygon[]
 }
 
 export function levelPlanDrawing(
@@ -276,6 +300,8 @@ export function levelPlanDrawing(
   fontMm?: number,
   /** Cotes à ajouter (M10 ter lot B), construites avec la hauteur de texte du dessin. */
   overlay?: (fontMm: number) => PlanOverlay | null,
+  /** Escaliers et mobilier de Pascal du niveau (ADR 0007), en coordonnées du plan. */
+  symbolsOfPascal?: PlanOverlay | null,
 ): Drawing | null {
   const cutV = level.elevation + PLAN_CUT_HEIGHT
   const items = prismsOf(model)
@@ -309,6 +335,12 @@ export function levelPlanDrawing(
       maxY = Math.max(maxY, p.y)
     }
   }
+  for (const p of [...[...(symbolsOfPascal?.polygons ?? []), ...(symbolsOfPascal?.cutPolygons ?? [])].flatMap((q) => q.points), ...(symbolsOfPascal?.lines ?? []).flatMap((l) => [[l.x1, l.y1], [l.x2, l.y2]] as [number, number][])]) {
+    minX = Math.min(minX, p[0])
+    maxX = Math.max(maxX, p[0])
+    minY = Math.min(minY, p[1])
+    maxY = Math.max(maxY, p[1])
+  }
   const font = fontMm ?? autoFontMm(maxX - minX, maxY - minY)
   // Les cotes agrandissent le cadre : elles sont à l'extérieur des murs.
   const extra = overlay?.(font) ?? null
@@ -335,19 +367,34 @@ export function levelPlanDrawing(
     if (role === 'cut' && prism.material) {
       // Mur coupé avec un matériau : blanc hachuré, cerné de son contour sans coutures.
       hatchedIndices.push(index)
-      return hatched(points, prism.material, font, 0)
+      return { ...hatched(points, prism.material, font, 0), category: 'walls' }
     }
     if (role === 'cut' && prism.kind !== 'frame') {
       // Murs et cheminées coupés : noir plein, sans trait, pour que les morceaux se fondent.
-      return { points, fill: 'black', edges: points.map(() => false), layer: 0 }
+      return { points, fill: 'black', edges: points.map(() => false), layer: 0, category: 'walls' }
     }
-    if (role === 'cut') return { points, fill: 'black' }
+    if (role === 'cut') return { points, fill: 'black', category: 'openings' }
     if (role === 'floor') return { points, fill: 'light' }
-    return { points, fill: 'white' }
+    // Allèges et murets vus sous la coupe : avec les murs ; vitres : avec les menuiseries.
+    return { points, fill: 'white', category: role === 'glass' ? 'openings' : 'walls' }
   })
   const dx = margin - minX
   const dy = margin - minY
   const at = (p: { x: number; y: number }): [number, number] => [p.x + dx, p.y + dy]
+  const shift = (l: DrawLine): DrawLine => ({ ...l, x1: l.x1 + dx, x2: l.x2 + dx, y1: l.y1 + dy, y2: l.y2 + dy })
+  // Masques des objets de Pascal : sur les sols, sous les allèges, vitres et murs coupés.
+  const firstAbove = items.findIndex((item) => item.role !== 'floor')
+  const masks: DrawPolygon[] = (symbolsOfPascal?.polygons ?? []).map((q) => ({
+    ...q,
+    points: q.points.map(([x, y]) => [x + dx, y + dy] as [number, number]),
+  }))
+  polygons.splice(firstAbove < 0 ? polygons.length : firstAbove, 0, ...masks)
+  for (let k = 0; k < cutIndices.length; k++) if (cutIndices[k] >= firstAbove && firstAbove >= 0) cutIndices[k] += masks.length
+  for (let k = 0; k < hatchedIndices.length; k++) if (hatchedIndices[k] >= firstAbove && firstAbove >= 0) hatchedIndices[k] += masks.length
+  // Poteaux de Pascal : noir plein, par-dessus les murs coupés (hachurés ou non).
+  for (const q of symbolsOfPascal?.cutPolygons ?? []) {
+    polygons.push({ ...q, points: q.points.map(([x, y]) => [x + dx, y + dy] as [number, number]) })
+  }
   const symbolLines: DrawLine[] = []
   for (const symbol of symbols) {
     // Découpe : efface le mur, les cadres et l'allège dans l'ouverture (fond blanc, sans contour).
@@ -357,7 +404,7 @@ export function levelPlanDrawing(
       for (let i = 0; i + 1 < points.length; i++) {
         const [x1, y1] = at(points[i])
         const [x2, y2] = at(points[i + 1])
-        symbolLines.push({ x1, y1, x2, y2, ...(dashed ? { dashed: true, weight: 'hair' as const } : {}) })
+        symbolLines.push({ x1, y1, x2, y2, category: 'openings', ...(dashed ? { dashed: true, weight: 'hair' as const } : {}) })
       }
     }
     for (const line of symbol.lines) push(line, false)
@@ -368,9 +415,10 @@ export function levelPlanDrawing(
     height: maxY - minY + margin * 2,
     polygons,
     lines: [
-      ...hatchedOutline(polygons, cutIndices, hatchedIndices),
+      ...(symbolsOfPascal?.lines ?? []).map(shift),
+      ...hatchedOutline(polygons, cutIndices, hatchedIndices).map((l) => ({ ...l, category: 'walls' as const })),
       ...symbolLines,
-      ...(extra?.lines ?? []).map((l) => ({ ...l, x1: l.x1 + dx, x2: l.x2 + dx, y1: l.y1 + dy, y2: l.y2 + dy })),
+      ...(extra?.lines ?? []).map(shift),
     ],
     texts: (extra?.texts ?? []).map((t) => ({ ...t, x: t.x + dx, y: t.y + dy })),
   }

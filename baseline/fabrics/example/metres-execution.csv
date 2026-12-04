@@ -1,0 +1,410 @@
+﻿Métrés
+Projet;Exemple : maison à étage
+Date;17/11/2026
+Application;Fabrics
+Unités;Longueurs en mm, surfaces en m², volumes en m³
+Remarque;Les totaux sont calculés sur les valeurs exactes, avant arrondi : ils peuvent différer de quelques centièmes de la somme des lignes affichées. Repères valables à la date du document.
+
+Pièces
+Niveau;Nom;Surface au tracé (m²);Périmètre (mm);Trémie (m²);Surface nette (m²)
+Rez-de-chaussée;Séjour;31,85;22800;0,00;31,85
+Rez-de-chaussée;Cuisine;18,29;18000;0,00;18,29
+Rez-de-chaussée;Entrée;13,44;14800;0,00;13,44
+Rez-de-chaussée;WC et buanderie;4,80;9400;0,00;4,80
+Étage 1;Chambre parentale;15,19;16000;0,00;15,19
+Étage 1;Chambre 2;15,68;16200;0,00;15,68
+Étage 1;Salle de bains;8,68;11800;0,00;8,68
+Étage 1;Bureau;8,99;12000;0,00;8,99
+Étage 1;Palier;13,44;14800;5,06;8,38
+Étage 1;Dressing;4,80;9400;0,00;4,80
+Total;;135,16;145200;5,06;130,10
+
+Plafonds
+Surface de plafond : surface au sol de la pièce, trémies d’escalier retirées. Un faux plafond est listé sur une ligne à part : sa surface n’est pas ajoutée au total.
+Niveau;Pièce;Surface de plafond (m²);Hauteur sous plafond (mm);Périmètre (mm)
+Rez-de-chaussée;Séjour;31,85;2500;22800
+Rez-de-chaussée;Cuisine;18,29;2500;18000
+Rez-de-chaussée;Entrée;13,44;2500;14800
+Rez-de-chaussée;WC et buanderie;4,80;2500;9400
+Étage 1;Chambre parentale;15,19;2500;16000
+Étage 1;Chambre 2;15,68;2500;16200
+Étage 1;Salle de bains;8,68;2500;11800
+Étage 1;Bureau;8,99;2500;12000
+Étage 1;Palier;8,38;2500;14800
+Étage 1;Dressing;4,80;2500;9400
+Total;;130,10;;
+
+Murs
+Surface 1 face : longueur de l’axe × hauteur. Surface 2 faces : les deux faces mesurées sur les faces (onglets compris), ouvertures déduites sur chaque face. Volume : sur l’axe, ouvertures déduites.
+Niveau;Réf.;Nom;Longueur de l’axe (mm);Épaisseur (mm);Hauteur (mm);Surface 1 face sur l’axe, brute (m²);Ouvertures (m²);Surface 1 face sur l’axe, nette (m²);Longueur des faces (mm);Surface 2 faces, brute (m²);Surface 2 faces, nette (m²);Volume des murs (m³)
+Rez-de-chaussée;M02;Mur extérieur;35800;200;2500;89,50;12,21;77,29;70800;177,00;152,58;15,46
+Rez-de-chaussée;M01;Cloison;6700;200;2500;16,75;3,78;12,97;12800;32,00;24,44;2,49
+Rez-de-chaussée;M03;Cloison;6100;200;2500;15,25;1,89;13,36;11600;29,00;25,22;2,57
+Rez-de-chaussée;M04;Cloison;3400;200;2500;8,50;1,89;6,61;6400;16,00;12,22;1,22
+Étage 1;M08;Mur extérieur;35800;200;2500;89,50;8,10;81,40;70400;176,00;159,80;16,28
+Étage 1;M07;Cloison;6700;200;2500;16,75;3,78;12,97;12600;31,50;23,94;2,49
+Étage 1;M06;Cloison;5100;200;2500;12,75;0,00;12,75;9800;24,50;24,50;2,45
+Étage 1;M09;Cloison;6100;200;2500;15,25;3,78;11,47;11400;28,50;20,94;2,19
+Étage 1;M05;Cloison;3300;200;2500;8,25;0,00;8,25;6200;15,50;15,50;1,55
+Étage 1;M10;Cloison;3400;200;2500;8,50;1,89;6,61;6400;16,00;12,22;1,22
+Total;;;112400;;;281,00;37,32;243,68;218400;546,00;471,36;47,94
+
+Ouvertures
+Niveau;Réf.;Nom;Type;Style;Mur;Réf. du mur;Largeur (mm);Hauteur (mm);Allège (mm);Surface (m²)
+Rez-de-chaussée;F01;Fenêtre Séjour 1;Fenêtre;Deux vantaux;Mur extérieur;M02;1200;1000;900;1,20
+Rez-de-chaussée;F02;Fenêtre Cuisine 1;Fenêtre;Deux vantaux;Mur extérieur;M02;1200;1000;900;1,20
+Rez-de-chaussée;F03;Fenêtre Cuisine 2;Fenêtre;Deux vantaux;Mur extérieur;M02;1200;1000;900;1,20
+Rez-de-chaussée;F05;Fenêtre WC et buanderie 1;Fenêtre;Deux vantaux;Mur extérieur;M02;600;600;1500;0,36
+Rez-de-chaussée;F04;Fenêtre Séjour 2;Fenêtre;Deux vantaux;Mur extérieur;M02;1200;1000;900;1,20
+Rez-de-chaussée;F06;Baie Séjour 3;Baie;Coulissante;Mur extérieur;M02;2400;2150;0;5,16
+Rez-de-chaussée;P05;Porte Entrée 3;Porte;Battant;Mur extérieur;M02;900;2100;0;1,89
+Rez-de-chaussée;P01;Porte Séjour 1;Porte;Battant;Cloison;M01;900;2100;0;1,89
+Rez-de-chaussée;P03;Porte Séjour 2;Porte;Battant;Cloison;M01;900;2100;0;1,89
+Rez-de-chaussée;P02;Porte Entrée 1;Porte;Battant;Cloison;M03;900;2100;0;1,89
+Rez-de-chaussée;P04;Porte Entrée 2;Porte;Battant;Cloison;M04;900;2100;0;1,89
+Étage 1;F07;Fenêtre Chambre parentale 1;Fenêtre;Deux vantaux;Mur extérieur;M08;900;1000;900;0,90
+Étage 1;F08;Fenêtre Salle de bains 1;Fenêtre;Deux vantaux;Mur extérieur;M08;1200;1000;900;1,20
+Étage 1;F09;Fenêtre Bureau 1;Fenêtre;Deux vantaux;Mur extérieur;M08;1200;1000;900;1,20
+Étage 1;F11;Fenêtre Bureau 2;Fenêtre;Deux vantaux;Mur extérieur;M08;1200;1000;900;1,20
+Étage 1;F13;Fenêtre Chambre 2 – 2;Fenêtre;Deux vantaux;Mur extérieur;M08;1200;1000;900;1,20
+Étage 1;F12;Fenêtre Chambre 2 – 1;Fenêtre;Deux vantaux;Mur extérieur;M08;1200;1000;900;1,20
+Étage 1;F10;Fenêtre Chambre parentale 2;Fenêtre;Deux vantaux;Mur extérieur;M08;1200;1000;900;1,20
+Étage 1;P06;Porte Chambre parentale 1;Porte;Battant;Cloison;M07;900;2100;0;1,89
+Étage 1;P09;Porte Chambre 2 – 1;Porte;Battant;Cloison;M07;900;2100;0;1,89
+Étage 1;P07;Porte Palier 1;Porte;Battant;Cloison;M09;900;2100;0;1,89
+Étage 1;P08;Porte Palier 2;Porte;Battant;Cloison;M09;900;2100;0;1,89
+Étage 1;P10;Porte Palier 3;Porte;Battant;Cloison;M10;900;2100;0;1,89
+Total;;;;;;;;;;37,32
+
+Escaliers
+Niveau;Nom;Forme;Emmarchement (mm);Nombre de contremarches;Hauteur de contremarche (mm);Nombre de girons;Giron (mm);Remarque
+Rez-de-chaussée;Escalier;En L;1000;15;180;14;250;
+
+Toitures
+Surface réelle = surface au sol (débord compris) ÷ cosinus de la pente. Égouts, faîtage et arêtiers débord compris. Quantités seulement, aucun prix.
+Niveau;Nom;Forme;Pente (°);Débord (mm);Surface au sol (m²);Surface réelle (m²);Faîtage (mm);Égouts (mm);Arêtiers (mm);Pignons;Remarque
+Étage 1;Toiture;Deux pans;35,0;500;97,96;119,59;12400;24800;0;2;
+Total;;;;;97,96;119,59;12400;24800;0;2;
+
+Mobilier et équipements
+Catégorie;Nom;Largeur (mm);Profondeur (mm);Nombre
+Séjour et salon;Fauteuil;850;850;1
+Séjour et salon;Bibliothèque;1200;300;1
+Séjour et salon;Table basse rectangulaire;1100;600;1
+Séjour et salon;Plante en pot;400;400;1
+Séjour et salon;Buffet;1600;450;1
+Séjour et salon;Canapé 3 places;2100;900;1
+Séjour et salon;Meuble TV;2000;450;1
+Salle à manger;Chaise;450;500;6
+Salle à manger;Tabouret de bar;400;400;2
+Salle à manger;Table rectangulaire 6 personnes;1800;900;1
+Chambre;Lit 160 × 200;1600;2000;1
+Chambre;Lit 1 personne;900;2000;1
+Chambre;Dressing ouvert;1800;600;1
+Chambre;Chevet;450;400;2
+Chambre;Armoire 2 portes;1000;600;1
+Chambre;Armoire à portes coulissantes;2000;650;1
+Bureau et travail;Bureau;1400;700;1
+Bureau et travail;Bureau de direction;1800;900;1
+Bureau et travail;Fauteuil de bureau;600;600;2
+Rangements et entrée;Portemanteau sur pied;400;400;1
+Rangements et entrée;Meuble à chaussures;800;300;1
+Cuisine;Réfrigérateur-congélateur;600;650;1
+Cuisine;Îlot central;1800;900;1
+Cuisine;Cuisine linéaire;3000;650;1
+Salle de bain et sanitaires;Baignoire;1700;700;1
+Salle de bain et sanitaires;Meuble vasque;800;460;1
+Salle de bain et sanitaires;Lave-mains;400;300;1
+Salle de bain et sanitaires;WC;400;700;2
+Buanderie et technique;Lave-linge;600;600;1
+
+Zones de référence
+Catégorie;Nom;Largeur (mm);Profondeur (mm);Nombre
+Séjour et salon;Tapis rectangulaire;1600;2300;1
+
+Totaux par niveau
+Niveau;Altitude (mm);Hauteur d’étage (mm);Surface des pièces (m²);Longueur des murs (mm);Surface 1 face sur l’axe, brute (m²);Ouvertures (m²);Surface 1 face sur l’axe, nette (m²);Surface 2 faces, nette (m²);Volume des murs (m³);Nombre de portes;Nombre de fenêtres;Nombre de baies
+Rez-de-chaussée;0;2700;68,38;52000;130,00;19,77;110,23;214,46;21,75;5;5;1
+Étage 1;2700;2700;66,78;60400;151,00;17,55;133,45;256,90;26,19;5;7;0
+Bâtiment;;;135,16;112400;281,00;37,32;243,68;471,36;47,94;10;12;1
+
+Quantitatif
+Quantitatif complet : 268 quantités, toutes validées. Chaque quantité montre ses éléments sources, les dimensions utilisées, la formule, les déductions et la règle de métré avec sa version. Valeurs exactes, arrondies à l’affichage (mm entiers, m² à 2 décimales, m³ à 3).
+Niveau;Élément;Quantité;Valeur;Unité;Règle;Version;Sources;Dimensions;Formule;Déductions;Statut
+Rez-de-chaussée;Mur extérieur;Longueur à l’axe;35800;mm;takeoff.wall.length;fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm";somme des segments de l’axe;;Validé
+Rez-de-chaussée;Mur extérieur;Surface brute (une face);89,50;m²;takeoff.wall.grossArea;fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × hauteur;;Validé
+Rez-de-chaussée;Mur extérieur;Ouvertures déduites;12,21;m²;takeoff.wall.openingsArea (seuil maçonnerie 0,00 m²);fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm";union des ouvertures au-dessus du seuil;"Fenêtre Séjour 1 1,20 m² ; Fenêtre Cuisine 1 1,20 m² ; Fenêtre Cuisine 2 1,20 m² ; Fenêtre WC et buanderie 1 0,36 m² ; Fenêtre Séjour 2 1,20 m² ; Baie Séjour 3 5,16 m² ; Porte Entrée 3 1,89 m²";Validé
+Rez-de-chaussée;Mur extérieur;Surface nette (une face);77,29;m²;takeoff.wall.netArea (seuil maçonnerie 0,00 m²);fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × hauteur − ouvertures déduites;"Fenêtre Séjour 1 1,20 m² ; Fenêtre Cuisine 1 1,20 m² ; Fenêtre Cuisine 2 1,20 m² ; Fenêtre WC et buanderie 1 0,36 m² ; Fenêtre Séjour 2 1,20 m² ; Baie Séjour 3 5,16 m² ; Porte Entrée 3 1,89 m²";Validé
+Rez-de-chaussée;Mur extérieur;Longueur des deux faces;70800;mm;takeoff.wall.facesLength;fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 70800 mm";longueur des deux faces, onglets compris, sans la part cachée par un mur en T;;Validé
+Rez-de-chaussée;Mur extérieur;Surface brute des deux faces;177,00;m²;takeoff.wall.facesGrossArea;fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 70800 mm";longueur des faces × hauteur;;Validé
+Rez-de-chaussée;Mur extérieur;Surface nette des deux faces;152,58;m²;takeoff.wall.facesNetArea;fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 70800 mm";longueur des faces × hauteur − 2 × ouvertures;"Fenêtre Séjour 1 1,20 m² ; Fenêtre Cuisine 1 1,20 m² ; Fenêtre Cuisine 2 1,20 m² ; Fenêtre WC et buanderie 1 0,36 m² ; Fenêtre Séjour 2 1,20 m² ; Baie Séjour 3 5,16 m² ; Porte Entrée 3 1,89 m²";Validé
+Rez-de-chaussée;Mur extérieur;Enduits (deux faces);152,58;m²;takeoff.wall.plasterArea (seuil enduits 0,00 m²);fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 70800 mm";longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil enduits;"Fenêtre Séjour 1 1,20 m² ; Fenêtre Cuisine 1 1,20 m² ; Fenêtre Cuisine 2 1,20 m² ; Fenêtre WC et buanderie 1 0,36 m² ; Fenêtre Séjour 2 1,20 m² ; Baie Séjour 3 5,16 m² ; Porte Entrée 3 1,89 m²";Validé
+Rez-de-chaussée;Mur extérieur;Peinture (deux faces);152,58;m²;takeoff.wall.paintArea (seuil peinture 0,00 m²);fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 70800 mm";longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil peinture;"Fenêtre Séjour 1 1,20 m² ; Fenêtre Cuisine 1 1,20 m² ; Fenêtre Cuisine 2 1,20 m² ; Fenêtre WC et buanderie 1 0,36 m² ; Fenêtre Séjour 2 1,20 m² ; Baie Séjour 3 5,16 m² ; Porte Entrée 3 1,89 m²";Validé
+Rez-de-chaussée;Mur extérieur;Volume brut;17,900;m³;takeoff.wall.grossVolume;fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × épaisseur × hauteur, raccords en T comptés une fois;;Validé
+Rez-de-chaussée;Mur extérieur;Volume net;15,458;m³;takeoff.wall.netVolume (seuil maçonnerie 0,00 m²);fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm";volume brut − ouvertures déduites × épaisseur;"Fenêtre Séjour 1 1,20 m² ; Fenêtre Cuisine 1 1,20 m² ; Fenêtre Cuisine 2 1,20 m² ; Fenêtre WC et buanderie 1 0,36 m² ; Fenêtre Séjour 2 1,20 m² ; Baie Séjour 3 5,16 m² ; Porte Entrée 3 1,89 m²";Validé
+Rez-de-chaussée;Cloison;Longueur à l’axe;6700;mm;takeoff.wall.length;fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm";somme des segments de l’axe;;Validé
+Rez-de-chaussée;Cloison;Surface brute (une face);16,75;m²;takeoff.wall.grossArea;fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × hauteur;;Validé
+Rez-de-chaussée;Cloison;Ouvertures déduites;3,78;m²;takeoff.wall.openingsArea (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm";union des ouvertures au-dessus du seuil;"Porte Séjour 1 1,89 m² ; Porte Séjour 2 1,89 m²";Validé
+Rez-de-chaussée;Cloison;Surface nette (une face);12,97;m²;takeoff.wall.netArea (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × hauteur − ouvertures déduites;"Porte Séjour 1 1,89 m² ; Porte Séjour 2 1,89 m²";Validé
+Rez-de-chaussée;Cloison;Longueur des deux faces;12800;mm;takeoff.wall.facesLength;fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 12800 mm";longueur des deux faces, onglets compris, sans la part cachée par un mur en T;;Validé
+Rez-de-chaussée;Cloison;Surface brute des deux faces;32,00;m²;takeoff.wall.facesGrossArea;fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 12800 mm";longueur des faces × hauteur;;Validé
+Rez-de-chaussée;Cloison;Surface nette des deux faces;24,44;m²;takeoff.wall.facesNetArea;fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 12800 mm";longueur des faces × hauteur − 2 × ouvertures;"Porte Séjour 1 1,89 m² ; Porte Séjour 2 1,89 m²";Validé
+Rez-de-chaussée;Cloison;Enduits (deux faces);24,44;m²;takeoff.wall.plasterArea (seuil enduits 0,00 m²);fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 12800 mm";longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil enduits;"Porte Séjour 1 1,89 m² ; Porte Séjour 2 1,89 m²";Validé
+Rez-de-chaussée;Cloison;Peinture (deux faces);24,44;m²;takeoff.wall.paintArea (seuil peinture 0,00 m²);fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 12800 mm";longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil peinture;"Porte Séjour 1 1,89 m² ; Porte Séjour 2 1,89 m²";Validé
+Rez-de-chaussée;Cloison;Volume brut;3,250;m³;takeoff.wall.grossVolume;fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × épaisseur × hauteur, raccords en T comptés une fois;;Validé
+Rez-de-chaussée;Cloison;Volume net;2,494;m³;takeoff.wall.netVolume (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm";volume brut − ouvertures déduites × épaisseur;"Porte Séjour 1 1,89 m² ; Porte Séjour 2 1,89 m²";Validé
+Rez-de-chaussée;Cloison;Longueur à l’axe;6100;mm;takeoff.wall.length;fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm";somme des segments de l’axe;;Validé
+Rez-de-chaussée;Cloison;Surface brute (une face);15,25;m²;takeoff.wall.grossArea;fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × hauteur;;Validé
+Rez-de-chaussée;Cloison;Ouvertures déduites;1,89;m²;takeoff.wall.openingsArea (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm";union des ouvertures au-dessus du seuil;Porte Entrée 1 1,89 m²;Validé
+Rez-de-chaussée;Cloison;Surface nette (une face);13,36;m²;takeoff.wall.netArea (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × hauteur − ouvertures déduites;Porte Entrée 1 1,89 m²;Validé
+Rez-de-chaussée;Cloison;Longueur des deux faces;11600;mm;takeoff.wall.facesLength;fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 11600 mm";longueur des deux faces, onglets compris, sans la part cachée par un mur en T;;Validé
+Rez-de-chaussée;Cloison;Surface brute des deux faces;29,00;m²;takeoff.wall.facesGrossArea;fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 11600 mm";longueur des faces × hauteur;;Validé
+Rez-de-chaussée;Cloison;Surface nette des deux faces;25,22;m²;takeoff.wall.facesNetArea;fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 11600 mm";longueur des faces × hauteur − 2 × ouvertures;Porte Entrée 1 1,89 m²;Validé
+Rez-de-chaussée;Cloison;Enduits (deux faces);25,22;m²;takeoff.wall.plasterArea (seuil enduits 0,00 m²);fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 11600 mm";longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil enduits;Porte Entrée 1 1,89 m²;Validé
+Rez-de-chaussée;Cloison;Peinture (deux faces);25,22;m²;takeoff.wall.paintArea (seuil peinture 0,00 m²);fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 11600 mm";longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil peinture;Porte Entrée 1 1,89 m²;Validé
+Rez-de-chaussée;Cloison;Volume brut;2,950;m³;takeoff.wall.grossVolume;fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × épaisseur × hauteur, raccords en T comptés une fois;;Validé
+Rez-de-chaussée;Cloison;Volume net;2,572;m³;takeoff.wall.netVolume (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm";volume brut − ouvertures déduites × épaisseur;Porte Entrée 1 1,89 m²;Validé
+Rez-de-chaussée;Cloison;Longueur à l’axe;3400;mm;takeoff.wall.length;fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm";somme des segments de l’axe;;Validé
+Rez-de-chaussée;Cloison;Surface brute (une face);8,50;m²;takeoff.wall.grossArea;fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × hauteur;;Validé
+Rez-de-chaussée;Cloison;Ouvertures déduites;1,89;m²;takeoff.wall.openingsArea (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm";union des ouvertures au-dessus du seuil;Porte Entrée 2 1,89 m²;Validé
+Rez-de-chaussée;Cloison;Surface nette (une face);6,61;m²;takeoff.wall.netArea (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × hauteur − ouvertures déduites;Porte Entrée 2 1,89 m²;Validé
+Rez-de-chaussée;Cloison;Longueur des deux faces;6400;mm;takeoff.wall.facesLength;fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 6400 mm";longueur des deux faces, onglets compris, sans la part cachée par un mur en T;;Validé
+Rez-de-chaussée;Cloison;Surface brute des deux faces;16,00;m²;takeoff.wall.facesGrossArea;fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 6400 mm";longueur des faces × hauteur;;Validé
+Rez-de-chaussée;Cloison;Surface nette des deux faces;12,22;m²;takeoff.wall.facesNetArea;fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 6400 mm";longueur des faces × hauteur − 2 × ouvertures;Porte Entrée 2 1,89 m²;Validé
+Rez-de-chaussée;Cloison;Enduits (deux faces);12,22;m²;takeoff.wall.plasterArea (seuil enduits 0,00 m²);fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 6400 mm";longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil enduits;Porte Entrée 2 1,89 m²;Validé
+Rez-de-chaussée;Cloison;Peinture (deux faces);12,22;m²;takeoff.wall.paintArea (seuil peinture 0,00 m²);fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 6400 mm";longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil peinture;Porte Entrée 2 1,89 m²;Validé
+Rez-de-chaussée;Cloison;Volume brut;1,600;m³;takeoff.wall.grossVolume;fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × épaisseur × hauteur, raccords en T comptés une fois;;Validé
+Rez-de-chaussée;Cloison;Volume net;1,222;m³;takeoff.wall.netVolume (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm";volume brut − ouvertures déduites × épaisseur;Porte Entrée 2 1,89 m²;Validé
+Rez-de-chaussée;Fenêtre Séjour 1;Nombre;1;u;takeoff.opening.count;fr-2026.1;Fenêtre Séjour 1, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";1 par ouverture;;Validé
+Rez-de-chaussée;Fenêtre Séjour 1;Surface de l’ouverture;1,20;m²;takeoff.opening.area;fr-2026.1;Fenêtre Séjour 1, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";largeur × hauteur dans le mur;;Validé
+Rez-de-chaussée;Fenêtre Séjour 1;Tableaux;0,88;m²;takeoff.opening.revealArea;fr-2026.1;Fenêtre Séjour 1, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Rez-de-chaussée;Fenêtre Cuisine 1;Nombre;1;u;takeoff.opening.count;fr-2026.1;Fenêtre Cuisine 1, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";1 par ouverture;;Validé
+Rez-de-chaussée;Fenêtre Cuisine 1;Surface de l’ouverture;1,20;m²;takeoff.opening.area;fr-2026.1;Fenêtre Cuisine 1, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";largeur × hauteur dans le mur;;Validé
+Rez-de-chaussée;Fenêtre Cuisine 1;Tableaux;0,88;m²;takeoff.opening.revealArea;fr-2026.1;Fenêtre Cuisine 1, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Rez-de-chaussée;Fenêtre Cuisine 2;Nombre;1;u;takeoff.opening.count;fr-2026.1;Fenêtre Cuisine 2, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";1 par ouverture;;Validé
+Rez-de-chaussée;Fenêtre Cuisine 2;Surface de l’ouverture;1,20;m²;takeoff.opening.area;fr-2026.1;Fenêtre Cuisine 2, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";largeur × hauteur dans le mur;;Validé
+Rez-de-chaussée;Fenêtre Cuisine 2;Tableaux;0,88;m²;takeoff.opening.revealArea;fr-2026.1;Fenêtre Cuisine 2, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Rez-de-chaussée;Fenêtre WC et buanderie 1;Nombre;1;u;takeoff.opening.count;fr-2026.1;Fenêtre WC et buanderie 1, Mur extérieur;"largeur 600 mm ; hauteur 600 mm ; allège 1500 mm ; hauteur dans le mur 600 mm";1 par ouverture;;Validé
+Rez-de-chaussée;Fenêtre WC et buanderie 1;Surface de l’ouverture;0,36;m²;takeoff.opening.area;fr-2026.1;Fenêtre WC et buanderie 1, Mur extérieur;"largeur 600 mm ; hauteur 600 mm ; allège 1500 mm ; hauteur dans le mur 600 mm";largeur × hauteur dans le mur;;Validé
+Rez-de-chaussée;Fenêtre WC et buanderie 1;Tableaux;0,48;m²;takeoff.opening.revealArea;fr-2026.1;Fenêtre WC et buanderie 1, Mur extérieur;"largeur 600 mm ; hauteur 600 mm ; allège 1500 mm ; hauteur dans le mur 600 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Rez-de-chaussée;Fenêtre Séjour 2;Nombre;1;u;takeoff.opening.count;fr-2026.1;Fenêtre Séjour 2, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";1 par ouverture;;Validé
+Rez-de-chaussée;Fenêtre Séjour 2;Surface de l’ouverture;1,20;m²;takeoff.opening.area;fr-2026.1;Fenêtre Séjour 2, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";largeur × hauteur dans le mur;;Validé
+Rez-de-chaussée;Fenêtre Séjour 2;Tableaux;0,88;m²;takeoff.opening.revealArea;fr-2026.1;Fenêtre Séjour 2, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Rez-de-chaussée;Baie Séjour 3;Nombre;1;u;takeoff.opening.count;fr-2026.1;Baie Séjour 3, Mur extérieur;"largeur 2400 mm ; hauteur 2150 mm ; allège 0 mm ; hauteur dans le mur 2150 mm";1 par ouverture;;Validé
+Rez-de-chaussée;Baie Séjour 3;Surface de l’ouverture;5,16;m²;takeoff.opening.area;fr-2026.1;Baie Séjour 3, Mur extérieur;"largeur 2400 mm ; hauteur 2150 mm ; allège 0 mm ; hauteur dans le mur 2150 mm";largeur × hauteur dans le mur;;Validé
+Rez-de-chaussée;Baie Séjour 3;Tableaux;1,34;m²;takeoff.opening.revealArea;fr-2026.1;Baie Séjour 3, Mur extérieur;"largeur 2400 mm ; hauteur 2150 mm ; allège 0 mm ; hauteur dans le mur 2150 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Rez-de-chaussée;Porte Entrée 3;Nombre;1;u;takeoff.opening.count;fr-2026.1;Porte Entrée 3, Mur extérieur;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm";1 par ouverture;;Validé
+Rez-de-chaussée;Porte Entrée 3;Surface de l’ouverture;1,89;m²;takeoff.opening.area;fr-2026.1;Porte Entrée 3, Mur extérieur;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm";largeur × hauteur dans le mur;;Validé
+Rez-de-chaussée;Porte Entrée 3;Tableaux;1,02;m²;takeoff.opening.revealArea;fr-2026.1;Porte Entrée 3, Mur extérieur;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Rez-de-chaussée;Porte Séjour 1;Nombre;1;u;takeoff.opening.count;fr-2026.1;Porte Séjour 1, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm";1 par ouverture;;Validé
+Rez-de-chaussée;Porte Séjour 1;Surface de l’ouverture;1,89;m²;takeoff.opening.area;fr-2026.1;Porte Séjour 1, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm";largeur × hauteur dans le mur;;Validé
+Rez-de-chaussée;Porte Séjour 1;Tableaux;1,02;m²;takeoff.opening.revealArea;fr-2026.1;Porte Séjour 1, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Rez-de-chaussée;Porte Séjour 2;Nombre;1;u;takeoff.opening.count;fr-2026.1;Porte Séjour 2, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm";1 par ouverture;;Validé
+Rez-de-chaussée;Porte Séjour 2;Surface de l’ouverture;1,89;m²;takeoff.opening.area;fr-2026.1;Porte Séjour 2, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm";largeur × hauteur dans le mur;;Validé
+Rez-de-chaussée;Porte Séjour 2;Tableaux;1,02;m²;takeoff.opening.revealArea;fr-2026.1;Porte Séjour 2, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Rez-de-chaussée;Porte Entrée 1;Nombre;1;u;takeoff.opening.count;fr-2026.1;Porte Entrée 1, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm";1 par ouverture;;Validé
+Rez-de-chaussée;Porte Entrée 1;Surface de l’ouverture;1,89;m²;takeoff.opening.area;fr-2026.1;Porte Entrée 1, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm";largeur × hauteur dans le mur;;Validé
+Rez-de-chaussée;Porte Entrée 1;Tableaux;1,02;m²;takeoff.opening.revealArea;fr-2026.1;Porte Entrée 1, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Rez-de-chaussée;Porte Entrée 2;Nombre;1;u;takeoff.opening.count;fr-2026.1;Porte Entrée 2, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm";1 par ouverture;;Validé
+Rez-de-chaussée;Porte Entrée 2;Surface de l’ouverture;1,89;m²;takeoff.opening.area;fr-2026.1;Porte Entrée 2, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm";largeur × hauteur dans le mur;;Validé
+Rez-de-chaussée;Porte Entrée 2;Tableaux;1,02;m²;takeoff.opening.revealArea;fr-2026.1;Porte Entrée 2, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Rez-de-chaussée;Séjour;Surface au tracé;31,85;m²;takeoff.room.area;fr-2026.1;Séjour;"surface 31,85 m² ; périmètre 22800 mm";surface du contour tracé;;Validé
+Rez-de-chaussée;Séjour;Périmètre;22800;mm;takeoff.room.perimeter;fr-2026.1;Séjour;"surface 31,85 m² ; périmètre 22800 mm";longueur du contour tracé;;Validé
+Rez-de-chaussée;Séjour;Trémies;0,00;m²;takeoff.room.voidArea;fr-2026.1;Séjour;"surface 31,85 m² ; périmètre 22800 mm";trémies d’escalier dans la pièce;;Validé
+Rez-de-chaussée;Séjour;Surface nette;31,85;m²;takeoff.room.netArea;fr-2026.1;Séjour;"surface 31,85 m² ; périmètre 22800 mm";surface au tracé − trémies;;Validé
+Rez-de-chaussée;Séjour;Surface habitable;31,85;m²;takeoff.room.habitableArea;fr-2026.1;Séjour;"surface 31,85 m² ; périmètre 22800 mm";surface nette − partie sous 1800 mm de hauteur;;Validé
+Rez-de-chaussée;Séjour;Revêtement de sol;31,85;m²;takeoff.room.floorCoveringArea;fr-2026.1;Séjour;"surface 31,85 m² ; périmètre 22800 mm";surface nette;;Validé
+Rez-de-chaussée;Séjour;Plafond;31,85;m²;takeoff.room.ceilingArea;fr-2026.1;Séjour;"surface 31,85 m² ; périmètre 22800 mm";surface nette;;Validé
+Rez-de-chaussée;Séjour;Plinthes;18600;mm;takeoff.room.skirtingLength;fr-2026.1;Séjour;"surface 31,85 m² ; périmètre 22800 mm";périmètre − largeur des portes de la pièce;"Baie Séjour 3 2400 mm ; Porte Séjour 1 900 mm ; Porte Séjour 2 900 mm";Validé
+Rez-de-chaussée;Cuisine;Surface au tracé;18,29;m²;takeoff.room.area;fr-2026.1;Cuisine;"surface 18,29 m² ; périmètre 18000 mm";surface du contour tracé;;Validé
+Rez-de-chaussée;Cuisine;Périmètre;18000;mm;takeoff.room.perimeter;fr-2026.1;Cuisine;"surface 18,29 m² ; périmètre 18000 mm";longueur du contour tracé;;Validé
+Rez-de-chaussée;Cuisine;Trémies;0,00;m²;takeoff.room.voidArea;fr-2026.1;Cuisine;"surface 18,29 m² ; périmètre 18000 mm";trémies d’escalier dans la pièce;;Validé
+Rez-de-chaussée;Cuisine;Surface nette;18,29;m²;takeoff.room.netArea;fr-2026.1;Cuisine;"surface 18,29 m² ; périmètre 18000 mm";surface au tracé − trémies;;Validé
+Rez-de-chaussée;Cuisine;Surface habitable;18,29;m²;takeoff.room.habitableArea;fr-2026.1;Cuisine;"surface 18,29 m² ; périmètre 18000 mm";surface nette − partie sous 1800 mm de hauteur;;Validé
+Rez-de-chaussée;Cuisine;Revêtement de sol;18,29;m²;takeoff.room.floorCoveringArea;fr-2026.1;Cuisine;"surface 18,29 m² ; périmètre 18000 mm";surface nette;;Validé
+Rez-de-chaussée;Cuisine;Plafond;18,29;m²;takeoff.room.ceilingArea;fr-2026.1;Cuisine;"surface 18,29 m² ; périmètre 18000 mm";surface nette;;Validé
+Rez-de-chaussée;Cuisine;Plinthes;16200;mm;takeoff.room.skirtingLength;fr-2026.1;Cuisine;"surface 18,29 m² ; périmètre 18000 mm";périmètre − largeur des portes de la pièce;"Porte Séjour 1 900 mm ; Porte Entrée 1 900 mm";Validé
+Rez-de-chaussée;Entrée;Surface au tracé;13,44;m²;takeoff.room.area;fr-2026.1;Entrée;"surface 13,44 m² ; périmètre 14800 mm";surface du contour tracé;;Validé
+Rez-de-chaussée;Entrée;Périmètre;14800;mm;takeoff.room.perimeter;fr-2026.1;Entrée;"surface 13,44 m² ; périmètre 14800 mm";longueur du contour tracé;;Validé
+Rez-de-chaussée;Entrée;Trémies;0,00;m²;takeoff.room.voidArea;fr-2026.1;Entrée;"surface 13,44 m² ; périmètre 14800 mm";trémies d’escalier dans la pièce;;Validé
+Rez-de-chaussée;Entrée;Surface nette;13,44;m²;takeoff.room.netArea;fr-2026.1;Entrée;"surface 13,44 m² ; périmètre 14800 mm";surface au tracé − trémies;;Validé
+Rez-de-chaussée;Entrée;Surface habitable;13,44;m²;takeoff.room.habitableArea;fr-2026.1;Entrée;"surface 13,44 m² ; périmètre 14800 mm";surface nette − partie sous 1800 mm de hauteur;;Validé
+Rez-de-chaussée;Entrée;Revêtement de sol;13,44;m²;takeoff.room.floorCoveringArea;fr-2026.1;Entrée;"surface 13,44 m² ; périmètre 14800 mm";surface nette;;Validé
+Rez-de-chaussée;Entrée;Plafond;13,44;m²;takeoff.room.ceilingArea;fr-2026.1;Entrée;"surface 13,44 m² ; périmètre 14800 mm";surface nette;;Validé
+Rez-de-chaussée;Entrée;Plinthes;11200;mm;takeoff.room.skirtingLength;fr-2026.1;Entrée;"surface 13,44 m² ; périmètre 14800 mm";périmètre − largeur des portes de la pièce;"Porte Entrée 3 900 mm ; Porte Séjour 2 900 mm ; Porte Entrée 1 900 mm ; Porte Entrée 2 900 mm";Validé
+Rez-de-chaussée;WC et buanderie;Surface au tracé;4,80;m²;takeoff.room.area;fr-2026.1;WC et buanderie;"surface 4,80 m² ; périmètre 9400 mm";surface du contour tracé;;Validé
+Rez-de-chaussée;WC et buanderie;Périmètre;9400;mm;takeoff.room.perimeter;fr-2026.1;WC et buanderie;"surface 4,80 m² ; périmètre 9400 mm";longueur du contour tracé;;Validé
+Rez-de-chaussée;WC et buanderie;Trémies;0,00;m²;takeoff.room.voidArea;fr-2026.1;WC et buanderie;"surface 4,80 m² ; périmètre 9400 mm";trémies d’escalier dans la pièce;;Validé
+Rez-de-chaussée;WC et buanderie;Surface nette;4,80;m²;takeoff.room.netArea;fr-2026.1;WC et buanderie;"surface 4,80 m² ; périmètre 9400 mm";surface au tracé − trémies;;Validé
+Rez-de-chaussée;WC et buanderie;Surface habitable;4,80;m²;takeoff.room.habitableArea;fr-2026.1;WC et buanderie;"surface 4,80 m² ; périmètre 9400 mm";surface nette − partie sous 1800 mm de hauteur;;Validé
+Rez-de-chaussée;WC et buanderie;Revêtement de sol;4,80;m²;takeoff.room.floorCoveringArea;fr-2026.1;WC et buanderie;"surface 4,80 m² ; périmètre 9400 mm";surface nette;;Validé
+Rez-de-chaussée;WC et buanderie;Plafond;4,80;m²;takeoff.room.ceilingArea;fr-2026.1;WC et buanderie;"surface 4,80 m² ; périmètre 9400 mm";surface nette;;Validé
+Rez-de-chaussée;WC et buanderie;Plinthes;8500;mm;takeoff.room.skirtingLength;fr-2026.1;WC et buanderie;"surface 4,80 m² ; périmètre 9400 mm";périmètre − largeur des portes de la pièce;Porte Entrée 2 900 mm;Validé
+Rez-de-chaussée;Escalier;Nombre;1;u;takeoff.stair.count;fr-2026.1;Escalier;"largeur 1000 mm ; hauteur 2700 mm";1 par escalier;;Validé
+Rez-de-chaussée;Escalier;Contremarches;15;u;takeoff.stair.risers;fr-2026.1;Escalier;"largeur 1000 mm ; hauteur 2700 mm";hauteur à monter ÷ hauteur de marche (au plus 180 mm);;Validé
+Rez-de-chaussée;Escalier;Girons;14;u;takeoff.stair.treads;fr-2026.1;Escalier;"largeur 1000 mm ; hauteur 2700 mm";contremarches − 1;;Validé
+Étage 1;Mur extérieur;Longueur à l’axe;35800;mm;takeoff.wall.length;fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm";somme des segments de l’axe;;Validé
+Étage 1;Mur extérieur;Surface brute (une face);89,50;m²;takeoff.wall.grossArea;fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × hauteur;;Validé
+Étage 1;Mur extérieur;Ouvertures déduites;8,10;m²;takeoff.wall.openingsArea (seuil maçonnerie 0,00 m²);fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm";union des ouvertures au-dessus du seuil;"Fenêtre Chambre parentale 1 0,90 m² ; Fenêtre Salle de bains 1 1,20 m² ; Fenêtre Bureau 1 1,20 m² ; Fenêtre Bureau 2 1,20 m² ; Fenêtre Chambre 2 – 2 1,20 m² ; Fenêtre Chambre 2 – 1 1,20 m² ; Fenêtre Chambre parentale 2 1,20 m²";Validé
+Étage 1;Mur extérieur;Surface nette (une face);81,40;m²;takeoff.wall.netArea (seuil maçonnerie 0,00 m²);fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × hauteur − ouvertures déduites;"Fenêtre Chambre parentale 1 0,90 m² ; Fenêtre Salle de bains 1 1,20 m² ; Fenêtre Bureau 1 1,20 m² ; Fenêtre Bureau 2 1,20 m² ; Fenêtre Chambre 2 – 2 1,20 m² ; Fenêtre Chambre 2 – 1 1,20 m² ; Fenêtre Chambre parentale 2 1,20 m²";Validé
+Étage 1;Mur extérieur;Longueur des deux faces;70400;mm;takeoff.wall.facesLength;fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 70400 mm";longueur des deux faces, onglets compris, sans la part cachée par un mur en T;;Validé
+Étage 1;Mur extérieur;Surface brute des deux faces;176,00;m²;takeoff.wall.facesGrossArea;fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 70400 mm";longueur des faces × hauteur;;Validé
+Étage 1;Mur extérieur;Surface nette des deux faces;159,80;m²;takeoff.wall.facesNetArea;fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 70400 mm";longueur des faces × hauteur − 2 × ouvertures;"Fenêtre Chambre parentale 1 0,90 m² ; Fenêtre Salle de bains 1 1,20 m² ; Fenêtre Bureau 1 1,20 m² ; Fenêtre Bureau 2 1,20 m² ; Fenêtre Chambre 2 – 2 1,20 m² ; Fenêtre Chambre 2 – 1 1,20 m² ; Fenêtre Chambre parentale 2 1,20 m²";Validé
+Étage 1;Mur extérieur;Enduits (deux faces);159,80;m²;takeoff.wall.plasterArea (seuil enduits 0,00 m²);fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 70400 mm";longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil enduits;"Fenêtre Chambre parentale 1 0,90 m² ; Fenêtre Salle de bains 1 1,20 m² ; Fenêtre Bureau 1 1,20 m² ; Fenêtre Bureau 2 1,20 m² ; Fenêtre Chambre 2 – 2 1,20 m² ; Fenêtre Chambre 2 – 1 1,20 m² ; Fenêtre Chambre parentale 2 1,20 m²";Validé
+Étage 1;Mur extérieur;Peinture (deux faces);159,80;m²;takeoff.wall.paintArea (seuil peinture 0,00 m²);fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 70400 mm";longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil peinture;"Fenêtre Chambre parentale 1 0,90 m² ; Fenêtre Salle de bains 1 1,20 m² ; Fenêtre Bureau 1 1,20 m² ; Fenêtre Bureau 2 1,20 m² ; Fenêtre Chambre 2 – 2 1,20 m² ; Fenêtre Chambre 2 – 1 1,20 m² ; Fenêtre Chambre parentale 2 1,20 m²";Validé
+Étage 1;Mur extérieur;Volume brut;17,900;m³;takeoff.wall.grossVolume;fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × épaisseur × hauteur, raccords en T comptés une fois;;Validé
+Étage 1;Mur extérieur;Volume net;16,280;m³;takeoff.wall.netVolume (seuil maçonnerie 0,00 m²);fr-2026.1;Mur extérieur;"longueur 35800 mm ; hauteur 2500 mm ; épaisseur 200 mm";volume brut − ouvertures déduites × épaisseur;"Fenêtre Chambre parentale 1 0,90 m² ; Fenêtre Salle de bains 1 1,20 m² ; Fenêtre Bureau 1 1,20 m² ; Fenêtre Bureau 2 1,20 m² ; Fenêtre Chambre 2 – 2 1,20 m² ; Fenêtre Chambre 2 – 1 1,20 m² ; Fenêtre Chambre parentale 2 1,20 m²";Validé
+Étage 1;Cloison;Longueur à l’axe;6700;mm;takeoff.wall.length;fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm";somme des segments de l’axe;;Validé
+Étage 1;Cloison;Surface brute (une face);16,75;m²;takeoff.wall.grossArea;fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × hauteur;;Validé
+Étage 1;Cloison;Ouvertures déduites;3,78;m²;takeoff.wall.openingsArea (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm";union des ouvertures au-dessus du seuil;"Porte Chambre parentale 1 1,89 m² ; Porte Chambre 2 – 1 1,89 m²";Validé
+Étage 1;Cloison;Surface nette (une face);12,97;m²;takeoff.wall.netArea (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × hauteur − ouvertures déduites;"Porte Chambre parentale 1 1,89 m² ; Porte Chambre 2 – 1 1,89 m²";Validé
+Étage 1;Cloison;Longueur des deux faces;12600;mm;takeoff.wall.facesLength;fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 12600 mm";longueur des deux faces, onglets compris, sans la part cachée par un mur en T;;Validé
+Étage 1;Cloison;Surface brute des deux faces;31,50;m²;takeoff.wall.facesGrossArea;fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 12600 mm";longueur des faces × hauteur;;Validé
+Étage 1;Cloison;Surface nette des deux faces;23,94;m²;takeoff.wall.facesNetArea;fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 12600 mm";longueur des faces × hauteur − 2 × ouvertures;"Porte Chambre parentale 1 1,89 m² ; Porte Chambre 2 – 1 1,89 m²";Validé
+Étage 1;Cloison;Enduits (deux faces);23,94;m²;takeoff.wall.plasterArea (seuil enduits 0,00 m²);fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 12600 mm";longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil enduits;"Porte Chambre parentale 1 1,89 m² ; Porte Chambre 2 – 1 1,89 m²";Validé
+Étage 1;Cloison;Peinture (deux faces);23,94;m²;takeoff.wall.paintArea (seuil peinture 0,00 m²);fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 12600 mm";longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil peinture;"Porte Chambre parentale 1 1,89 m² ; Porte Chambre 2 – 1 1,89 m²";Validé
+Étage 1;Cloison;Volume brut;3,250;m³;takeoff.wall.grossVolume;fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × épaisseur × hauteur, raccords en T comptés une fois;;Validé
+Étage 1;Cloison;Volume net;2,494;m³;takeoff.wall.netVolume (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 6700 mm ; hauteur 2500 mm ; épaisseur 200 mm";volume brut − ouvertures déduites × épaisseur;"Porte Chambre parentale 1 1,89 m² ; Porte Chambre 2 – 1 1,89 m²";Validé
+Étage 1;Cloison;Longueur à l’axe;5100;mm;takeoff.wall.length;fr-2026.1;Cloison;"longueur 5100 mm ; hauteur 2500 mm ; épaisseur 200 mm";somme des segments de l’axe;;Validé
+Étage 1;Cloison;Surface brute (une face);12,75;m²;takeoff.wall.grossArea;fr-2026.1;Cloison;"longueur 5100 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × hauteur;;Validé
+Étage 1;Cloison;Ouvertures déduites;0,00;m²;takeoff.wall.openingsArea (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 5100 mm ; hauteur 2500 mm ; épaisseur 200 mm";union des ouvertures au-dessus du seuil;;Validé
+Étage 1;Cloison;Surface nette (une face);12,75;m²;takeoff.wall.netArea (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 5100 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × hauteur − ouvertures déduites;;Validé
+Étage 1;Cloison;Longueur des deux faces;9800;mm;takeoff.wall.facesLength;fr-2026.1;Cloison;"longueur 5100 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 9800 mm";longueur des deux faces, onglets compris, sans la part cachée par un mur en T;;Validé
+Étage 1;Cloison;Surface brute des deux faces;24,50;m²;takeoff.wall.facesGrossArea;fr-2026.1;Cloison;"longueur 5100 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 9800 mm";longueur des faces × hauteur;;Validé
+Étage 1;Cloison;Surface nette des deux faces;24,50;m²;takeoff.wall.facesNetArea;fr-2026.1;Cloison;"longueur 5100 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 9800 mm";longueur des faces × hauteur − 2 × ouvertures;;Validé
+Étage 1;Cloison;Enduits (deux faces);24,50;m²;takeoff.wall.plasterArea (seuil enduits 0,00 m²);fr-2026.1;Cloison;"longueur 5100 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 9800 mm";longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil enduits;;Validé
+Étage 1;Cloison;Peinture (deux faces);24,50;m²;takeoff.wall.paintArea (seuil peinture 0,00 m²);fr-2026.1;Cloison;"longueur 5100 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 9800 mm";longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil peinture;;Validé
+Étage 1;Cloison;Volume brut;2,450;m³;takeoff.wall.grossVolume;fr-2026.1;Cloison;"longueur 5100 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × épaisseur × hauteur, raccords en T comptés une fois;;Validé
+Étage 1;Cloison;Volume net;2,450;m³;takeoff.wall.netVolume (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 5100 mm ; hauteur 2500 mm ; épaisseur 200 mm";volume brut − ouvertures déduites × épaisseur;;Validé
+Étage 1;Cloison;Longueur à l’axe;6100;mm;takeoff.wall.length;fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm";somme des segments de l’axe;;Validé
+Étage 1;Cloison;Surface brute (une face);15,25;m²;takeoff.wall.grossArea;fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × hauteur;;Validé
+Étage 1;Cloison;Ouvertures déduites;3,78;m²;takeoff.wall.openingsArea (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm";union des ouvertures au-dessus du seuil;"Porte Palier 1 1,89 m² ; Porte Palier 2 1,89 m²";Validé
+Étage 1;Cloison;Surface nette (une face);11,47;m²;takeoff.wall.netArea (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × hauteur − ouvertures déduites;"Porte Palier 1 1,89 m² ; Porte Palier 2 1,89 m²";Validé
+Étage 1;Cloison;Longueur des deux faces;11400;mm;takeoff.wall.facesLength;fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 11400 mm";longueur des deux faces, onglets compris, sans la part cachée par un mur en T;;Validé
+Étage 1;Cloison;Surface brute des deux faces;28,50;m²;takeoff.wall.facesGrossArea;fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 11400 mm";longueur des faces × hauteur;;Validé
+Étage 1;Cloison;Surface nette des deux faces;20,94;m²;takeoff.wall.facesNetArea;fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 11400 mm";longueur des faces × hauteur − 2 × ouvertures;"Porte Palier 1 1,89 m² ; Porte Palier 2 1,89 m²";Validé
+Étage 1;Cloison;Enduits (deux faces);20,94;m²;takeoff.wall.plasterArea (seuil enduits 0,00 m²);fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 11400 mm";longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil enduits;"Porte Palier 1 1,89 m² ; Porte Palier 2 1,89 m²";Validé
+Étage 1;Cloison;Peinture (deux faces);20,94;m²;takeoff.wall.paintArea (seuil peinture 0,00 m²);fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 11400 mm";longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil peinture;"Porte Palier 1 1,89 m² ; Porte Palier 2 1,89 m²";Validé
+Étage 1;Cloison;Volume brut;2,950;m³;takeoff.wall.grossVolume;fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × épaisseur × hauteur, raccords en T comptés une fois;;Validé
+Étage 1;Cloison;Volume net;2,194;m³;takeoff.wall.netVolume (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 6100 mm ; hauteur 2500 mm ; épaisseur 200 mm";volume brut − ouvertures déduites × épaisseur;"Porte Palier 1 1,89 m² ; Porte Palier 2 1,89 m²";Validé
+Étage 1;Cloison;Longueur à l’axe;3300;mm;takeoff.wall.length;fr-2026.1;Cloison;"longueur 3300 mm ; hauteur 2500 mm ; épaisseur 200 mm";somme des segments de l’axe;;Validé
+Étage 1;Cloison;Surface brute (une face);8,25;m²;takeoff.wall.grossArea;fr-2026.1;Cloison;"longueur 3300 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × hauteur;;Validé
+Étage 1;Cloison;Ouvertures déduites;0,00;m²;takeoff.wall.openingsArea (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 3300 mm ; hauteur 2500 mm ; épaisseur 200 mm";union des ouvertures au-dessus du seuil;;Validé
+Étage 1;Cloison;Surface nette (une face);8,25;m²;takeoff.wall.netArea (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 3300 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × hauteur − ouvertures déduites;;Validé
+Étage 1;Cloison;Longueur des deux faces;6200;mm;takeoff.wall.facesLength;fr-2026.1;Cloison;"longueur 3300 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 6200 mm";longueur des deux faces, onglets compris, sans la part cachée par un mur en T;;Validé
+Étage 1;Cloison;Surface brute des deux faces;15,50;m²;takeoff.wall.facesGrossArea;fr-2026.1;Cloison;"longueur 3300 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 6200 mm";longueur des faces × hauteur;;Validé
+Étage 1;Cloison;Surface nette des deux faces;15,50;m²;takeoff.wall.facesNetArea;fr-2026.1;Cloison;"longueur 3300 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 6200 mm";longueur des faces × hauteur − 2 × ouvertures;;Validé
+Étage 1;Cloison;Enduits (deux faces);15,50;m²;takeoff.wall.plasterArea (seuil enduits 0,00 m²);fr-2026.1;Cloison;"longueur 3300 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 6200 mm";longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil enduits;;Validé
+Étage 1;Cloison;Peinture (deux faces);15,50;m²;takeoff.wall.paintArea (seuil peinture 0,00 m²);fr-2026.1;Cloison;"longueur 3300 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 6200 mm";longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil peinture;;Validé
+Étage 1;Cloison;Volume brut;1,550;m³;takeoff.wall.grossVolume;fr-2026.1;Cloison;"longueur 3300 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × épaisseur × hauteur, raccords en T comptés une fois;;Validé
+Étage 1;Cloison;Volume net;1,550;m³;takeoff.wall.netVolume (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 3300 mm ; hauteur 2500 mm ; épaisseur 200 mm";volume brut − ouvertures déduites × épaisseur;;Validé
+Étage 1;Cloison;Longueur à l’axe;3400;mm;takeoff.wall.length;fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm";somme des segments de l’axe;;Validé
+Étage 1;Cloison;Surface brute (une face);8,50;m²;takeoff.wall.grossArea;fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × hauteur;;Validé
+Étage 1;Cloison;Ouvertures déduites;1,89;m²;takeoff.wall.openingsArea (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm";union des ouvertures au-dessus du seuil;Porte Palier 3 1,89 m²;Validé
+Étage 1;Cloison;Surface nette (une face);6,61;m²;takeoff.wall.netArea (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × hauteur − ouvertures déduites;Porte Palier 3 1,89 m²;Validé
+Étage 1;Cloison;Longueur des deux faces;6400;mm;takeoff.wall.facesLength;fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 6400 mm";longueur des deux faces, onglets compris, sans la part cachée par un mur en T;;Validé
+Étage 1;Cloison;Surface brute des deux faces;16,00;m²;takeoff.wall.facesGrossArea;fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 6400 mm";longueur des faces × hauteur;;Validé
+Étage 1;Cloison;Surface nette des deux faces;12,22;m²;takeoff.wall.facesNetArea;fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 6400 mm";longueur des faces × hauteur − 2 × ouvertures;Porte Palier 3 1,89 m²;Validé
+Étage 1;Cloison;Enduits (deux faces);12,22;m²;takeoff.wall.plasterArea (seuil enduits 0,00 m²);fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 6400 mm";longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil enduits;Porte Palier 3 1,89 m²;Validé
+Étage 1;Cloison;Peinture (deux faces);12,22;m²;takeoff.wall.paintArea (seuil peinture 0,00 m²);fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm ; longueur des faces 6400 mm";longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil peinture;Porte Palier 3 1,89 m²;Validé
+Étage 1;Cloison;Volume brut;1,600;m³;takeoff.wall.grossVolume;fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm";longueur × épaisseur × hauteur, raccords en T comptés une fois;;Validé
+Étage 1;Cloison;Volume net;1,222;m³;takeoff.wall.netVolume (seuil maçonnerie 0,00 m²);fr-2026.1;Cloison;"longueur 3400 mm ; hauteur 2500 mm ; épaisseur 200 mm";volume brut − ouvertures déduites × épaisseur;Porte Palier 3 1,89 m²;Validé
+Étage 1;Fenêtre Chambre parentale 1;Nombre;1;u;takeoff.opening.count;fr-2026.1;Fenêtre Chambre parentale 1, Mur extérieur;"largeur 900 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";1 par ouverture;;Validé
+Étage 1;Fenêtre Chambre parentale 1;Surface de l’ouverture;0,90;m²;takeoff.opening.area;fr-2026.1;Fenêtre Chambre parentale 1, Mur extérieur;"largeur 900 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";largeur × hauteur dans le mur;;Validé
+Étage 1;Fenêtre Chambre parentale 1;Tableaux;0,76;m²;takeoff.opening.revealArea;fr-2026.1;Fenêtre Chambre parentale 1, Mur extérieur;"largeur 900 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Étage 1;Fenêtre Salle de bains 1;Nombre;1;u;takeoff.opening.count;fr-2026.1;Fenêtre Salle de bains 1, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";1 par ouverture;;Validé
+Étage 1;Fenêtre Salle de bains 1;Surface de l’ouverture;1,20;m²;takeoff.opening.area;fr-2026.1;Fenêtre Salle de bains 1, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";largeur × hauteur dans le mur;;Validé
+Étage 1;Fenêtre Salle de bains 1;Tableaux;0,88;m²;takeoff.opening.revealArea;fr-2026.1;Fenêtre Salle de bains 1, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Étage 1;Fenêtre Bureau 1;Nombre;1;u;takeoff.opening.count;fr-2026.1;Fenêtre Bureau 1, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";1 par ouverture;;Validé
+Étage 1;Fenêtre Bureau 1;Surface de l’ouverture;1,20;m²;takeoff.opening.area;fr-2026.1;Fenêtre Bureau 1, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";largeur × hauteur dans le mur;;Validé
+Étage 1;Fenêtre Bureau 1;Tableaux;0,88;m²;takeoff.opening.revealArea;fr-2026.1;Fenêtre Bureau 1, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Étage 1;Fenêtre Bureau 2;Nombre;1;u;takeoff.opening.count;fr-2026.1;Fenêtre Bureau 2, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";1 par ouverture;;Validé
+Étage 1;Fenêtre Bureau 2;Surface de l’ouverture;1,20;m²;takeoff.opening.area;fr-2026.1;Fenêtre Bureau 2, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";largeur × hauteur dans le mur;;Validé
+Étage 1;Fenêtre Bureau 2;Tableaux;0,88;m²;takeoff.opening.revealArea;fr-2026.1;Fenêtre Bureau 2, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Étage 1;Fenêtre Chambre 2 – 2;Nombre;1;u;takeoff.opening.count;fr-2026.1;Fenêtre Chambre 2 – 2, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";1 par ouverture;;Validé
+Étage 1;Fenêtre Chambre 2 – 2;Surface de l’ouverture;1,20;m²;takeoff.opening.area;fr-2026.1;Fenêtre Chambre 2 – 2, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";largeur × hauteur dans le mur;;Validé
+Étage 1;Fenêtre Chambre 2 – 2;Tableaux;0,88;m²;takeoff.opening.revealArea;fr-2026.1;Fenêtre Chambre 2 – 2, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Étage 1;Fenêtre Chambre 2 – 1;Nombre;1;u;takeoff.opening.count;fr-2026.1;Fenêtre Chambre 2 – 1, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";1 par ouverture;;Validé
+Étage 1;Fenêtre Chambre 2 – 1;Surface de l’ouverture;1,20;m²;takeoff.opening.area;fr-2026.1;Fenêtre Chambre 2 – 1, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";largeur × hauteur dans le mur;;Validé
+Étage 1;Fenêtre Chambre 2 – 1;Tableaux;0,88;m²;takeoff.opening.revealArea;fr-2026.1;Fenêtre Chambre 2 – 1, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Étage 1;Fenêtre Chambre parentale 2;Nombre;1;u;takeoff.opening.count;fr-2026.1;Fenêtre Chambre parentale 2, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";1 par ouverture;;Validé
+Étage 1;Fenêtre Chambre parentale 2;Surface de l’ouverture;1,20;m²;takeoff.opening.area;fr-2026.1;Fenêtre Chambre parentale 2, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm";largeur × hauteur dans le mur;;Validé
+Étage 1;Fenêtre Chambre parentale 2;Tableaux;0,88;m²;takeoff.opening.revealArea;fr-2026.1;Fenêtre Chambre parentale 2, Mur extérieur;"largeur 1200 mm ; hauteur 1000 mm ; allège 900 mm ; hauteur dans le mur 1000 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Étage 1;Porte Chambre parentale 1;Nombre;1;u;takeoff.opening.count;fr-2026.1;Porte Chambre parentale 1, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm";1 par ouverture;;Validé
+Étage 1;Porte Chambre parentale 1;Surface de l’ouverture;1,89;m²;takeoff.opening.area;fr-2026.1;Porte Chambre parentale 1, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm";largeur × hauteur dans le mur;;Validé
+Étage 1;Porte Chambre parentale 1;Tableaux;1,02;m²;takeoff.opening.revealArea;fr-2026.1;Porte Chambre parentale 1, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Étage 1;Porte Chambre 2 – 1;Nombre;1;u;takeoff.opening.count;fr-2026.1;Porte Chambre 2 – 1, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm";1 par ouverture;;Validé
+Étage 1;Porte Chambre 2 – 1;Surface de l’ouverture;1,89;m²;takeoff.opening.area;fr-2026.1;Porte Chambre 2 – 1, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm";largeur × hauteur dans le mur;;Validé
+Étage 1;Porte Chambre 2 – 1;Tableaux;1,02;m²;takeoff.opening.revealArea;fr-2026.1;Porte Chambre 2 – 1, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Étage 1;Porte Palier 1;Nombre;1;u;takeoff.opening.count;fr-2026.1;Porte Palier 1, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm";1 par ouverture;;Validé
+Étage 1;Porte Palier 1;Surface de l’ouverture;1,89;m²;takeoff.opening.area;fr-2026.1;Porte Palier 1, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm";largeur × hauteur dans le mur;;Validé
+Étage 1;Porte Palier 1;Tableaux;1,02;m²;takeoff.opening.revealArea;fr-2026.1;Porte Palier 1, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Étage 1;Porte Palier 2;Nombre;1;u;takeoff.opening.count;fr-2026.1;Porte Palier 2, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm";1 par ouverture;;Validé
+Étage 1;Porte Palier 2;Surface de l’ouverture;1,89;m²;takeoff.opening.area;fr-2026.1;Porte Palier 2, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm";largeur × hauteur dans le mur;;Validé
+Étage 1;Porte Palier 2;Tableaux;1,02;m²;takeoff.opening.revealArea;fr-2026.1;Porte Palier 2, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Étage 1;Porte Palier 3;Nombre;1;u;takeoff.opening.count;fr-2026.1;Porte Palier 3, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm";1 par ouverture;;Validé
+Étage 1;Porte Palier 3;Surface de l’ouverture;1,89;m²;takeoff.opening.area;fr-2026.1;Porte Palier 3, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm";largeur × hauteur dans le mur;;Validé
+Étage 1;Porte Palier 3;Tableaux;1,02;m²;takeoff.opening.revealArea;fr-2026.1;Porte Palier 3, Cloison;"largeur 900 mm ; hauteur 2100 mm ; allège 0 mm ; hauteur dans le mur 2100 mm ; épaisseur du mur 200 mm";(2 × hauteur + largeur, + largeur si allège) × épaisseur du mur;;Validé
+Étage 1;Chambre parentale;Surface au tracé;15,19;m²;takeoff.room.area;fr-2026.1;Chambre parentale;"surface 15,19 m² ; périmètre 16000 mm";surface du contour tracé;;Validé
+Étage 1;Chambre parentale;Périmètre;16000;mm;takeoff.room.perimeter;fr-2026.1;Chambre parentale;"surface 15,19 m² ; périmètre 16000 mm";longueur du contour tracé;;Validé
+Étage 1;Chambre parentale;Trémies;0,00;m²;takeoff.room.voidArea;fr-2026.1;Chambre parentale;"surface 15,19 m² ; périmètre 16000 mm";trémies d’escalier dans la pièce;;Validé
+Étage 1;Chambre parentale;Surface nette;15,19;m²;takeoff.room.netArea;fr-2026.1;Chambre parentale;"surface 15,19 m² ; périmètre 16000 mm";surface au tracé − trémies;;Validé
+Étage 1;Chambre parentale;Surface habitable;15,19;m²;takeoff.room.habitableArea;fr-2026.1;Chambre parentale;"surface 15,19 m² ; périmètre 16000 mm";surface nette − partie sous 1800 mm de hauteur;;Validé
+Étage 1;Chambre parentale;Revêtement de sol;15,19;m²;takeoff.room.floorCoveringArea;fr-2026.1;Chambre parentale;"surface 15,19 m² ; périmètre 16000 mm";surface nette;;Validé
+Étage 1;Chambre parentale;Plafond;15,19;m²;takeoff.room.ceilingArea;fr-2026.1;Chambre parentale;"surface 15,19 m² ; périmètre 16000 mm";surface nette;;Validé
+Étage 1;Chambre parentale;Plinthes;15100;mm;takeoff.room.skirtingLength;fr-2026.1;Chambre parentale;"surface 15,19 m² ; périmètre 16000 mm";périmètre − largeur des portes de la pièce;Porte Chambre parentale 1 900 mm;Validé
+Étage 1;Chambre 2;Surface au tracé;15,68;m²;takeoff.room.area;fr-2026.1;Chambre 2;"surface 15,68 m² ; périmètre 16200 mm";surface du contour tracé;;Validé
+Étage 1;Chambre 2;Périmètre;16200;mm;takeoff.room.perimeter;fr-2026.1;Chambre 2;"surface 15,68 m² ; périmètre 16200 mm";longueur du contour tracé;;Validé
+Étage 1;Chambre 2;Trémies;0,00;m²;takeoff.room.voidArea;fr-2026.1;Chambre 2;"surface 15,68 m² ; périmètre 16200 mm";trémies d’escalier dans la pièce;;Validé
+Étage 1;Chambre 2;Surface nette;15,68;m²;takeoff.room.netArea;fr-2026.1;Chambre 2;"surface 15,68 m² ; périmètre 16200 mm";surface au tracé − trémies;;Validé
+Étage 1;Chambre 2;Surface habitable;15,68;m²;takeoff.room.habitableArea;fr-2026.1;Chambre 2;"surface 15,68 m² ; périmètre 16200 mm";surface nette − partie sous 1800 mm de hauteur;;Validé
+Étage 1;Chambre 2;Revêtement de sol;15,68;m²;takeoff.room.floorCoveringArea;fr-2026.1;Chambre 2;"surface 15,68 m² ; périmètre 16200 mm";surface nette;;Validé
+Étage 1;Chambre 2;Plafond;15,68;m²;takeoff.room.ceilingArea;fr-2026.1;Chambre 2;"surface 15,68 m² ; périmètre 16200 mm";surface nette;;Validé
+Étage 1;Chambre 2;Plinthes;15300;mm;takeoff.room.skirtingLength;fr-2026.1;Chambre 2;"surface 15,68 m² ; périmètre 16200 mm";périmètre − largeur des portes de la pièce;Porte Chambre 2 – 1 900 mm;Validé
+Étage 1;Salle de bains;Surface au tracé;8,68;m²;takeoff.room.area;fr-2026.1;Salle de bains;"surface 8,68 m² ; périmètre 11800 mm";surface du contour tracé;;Validé
+Étage 1;Salle de bains;Périmètre;11800;mm;takeoff.room.perimeter;fr-2026.1;Salle de bains;"surface 8,68 m² ; périmètre 11800 mm";longueur du contour tracé;;Validé
+Étage 1;Salle de bains;Trémies;0,00;m²;takeoff.room.voidArea;fr-2026.1;Salle de bains;"surface 8,68 m² ; périmètre 11800 mm";trémies d’escalier dans la pièce;;Validé
+Étage 1;Salle de bains;Surface nette;8,68;m²;takeoff.room.netArea;fr-2026.1;Salle de bains;"surface 8,68 m² ; périmètre 11800 mm";surface au tracé − trémies;;Validé
+Étage 1;Salle de bains;Surface habitable;8,68;m²;takeoff.room.habitableArea;fr-2026.1;Salle de bains;"surface 8,68 m² ; périmètre 11800 mm";surface nette − partie sous 1800 mm de hauteur;;Validé
+Étage 1;Salle de bains;Revêtement de sol;8,68;m²;takeoff.room.floorCoveringArea;fr-2026.1;Salle de bains;"surface 8,68 m² ; périmètre 11800 mm";surface nette;;Validé
+Étage 1;Salle de bains;Plafond;8,68;m²;takeoff.room.ceilingArea;fr-2026.1;Salle de bains;"surface 8,68 m² ; périmètre 11800 mm";surface nette;;Validé
+Étage 1;Salle de bains;Plinthes;10000;mm;takeoff.room.skirtingLength;fr-2026.1;Salle de bains;"surface 8,68 m² ; périmètre 11800 mm";périmètre − largeur des portes de la pièce;"Porte Chambre parentale 1 900 mm ; Porte Palier 1 900 mm";Validé
+Étage 1;Bureau;Surface au tracé;8,99;m²;takeoff.room.area;fr-2026.1;Bureau;"surface 8,99 m² ; périmètre 12000 mm";surface du contour tracé;;Validé
+Étage 1;Bureau;Périmètre;12000;mm;takeoff.room.perimeter;fr-2026.1;Bureau;"surface 8,99 m² ; périmètre 12000 mm";longueur du contour tracé;;Validé
+Étage 1;Bureau;Trémies;0,00;m²;takeoff.room.voidArea;fr-2026.1;Bureau;"surface 8,99 m² ; périmètre 12000 mm";trémies d’escalier dans la pièce;;Validé
+Étage 1;Bureau;Surface nette;8,99;m²;takeoff.room.netArea;fr-2026.1;Bureau;"surface 8,99 m² ; périmètre 12000 mm";surface au tracé − trémies;;Validé
+Étage 1;Bureau;Surface habitable;8,99;m²;takeoff.room.habitableArea;fr-2026.1;Bureau;"surface 8,99 m² ; périmètre 12000 mm";surface nette − partie sous 1800 mm de hauteur;;Validé
+Étage 1;Bureau;Revêtement de sol;8,99;m²;takeoff.room.floorCoveringArea;fr-2026.1;Bureau;"surface 8,99 m² ; périmètre 12000 mm";surface nette;;Validé
+Étage 1;Bureau;Plafond;8,99;m²;takeoff.room.ceilingArea;fr-2026.1;Bureau;"surface 8,99 m² ; périmètre 12000 mm";surface nette;;Validé
+Étage 1;Bureau;Plinthes;11100;mm;takeoff.room.skirtingLength;fr-2026.1;Bureau;"surface 8,99 m² ; périmètre 12000 mm";périmètre − largeur des portes de la pièce;Porte Palier 2 900 mm;Validé
+Étage 1;Palier;Surface au tracé;13,44;m²;takeoff.room.area;fr-2026.1;Palier;"surface 13,44 m² ; périmètre 14800 mm ; trémies 5,06 m²";surface du contour tracé;;Validé
+Étage 1;Palier;Périmètre;14800;mm;takeoff.room.perimeter;fr-2026.1;Palier;"surface 13,44 m² ; périmètre 14800 mm ; trémies 5,06 m²";longueur du contour tracé;;Validé
+Étage 1;Palier;Trémies;5,06;m²;takeoff.room.voidArea;fr-2026.1;Palier;"surface 13,44 m² ; périmètre 14800 mm ; trémies 5,06 m²";trémies d’escalier dans la pièce;;Validé
+Étage 1;Palier;Surface nette;8,38;m²;takeoff.room.netArea;fr-2026.1;Palier;"surface 13,44 m² ; périmètre 14800 mm ; trémies 5,06 m²";surface au tracé − trémies;;Validé
+Étage 1;Palier;Surface habitable;8,38;m²;takeoff.room.habitableArea;fr-2026.1;Palier;"surface 13,44 m² ; périmètre 14800 mm ; trémies 5,06 m²";surface nette − partie sous 1800 mm de hauteur;;Validé
+Étage 1;Palier;Revêtement de sol;8,38;m²;takeoff.room.floorCoveringArea;fr-2026.1;Palier;"surface 13,44 m² ; périmètre 14800 mm ; trémies 5,06 m²";surface nette;;Validé
+Étage 1;Palier;Plafond;8,38;m²;takeoff.room.ceilingArea;fr-2026.1;Palier;"surface 13,44 m² ; périmètre 14800 mm ; trémies 5,06 m²";surface nette;;Validé
+Étage 1;Palier;Plinthes;11200;mm;takeoff.room.skirtingLength;fr-2026.1;Palier;"surface 13,44 m² ; périmètre 14800 mm ; trémies 5,06 m²";périmètre − largeur des portes de la pièce;"Porte Chambre 2 – 1 900 mm ; Porte Palier 1 900 mm ; Porte Palier 2 900 mm ; Porte Palier 3 900 mm";Validé
+Étage 1;Dressing;Surface au tracé;4,80;m²;takeoff.room.area;fr-2026.1;Dressing;"surface 4,80 m² ; périmètre 9400 mm";surface du contour tracé;;Validé
+Étage 1;Dressing;Périmètre;9400;mm;takeoff.room.perimeter;fr-2026.1;Dressing;"surface 4,80 m² ; périmètre 9400 mm";longueur du contour tracé;;Validé
+Étage 1;Dressing;Trémies;0,00;m²;takeoff.room.voidArea;fr-2026.1;Dressing;"surface 4,80 m² ; périmètre 9400 mm";trémies d’escalier dans la pièce;;Validé
+Étage 1;Dressing;Surface nette;4,80;m²;takeoff.room.netArea;fr-2026.1;Dressing;"surface 4,80 m² ; périmètre 9400 mm";surface au tracé − trémies;;Validé
+Étage 1;Dressing;Surface habitable;4,80;m²;takeoff.room.habitableArea;fr-2026.1;Dressing;"surface 4,80 m² ; périmètre 9400 mm";surface nette − partie sous 1800 mm de hauteur;;Validé
+Étage 1;Dressing;Revêtement de sol;4,80;m²;takeoff.room.floorCoveringArea;fr-2026.1;Dressing;"surface 4,80 m² ; périmètre 9400 mm";surface nette;;Validé
+Étage 1;Dressing;Plafond;4,80;m²;takeoff.room.ceilingArea;fr-2026.1;Dressing;"surface 4,80 m² ; périmètre 9400 mm";surface nette;;Validé
+Étage 1;Dressing;Plinthes;8500;mm;takeoff.room.skirtingLength;fr-2026.1;Dressing;"surface 4,80 m² ; périmètre 9400 mm";périmètre − largeur des portes de la pièce;Porte Palier 3 900 mm;Validé
+Étage 1;Toiture;Surface en plan;97,96;m²;takeoff.roof.projectedArea;fr-2026.1;Toiture;"surface en plan 97,96 m² ; pente 35,0°";surface au sol, débord compris;;Validé
+Étage 1;Toiture;Surface des versants;119,59;m²;takeoff.roof.realArea;fr-2026.1;Toiture;"surface en plan 97,96 m² ; pente 35,0°";surface en plan ÷ cos(pente);;Validé
+Étage 1;Toiture;Faîtage;12400;mm;takeoff.roof.ridgeLength;fr-2026.1;Toiture;"surface en plan 97,96 m² ; pente 35,0°";longueur du faîtage;;Validé
+Étage 1;Toiture;Égouts;24800;mm;takeoff.roof.eaveLength;fr-2026.1;Toiture;"surface en plan 97,96 m² ; pente 35,0°";longueur des égouts;;Validé
+Étage 1;Toiture;Arêtiers;0;mm;takeoff.roof.hipLength;fr-2026.1;Toiture;"surface en plan 97,96 m² ; pente 35,0°";longueur réelle des arêtiers;;Validé
+Étage 1;Toiture;Pignons;2;u;takeoff.roof.gableCount;fr-2026.1;Toiture;"surface en plan 97,96 m² ; pente 35,0°";nombre de pignons;;Validé
+
+Règles de calcul
+Règle
+Longueurs en mm entiers, surfaces en m², volumes en m³.
+Toutes les ouvertures (portes, fenêtres, baies) sont déduites des surfaces de murs, sans seuil.
+"Surface d’un mur : longueur × hauteur ; une face sur l’axe, ou deux faces mesurées sur les faces."
+Les baies sont en dimensions brutes de maçonnerie (tableau à tableau) : les dimensions des menuiseries sont à confirmer par le menuisier après prise de cotes sur place.
+"Repères : M01 pour les murs, P01 pour les portes, F01 pour les fenêtres et les baies ; les mêmes que sur les plans. Repères valables à la date du document : ils peuvent changer si le plan est modifié."
+Aucun prix ni devis : les quantités s’arrêtent aux mesures.

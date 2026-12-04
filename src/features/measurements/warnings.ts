@@ -1,15 +1,14 @@
 import type { CanvasElement, FabricsDocument, OpeningElement, RoomElement, WallElement } from '../../types/document'
 import { elementsOfLevel, isLevelIndependent } from '../documents/levels'
 import { overlappingRoomIds } from '../geometry/roomOverlap'
-import { openingInterval, wallSegment } from '../geometry/openings'
+import { isOpeningOutside, openingInterval, OPENING_TOLERANCE } from '../geometry/openings'
 import { wallIssues, type WallFix } from '../geometry/wallContacts'
 import type { Point } from '../geometry/viewport'
 import { computeBuildingMeasurements, type BuildingMeasurements } from './measurements'
+import { qualityChecks, type QualityWarning } from './qualityChecks'
 import { createCoverageChecker } from './roomCoverage'
 import { withDisplayNames } from '../naming/autoNames'
-
-/** Tolérance (mm) : une ouverture qui dépasse de moins que cela n'est pas signalée. */
-const OPENING_TOLERANCE = 1
+import { memoizeRecent } from '../../lib/memoizeRecent'
 
 /** Éléments mesurés dans les métrés : sans niveau, ils n'y apparaissent pas. */
 const MEASURED_TYPES: readonly CanvasElement['type'][] = ['room', 'wall', 'opening', 'platform', 'stair', 'chimney', 'roof']
@@ -36,6 +35,10 @@ export type MetresWarning =
     }
   | { kind: 'noLevel'; elementId: string; elementName: string; elementType: CanvasElement['type'] }
   | { kind: 'openingOutside'; levelId: string; openingId: string; openingRef: string; wallRef: string }
+  | { kind: 'wallZeroHeight'; levelId: string; wallId: string; wallRef: string }
+  // M19 B5 : mur sans épaisseur (ou épaisseur invalide) et mur réduit à un point.
+  | { kind: 'wallInvalidThickness'; levelId: string; wallId: string; wallRef: string }
+  | { kind: 'wallZeroLength'; levelId: string; wallId: string; wallRef: string }
   | { kind: 'openingOverlap'; levelId: string; openingIds: [string, string]; openingRefs: [string, string] }
   | {
       kind: 'wallGap'
@@ -58,9 +61,20 @@ export type MetresWarning =
       /** Correction proposée, ou `null` quand le choix revient à l'utilisateur. */
       fix: WallFix | null
     }
+  // M21 21.7 : contrôles qualité (géométrie incohérente, propriétés manquantes, unités douteuses).
+  | QualityWarning
 
 /** Nom affiché d'une pièce (le nom vide reste reconnaissable). */
 const roomLabel = (room: RoomElement, index: number) => room.name.trim() || `#${index + 1}`
+
+/** Un mur plus court que 1 mm est un point : il ne compte rien et fausse les raccords. */
+const MIN_WALL_LENGTH = 1
+
+function wallAxisLength(points: readonly number[]): number {
+  let total = 0
+  for (let i = 0; i + 3 < points.length; i += 2) total += Math.hypot(points[i + 2] - points[i], points[i + 3] - points[i + 1])
+  return total
+}
 
 function openingChecks(
   levelId: string,
@@ -77,9 +91,7 @@ function openingChecks(
 
   for (const opening of openings) {
     const wall = walls.get(opening.wallId) as WallElement
-    const segment = wallSegment(wall, opening.segmentIndex)
-    const interval = openingInterval(opening)
-    if (!segment || interval.from < -OPENING_TOLERANCE || interval.to > segment.length + OPENING_TOLERANCE) {
+    if (isOpeningOutside(opening, wall)) {
       warnings.push({
         kind: 'openingOutside',
         levelId,
@@ -87,6 +99,17 @@ function openingChecks(
         openingRef: ref(opening.id, opening.name),
         wallRef: ref(wall.id, wall.name),
       })
+    }
+  }
+  for (const wall of walls.values()) {
+    if (wall.height <= 0) {
+      warnings.push({ kind: 'wallZeroHeight', levelId, wallId: wall.id, wallRef: ref(wall.id, wall.name) })
+    }
+    if (!(Number.isFinite(wall.thickness) && wall.thickness > 0)) {
+      warnings.push({ kind: 'wallInvalidThickness', levelId, wallId: wall.id, wallRef: ref(wall.id, wall.name) })
+    }
+    if (wallAxisLength(wall.points) < MIN_WALL_LENGTH) {
+      warnings.push({ kind: 'wallZeroLength', levelId, wallId: wall.id, wallRef: ref(wall.id, wall.name) })
     }
   }
   for (let i = 0; i < openings.length; i++) {
@@ -147,7 +170,17 @@ function wallChecks(
  * éléments sans niveau (absents des métrés), ouvertures hors de leur segment ou qui se chevauchent.
  * Avec `levelId`, seulement ce niveau (les éléments sans niveau sont toujours signalés).
  */
-export function metresWarnings(
+export const metresWarnings = memoizeRecent(
+  (document: Pick<FabricsDocument, 'elements' | 'levels'>, building: BuildingMeasurements, levelId?: string | null) => [
+    document.elements,
+    document.levels,
+    building,
+    levelId ?? null,
+  ],
+  metresWarningsOnce,
+)
+
+function metresWarningsOnce(
   document: Pick<FabricsDocument, 'elements' | 'levels'>,
   building: BuildingMeasurements,
   levelId?: string | null,
@@ -190,6 +223,7 @@ export function metresWarnings(
     }
     warnings.push(...openingChecks(level.id, elements, building))
     warnings.push(...wallChecks(level.id, elements, building))
+    warnings.push(...qualityChecks(level, elements, measurements, building))
   }
 
   // Sans niveau, un élément mesurable n'est compté nulle part (les axes et les coupes n'ont jamais de niveau).

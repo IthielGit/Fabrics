@@ -1,0 +1,171 @@
+{
+  "version": 3,
+  "files": {
+    "apps/editor/app/embed/[id]/page.tsx": [
+      "{name} · Pascal"
+    ],
+    "apps/editor/app/import/import-client.tsx": [
+      " · {?} m² of floor",
+      "Contents",
+      "Creating the scene…",
+      "Fetching the scene…",
+      "Import as a new scene",
+      "Scene name",
+      "Try again",
+      "node"
+    ],
+    "apps/editor/app/import/page.tsx": [
+      "Home",
+      "Import",
+      "Import a scene",
+      "Review the file before it becomes a scene. Nothing is created until you confirm."
+    ],
+    "apps/editor/app/login/login-form.tsx": [
+      "Could not reach the editor.",
+      "Password",
+      "Sign in",
+      "Signing in…",
+      "That password is not right.",
+      "Too many attempts. Try again in a minute."
+    ],
+    "apps/editor/app/login/page.tsx": [
+      "Enter the admin password set for this instance.",
+      "Sign in to this editor",
+      "Sign in · Pascal"
+    ],
+    "apps/editor/app/page.tsx": [
+      "Projects",
+      "Settings",
+      "Settings",
+      "Your projects live here. Start one to begin designing."
+    ],
+    "apps/editor/app/project/[id]/page.tsx": [
+      "All projects",
+      "Project not found",
+      "There is no project with id",
+      "on this editor."
+    ],
+    "apps/editor/app/settings/page.tsx": [
+      "About",
+      "Account",
+      "Agent token",
+      "Agents and scripts send the PASCAL_SCENE_API_TOKEN value in an Authorization: Bearer header.",
+      "All projects",
+      "Configured",
+      "Connect an agent",
+      "Data directory",
+      "Documentation",
+      "Instance",
+      "Not configured",
+      "Public URL",
+      "Scene API",
+      "Set PASCAL_SCENE_API_TOKEN on this instance, then send it in an Authorization: Bearer header from agents and scripts.",
+      "Settings",
+      "Settings · Pascal",
+      "Sign out",
+      "Signed in as the instance admin.",
+      "Source code",
+      "Version",
+      "development",
+      "{publicUrl}/api/scenes",
+      "~/.pascal/data"
+    ],
+    "apps/editor/app/setup/page.tsx": [
+      "Set an admin password in the environment and restart. Until then, nothing is served from this address.",
+      "Set up · Pascal",
+      "This editor is reachable but not protected yet"
+    ],
+    "apps/editor/components/create-project-button.tsx": [
+      "Creating…",
+      "Failed to create project",
+      "Failed to create project ({status})",
+      "New project"
+    ],
+    "apps/editor/components/embed-viewer.tsx": [
+      "Made with Pascal",
+      "This project could not be shown in 3D here. Try a browser with hardware acceleration turned on."
+    ],
+    "apps/editor/components/scene-card.tsx": [
+      "Actions for {name}",
+      "Cancel",
+      "Cancel",
+      "Could not reach the editor.",
+      "Could not reach the editor.",
+      "Delete",
+      "Delete",
+      "Delete failed ({status})",
+      "Delete project?",
+      "Deleting…",
+      "Project name",
+      "Rename",
+      "Rename failed ({status})",
+      "Rename project",
+      "Save",
+      "Saving…",
+      "This project changed since the page loaded. Reload and try again.",
+      "This project changed since the page loaded. Reload and try again.",
+      "node",
+      "nodes",
+      "· Updated",
+      "“{name}” will be removed from this editor, along with everything in it."
+    ],
+    "packages/editor/src/components/editor/footprint-height-handle.tsx": [
+      "footprint-height"
+    ],
+    "packages/editor/src/components/ui/item-catalog/catalog-items.tsx": [
+      "Intensity",
+      "Intensity",
+      "Intensity"
+    ],
+    "packages/editor/src/components/ui/primitives/shortcut-token.tsx": [
+      "Left click",
+      "Left click",
+      "Middle click",
+      "Right click",
+      "Scroll"
+    ],
+    "packages/editor/src/components/ui/sidebar/panels/settings-panel/construction-animation-setting.tsx": [
+      "Framing",
+      "Framing needs the Architect plugin.",
+      "Full",
+      "Full, plus the framing members dropping in first, where the framing plugin draws them.",
+      "Off",
+      "Pieces drop into place with dust, the roof assembles, one sound per phase.",
+      "Simple",
+      "Walls rise and the rest grows in, piece by piece. No falls, no dust, no sound.",
+      "What the AI builds appears at once."
+    ],
+    "packages/editor/src/components/ui/sidebar/panels/settings-panel/index.tsx": [
+      "USDZ"
+    ],
+    "packages/editor/src/lib/floor-region-session.ts": [
+      "Pick a material first",
+      "Pick a material first",
+      "Pick a material first"
+    ],
+    "packages/ui/src/button.tsx": [
+      "Hello from your {appName} app!"
+    ],
+    "packages/viewer/src/components/viewer/live-walkthrough-controller.tsx": [
+      "Lights",
+      "door",
+      "door button",
+      "elevator button",
+      "item",
+      "window"
+    ],
+    "packages/viewer/src/components/viewer/perf-panel.tsx": [
+      "drag {?} / settle {?} ({settleFrames} frames)",
+      "{?}ms",
+      "{?}ms",
+      "{?}ms (max {?})",
+      "{?}ms (max {?})",
+      "{?}ms (max {?})",
+      "{?}ms ({count}×)",
+      "{?}ms ({count}×, max {?})",
+      "{?}ms cpu (max {?})",
+      "{?}ms {outcome}",
+      "{geometries} geo  {textures} tex  {?}"
+    ]
+  }
+}

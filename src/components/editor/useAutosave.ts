@@ -1,11 +1,13 @@
 import { useEffect } from 'react'
 import { markProjectSaved } from '../../features/collab/collabSession'
 import { createAutosaver } from '../../features/persistence/autosave'
+import { dropRescueCopy, keepRescueCopy, saveErrorReason } from '../../features/persistence/rescue'
+import { useSaveRecoveryStore } from '../../stores/saveRecoveryStore'
 import { repository } from '../../features/persistence/repository'
 import { useCollabStore } from '../../stores/collabStore'
 import { useEditorStore } from '../../stores/editorStore'
 import { planExportExtent } from '../../features/export/bounds'
-import { captureThumbnail } from './thumbnail'
+import { captureThumbnail, onThumbnailCaptured } from './thumbnail'
 
 const AUTOSAVE_DELAY_MS = 1000
 
@@ -22,8 +24,19 @@ export function useAutosave() {
         const result = await repository.save({ ...project, thumbnail })
         // Lot F : la salle note l'heure serveur de l'enregistrement (voir `CollabBinding.start`).
         if (result?.updatedAt) markProjectSaved(project.id, result.updatedAt)
+        // Enregistré : plus besoin de la copie de secours ni du message.
+        if (useSaveRecoveryStore.getState().failed?.id === project.id) {
+          useSaveRecoveryStore.getState().clear()
+          void dropRescueCopy(project.id).catch(() => {})
+        }
       },
       onStatus: (status) => useEditorStore.getState().setSaveStatus(status),
+      // Refus (droits, données) : copie gardée sur l'appareil, message avec « Réessayer » (D24-8).
+      onError: (project, error) => {
+        console.error('Enregistrement refusé', error)
+        void keepRescueCopy(project).catch(() => {})
+        useSaveRecoveryStore.getState().setFailure(saveErrorReason(error), project, () => autosaver.retry())
+      },
     })
 
     // Lot F : une modification venue d'une autre personne n'est enregistrée que par l'enregistreur
@@ -33,7 +46,10 @@ export function useAutosave() {
 
     // `revision` repasse à 0 à l'ouverture d'un projet : seules les vraies modifications comptent.
     const unsubscribe = useEditorStore.subscribe((state, previous) => {
-      if (state.revision !== previous.revision && state.revision > 0 && state.project) {
+      // Projet Plan : la scène (seule enregistrée) est mise à jour juste après la vue, sans nouvelle
+      // révision ; on reprogramme alors avec la scène à jour (M19 A2, éditeur de Pascal).
+      const changed = state.revision !== previous.revision || state.project?.scene !== previous.project?.scene
+      if (changed && state.revision > 0 && state.project) {
         const fromPeer = state.remoteRevision === state.revision
         if (fromPeer && !useCollabStore.getState().saveLeader) {
           skippedForLeader = true
@@ -69,6 +85,12 @@ export function useAutosave() {
       }
     })
 
+    // Nouvelle photo de l'éditeur de Pascal : on l'enregistre avec le projet.
+    const unsubscribeCaptured = onThumbnailCaptured(() => {
+      const current = useEditorStore.getState().project
+      if (current) autosaver.schedule(current)
+    })
+
     const flushNow = () => void autosaver.flush()
     const onVisibilityChange = () => {
       if (document.visibilityState === 'hidden') flushNow()
@@ -80,6 +102,7 @@ export function useAutosave() {
       unsubscribe()
       unsubscribeCollab()
       unsubscribeOpen()
+      unsubscribeCaptured()
       clearTimeout(missingTimer)
       document.removeEventListener('visibilitychange', onVisibilityChange)
       window.removeEventListener('pagehide', flushNow)

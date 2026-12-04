@@ -21,9 +21,13 @@ import Button from '../ui/Button'
 import Choice from '../ui/Choice'
 import Group from '../ui/ChoiceGroup'
 import Modal from '../ui/Modal'
-import { exportProject } from './exportProject'
+import { logAuditEvent } from '../../features/audit/auditApi'
+import { downloadProjectBackup } from './backupActions'
+import { exportIfcFile, exportProject } from './exportProject'
 import MetresWarningList from './MetresWarningList'
 import { VERSION_FILE_SUFFIX, type MetresFormat, type MetresScope, type MetresVersion } from './exportMetres'
+import ExportProgressBar from './ExportProgressBar'
+import { suggestPdfPerLevel } from '../../features/export/levelFiles'
 
 /** Fenêtre « Exporter » : PNG, JPG, PDF et, pour un plan, CSV des métrés. */
 export default function ExportDialog({ onClose }: { onClose: () => void }) {
@@ -46,8 +50,8 @@ function ExportForm({ onClose }: { onClose: () => void }) {
     [isPlan, elements],
   )
   const measurements = useMemo(
-    () => computeBuildingMeasurements({ elements: document?.elements ?? [], levels: document?.levels }),
-    [document?.elements, document?.levels],
+    () => computeBuildingMeasurements({ elements: document?.elements ?? [], levels: document?.levels, pascalQuantities: document?.pascalQuantities }),
+    [document?.elements, document?.levels, document?.pascalQuantities],
   )
   const hasMeasures = measurements.total.rooms.length > 0 || measurements.total.walls.length > 0
 
@@ -92,7 +96,11 @@ function ExportForm({ onClose }: { onClose: () => void }) {
   // DXF : un fichier par niveau (D60) ; le niveau affiché, ou tous dans un zip.
   const [dxfScope, setDxfScope] = useState<DxfScope>('level')
   const levelCount = document?.levels?.length ?? 0
+  // Grand bâtiment : un PDF des métrés par niveau, proposé d'office (choix de l'utilisateur, M24).
+  const [pdfPerLevel, setPdfPerLevel] = useState(() => suggestPdfPerLevel(document?.elements.length ?? 0, levelCount))
   const [busy, setBusy] = useState(false)
+  // Avancement de l'export en cours (null : inconnu) ; la barre n'apparaît qu'après 1 s (M24, 24.5).
+  const [progress, setProgress] = useState<number | null>(null)
   // Contrôle avant export : métrés (selon le périmètre) ou plan (niveau affiché). Un manque ou un
   // débord bloque l'export (D55) ; les autres points sont seulement listés, pour les métrés.
   const warnings = useMemo(() => {
@@ -109,6 +117,8 @@ function ExportForm({ onClose }: { onClose: () => void }) {
     return type === 'csv' ? all : all.filter(isBlockingWarning)
   }, [isPlan, type, document, measurements, metresScope, dxfScope, activeLevelId])
   const [failed, setFailed] = useState(false)
+  // Remarques d'un export IFC réussi (M22) : la fenêtre reste ouverte pour les lire.
+  const [notes, setNotes] = useState<string[]>([])
 
   if (!project) return null
 
@@ -152,8 +162,19 @@ function ExportForm({ onClose }: { onClose: () => void }) {
 
   const handleSubmit = async () => {
     setBusy(true)
+    setProgress(null)
     setFailed(false)
+    setNotes([])
+    // Laisse l'écran afficher « Export en cours » et la barre avant un calcul qui occupe la page.
+    await new Promise((resolve) => setTimeout(resolve, 0))
     try {
+      if (type === 'ifc') {
+        const found = await exportIfcFile(project, { fileName })
+        void logAuditEvent('export', project.id, { format: 'ifc', file: fileName })
+        if (found.length > 0) setNotes(found)
+        else onClose()
+        return
+      }
       await exportProject(project, {
         type,
         fileName,
@@ -161,9 +182,11 @@ function ExportForm({ onClose }: { onClose: () => void }) {
         sheet,
         orientation,
         scale,
-        metres: { format: metresFormat, version: metresVersion, scope: metresScope, includeFurniture },
+        metres: { format: metresFormat, version: metresVersion, scope: metresScope, includeFurniture, pdfPerLevel },
         dxfScope,
+        onProgress: setProgress,
       })
+      void logAuditEvent('export', project.id, { format: type, file: fileName })
       onClose()
     } catch (error) {
       // Gardé dans la console : sans lui, la vraie cause d'un échec est invisible.
@@ -294,6 +317,15 @@ function ExportForm({ onClose }: { onClose: () => void }) {
                 {fr.export.metres.level}
               </Choice>
             </Group>
+            {metresFormat === 'pdf' && metresScope === 'building' && levelCount > 1 && (
+              <div className="space-y-1">
+                <label className="flex items-center gap-2 text-sm text-slate-700">
+                  <input type="checkbox" checked={pdfPerLevel} onChange={(event) => setPdfPerLevel(event.target.checked)} />
+                  {fr.export.metres.pdfPerLevel}
+                </label>
+                <p className="text-xs text-slate-500">{fr.export.metres.pdfPerLevelHint}</p>
+              </div>
+            )}
             {/* La version Client n'a pas de mobilier : l'option n'a pas de sens. */}
             {metresVersion === 'execution' && (
               <label className="flex items-center gap-2 text-sm text-slate-700">
@@ -416,13 +448,44 @@ function ExportForm({ onClose }: { onClose: () => void }) {
           </>
         )}
         {emptyMessage && <p className="text-sm text-slate-600">{emptyMessage}</p>}
+        {busy && <ExportProgressBar fraction={progress} />}
         {failed && (
           <p role="alert" className="text-sm text-red-600">
             {fr.export.failed}
           </p>
         )}
+        {notes.length > 0 && (
+          <div role="status" className="rounded border border-amber-300 bg-amber-50 p-2 text-sm text-amber-900">
+            <p className="font-medium">{fr.export.ifc.doneTitle}</p>
+            <ul className="mt-1 list-disc pl-5">
+              {notes.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+          </div>
+        )}
 
-        <div className="flex justify-end gap-2 pt-2">
+        <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
+          {/* Sauvegarde complète du projet (M24, 24.3, D24-3), relisible par « Restaurer » sur l'accueil. */}
+          <Button
+            className="mr-auto"
+            title={fr.backup.downloadHint}
+            onClick={() => {
+              const current = useEditorStore.getState().project
+              if (!current) return
+              void downloadProjectBackup(current)
+                .then(() => {
+                  useEditorStore.getState().setNotice(fr.backup.downloaded, 'success')
+                  void logAuditEvent('backup', current.id)
+                })
+                .catch((error: unknown) => {
+                  console.error('Sauvegarde :', error)
+                  useEditorStore.getState().setNotice(fr.backup.failed, 'error')
+                })
+            }}
+          >
+            {fr.backup.download}
+          </Button>
           <Button onClick={onClose}>{fr.common.cancel}</Button>
           <Button variant="primary" onClick={handleSubmit} disabled={!canSubmit}>
             {busy ? fr.export.working : fr.export.submit}

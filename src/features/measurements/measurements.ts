@@ -4,7 +4,10 @@ import type {
   ChimneyElement,
   FabricsDocument,
   Level,
+  NativeRoofQuantity,
+  NativeStairQuantity,
   OpeningElement,
+  PascalQuantities,
   OpeningStyle,
   RoofElement,
   RoofShape,
@@ -16,11 +19,14 @@ import { elementsOfLevel } from '../documents/levels'
 import { openingStyle } from '../openings/styles'
 import { polygonArea, polygonPerimeter, polylineLength } from '../geometry/polygon'
 import { tJunctionAdjustments } from '../geometry/wallContacts'
+import { isOpeningOutside, openingInterval } from '../geometry/openings'
 import { wallFaces } from '../geometry/walls'
 import { habitableArea } from './habitableArea'
 import { buildReferences, type References } from './references'
 import { levelAboveOf, stairStatus } from '../stairs/stairs'
 import { collectStairVoids, voidsOfRoom, type StairVoid } from '../stairs/voids'
+import { type WallLayerMeasure, wallLayerMeasures } from './wallLayers'
+import { memoizeRecent } from '../../lib/memoizeRecent'
 
 export interface RoomMeasure {
   id: string
@@ -78,7 +84,8 @@ export interface PlatformMeasure {
 export interface RoofMeasure {
   id: string
   name: string
-  shape: RoofShape
+  /** Forme de Fabrics, ou type d'un pan dessiné dans Pascal (M19 B6). */
+  shape: RoofShape | NativeRoofQuantity['kind']
   /** Pente en degrés ; `null` pour un toit plat. */
   pitch: number | null
   /** Débord, en mm. */
@@ -93,13 +100,14 @@ export interface RoofMeasure {
   hipLength: number
   gableCount: number
   /** Toiture non valable (quantités à 0) : pourquoi. */
-  problem: RoofProblem | null
+  /** `trimmed` (M19 B6) : pan découpé dans Pascal, quantités du pan entier. */
+  problem: RoofProblem | 'trimmed' | 'overlapCheck' | null
 }
 
 export interface StairMeasure {
   id: string
   name: string
-  shape: StairElement['shape']
+  shape: StairElement['shape'] | NativeStairQuantity['shape']
   /** Emmarchement, en mm. */
   width: number
   /** Hauteur à monter, en mm (`null` sans niveau au-dessus). */
@@ -139,6 +147,8 @@ export interface WallMeasure {
   facesNetArea: number
   /** Volume du mur sur l'axe, ouvertures déduites : longueur × épaisseur × hauteur, moins la part comptée dans un autre mur à un raccord en T, en mm³. */
   volume: number
+  /** Quantités par couche (M19 B3), si le mur a une composition. */
+  layers?: WallLayerMeasure[]
 }
 
 export interface ChimneyMeasure {
@@ -280,8 +290,8 @@ export function axisAlignedRectangle(points: readonly number[]): [number, number
 }
 
 /** Surface d'une ouverture dans son mur : sa hauteur est limitée à ce qui reste au-dessus de l'allège. */
-function openingMeasure(opening: OpeningElement, wall: WallElement): OpeningMeasure {
-  const visibleHeight = Math.max(0, Math.min(opening.height, wall.height - opening.sillHeight))
+function openingMeasure(opening: OpeningElement, wall: WallElement, outside = false): OpeningMeasure {
+  const visibleHeight = outside ? 0 : Math.max(0, Math.min(opening.height, wall.height - opening.sillHeight))
   return {
     id: opening.id,
     name: opening.name,
@@ -294,6 +304,93 @@ function openingMeasure(opening: OpeningElement, wall: WallElement): OpeningMeas
     sillHeight: opening.sillHeight,
     area: opening.width * visibleHeight,
   }
+}
+
+/** Rectangle d'une ouverture dans l'élévation du mur : de `from` à `to` en long, de `bottom` à `top` en hauteur. */
+export interface Rectangle {
+  from: number
+  to: number
+  bottom: number
+  top: number
+}
+
+/** Surface de l'union de rectangles (mm²) : on découpe en bandes verticales aux abscisses des bords. */
+export function unionArea(rectangles: readonly Rectangle[]): number {
+  const xs = [...new Set(rectangles.flatMap((r) => [r.from, r.to]))].sort((a, b) => a - b)
+  let area = 0
+  for (let i = 0; i + 1 < xs.length; i++) {
+    const [x0, x1] = [xs[i], xs[i + 1]]
+    const spans = rectangles
+      .filter((r) => r.from <= x0 && r.to >= x1)
+      .map((r) => [r.bottom, r.top] as const)
+      .sort((a, b) => a[0] - b[0])
+    let covered = 0
+    let end = -Infinity
+    for (const [bottom, top] of spans) {
+      const start = Math.max(bottom, end)
+      if (top > start) covered += top - start
+      end = Math.max(end, top)
+    }
+    area += covered * (x1 - x0)
+  }
+  return area
+}
+
+/** Ouverture mesurée posée dans l'élévation de son mur (surface > 0 seulement). */
+export interface PlacedOpening {
+  openingId: string
+  wallId: string
+  segmentIndex: number
+  /** Surface de l'ouverture dans le mur, en mm². */
+  area: number
+  rectangle: Rectangle
+}
+
+/**
+ * Mesure des ouvertures posées sur un mur connu (les orphelines sont ignorées) et leurs rectangles
+ * dans l'élévation du mur. EDGE-01 (M18) : une ouverture hors de son mur n'est pas déduite (surface 0,
+ * signalée par ailleurs). Seule source de ces rectangles (métrés et quantités de métré, M21).
+ */
+export function measureOpenings(
+  elements: readonly CanvasElement[],
+  wallById: ReadonlyMap<string, WallElement>,
+): { measures: OpeningMeasure[]; rectangles: PlacedOpening[] } {
+  const measures: OpeningMeasure[] = []
+  const rectangles: PlacedOpening[] = []
+  for (const element of elements) {
+    if (element.type !== 'opening') continue
+    const wall = wallById.get(element.wallId)
+    if (!wall) continue // ouverture orpheline : rien à mesurer
+    const measure = openingMeasure(element, wall, isOpeningOutside(element, wall))
+    measures.push(measure)
+    if (measure.area > 0) {
+      rectangles.push({
+        openingId: element.id,
+        wallId: wall.id,
+        segmentIndex: element.segmentIndex,
+        area: measure.area,
+        rectangle: { ...openingInterval(element), bottom: element.sillHeight, top: element.sillHeight + measure.area / element.width },
+      })
+    }
+  }
+  return { measures, rectangles }
+}
+
+/**
+ * Surface déduite de chaque mur (mm²) : deux ouvertures qui se chevauchent ne sont déduites qu'une
+ * fois (surface de leur union, côté par côté du mur).
+ */
+export function deductedOpeningsArea(placed: readonly PlacedOpening[]): Map<string, number> {
+  const bySegment = new Map<string, { wallId: string; rectangles: Rectangle[] }>()
+  for (const p of placed) {
+    const key = `${p.wallId}\u0000${p.segmentIndex}`
+    const list = bySegment.get(key) ?? { wallId: p.wallId, rectangles: [] }
+    list.rectangles.push(p.rectangle)
+    bySegment.set(key, list)
+  }
+  const out = new Map<string, number>()
+  for (const { wallId, rectangles } of bySegment.values()) out.set(wallId, (out.get(wallId) ?? 0) + unionArea(rectangles))
+  return out
 }
 
 /**
@@ -320,15 +417,9 @@ export function computeMeasurements(
     elements.filter((el): el is WallElement => el.type === 'wall').map((wall) => [wall.id, wall]),
   )
   const tJunctions = tJunctionAdjustments([...wallById.values()])
-  const openingsArea = new Map<string, number>()
-  for (const element of elements) {
-    if (element.type !== 'opening') continue
-    const wall = wallById.get(element.wallId)
-    if (!wall) continue // ouverture orpheline : rien à mesurer
-    const measure = openingMeasure(element, wall)
-    openings.push(measure)
-    openingsArea.set(wall.id, (openingsArea.get(wall.id) ?? 0) + measure.area)
-  }
+  const measured = measureOpenings(elements, wallById)
+  openings.push(...measured.measures)
+  const openingsArea = deductedOpeningsArea(measured.rectangles)
 
   const roofElements = elements.filter((el): el is RoofElement => el.type === 'roof')
 
@@ -415,6 +506,8 @@ export function computeMeasurements(
             (tJoin ? tJoin.overlapArea * element.height : 0),
         ),
       })
+      const measure = walls[walls.length - 1]
+      if (element.layers?.length) measure.layers = wallLayerMeasures(element.layers, measure)
     }
   }
 
@@ -513,19 +606,88 @@ export function sumMeasurements(list: readonly Measurements[]): Measurements {
  * Métrés par niveau et pour tout le bâtiment. Chaque niveau ne compte que ses propres éléments
  * (ceux dont `levelId` est le sien) ; les totaux du bâtiment sont la somme des niveaux.
  */
-export function computeBuildingMeasurements(
-  document: Pick<FabricsDocument, 'elements' | 'levels'>,
+/** Toitures et escaliers de Pascal d'un niveau ajoutés à ses métrés (listes et totaux, M19 B6). */
+function withPascalQuantities(measurements: Measurements, quantities: PascalQuantities | undefined, levelId: string): Measurements {
+  const roofs = quantities?.roofs.filter((roof) => roof.levelId === levelId) ?? []
+  const stairs = quantities?.stairs.filter((stair) => stair.levelId === levelId) ?? []
+  if (roofs.length === 0 && stairs.length === 0) return measurements
+  const roofMeasures: RoofMeasure[] = roofs.map((roof) => ({
+    id: roof.id,
+    name: roof.name,
+    shape: roof.kind,
+    pitch: roof.pitch,
+    overhang: roof.overhang,
+    projectedArea: roof.projectedArea,
+    realArea: roof.realArea,
+    ridgeLength: roof.ridgeLength,
+    eaveLength: roof.eaveLength,
+    hipLength: roof.hipLength,
+    gableCount: roof.gableCount,
+    problem: roof.trimmed ? 'trimmed' : roof.toCheck ? 'overlapCheck' : null,
+  }))
+  const stairMeasures: StairMeasure[] = stairs.map((stair) => ({
+    id: stair.id,
+    name: stair.name,
+    shape: stair.shape,
+    width: stair.width,
+    rise: stair.rise,
+    risers: stair.risers,
+    treads: stair.treads,
+    riserHeight: stair.riserHeight,
+    treadDepth: stair.treadDepth,
+    status: 'ok',
+    requiredRun: null,
+  }))
+  const add = (key: keyof Pick<RoofMeasure, 'projectedArea' | 'realArea' | 'ridgeLength' | 'eaveLength' | 'hipLength' | 'gableCount'>) =>
+    roofMeasures.reduce((sum, roof) => sum + roof[key], 0)
+  const t = measurements.totals
+  return {
+    ...measurements,
+    roofs: [...measurements.roofs, ...roofMeasures],
+    stairs: [...measurements.stairs, ...stairMeasures],
+    totals: {
+      ...t,
+      roofProjectedArea: t.roofProjectedArea + add('projectedArea'),
+      roofRealArea: t.roofRealArea + add('realArea'),
+      roofRidgeLength: t.roofRidgeLength + add('ridgeLength'),
+      roofEaveLength: t.roofEaveLength + add('eaveLength'),
+      roofHipLength: t.roofHipLength + add('hipLength'),
+      roofGables: t.roofGables + add('gableCount'),
+    },
+  }
+}
+
+/** Même plan (mêmes objets) : même résultat, calculé une fois pour tous les panneaux (M24, 24.5). */
+export const computeBuildingMeasurements = memoizeRecent(
+  (document: Pick<FabricsDocument, 'elements' | 'levels' | 'pascalQuantities'>, reuse?: ReadonlyMap<string, Measurements>) => [
+    document.elements,
+    document.levels,
+    document.pascalQuantities,
+    reuse,
+  ],
+  computeBuildingMeasurementsOnce,
+)
+
+function computeBuildingMeasurementsOnce(
+  document: Pick<FabricsDocument, 'elements' | 'levels' | 'pascalQuantities'>,
+  /**
+   * Recalcul ciblé (M21, 21.5) : métrés déjà calculés d'un niveau, repris tels quels. Seuls les
+   * niveaux absents de cette table sont recalculés.
+   */
+  reuse?: ReadonlyMap<string, Measurements>,
 ): BuildingMeasurements {
   const voids = collectStairVoids(document.elements, document.levels)
   // Murs et ouvertures sous leur nom affiché (automatique ou tapé) : les mêmes que dans les calques.
   const elements = withDisplayNames(document.elements)
   const levels = (document.levels ?? []).map((level) => ({
     level,
-    measurements: computeMeasurements(
-      elementsOfLevel(elements, level.id),
-      document.levels,
-      voids.filter((v) => v.levelId === level.id),
-    ),
+    measurements:
+      reuse?.get(level.id) ??
+      withPascalQuantities(
+        computeMeasurements(elementsOfLevel(elements, level.id), document.levels, voids.filter((v) => v.levelId === level.id)),
+        document.pascalQuantities,
+        level.id,
+      ),
   }))
   return { levels, total: sumMeasurements(levels.map((l) => l.measurements)), refs: buildReferences(document) }
 }

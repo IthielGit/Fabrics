@@ -1,0 +1,118 @@
+{
+  "id": "HOUSE-02",
+  "status": "Calcul à la main rédigé par Claude le 2026-11-17, vérifié par l'utilisateur le 2026-11-18 (docs/phases/M17-fixtures-review.md) ; murs et dalles ajoutés le 2026-11-18 après la décision sur l'altitude des dalles. Les feuilles numérotées et les métrés par lot seront fixés en M20 et M21, quand leurs règles existeront.",
+  "units": { "length": "mm", "area": "m² (2 décimales)", "volume": "m³ (3 décimales)", "angle": "degrés" },
+  "base": "Chaque niveau reprend l'enveloppe, les cloisons, les ouvertures extérieures et les pièces de HOUSE-01 (même origine).",
+  "conventions": {
+    "slabAltitude": "dessus de la dalle = altitude du niveau ; l'épaisseur descend (solide de altitude − épaisseur à altitude), comme la scène Pascal. Les murs sont pleine hauteur (hauteur du niveau) et priment : une dalle traversée par un mur est découpée autour de lui (l'emprise du mur est retirée de la dalle). Décision de l'utilisateur du 2026-11-18.",
+    "slabs": "une dalle de 8000 × 10000 × 200 mm par niveau : RdC de -200 à 0 mm, étage de 2800 à 3000 mm (percée par la trémie)",
+    "wallHeights": "murs pleine hauteur sur les deux niveaux : 3000 mm",
+    "slabCut": "la dalle de l'étage (2800 → 3000) est traversée par les murs du RdC (0 → 3000) : on retire leur emprise, 8,75 m² (enveloppe 7,04 + cloisons 1,71). La dalle du RdC (-200 → 0) est sous les murs : entière",
+    "union": "avec cette règle, murs et dalles ne se recouvrent plus : la somme des volumes nets est le volume réel de l'ensemble"
+  },
+  "levels": [
+    { "name": "Rez-de-chaussée", "elevation": 0, "height": 3000, "slabThickness": 200 },
+    { "name": "Étage 1", "elevation": 3000, "height": 3000, "slabThickness": 200 }
+  ],
+  "stair": {
+    "level": "Rez-de-chaussée",
+    "shape": "straight",
+    "width": 1000,
+    "length": 4000,
+    "voidMargin": 50,
+    "footprint": "dans le Séjour, x 300 → 1300, y 600 → 4600 (montée vers le nord)"
+  },
+  "throughOpening": {
+    "level": "Étage 1",
+    "kind": "bay",
+    "style": "free",
+    "wall": "C1",
+    "centerX": 2000,
+    "width": 1000,
+    "height": 2100,
+    "sillHeight": 0,
+    "role": "ouverture traversante (passage libre entre Chambre 1 et Séjour de l'étage)"
+  },
+  "roof": {
+    "level": "Étage 1",
+    "shape": "gable",
+    "outline": [0, 0, 8000, 0, 8000, 10000, 0, 10000],
+    "pitch": 35,
+    "overhang": 500,
+    "ridge": "parallèle au grand côté (10000 mm)"
+  },
+  "sections": [
+    { "label": "A", "points": [-1000, 2500, 9000, 2500], "note": "perpendiculaire au faîtage, coupe l'escalier" }
+  ],
+  "expected": {
+    "stair": {
+      "riseHeight_mm": 3000,
+      "risers": 17,
+      "riserHeight_mm": 176.47,
+      "riserCheck": "plus petit n avec 3000 ÷ n ≤ 180 : n = 17 (16 donnerait 187,5)",
+      "treads": 16,
+      "going_mm": 250,
+      "goingCheck": "4000 ÷ 16 = 250, au moins 250 : longueur suffisante",
+      "requiredLength_mm": 4000
+    },
+    "void": {
+      "rect": "1100 × 4100",
+      "area_m2": 4.51,
+      "level": "Étage 1",
+      "roomAboveNet_m2": 15.68,
+      "roomAboveCheck": "Séjour de l'étage 20,1875 − 4,51 = 15,6775 → 15,68 m²"
+    },
+    "roof": {
+      "span_mm": 8000,
+      "ridgeHeightAboveWalls_mm": 2801,
+      "ridgeCheck": "(8000 ÷ 2) × tan 35° = 4000 × 0,700208 = 2800,8 → 2801",
+      "projectedArea_m2": 99.0,
+      "realArea_m2": 120.86,
+      "realAreaCheck": "(9000 × 11000) ÷ cos 35° = 99 ÷ 0,819152 = 120,857",
+      "ridgeLength_mm": 11000,
+      "eaves_mm": 22000,
+      "gables": 2,
+      "ridgeAltitude_mm": 8801,
+      "ridgeAltitudeCheck": "dessus des murs de l'étage 3000 + 3000 = 6000, + 2801"
+    },
+    "perLevel": {
+      "Rez-de-chaussée": {
+        "roomsTotal_m2": 71.25,
+        "openings": { "doors": 1, "windows": 4, "area_m2": 8.63 },
+        "walls": {
+          "measuredHeight_mm": 3000,
+          "grossArea_m2": 156.9,
+          "netArea_m2": 148.27,
+          "netVolume_m3": 24.524,
+          "check": "identique à HOUSE-01 : 52,30 × 3 = 156,90 m² ; − 8,63 = 148,27 m² ; 26,250 − 1,726 = 24,524 m³"
+        },
+        "slab": { "area_m2": 80.0, "volume_m3": 16.0 }
+      },
+      "Étage 1": {
+        "roomsGross_m2": 71.25,
+        "roomsNet_m2": 66.74,
+        "openings": { "doors": 1, "windows": 4, "bays": 1, "area_m2": 10.73 },
+        "walls": {
+          "measuredHeight_mm": 3000,
+          "grossArea_m2": 156.9,
+          "netArea_m2": 146.17,
+          "netVolume_m3": 24.314,
+          "check": "52,30 × 3 = 156,90 m² ; − 10,73 = 146,17 m² ; 24,524 − 0,210 (passage dans C1, 2,10 m² × 0,10) = 24,314 m³"
+        },
+        "slab": { "area_m2": 66.74, "volume_m3": 13.348, "check": "80 − 8,75 (emprise des murs du RdC qui la traversent) − 4,51 (trémie) = 66,74 m² ; × 0,20 = 13,348 m³" }
+      }
+    },
+    "building": {
+      "roomsGross_m2": 142.5,
+      "roomsNet_m2": 137.99,
+      "wallsGrossArea_m2": 313.8,
+      "wallsNetArea_m2": 294.44,
+      "wallsNetVolume_m3": 48.838,
+      "slabsArea_m2": 146.74,
+      "slabsVolume_m3": 29.348,
+      "wallsAndSlabsVolume_m3": 78.186,
+      "excluded": "escalier, toiture et pignons (géométrie ou épaisseur non définies)"
+    },
+    "dqe": { "total": null, "note": "Aucun prix avant M23." }
+  }
+}
