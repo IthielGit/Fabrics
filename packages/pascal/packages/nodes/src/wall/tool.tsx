@@ -30,6 +30,7 @@ import {
   createWallOnCurrentLevel,
   DraftMeasurementLabel,
   discardWallPolygonDraft,
+  justifyClosedWallChain,
   EDITOR_LAYER,
   endWallPullRun,
   formatWallDraftHeading,
@@ -1084,6 +1085,8 @@ const LineWallTool: React.FC = () => {
             chainEndJoinsExistingWall(createdWall.end, levelWalls, chainWallIds.current) ||
             (createdWall.type === 'wall' && wallClosesRoom(levelWalls, createdWall))
           ) {
+            // Fabrics: a run closed on its first corner puts its walls' thickness inside.
+            if (closedToChainStart) justifyClosedWallChain(chainWallIds.current)
             stopDrafting()
             return
           }

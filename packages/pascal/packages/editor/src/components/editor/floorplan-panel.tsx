@@ -178,6 +178,7 @@ import {
   startWallPolygonDraft,
   wallPolygonDraftWalls,
 } from '../../lib/wall-polygon-draft'
+import { justifyClosedWallChain } from '../../lib/wall-chain-inside'
 import {
   endWallPullRun,
   releaseWallPullDrag,
@@ -10164,10 +10165,11 @@ export function FloorplanPanel({
         ? (createdWall.end as WallPlanPoint)
         : (publishedNextStart ?? point)
 
-      if (
-        !wallDraftIsRun() ||
-        (wallChainFirstVertex && isWithinWallJoinSnapRadius(nextStart, wallChainFirstVertex))
-      ) {
+      const closesRun =
+        !!wallChainFirstVertex && isWithinWallJoinSnapRadius(nextStart, wallChainFirstVertex)
+      if (!wallDraftIsRun() || closesRun) {
+        // Fabrics: a run closed on its first corner puts its walls' thickness inside.
+        if (closesRun && createdWall) justifyClosedWallChain(wallChainWallIdsRef.current)
         clearWallPlacementDraft()
         setCursorPoint(null)
         return

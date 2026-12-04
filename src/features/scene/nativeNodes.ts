@@ -10,6 +10,7 @@ import type { CanvasElement, FabricsDocument, Level } from '../../types/document
 import { deepEqual } from './deepEqual'
 import type { PlanScene, SceneNodeData } from './sceneTypes'
 import { isNativeElementNode } from './view/toFabricsView'
+import { wallLineFromAxis } from './view/wallJustification'
 
 /** Champs d'un nœud recopiés depuis la scène reconstruite quand l'élément a changé dans Fabrics. */
 const PLACEMENT_KEYS = ['start', 'end', 'position', 'width', 'polygon', 'name', 'visible', 'parentId', 'wallId'] as const
@@ -75,6 +76,15 @@ export function keepNativeNodes(
       if (changed?.height !== edited.height) keys.push('height')
     } else if (node.type === 'door' || node.type === 'window') keys.push('height')
     nodes[node.id] = { ...node, ...pick(rebuilt, keys), metadata: node.metadata, children: node.children }
+    // Mur tracé face extérieure sur le trait : la vue le montrait à son axe, on remet son trait.
+    if (node.type === 'wall' && node.justification !== undefined && rebuilt.start && rebuilt.end) {
+      const wall = nodes[node.id]
+      const line = wallLineFromAxis(
+        { start: rebuilt.start as [number, number], end: rebuilt.end as [number, number] },
+        { thickness: wall.thickness as number | undefined, justification: node.justification as 'a' | 'b' },
+      )
+      nodes[node.id] = { ...wall, start: line.start, end: line.end }
+    }
     // Pièce de Pascal qui suit les murs (`autoFromWalls`) : son contour affiché est recalculé depuis les
     // murs, son `polygon` est ignoré. Un contour redessiné par Fabrics (« Ajuster aux murs », poignées)
     // la détache des murs, sinon la modification serait sans effet (correction du 2026-12-04).

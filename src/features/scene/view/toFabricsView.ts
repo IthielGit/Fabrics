@@ -25,6 +25,7 @@ import { roomClearOutlines } from './roomClearFloor'
 import { BUILDING_ID, type FabricsNodeMeta, type PlanScene, type SceneNodeData } from '../sceneTypes'
 import { mToMm, pascalRotationToDegrees, planPointsToFlat, takeoffFromScene } from '../units'
 import { levelNodeOf } from '../sceneLevels'
+import { wallAxisOf } from './wallJustification'
 
 type Vec2 = [number, number]
 type Vec3 = [number, number, number]
@@ -263,9 +264,14 @@ export function sceneToFabricsView(scene: PlanScene): FabricsDocument {
     segments.sort((a, b) => (a.meta.segment ?? 0) - (b.meta.segment ?? 0))
     const { node: first, meta } = segments[0]
     const start = first.start as Vec2
+    // Mur natif tracé face extérieure sur le trait (2026-12-04) : Fabrics le lit à son axe.
+    const justified = !metaOf(first) && segments.length === 1 && first.justification !== undefined
+    const axis = justified ? wallAxisOf(first as unknown as Parameters<typeof wallAxisOf>[0]) : null
     const points = meta.degenerate
       ? [mToMm(start[0]), mToMm(start[1])]
-      : planPointsToFlat([start, ...segments.map((s) => s.node.end as Vec2)])
+      : axis
+        ? planPointsToFlat([axis.start, axis.end])
+        : planPointsToFlat([start, ...segments.map((s) => s.node.end as Vec2)])
     const wall: WallElement = {
       ...(baseOf(first, meta) as Omit<WallElement, 'type' | 'points' | 'thickness' | 'height' | 'fill'>),
       type: 'wall',

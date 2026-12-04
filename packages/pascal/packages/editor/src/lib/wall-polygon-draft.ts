@@ -2,6 +2,7 @@ import {
   type AnyNode,
   type AnyNodeId,
   emitter,
+  justifyWallsInsidePolygon,
   planWallInsertion,
   resolveWallConstruction,
   runAsSingleSceneHistoryStep,
@@ -260,6 +261,11 @@ export function commitWallPolygonDraft(): WallNode[] {
     draftWalls,
     current.construction,
   )
+  // Fabrics: a closed polygon is the OUTSIDE of its walls; their thickness goes inside.
+  const first = corners[0]!
+  const last = corners.at(-1)!
+  const closed = corners.length >= 4 && first[0] === last[0] && first[1] === last[1]
+  if (closed) construction.walls = justifyWallsInsidePolygon(construction.walls, corners.slice(0, -1))
   const finalized = new Map(construction.walls.map((wall) => [wall.id, wall]))
   const created = Object.values(virtual).filter((node) => !scene.nodes[node.id])
   const update = Object.values(virtual)

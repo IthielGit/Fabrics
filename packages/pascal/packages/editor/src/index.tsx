@@ -1011,6 +1011,7 @@ export {
   startWallPolygonDraft,
   wallPolygonDraftWalls,
 } from './lib/wall-polygon-draft'
+export { justifyClosedWallChain } from './lib/wall-chain-inside'
 export {
   endWallPullRun,
   releaseWallPullDrag,

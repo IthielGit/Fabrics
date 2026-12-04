@@ -1302,6 +1302,10 @@ export {
   type WallJustification,
 } from './systems/wall/wall-frame'
 export {
+  justificationInsidePolygon,
+  justifyWallsInsidePolygon,
+} from './systems/wall/wall-inside-justification'
+export {
   getWallLayerBands,
   type WallLayerBand,
   type WallLayerBands,
