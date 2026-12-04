@@ -1,7 +1,7 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { cpSync, createReadStream, existsSync, statSync } from 'node:fs'
-import { extname, join, normalize } from 'node:path'
+import { extname, join, normalize, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { configDefaults, defineConfig } from 'vitest/config'
 
@@ -17,8 +17,12 @@ const CONTENT_TYPES: Record<string, string> = {
   '.ktx2': 'image/ktx2', '.bin': 'application/octet-stream',
 }
 function pascalPublicFiles() {
+  let outDir = fileURLToPath(new URL('./dist', import.meta.url))
   return {
     name: 'fabrics-pascal-public',
+    configResolved(config: { root: string; build: { outDir: string } }) {
+      outDir = resolve(config.root, config.build.outDir)
+    },
     configureServer(server: { middlewares: { use: (fn: (req: { url?: string }, res: never, next: () => void) => void) => void } }) {
       server.middlewares.use((req, res, next) => {
         const path = decodeURIComponent((req.url ?? '').split('?')[0])
@@ -33,7 +37,7 @@ function pascalPublicFiles() {
     closeBundle() {
       for (const dir of PASCAL_PUBLIC_DIRS) {
         const from = join(PASCAL_PUBLIC, dir)
-        if (existsSync(from)) cpSync(from, fileURLToPath(new URL(`./dist/${dir}`, import.meta.url)), { recursive: true, force: false })
+        if (existsSync(from)) cpSync(from, join(outDir, dir), { recursive: true, force: false })
       }
     },
   }
@@ -41,6 +45,9 @@ function pascalPublicFiles() {
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Cache des modules préparés : un autre dossier pour le serveur de mesure (`scripts/measure-load.mjs`),
+  // afin de ne pas refaire celui du `npm run dev` de l'utilisateur.
+  cacheDir: process.env.FABRICS_VITE_CACHE ?? 'node_modules/.vite',
   plugins: [react(), tailwindcss(), pascalPublicFiles()],
   resolve: {
     // Paquets de Pascal (M17, ADR 0002) : `next/image` → simple <img>, sans serveur Next.js.
