@@ -11,7 +11,6 @@ import DqePanel from '../components/pricing/DqePanel'
 import GuideHost from '../components/guide/GuideHost'
 import { useGuideStore } from '../stores/guideStore'
 import Notice from '../components/editor/Notice'
-import PlanSignals from '../components/editor/PlanSignals'
 import RescueBanner from '../components/editor/RescueBanner'
 import { useAutosave } from '../components/editor/useAutosave'
 import { useCollaboration } from '../components/editor/useCollaboration'
@@ -241,10 +240,6 @@ export default function PascalEditorPage({ isOwner = true }: { isOwner?: boolean
         onSave={handleSave}
         onThumbnailCapture={handleThumbnail}
       />
-      {/* Signaux du plan (export bloqué, surfaces à corriger…), en haut à droite, sous le bouton Split. */}
-      <div className="fabrics-on-dark pointer-events-none absolute inset-x-0 bottom-0 top-14 z-40 [&_*]:pointer-events-auto">
-        <PlanSignals />
-      </div>
       {webXRInstalled && (
         <Suspense fallback={null}>
           <PascalWebXRRuntime onFeature={setVr} />
