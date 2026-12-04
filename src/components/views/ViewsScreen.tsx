@@ -5,7 +5,7 @@ import type { Drawing } from '../../features/building/views/drawing'
 import { applyVisibility, VISIBILITY_KEYS, type VisibilityKey } from '../../features/building/views/graphicStyles'
 import type { Cardinal } from '../../features/building/north'
 import type { DimensioningMode } from '../../features/dimensioning/types'
-import { sheetView, type SheetView } from '../../features/sheets/sheetViews'
+import { DEFAULT_SHEET_DIMENSIONING, sheetView, type SheetView } from '../../features/sheets/sheetViews'
 import { sheetKey, sheetSet } from '../../features/sheets/sheetSet'
 import { useRoofPlans } from '../../pascal/useRoofPlans'
 import { fr } from '../../i18n/fr'
@@ -81,7 +81,7 @@ function SheetDimensioning({ levelId }: { levelId?: string }) {
           {level.name}
           <select
             aria-label={fr.dimensioning.sheetLevel(level.name)}
-            value={modes[level.id] ?? 'none'}
+            value={modes[level.id] ?? DEFAULT_SHEET_DIMENSIONING}
             onChange={(event) => setMode(level.id, event.target.value as DimensioningMode)}
             className="rounded-md border border-slate-300 px-2 py-1 text-sm text-slate-900"
           >
@@ -171,8 +171,8 @@ function ScreenBody() {
   const levels = useEditorStore((state) => state.project?.document.levels)
   const sheetDimensioning = useViewsStore((state) => state.sheetDimensioning)
   const hasExecution = (levels ?? [])
-    .filter((level) => tab.kind !== 'level' || level.id === tab.levelId)
-    .some((level) => sheetDimensioning[level.id] === 'execution')
+    .filter((level) => (tab.kind !== 'level' && tab.kind !== 'ceiling') || level.id === tab.levelId)
+    .some((level) => (sheetDimensioning[level.id] ?? DEFAULT_SHEET_DIMENSIONING) === 'execution')
   const showsPlans = tab.kind === 'sheet' || tab.kind === 'level' || tab.kind === 'roof'
   const roofPlans = useRoofPlans()
   // Numéro automatique de la feuille dans le jeu (M20 20.7) : niveaux, toitures, plafonds, façades…
@@ -262,7 +262,7 @@ function ScreenBody() {
       <main className="flex min-h-0 flex-1 flex-col">
         {view.note && <p className="px-4 pt-3 text-sm text-slate-600">{view.note}</p>}
         {tab.kind === 'sheet' && <SheetDimensioning />}
-        {tab.kind === 'level' && <SheetDimensioning levelId={tab.levelId} />}
+        {(tab.kind === 'level' || tab.kind === 'ceiling') && <SheetDimensioning levelId={tab.levelId} />}
         {tab.kind === 'roof' && <RoofAreasToggle />}
         {(tab.kind === 'level' || tab.kind === 'ceiling' || tab.kind === 'roof' || tab.kind === 'sheet') && <VisibilityPanel />}
         <div className="min-h-0 flex-1 p-4">
@@ -283,7 +283,7 @@ function ScreenBody() {
           sheetKey={activeKey}
           autoNumber={autoNumber}
           showNorth={showsPlans}
-          dimensioning={tab.kind === 'sheet' || tab.kind === 'level' ? { hasExecution } : undefined}
+          dimensioning={tab.kind === 'sheet' || tab.kind === 'level' || tab.kind === 'ceiling' ? { hasExecution } : undefined}
           onClose={() => setPdfOpen(false)}
         />
       )}

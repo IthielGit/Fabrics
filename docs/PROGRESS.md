@@ -53,6 +53,10 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-04 — M24 · correctif : cotes visibles sur chaque plan de l'écran « Vues »
+
+Signalé par l'utilisateur (capture du plan de plafond, case « Cotes » cochée mais aucune cote) : « on doit toujours pouvoir voir les cotations des plans pour chaque vue ». Causes : (1) le plan de plafond ne dessinait que les hauteurs sous plafond, jamais les cotes ; (2) les plans de niveau et la planche démarraient sur la cotation « Aucune ». Corrigé : cotation **Client par défaut** (`DEFAULT_SHEET_DIMENSIONING`, `sheetViews.ts`) sur la planche, les plans de niveau et les plans de plafond ; le plan de plafond reçoit les cotes du niveau (sans les étiquettes de pièce, il garde les siennes : nom, HSP, faux plafond), le même choix Aucune / Client / Exécution que le plan de niveau, et le choix de version dans le PDF. Façades et coupes avaient déjà leurs cotes de niveaux, la toiture ses chaînes. Nouveau test `sheetViews.test.ts`. Vérification : build ✓ lint ✓ 3 652 tests ✓.
+
 ### 2026-12-04 — M24 · correctif : écran « Vues » illisible dans l'éditeur sombre
 
 Signalé par l'utilisateur (captures) : dans l'écran « Vues », les listes déroulantes (cotation Aucune / Client / Exécution) montraient un texte foncé sur un menu noir, et le bouton « PDF » un bloc noir sur la barre blanche. Cause : l'écran est clair mais s'ouvre dans l'éditeur de Pascal, dont le thème sombre (`color-scheme: dark`, jetons sombres) s'appliquait à ses listes et à ses boutons. Corrigé : classe `fabrics-light` (`pascal-theme.css`) posée sur l'écran « Vues » : jetons clairs et listes du navigateur en clair ; sa fenêtre PDF en hérite. Vérification : build ✓ lint ✓ 3 648 tests ✓.

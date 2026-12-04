@@ -13,7 +13,7 @@ interface ViewsState {
   openViews: () => void
   closeViews: () => void
   setTab: (tab: ViewsTab) => void
-  /** Cotation du plan de chaque niveau sur la planche (identifiant du niveau → réglage) ; absent : aucune. */
+  /** Cotation du plan de chaque niveau (planche, plan de niveau, plan de plafond) ; absent : Client (`DEFAULT_SHEET_DIMENSIONING`). */
   sheetDimensioning: Record<string, DimensioningMode>
   setSheetDimensioning: (levelId: string, mode: DimensioningMode) => void
   /** Surfaces de toiture sur le plan de toiture (D20-10 : seulement sur demande) ; non par défaut. */

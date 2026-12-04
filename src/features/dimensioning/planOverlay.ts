@@ -21,11 +21,14 @@ export function planOverlay(
   mode: DimensioningMode,
   labels: ExecutionLabels,
   fontMm: number,
+  /** `false` : cotes seules, sans étiquettes de pièce (plan de plafond, qui a les siennes). */
+  roomLabels = true,
 ): PlanOverlay | null {
   // Flèche du nord et repère de niveau (option du plan), quel que soit le réglage « Cotation ».
   const marks = planDecorations(document, levelId, labels, fontMm)
   if (mode === 'none') return marks
-  const annotations = levelAnnotations(document, levelId, mode, labels)
+  const all = levelAnnotations(document, levelId, mode, labels)
+  const annotations = roomLabels ? all : { ...all, labels: [] }
   return mergeOverlays(
     annotationGraphics(annotations, mode === 'client' ? fontMm * CLIENT_TEXT_FACTOR : fontMm),
     marks,
@@ -43,8 +46,9 @@ export function sheetPlanOverlay(
   mode: DimensioningMode,
   labels: ExecutionLabels,
   fontMm: number,
+  roomLabels = true,
 ): PlanOverlay | null {
-  return mergeOverlays(planOverlay(document, levelId, mode, labels, fontMm), axisGraphics(document.elements, levelId, fontMm))
+  return mergeOverlays(planOverlay(document, levelId, mode, labels, fontMm, roomLabels), axisGraphics(document.elements, levelId, fontMm))
 }
 
 interface Region {

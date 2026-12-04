@@ -14,6 +14,7 @@ import { buildSection } from '../building/views/section'
 import { buildSheet } from '../building/views/sheet'
 import type { Cardinal } from '../building/north'
 import { sheetPlanOverlay } from '../dimensioning/planOverlay'
+import { mergeOverlays } from '../dimensioning/planMarks'
 import type { DimensioningMode } from '../dimensioning/types'
 import { EXECUTION_LABELS } from '../../i18n/dimensioningLabels'
 import { fr } from '../../i18n/fr'
@@ -64,6 +65,12 @@ export interface SheetContext {
   roofAreas: boolean
 }
 
+/**
+ * Cotation d'un plan tant que l'utilisateur n'en a pas choisi une : Client (cotes totales), pour que
+ * chaque plan de l'écran Vues soit coté dès son ouverture.
+ */
+export const DEFAULT_SHEET_DIMENSIONING: DimensioningMode = 'client'
+
 /** Dessin vide : support des tableaux posés seuls dans la colonne de droite du PDF (M20 20.4). */
 export const EMPTY_SIDE: Drawing = { width: 0, height: 0, polygons: [], lines: [], texts: [] }
 
@@ -91,7 +98,7 @@ export function sheetView(tab: SheetTab, ctx: SheetContext): SheetView {
     }
   }
   if (tab.kind === 'ceiling') {
-    // Plan de plafond (M20 20.3) : murs du niveau, hauteur sous plafond et faux plafond par pièce.
+    // Plan de plafond (M20 20.3) : murs du niveau, cotes du niveau, hauteur sous plafond et faux plafond par pièce.
     const level = allLevels.find((l) => l.id === tab.levelId)
     if (!level) return { title: '', note: '', build: () => null, emptyText: fr.views.levelMissing, kind: '' }
     const document = { elements: elements ?? [], levels: allLevels, pascalQuantities }
@@ -99,9 +106,16 @@ export function sheetView(tab: SheetTab, ctx: SheetContext): SheetView {
       title: fr.views.ceilingPlan(level.name),
       note: fr.views.ceilingPlanNote,
       kind: fr.views.sheetKinds.ceiling,
-      build: (fontMm) => {
+      build: (fontMm, version) => {
         const metres = computeBuildingMeasurements(document).levels.find((l) => l.level.id === level.id)
-        return levelPlanDrawing(model, level, fontMm, (font) => (metres ? ceilingPlanOverlay(document, level.id, metres.measurements, fr.views.ceiling, font) : null))
+        const mode = version ?? sheetDimensioning[level.id] ?? DEFAULT_SHEET_DIMENSIONING
+        return levelPlanDrawing(model, level, fontMm, (font) =>
+          mergeOverlays(
+            // Cotes seules : les étiquettes de pièce du plafond remplacent celles de la cotation.
+            sheetPlanOverlay(document, level.id, mode, EXECUTION_LABELS, font, false),
+            metres ? ceilingPlanOverlay(document, level.id, metres.measurements, fr.views.ceiling, font) : null,
+          ),
+        )
       },
       emptyText: fr.views.empty,
     }
@@ -150,7 +164,7 @@ export function sheetView(tab: SheetTab, ctx: SheetContext): SheetView {
         model,
         level,
         fontMm,
-        (font) => sheetPlanOverlay(document, level.id, version ?? sheetDimensioning[level.id] ?? 'none', EXECUTION_LABELS, font),
+        (font) => sheetPlanOverlay(document, level.id, version ?? sheetDimensioning[level.id] ?? DEFAULT_SHEET_DIMENSIONING, EXECUTION_LABELS, font),
         levelSymbols(level.id),
       )
       if (!main) return { main: null, side: null }
@@ -223,7 +237,7 @@ export function sheetView(tab: SheetTab, ctx: SheetContext): SheetView {
         labels: { elevation: fr.views.elevation, section: fr.views.section, ridge: fr.views.ridge },
         fontMm,
         levelOverlay: (level, font) =>
-          sheetPlanOverlay(document, level.id, version ?? sheetDimensioning[level.id] ?? 'none', EXECUTION_LABELS, font),
+          sheetPlanOverlay(document, level.id, version ?? sheetDimensioning[level.id] ?? DEFAULT_SHEET_DIMENSIONING, EXECUTION_LABELS, font),
         levelSymbols: (level) => levelSymbols(level.id),
       })
       return sheet.drawing.width > 0 ? sheet.drawing : null
