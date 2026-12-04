@@ -56,5 +56,8 @@ export function samePascalDimensions(a: PascalDimensionState, b: PascalDimension
   )
 }
 
-/** Cotation d'un plan que Pascal n'a encore jamais ouvert : Technique, les cotes se voient d'emblée. */
-export const DEFAULT_PLAN_DIMENSIONING: DimensioningMode = 'execution'
+/**
+ * Cotation à l'ouverture d'un plan : Client (demande de l'utilisateur du 2026-12-04), quel que soit le
+ * choix fait la fois précédente. Technique et Aucune restent dans le sélecteur de la barre du haut.
+ */
+export const DEFAULT_PLAN_DIMENSIONING: DimensioningMode = 'client'

@@ -39,8 +39,8 @@ function writePascal(next: PascalDimensionState): void {
 /**
  * « Cotation » de Fabrics ↔ plan de Pascal (correction du 2026-11-30). Le sélecteur de la barre du
  * haut règle le mode du plan et ses cotes automatiques ; un changement fait dans Pascal (Affichage →
- * Dimensions, mode du plan) se relit dans le sélecteur. Un plan que Pascal n'a jamais ouvert prend la
- * cotation Technique : ses cotes se voient d'emblée.
+ * Dimensions, mode du plan) se relit dans le sélecteur. Chaque plan s'ouvre en cotation Client
+ * (2026-12-04).
  */
 export function useDimensioningBridge(enabled: boolean): void {
   useEffect(() => {
@@ -66,16 +66,13 @@ export function useDimensioningBridge(enabled: boolean): void {
       })
     const toPascal = () => sync(() => writePascal(pascalDimensionsFor(useEditorStore.getState().dimensioningMode, readPascal())))
 
-    // Ouverture d'un projet : sa cotation enregistrée par Pascal, sinon Technique.
+    // Ouverture d'un projet : toujours en cotation Client (la vue par défaut, 2026-12-04).
     const opened = (projectId: string | null) => {
       if (!projectId) return
-      const known = projectId in useFloorplanMode.getState().modesByProject
-      if (known) fromPascal()
-      else
-        sync(() => {
-          useEditorStore.getState().setDimensioningMode(DEFAULT_PLAN_DIMENSIONING)
-          writePascal(pascalDimensionsFor(DEFAULT_PLAN_DIMENSIONING, readPascal()))
-        })
+      sync(() => {
+        useEditorStore.getState().setDimensioningMode(DEFAULT_PLAN_DIMENSIONING)
+        writePascal(pascalDimensionsFor(DEFAULT_PLAN_DIMENSIONING, readPascal()))
+      })
     }
     opened(useFloorplanMode.getState().projectId)
 
