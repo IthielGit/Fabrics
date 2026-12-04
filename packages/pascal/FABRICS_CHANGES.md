@@ -173,3 +173,13 @@ l'hôte, Pascal se comporte exactement comme avant (mètres, 1 décimale, menu d
 - `nodes/src/wall/panel.tsx` (liste « Préréglage ») et `editor/.../wall-type-menu.tsx` (nom affiché) l'utilisent.
 - Traductions dans `i18n/fabrics-fr.json` (épaisseurs en mm : montant 2x4 = 89 mm, 2x6 = 140 mm,
   bloc CMU 8" = 194 mm) ; seules ces 8 entrées sont ajoutées à `locales/fr/messages.po`.
+
+## Lot Performance 2 (2026-12-04) — systèmes des modules chargés au premier élément
+
+- `packages/viewer/src/components/viewer/registered-systems.tsx` : le système d'un type de nœud apporté par un
+  module (arbres, environnement, paysage, piscine, salle de bain…) n'est monté qu'à partir du moment où la scène
+  contient un nœud de ce type (`pluginKindsInScene`), puis reste monté. Avant, il l'était dès que le module était
+  installé, même sur un plan vide : le système des arbres chargeait `ez-tree` (environ 4 Mo) à l'ouverture de
+  chaque plan. Les nœuds intégrés (`pascal:core` et ceux enregistrés sans module) ne changent pas.
+- Test ajouté dans `registered-systems.test.tsx` (rien n'est chargé sans nœud, chargement au premier nœud,
+  système gardé après suppression).

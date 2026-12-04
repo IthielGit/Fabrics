@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
 import {
   type AnyNodeDefinition,
+  loadPlugin,
   nodeRegistry,
   registerNode,
   SlabNode,
@@ -100,3 +101,44 @@ test.each(['render', 'effect', 'load'] as const)(
     }
   },
 )
+
+// Fabrics (lot Performance 2): a plugin system loads with the first node of its kind,
+// not merely because its plugin is installed, then stays mounted.
+test('an installed plugin system loads only once the scene holds one of its nodes', async () => {
+  let loads = 0
+  await loadPlugin({
+    id: 'test-plugin',
+    apiVersion: 1,
+    nodes: [
+      {
+        kind: 'test-plugin:thing',
+        schema: SlabNode,
+        schemaVersion: 1,
+        capabilities: {},
+        system: {
+          module: async () => {
+            loads++
+            return { default: () => <group name="plugin-system" /> }
+          },
+        },
+      } as unknown as AnyNodeDefinition,
+    ],
+  })
+  useScene.setState({ installedPlugins: ['test-plugin'], nodes: {} })
+  const renderer = await create(<RegisteredSystems />)
+  try {
+    expect(renderer.scene.findAllByProps({ name: 'plugin-system' })).toHaveLength(0)
+    expect(loads).toBe(0)
+    await act(async () => {
+      useScene.setState({ nodes: { a: { id: 'a', type: 'test-plugin:thing' } } as never })
+    })
+    expect(renderer.scene.findAllByProps({ name: 'plugin-system' })).toHaveLength(1)
+    expect(loads).toBe(1)
+    await act(async () => {
+      useScene.setState({ nodes: {} })
+    })
+    expect(renderer.scene.findAllByProps({ name: 'plugin-system' })).toHaveLength(1)
+  } finally {
+    await renderer.unmount()
+  }
+})

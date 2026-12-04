@@ -3,15 +3,35 @@
 import {
   type AnyNodeDefinition,
   createSceneApi,
+  getNodePluginId,
   isDevelopmentBuild,
   isNodeKindEnabled,
   nodeRegistry,
   useRegistryVersion,
   useScene,
 } from '@pascal-app/core'
-import { Component, type ComponentType, lazy, type ReactNode, Suspense, useMemo } from 'react'
+import { Component, type ComponentType, lazy, type ReactNode, Suspense, useMemo, useRef } from 'react'
 
 const DEFAULT_PRIORITY = 5
+const BUILTIN_PLUGIN_ID = 'pascal:core'
+
+/**
+ * Fabrics (lot Performance 2): plugin node kinds present in the scene, as one
+ * stable string so the selector only re-renders when a new kind appears. A
+ * plugin system (e.g. the trees one, which pulls ez-tree) then loads when the
+ * project first holds one of its nodes, not merely because the plugin is
+ * installed. Built-in kinds are always mounted.
+ */
+function pluginKindsInScene(nodes: Record<string, { type?: unknown }>): string {
+  const kinds = new Set<string>()
+  for (const node of Object.values(nodes)) {
+    const kind = typeof node?.type === 'string' ? node.type : undefined
+    if (!kind || kinds.has(kind)) continue
+    const pluginId = getNodePluginId(kind)
+    if (pluginId && pluginId !== BUILTIN_PLUGIN_ID) kinds.add(kind)
+  }
+  return [...kinds].sort().join('|')
+}
 
 // Cache lazy components keyed by the module-loader function so React.lazy
 // isn't re-invoked across renders.
@@ -73,6 +93,10 @@ class SystemErrorBoundary extends Component<
 export function RegisteredSystems() {
   const sceneApi = useMemo(() => createSceneApi(useScene), [])
   const installedPlugins = useScene((state) => state.installedPlugins)
+  const presentKey = useScene((state) => pluginKindsInScene(state.nodes as Record<string, { type?: unknown }>))
+  // Sticky: once a plugin kind has appeared, its system stays mounted (no unmount churn on delete/undo).
+  const seenKinds = useRef(new Set<string>())
+  for (const kind of presentKey ? presentKey.split('|') : []) seenKinds.current.add(kind)
   const registryVersion = useRegistryVersion()
   const entries = useMemo(() => {
     // re-derive when kinds register after mount (async plugin load)
@@ -92,6 +116,8 @@ export function RegisteredSystems() {
     <>
       {entries.map(([kind, def]) => {
         if (!isNodeKindEnabled(kind, installedPlugins)) return null
+        const pluginId = getNodePluginId(kind)
+        if (pluginId && pluginId !== BUILTIN_PLUGIN_ID && !seenKinds.current.has(kind)) return null
         const Comp = loadSystem(def)
         if (!Comp) return null
         return (
