@@ -1,6 +1,6 @@
 // Vérification complète (M17, mécanisme anti-régression du roadmap) : `npm run check:all`.
 //
-// Enchaîne : build, lint (oxlint), tests Vitest (dont la baseline `src/baseline` et le test
+// Enchaîne : build, poids de l'accueil, lint (oxlint), tests Vitest (dont la baseline `src/baseline` et le test
 // d'architecture `src/architecture.test.ts`), tests de Pascal (bun, comparés à leur référence) et
 // lint de Pascal (Biome), contrôle des scripts SQL (PGlite, M23), puis détection de copier-coller dans `src/` (jscpd, accord de
 // l'utilisateur le 2026-11-18) et croissance du temps de calcul (M24). S'arrête au premier échec.
@@ -11,6 +11,8 @@ const STEPS = [
   // les tests de Pascal ont besoin de tous ses paquets compilés (comme la CI).
   ['Compilation des paquets de Pascal', ['run', 'build:pascal']],
   ['Build', ['run', 'build']],
+  // Lot Performance 2 : l'accueil reste léger (budget de poids, sans moteur 3D), d'après le build.
+  ['Poids de l’accueil (build)', ['run', 'check:weight']],
   ['Lint Fabrics (oxlint)', ['run', 'lint']],
   ['Tests Fabrics (Vitest, baseline, architecture)', ['test']],
   ['Tests Pascal (bun)', ['run', 'test:pascal']],
