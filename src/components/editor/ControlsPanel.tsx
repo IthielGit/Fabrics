@@ -1,14 +1,12 @@
-import { useDeferredValue, useMemo, useState } from 'react'
-import { CONTROL_GROUPS, countByGroup, planControls, type ControlGroup, type ControlItem, type ExtraControl } from '../../features/measurements/controls'
-import { computeBuildingMeasurements } from '../../features/measurements/measurements'
-import { useProjectEstimate } from '../pricing/useProjectEstimate'
+import { useState } from 'react'
+import { CONTROL_GROUPS, countByGroup, type ControlGroup, type ControlItem } from '../../features/measurements/controls'
 import { useT, type Translate } from '../../i18n/useT'
 import { useEditorStore } from '../../stores/editorStore'
-import { metresWarningAdvice, metresWarningText } from './metresWarningText'
+import { controlAdvice, controlText } from './controlText'
 import { canFixWarning, fixWarning, focusWarning } from './warningActions'
 import { fr } from '../../i18n/fr'
-import type { MetresWarning } from '../../features/measurements/warnings'
 import { useGuideStore } from '../../stores/guideStore'
+import { usePlanControls } from './usePlanControls'
 
 /** Nombre de lignes montrées par groupe avant « … autres points ». */
 const MAX_SHOWN = 25
@@ -24,30 +22,11 @@ const BUTTON =
 const GUIDE_BUTTON =
   'rounded border border-primary/60 bg-primary px-1.5 py-px text-xs font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-ring'
 
-type WallNoMaterial = Extract<MetresWarning, { kind: 'wallNoMaterial' }>
-
-function extraText(extra: ExtraControl, t: Translate): { text: string; advice: string } {
-  switch (extra.kind) {
-    case 'duplicateId':
-      return { text: t('controls.duplicateId.text', { count: extra.count, id: extra.id }), advice: t('controls.duplicateId.advice') }
-    case 'dqeUncovered':
-      return { text: t('controls.dqeUncovered.text', { count: extra.elementIds.length }), advice: t('controls.dqeUncovered.advice') }
-    case 'dqeNoPrice':
-      return { text: t('controls.dqeNoPrice.text', { count: extra.count }), advice: t('controls.dqeNoPrice.advice') }
-    case 'dqeProvisional':
-      return { text: t('controls.dqeProvisional.text', { count: extra.count }), advice: t('controls.dqeProvisional.advice') }
-    case 'dqeRules':
-      return { text: t('controls.dqeRules.text', { count: extra.count }), advice: t('controls.dqeRules.advice') }
-  }
-}
-
 function ControlRow({ item, t }: { item: ControlItem; t: Translate }) {
   const setSelection = useEditorStore((state) => state.setSelection)
   const openGuide = useGuideStore((state) => state.openGuide)
-  const wallWarning: WallNoMaterial | null =
-    item.source === 'plan' && item.warning.kind === 'wallNoMaterial' ? item.warning : null
-  const text = item.source === 'plan' ? metresWarningText(item.warning) : extraText(item.extra, t).text
-  const advice = item.source === 'plan' ? metresWarningAdvice(item.warning) : extraText(item.extra, t).advice
+  const text = controlText(item, t)
+  const advice = controlAdvice(item, t)
   const selectIds =
     item.source === 'extra' && item.extra.kind === 'dqeUncovered' ? item.extra.elementIds : null
   return (
@@ -62,11 +41,9 @@ function ControlRow({ item, t }: { item: ControlItem; t: Translate }) {
             {t('controls.seeOnPlan')}
           </button>
         )}
-        {wallWarning && (
-          <button type="button" className={GUIDE_BUTTON} onClick={() => openGuide({ kind: 'wallMaterial', warning: wallWarning })}>
-            {t('guide.open')}
-          </button>
-        )}
+        <button type="button" className={GUIDE_BUTTON} onClick={() => openGuide({ kind: 'control', item })}>
+          {t('guide.open')}
+        </button>
         {item.source === 'plan' && canFixWarning(item.warning) && (
           <button
             type="button"
@@ -94,26 +71,10 @@ function ControlRow({ item, t }: { item: ControlItem; t: Translate }) {
 export default function ControlsPanel() {
   const t = useT()
   const isPlan = useEditorStore((state) => state.project?.kind === 'plan')
-  const elements = useEditorStore((state) => state.project?.document.elements)
   const levels = useEditorStore((state) => state.project?.document.levels)
-  const pascalQuantities = useEditorStore((state) => state.project?.document.pascalQuantities)
   const activeLevelId = useEditorStore((state) => state.activeLevelId)
   const [scope, setScope] = useState<'all' | 'level'>('all')
-  const dqe = useProjectEstimate()
-  const estimate = dqe.live?.estimate ?? null
-
-  // Recalculé un peu après la frappe : le contrôle ne ralentit pas le glissement d'un mur.
-  const deferredElements = useDeferredValue(elements)
-  const items = useMemo(() => {
-    if (!isPlan || !deferredElements) return []
-    const document = { elements: deferredElements, levels, pascalQuantities }
-    return planControls({
-      document,
-      building: computeBuildingMeasurements(document),
-      levelId: scope === 'level' ? activeLevelId : null,
-      estimate,
-    })
-  }, [isPlan, deferredElements, levels, pascalQuantities, scope, activeLevelId, estimate])
+  const items = usePlanControls(scope === 'level' ? activeLevelId : null)
 
   if (!isPlan) return null
   const counts = countByGroup(items)

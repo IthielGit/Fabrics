@@ -53,6 +53,14 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-04 — M24 · guides pas à pas pour tous les points de l'onglet Contrôles
+
+Demande de l'utilisateur : « fais pareil pour les autres points des Contrôles ».
+- **Chaque point** de l'onglet Contrôles (20 contrôles du plan, identifiants en double, 4 points du DQE) et des signaux du plan a maintenant un bouton « Me guider ». Le guide a 4 étapes : ce qui ne va pas et pourquoi ; trouver l'élément (bouton qui le sélectionne et cadre le plan, ou qui ouvre l'onglet DQE) ; corriger (les clics exacts dans l'éditeur de Pascal, plus le bouton « Joindre » ou « Corriger » quand Fabrics sait corriger seul, ou un lien vers le bon onglet de la bibliothèque de prix) ; vérifier. Le guide voit tout seul quand le point a disparu (`controlKey`, clé stable du point). Le mur sans composition garde son guide détaillé.
+- Libellés relevés dans le catalogue français de Pascal : le panneau de droite s'ouvre replié (cliquer sur son en-tête) ; la hauteur d'un mur se règle après « Hauteur personnalisée » ; contour d'une pièce : Alt + clic ; masquer et afficher : œil de l'onglet « Scène » ; changer de niveau : Ctrl + X, autre niveau, Ctrl + V.
+- Les phrases « Que faire » qui renvoyaient à l'ancien éditeur (« onglet Propriétés », « onglet Calques », « outil Pièce ») sont corrigées.
+- Fichiers : `controls.ts` (`controlKey` + tests), `components/guide/ControlGuide.tsx`, `controlGuides.ts` (+ test : chaque contrôle a son guide, chaque texte existe, aucune unité en m ou cm), `editor/usePlanControls.ts`, `editor/controlText.ts` (sortis de `ControlsPanel.tsx`), `GuideHost.tsx`, `guideStore.ts`, `MetresWarningList.tsx`, `fabricsMessages.ts`, `fr.ts`.
+
 ### 2026-12-04 — M24 · après l'essai de l'utilisateur : guides pas à pas (mur sans composition, devis vide)
 
 Signalé par l'utilisateur : « Le mur M05 n'a ni matériau ni composition » et « Aucune règle dans cet espace » ne disent ni quoi choisir, ni où cliquer, ni pourquoi. Choix de l'utilisateur : option A (guide pas à pas), seulement ces deux messages pour commencer.
@@ -2527,7 +2535,7 @@ Docs mises à jour : `CLAUDE.md`, `docs/01-PRODUIT.md`, `docs/02-ARCHITECTURE.md
 
 ## Idées (hors jalon en cours)
 - **Compositions de mur en français et adaptées aux chantiers locaux (option B du 2026-12-04)** : traduire la liste « Préréglage » de Pascal (aujourd'hui « Exterior CMU 8" — stucco », etc.) et ajouter parpaing 150 mm et 200 mm enduit, brique, cloison en briquette… Touche le code de Pascal (`wall-assembly.ts`) et les métrés (baseline) : à planifier.
-- **Guides pas à pas pour les autres points de l'onglet Contrôles (2026-12-04)** : le guide existe pour « mur sans composition » et « devis vide » ; l'étendre aux autres points si l'essai convainc.
+- ~~**Guides pas à pas pour les autres points de l'onglet Contrôles**~~ : fait le 2026-12-04.
 - **PDF des tableaux (M23)** : faire passer à la ligne une désignation trop longue au lieu de la couper par « … » (mise en page commune aux métrés et au DQE).
 - **Console de l'éditeur (vu en M23)** : 5 messages React « Attempted to synchronously unmount a root while React was already rendering » à l'ouverture d'un plan, présents avant M23 ; à examiner (sans effet visible constaté).
 - **DQE (M23)** : correction à la main « changer de poste » et « ajouter une ligne » (la logique existe, `QuantityOverride`) ; l'écran ne propose aujourd'hui que « Retirer de ce poste ».

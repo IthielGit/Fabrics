@@ -759,15 +759,15 @@ export const fr = {
       advice: {
         roomOverlap: 'Redessinez l’une des deux pièces pour qu’elle s’arrête au bord de l’autre.',
         voidOverflow: 'Déplacez l’escalier ou agrandissez la pièce pour que la trémie reste à l’intérieur.',
-        hiddenRoom: 'Réaffichez la pièce dans l’onglet Calques, ou supprimez-la si elle est inutile.',
+        hiddenRoom: 'Réaffichez la pièce dans l’onglet « Scène » (œil barré), ou supprimez-la si elle est inutile.',
         coverageGap:
-          'Redessinez la pièce : choisissez l’outil Pièce, puis cliquez dans la zone fermée par les murs. La zone orangée n’est pas couverte.',
+          'Ramenez les coins de la pièce contre les murs (Alt + clic sur la pièce), ou redessinez-la : onglet « Construire », groupe « Pièces ». La zone orangée n’est pas couverte.',
         coverageOverflow:
-          'Redessinez la pièce, ou glissez ses coins jusqu’à la face intérieure des murs. La zone orangée dépasse.',
-        noLevel: 'Supprimez cet élément et recréez-le sur le niveau voulu.',
+          'Glissez ses coins jusqu’à la face intérieure des murs (Alt + clic sur la pièce), ou redessinez-la. La zone orangée dépasse.',
+        noLevel: 'Coupez-le (Ctrl + X), choisissez le niveau voulu, puis collez-le (Ctrl + V).',
         openingOutside:
-          'Glissez l’ouverture le long de son mur, ou réduisez sa largeur dans l’onglet Propriétés.',
-        wallZeroHeight: 'Indiquez la hauteur du mur dans l’onglet Propriétés : sans hauteur, sa surface et son volume sont nuls.',
+          'Glissez l’ouverture le long de son mur, ou réduisez sa « Largeur » dans son panneau (section « Dimensions »).',
+        wallZeroHeight: 'Donnez une hauteur au mur dans son panneau (section « Dimensions », « Hauteur personnalisée ») : sans hauteur, sa surface et son volume sont nuls.',
         wallInvalidThickness:
           'Sélectionnez le mur et donnez-lui une épaisseur dans son panneau : sans épaisseur, son volume est nul et ses faces se confondent.',
         wallZeroLength: 'Supprimez ce mur : ses deux extrémités sont au même endroit, il ne compte rien.',
@@ -775,13 +775,13 @@ export const fr = {
         wallGap: 'Cliquez le bouton de correction : le mur est prolongé jusqu’à l’autre mur (annulable).',
         wallOverlap:
           'Cliquez le bouton de correction s’il est proposé, sinon supprimez le mur en double ou mettez les deux murs bout à bout.',
-        openingTooTall: 'Réduisez la hauteur ou l’allège de l’ouverture, ou rehaussez le mur, dans l’onglet Propriétés.',
-        openingInvalidSize: 'Donnez une largeur et une hauteur à l’ouverture dans l’onglet Propriétés.',
+        openingTooTall: 'Réduisez la hauteur de l’ouverture ou baissez-la, ou rehaussez le mur, dans leur panneau (sections « Dimensions » et « Position »).',
+        openingInvalidSize: 'Donnez une largeur et une hauteur à l’ouverture dans son panneau (section « Dimensions »).',
         roomSelfIntersecting: 'Redessinez la pièce : son contour se croise, sa surface est fausse.',
         roofInvalid: 'Vérifiez le contour et la pente de la toiture : ses quantités ne peuvent pas être calculées.',
         wallNoMaterial:
           'Dites de quoi ce mur est fait (parpaing, brique, plaques de plâtre…) : sans cela, il ne peut pas être chiffré. « Me guider » vous montre où cliquer et quoi choisir.',
-        roomNoName: 'Donnez un nom à la pièce dans l’onglet Propriétés.',
+        roomNoName: 'Donnez un nom à la pièce : cliquez sur le titre de son panneau « Pièce ».',
         suspiciousUnit: 'Vérifiez la valeur : les dimensions se saisissent en mm (200, pas 0,2 ni 20).',
       },
       showOnPlan: 'Cliquez pour voir la zone sur le plan.',

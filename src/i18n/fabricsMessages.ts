@@ -478,6 +478,303 @@ export const fabricsFr = {
   'guide.pricing.s4.flow3': ['Devis : 89,67 m² × prix de votre poste'],
   'guide.pricing.s4.action': ['Créer ma première règle'],
 
+  // Guides des points de l'onglet « Contrôles » (2026-12-04) : 4 étapes communes.
+  'guide.control.whatTitle': ['Ce qui ne va pas, et pourquoi'],
+  'guide.control.showTitle': ['Trouvez l’élément'],
+  'guide.control.showOnPlan': ['Me montrer sur le plan'],
+  'guide.control.openDqe': ['Ouvrir l’onglet DQE'],
+  'guide.control.shown': ['C’est fait. Gardez ce guide ouvert et passez à l’étape suivante.'],
+  'guide.control.howTitle': ['Corrigez'],
+  'guide.control.autoFix': ['Fabrics peut corriger ce point tout seul (annulable avec Ctrl + Z) :'],
+  'guide.control.openLibrary': ['Ouvrir la bibliothèque de prix'],
+  'guide.control.checkTitle': ['Vérifiez'],
+  'guide.control.checkText': [
+    'Dès que c’est corrigé, le point disparaît tout seul de l’onglet « Contrôles » et les métrés se recalculent. Vous vous êtes trompé ? Ctrl + Z annule la dernière modification.',
+  ],
+  'guide.control.resolved': ['C’est corrigé : ce point a disparu des contrôles.'],
+  'guide.control.notResolved': ['Pas encore corrigé : ce point est toujours dans les contrôles.'],
+
+  // Points du plan (libellés de l'éditeur de Pascal relevés dans son catalogue français le 2026-12-04).
+  'guide.c.coverageGap.title': ['Pièce qui ne remplit pas l’espace entre ses murs'],
+  'guide.c.coverageGap.why': [
+    'Le contour de la pièce s’arrête avant les murs : une bande de sol (en orange sur le plan) n’est comptée dans aucune pièce. La surface de la pièce, et donc les sols, plinthes et peintures du devis, sont sous-estimés.',
+  ],
+  'guide.c.coverageGap.where': ['Le bouton sélectionne la pièce, centre le plan sur elle et colore en orange la zone non couverte.'],
+  'guide.c.coverageGap.how1': ['Maintenez la touche Alt et cliquez sur la pièce : son contour apparaît, avec une poignée à chaque coin.'],
+  'guide.c.coverageGap.how2': [
+    'Glissez chaque coin jusqu’à la face intérieure des murs, jusqu’à ce que l’orange disparaisse. Double-cliquez un coin en trop pour le retirer.',
+  ],
+  'guide.c.coverageGap.how3': [
+    'Si le contour est très faux, il est plus simple de le refaire : supprimez la pièce (touche Suppr), puis onglet « Construire », groupe « Pièces », outil « Polygone » ; cliquez chaque coin intérieur, puis à nouveau le premier pour fermer.',
+  ],
+  'guide.c.coverageGap.how4': ['Redonnez son nom à la pièce : cliquez sur le titre du panneau « Pièce », en haut à droite, et tapez le nom.'],
+
+  'guide.c.coverageOverflow.title': ['Pièce qui déborde au-delà des murs'],
+  'guide.c.coverageOverflow.why': [
+    'Le contour de la pièce passe dans ou derrière un mur : la zone orange est comptée en trop. La surface de la pièce, et tout ce qui en dépend (sol, plafond, devis), est surestimée.',
+  ],
+  'guide.c.coverageOverflow.where': ['Le bouton sélectionne la pièce, centre le plan sur elle et colore en orange la zone qui dépasse.'],
+  'guide.c.coverageOverflow.how1': ['Maintenez la touche Alt et cliquez sur la pièce : son contour apparaît, avec une poignée à chaque coin.'],
+  'guide.c.coverageOverflow.how2': ['Glissez les coins qui dépassent jusqu’à la face intérieure des murs, jusqu’à ce que l’orange disparaisse.'],
+  'guide.c.coverageOverflow.how3': [
+    'Si le contour est très faux, supprimez la pièce (touche Suppr) et redessinez-la : onglet « Construire », groupe « Pièces », outil « Polygone ».',
+  ],
+
+  'guide.c.openingOutside.title': ['Ouverture qui dépasse de son mur'],
+  'guide.c.openingOutside.why': [
+    'Une partie de la porte ou de la fenêtre sort du mur (au bout du mur, ou dans un angle). Seule la partie dans le mur est déduite : les surfaces de mur et le devis des menuiseries sont faux.',
+  ],
+  'guide.c.openingOutside.where': [
+    'Le bouton sélectionne l’ouverture et centre le plan dessus. Son panneau (« Porte » ou « Fenêtre ») s’ouvre en haut à droite : s’il est replié, cliquez sur son en-tête.',
+  ],
+  'guide.c.openingOutside.how1': ['Sur le plan, glissez l’ouverture le long de son mur pour la ramener entièrement dans le mur.'],
+  'guide.c.openingOutside.how2': ['Ou, dans le panneau, section « Position », changez la valeur « X » : c’est la position le long du mur.'],
+  'guide.c.openingOutside.how3': ['Si l’ouverture reste trop large pour ce mur, réduisez « Largeur » dans la section « Dimensions ».'],
+
+  'guide.c.wallInvalidThickness.title': ['Mur sans épaisseur valable'],
+  'guide.c.wallInvalidThickness.why': [
+    'Le mur a une épaisseur nulle ou impossible : son volume est compté à 0 m³, ses deux faces se confondent et ses raccords avec les autres murs sont faux.',
+  ],
+  'guide.c.wallInvalidThickness.where': [
+    'Le bouton sélectionne le mur et centre le plan dessus. Son panneau « Mur » s’ouvre en haut à droite : s’il est replié, cliquez sur son en-tête.',
+  ],
+  'guide.c.wallInvalidThickness.how1': [
+    'Dans la section « Dimensions », cliquez sur la valeur « Épaisseur », tapez l’épaisseur en mm (par exemple 200), puis Entrée.',
+  ],
+  'guide.c.wallInvalidThickness.how2': [
+    'Si « Épaisseur » ne se modifie pas (« selon la composition »), changez-la dans la section « Composition » : choisissez un autre « Préréglage », ou corrigez l’épaisseur de la couche fautive.',
+  ],
+  'guide.c.wallInvalidThickness.how3': ['Vérifiez sur le plan que le mur a retrouvé son épaisseur.'],
+
+  'guide.c.wallZeroLength.title': ['Mur de longueur nulle'],
+  'guide.c.wallZeroLength.why': [
+    'Les deux bouts du mur sont au même endroit : ce mur n’existe pas vraiment. Il ne compte rien, mais il encombre le plan et peut gêner les raccords des murs voisins. Il vient souvent d’un double-clic pendant le tracé.',
+  ],
+  'guide.c.wallZeroLength.where': ['Le bouton sélectionne ce mur (un simple point sur le plan) et centre la vue dessus.'],
+  'guide.c.wallZeroLength.how1': ['Vérifiez que le mur est sélectionné : le panneau « Mur » est ouvert en haut à droite.'],
+  'guide.c.wallZeroLength.how2': ['Appuyez sur la touche Suppr (ou Retour arrière) pour le supprimer.'],
+  'guide.c.wallZeroLength.how3': ['Ou cliquez sur l’icône corbeille « Supprimer » de la petite barre qui apparaît près de la sélection.'],
+
+  'guide.c.openingInvalidSize.title': ['Ouverture sans largeur ou sans hauteur'],
+  'guide.c.openingInvalidSize.why': [
+    'Une porte ou une fenêtre sans largeur ou sans hauteur n’est pas déduite du mur et ne peut pas être comptée dans le devis.',
+  ],
+  'guide.c.openingInvalidSize.where': [
+    'Le bouton sélectionne l’ouverture et centre le plan dessus. Son panneau (« Porte » ou « Fenêtre ») s’ouvre en haut à droite : s’il est replié, cliquez sur son en-tête.',
+  ],
+  'guide.c.openingInvalidSize.how1': [
+    'Section « Dimensions » : cliquez sur la valeur « Largeur », tapez la largeur en mm (par exemple 900 pour une porte), puis Entrée.',
+  ],
+  'guide.c.openingInvalidSize.how2': ['Faites de même pour « Hauteur » (par exemple 2150 pour une porte).'],
+  'guide.c.openingInvalidSize.how3': ['Vérifiez sur le plan que l’ouverture est bien dessinée dans le mur.'],
+
+  'guide.c.roomSelfIntersecting.title': ['Contour de pièce qui se croise'],
+  'guide.c.roomSelfIntersecting.why': [
+    'Le contour de la pièce se recoupe lui-même, comme un « 8 ». Sa surface ne veut alors rien dire : elle peut être trop petite, voire nulle.',
+  ],
+  'guide.c.roomSelfIntersecting.where': ['Le bouton sélectionne la pièce et centre le plan sur elle.'],
+  'guide.c.roomSelfIntersecting.how1': ['Maintenez la touche Alt et cliquez sur la pièce : son contour apparaît, avec une poignée à chaque coin.'],
+  'guide.c.roomSelfIntersecting.how2': [
+    'Repérez les coins qui se croisent et glissez-les pour démêler le contour. Double-cliquez un coin en trop pour le retirer.',
+  ],
+  'guide.c.roomSelfIntersecting.how3': [
+    'Plus simple : supprimez la pièce (touche Suppr) et redessinez-la avec l’outil « Polygone » (onglet « Construire », groupe « Pièces »), en tournant toujours dans le même sens.',
+  ],
+
+  'guide.c.roofInvalid.title': ['Toiture impossible à calculer'],
+  'guide.c.roofInvalid.why': [
+    'La forme de la toiture (son emprise ou sa pente) ne permet pas de calculer ses surfaces : ses quantités sont à 0, et la couverture manque dans le devis.',
+  ],
+  'guide.c.roofInvalid.where': [
+    'Le bouton sélectionne la toiture. Son panneau « Toit » s’ouvre en haut à droite : s’il est replié, cliquez sur son en-tête.',
+  ],
+  'guide.c.roofInvalid.how1': ['Section « Segments » : cliquez sur un pan pour ouvrir son panneau « Pan de toit ».'],
+  'guide.c.roofInvalid.how2': [
+    'Section « Pente » : vérifiez l’« Angle » (ni 0°, ni presque 90°). Section « Emprise » : vérifiez « Largeur » et « Profondeur ».',
+  ],
+  'guide.c.roofInvalid.how3': [
+    'Si la forme est fausse : cliquez « Modifier l’emprise », corrigez le contour sur le plan, puis « Terminer la modification ». Faites de même pour chaque pan.',
+  ],
+
+  'guide.c.roomOverlap.title': ['Pièces superposées'],
+  'guide.c.roomOverlap.why': [
+    'Deux pièces se recouvrent : la surface commune est comptée deux fois, dans l’une et dans l’autre. Les surfaces du plan et le devis des sols sont gonflés.',
+  ],
+  'guide.c.roomOverlap.where': ['Le bouton sélectionne les deux pièces, centre le plan sur elles et colore la partie commune.'],
+  'guide.c.roomOverlap.how1': ['Décidez quelle pièce doit s’arrêter au bord de l’autre.'],
+  'guide.c.roomOverlap.how2': [
+    'Maintenez la touche Alt et cliquez sur cette pièce, puis glissez ses coins jusqu’au bord de l’autre : elles doivent se toucher sans se recouvrir.',
+  ],
+  'guide.c.roomOverlap.how3': ['Si l’une des deux est en trop (pièce dessinée deux fois), cliquez sur elle seule et supprimez-la avec la touche Suppr.'],
+
+  'guide.c.voidOverflow.title': ['Trémie d’escalier qui déborde de la pièce'],
+  'guide.c.voidOverflow.why': [
+    'La trémie (le trou dans le plancher pour l’escalier) sort de la pièce : la partie qui dépasse n’est pas retirée de la surface de la pièce, qui est donc trop grande.',
+  ],
+  'guide.c.voidOverflow.where': ['Le bouton sélectionne la pièce et centre le plan sur elle et sur l’escalier.'],
+  'guide.c.voidOverflow.how1': ['Cliquez sur l’escalier pour le sélectionner : son panneau « Escalier » s’ouvre en haut à droite.'],
+  'guide.c.voidOverflow.how2': [
+    'Glissez l’escalier sur le plan pour que sa trémie reste dans la pièce, ou réglez la section « Position » du panneau.',
+  ],
+  'guide.c.voidOverflow.how3': [
+    'Si l’escalier est au bon endroit, c’est la pièce qui est trop petite : maintenez Alt, cliquez sur la pièce et glissez ses coins pour l’agrandir.',
+  ],
+
+  'guide.c.noLevel.title': ['Élément sans niveau'],
+  'guide.c.noLevel.why': [
+    'Cet élément n’est rattaché à aucun niveau (rez-de-chaussée, étage…) : Fabrics ne sait pas où il se trouve, et il n’est compté ni dans les métrés ni dans le devis.',
+  ],
+  'guide.c.noLevel.where': ['Le bouton sélectionne l’élément.'],
+  'guide.c.noLevel.how1': ['Avec l’élément sélectionné, faites Ctrl + X (couper).'],
+  'guide.c.noLevel.how2': ['Choisissez le bon niveau dans le sélecteur de niveaux, en haut à gauche du plan.'],
+  'guide.c.noLevel.how3': [
+    'Faites Ctrl + V (coller) : l’élément est recréé sur ce niveau. Si cela ne marche pas, supprimez-le (touche Suppr) et redessinez-le sur le bon niveau.',
+  ],
+
+  'guide.c.wallZeroHeight.title': ['Mur de hauteur nulle'],
+  'guide.c.wallZeroHeight.why': [
+    'Le mur n’a pas de hauteur : sa surface (maçonnerie, enduit, peinture) est comptée à 0 m², alors qu’il existe sur le plan.',
+  ],
+  'guide.c.wallZeroHeight.where': [
+    'Le bouton sélectionne le mur et centre le plan dessus. Son panneau « Mur » s’ouvre en haut à droite : s’il est replié, cliquez sur son en-tête.',
+  ],
+  'guide.c.wallZeroHeight.how1': ['Section « Dimensions », sous « Haut », choisissez « Hauteur personnalisée ».'],
+  'guide.c.wallZeroHeight.how2': ['Cliquez sur la valeur « Hauteur » qui apparaît, tapez la hauteur en mm (par exemple 2800), puis Entrée.'],
+  'guide.c.wallZeroHeight.how3': [
+    'Ou choisissez « Suit le niveau » : le mur prend la hauteur de l’étage (la valeur s’affiche sous « Actuellement »).',
+  ],
+
+  'guide.c.openingOverlap.title': ['Ouvertures qui se chevauchent'],
+  'guide.c.openingOverlap.why': [
+    'Deux portes ou fenêtres occupent en partie la même place dans le mur : la partie commune est déduite deux fois du mur, et la pose serait impossible sur le chantier.',
+  ],
+  'guide.c.openingOverlap.where': ['Le bouton sélectionne les deux ouvertures et centre le plan sur elles.'],
+  'guide.c.openingOverlap.how1': ['Cliquez sur l’une des deux ouvertures seulement.'],
+  'guide.c.openingOverlap.how2': [
+    'Glissez-la le long du mur, sur le plan, jusqu’à ce qu’elle ne touche plus l’autre ; ou changez « X » dans la section « Position » de son panneau.',
+  ],
+  'guide.c.openingOverlap.how3': ['Si c’est un doublon (la même fenêtre posée deux fois), supprimez-la avec la touche Suppr.'],
+
+  'guide.c.wallGap.title': ['Mur qui ne touche pas le mur voisin'],
+  'guide.c.wallGap.why': [
+    'Un petit écart reste entre deux murs qui devraient se toucher : l’angle est mal raccordé, la pièce ne se ferme pas et les longueurs de murs sont fausses.',
+  ],
+  'guide.c.wallGap.where': ['Le bouton sélectionne le mur et centre le plan sur l’écart.'],
+  'guide.c.wallGap.how1': ['Le plus simple : cliquez « Joindre » ci-dessous. Le mur est prolongé jusqu’à l’autre (Ctrl + Z pour annuler).'],
+  'guide.c.wallGap.how2': [
+    'À la main : sur le plan, glissez la poignée au bout du mur jusqu’à l’autre mur ; elle s’accroche quand elle le touche.',
+  ],
+  'guide.c.wallGap.how3': ['Ou réglez « Longueur » dans la section « Dimensions » du panneau « Mur ».'],
+
+  'guide.c.wallOverlap.title': ['Murs superposés'],
+  'guide.c.wallOverlap.why': [
+    'Deux murs se recouvrent sur une partie de leur longueur : cette partie est comptée deux fois (surface, volume, devis).',
+  ],
+  'guide.c.wallOverlap.where': ['Le bouton sélectionne les deux murs et centre le plan sur la partie commune.'],
+  'guide.c.wallOverlap.how1': ['Si le bouton « Corriger » apparaît ci-dessous, cliquez dessus : les deux murs sont mis bout à bout.'],
+  'guide.c.wallOverlap.how2': ['Si l’un des murs est un doublon (dessiné deux fois), cliquez sur lui seul et supprimez-le avec la touche Suppr.'],
+  'guide.c.wallOverlap.how3': [
+    'Sinon, raccourcissez l’un des murs : glissez la poignée de son bout sur le plan, ou réglez « Longueur » dans son panneau.',
+  ],
+
+  'guide.c.openingTooTall.title': ['Ouverture plus haute que son mur'],
+  'guide.c.openingTooTall.why': [
+    'La porte ou la fenêtre dépasse le haut du mur : seule la partie dans le mur est déduite. Soit l’ouverture est trop haute ou trop haut placée, soit le mur est trop bas.',
+  ],
+  'guide.c.openingTooTall.where': [
+    'Le bouton sélectionne l’ouverture et centre le plan dessus. Son panneau (« Porte » ou « Fenêtre ») s’ouvre en haut à droite : s’il est replié, cliquez sur son en-tête.',
+  ],
+  'guide.c.openingTooTall.how1': ['Section « Dimensions » : réduisez la « Hauteur » de l’ouverture (en mm).'],
+  'guide.c.openingTooTall.how2': [
+    'Pour une fenêtre, regardez aussi « Y » dans la section « Position » : c’est la hauteur du milieu de la fenêtre. Baissez-la si la fenêtre est placée trop haut.',
+  ],
+  'guide.c.openingTooTall.how3': [
+    'Si c’est le mur qui est trop bas : sélectionnez le mur, puis section « Dimensions », sous « Haut », augmentez sa hauteur ou choisissez « Suit le niveau ».',
+  ],
+
+  'guide.c.suspiciousUnit.title': ['Valeur inhabituelle : erreur d’unité ?'],
+  'guide.c.suspiciousUnit.why': [
+    'Toutes les dimensions se saisissent en mm. Une valeur comme 0,2 ou 20 pour l’épaisseur d’un mur ressemble à une saisie en mètres ou en centimètres : le mur serait des centaines de fois trop fin, et les métrés faux.',
+  ],
+  'guide.c.suspiciousUnit.where': [
+    'Le bouton sélectionne l’élément et centre le plan dessus. Son panneau s’ouvre en haut à droite : s’il est replié, cliquez sur son en-tête.',
+  ],
+  'guide.c.suspiciousUnit.how1': ['Repérez la valeur signalée (épaisseur, hauteur, largeur…) dans la section « Dimensions » du panneau.'],
+  'guide.c.suspiciousUnit.how2': [
+    'Cliquez dessus et retapez-la en mm : par exemple 200 pour un mur en parpaing, 2800 pour une hauteur de mur, 900 pour une porte.',
+  ],
+  'guide.c.suspiciousUnit.how3': ['Si la valeur est vraiment la bonne (un muret très fin, par exemple), ignorez ce point : ce n’est qu’une vérification.'],
+
+  'guide.c.hiddenRoom.title': ['Pièce masquée mais comptée'],
+  'guide.c.hiddenRoom.why': [
+    'La pièce est cachée sur le plan, mais sa surface est toujours dans les métrés et le devis. C’est voulu si vous l’avez masquée pour travailler ; sinon, c’est souvent une pièce oubliée ou en double.',
+  ],
+  'guide.c.hiddenRoom.where': ['Le bouton sélectionne la pièce (elle reste invisible sur le plan tant qu’elle est masquée).'],
+  'guide.c.hiddenRoom.how1': ['Ouvrez l’onglet « Scène », à gauche : la ligne de la pièce masquée porte un œil barré.'],
+  'guide.c.hiddenRoom.how2': ['Cliquez sur l’œil barré (« Afficher ») pour la réafficher.'],
+  'guide.c.hiddenRoom.how3': ['Si elle est en trop, sélectionnez-la et supprimez-la avec la touche Suppr.'],
+
+  'guide.c.roomNoName.title': ['Pièce sans nom'],
+  'guide.c.roomNoName.why': [
+    'Le nom de la pièce s’affiche sur le plan, dans les métrés et dans les documents remis au client. Sans nom, le lecteur ne sait pas de quelle pièce il s’agit.',
+  ],
+  'guide.c.roomNoName.where': [
+    'Le bouton sélectionne la pièce et centre le plan sur elle. Son panneau « Pièce » s’ouvre en haut à droite : s’il est replié, cliquez sur son en-tête.',
+  ],
+  'guide.c.roomNoName.how1': ['Dans le panneau, cliquez sur le titre (le nom de la pièce) : il devient un champ.'],
+  'guide.c.roomNoName.how2': ['Tapez le nom (Séjour, Chambre 1…) ou choisissez une suggestion, puis Entrée.'],
+  'guide.c.roomNoName.how3': ['Ou, dans l’onglet « Scène » à gauche, survolez la ligne de la pièce et cliquez sur le crayon « Renommer ».'],
+
+  'guide.c.duplicateId.title': ['Deux éléments avec le même identifiant'],
+  'guide.c.duplicateId.why': [
+    'Chaque élément du plan a un identifiant unique, qui relie ses métrés, ses lignes de devis et ses commentaires. Quand deux éléments portent le même, Fabrics ne sait plus lequel est lequel : leurs quantités ne sont pas fiables. Cela arrive après un copier-coller ou un import abîmé.',
+  ],
+  'guide.c.duplicateId.where': ['Le bouton sélectionne les éléments concernés sur le plan.'],
+  'guide.c.duplicateId.how1': ['Repérez les éléments sélectionnés sur le plan.'],
+  'guide.c.duplicateId.how2': ['Supprimez l’un d’eux avec la touche Suppr.'],
+  'guide.c.duplicateId.how3': ['Redessinez-le au même endroit : il reçoit un nouvel identifiant.'],
+
+  'guide.c.dqeUncovered.title': ['Éléments du plan qui ne sont pas chiffrés'],
+  'guide.c.dqeUncovered.why': [
+    'Ces éléments sont mesurés, mais aucune règle de la bibliothèque ne les envoie vers un poste du devis : ils ne coûtent rien dans le DQE, et le total est trop bas.',
+  ],
+  'guide.c.dqeUncovered.where': ['Le bouton sélectionne ces éléments sur le plan : regardez de quoi il s’agit (murs, portes, dalles…).'],
+  'guide.c.dqeUncovered.how1': ['Notez le genre des éléments sélectionnés (par exemple : murs en briques de 100 mm).'],
+  'guide.c.dqeUncovered.how2': [
+    'Dans la bibliothèque de prix, onglet « Règles », cliquez « Ajouter une règle » : choisissez la quantité du métré, les éléments visés (matériau, épaisseur, type d’ouverture) et le poste.',
+  ],
+  'guide.c.dqeUncovered.how3': ['Revenez au plan : le DQE se recalcule et ces éléments sont chiffrés.'],
+
+  'guide.c.dqeNoPrice.title': ['Postes du devis sans prix'],
+  'guide.c.dqeNoPrice.why': [
+    'Ces postes ont une quantité, mais pas de prix dans votre bibliothèque : leur montant est vide et le total du devis est incomplet. Fabrics n’invente jamais de prix.',
+  ],
+  'guide.c.dqeNoPrice.where': ['Le bouton ouvre l’onglet DQE : les lignes concernées portent la mention « sans prix ».'],
+  'guide.c.dqeNoPrice.how1': ['Dans l’onglet DQE, notez le code des postes marqués « sans prix ».'],
+  'guide.c.dqeNoPrice.how2': ['Dans la bibliothèque de prix, onglet « Postes de travaux », cliquez « Modifier » sur ce poste.'],
+  'guide.c.dqeNoPrice.how3': ['Saisissez le « Prix brut (débours sec HT) », puis enregistrez : le devis se met à jour.'],
+
+  'guide.c.dqeProvisional.title': ['Lignes du devis provisoires'],
+  'guide.c.dqeProvisional.why': [
+    'Ces lignes reposent sur une quantité que Fabrics juge encore douteuse, à cause d’un autre point du plan (mur qui ne touche pas, pièce qui déborde…). Leur montant peut changer.',
+  ],
+  'guide.c.dqeProvisional.where': ['Le bouton ouvre l’onglet DQE : les lignes concernées portent la mention « provisoire ».'],
+  'guide.c.dqeProvisional.how1': ['Corrigez d’abord les autres points de l’onglet « Contrôles » (« À corriger » puis « À vérifier »), avec leur bouton « Me guider ».'],
+  'guide.c.dqeProvisional.how2': ['Revenez au DQE : les lignes ne sont plus provisoires dès que leurs quantités sont sûres.'],
+
+  'guide.c.dqeRules.title': ['Remarques sur les règles de chiffrage'],
+  'guide.c.dqeRules.why': [
+    'Une règle de la bibliothèque pose problème : elle vise un poste supprimé, ou une unité qui ne correspond pas à la quantité (des m² envoyés vers un poste au m³), ou elle compterait deux fois la même quantité.',
+  ],
+  'guide.c.dqeRules.where': ['Le bouton ouvre l’onglet DQE : la liste « Points à vérifier » détaille chaque remarque.'],
+  'guide.c.dqeRules.how1': ['Dans l’onglet DQE, lisez la remarque et notez le nom de la règle.'],
+  'guide.c.dqeRules.how2': [
+    'Dans la bibliothèque de prix, onglet « Règles », retrouvez cette règle : un poste retiré ou une unité qui ne correspond pas y sont écrits en orange.',
+  ],
+  'guide.c.dqeRules.how3': [
+    'Cliquez « Modifier » : choisissez un poste qui existe et dont l’unité correspond à la quantité. Pour un doublon, désactivez l’une des deux règles.',
+  ],
+
   'guide.wall.title': ['Donner une composition au mur ', ['wall']],
   'guide.wall.s1.title': ['Pourquoi c’est nécessaire'],
   'guide.wall.s1.text': [
@@ -485,7 +782,7 @@ export const fabricsFr = {
   ],
   'guide.wall.s2.title': ['Sélectionnez le mur'],
   'guide.wall.s2.text': [
-    'Cliquez sur le bouton ci-dessous : Fabrics sélectionne le mur ', ['wall'], ' et le centre sur le plan. Le panneau « Mur » s’ouvre en haut à droite de l’écran.',
+    'Cliquez sur le bouton ci-dessous : Fabrics sélectionne le mur ', ['wall'], ' et le centre sur le plan. Le panneau « Mur » s’ouvre en haut à droite de l’écran : s’il est replié, cliquez sur son en-tête pour le déplier.',
   ],
   'guide.wall.s2.action': ['Sélectionner le mur ', ['wall']],
   'guide.wall.s2.selected': [

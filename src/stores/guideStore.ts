@@ -1,9 +1,11 @@
 import { create } from 'zustand'
-import type { MetresWarning } from '../features/measurements/warnings'
+import type { ControlItem } from '../features/measurements/controls'
 
 /** Guide pas à pas ouvert (2026-12-04) : état d'interface, jamais enregistré. */
 export type ActiveGuide =
-  | { kind: 'wallMaterial'; warning: Extract<MetresWarning, { kind: 'wallNoMaterial' }> }
+  /** Un point de l'onglet « Contrôles » (ou des signaux du plan). */
+  | { kind: 'control'; item: ControlItem }
+  /** Mise en route du DQE : comment le plan devient un devis. */
   | { kind: 'pricing' }
 
 interface GuideState {

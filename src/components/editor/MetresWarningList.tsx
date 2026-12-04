@@ -4,6 +4,7 @@ import { fr } from '../../i18n/fr'
 import { metresWarningAdvice, metresWarningText } from './metresWarningText'
 import { focusWarning, fixWarning } from './warningActions'
 import { useGuideStore } from '../../stores/guideStore'
+import { WARNING_GROUP } from '../../features/measurements/controls'
 
 /** Au-delà, la liste est raccourcie (« … et 3 autres »). */
 const MAX_SHOWN = 8
@@ -67,18 +68,16 @@ export default function MetresWarningList({
                 >
                   {t.seeOnPlan}
                 </button>
-                {warning.kind === 'wallNoMaterial' && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      useGuideStore.getState().openGuide({ kind: 'wallMaterial', warning })
-                      onNavigate?.()
-                    }}
-                    className="rounded border border-slate-400 bg-white px-1.5 py-px font-medium text-slate-800 hover:bg-slate-100"
-                  >
-                    {t.guideMe}
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    useGuideStore.getState().openGuide({ kind: 'control', item: { source: 'plan', group: WARNING_GROUP[warning.kind], warning } })
+                    onNavigate?.()
+                  }}
+                  className="rounded border border-slate-400 bg-white px-1.5 py-px font-medium text-slate-800 hover:bg-slate-100"
+                >
+                  {t.guideMe}
+                </button>
                 {'fix' in warning && warning.fix && (
                   <button
                     type="button"

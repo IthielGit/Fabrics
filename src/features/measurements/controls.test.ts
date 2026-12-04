@@ -7,6 +7,7 @@ import {
   CONTROL_GROUPS,
   EXTRA_GROUP,
   WARNING_GROUP,
+  controlKey,
   countByGroup,
   duplicateIds,
   estimateControls,
@@ -101,5 +102,30 @@ describe('contrôles regroupés (M24, 24.1)', () => {
     )
     expect(extras.map((e) => e.kind)).toEqual(['dqeUncovered', 'dqeNoPrice', 'dqeProvisional', 'dqeRules'])
     expect(extraKinds(controls([wallOf([0, 0, 4000, 0])], estimateWith({ linesWithoutPrice: 3 })))).toEqual(['check:dqeNoPrice'])
+  })
+})
+
+describe('controlKey : clé stable d’un point (guide pas à pas)', () => {
+  it('même point avant et après un changement de chiffres : même clé', () => {
+    const a: ControlItem = { source: 'plan', group: 'check', warning: { kind: 'wallGap', levelId: 'L', wallId: 'w1', wallRef: 'M01', otherWallRef: 'M02', gap: 40 } as never }
+    const b: ControlItem = { source: 'plan', group: 'check', warning: { kind: 'wallGap', levelId: 'L', wallId: 'w1', wallRef: 'M01', otherWallRef: 'M02', gap: 12 } as never }
+    expect(controlKey(a)).toBe(controlKey(b))
+  })
+
+  it('autre élément ou autre genre : autre clé ; listes d’identifiants dans n’importe quel ordre', () => {
+    const wall = (wallId: string): ControlItem => ({ source: 'plan', group: 'check', warning: { kind: 'wallNoMaterial', levelId: 'L', wallId, wallRef: 'M' } })
+    expect(controlKey(wall('w1'))).not.toBe(controlKey(wall('w2')))
+    const extra = (elementIds: string[]): ControlItem => ({ source: 'extra', group: 'check', extra: { kind: 'dqeUncovered', elementIds } })
+    expect(controlKey(extra(['b', 'a']))).toBe(controlKey(extra(['a', 'b'])))
+    const dup: ControlItem = { source: 'extra', group: 'fix', extra: { kind: 'duplicateId', id: 'x', count: 2 } }
+    expect(controlKey(dup)).toBe('extra|duplicateId|id=x')
+  })
+
+  it('un point corrigé disparaît de la liste (sa clé n’y est plus)', () => {
+    const wall = wallOf([0, 0, 4000, 0], { material: undefined })
+    const before = controls([wall]).map(controlKey)
+    const after = controls([{ ...wall, material: 'masonry' }]).map(controlKey)
+    expect(before.some((key) => key.includes('wallNoMaterial'))).toBe(true)
+    expect(after.some((key) => key.includes('wallNoMaterial'))).toBe(false)
   })
 })

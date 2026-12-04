@@ -98,6 +98,19 @@ export function planControls(input: {
   return items.sort((a, b) => rank(a.group) - rank(b.group))
 }
 
+/**
+ * Clé stable d'un point : son genre et les identifiants des éléments visés (pas les chiffres, qui
+ * changent pendant qu'on corrige). Sert au guide pas à pas pour voir quand le point a disparu.
+ */
+export function controlKey(item: ControlItem): string {
+  const source = item.source === 'plan' ? item.warning : item.extra
+  const ids = Object.entries(source)
+    .filter(([field]) => /(^id|Ids?)$/.test(field))
+    .map(([field, value]) => `${field}=${Array.isArray(value) ? [...value].sort().join(',') : String(value)}`)
+    .sort()
+  return [item.source, source.kind, ...ids].join('|')
+}
+
 export function countByGroup(items: readonly ControlItem[]): Record<ControlGroup, number> {
   const counts: Record<ControlGroup, number> = { fix: 0, check: 0, info: 0 }
   for (const item of items) counts[item.group]++

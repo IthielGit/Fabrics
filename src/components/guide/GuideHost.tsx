@@ -1,5 +1,7 @@
+import { controlKey } from '../../features/measurements/controls'
 import { useGuideStore } from '../../stores/guideStore'
 import { usePricingStore } from '../../stores/pricingStore'
+import ControlGuide from './ControlGuide'
 import PricingGuide from './PricingGuide'
 import WallMaterialGuide from './WallMaterialGuide'
 
@@ -12,8 +14,11 @@ export default function GuideHost() {
   const canEdit = usePricingStore((state) => state.workspace?.role === 'admin')
 
   if (!guide) return null
-  if (guide.kind === 'wallMaterial') {
-    return <WallMaterialGuide key={guide.warning.wallId} warning={guide.warning} step={step} onStep={setStep} onClose={closeGuide} />
+  if (guide.kind === 'pricing') return <PricingGuide canEdit={canEdit} step={step} onStep={setStep} onClose={closeGuide} />
+  const { item } = guide
+  // Le mur sans composition a son guide détaillé (croquis du panneau, quoi choisir dans la liste).
+  if (item.source === 'plan' && item.warning.kind === 'wallNoMaterial') {
+    return <WallMaterialGuide key={item.warning.wallId} warning={item.warning} step={step} onStep={setStep} onClose={closeGuide} />
   }
-  return <PricingGuide canEdit={canEdit} step={step} onStep={setStep} onClose={closeGuide} />
+  return <ControlGuide key={controlKey(item)} item={item} step={step} onStep={setStep} onClose={closeGuide} />
 }
