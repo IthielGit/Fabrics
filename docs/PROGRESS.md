@@ -53,6 +53,14 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-04 — Mise en production de Fabrics + Pascal (M17 à M24)
+
+L'utilisateur a déclaré les mises à jour Pascal terminées et demandé la version officielle.
+- Avant : réglages Cloudflare Pages vérifiés (commande de build avec Bun et Pascal, sortie `dist`, `NODE_VERSION` 26.13.1, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_COLLAB_URL`) ; scripts `supabase/m23-pricing.sql` et `supabase/m24-audit.sql` lancés sur la base en ligne par l'utilisateur.
+- `npm run check:all` réussi sur `pascal` (863 s), puis fusion de `pascal` dans `main` (commit `6311ded`) et push : Cloudflare redéploie. Seul conflit : `.gitignore` (commit `chore: ignorer .turbo/ et tmp/` propre à `main`), résolu en gardant les deux listes sans doublon.
+- `pascal` remise au niveau de `main`. Règle 5 de `CLAUDE.md` mise à jour : on travaille sur `pascal` ; fusion dans `main` (= production) seulement avec l'accord explicite de l'utilisateur, après `check:all`.
+- Reste à faire : l'utilisateur vérifie le build dans Cloudflare (onglet Deployments) et l'application sur `https://fabrics-8zd.pages.dev`.
+
 ### 2026-12-04 — M24 · correctif : portes et fenêtres impossibles à poser en 2D
 
 Signalé par l'utilisateur (capture) : en vue 2D seule, l'outil Porte (ou Fenêtre) montre son icône sur le mur mais ne pose rien. Reproduit dans le navigateur : arrive quand le projet s'ouvre directement en 2D (rouvert après enregistrement). Cause (présente aussi dans Pascal d'origine) : la vue 3D cachée était en `display: none` ; sans taille, son canevas ne démarrait jamais, donc les outils de pose de Pascal (montés dans la 3D, `ToolManager`) n'existaient pas et le plan 2D envoyait ses évènements `wall:*` à personne. Corrigé (`packages/pascal/.../editor/index.tsx`) : la vue 3D cachée garde sa taille, invisible et sans clic, son rendu restant en pause. Vérification : script navigateur (plan rouvert en 2D, porte posée : 0 → 1 porte), build ✓ lint ✓ 3 652 tests ✓.
