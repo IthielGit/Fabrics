@@ -53,6 +53,10 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-04 — M24 · correctif : écran « Vues » illisible dans l'éditeur sombre
+
+Signalé par l'utilisateur (captures) : dans l'écran « Vues », les listes déroulantes (cotation Aucune / Client / Exécution) montraient un texte foncé sur un menu noir, et le bouton « PDF » un bloc noir sur la barre blanche. Cause : l'écran est clair mais s'ouvre dans l'éditeur de Pascal, dont le thème sombre (`color-scheme: dark`, jetons sombres) s'appliquait à ses listes et à ses boutons. Corrigé : classe `fabrics-light` (`pascal-theme.css`) posée sur l'écran « Vues » : jetons clairs et listes du navigateur en clair ; sa fenêtre PDF en hérite. Vérification : build ✓ lint ✓ 3 648 tests ✓.
+
 ### 2026-12-04 — M24 · guides pas à pas pour tous les points de l'onglet Contrôles
 
 Demande de l'utilisateur : « fais pareil pour les autres points des Contrôles ».
