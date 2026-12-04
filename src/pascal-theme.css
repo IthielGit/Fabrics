@@ -174,6 +174,51 @@
   --color-emerald-100: oklch(0.34 0.06 160);
   --color-emerald-700: oklch(0.8 0.12 160);
   --color-emerald-800: oklch(0.85 0.1 160);
+  /* Nuances qui manquaient (correctif du 2026-12-04 : texte foncé sur fond foncé). */
+  --color-red-300: oklch(0.5 0.12 25);
+  --color-red-600: oklch(0.74 0.14 25);
+  --color-red-900: oklch(0.9 0.06 25);
+  --color-amber-300: oklch(0.52 0.1 80);
+  --color-amber-600: oklch(0.8 0.13 80);
+  --color-amber-900: oklch(0.9 0.08 80);
+  --color-indigo-300: oklch(0.5 0.12 277);
+  --color-indigo-950: oklch(0.95 0.03 277);
+  --color-emerald-200: oklch(0.42 0.08 160);
+  --color-emerald-300: oklch(0.5 0.1 160);
+  --color-emerald-600: oklch(0.78 0.13 160);
+  --color-emerald-900: oklch(0.9 0.06 160);
+  --color-stone-50: oklch(0.235 0 0);
+  --color-neutral-200: oklch(0.32 0 0);
+  --color-neutral-600: oklch(0.72 0 0);
   color: var(--color-slate-900);
   color-scheme: dark;
+}
+
+/*
+ * Boutons pleins (fond de couleur, texte blanc) dans les panneaux sombres : `--color-white` y est
+ * sombre (pour `bg-white`), mais un texte blanc doit rester blanc, et un fond de bouton rester
+ * saturé (sans quoi : texte foncé sur bleu, ou texte blanc sur fond clair).
+ */
+.fabrics-on-dark .text-white {
+  color: oklch(0.985 0 0);
+}
+/* Fonds slate 700 à 950 rendus clairs ici : leur texte « blanc » devient foncé. */
+.fabrics-on-dark :is(.bg-slate-700, .bg-slate-800, .bg-slate-900, .bg-slate-950).text-white {
+  color: oklch(0.205 0 0);
+}
+.fabrics-on-dark .text-indigo-600 {
+  color: oklch(0.78 0.11 277);
+}
+.fabrics-on-dark .bg-red-600 {
+  background-color: oklch(0.577 0.245 27.325);
+}
+.fabrics-on-dark .bg-amber-600,
+.fabrics-on-dark .hover\:bg-amber-700:hover {
+  background-color: oklch(0.555 0.163 48.998);
+}
+.fabrics-on-dark .hover\:bg-indigo-700:hover {
+  background-color: oklch(0.457 0.24 277.023);
+}
+.fabrics-on-dark .bg-indigo-950 {
+  background-color: oklch(0.257 0.09 281.288);
 }
