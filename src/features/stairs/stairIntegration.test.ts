@@ -105,8 +105,8 @@ describe('métrés des escaliers', () => {
     const building = computeBuildingMeasurements({ elements, levels: [GROUND, UPPER] })
     const csv = measurementsToCsv(building, fr.measurements.csv)
     expect(csv).toContain('Escaliers')
-    expect(csv).toContain('Rez-de-chaussée;Escalier 1;Droit;1000;15;180;14;250;')
-    expect(csv).toContain('Escalier 2;En L;1000;15;180;14;143;Trop court : 3500 mm nécessaires')
+    expect(csv).toContain('Rez-de-chaussée;Escalier 1;Droit;100;15;18;14;25;')
+    expect(csv).toContain('Escalier 2;En L;100;15;18;14;14,3;Trop court : 350 cm nécessaires')
   })
 })
 

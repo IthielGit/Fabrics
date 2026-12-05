@@ -7,6 +7,7 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 - **Jalon en cours :** M24 Contrôles qualité, performance et sécurité (gate G7), en cours depuis le 2026-11-28 (plan replanifié : `docs/phases/M24-plan.md`, décisions `M24-decisions.md`). Fait : contrôles (24.1), imports et exports sûrs (24.2), ne rien perdre (24.3, sauvegarde, journal d'audit). **Reste** (plan à six sous-lots, `docs/03-ROADMAP.md`) : 24.4 plans d'essai et anti-régression, 24.5 performance (seuils D24-1), 24.6 revue et gate G7. **À faire de l'utilisateur** : lancer `supabase/m24-audit.sql` dans Supabase ; valider D24-1 à D24-9. M23 Bibliothèque de prix et DQE **terminé et validé par l'utilisateur le 2026-11-27 : gate G6 validé** ; contrôle des scripts SQL ajouté à `npm run check:all` (PGlite). M22 Échanges IFC **terminé et validé par l'utilisateur le 2026-11-24** (essai dans le navigateur et HOUSE-01 dans 2 visionneuses : **gate G5 validé**). M21 : sous-lots faits, essai de l'utilisateur OK le 2026-11-24 ; **gate G4 encore ouvert** (revue d'un métreur à faire). M20 : tous les sous-lots faits, essai de l'utilisateur OK le 2026-11-23 ; **gate G3 encore ouvert** (mesure à la règle confirmée et revue d'un professionnel à faire). M19 terminé, **gate G2 validé PASS par l'utilisateur le 2026-11-21**.
 - **Branche :** depuis le 2026-11-21, tout le travail Pascal se fait sur la branche `pascal` (commit + push sur `pascal`). `main` (version en ligne) n'est pas touché tant que l'utilisateur n'a pas déclaré les mises à jour Pascal terminées. Note : contrairement à ce que disent les entrées de M17 et M18, le travail de M17 à M19 n'est **pas** dans `main` (branche `pascal` partie de `8032c19`).
 - **Lot Performance :** lots 1 et 2 faits (lot 2 le 2026-12-04, essai de l'utilisateur à faire) ; lot 3 remis à plus tard (voir « Idées »).
+- **Unités (2026-12-05) :** longueurs en cm partout (`280 cm`, `280,5 cm`), stockage inchangé ; essai de l’utilisateur à faire.
 - **Mise en ligne de M18 :** base faite le 2026-11-18 (sauvegarde `supabase/m18-backup.sql` vérifiée à 10/10 projets et 40/40 versions ; projets tests supprimés, aucune conversion lancée). Commande de build Cloudflare Pages changée par l'utilisateur et essayée sur l'aperçu de la branche (`docs/05-INSTALLATION.md`). Les tables `projects_backup_m18` et `project_versions_backup_m18` restent dans Supabase jusqu'à décision de l'utilisateur.
 - **Installation (depuis M17) :** `npm install` puis `npm run install:pascal` (Bun) ; vérification complète : `npm run check:all`
 - **Avant M18 :** relire les calculs à la main de `fixtures/HOUSE-01`, `HOUSE-02`, `EDGE-01`
@@ -52,6 +53,26 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 | M25 Assistant IA (G8) | à faire | |
 
 ## Journal
+
+### 2026-12-05 — Longueurs en centimètres partout (demande de l'utilisateur)
+
+Hors jalon, à la demande de l'utilisateur : « au lieu de 2800 mm, je veux voir 280 cm ». Option A choisie : une
+décimale seulement au besoin (`280 cm`, `280,5 cm`, `1,5 cm`). Remplace la règle « mm entiers comme Revit »
+(`CLAUDE.md`, `docs/02-ARCHITECTURE.md`, `docs/capabilities.md` mis à jour). Stockage inchangé (mm dans Fabrics,
+mètres dans la scène Pascal) : aucun projet existant n'est modifié.
+- `src/features/units/format.ts` : `formatLength` en cm, `formatCmValue`, `mmToCm` ; `parseLength` et le nouveau
+  `parseLengthInput` (signe et zéro permis) lisent un nombre nu en cm, `mm` et `m` acceptés s'ils sont écrits.
+- Champs : `NumberField` reçoit `length` (affiche et lit des cm, valeur en mm) ; tous les champs « mm » l'utilisent.
+- Saisie au clavier pendant le tracé et l'étirement : en cm, virgule permise.
+- Cotes du plan, altitudes, étiquettes d'ouvertures (`PP: 90 x 210`, `All. 90`), plan de plafond, nomenclatures,
+  tableaux de métrés, CSV (y compris « à plat »), XLSX (format Général), PDF, textes des cotes DXF : en cm. La
+  géométrie DXF reste en mm (unité déclarée du fichier).
+- Règles de prix : épaisseurs saisies et affichées en cm, toujours enregistrées en mm entiers.
+- Éditeur Pascal réglé en cm : `src/pascal/lengthUnits.ts` (remplace `millimetreUnits.ts`), notation `centimeters`
+  ajoutée au moteur (détail dans `packages/pascal/FABRICS_CHANGES.md`) ; textes français recompilés.
+- Textes d'aide et guides en cm ; le test des guides interdit désormais `mm` et `m`.
+- Références anti-régression (`baseline/fabrics/`) régénérées dans un commit séparé : seul l'affichage des longueurs
+  change, aucune quantité.
 
 ### 2026-12-05 — Mise en production des correctifs du 2026-12-04
 

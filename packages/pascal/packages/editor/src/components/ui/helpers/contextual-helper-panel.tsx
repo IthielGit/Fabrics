@@ -201,9 +201,9 @@ function SnappingChips({ context }: { context: SnapContext }) {
   const setGridSnapStep = useEditor((s) => s.setGridSnapStep)
 
   const gridActive = resolveSnapFlags(snappingMode).grid
-  // Host pinned millimetres (Fabrics): "500 mm" instead of "0.50 m".
+  // Host pinned centimetres or millimetres (Fabrics): "50cm" instead of "0.50 m".
   const gridLengthLabel =
-    getMeasurementDisplayDefaults().metricNotation === 'millimeters'
+    getMeasurementDisplayDefaults().metricNotation !== 'meters'
       ? formatLinearMeasurement(gridSnapStep, 'metric')
       : formatLength(gridSnapStep, 'm', { locale: i18n.getLocale(), min: 2, max: 2 })
 

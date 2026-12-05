@@ -21,9 +21,9 @@ describe('modes du hero', () => {
 })
 
 describe('défaut de démonstration', () => {
-  it('se superpose sur 800 mm, affichés en millimètres entiers', () => {
+  it('se superpose sur 800 mm, affichés en centimètres', () => {
     expect(demoFaultLength()).toBe(800)
-    expect(formatLength(demoFaultLength())).toBe('800 mm')
+    expect(formatLength(demoFaultLength())).toBe('80 cm')
   })
 
   it('reste dans le plan, sur la cloison séjour | cuisine', () => {

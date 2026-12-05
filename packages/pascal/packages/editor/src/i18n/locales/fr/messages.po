@@ -5542,7 +5542,7 @@ msgstr "Le logement ciblé a des zones ici"
 #: packages/editor/src/components/ui/floating-level-selector.tsx
 #, fuzzy
 msgid "editor.floatingLevelSelector.groundFloorOverGrade"
-msgstr "Le rez-de-chaussée se trouve à {distance} au-dessus du sol. Placez-le à 203 mm au-dessus du sol"
+msgstr "Le rez-de-chaussée se trouve à {distance} au-dessus du sol. Placez-le à 20,3 cm au-dessus du sol"
 
 # Source-Hash: 77548faae4869eec
 # Review: required
@@ -5552,7 +5552,7 @@ msgstr "Le rez-de-chaussée se trouve à {distance} au-dessus du sol. Placez-le 
 #: packages/editor/src/components/ui/floating-level-selector.tsx
 #, fuzzy
 msgid "editor.floatingLevelSelector.groundFloorUnderGrade"
-msgstr "Le rez-de-chaussée se trouve à {distance} sous le sol. Placez-le à 203 mm au-dessus du sol"
+msgstr "Le rez-de-chaussée se trouve à {distance} sous le sol. Placez-le à 20,3 cm au-dessus du sol"
 
 # Source-Hash: e3763ae2dc62c03f
 # Review: required
@@ -5602,7 +5602,7 @@ msgstr "Hauteur du niveau"
 #: packages/editor/src/components/ui/floating-level-selector.tsx
 #, fuzzy
 msgid "editor.floatingLevelSelector.n10Ft"
-msgstr "3 048 mm"
+msgstr "304,8 cm"
 
 # Source-Hash: b369db882e3d1c49
 # Review: required
@@ -5612,7 +5612,7 @@ msgstr "3 048 mm"
 #: packages/editor/src/components/ui/floating-level-selector.tsx
 #, fuzzy
 msgid "editor.floatingLevelSelector.n8Ft"
-msgstr "2 438 mm"
+msgstr "243,8 cm"
 
 # Source-Hash: df79b8c7112e234c
 # Review: required
@@ -5622,7 +5622,7 @@ msgstr "2 438 mm"
 #: packages/editor/src/components/ui/floating-level-selector.tsx
 #, fuzzy
 msgid "editor.floatingLevelSelector.n9Ft"
-msgstr "2 743 mm"
+msgstr "274,3 cm"
 
 # Source-Hash: 91af436e81bb0875
 # Review: required
@@ -5823,7 +5823,7 @@ msgstr "Ligne dessinée"
 #: packages/editor/src/components/editor/floorplan-panel.tsx
 #, fuzzy
 msgid "editor.floorplanPanel.eG35180cmOr"
-msgstr "p. ex. 3500, 1800 cm ou 2438 mm"
+msgstr "p. ex. 350, 3,5 m ou 3500 mm"
 
 # Source-Hash: 785987409fd94310
 # Review: required
@@ -17791,7 +17791,7 @@ msgstr "Ignorer l’aimantation et les contraintes (maintenir)"
 #: packages/editor/src/components/ui/sidebar/panels/settings-panel/keyboard-shortcuts-dialog.tsx
 #, fuzzy
 msgid "editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.drawGrid"
-msgstr "Changer le pas de la grille : 500 → 250 → 100 → 50 mm (appui bref)"
+msgstr "Changer le pas de la grille : 50 → 25 → 10 → 5 cm (appui bref)"
 
 # Source-Hash: a81cc5aeafde7a73
 # Review: required
@@ -18051,7 +18051,7 @@ msgstr "Glissez-la, ou cliquez-la pour la prendre et cliquez encore pour la pose
 #: packages/editor/src/components/ui/sidebar/panels/settings-panel/keyboard-shortcuts-dialog.tsx
 #, fuzzy
 msgid "editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.selNudge"
-msgstr "Décaler le mur sélectionné de 10 mm"
+msgstr "Décaler le mur sélectionné de 1 cm"
 
 # Source-Hash: 6cfaa3301fbca7b9
 # Review: required
@@ -22842,15 +22842,15 @@ msgstr "monter"
 #: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
 #, fuzzy
 msgid "editor.wallPreset.cmu8FurredDrywall"
-msgstr "Mur en parpaing 194 mm — doublage plaque de plâtre"
+msgstr "Mur en parpaing 19,4 cm — doublage plaque de plâtre"
 
 #: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
 msgid "editor.wallPreset.fabricsBrick200Rendered"
-msgstr "Mur en briques 200 mm — enduit 10 mm deux faces (220 mm)"
+msgstr "Mur en briques 20 cm — enduit 1 cm deux faces (22 cm)"
 
 #: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
 msgid "editor.wallPreset.fabricsCmu200Rendered"
-msgstr "Mur en parpaings 200 mm — enduit 10 mm deux faces (220 mm)"
+msgstr "Mur en parpaings 20 cm — enduit 1 cm deux faces (22 cm)"
 
 # Source-Hash: a5e5524b9bdf0372
 # Review: required
@@ -22860,7 +22860,7 @@ msgstr "Mur en parpaings 200 mm — enduit 10 mm deux faces (220 mm)"
 #: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
 #, fuzzy
 msgid "editor.wallPreset.exterior2x4Siding"
-msgstr "Mur extérieur ossature bois 89 mm — bardage à clin"
+msgstr "Mur extérieur ossature bois 8,9 cm — bardage à clin"
 
 # Source-Hash: 3653c5315fb0f2d0
 # Review: required
@@ -22870,7 +22870,7 @@ msgstr "Mur extérieur ossature bois 89 mm — bardage à clin"
 #: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
 #, fuzzy
 msgid "editor.wallPreset.exterior2x6Brick"
-msgstr "Mur extérieur ossature bois 140 mm — parement brique"
+msgstr "Mur extérieur ossature bois 14 cm — parement brique"
 
 # Source-Hash: e3fac46e3051e176
 # Review: required
@@ -22880,7 +22880,7 @@ msgstr "Mur extérieur ossature bois 140 mm — parement brique"
 #: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
 #, fuzzy
 msgid "editor.wallPreset.exterior2x6Siding"
-msgstr "Mur extérieur ossature bois 140 mm — bardage à clin"
+msgstr "Mur extérieur ossature bois 14 cm — bardage à clin"
 
 # Source-Hash: e057a0e6bd6109c8
 # Review: required
@@ -22890,7 +22890,7 @@ msgstr "Mur extérieur ossature bois 140 mm — bardage à clin"
 #: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
 #, fuzzy
 msgid "editor.wallPreset.exterior2x6Stucco"
-msgstr "Mur extérieur ossature bois 140 mm — enduit"
+msgstr "Mur extérieur ossature bois 14 cm — enduit"
 
 # Source-Hash: 7fa60b9b97977655
 # Review: required
@@ -22900,7 +22900,7 @@ msgstr "Mur extérieur ossature bois 140 mm — enduit"
 #: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
 #, fuzzy
 msgid "editor.wallPreset.exteriorCmuStucco"
-msgstr "Mur extérieur en parpaing 194 mm — enduit"
+msgstr "Mur extérieur en parpaing 19,4 cm — enduit"
 
 # Source-Hash: 4f83cbf3aca45ba2
 # Review: required
@@ -22910,7 +22910,7 @@ msgstr "Mur extérieur en parpaing 194 mm — enduit"
 #: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
 #, fuzzy
 msgid "editor.wallPreset.interior2x4Drywall"
-msgstr "Cloison ossature bois 89 mm — plaque de plâtre deux faces"
+msgstr "Cloison ossature bois 8,9 cm — plaque de plâtre deux faces"
 
 # Source-Hash: cc92b16428f56154
 # Review: required
@@ -22920,7 +22920,7 @@ msgstr "Cloison ossature bois 89 mm — plaque de plâtre deux faces"
 #: packages/editor/src/components/ui/wall-type/wall-preset-labels.ts
 #, fuzzy
 msgid "editor.wallPreset.interior2x6Plumbing"
-msgstr "Cloison technique ossature bois 140 mm — passage des réseaux"
+msgstr "Cloison technique ossature bois 14 cm — passage des réseaux"
 
 # Source-Hash: 57c1428fe2d28745
 # Review: required
@@ -24806,11 +24806,11 @@ msgstr "Meuble modulaire"
 # Review: required
 # AI-Provider: claude-code
 # AI-Model: claude-sonnet-5-5
-# English: "Finished height extends {overflow} mm above the ceiling."
+# English: "Finished height extends {overflow} above the ceiling."
 #: packages/nodes/src/cabinet/panel.tsx
 #, fuzzy
 msgid "node.cabinet.panel.aboveCeiling"
-msgstr "La hauteur finie dépasse le plafond de {overflow} mm."
+msgstr "La hauteur finie dépasse le plafond de {overflow}."
 
 # Source-Hash: e3b4d2ed4f6f5efb
 # Review: required
@@ -25916,11 +25916,11 @@ msgstr "Égaliser les largeurs"
 # Review: required
 # AI-Provider: claude-code
 # AI-Model: claude-sonnet-5-5
-# English: "{side, select, left {Left: {width} mm} other {Right: {width} mm}}"
+# English: "{side, select, left {Left: {width}} other {Right: {width}}}"
 #: packages/nodes/src/cabinet/run-panel.tsx
 #, fuzzy
 msgid "node.cabinet.runPanel.fillerPlanSide"
-msgstr "{side, select, left {Gauche : {width} mm} other {Droite : {width} mm}}"
+msgstr "{side, select, left {Gauche : {width}} other {Droite : {width}}}"
 
 # Source-Hash: 47ccd8c8b04475cd
 # Review: required
@@ -25960,7 +25960,7 @@ msgstr "Côtés apparents finis"
 #: packages/nodes/src/cabinet/run-panel.tsx
 #, fuzzy
 msgid "node.cabinet.runPanel.fits50150MmGapsAt"
-msgstr "Comble les écarts de 50 à 150 mm en bout de linéaire contre les murs perpendiculaires."
+msgstr "Comble les écarts de 5 à 15 cm en bout de linéaire contre les murs perpendiculaires."
 
 # Source-Hash: b6f541bc28e38d2f
 # Review: required
@@ -26080,7 +26080,7 @@ msgstr "Harmonise les hauteurs des meubles bas, les dos, les jeux et les poigné
 #: packages/nodes/src/cabinet/run-panel.tsx
 #, fuzzy
 msgid "node.cabinet.runPanel.metricProfile"
-msgstr "Métrique · 600 mm"
+msgstr "Métrique · 60 cm"
 
 # Source-Hash: 4739f6315c5e8680
 # Review: required

@@ -67,7 +67,7 @@ describe('tableau « Toitures » des exports', () => {
   it('le CSV a un tableau des toitures, sans aucun prix', () => {
     const csv = measurementsToCsv(building, fr.measurements.csv)
     expect(csv).toContain('Toitures')
-    expect(csv).toContain('Rez;Toiture 1;Deux pans;35,0;500;63,00;76,91;9000;18000;0;2;')
+    expect(csv).toContain('Rez;Toiture 1;Deux pans;35,0;50;63,00;76,91;900;1800;0;2;')
     expect(csv.toLowerCase()).not.toContain('prix (')
     expect(csv).not.toContain('€')
   })

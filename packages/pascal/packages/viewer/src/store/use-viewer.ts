@@ -33,7 +33,7 @@ export type RenderContext = 'editor' | 'viewer'
 export type RenderQuality = 'low' | 'medium' | 'high'
 /** A quality tier, or `auto`: the tier the device was detected for. */
 export type RenderQualityChoice = RenderQuality | 'auto'
-export type MetricNotation = 'meters' | 'millimeters'
+export type MetricNotation = 'meters' | 'centimeters' | 'millimeters'
 export type WallMode = 'up' | 'cutaway' | 'down' | 'translucent'
 export type WalkthroughMovement = 'walk' | 'drone'
 
@@ -435,7 +435,7 @@ const RENDER_SHADINGS = ['solid', 'rendered'] as const
 const COLOR_PRESETS = ['clay', 'white', 'mono', 'blueprint'] as const
 const EDGE_MODES = ['off', 'soft', 'strong'] as const
 const UNITS = ['metric', 'imperial'] as const
-const METRIC_NOTATIONS = ['meters', 'millimeters'] as const
+const METRIC_NOTATIONS = ['meters', 'centimeters', 'millimeters'] as const
 const LEVEL_MODES = ['stacked', 'exploded', 'solo', 'manual'] as const
 const WALL_MODES = ['up', 'cutaway', 'down', 'translucent'] as const
 

@@ -4,7 +4,7 @@
  * métrés (`MetresTable`) : il part dans le CSV, l'Excel et le PDF de la version Exécution.
  * Fonction pure ; les textes viennent de `src/i18n/fr.ts`.
  */
-import { formatDecimal, mm2ToM2, mm3ToM3 } from '../../units/format'
+import { formatDecimal, formatLength, mm2ToM2, mm3ToM3 } from '../../units/format'
 import { ncount, nm2, nmm, type MetresCell, type MetresNumber, type MetresTable } from '../tables'
 import type { Quantity, QuantityStatus, QuantitySummary, StatusReason } from './status'
 import type { TraceInput, TraceInputName, TracedQuantity } from './trace'
@@ -59,11 +59,11 @@ export function quantityCell(value: number, dimension: QuantityDimension): Metre
   }
 }
 
-/** Valeur en texte avec son unité (mm entiers, m² à 2 décimales, m³ à 3, degrés à 1). */
+/** Valeur en texte avec son unité (cm, m² à 2 décimales, m³ à 3, degrés à 1). */
 export function valueText(value: number, dimension: QuantityDimension | 'angle', labels: Pick<QuantityLabels, 'units'>): string {
   switch (dimension) {
     case 'length':
-      return `${formatDecimal(value, 0)} mm`
+      return formatLength(value)
     case 'area':
       return `${formatDecimal(mm2ToM2(value))} m²`
     case 'volume':

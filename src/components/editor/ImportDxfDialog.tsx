@@ -13,7 +13,7 @@ import {
 } from '../../features/export/dxfImport'
 import { PAGE_LIMITS } from '../../features/documents/pageSize'
 import { clampZoom, FIT_PADDING, screenToDocument } from '../../features/geometry/viewport'
-import { formatDecimal } from '../../features/units/format'
+import { formatCmValue } from '../../features/units/format'
 import { pxPerUnit } from '../../features/units/scale'
 import { fr } from '../../i18n/fr'
 import { useEditorStore } from '../../stores/editorStore'
@@ -139,7 +139,7 @@ export default function ImportDxfDialog({
             <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
               <dt className="text-slate-500">{fr.dxfImport.size}</dt>
               <dd className="text-slate-900">
-                {fr.dxfImport.sizeValue(formatDecimal(width, 0), formatDecimal(height, 0))}
+                {fr.dxfImport.sizeValue(formatCmValue(width), formatCmValue(height))}
               </dd>
               <dt className="text-slate-500">{fr.dxfImport.count}</dt>
               <dd className="text-slate-900">{parsed?.paths.length ?? 0}</dd>

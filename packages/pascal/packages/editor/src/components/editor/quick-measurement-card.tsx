@@ -13,7 +13,7 @@ import { memo } from 'react'
 function formatMetric(
   metric: QuickMeasurementMetric,
   unit: 'metric' | 'imperial',
-  metricNotation: 'meters' | 'millimeters',
+  metricNotation: 'meters' | 'centimeters' | 'millimeters',
 ): string {
   if (metric.quantity === 'area') return formatAreaLabel(metric.value, unit, 2)
   if (metric.quantity === 'volume') return formatVolumeLabel(metric.value, unit, 2)
@@ -28,7 +28,7 @@ export const QuickMeasurementCard = memo(function QuickMeasurementCard({
 }: {
   report: QuickMeasurementReport
   unit: 'metric' | 'imperial'
-  metricNotation: 'meters' | 'millimeters'
+  metricNotation: 'meters' | 'centimeters' | 'millimeters'
   lensState: 'live' | 'pinned'
 }) {
   const i18n = usePascalI18n()

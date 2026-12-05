@@ -7,6 +7,7 @@ import {
   mToMm,
   mm2ToM2,
   parseLength,
+  parseLengthInput,
 } from './format'
 
 describe('conversions', () => {
@@ -36,16 +37,24 @@ describe('formatDecimal', () => {
   })
 })
 
-describe('formatLength / formatArea (Métrique architectural)', () => {
-  it('affiche une longueur en millimètres entiers', () => {
-    expect(formatLength(3500)).toBe('3500 mm')
-    expect(formatLength(14_000)).toBe('14000 mm')
-    expect(formatLength(0)).toBe('0 mm')
-    expect(formatLength(200)).toBe('200 mm')
+describe('formatLength / formatArea (centimètres)', () => {
+  it('affiche une longueur en centimètres, sans décimale quand elle est ronde', () => {
+    expect(formatLength(2800)).toBe('280 cm')
+    expect(formatLength(14_000)).toBe('1400 cm')
+    expect(formatLength(0)).toBe('0 cm')
+    expect(formatLength(200)).toBe('20 cm')
+  })
+
+  it('garde une décimale quand il le faut (option A)', () => {
+    expect(formatLength(2805)).toBe('280,5 cm')
+    expect(formatLength(15)).toBe('1,5 cm')
+    expect(formatLength(-15)).toBe('-1,5 cm')
   })
 
   it('arrondit au millimètre', () => {
-    expect(formatLength(3499.6)).toBe('3500 mm')
+    expect(formatLength(3499.6)).toBe('350 cm')
+    expect(formatLength(0.4)).toBe('0 cm')
+    expect(formatLength(-0.4)).toBe('0 cm')
   })
 
   it('affiche une surface en m²', () => {
@@ -55,16 +64,17 @@ describe('formatLength / formatArea (Métrique architectural)', () => {
 })
 
 describe('parseLength', () => {
-  it('sans unité, lit des millimètres', () => {
-    expect(parseLength('3500')).toBe(3500)
-    expect(parseLength('3500mm')).toBe(3500)
-    expect(parseLength('3500 mm')).toBe(3500)
+  it('sans unité, lit des centimètres', () => {
+    expect(parseLength('350')).toBe(3500)
+    expect(parseLength('280,5')).toBe(2805)
+    expect(parseLength('350cm')).toBe(3500)
+    expect(parseLength('350 cm')).toBe(3500)
   })
 
-  it('accepte aussi explicitement des mètres et des centimètres', () => {
+  it('accepte aussi explicitement des mètres et des millimètres', () => {
     expect(parseLength('3,50 m')).toBe(3500)
     expect(parseLength('3.5m')).toBe(3500)
-    expect(parseLength('350 cm')).toBe(3500)
+    expect(parseLength('3500 mm')).toBe(3500)
   })
 
   it('ignore la casse et les espaces autour', () => {
@@ -77,5 +87,22 @@ describe('parseLength', () => {
     expect(parseLength('0')).toBeNull()
     expect(parseLength('-3')).toBeNull()
     expect(parseLength('3 pieds')).toBeNull()
+  })
+})
+
+describe('parseLengthInput (champs de saisie)', () => {
+  it('lit des cm par défaut, accepte zéro et négatifs', () => {
+    expect(parseLengthInput('280')).toBe(2800)
+    expect(parseLengthInput('0')).toBe(0)
+    expect(parseLengthInput('-15')).toBe(-150)
+    expect(parseLengthInput('-1,5 cm')).toBe(-15)
+    expect(parseLengthInput('2800 mm')).toBe(2800)
+    expect(parseLengthInput('2,8m')).toBe(2800)
+  })
+
+  it('refuse ce qui n’est pas une longueur', () => {
+    expect(parseLengthInput('')).toBeNull()
+    expect(parseLengthInput('-')).toBeNull()
+    expect(parseLengthInput('abc')).toBeNull()
   })
 })

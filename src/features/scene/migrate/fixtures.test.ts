@@ -193,8 +193,8 @@ describe('EDGE-01 : jamais un résultat faux en silence', () => {
     expect(isBlockingWarning(warnings.find((x) => x.kind === 'wallZeroHeight')!)).toBe(false)
   })
 
-  it('mixed-units : « 3,5 m », « 3500 » et « 350 cm » donnent 3500 mm', () => {
-    expect(['3,5 m', '3500', '350 cm'].map(parseLength)).toEqual([3500, 3500, 3500])
+  it('mixed-units : « 3,5 m », « 350 », « 350 cm » et « 3500 mm » donnent 3500 mm', () => {
+    expect(['3,5 m', '350', '350 cm', '3500 mm'].map(parseLength)).toEqual([3500, 3500, 3500, 3500])
   })
 
   it('duplicate-id : la conversion refuse le plan avec une erreur claire, sans rien écraser', () => {

@@ -2,10 +2,32 @@ import { formatNumber, parseLocalizedNumber } from '../i18n/format'
 import type { MeasurementPoint } from '../schema'
 
 export type LinearUnit = 'metric' | 'imperial'
-export type MetricNotation = 'meters' | 'millimeters'
+export type MetricNotation = 'meters' | 'centimeters' | 'millimeters'
+
+export function isMetricNotation(value: unknown): value is MetricNotation {
+  return value === 'meters' || value === 'centimeters' || value === 'millimeters'
+}
+
+/** Unknown values fall back to metres (Pascal's original default). */
+export function normalizeMetricNotation(value: unknown): MetricNotation {
+  return isMetricNotation(value) ? value : 'meters'
+}
 
 /**
- * Display defaults a host app can pin (Fabrics: always millimetres, areas to 2 decimals). Used when
+ * Fine metric notations (Fabrics): lengths shown in a sub-metre unit. `factor` turns metres into
+ * that unit; `fractionDigits` is the most decimals shown (cm keeps one, to the millimetre).
+ * `null` for metres.
+ */
+export function fineMetricUnit(
+  notation: MetricNotation,
+): { label: 'cm' | 'mm'; factor: number; fractionDigits: number } | null {
+  if (notation === 'centimeters') return { label: 'cm', factor: 100, fractionDigits: 1 }
+  if (notation === 'millimeters') return { label: 'mm', factor: 1000, fractionDigits: 0 }
+  return null
+}
+
+/**
+ * Display defaults a host app can pin (Fabrics: always centimetres, areas to 2 decimals). Used when
  * a caller passes no explicit notation / precision. `locked` asks UIs to hide the unit picker.
  */
 export type MeasurementDisplayDefaults = {
@@ -222,10 +244,13 @@ export function formatLinearMeasurement(
     return `${sign}${wholeFeet}'${inches}"`
   }
 
-  if (metricNotation === 'millimeters') {
-    const roundedMillimeters = Math.round(absoluteMeters * 1000)
-    const sign = meters < 0 && roundedMillimeters !== 0 ? '-' : ''
-    return `${sign}${formatNumber(roundedMillimeters, { max: 0 })}mm`
+  const fine = fineMetricUnit(metricNotation)
+  if (fine) {
+    // Rounded to the millimetre in both notations (`280,5cm`, `2805mm`).
+    const step = 10 ** fine.fractionDigits
+    const rounded = Math.round(absoluteMeters * fine.factor * step) / step
+    const sign = meters < 0 && rounded !== 0 ? '-' : ''
+    return `${sign}${formatNumber(rounded, { max: fine.fractionDigits })}${fine.label}`
   }
 
   const roundedMeters = Number.parseFloat(absoluteMeters.toFixed(2))

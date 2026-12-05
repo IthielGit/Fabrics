@@ -26,7 +26,7 @@ describe('présentation Client', () => {
   it('une chambre de 4000 × 3000 : nom, dimensions, périmètre, hauteur sous plafond et 12,00 m²', () => {
     const tables = build([room('Chambre', [0, 0, 4000, 0, 4000, 3000, 0, 3000])])
     const rooms = tables.find((t) => t.id === 'client-rooms')
-    expect(rooms?.rows[0].map(cellText)).toEqual(['Rez', 'Chambre', '4000 × 3000', '14000', '2500', '12,00'])
+    expect(rooms?.rows[0].map(cellText)).toEqual(['Rez', 'Chambre', '400 × 300', '1400', '250', '12,00'])
     expect(rooms?.total?.map(cellText)).toEqual(['Total', '', '', '', '', '12,00'])
   })
 
@@ -138,7 +138,7 @@ describe('présentation Exécution', () => {
     const building = computeBuildingMeasurements({ levels: [L0], elements: [wall, room('Salon', [0, 0, 4000, 0, 4000, 3000, 0, 3000])] })
     const csv = measurementsToCsv(building, fr.measurements.csv, [], undefined, buildClientTables(building, fr.measurements.client))
     expect(csv).toContain('Vos pièces')
-    expect(csv).toContain('Salon;4000 × 3000;14000;2500;12,00')
+    expect(csv).toContain('Salon;400 × 300;1400;250;12,00')
     expect(csv).not.toContain('Murs')
     expect(csv).not.toContain('Volume')
   })
@@ -152,7 +152,7 @@ describe('tableau Plafonds', () => {
   ]
   const building = (elements: CanvasElement[]) => computeBuildingMeasurements({ levels: floors, elements })
 
-  it('une chambre de 4000 × 3000 sous une dalle à +2650 : 12,00 m² et 2650 mm, en Client et en Technique', () => {
+  it('une chambre de 4000 × 3000 sous une dalle à +2650 : 12,00 m² et 265 cm, en Client et en Technique', () => {
     const b = building([chambre])
     const client = buildClientTables(b, fr.measurements.client).find((t) => t.id === 'ceilings')
     const technical = buildExecutionTables(b, fr.measurements.csv, [], fr.measurements.execution).find(
@@ -160,7 +160,7 @@ describe('tableau Plafonds', () => {
     )
     for (const table of [client, technical]) {
       expect(table?.title).toBe('Plafonds')
-      expect(table?.rows[0].map(cellText)).toEqual(['Rez', 'Chambre', '12,00', '2650', '14000'])
+      expect(table?.rows[0].map(cellText)).toEqual(['Rez', 'Chambre', '12,00', '265', '1400'])
       expect(table?.total?.map(cellText)).toEqual(['Total', '', '12,00', '', ''])
     }
   })

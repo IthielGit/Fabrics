@@ -28,10 +28,10 @@ export default function PageSizeSection() {
   if (!page || !unit) return null
 
   const isPlan = unit === 'mm'
-  const suffix = isPlan ? fr.pageSize.unitMm : fr.pageSize.unitPx
+  const suffix = fr.pageSize.unitPx
   const formats = isPlan ? PLAN_PAGE_FORMATS : DESIGN_PAGE_FORMATS
   const nameOf = (id: string) => (fr.pageSize as Record<string, unknown>)[id] ?? (fr.formats as Record<string, unknown>)[id]
-  const sizeText = isPlan ? fr.pageSize.sizeMm : fr.pageSize.sizePx
+  const sizeText = isPlan ? fr.pageSize.sizeCm : fr.pageSize.sizePx
 
   return (
     // Pour un plan, la taille de la page se règle rarement : repliée, pour ne pas passer avant l'aide.
@@ -44,6 +44,7 @@ export default function PageSizeSection() {
       <NumberField
         label={fr.pageSize.width}
         suffix={suffix}
+        length={isPlan}
         value={page.width}
         step={isPlan ? 100 : 10}
         onCommit={(value) => setPageSize(value, page.height)}
@@ -51,6 +52,7 @@ export default function PageSizeSection() {
       <NumberField
         label={fr.pageSize.height}
         suffix={suffix}
+        length={isPlan}
         value={page.height}
         step={isPlan ? 100 : 10}
         onCommit={(value) => setPageSize(page.width, value)}

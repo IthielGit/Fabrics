@@ -82,14 +82,14 @@ export default function StairFields({ element }: { element: StairElement }) {
 
       <NumberField
         label={fr.stairs.width}
-        suffix={fr.properties.unitMm}
+        length
         value={element.width}
         step={50}
         onCommit={(mm) => patch((el) => ({ ...el, width: Math.max(300, Math.round(mm)) }))}
       />
       <NumberField
         label={twoFlights ? fr.stairs.length1 : fr.stairs.length}
-        suffix={fr.properties.unitMm}
+        length
         value={element.length}
         step={50}
         onCommit={(mm) => patch((el) => ({ ...el, length: Math.max(250, Math.round(mm)) }))}
@@ -97,7 +97,7 @@ export default function StairFields({ element }: { element: StairElement }) {
       {twoFlights && (
         <NumberField
           label={fr.stairs.length2}
-          suffix={fr.properties.unitMm}
+          length
           value={element.length2 ?? element.length}
           step={50}
           onCommit={(mm) => patch((el) => ({ ...el, length2: Math.max(250, Math.round(mm)) }))}
@@ -106,7 +106,7 @@ export default function StairFields({ element }: { element: StairElement }) {
       {element.shape === 'u' && (
         <NumberField
           label={fr.stairs.gap}
-          suffix={fr.properties.unitMm}
+          length
           value={element.gap ?? 0}
           step={10}
           onCommit={(mm) => patch((el) => ({ ...el, gap: Math.max(0, Math.round(mm)) }))}
@@ -124,7 +124,7 @@ export default function StairFields({ element }: { element: StairElement }) {
       )}
       <NumberField
         label={fr.stairs.voidMargin}
-        suffix={fr.properties.unitMm}
+        length
         value={element.voidMargin}
         step={10}
         onCommit={(mm) => patch((el) => ({ ...el, voidMargin: Math.max(0, Math.round(mm)) }))}

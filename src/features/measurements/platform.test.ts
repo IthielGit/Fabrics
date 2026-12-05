@@ -81,8 +81,8 @@ describe('plateforme : CSV', () => {
     const building = computeBuildingMeasurements({ elements: [platform], levels: [LEVEL] })
     const csv = measurementsToCsv(building, fr.measurements.csv)
     expect(csv).toContain('Plateformes')
-    expect(csv).toContain('Hauteur du dessus (mm)')
-    expect(csv).toContain('Rez-de-chaussée;Estrade;12,00;450;450;5,40')
+    expect(csv).toContain('Hauteur du dessus (cm)')
+    expect(csv).toContain('Rez-de-chaussée;Estrade;12,00;45;45;5,40')
   })
 
   it('sans plateforme, pas de tableau', () => {

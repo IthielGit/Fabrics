@@ -1,4 +1,5 @@
 import {
+  fineMetricUnit,
   getLinearUnitLabel,
   type LinearUnit,
   linearUnitToMeters,
@@ -14,15 +15,18 @@ export function getLinearDisplay(
   step: number,
 ) {
   const isImperial = unit === 'm' && viewerUnit === 'imperial'
-  const isMillimeters = unit === 'm' && viewerUnit === 'metric' && metricNotation === 'millimeters'
-  const displayUnit = isImperial ? getLinearUnitLabel('imperial') : isMillimeters ? 'mm' : unit
-  const displayPrecision = isMillimeters ? Math.max(0, precision - 3) : precision
-  const displayStep = isMillimeters ? step * 1000 : step
-  const parseUnit = isImperial ? 'ft' : isMillimeters ? 'mm' : undefined
+  // Host-pinned centimetres or millimetres (Fabrics): shown to the millimetre at most.
+  const fine = unit === 'm' && viewerUnit === 'metric' ? fineMetricUnit(metricNotation) : null
+  const displayUnit = isImperial ? getLinearUnitLabel('imperial') : fine ? fine.label : unit
+  // cm keeps one decimal (to the millimetre) but drops a useless `,0`: `280`, `280,5`.
+  const displayPrecision = fine ? fine.fractionDigits : precision
+  const minPrecision = fine ? 0 : displayPrecision
+  const displayStep = fine ? step * fine.factor : step
+  const parseUnit = isImperial ? 'ft' : fine ? fine.label : undefined
   const toDisplay = (stored: number) =>
-    isImperial ? metersToLinearUnit(stored, 'imperial') : isMillimeters ? stored * 1000 : stored
+    isImperial ? metersToLinearUnit(stored, 'imperial') : fine ? stored * fine.factor : stored
   const toStored = (display: number) =>
-    isImperial ? linearUnitToMeters(display, 'imperial') : isMillimeters ? display / 1000 : display
+    isImperial ? linearUnitToMeters(display, 'imperial') : fine ? display / fine.factor : display
   const roundStored = (stored: number) =>
     toStored(Number.parseFloat(toDisplay(stored).toFixed(displayPrecision)))
 
@@ -31,6 +35,7 @@ export function getLinearDisplay(
     displayUnit,
     parseUnit,
     precision: displayPrecision,
+    minPrecision,
     step: displayStep,
     toDisplay,
     toStored,

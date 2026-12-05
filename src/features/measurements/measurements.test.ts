@@ -346,10 +346,10 @@ describe('métrés par niveau et pour le bâtiment', () => {
 
   it('le CSV porte une colonne Niveau et une ligne par niveau', () => {
     const lines = measurementsToCsv(building, LABELS).slice(1).split('\r\n')
-    expect(lines).toContain('Rez;R0;12,00;14000')
-    expect(lines).toContain('Étage 1;R1;10,00;14000')
-    expect(lines).toContain('Étage 1;2700;2700;10,00;2000;5,00;0,00;5,00;10,00;1,00;0;0;0')
-    expect(lines).toContain('Bâtiment;;;22,00;6000;15,00;0,00;15,00;30,00;3,00;0;0;0')
+    expect(lines).toContain('Rez;R0;12,00;1400')
+    expect(lines).toContain('Étage 1;R1;10,00;1400')
+    expect(lines).toContain('Étage 1;270;270;10,00;200;5,00;0,00;5,00;10,00;1,00;0;0;0')
+    expect(lines).toContain('Bâtiment;;;22,00;600;15,00;0,00;15,00;30,00;3,00;0;0;0')
   })
 })
 

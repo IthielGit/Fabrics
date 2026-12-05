@@ -79,14 +79,14 @@ describe('levelDxfEntities', () => {
   it('cote : longueur en mm entiers, sans unité', () => {
     const dim = { ...createDimensionElement('Cote', [0, 0, 3500, 0], 500), levelId: ground.id }
     const list = onLayer(entities([dim]), DXF_LAYERS.dimensions)
-    expect(list.flatMap((e) => (e.kind === 'text' ? [e.text] : []))).toEqual(['3500'])
+    expect(list.flatMap((e) => (e.kind === 'text' ? [e.text] : []))).toEqual(['350'])
     expect(list.filter((e) => e.kind === 'line')).toHaveLength(5)
   })
 
   it('cote réservée à la version Client : absente en Technique', () => {
     const dim = { ...createDimensionElement('Cote', [0, 0, 3500, 0], 500), levelId: ground.id, visibleIn: 'client' as const }
     const list = levelDxfEntities({ elements: [dim], levels: [ground] }, ground.id, { ...OPTIONS, mode: 'execution' })
-    expect(list.filter((e) => e.kind === 'text' && e.text === '3500')).toHaveLength(0)
+    expect(list.filter((e) => e.kind === 'text' && e.text === '350')).toHaveLength(0)
   })
 
   it('mobilier sur son calque, à sa place', () => {
@@ -114,7 +114,7 @@ describe('escaliers, plateformes, toitures et cheminées', () => {
     const platform = { ...createPlatformElement('Estrade', [0, 0, 2000, 0, 2000, 1000, 0, 1000], 450), levelId: ground.id }
     const list = onLayer(entities([platform]), DXF_LAYERS.platforms)
     expect(list.some((e) => e.kind === 'polyline' && e.closed)).toBe(true)
-    expect(list.find((e) => e.kind === 'text')).toMatchObject({ text: '+450' })
+    expect(list.find((e) => e.kind === 'text')).toMatchObject({ text: '+45' })
   })
 
   it('une toiture à deux pans : contour, débord et faîtage', () => {

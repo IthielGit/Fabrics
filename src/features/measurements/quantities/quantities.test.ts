@@ -300,7 +300,7 @@ describe('traçabilité (M21, 21.3)', () => {
       'takeoff.wall.netArea (seuil maçonnerie 0,00 m²)',
       RULESET_VERSION,
       'Mur isolé',
-      'longueur 5000 mm ; hauteur 3000 mm ; épaisseur 200 mm',
+      'longueur 500 cm ; hauteur 300 cm ; épaisseur 20 cm',
       'longueur × hauteur − ouvertures déduites',
       'door 1,89 m²',
       'Validé',

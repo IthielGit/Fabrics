@@ -19,10 +19,10 @@ describe('guides des points de l’onglet Contrôles', () => {
     expect(missing).toEqual([])
   })
 
-  it('aucun guide ne parle en m ou en cm (unités : mm, m², m³)', () => {
+  it('aucun guide ne parle en m ou en mm (unités : cm, m², m³, depuis le 2026-12-05)', () => {
     const texts = Object.entries(fabricsFr)
       .filter(([id]) => id.startsWith('guide.'))
       .map(([, parts]) => (parts as readonly unknown[]).filter((part) => typeof part === 'string').join(''))
-    expect(texts.filter((text) => /\d\s?(cm|m)\b(?![²³])/.test(text))).toEqual([])
+    expect(texts.filter((text) => /\d\s?(mm|m)\b(?![²³])/.test(text))).toEqual([])
   })
 })

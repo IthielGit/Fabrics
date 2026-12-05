@@ -76,7 +76,7 @@ export default function PlanSettingsSection() {
 
       <NumberField
         label={fr.planSettings.wallThickness}
-        suffix={fr.planSettings.unitMm}
+        length
         value={plan.defaultWallThickness}
         step={10}
         onCommit={(mm) => updatePlanSettings({ defaultWallThickness: Math.max(1, mm) })}

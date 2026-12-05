@@ -1,5 +1,5 @@
 import type { MetresWarning } from '../../features/measurements/warnings'
-import { formatArea, formatDecimal, formatLength } from '../../features/units/format'
+import { formatArea, formatLength } from '../../features/units/format'
 import { fr } from '../../i18n/fr'
 
 /** Texte français d'un avertissement des métrés. */
@@ -46,7 +46,7 @@ export function metresWarningText(warning: MetresWarning): string {
       return t.roomNoName(warning.roomName)
     case 'suspiciousUnit':
       // Valeur telle que saisie (0,2 mm reste lisible, pas arrondie à 0).
-      return t.suspiciousUnit(warning.elementRef, t.unitFields[warning.field], `${formatDecimal(warning.value, Number.isInteger(warning.value) ? 0 : 2)} mm`)
+      return t.suspiciousUnit(warning.elementRef, t.unitFields[warning.field], formatLength(warning.value))
   }
 }
 

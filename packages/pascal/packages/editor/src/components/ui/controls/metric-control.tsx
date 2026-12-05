@@ -39,10 +39,11 @@ export function formatMetricInputValue(
   value: number,
   precision: number,
   locale: string,
+  minPrecision = precision,
 ): string {
   return formatNumber(roundMetricValueForDisplay(value, precision), {
     locale,
-    min: precision,
+    min: minPrecision,
     max: precision,
   })
 }
@@ -78,6 +79,7 @@ export function MetricControl({
     displayUnit,
     parseUnit,
     precision,
+    minPrecision,
     step,
     toDisplay: toDisplayValue,
     toStored: toStoredValue,
@@ -97,8 +99,8 @@ export function MetricControl({
 
   const displayValue = toDisplayValue(value)
   const formatDisplayValue = useCallback(
-    (nextValue: number) => formatMetricInputValue(nextValue, precision, locale),
-    [locale, precision],
+    (nextValue: number) => formatMetricInputValue(nextValue, precision, locale, minPrecision),
+    [locale, precision, minPrecision],
   )
 
   const [isEditing, setIsEditing] = useState(false)

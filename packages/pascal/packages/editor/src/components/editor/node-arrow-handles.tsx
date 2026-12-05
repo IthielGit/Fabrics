@@ -177,8 +177,8 @@ function formatDimension(value: number, unit: 'metric' | 'imperial'): string {
     if (inches === 12) return `${wholeFeet + 1}'0"`
     return `${wholeFeet}'${inches}"`
   }
-  // Host pinned millimetres (Fabrics): same formatter as every other length.
-  if (getMeasurementDisplayDefaults().metricNotation === 'millimeters') {
+  // Host pinned centimetres or millimetres (Fabrics): same formatter as every other length.
+  if (getMeasurementDisplayDefaults().metricNotation !== 'meters') {
     return formatLinearMeasurement(value, unit)
   }
   return `${Number.parseFloat(value.toFixed(2))}m`

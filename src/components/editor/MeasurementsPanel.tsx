@@ -445,7 +445,7 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
                 key={platform.id}
                 onClick={() => setSelection([platform.id])}
                 className={rowClass(platform.id)}
-                title={`${fr.measurements.platformElevation} : +${platform.elevation} mm · ${fr.measurements.thickness} : ${platform.thickness} mm`}
+                title={`${fr.measurements.platformElevation} : +${formatLength(platform.elevation)} · ${fr.measurements.thickness} : ${formatLength(platform.thickness)}`}
               >
                 <td className="max-w-20 truncate px-1 py-1">{platform.name}</td>
                 <td className={NUMBER}>{formatArea(platform.area)}</td>

@@ -29,14 +29,14 @@ export default function BlockResizeSection() {
       <h3 className="text-sm font-semibold text-slate-900">{fr.blockResize.title}</h3>
       <NumberField
         label={fr.blockResize.width}
-        suffix={fr.properties.unitMm}
+        length
         value={Math.round(reference.width)}
         step={100}
         onCommit={(mm) => apply(mm, reference.height)}
       />
       <NumberField
         label={fr.blockResize.depth}
-        suffix={fr.properties.unitMm}
+        length
         value={Math.round(reference.height)}
         step={100}
         onCommit={(mm) => apply(reference.width, mm)}

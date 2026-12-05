@@ -216,3 +216,21 @@ l'hôte, Pascal se comporte exactement comme avant (mètres, 1 décimale, menu d
   métrique est en **mm** (règle de Fabrics) et non plus en mètres : `2500` tapé dans une cote envoyait le mur à
   2,5 km. Une espace entre milliers (`8 200`) est acceptée. Sert aussi à la saisie de taille d'une pièce
   (`room-handles.tsx`). Tests de `dimension-drive.test.ts` adaptés.
+
+## 2026-12-05 — Longueurs en centimètres (choix de l'utilisateur, remplace les mm)
+
+- Notation métrique `centimeters` ajoutée à côté de `meters` et `millimeters` (types, `ConstructionDimensionMetricNotation`,
+  `METRIC_NOTATIONS` de `use-viewer.ts`, option du panneau de cote). Nouvelles aides dans
+  `core/src/utils/measurement-format.ts` : `isMetricNotation`, `normalizeMetricNotation`, `fineMetricUnit`
+  (cm : facteur 100, une décimale ; mm : facteur 1000, sans décimale). `formatLinearMeasurement` écrit `280cm`,
+  `280,5cm`. `floorplan/context.ts` garde la notation `centimeters` au lieu de la ramener aux mètres.
+- Branches « mm » généralisées aux cm : `linear-display.ts` (+ `minPrecision` : pas de `,0` inutile, lu par
+  `metric-control.tsx` et `slider-control.tsx`), `node-arrow-handles.tsx`, `contextual-helper-panel.tsx`,
+  `site-panel/index.tsx`, `open-wall-ends.ts`, `point-ask/describe-target.ts`, `use-placement-typing.ts`,
+  `nodes/src/cabinet/dimension-input.ts`, `nodes/src/shared/construction-length.ts` (cm quand la notation est
+  `centimeters`, explicite ou réglée par l'hôte).
+- `editor/src/lib/floorplan/dimension-drive.ts` : un nombre nu tapé dans une cote est en **cm** (`280` = 2,80 m).
+- `nodes/src/cabinet/panel.tsx` et `run-panel.tsx` : messages `aboveCeiling` et `fillerPlanSide` sans unité en dur,
+  valeur formatée par `formatLinearMeasurement` (catalogues de toutes les langues adaptés).
+- Traductions françaises (`i18n/fabrics-fr.json`, `fr/messages.po`) : préréglages de murs, raccourcis, aides
+  et hauteurs de niveau en cm.

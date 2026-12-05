@@ -73,9 +73,9 @@ describe('Villa ROOMIT, RDC + R+1 dans une seule scène', () => {
     const symbols = pascalLevelSymbols(scene.nodes, 'R1')
     const drawing = levelPlanDrawing(buildBuildingModel(view), level, 125, (f) => planOverlay(view, 'R1', 'execution', EXECUTION_LABELS, f), symbols)!
     const texts = drawing.texts.map((t) => t.text)
-    expect(texts).toContain('PP: 2000 x 2100')
-    expect(texts).toContain('PP: 1500 x 2100')
-    expect(texts).toContain('All. 800')
+    expect(texts).toContain('PP: 200 x 210')
+    expect(texts).toContain('PP: 150 x 210')
+    expect(texts).toContain('All. 80')
     expect(texts).toContain('Balcon')
     expect(texts).toContain('18,63 m²')
     expect(texts).toContain('5,65 m²')
@@ -183,8 +183,8 @@ describe('Villa ROOMIT, RDC + R+1 dans une seule scène', () => {
     expect(table.total).toEqual(['Surface réelle', '161,13 m²'])
     expect(table.extraTotals).toEqual([
       ['Surface en plan', '161,12 m²'],
-      ['Égouts', '18065 mm'],
-      ['Périmètre', '56288 mm'],
+      ['Égouts', '1806,5 cm'],
+      ['Périmètre', '5628,8 cm'],
     ])
   })
 })

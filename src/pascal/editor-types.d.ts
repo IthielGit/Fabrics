@@ -66,7 +66,7 @@ export declare function collectSheetGeometry(options: {
   annotationVisibility: Record<string, boolean>
   accept?: (node: import('@pascal-app/core').AnyNode, category: string | undefined) => boolean
   unit?: 'metric' | 'imperial'
-  metricNotation?: 'meters' | 'millimeters'
+  metricNotation?: 'meters' | 'centimeters' | 'millimeters'
 }): SheetGeometryEntry[]
 
 /** Mode du plan de Pascal (« Par défaut » cache les cotes automatiques), par projet. */

@@ -71,8 +71,8 @@ describe('measurementsToCsv', () => {
   })
 
   it('sépare par des points-virgules, avec des décimales à virgule', () => {
-    expect(lines).toContain('Niveau;Nom;Surface au tracé (m²);Périmètre (mm)')
-    expect(lines).toContain('Rez;Cuisine;12,40;14200') // 4000 × 3100 mm ; 2 × (4000 + 3100)
+    expect(lines).toContain('Niveau;Nom;Surface au tracé (m²);Périmètre (cm)')
+    expect(lines).toContain('Rez;Cuisine;12,40;1420') // 4000 × 3100 mm ; 2 × (4000 + 3100) = 14200 mm
   })
 
   it('cache les colonnes Trémie et Surface nette quand il n’y a pas de trémie', () => {
@@ -80,13 +80,13 @@ describe('measurementsToCsv', () => {
   })
 
   it('termine chaque tableau par une ligne de total', () => {
-    expect(lines).toContain('Total;;12,40;14200')
-    expect(lines.some((line) => line.startsWith('Total;;;4000;'))).toBe(true)
+    expect(lines).toContain('Total;;12,40;1420')
+    expect(lines.some((line) => line.startsWith('Total;;;400;'))).toBe(true)
   })
 
   it('donne les totaux du niveau puis du bâtiment', () => {
-    expect(lines).toContain('Rez;0;2700;12,40;4000;10,00;0,00;10,00;20,00;2,00;0;0;0')
-    expect(lines).toContain('Bâtiment;;;12,40;4000;10,00;0,00;10,00;20,00;2,00;0;0;0')
+    expect(lines).toContain('Rez;0;270;12,40;400;10,00;0,00;10,00;20,00;2,00;0;0;0')
+    expect(lines).toContain('Bâtiment;;;12,40;400;10,00;0,00;10,00;20,00;2,00;0;0;0')
   })
 
   it('garde les mêmes colonnes pour toutes les lignes du tableau des murs, total compris', () => {
@@ -111,7 +111,7 @@ describe('measurementsToCsv', () => {
       'Projet;Maison',
       'Date;11/11/2026',
       'Application;Fabrics',
-      'Unités;Longueurs en mm, surfaces en m², volumes en m³',
+      'Unités;Longueurs en cm, surfaces en m², volumes en m³',
     ])
   })
 })
@@ -121,7 +121,7 @@ describe('murs : une face, deux faces et volume', () => {
 
   it('donne la longueur et la surface des deux faces, et le volume', () => {
     // Un mur droit de 4000 mm : deux faces de 4000 mm, 2 × 10,00 m², 4000 × 200 × 2500 = 2,00 m³.
-    expect(lines).toContain('Rez;M01;Façade;4000;200;2500;10,00;0,00;10,00;8000;20,00;20,00;2,00')
+    expect(lines).toContain('Rez;M01;Façade;400;20;250;10,00;0,00;10,00;800;20,00;20,00;2,00')
   })
 
   it('dit comment se lisent les surfaces', () => {
@@ -154,7 +154,7 @@ describe('références des murs', () => {
     const lines = linesOf(measurementsToCsv(oneLevel(elements), LABELS))
     expect(lines.filter((l) => /^Rez;M0\d;Refend;/.test(l))).toHaveLength(2)
     // Deux murs au même nom : la porte indique de quel mur il s'agit (M01).
-    expect(lines).toContain('Rez;P01;Porte 1;Porte;Battant;Refend;M01;900;2100;0;1,89')
+    expect(lines).toContain('Rez;P01;Porte 1;Porte;Battant;Refend;M01;90;210;0;1,89')
   })
 })
 
@@ -164,8 +164,8 @@ describe('totaux sur les valeurs exactes', () => {
     const a = room('A', [0, 0, 2002, 0, 2002, 2000, 0, 2000])
     const b = room('B', [0, 0, 2002, 0, 2002, 2000, 0, 2000])
     const csv = measurementsToCsv(oneLevel([a, b]), LABELS)
-    expect(csv).toContain('Rez;A;4,00;8004')
-    expect(csv).toContain('Total;;8,01;16008')
+    expect(csv).toContain('Rez;A;4,00;800,4')
+    expect(csv).toContain('Total;;8,01;1600,8')
   })
 })
 
@@ -185,22 +185,22 @@ describe('ouvertures', () => {
 
   it('donne la surface nette du mur, une face et deux faces', () => {
     // 10,00 − (1,89 + 1,20) = 6,91 ; deux faces : 20,00 − 2 × 3,09 = 13,82 ; volume 2,00 − 3,09 × 0,2 = 1,38
-    expect(lines).toContain('Rez;M01;Façade;4000;200;2500;10,00;3,09;6,91;8000;20,00;13,82;1,38')
+    expect(lines).toContain('Rez;M01;Façade;400;20;250;10,00;3,09;6,91;800;20,00;13,82;1,38')
   })
 
   it('ajoute un tableau des ouvertures avec le mur, sa référence, les dimensions, la surface et le total', () => {
     const start = lines.indexOf('Ouvertures')
     expect(start).toBeGreaterThan(-1)
     expect(lines[start + 1]).toBe(
-      'Niveau;Réf.;Nom;Type;Style;Mur;Réf. du mur;Largeur (mm);Hauteur (mm);Allège (mm);Surface (m²)',
+      'Niveau;Réf.;Nom;Type;Style;Mur;Réf. du mur;Largeur (cm);Hauteur (cm);Allège (cm);Surface (m²)',
     )
-    expect(lines[start + 2]).toBe('Rez;P01;Porte 1;Porte;Battant;Façade;M01;900;2100;0;1,89')
-    expect(lines[start + 3]).toBe('Rez;F01;Fenêtre 1;Fenêtre;Deux vantaux;Façade;M01;1200;1000;900;1,20')
+    expect(lines[start + 2]).toBe('Rez;P01;Porte 1;Porte;Battant;Façade;M01;90;210;0;1,89')
+    expect(lines[start + 3]).toBe('Rez;F01;Fenêtre 1;Fenêtre;Deux vantaux;Façade;M01;120;100;90;1,20')
     expect(lines[start + 4]).toBe('Total;;;;;;;;;;3,09')
   })
 
   it('compte les portes, fenêtres et baies dans les totaux', () => {
-    expect(lines).toContain('Bâtiment;;;0,00;4000;10,00;3,09;6,91;13,82;1,38;1;1;0')
+    expect(lines).toContain('Bâtiment;;;0,00;400;10,00;3,09;6,91;13,82;1,38;1;1;0')
   })
 
   it('n’ajoute aucun tableau d’ouvertures quand il n’y en a pas', () => {
@@ -231,7 +231,7 @@ describe('cheminées', () => {
     const lines = linesOf(measurementsToCsv(oneLevel([chimney]), LABELS))
     const start = lines.indexOf('Cheminées')
     expect(start).toBeGreaterThan(-1)
-    expect(lines[start + 2]).toBe('Rez;Cheminée 1;600;500;0,30;800')
+    expect(lines[start + 2]).toBe('Rez;Cheminée 1;60;50;0,30;80')
     expect(measurementsToCsv(oneLevel([]), LABELS)).not.toContain('Cheminées')
   })
 })
@@ -254,13 +254,13 @@ describe('measurementsToFlatCsv', () => {
 
   it('met une grandeur par ligne, avec un vrai nombre et son unité', () => {
     expect(lines).toContain('Rez;Pièce;Cuisine;;Surface au tracé;12,4000;m²')
-    expect(lines).toContain('Rez;Pièce;Cuisine;;Périmètre;14200;mm')
+    expect(lines).toContain('Rez;Pièce;Cuisine;;Périmètre;1420;cm')
     expect(lines).toContain('Rez;Mur;Façade;M01;Volume;1,6220;m³')
     expect(lines).toContain('Rez;Ouverture;Porte Cuisine 1;P01;Surface;1,8900;m²')
   })
 
   it('compte le mobilier, avec sa taille en référence', () => {
-    expect(lines).toContain(';Mobilier;Lit;1600 × 2000 mm;Nombre;2;nombre')
+    expect(lines).toContain(';Mobilier;Lit;160 × 200 cm;Nombre;2;nombre')
   })
 
   it('a sept colonnes partout et aucun total', () => {
@@ -280,7 +280,7 @@ describe('measurementsToFlatCsv', () => {
       voidMargin: 50,
     }
     const out = measurementsToFlatCsv(oneLevel([stair]), LABELS)
-    expect(out).toContain('Rez;Escalier;Escalier 1;;Largeur;1000;mm')
+    expect(out).toContain('Rez;Escalier;Escalier 1;;Largeur;100;cm')
     expect(out).not.toContain('Contremarches')
   })
 })
@@ -300,8 +300,8 @@ describe('valeurs chiffrées des tableaux (Excel)', () => {
     expect(walls.rows[0][12]).toEqual({ text: '2,00', value: 2, unit: 'm3' })
   })
 
-  it('donne les longueurs en mm', () => {
-    expect(walls.rows[0][3]).toEqual({ text: '4000', value: 4000, unit: 'mm' })
+  it('donne les longueurs en cm', () => {
+    expect(walls.rows[0][3]).toEqual({ text: '400', value: 400, unit: 'mm' })
   })
 })
 

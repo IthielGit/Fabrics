@@ -5,7 +5,7 @@ import { axisAlignedRectangle, type Measurements } from '../measurements/measure
 import { roomDimensionsText } from '../measurements/clientView'
 import { stairFootprint } from '../stairs/stairs'
 import type { StairVoid } from '../stairs/voids'
-import { formatArea } from '../units/format'
+import { formatArea, formatCmValue } from '../units/format'
 import { wallsOuterBox } from './clientDimensions'
 import { DEFAULT_FACADE_OPTIONS, facadeChains, type FacadeChainOptions } from './facadeChains'
 import type { AutoAnnotations, AutoDimension, AutoLabel } from './types'
@@ -81,11 +81,11 @@ function pointsBox(flat: readonly number[]) {
   return { minX: Math.min(...xs), minY: Math.min(...ys), maxX: Math.max(...xs), maxY: Math.max(...ys) }
 }
 
-/** Altitude en mm entiers, avec son signe : `±0`, `+2850`, `-450`. */
+/** Altitude en cm (calcul en mm), avec son signe : `±0`, `+285`, `-45`. */
 export function formatAltitude(mm: number): string {
-  const rounded = Math.round(mm)
-  if (rounded === 0) return '±0'
-  return rounded > 0 ? `+${rounded}` : `${rounded}`
+  const cm = formatCmValue(mm)
+  if (cm === '0') return '±0'
+  return cm.startsWith('-') ? cm : `+${cm}`
 }
 
 

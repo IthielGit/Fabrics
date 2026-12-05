@@ -32,7 +32,7 @@ export default function PlatformFields({ element }: { element: PlatformElement }
       />
       <NumberField
         label={fr.platform.elevation}
-        suffix={fr.properties.unitMm}
+        length
         value={element.elevation}
         step={50}
         onCommit={(mm) =>
@@ -50,7 +50,7 @@ export default function PlatformFields({ element }: { element: PlatformElement }
       />
       <NumberField
         label={fr.platform.thickness}
-        suffix={fr.properties.unitMm}
+        length
         value={element.thickness}
         step={50}
         onCommit={(mm) =>

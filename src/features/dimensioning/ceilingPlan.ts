@@ -1,7 +1,7 @@
 import type { PlanOverlay } from '../building/views/drawing'
 import type { FabricsDocument, RoomElement } from '../../types/document'
 import type { Measurements } from '../measurements/measurements'
-import { formatDecimal } from '../units/format'
+import { formatCmValue } from '../units/format'
 import { annotationGraphics } from './annotationGraphics'
 
 /**
@@ -29,7 +29,7 @@ export function ceilingPlanOverlay(
     const xs = room.points.filter((_, i) => i % 2 === 0)
     const ys = room.points.filter((_, i) => i % 2 === 1)
     const bounds = { minX: Math.min(...xs), minY: Math.min(...ys), maxX: Math.max(...xs), maxY: Math.max(...ys) }
-    const lines = [m.name, ...(m.ceilingHeight !== null ? [labels.height(formatDecimal(m.ceilingHeight, 0))] : []), ...(m.falseCeiling ? [labels.falseCeiling] : [])]
+    const lines = [m.name, ...(m.ceilingHeight !== null ? [labels.height(formatCmValue(m.ceilingHeight))] : []), ...(m.falseCeiling ? [labels.falseCeiling] : [])]
     return [{ id: `ceiling-${room.id}`, x: (bounds.minX + bounds.maxX) / 2, y: (bounds.minY + bounds.maxY) / 2, lines, bounds }]
   })
   if (autoLabels.length === 0) return null

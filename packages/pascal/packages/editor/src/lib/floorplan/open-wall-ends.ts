@@ -43,8 +43,8 @@ export function formatOpenWallEndDistance(meters: number, unit: LinearUnit): str
     return `${Number.parseFloat(inches.toFixed(inches < 1 ? 2 : 1))}"`
   }
   if (value >= 1) return formatLinearMeasurement(value, unit)
-  // Host pinned millimetres (Fabrics): no centimetres.
-  if (getMeasurementDisplayDefaults().metricNotation === 'millimeters') {
+  // Host pinned centimetres or millimetres (Fabrics): one unit everywhere.
+  if (getMeasurementDisplayDefaults().metricNotation !== 'meters') {
     return formatLinearMeasurement(value, unit)
   }
   if (value < 0.01) return `${Math.max(1, Math.round(value * 1000))} mm`

@@ -1,9 +1,11 @@
+import { formatNumber, getMeasurementDisplayDefaults } from '@pascal-app/core'
+
 const INCHES_PER_METER = 1 / 0.0254
 const IMPERIAL_FRACTION_DENOMINATOR = 16
 
 export type ConstructionLinearUnit = 'metric' | 'imperial'
 export type ConstructionLengthProfile = 'editor' | 'document'
-export type ConstructionMetricNotation = 'meters' | 'millimeters'
+export type ConstructionMetricNotation = 'meters' | 'centimeters' | 'millimeters'
 export type ConstructionImperialPrecision = '1' | '1/2' | '1/4' | '1/8' | '1/16'
 
 export type ConstructionLengthFormatOptions = {
@@ -20,7 +22,12 @@ export function formatConstructionLength(
   if (!Number.isFinite(meters)) return '--'
 
   if (unit === 'metric') {
-    if (profile === 'document' || options.metricNotation === 'millimeters') {
+    // Fabrics pins centimetres: document and editor strings then read in cm (`280`, `280,5`).
+    const notation = options.metricNotation ?? getMeasurementDisplayDefaults().metricNotation
+    if (notation === 'centimeters') {
+      return formatNumber(Math.round(meters * 1000) / 10, { max: 1 })
+    }
+    if (profile === 'document' || notation === 'millimeters') {
       return `${Math.round(meters * 1000)}`
     }
 

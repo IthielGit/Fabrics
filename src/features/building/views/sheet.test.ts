@@ -49,13 +49,13 @@ describe('drawingFromView', () => {
     expect(drawing?.height ?? 0).toBeGreaterThan(5000)
   })
 
-  it('met une cote de niveau (nom et altitude en mm) par plancher', () => {
+  it('met une cote de niveau (nom et altitude en cm) par plancher', () => {
     const drawing = drawingFromView(buildElevation(model, doc.levels, 'N', 0), 100)
     const texts = drawing?.texts.map((t) => t.text) ?? []
     expect(texts).toContain('Rez-de-chaussée')
-    expect(texts).toContain('± 0 mm')
+    expect(texts).toContain('± 0 cm')
     expect(texts).toContain('Étage 1')
-    expect(texts).toContain('+ 2500 mm')
+    expect(texts).toContain('+ 250 cm')
   })
 })
 

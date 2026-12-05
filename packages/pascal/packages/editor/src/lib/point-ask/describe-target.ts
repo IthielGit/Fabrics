@@ -18,6 +18,7 @@ import {
   type WindowNode,
   type ZoneNode,
 } from '@pascal-app/core'
+import { fineMetricUnit } from '@pascal-app/core'
 import type { PointKind, PointTarget } from './types'
 
 // Point and ask names what the finger is on (the owner, 8 October): the label chip and the
@@ -64,14 +65,17 @@ const sentence = (type: string) => {
 
 const metres = (value: number, unit: PointUnit) => {
   if (unit.unit === 'imperial') return formatLinearMeasurement(value, 'imperial')
-  return unit.metricNotation === 'millimeters' ? `${Math.round(value * 1000)}` : value.toFixed(2)
+  const fine = fineMetricUnit(unit.metricNotation ?? 'meters')
+  if (!fine) return value.toFixed(2)
+  const step = 10 ** fine.fractionDigits
+  return `${Math.round(value * fine.factor * step) / step}`
 }
 
 /** "4.80 × 2.70 m", "3'11" × 4'7"", "1200 × 1400 mm". */
 function dimensions(values: number[], unit: PointUnit): string {
   const parts = values.map((value) => metres(value, unit)).join(' × ')
   if (unit.unit === 'imperial') return parts
-  return `${parts} ${unit.metricNotation === 'millimeters' ? 'mm' : 'm'}`
+  return `${parts} ${fineMetricUnit(unit.metricNotation ?? 'meters')?.label ?? 'm'}`
 }
 
 /** "2.10 m wide". */

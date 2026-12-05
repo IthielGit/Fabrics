@@ -169,14 +169,14 @@ export default function OpeningFields({ element }: { element: OpeningElement }) 
 
       <NumberField
         label={fr.properties.width}
-        suffix={fr.properties.unitMm}
+        length
         value={element.width}
         step={50}
         onCommit={(width) => resize({ width })}
       />
       <NumberField
         label={fr.properties.height}
-        suffix={fr.properties.unitMm}
+        length
         value={element.height}
         step={50}
         onCommit={(height) => resize({ height })}
@@ -184,7 +184,7 @@ export default function OpeningFields({ element }: { element: OpeningElement }) 
       {element.kind !== 'door' && (
         <NumberField
           label={fr.properties.sillHeight}
-          suffix={fr.properties.unitMm}
+          length
           value={element.sillHeight}
           step={50}
           onCommit={(sillHeight) => resize({ sillHeight })}

@@ -1,5 +1,6 @@
 import type { CanvasElement, OpeningElement, WallElement } from '../../types/document'
 import { elementBounds } from '../export/bounds'
+import { cmToMm } from '../units/format'
 import type { Box } from './box'
 import { clampOpeningOffset, openingGeometry, openingInterval, wallSegment, type Interval } from './openings'
 import { translateElement } from './transform'
@@ -64,16 +65,17 @@ function edges(element: CanvasElement): [Point, Point][] {
 }
 
 /**
- * Déplacement donné au clavier (en mm entiers, sans unité = mm) : la distance tapée s'applique
+ * Déplacement donné au clavier (en cm, virgule permise) : la distance tapée s'applique
  * dans la direction dominante du déplacement à la souris (`wanted`), vers le côté où pointe la
- * souris ; un « - » devant inverse le sens. `null` si le texte n'est pas un nombre entier.
+ * souris ; un « - » devant inverse le sens. `null` si le texte n'est pas un nombre.
  */
 export function typedStretchDelta(typed: string, wanted: Point): Point | null {
-  if (!/^-?\d+$/.test(typed.trim())) return null
-  const value = Number(typed.trim())
+  const text = typed.trim()
+  if (!/^-?(\d+(?:[.,]\d*)?|[.,]\d+)$/.test(text)) return null
+  const value = cmToMm(Number(text.replace(',', '.')))
   const horizontal = Math.abs(wanted.x) >= Math.abs(wanted.y)
   const along = horizontal ? wanted.x : wanted.y
-  const sign = typed.trim().startsWith('-') ? -1 : along < 0 ? -1 : 1
+  const sign = text.startsWith('-') ? -1 : along < 0 ? -1 : 1
   const distance = Math.abs(value) * sign
   return horizontal ? { x: distance, y: 0 } : { x: 0, y: distance }
 }

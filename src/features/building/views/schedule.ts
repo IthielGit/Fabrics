@@ -1,6 +1,6 @@
 import type { BuildingMeasurements } from '../../measurements/measurements'
 import type { OpeningStyle } from '../../../types/document'
-import { formatArea, formatDecimal } from '../../units/format'
+import { formatArea, formatCmValue } from '../../units/format'
 import type { DrawLine, DrawText, Drawing } from './drawing'
 
 /**
@@ -43,8 +43,8 @@ export function openingSchedule(building: BuildingMeasurements, labels: Schedule
     .sort((a, b) => order[a.kind] - order[b.kind] || b.width - a.width || b.height - a.height || a.sill - b.sill)
     .map((g) => [
       `${labels.kinds[g.kind]} · ${labels.styles[g.style]}`,
-      `${formatDecimal(g.width, 0)} x ${formatDecimal(g.height, 0)}`,
-      formatDecimal(g.sill, 0),
+      `${formatCmValue(g.width)} x ${formatCmValue(g.height)}`,
+      formatCmValue(g.sill),
       String(g.refs.length),
       g.refs.sort().join(', '),
       g.levels.join(', '),
@@ -58,7 +58,7 @@ export function roomSchedule(building: BuildingMeasurements, labels: ScheduleLab
       r.name,
       entry.level.name,
       formatArea(r.area),
-      r.ceilingHeight === null ? '' : formatDecimal(r.ceilingHeight, 0),
+      r.ceilingHeight === null ? '' : formatCmValue(r.ceilingHeight),
       r.falseCeiling ? labels.yes : labels.no,
     ]),
   )

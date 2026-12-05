@@ -1,3 +1,4 @@
+import { formatCmValue } from '../units/format'
 import type { BuildingMeasurements } from './measurements'
 import { buildCeilingTable, nm2, nmm, ncount, type CeilingLabels, type MetresCell, type MetresTable } from './tables'
 
@@ -49,10 +50,10 @@ export function clientMetaLabels<T extends { title: string; noteValue: string }>
   return { ...meta, title: labels.pdfTitle, noteValue: labels.pdfNote }
 }
 
-/** Dimensions d'une pièce rectangulaire aux côtés horizontaux et verticaux : `4000 × 3000`. */
+/** Dimensions (cm) d'une pièce rectangulaire aux côtés horizontaux et verticaux : `400 × 300`. */
 export function roomDimensionsText(dimensions: readonly [number, number] | null): string {
   if (!dimensions) return ''
-  return `${Math.round(dimensions[0])} × ${Math.round(dimensions[1])}`
+  return `${formatCmValue(dimensions[0])} × ${formatCmValue(dimensions[1])}`
 }
 
 /** En dessous de cet écart (mm², soit 0,005 m²), la surface habitable s'affiche comme la surface au sol. */

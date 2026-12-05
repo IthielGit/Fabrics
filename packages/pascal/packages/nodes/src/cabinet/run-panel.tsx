@@ -10,6 +10,7 @@ import type {
 import {
   cascadeDirty,
   createSceneApi,
+  formatLinearMeasurement,
   type PascalI18n,
   resolveLevelId,
   runAsSingleSceneHistoryStep,
@@ -781,8 +782,8 @@ export function CabinetRunPanel({
                   .map(({ side, width }) =>
                     i18n._({
                       id: 'node.cabinet.runPanel.fillerPlanSide',
-                      message: '{side, select, left {Left: {width} mm} other {Right: {width} mm}}',
-                      values: { side, width: String(Math.round(width * 1000)) },
+                      message: '{side, select, left {Left: {width}} other {Right: {width}}}',
+                      values: { side, width: formatLinearMeasurement(width, 'metric') },
                     }),
                   )
                   .join(' · ')

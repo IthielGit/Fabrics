@@ -291,15 +291,19 @@ du papier (voir « Export »).
 - La barre d'état en bas de l'éditeur affiche les deux valeurs séparément, par exemple
   `Zoom 100 % · Impression 1:50`. On n'affiche jamais une échelle « écran » : elle dépend de
   la taille et de la résolution du moniteur et serait fausse.
-- Affichage : convention **Métrique architectural** (comme Revit). Longueurs en `mm` entiers,
-  sans décimale (`3500 mm`, jamais `3,50 m` ni `20 cm`) ; surfaces en `m²` avec 2 décimales
-  (`12,40 m²`) ; volumes en `m³` ; séparateur décimal virgule. Cela vaut pour l'interface, les
-  champs de saisie, les cotes, les exports (PDF, CSV) et la grille. Fonctions dans
-  `src/features/units/`.
-- Saisie : un nombre sans unité est en mm. `m` et `cm` restent acceptés si l'utilisateur les écrit.
+- Affichage (choix de l'utilisateur du 2026-12-05 ; avant : mm entiers « Métrique architectural ») :
+  longueurs en **centimètres**, arrondies au mm, avec une décimale seulement au besoin (`280 cm`,
+  `280,5 cm`, jamais `2800 mm` ni `2,80 m`) ; surfaces en `m²` avec 2 décimales (`12,40 m²`) ;
+  volumes en `m³` ; séparateur décimal virgule. Cela vaut pour l'interface, les champs de saisie,
+  les cotes, les exports (PDF, CSV, XLSX, textes DXF) et la grille. Fonctions dans
+  `src/features/units/` (`formatLength`, `formatCmValue`, `parseLength`, `parseLengthInput`) ;
+  l'éditeur Pascal est réglé en `centimeters` par `src/pascal/lengthUnits.ts`.
+- Saisie : un nombre sans unité est en cm. `mm` et `m` restent acceptés si l'utilisateur les écrit.
+- Stockage inchangé : mm dans les documents Fabrics, mètres dans la scène Pascal. La géométrie DXF
+  exportée reste en mm (unité déclarée du fichier) ; seuls ses textes de cotes sont en cm.
 - **Exception DQE (D23-17, 2026-11-26)** : dans le DQE (panneau, XLSX, PDF), la quantité d'un poste
   s'écrit dans l'unité de son prix (`ml`, `m²`, `m³`, `U`, `FFT`…), avec 2 décimales pour `ml`, `m²`
-  et `m³`. Les métrés dont elle est tirée restent affichés en mm.
+  et `m³`. Les métrés dont elle est tirée restent affichés en cm.
 
 ### Calibrage d'une image de plan
 1. L'utilisateur importe une image (élément `image`).

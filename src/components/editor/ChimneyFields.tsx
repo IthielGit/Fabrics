@@ -19,21 +19,21 @@ export default function ChimneyFields({ element }: { element: ChimneyElement }) 
       />
       <NumberField
         label={fr.chimney.width}
-        suffix={fr.properties.unitMm}
+        length
         value={element.width}
         step={50}
         onCommit={(mm) => patch((el) => ({ ...el, width: Math.max(100, Math.round(mm)) }))}
       />
       <NumberField
         label={fr.chimney.depth}
-        suffix={fr.properties.unitMm}
+        length
         value={element.depth}
         step={50}
         onCommit={(mm) => patch((el) => ({ ...el, depth: Math.max(100, Math.round(mm)) }))}
       />
       <NumberField
         label={fr.chimney.heightAboveTop}
-        suffix={fr.properties.unitMm}
+        length
         value={element.heightAboveTop}
         step={100}
         onCommit={(mm) => patch((el) => ({ ...el, heightAboveTop: Math.max(0, Math.round(mm)) }))}

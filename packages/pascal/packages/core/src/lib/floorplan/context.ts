@@ -1,13 +1,17 @@
 import type { FloorplanGeometry, FloorplanPalette, GeometryContext } from '../../registry/types'
 import type { AnyNode, AnyNodeId } from '../../schema'
-import { getMeasurementDisplayDefaults } from '../../utils/measurement-format'
+import {
+  getMeasurementDisplayDefaults,
+  isMetricNotation,
+  normalizeMetricNotation,
+} from '../../utils/measurement-format'
 
 /** The `def.floorplan` contract every plan host shares: context extensions and geometry metadata. */
 export const FLOORPLAN_GEOMETRY_METADATA_KEY = 'pascal:editor/floorplan'
 export const FLOORPLAN_CONTEXT_EXTENSION_KEY = 'pascal:editor/floorplan'
 
 export type FloorplanRenderPurpose = 'edit' | 'document'
-export type FloorplanMetricNotation = 'meters' | 'millimeters'
+export type FloorplanMetricNotation = 'meters' | 'centimeters' | 'millimeters'
 /**
  * Display → Measure walls: which finished faces wall dimensions measure to —
  * the interior faces (ID, the room sizes), the exterior faces (OD, the
@@ -161,7 +165,7 @@ export function createFloorplanContextExtensions(
       purpose: values.purpose === 'document' ? 'document' : 'edit',
       drafting: values.drafting === true,
       roomLabelOverlay: values.roomLabelOverlay === true,
-      metricNotation: values.metricNotation === 'millimeters' ? 'millimeters' : 'meters',
+      metricNotation: normalizeMetricNotation(values.metricNotation),
       wallDimensionFaces: normalizeFloorplanWallDimensionFaces(values.wallDimensionFaces),
       dimensionDetail: normalizeFloorplanDimensionDetail(values.dimensionDetail),
     } satisfies FloorplanContextExtension,
@@ -177,7 +181,7 @@ export function readFloorplanContext(ctx: GeometryContext): FloorplanContextExte
       purpose: extension.purpose === 'document' ? 'document' : 'edit',
       drafting: extension.drafting === true,
       roomLabelOverlay: extension.roomLabelOverlay === true,
-      metricNotation: extension.metricNotation === 'millimeters' ? 'millimeters' : 'meters',
+      metricNotation: normalizeMetricNotation(extension.metricNotation),
       wallDimensionFaces: normalizeFloorplanWallDimensionFaces(extension.wallDimensionFaces),
       dimensionDetail: normalizeFloorplanDimensionDetail(extension.dimensionDetail),
     }
@@ -199,16 +203,14 @@ export function readFloorplanMetricNotationOverride(
   const value = ctx.extensions?.[FLOORPLAN_CONTEXT_EXTENSION_KEY]
   if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined
   const metricNotation = (value as { metricNotation?: unknown }).metricNotation
-  return metricNotation === 'meters' || metricNotation === 'millimeters'
-    ? metricNotation
-    : undefined
+  return isMetricNotation(metricNotation) ? metricNotation : undefined
 }
 
 export type FloorplanViewState = {
   automaticDimensions?: boolean
   selected: boolean
   unit: 'metric' | 'imperial'
-  metricNotation?: 'meters' | 'millimeters'
+  metricNotation?: 'meters' | 'centimeters' | 'millimeters'
   purpose?: 'edit' | 'document'
   /** Sheet drafting conventions (see `FloorplanContextExtension.drafting`). */
   drafting?: boolean

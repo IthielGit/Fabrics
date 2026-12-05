@@ -249,14 +249,14 @@ describe('liste du mobilier (CSV)', () => {
     { category: 'Séjour et salon', name: 'Tapis rectangulaire', width: 2000, depth: 3000, count: 1, kind: 'zone' },
   ]
 
-  it('le CSV contient trois tableaux, en mm entiers, sans toucher aux métrés', () => {
+  it('le CSV contient trois tableaux, en cm, sans toucher aux métrés', () => {
     const csv = measurementsToCsv(building, fr.measurements.csv, rows)
     expect(csv).toContain('Mobilier et équipements')
-    expect(csv).toContain('Chambre;Lit 160 × 200;1600;2000;2')
+    expect(csv).toContain('Chambre;Lit 160 × 200;160;200;2')
     expect(csv).toContain('Symboles conventionnels (non à l’échelle)')
-    expect(csv).toContain('Électricité et éclairage;Prise simple;300;300;4')
+    expect(csv).toContain('Électricité et éclairage;Prise simple;30;30;4')
     expect(csv).toContain('Zones de référence')
-    expect(csv).toContain('Séjour et salon;Tapis rectangulaire;2000;3000;1')
+    expect(csv).toContain('Séjour et salon;Tapis rectangulaire;200;300;1')
   })
 
   it('le mobilier n’ajoute rien aux surfaces ni aux longueurs : les autres lignes sont identiques', () => {

@@ -12,9 +12,9 @@ describe('plan de démonstration', () => {
     expect(formatArea(byId.entree.areaMm2)).toBe('3,50 m²')
   })
 
-  it('calcule le périmètre en mm', () => {
-    expect(formatLength(byId.sejour.perimeterMm)).toBe('18800 mm')
-    expect(formatLength(byId.cuisine.perimeterMm)).toBe('13400 mm')
+  it('calcule le périmètre (affiché en cm)', () => {
+    expect(formatLength(byId.sejour.perimeterMm)).toBe('1880 cm')
+    expect(formatLength(byId.cuisine.perimeterMm)).toBe('1340 cm')
   })
 
   it('additionne la surface totale', () => {

@@ -97,7 +97,7 @@ export default function StretchDraftLayer({ state, preview, scale }: StretchDraf
               preview.blockedByDiagonal
                 ? fr.stretch.blockedDiagonal
                 : preview.typed !== ''
-                  ? `${preview.typed} mm ↵`
+                  ? fr.hints.typedLength(preview.typed)
                   : `${formatLength(preview.delta.x)} · ${formatLength(preview.delta.y)}`
             }
             fontSize={13 / scale}

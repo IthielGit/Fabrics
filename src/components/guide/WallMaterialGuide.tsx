@@ -12,11 +12,11 @@ type WallWarning = Extract<MetresWarning, { kind: 'wallNoMaterial' }>
 
 /** Compositions de Pascal (noms français de sa liste « Préréglage ») et le mur qu'elles décrivent. */
 const PRESETS = [
-  { wall: 'guide.wall.s4.cmuExterior', label: 'Mur extérieur en parpaing 194 mm — enduit' },
-  { wall: 'guide.wall.s4.cmuInterior', label: 'Mur en parpaing 194 mm — doublage plaque de plâtre' },
-  { wall: 'guide.wall.s4.brick', label: 'Mur extérieur ossature bois 140 mm — parement brique' },
-  { wall: 'guide.wall.s4.drywall', label: 'Cloison ossature bois 89 mm — plaque de plâtre deux faces' },
-  { wall: 'guide.wall.s4.timber', label: 'Mur extérieur ossature bois 140 mm — bardage à clin' },
+  { wall: 'guide.wall.s4.cmuExterior', label: 'Mur extérieur en parpaing 19,4 cm — enduit' },
+  { wall: 'guide.wall.s4.cmuInterior', label: 'Mur en parpaing 19,4 cm — doublage plaque de plâtre' },
+  { wall: 'guide.wall.s4.brick', label: 'Mur extérieur ossature bois 14 cm — parement brique' },
+  { wall: 'guide.wall.s4.drywall', label: 'Cloison ossature bois 8,9 cm — plaque de plâtre deux faces' },
+  { wall: 'guide.wall.s4.timber', label: 'Mur extérieur ossature bois 14 cm — bardage à clin' },
 ] as const
 
 /** Vrai quand le mur a un matériau ou une composition (même test que le contrôle `wallNoMaterial`). */

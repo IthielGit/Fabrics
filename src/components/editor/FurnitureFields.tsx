@@ -41,7 +41,7 @@ export default function FurnitureFields({ element }: { element: FurnitureElement
       {editable && (
         <NumberField
           label={fr.properties.furnitureWidth}
-          suffix={fr.properties.unitMm}
+          length
           value={element.width}
           step={10}
           onCommit={(mm) => resizeTo(mm, element.depth)}
@@ -50,7 +50,7 @@ export default function FurnitureFields({ element }: { element: FurnitureElement
       {editable && showDepth && (
         <NumberField
           label={fr.properties.furnitureDepth}
-          suffix={fr.properties.unitMm}
+          length
           value={element.depth}
           step={10}
           onCommit={(mm) => resizeTo(element.width, mm)}

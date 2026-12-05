@@ -80,15 +80,15 @@ export default function PropertiesPanel() {
   const selectedWalls = selected.filter((el): el is WallElement => el.type === 'wall')
 
   const labels: Record<NumericProp, { label: string; suffix: string }> = {
-    x: { label: fr.properties.x, suffix: unit === 'mm' ? fr.properties.unitMm : fr.properties.unitPx },
-    y: { label: fr.properties.y, suffix: unit === 'mm' ? fr.properties.unitMm : fr.properties.unitPx },
-    width: { label: fr.properties.width, suffix: unit === 'mm' ? fr.properties.unitMm : fr.properties.unitPx },
-    height: { label: fr.properties.height, suffix: unit === 'mm' ? fr.properties.unitMm : fr.properties.unitPx },
+    x: { label: fr.properties.x, suffix: fr.properties.unitPx },
+    y: { label: fr.properties.y, suffix: fr.properties.unitPx },
+    width: { label: fr.properties.width, suffix: fr.properties.unitPx },
+    height: { label: fr.properties.height, suffix: fr.properties.unitPx },
     rotation: { label: fr.properties.rotation, suffix: fr.properties.unitDegrees },
     opacity: { label: fr.properties.opacity, suffix: fr.properties.unitPercent },
-    strokeWidth: { label: fr.properties.strokeWidth, suffix: unit === 'mm' ? fr.properties.unitMm : fr.properties.unitPx },
-    cornerRadius: { label: fr.properties.cornerRadius, suffix: unit === 'mm' ? fr.properties.unitMm : fr.properties.unitPx },
-    fontSize: { label: fr.properties.fontSize, suffix: unit === 'mm' ? fr.properties.unitMm : fr.properties.unitPx },
+    strokeWidth: { label: fr.properties.strokeWidth, suffix: fr.properties.unitPx },
+    cornerRadius: { label: fr.properties.cornerRadius, suffix: fr.properties.unitPx },
+    fontSize: { label: fr.properties.fontSize, suffix: fr.properties.unitPx },
   }
 
   const colorLabels: Record<ColorProp, string> = {
@@ -189,6 +189,7 @@ export default function PropertiesPanel() {
             key={prop}
             label={labels[prop].label}
             suffix={labels[prop].suffix}
+            length={unit === 'mm' && prop !== 'rotation' && prop !== 'opacity'}
             step={prop === 'opacity' ? 5 : 1}
             value={getNumericProp(element, prop)}
             onCommit={setNumber(prop)}

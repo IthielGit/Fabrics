@@ -117,7 +117,7 @@ export function pascalLevelSymbols(nodes: Readonly<Record<string, SceneNodeData>
       annotationVisibility: NO_ANNOTATIONS,
       accept,
       unit: 'metric',
-      metricNotation: 'millimeters',
+      metricNotation: 'centimeters',
     })
   const entries = collect(levelId, (node) => PASCAL_DRAWN_TYPES.has(node.type))
   const arriving = arrivingStairIds(nodes, levelId)
@@ -153,7 +153,7 @@ export function pascalRoofStairSymbols(nodes: Readonly<Record<string, SceneNodeD
     annotationVisibility: NO_ANNOTATIONS,
     accept: (node) => ids.has(node.id),
     unit: 'metric',
-    metricNotation: 'millimeters',
+    metricNotation: 'centimeters',
   })
   if (entries.length === 0) return null
   return mergeSymbols(entries.map((e) => tagOverlay(floorplanToDrawing(e.model, { cut: false }), 'stairs')))

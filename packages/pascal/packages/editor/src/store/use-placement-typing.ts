@@ -1,4 +1,4 @@
-import type { MessageDescriptor } from '@pascal-app/core'
+import { fineMetricUnit, type MessageDescriptor } from '@pascal-app/core'
 import { create } from 'zustand'
 
 /**
@@ -177,10 +177,10 @@ export function routePlacementTypingKey(
 /** Parse options for a typed length: a bare number is read in the display unit. */
 export function placementTypingLengthOptions(
   unit: 'metric' | 'imperial',
-  metricNotation: 'meters' | 'millimeters',
+  metricNotation: 'meters' | 'centimeters' | 'millimeters',
 ) {
   return {
-    bareUnit: unit === 'imperial' ? 'in' : metricNotation === 'millimeters' ? 'mm' : 'm',
+    bareUnit: unit === 'imperial' ? 'in' : (fineMetricUnit(metricNotation)?.label ?? 'm'),
     system: unit === 'imperial' ? ('imperial' as const) : ('metric' as const),
   }
 }

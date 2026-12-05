@@ -1,4 +1,4 @@
-import { formatDecimal, mm2ToM2, mm3ToM3 } from '../units/format'
+import { formatCmValue, formatDecimal, mm2ToM2, mm3ToM3 } from '../units/format'
 import type { CsvLabels, FurnitureCsvRow } from './csv'
 import type { BuildingMeasurements, Measurements, RoomMeasure } from './measurements'
 
@@ -40,12 +40,16 @@ export interface MetresTable {
   note?: string
 }
 
-/** Longueurs en mm entiers (Métrique architectural), surfaces en m², volumes en m³. */
-export const mm = (value: number) => formatDecimal(value, 0)
+/** Longueurs en cm (une décimale au besoin, calcul en mm), surfaces en m², volumes en m³. */
+export const mm = (value: number) => formatCmValue(value)
 export const m2 = (value: number) => formatDecimal(mm2ToM2(value))
 export const m3 = (value: number) => formatDecimal(mm3ToM3(value))
 
-export const nmm = (value: number): MetresNumber => ({ text: mm(value), value, unit: 'mm' })
+/**
+ * Longueur : `value` est en cm, arrondie au mm comme le texte (Excel l'affiche sans `,0` inutile) ;
+ * l'unité `mm` désigne « une longueur ».
+ */
+export const nmm = (value: number): MetresNumber => ({ text: mm(value), value: Math.round(value) / 10, unit: 'mm' })
 /** Surface : `value` est en m² (le calcul est en mm²), exact, avant arrondi. */
 export const nm2 = (value: number): MetresNumber => ({ text: m2(value), value: mm2ToM2(value), unit: 'm2' })
 /** Volume : `value` est en m³ (le calcul est en mm³). */

@@ -74,7 +74,7 @@ export default function PlanElementFields({ element }: { element: PlanElement })
         <>
           <NumberField
             label={fr.properties.wallThickness}
-            suffix={fr.properties.unitMm}
+            length
             value={element.thickness}
             step={10}
             onCommit={(mm) =>
@@ -83,7 +83,7 @@ export default function PlanElementFields({ element }: { element: PlanElement })
           />
           <NumberField
             label={fr.properties.wallHeight}
-            suffix={fr.properties.unitMm}
+            length
             value={element.height}
             step={50}
             onCommit={(mm) =>
@@ -135,7 +135,7 @@ export default function PlanElementFields({ element }: { element: PlanElement })
         <>
           <NumberField
             label={fr.properties.dimensionOffset}
-            suffix={fr.properties.unitMm}
+            length
             value={element.offset}
             step={50}
             onCommit={(mm) =>

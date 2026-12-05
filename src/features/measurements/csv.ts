@@ -1,6 +1,6 @@
 import type { OpeningStyle } from '../../types/document'
 import { sanitizeFileName } from '../export/fileName'
-import { formatDecimal, mm2ToM2, mm3ToM3 } from '../units/format'
+import { formatCmValue, formatDecimal, mm2ToM2, mm3ToM3 } from '../units/format'
 import type { BuildingMeasurements, RoofMeasure, StairMeasure } from './measurements'
 import { buildMetresTables, cellText, mm, wallRefs, type CeilingLabels, type MetresTable } from './tables'
 
@@ -304,7 +304,16 @@ export function measurementsToFlatCsv(
     for (const [quantity, value, entryUnit, decimals] of entries) {
       if (value === null) continue
       lines.push(
-        row(text(level), text(category), text(element), text(ref), text(quantity), num(value, decimals), text(entryUnit)),
+        row(
+          text(level),
+          text(category),
+          text(element),
+          text(ref),
+          text(quantity),
+          // Longueurs calculées en mm, écrites en cm (une décimale au besoin).
+          entryUnit === unit.mm ? formatCmValue(value) : num(value, decimals),
+          text(entryUnit),
+        ),
       )
     }
   }

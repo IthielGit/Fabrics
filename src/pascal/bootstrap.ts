@@ -18,10 +18,10 @@ import { treesHostPanel, treesPlugin } from '@pascal-app/plugin-trees'
 import { configureViewer, registerViewerPresentation } from '@pascal-app/viewer'
 import { pascalTexts } from '../i18n/pascalTexts'
 import { registerFabricsIfcExport } from './ifcExportHost'
-import { pinMillimetres } from './millimetreUnits'
+import { pinCentimetres } from './lengthUnits'
 
-// Longueurs en mm, surfaces en m² (règle « Métrique architectural », M19 B1).
-pinMillimetres()
+// Longueurs en cm, surfaces en m² (choix de l'utilisateur du 2026-12-05 ; avant : mm, M19 B1).
+pinCentimetres()
 
 // Fichiers du moteur (sons, icônes) servis par Fabrics (`vite.config.ts`). Les objets du catalogue
 // viennent du CDN de Pascal (adresse par défaut du moteur).

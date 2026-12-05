@@ -76,14 +76,14 @@ export default function MultiSelectionFields({ elements }: { elements: CanvasEle
         <>
           <NumberField
             label={fr.properties.wallThickness}
-            suffix={fr.properties.unitMm}
+            length
             step={10}
             value={numberOrEmpty(sharedValue(elements.map((wall) => wall.thickness)))}
             onCommit={(mm) => apply((el) => withWallThickness(el, mm))}
           />
           <NumberField
             label={fr.properties.wallHeight}
-            suffix={fr.properties.unitMm}
+            length
             step={50}
             value={numberOrEmpty(sharedValue(elements.map((wall) => wall.height)))}
             onCommit={(mm) => apply((el) => withWallHeight(el, mm))}
@@ -102,7 +102,7 @@ export default function MultiSelectionFields({ elements }: { elements: CanvasEle
         <>
           <NumberField
             label={fr.properties.dimensionOffset}
-            suffix={fr.properties.unitMm}
+            length
             step={50}
             value={numberOrEmpty(sharedValue(elements.map((dimension) => dimension.offset)))}
             onCommit={(mm) => apply((el) => withDimensionOffset(el, mm))}

@@ -122,15 +122,17 @@ L'utilisateur part de zéro sur VS Code. Il ne lit pas forcément le code.
   D'ici là, un texte d'un écran Fabrics pas encore reconstruit reste dans `fr.ts`.
 - Logique métier (géométrie, métrés, unités) dans `src/features/*/` en **fonctions pures**,
   testées avec Vitest. Aucun calcul de métré dans un composant React.
-- **Unités : toujours « Métrique architectural » (comme Revit).** Longueurs en `mm` entiers
-  (`3500 mm`, jamais `3,50 m` ni `20 cm`), surfaces en `m²`, volumes en `m³`. S'applique à tout
-  affichage, champ de saisie, export et texte d'interface, présents et futurs. Un nombre saisi
-  sans unité est en mm. Détail dans `docs/02-ARCHITECTURE.md` (« Unités et échelle »). La scène
-  Pascal stocke en **mètres** (D79) : la conversion se fait à l'affichage et à la saisie, l'utilisateur
-  ne voit jamais de mètres.
+- **Unités : longueurs en centimètres partout (choix de l'utilisateur du 2026-12-05, remplace les
+  mm entiers « comme Revit »).** `280 cm`, avec une décimale seulement au besoin (`280,5 cm`,
+  `1,5 cm`), jamais `2800 mm` ni `2,80 m` ; surfaces en `m²`, volumes en `m³`. S'applique à tout
+  affichage, champ de saisie, cote, export et texte d'interface, présents et futurs. Un nombre saisi
+  sans unité est en cm (`mm` et `m` restent acceptés s'ils sont écrits). Détail dans
+  `docs/02-ARCHITECTURE.md` (« Unités et échelle »). Le **stockage ne change pas** : mm côté Fabrics,
+  **mètres** dans la scène Pascal (D79) ; la conversion se fait à l'affichage et à la saisie,
+  l'utilisateur ne voit jamais de mètres ni de mm.
   **Seule exception (D23-17, choix de l'utilisateur le 2026-11-26)** : dans le DQE et ses exports,
   la quantité d'un poste s'écrit dans l'unité de ce poste (`12,50 ml × 8 500,0 Ar/ml`), comme dans les
-  devis du BTP. Plans, métrés, cotes et nomenclatures restent en mm.
+  devis du BTP. Plans, métrés, cotes et nomenclatures restent en cm.
 - Code de `packages/pascal/` : on y suit les conventions de Pascal (Biome, Lingui, règles E-001…) ;
   chaque modification de Fabrics y est notée dans `packages/pascal/FABRICS_CHANGES.md`.
 - Identifiants : `crypto.randomUUID()`.

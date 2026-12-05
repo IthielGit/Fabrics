@@ -9960,7 +9960,7 @@ msgstr "Modular Cabinet"
 
 #: packages/nodes/src/cabinet/panel.tsx
 msgid "node.cabinet.panel.aboveCeiling"
-msgstr "Finished height extends {overflow} mm above the ceiling."
+msgstr "Finished height extends {overflow} above the ceiling."
 
 #: packages/nodes/src/cabinet/panel.tsx
 msgid "node.cabinet.panel.addChimney"
@@ -10404,7 +10404,7 @@ msgstr "Equalize widths"
 
 #: packages/nodes/src/cabinet/run-panel.tsx
 msgid "node.cabinet.runPanel.fillerPlanSide"
-msgstr "{side, select, left {Left: {width} mm} other {Right: {width} mm}}"
+msgstr "{side, select, left {Left: {width}} other {Right: {width}}}"
 
 #: packages/nodes/src/cabinet/run-panel.tsx
 msgid "node.cabinet.runPanel.finishAlign"

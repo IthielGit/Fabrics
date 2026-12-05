@@ -41,7 +41,7 @@ describe('cotes Client', () => {
     const { dimensions, labels } = run([box, chambre])
     expect(labels).toEqual([
       {
-        id: 'room-r1', x: 2100, y: 1600, lines: ['Chambre', '4000 × 3000', '12,00 m²'],
+        id: 'room-r1', x: 2100, y: 1600, lines: ['Chambre', '400 × 300', '12,00 m²'],
         bounds: { minX: 100, minY: 100, maxX: 4100, maxY: 3100 },
       },
     ])

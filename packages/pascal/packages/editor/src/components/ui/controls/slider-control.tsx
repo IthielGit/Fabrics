@@ -74,16 +74,16 @@ export function SliderControl({
   const i18n = usePascalI18n()
   const locale = useLocale()
   // Values and bounds stay in meters; gestures and input use the displayed unit.
-  const { isImperial, displayUnit, parseUnit, precision, step, toDisplay, toStored } =
+  const { isImperial, displayUnit, parseUnit, precision, minPrecision, step, toDisplay, toStored } =
     useLinearDisplay(unit, storedPrecision, storedStep)
   const formatDisplay = useCallback(
     (displayValue: number) =>
       formatNumber(displayValue, {
         locale,
-        min: precision,
+        min: minPrecision,
         max: precision,
       }),
-    [locale, precision],
+    [locale, precision, minPrecision],
   )
 
   const [isEditing, setIsEditing] = useState(false)

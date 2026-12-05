@@ -367,7 +367,7 @@ export const fabricsFr = {
   // M23 · Règles élément → postes (23.3).
   'pricing.tab.rules': ['Règles'],
   'pricing.rules.intro': [
-    'Une règle envoie une quantité du métré vers un poste : par exemple la « surface nette » des murs en brique de 200 mm et plus vers le poste de maçonnerie. Tous les projets de l’espace les appliquent ; un élément peut alimenter plusieurs postes, jamais deux fois le même.',
+    'Une règle envoie une quantité du métré vers un poste : par exemple la « surface nette » des murs en brique de 20 cm et plus vers le poste de maçonnerie. Tous les projets de l’espace les appliquent ; un élément peut alimenter plusieurs postes, jamais deux fois le même.',
   ],
   'pricing.rules.add': ['Ajouter une règle'],
   'pricing.rules.empty': ['Aucune règle pour le moment.'],
@@ -390,8 +390,8 @@ export const fabricsFr = {
   'pricing.rules.field.quantity': ['Quantité du métré'],
   'pricing.rules.field.wallMaterial': ['Matériau du mur'],
   'pricing.rules.field.layerMaterial': ['Matériau de la couche'],
-  'pricing.rules.field.minThickness': ['Épaisseur au moins (mm)'],
-  'pricing.rules.field.maxThickness': ['Épaisseur au plus (mm)'],
+  'pricing.rules.field.minThickness': ['Épaisseur au moins (cm)'],
+  'pricing.rules.field.maxThickness': ['Épaisseur au plus (cm)'],
   'pricing.rules.field.openingKind': ['Type d’ouverture'],
   'pricing.rules.field.any': ['Indifférent'],
   'pricing.rules.field.work': ['Poste'],
@@ -400,7 +400,7 @@ export const fabricsFr = {
   'pricing.rules.field.enabled': ['Règle active'],
   'pricing.rules.error.name': ['Donnez un nom à la règle.'],
   'pricing.rules.error.work': ['Choisissez un poste.'],
-  'pricing.rules.error.thickness': ['Épaisseur invalide (nombre entier de mm, la plus petite d’abord).'],
+  'pricing.rules.error.thickness': ['Épaisseur invalide (en cm, une décimale au plus, la plus petite d’abord).'],
   'pricing.rules.error.waste': ['Perte invalide (ex. 5 ou 2,5).'],
   'pricing.rules.opening.door': ['Porte'],
   'pricing.rules.opening.window': ['Fenêtre'],
@@ -409,7 +409,7 @@ export const fabricsFr = {
   'pricing.rules.unit.volume': ['m³'],
   'pricing.rules.unit.length': ['ml ou m'],
   'pricing.rules.unit.count': ['U, FFT, Lot, Ferme ou Paire'],
-  'pricing.rules.thickness': ['épaisseur ', ['range'], ' mm'],
+  'pricing.rules.thickness': ['épaisseur ', ['range'], ' cm'],
 
   // M23 · Panneau DQE (23.6).
   'pascalEditor.tabDqe': ['DQE'],
@@ -429,7 +429,7 @@ export const fabricsFr = {
   ],
   'dqe.start.work.title': ['Vos postes de travaux'],
   'dqe.start.work.text': [
-    'Un poste est une ligne du devis, avec son unité : par exemple « Maçonnerie en parpaing de 200 mm », au m². Son prix vient des prix de base qui le composent.',
+    'Un poste est une ligne du devis, avec son unité : par exemple « Maçonnerie en parpaing de 20 cm », au m². Son prix vient des prix de base qui le composent.',
   ],
   'dqe.start.rules.title': ['Vos règles'],
   'dqe.start.rules.text': [
@@ -455,23 +455,23 @@ export const fabricsFr = {
   'guide.pricing.title': ['Comment le plan devient un devis'],
   'guide.pricing.s1.title': ['1. Le plan donne les quantités'],
   'guide.pricing.s1.text': [
-    'Vous dessinez des murs : Fabrics mesure chacun. Par exemple, vos murs extérieurs en parpaing de 200 mm font 85,40 m² de surface nette (portes et fenêtres déduites). Ces quantités sont dans l’onglet « Métrés ».',
+    'Vous dessinez des murs : Fabrics mesure chacun. Par exemple, vos murs extérieurs en parpaing de 20 cm font 85,40 m² de surface nette (portes et fenêtres déduites). Ces quantités sont dans l’onglet « Métrés ».',
   ],
   'guide.pricing.s2.title': ['2. La bibliothèque donne les prix'],
   'guide.pricing.s2.text': [
-    'Dans la bibliothèque de prix, vous créez le poste « Maçonnerie en parpaing de 200 mm », au m². Son prix vient de vos prix de base : parpaings, mortier, main-d’œuvre.',
+    'Dans la bibliothèque de prix, vous créez le poste « Maçonnerie en parpaing de 20 cm », au m². Son prix vient de vos prix de base : parpaings, mortier, main-d’œuvre.',
   ],
   'guide.pricing.s3.title': ['3. La règle fait le lien'],
   'guide.pricing.s3.text': [
     'Dans l’onglet « Règles », bouton « Ajouter une règle », vous remplissez :',
   ],
   'guide.pricing.s3.quantity': ['Quantité du métré : « Surface nette (une face) »'],
-  'guide.pricing.s3.filter': ['Matériau de la couche : « Bloc béton » ; épaisseur au moins : 200 mm'],
-  'guide.pricing.s3.work': ['Poste : « Maçonnerie en parpaing de 200 mm »'],
+  'guide.pricing.s3.filter': ['Matériau de la couche : « Bloc béton » ; épaisseur au moins : 20 cm'],
+  'guide.pricing.s3.work': ['Poste : « Maçonnerie en parpaing de 20 cm »'],
   'guide.pricing.s3.waste': ['Perte ajoutée : 5 %'],
   'guide.pricing.s4.title': ['4. Le devis se remplit tout seul'],
   'guide.pricing.s4.text': [
-    'Le DQE affiche alors la ligne « Maçonnerie en parpaing de 200 mm : 89,67 m² » (85,40 m² + 5 % de perte), multipliée par le prix de votre poste. Si vous modifiez le plan, la ligne suit. La règle sert à tous les projets de l’espace : on la crée une seule fois.',
+    'Le DQE affiche alors la ligne « Maçonnerie en parpaing de 20 cm : 89,67 m² » (85,40 m² + 5 % de perte), multipliée par le prix de votre poste. Si vous modifiez le plan, la ligne suit. La règle sert à tous les projets de l’espace : on la crée une seule fois.',
   ],
   'guide.pricing.s4.flow1': ['Plan : 85,40 m² de murs en parpaing'],
   'guide.pricing.s4.flow2': ['Règle : + 5 % de perte = 89,67 m²'],
@@ -539,7 +539,7 @@ export const fabricsFr = {
     'Le bouton sélectionne le mur et centre le plan dessus. Son panneau « Mur » s’ouvre en haut à droite : s’il est replié, cliquez sur son en-tête.',
   ],
   'guide.c.wallInvalidThickness.how1': [
-    'Dans la section « Dimensions », cliquez sur la valeur « Épaisseur », tapez l’épaisseur en mm (par exemple 200), puis Entrée.',
+    'Dans la section « Dimensions », cliquez sur la valeur « Épaisseur », tapez l’épaisseur en cm (par exemple 20), puis Entrée.',
   ],
   'guide.c.wallInvalidThickness.how2': [
     'Si « Épaisseur » ne se modifie pas (« selon la composition »), changez-la dans la section « Composition » : choisissez un autre « Préréglage », ou corrigez l’épaisseur de la couche fautive.',
@@ -563,9 +563,9 @@ export const fabricsFr = {
     'Le bouton sélectionne l’ouverture et centre le plan dessus. Son panneau (« Porte » ou « Fenêtre ») s’ouvre en haut à droite : s’il est replié, cliquez sur son en-tête.',
   ],
   'guide.c.openingInvalidSize.how1': [
-    'Section « Dimensions » : cliquez sur la valeur « Largeur », tapez la largeur en mm (par exemple 900 pour une porte), puis Entrée.',
+    'Section « Dimensions » : cliquez sur la valeur « Largeur », tapez la largeur en cm (par exemple 90 pour une porte), puis Entrée.',
   ],
-  'guide.c.openingInvalidSize.how2': ['Faites de même pour « Hauteur » (par exemple 2150 pour une porte).'],
+  'guide.c.openingInvalidSize.how2': ['Faites de même pour « Hauteur » (par exemple 215 pour une porte).'],
   'guide.c.openingInvalidSize.how3': ['Vérifiez sur le plan que l’ouverture est bien dessinée dans le mur.'],
 
   'guide.c.roomSelfIntersecting.title': ['Contour de pièce qui se croise'],
@@ -639,7 +639,7 @@ export const fabricsFr = {
     'Le bouton sélectionne le mur et centre le plan dessus. Son panneau « Mur » s’ouvre en haut à droite : s’il est replié, cliquez sur son en-tête.',
   ],
   'guide.c.wallZeroHeight.how1': ['Section « Dimensions », sous « Haut », choisissez « Hauteur personnalisée ».'],
-  'guide.c.wallZeroHeight.how2': ['Cliquez sur la valeur « Hauteur » qui apparaît, tapez la hauteur en mm (par exemple 2800), puis Entrée.'],
+  'guide.c.wallZeroHeight.how2': ['Cliquez sur la valeur « Hauteur » qui apparaît, tapez la hauteur en cm (par exemple 280), puis Entrée.'],
   'guide.c.wallZeroHeight.how3': [
     'Ou choisissez « Suit le niveau » : le mur prend la hauteur de l’étage (la valeur s’affiche sous « Actuellement »).',
   ],
@@ -684,7 +684,7 @@ export const fabricsFr = {
   'guide.c.openingTooTall.where': [
     'Le bouton sélectionne l’ouverture et centre le plan dessus. Son panneau (« Porte » ou « Fenêtre ») s’ouvre en haut à droite : s’il est replié, cliquez sur son en-tête.',
   ],
-  'guide.c.openingTooTall.how1': ['Section « Dimensions » : réduisez la « Hauteur » de l’ouverture (en mm).'],
+  'guide.c.openingTooTall.how1': ['Section « Dimensions » : réduisez la « Hauteur » de l’ouverture (en cm).'],
   'guide.c.openingTooTall.how2': [
     'Pour une fenêtre, regardez aussi « Y » dans la section « Position » : c’est la hauteur du milieu de la fenêtre. Baissez-la si la fenêtre est placée trop haut.',
   ],
@@ -694,14 +694,14 @@ export const fabricsFr = {
 
   'guide.c.suspiciousUnit.title': ['Valeur inhabituelle : erreur d’unité ?'],
   'guide.c.suspiciousUnit.why': [
-    'Toutes les dimensions se saisissent en mm. Une valeur comme 0,2 ou 20 pour l’épaisseur d’un mur ressemble à une saisie en mètres ou en centimètres : le mur serait des centaines de fois trop fin, et les métrés faux.',
+    'Toutes les dimensions se saisissent en cm. Une valeur comme 0,2 ou 200 pour l’épaisseur d’un mur ressemble à une saisie en mètres ou en millimètres : le mur serait bien trop fin ou trop épais, et les métrés faux.',
   ],
   'guide.c.suspiciousUnit.where': [
     'Le bouton sélectionne l’élément et centre le plan dessus. Son panneau s’ouvre en haut à droite : s’il est replié, cliquez sur son en-tête.',
   ],
   'guide.c.suspiciousUnit.how1': ['Repérez la valeur signalée (épaisseur, hauteur, largeur…) dans la section « Dimensions » du panneau.'],
   'guide.c.suspiciousUnit.how2': [
-    'Cliquez dessus et retapez-la en mm : par exemple 200 pour un mur en parpaing, 2800 pour une hauteur de mur, 900 pour une porte.',
+    'Cliquez dessus et retapez-la en cm : par exemple 20 pour un mur en parpaing, 280 pour une hauteur de mur, 90 pour une porte.',
   ],
   'guide.c.suspiciousUnit.how3': ['Si la valeur est vraiment la bonne (un muret très fin, par exemple), ignorez ce point : ce n’est qu’une vérification.'],
 
@@ -739,7 +739,7 @@ export const fabricsFr = {
     'Ces éléments sont mesurés, mais aucune règle de la bibliothèque ne les envoie vers un poste du devis : ils ne coûtent rien dans le DQE, et le total est trop bas.',
   ],
   'guide.c.dqeUncovered.where': ['Le bouton sélectionne ces éléments sur le plan : regardez de quoi il s’agit (murs, portes, dalles…).'],
-  'guide.c.dqeUncovered.how1': ['Notez le genre des éléments sélectionnés (par exemple : murs en briques de 100 mm).'],
+  'guide.c.dqeUncovered.how1': ['Notez le genre des éléments sélectionnés (par exemple : murs en briques de 10 cm).'],
   'guide.c.dqeUncovered.how2': [
     'Dans la bibliothèque de prix, onglet « Règles », cliquez « Ajouter une règle » : choisissez la quantité du métré, les éléments visés (matériau, épaisseur, type d’ouverture) et le poste.',
   ],

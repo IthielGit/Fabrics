@@ -150,14 +150,14 @@ export default function LevelsPanel() {
         <div className="mt-3 space-y-2 border-t border-slate-100 pt-3">
           <NumberField
             label={fr.levels.elevation}
-            suffix={fr.levels.unitMm}
+            length
             value={active.elevation}
             step={100}
             onCommit={(mm) => updateLevel(active.id, { elevation: mm })}
           />
           <NumberField
             label={fr.levels.height}
-            suffix={fr.levels.unitMm}
+            length
             value={active.height}
             step={50}
             onCommit={(mm) => updateLevel(active.id, { height: mm })}

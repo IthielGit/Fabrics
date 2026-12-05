@@ -125,7 +125,7 @@ function Levels({ groundY, side, shift }: { groundY: number; side: 'left' | 'rig
   const sz = (mm: number) => groundY - mm * SCALE
   return (
     <>
-      <LevelDatum y={groundY} side={side} toX={wallX} label="±0 mm" />
+      <LevelDatum y={groundY} side={side} toX={wallX} label="±0 cm" />
       <LevelDatum y={sz(STOREY)} side={side} toX={wallX} label={`+${formatLength(STOREY)}`} />
       <LevelDatum y={sz(ridgeZ)} side={side} toX={sx(width / 2) + shift} label={`+${formatLength(ridgeZ)}`} />
     </>

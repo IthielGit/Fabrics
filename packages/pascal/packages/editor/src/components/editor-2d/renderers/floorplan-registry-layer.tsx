@@ -412,7 +412,7 @@ type NodeDeps = {
   node: AnyNode
   live: LiveTransform | undefined
   unit: 'metric' | 'imperial'
-  metricNotation: 'meters' | 'millimeters'
+  metricNotation: 'meters' | 'centimeters' | 'millimeters'
   wallDimensionFaces?: FloorplanWallDimensionFaces
   dimensionDetail?: FloorplanDimensionDetail
   selected: boolean
@@ -2066,7 +2066,7 @@ type FloorplanRegistryEntryProps = {
   setMovingNodeOrigin: ReturnType<typeof useEditor.getState>['setMovingNodeOrigin']
   siblingEpoch: number
   unit: 'metric' | 'imperial'
-  metricNotation: 'meters' | 'millimeters'
+  metricNotation: 'meters' | 'centimeters' | 'millimeters'
   wallDimensionFaces: FloorplanWallDimensionFaces
   dimensionDetail: FloorplanDimensionDetail
   visibilityRootId: AnyNodeId | undefined
@@ -2374,7 +2374,7 @@ type BuildFloorplanEntryGeometryArgs = {
   selected: boolean
   siblingEpoch: number
   unit: 'metric' | 'imperial'
-  metricNotation: 'meters' | 'millimeters'
+  metricNotation: 'meters' | 'centimeters' | 'millimeters'
   wallDimensionFaces?: FloorplanWallDimensionFaces
   dimensionDetail?: FloorplanDimensionDetail
   visibilityRootId: AnyNodeId | undefined

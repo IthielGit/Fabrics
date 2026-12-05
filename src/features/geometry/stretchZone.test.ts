@@ -51,19 +51,20 @@ describe('constrainStretch', () => {
 })
 
 describe('typedStretchDelta', () => {
-  it('la distance tapée suit la direction de la souris', () => {
-    expect(typedStretchDelta('1000', { x: 300, y: 20 })).toEqual({ x: 1000, y: 0 })
-    expect(typedStretchDelta('1000', { x: -300, y: 20 })).toEqual({ x: -1000, y: 0 })
-    expect(typedStretchDelta('800', { x: 10, y: -400 })).toEqual({ x: 0, y: -800 })
+  it('la distance tapée (en cm) suit la direction de la souris', () => {
+    expect(typedStretchDelta('100', { x: 300, y: 20 })).toEqual({ x: 1000, y: 0 })
+    expect(typedStretchDelta('100', { x: -300, y: 20 })).toEqual({ x: -1000, y: 0 })
+    expect(typedStretchDelta('80', { x: 10, y: -400 })).toEqual({ x: 0, y: -800 })
+    expect(typedStretchDelta('12,5', { x: 1, y: 0 })).toEqual({ x: 125, y: 0 })
   })
 
   it('un moins inverse le sens', () => {
-    expect(typedStretchDelta('-500', { x: 300, y: 0 })).toEqual({ x: -500, y: 0 })
+    expect(typedStretchDelta('-50', { x: 300, y: 0 })).toEqual({ x: -500, y: 0 })
   })
 
-  it('refuse ce qui n’est pas un nombre entier', () => {
+  it('refuse ce qui n’est pas un nombre', () => {
     expect(typedStretchDelta('', { x: 1, y: 0 })).toBeNull()
-    expect(typedStretchDelta('12,5', { x: 1, y: 0 })).toBeNull()
+    expect(typedStretchDelta('12,5,1', { x: 1, y: 0 })).toBeNull()
     expect(typedStretchDelta('-', { x: 1, y: 0 })).toBeNull()
   })
 })

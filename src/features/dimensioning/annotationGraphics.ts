@@ -1,6 +1,6 @@
 import type { DrawLine, DrawText, PlanOverlay } from '../building/views/drawing'
 import { dimensionGeometry } from '../geometry/dimension'
-import { formatDecimal } from '../units/format'
+import { formatCmValue } from '../units/format'
 import { dimensionObstacles, dimensionTextRow, LABEL_TITLE_EM, labelHeightEm, LINE_HEIGHT_EM, placeLabels, ROW_LIFT_EM } from './layout'
 import type { AutoAnnotations } from './types'
 import { boxesOverlap, textBox, type TextBox } from './conflicts'
@@ -35,7 +35,7 @@ export function annotationGraphics(annotations: AutoAnnotations, fontMm: number)
     // Texte dans le sens de lecture : au-dessus, ou en alternance s'il ne tient pas entre les traits.
     // S'il touche le chiffre d'une autre cote déjà placé, il essaie les autres rangs (M20 20.2).
     const a = (textAngle * Math.PI) / 180
-    const value = formatDecimal(length, 0)
+    const value = formatCmValue(length)
     const preferred = dimensionTextRow(length, value, fontMm, dimension.chainIndex ?? 0)
     const rows = [preferred, ...(['above', 'below', 'above2'] as const).filter((r) => r !== preferred)]
     const at = (row: keyof typeof ROW_LIFT_EM): DrawText => {

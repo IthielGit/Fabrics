@@ -34,7 +34,7 @@ const palette: FloorplanPalette = {
 function context(
   purpose: 'edit' | 'document',
   selected = false,
-  metricNotation: 'meters' | 'millimeters' = 'meters',
+  metricNotation: 'meters' | 'centimeters' | 'millimeters' = 'meters',
   wallDimensionFaces: 'interior' | 'exterior' | 'both' = 'both',
   automaticDimensions = true,
 ): GeometryContext {

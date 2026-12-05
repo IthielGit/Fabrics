@@ -60,11 +60,12 @@ function run(elements: CanvasElement[], levels = [L0], levelId = 'L0') {
 const len = (d: AutoDimension) => Math.round(dimensionGeometry(d.points, d.offset)!.length)
 
 describe('cotes Exécution', () => {
-  it('altitudes : ±0, +2850, -450', () => {
+  it('altitudes en cm : ±0, +285, -45, +30,5', () => {
     expect(formatAltitude(0)).toBe('±0')
     expect(formatAltitude(-0.2)).toBe('±0')
-    expect(formatAltitude(2850)).toBe('+2850')
-    expect(formatAltitude(-450)).toBe('-450')
+    expect(formatAltitude(2850)).toBe('+285')
+    expect(formatAltitude(-450)).toBe('-45')
+    expect(formatAltitude(305)).toBe('+30,5')
   })
 
   it('fenêtre : 1200 x 1350, All. 900, à l’extérieur du mur (D20-9 : sans repère F01)', () => {
@@ -120,7 +121,7 @@ describe('cotes Exécution', () => {
       `Giron ${Math.round(measure.treadDepth!)}`,
     ])
     const upper = run([{ ...box, levelId: 'L1' }, s], [L0, L1], 'L1')
-    expect(upper.labels.find((l) => l.id === 'void-s')!.lines).toEqual(['Trémie', '1100 × 4600'])
+    expect(upper.labels.find((l) => l.id === 'void-s')!.lines).toEqual(['Trémie', '110 × 460'])
   })
 
   it('contient les chaînes de façade', () => {
@@ -138,7 +139,7 @@ describe('cotes d’un niveau selon le réglage', () => {
 
   it('Client : nom, dimensions et surface ; pas de repère d’ouverture', () => {
     const { labels } = levelAnnotations(doc, 'L0', 'client', LABELS)
-    expect(labels.map((l) => l.lines)).toEqual([['Chambre', '4000 × 3000', '12,00 m²']])
+    expect(labels.map((l) => l.lines)).toEqual([['Chambre', '400 × 300', '12,00 m²']])
   })
 
   it('Exécution : dimensions de la fenêtre ; niveau inconnu : rien', () => {

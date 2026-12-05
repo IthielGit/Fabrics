@@ -53,8 +53,8 @@ describe('tableau des surfaces d’un niveau (M20 20.1b)', () => {
     expect(table.total).toEqual(['Surface réelle', '30,00 m²'])
     expect(table.extraTotals).toEqual([
       ['Surface en plan', '28,50 m²'],
-      ['Égouts', '7500 mm'],
-      ['Périmètre', '30000 mm'],
+      ['Égouts', '750 cm'],
+      ['Périmètre', '3000 cm'],
     ])
     const d = areaTableDrawing(table, 0, 0, 100)
     expect(d.texts.map((t) => t.text)).toContain('Périmètre')

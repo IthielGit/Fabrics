@@ -96,7 +96,7 @@ export default function RoofFields({ element }: { element: RoofElement }) {
       )}
       <NumberField
         label={fr.roof.overhang}
-        suffix={fr.properties.unitMm}
+        length
         value={element.overhang}
         step={50}
         onCommit={(mm) => patch((el) => ({ ...el, overhang: Math.max(0, Math.round(mm)) }))}

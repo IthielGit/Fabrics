@@ -180,6 +180,13 @@ const METRIC_NOTATION_OPTIONS: Array<{
   },
   {
     label: /* i18n */ {
+      id: 'node.constructionDimension.panel.option.centimeters',
+      message: 'Centimeters',
+    },
+    value: 'centimeters',
+  },
+  {
+    label: /* i18n */ {
       id: 'node.constructionDimension.panel.option.millimeters',
       message: 'Millimeters',
     },

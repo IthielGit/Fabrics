@@ -12,13 +12,15 @@ import Button from '../ui/Button'
 import Modal from '../ui/Modal'
 import { FIELD_INPUT, FIELD_LABEL } from './styles'
 import { useSaveForm } from './useSaveForm'
+import { formatCmValue } from '../../features/units/format'
 
 const OPENING_KINDS: readonly OpeningKind[] = ['door', 'window', 'bay']
 
-function parseMm(text: string): number | null | 'invalid' {
+/** Épaisseur tapée en cm (une décimale au plus) → mm entiers, comme elle est enregistrée. */
+function parseThicknessCm(text: string): number | null | 'invalid' {
   const trimmed = text.trim()
   if (trimmed === '') return null
-  return /^\d+$/.test(trimmed) ? Number(trimmed) : 'invalid'
+  return /^\d+(?:[.,]\d)?$/.test(trimmed) ? Math.round(Number(trimmed.replace(',', '.')) * 10) : 'invalid'
 }
 
 /** Ajout ou modification d'une règle de l'espace (admins). */
@@ -39,8 +41,8 @@ export default function RuleDialog({ rule, onClose }: { rule: PricingRule | null
         position: rules.reduce((max, r) => Math.max(max, r.position + 1), 0),
       },
   )
-  const [minText, setMinText] = useState(rule?.filter.minThickness?.toString() ?? '')
-  const [maxText, setMaxText] = useState(rule?.filter.maxThickness?.toString() ?? '')
+  const [minText, setMinText] = useState(rule?.filter.minThickness == null ? '' : formatCmValue(rule.filter.minThickness))
+  const [maxText, setMaxText] = useState(rule?.filter.maxThickness == null ? '' : formatCmValue(rule.filter.maxThickness))
   const [wasteText, setWasteText] = useState(rule ? formatRate(rule.wasteBp).replace(/ %$/, '') : '0')
   const [query, setQuery] = useState('')
   const { saving, saveError, submit } = useSaveForm(
@@ -48,8 +50,8 @@ export default function RuleDialog({ rule, onClose }: { rule: PricingRule | null
     onClose,
   )
 
-  const min = parseMm(minText)
-  const max = parseMm(maxText)
+  const min = parseThicknessCm(minText)
+  const max = parseThicknessCm(maxText)
   const waste = parseRateInput(wasteText)
   const candidate: PricingRuleFields = {
     ...fields,

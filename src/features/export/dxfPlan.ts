@@ -25,7 +25,7 @@ import { getSymbol } from '../library/catalog'
 import { drawSymbol } from '../library/drawing'
 import { arcPoints } from '../library/primitives'
 import type { Primitive } from '../library/types'
-import { formatArea, formatDecimal } from '../units/format'
+import { formatArea, formatCmValue } from '../units/format'
 import { writeDxf, type DxfEntity, type DxfLayer } from './dxf'
 
 /** Calques du DXF exporté (docs/02-ARCHITECTURE.md, « Import et export »). */
@@ -213,7 +213,7 @@ function dimensionEntities(elements: readonly CanvasElement[], mode: Dimensionin
       x: center.x + up.x * fontMm * 0.4,
       y: center.y + up.y * fontMm * 0.4,
       height: fontMm,
-      text: formatDecimal(length, 0),
+      text: formatCmValue(length),
       angle: textAngle,
       anchor: 'middle',
     })
@@ -364,7 +364,7 @@ function platformEntities(elements: readonly CanvasElement[], fontMm: number): D
         x: centroid.x,
         y: centroid.y + fontMm / 2,
         height: fontMm,
-        text: `+${formatDecimal(el.elevation, 0)}`,
+        text: `+${formatCmValue(el.elevation)}`,
         anchor: 'middle',
       })
     }

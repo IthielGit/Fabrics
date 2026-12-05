@@ -22561,11 +22561,11 @@ msgstr "组合橱柜"
 # Review: required
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-5
-# English: "Finished height extends {overflow} mm above the ceiling."
+# English: "Finished height extends {overflow} above the ceiling."
 #: packages/nodes/src/cabinet/panel.tsx
 #, fuzzy
 msgid "node.cabinet.panel.aboveCeiling"
-msgstr "完成高度超出天花板 {overflow} mm。"
+msgstr "完成高度超出天花板 {overflow}。"
 
 # Source-Hash: e3b4d2ed4f6f5efb
 # Review: required
@@ -23671,11 +23671,11 @@ msgstr "均分宽度"
 # Review: required
 # AI-Provider: claude-code
 # AI-Model: claude-opus-5-5
-# English: "{side, select, left {Left: {width} mm} other {Right: {width} mm}}"
+# English: "{side, select, left {Left: {width}} other {Right: {width}}}"
 #: packages/nodes/src/cabinet/run-panel.tsx
 #, fuzzy
 msgid "node.cabinet.runPanel.fillerPlanSide"
-msgstr "{side, select, left {左侧：{width} mm} other {右侧：{width} mm}}"
+msgstr "{side, select, left {左侧：{width}} other {右侧：{width}}}"
 
 # Source-Hash: 47ccd8c8b04475cd
 # Review: required

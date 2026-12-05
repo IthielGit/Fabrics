@@ -200,7 +200,7 @@ function buildRoomLabels(
   y: number,
   unit: 'metric' | 'imperial',
   profile: ConstructionLengthProfile,
-  metricNotation: 'meters' | 'millimeters',
+  metricNotation: 'meters' | 'centimeters' | 'millimeters',
   color: string,
   unitName?: string,
   lift = 0,

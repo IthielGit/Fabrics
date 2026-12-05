@@ -117,7 +117,7 @@ export function useStretchTool(enabled: boolean, scale: number) {
       if (event.ctrlKey || event.metaKey || event.altKey) return
       const key = event.key
       let typed: string | null = null
-      if (/^\d$/.test(key)) typed = move.typed + key
+      if (/^[\d,.]$/.test(key)) typed = move.typed + key
       else if (key === '-' && move.typed === '') typed = '-'
       else if (key === 'Backspace') typed = move.typed.slice(0, -1)
       else if (key === 'Enter' && move.typed !== '') {

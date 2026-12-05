@@ -6,7 +6,12 @@ import type {
   CabinetModuleNode as CabinetModuleNodeType,
   CabinetNode as CabinetNodeType,
 } from '@pascal-app/core'
-import { createSceneApi, formatFixed, usePascalI18n, useScene } from '@pascal-app/core'
+import {
+  createSceneApi,
+  formatLinearMeasurement,
+  usePascalI18n,
+  useScene,
+} from '@pascal-app/core'
 import {
   ActionButton,
   PanelSection,
@@ -1124,9 +1129,9 @@ export default function CabinetPanel() {
                   <span>
                     {i18n._({
                       id: 'node.cabinet.panel.aboveCeiling',
-                      message: 'Finished height extends {overflow} mm above the ceiling.',
+                      message: 'Finished height extends {overflow} above the ceiling.',
                       values: {
-                        overflow: formatFixed(ceilingOverflow * 1000, 0, i18n.getLocale()),
+                        overflow: formatLinearMeasurement(ceilingOverflow, 'metric'),
                       },
                     })}
                   </span>

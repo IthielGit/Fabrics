@@ -10,6 +10,7 @@ import Button from '../ui/Button'
 import ConfirmDialog from './ConfirmDialog'
 import RuleDialog from './RuleDialog'
 import { LINK_BUTTON, TABLE_CELL, TABLE_HEAD } from './styles'
+import { formatCmValue } from '../../features/units/format'
 
 /** Résumé lisible du filtre d'une règle. */
 function filterText(filter: RuleFilter, t: Translate): string {
@@ -19,10 +20,10 @@ function filterText(filter: RuleFilter, t: Translate): string {
   if (filter.minThickness !== null || filter.maxThickness !== null) {
     const range =
       filter.minThickness !== null && filter.maxThickness !== null
-        ? `${filter.minThickness} à ${filter.maxThickness}`
+        ? `${formatCmValue(filter.minThickness)} à ${formatCmValue(filter.maxThickness)}`
         : filter.minThickness !== null
-          ? `≥ ${filter.minThickness}`
-          : `≤ ${filter.maxThickness}`
+          ? `≥ ${formatCmValue(filter.minThickness)}`
+          : `≤ ${formatCmValue(filter.maxThickness ?? 0)}`
     parts.push(t('pricing.rules.thickness', { range }))
   }
   if (filter.openingKind) parts.push(t(`pricing.rules.opening.${filter.openingKind}`))
