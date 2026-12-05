@@ -18544,3 +18544,23 @@ msgstr "Walls: {mode}"
 #: packages/viewer/src/ui/components/viewer-controls-bar.tsx
 msgid "viewer.walls.low"
 msgstr "Low"
+
+#: packages/editor/src/components/editor-2d/floorplan-aligned-walls-move.tsx
+msgid "editor.alignedWalls.move"
+msgstr "Move walls"
+
+#: packages/editor/src/components/editor-2d/floorplan-aligned-walls-move.tsx
+msgid "editor.alignedWalls.minus"
+msgstr "Move the other way (−)"
+
+#: packages/editor/src/components/editor-2d/floorplan-aligned-walls-move.tsx
+msgid "editor.alignedWalls.distance"
+msgstr "Distance"
+
+#: packages/editor/src/components/editor-2d/floorplan-aligned-walls-move.tsx
+msgid "editor.alignedWalls.plus"
+msgstr "Move this way (+)"
+
+#: packages/editor/src/components/editor-2d/floorplan-aligned-walls-move.tsx
+msgid "editor.alignedWalls.refused"
+msgstr "Type a distance the walls can move"

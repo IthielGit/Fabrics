@@ -662,5 +662,10 @@
   "editor.wallPreset.exteriorCmuStucco": "Mur extérieur en parpaing 19,4 cm — enduit",
   "editor.wallPreset.cmu8FurredDrywall": "Mur en parpaing 19,4 cm — doublage plaque de plâtre",
   "editor.wallPreset.fabricsBrick200Rendered": "Mur en briques 20 cm — enduit 1 cm deux faces (22 cm)",
-  "editor.wallPreset.fabricsCmu200Rendered": "Mur en parpaings 20 cm — enduit 1 cm deux faces (22 cm)"
+  "editor.wallPreset.fabricsCmu200Rendered": "Mur en parpaings 20 cm — enduit 1 cm deux faces (22 cm)",
+  "editor.alignedWalls.move": "Déplacer les murs",
+  "editor.alignedWalls.minus": "Déplacer dans l’autre sens (−)",
+  "editor.alignedWalls.distance": "Distance",
+  "editor.alignedWalls.plus": "Déplacer dans ce sens (+)",
+  "editor.alignedWalls.refused": "Tapez une distance possible pour ces murs"
 }

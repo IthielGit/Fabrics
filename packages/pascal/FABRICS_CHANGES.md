@@ -242,3 +242,17 @@ l'hôte, Pascal se comporte exactement comme avant (mètres, 1 décimale, menu d
 - `nodes/src/construction-dimension/panel.tsx` : le choix « Notation métrique » d'une cote est masqué quand la notation est verrouillée.
 - Test : `nodes/src/shared/construction-length-locked.test.ts`.
 - `editor/src/components/ui/floating-level-selector.tsx` : les hauteurs proposées (« 2.5 m ») et la ligne « Sol · +0.00 » sont écrites dans l'unité d'affichage et à la française (`250 cm`, `Sol · +20`).
+
+## 2026-12-05 — Déplacer avec précision plusieurs murs alignés (M24 bis, lot P1)
+
+- `editor/src/lib/aligned-wall-group.ts` (nouveau, + test) : `alignedWallGroup` dit si une sélection est formée de
+  murs droits d'un même niveau posés sur une même ligne (parallèles à 0,6° près, axes à moins de la demi-épaisseur
+  du mur le plus épais) et renvoie l'axe de déplacement.
+- `editor/src/lib/room-handle-drag.ts` : `commitAlignedWallsPush(ids, axis, distance)` réutilise
+  `planWallGroupPush` (murs reliés qui suivent, une seule étape d'annulation).
+- `editor/src/lib/wall-nudge.ts` : les flèches du clavier poussent aussi un groupe aligné (1 cm par appui) ;
+  `floorplanScreenDirection` donne le sens à l'écran d'une direction du plan.
+- `editor/src/components/editor-2d/floorplan-aligned-walls-move.tsx` (nouveau) monté sous la pastille de
+  sélection multiple (`floorplan-group-action-menu.tsx`) : champ « Déplacer les murs » (cm), boutons − / +
+  fléchés dans le sens de l'écran, Entrée = sens +.
+- Textes `editor.alignedWalls.*` dans `i18n/fabrics-fr.json` et `en`/`fr` `messages.po`.

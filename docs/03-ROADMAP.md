@@ -1512,6 +1512,30 @@ rappelle s'il tourne sur un autre modèle).
 - Chaque cas d'EDGE-01 est signalé dans le panneau
 - Revue humaine documentée ; dossiers de référence publiables sous supervision professionnelle
 
+## M24 bis — Fabrics unifié (décidé le 2026-12-05, D83 à D87, placé avant M25)
+
+But : un seul Fabrics, sans distinction Fabrics / Pascal. Une capacité = un propriétaire = un code. Des gardes
+automatiques dans `npm run check:all` empêchent le retour d'un doublon (inventaire complet et propriétaires : plan
+du jalon, à verser dans `docs/capabilities.md` et l'ADR 0008 au lot U0).
+
+- [x] **P1** Déplacer avec précision plusieurs murs alignés (champ « Déplacer les murs » en cm, boutons − / +,
+      flèches du clavier, une seule annulation) — fait le 2026-12-05
+- [ ] **U0** Décisions D83 à D87, ADR 0008, contradictions des documents corrigées, gardes 1 à 8 en mode signalement
+- [ ] **U1** Doublons visibles : un seul export PDF, angles de murs, cotes, altitudes de niveau, barre d'échelle en cm
+- [ ] **U2** Déménagement : `packages/pascal/packages/*` → `packages/*`, `@pascal-app/*` → `@fabrics/*`, npm workspaces, `packages/pascal/` supprimé
+- [ ] **U3** Outils : Vitest + oxlint pour tout le code (Biome et `bun test` retirés)
+- [ ] **U4** Unités : une seule fonction de mise en forme et de saisie ; garde unités et test d'affichage bloquants
+- [ ] **U5** Modèle : métrés, DQE, IFC, DXF, vues lus directement sur la scène ; `toFabricsView.ts` supprimé
+- [ ] **U6** Éditeur de plan unique : exports depuis la 2D, un seul moteur de cotes, Konva réservé aux Visuels
+- [ ] **U7** Un seul historique d'annulation et une seule sauvegarde automatique
+- [ ] **U8** Textes : tout dans Lingui ; `fr.ts` et `fabricsMessages.ts` supprimés
+- [ ] **U9** Interface : composants de base, thème, code recopié et code mort
+- [ ] **U10** Renommage final, toutes les gardes bloquantes, gate et essai complet
+
+**Critères d'acceptation** : plus de `packages/pascal/`, `src/pascal/` ni `@pascal-app/*` ; un propriétaire par
+ligne de `capabilities.md` sans « à décider » ; `check:all` vert avec les 8 gardes ; métrés et DQE des plans
+d'essai identiques au baseline, ou écarts validés par l'utilisateur.
+
 ## M25 — Assistant IA (gate G8)
 
 À commencer seulement quand le modèle, les métrés et le DQE sont stables.

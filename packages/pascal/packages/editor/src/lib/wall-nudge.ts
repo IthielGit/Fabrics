@@ -16,7 +16,8 @@ import {
   type WallPlanPoint,
 } from '@pascal-app/core'
 import { useViewer } from '@pascal-app/viewer'
-import { commitRoomPush } from './room-handle-drag'
+import { alignedWallGroup } from './aligned-wall-group'
+import { commitAlignedWallsPush, commitRoomPush } from './room-handle-drag'
 import { levelSeparatorLines, separatorWallLine } from './separator-lines'
 import { nudgeWallPosition, wallParallelTargets } from './wall-parallel-snap'
 
@@ -64,6 +65,43 @@ export function floorplanArrowDirection(key: string): WallPlanPoint | null {
 }
 
 /**
+ * Fabrics: the screen direction (unit, y down) a plan direction points in the
+ * shown floor plan, turned or not. Null when no floor plan is shown.
+ */
+export function floorplanScreenDirection(direction: WallPlanPoint): [number, number] | null {
+  if (typeof document === 'undefined') return null
+  const scenes = document.querySelectorAll<SVGGraphicsElement>('[data-floorplan-scene]')
+  for (const scene of scenes) {
+    const ctm = scene.getScreenCTM()
+    if (!ctm) continue
+    const origin = new DOMPoint(0, 0).matrixTransform(ctm)
+    const tip = new DOMPoint(direction[0], direction[1]).matrixTransform(ctm)
+    const dx = tip.x - origin.x
+    const dy = tip.y - origin.y
+    const length = Math.hypot(dx, dy)
+    if (length > 1e-12) return [dx / length, dy / length]
+  }
+  return null
+}
+
+/**
+ * Fabrics: nudges several selected walls standing on one line together, one
+ * step square to the line; an arrow along the line does nothing.
+ */
+function nudgeAlignedWalls(key: string, selectedIds: readonly string[]): boolean {
+  const nodes = useScene.getState().nodes
+  const group = alignedWallGroup(selectedIds.map((id) => nodes[id as AnyNodeId]))
+  if (!group) return false
+  const direction = floorplanArrowDirection(key)
+  if (!direction) return false
+  const across = direction[0] * group.axis[0] + direction[1] * group.axis[1]
+  if (Math.abs(across) < MIN_ACROSS) return false
+  const step = useViewer.getState().unit === 'imperial' ? WALL_NUDGE_IMPERIAL : WALL_NUDGE_METRIC
+  commitAlignedWallsPush(group.wallIds, group.axis, Math.sign(across) * step)
+  return true
+}
+
+/**
  * How far (signed, along the wall's move axis) one nudge of `wall` in plan
  * direction `direction` goes; null when the direction runs along the wall.
  */
@@ -94,6 +132,7 @@ export function wallNudgeDistance(
  */
 export function nudgeSelectedWall(key: string): boolean {
   const { selectedIds } = useViewer.getState().selection
+  if (selectedIds.length > 1) return nudgeAlignedWalls(key, selectedIds)
   if (selectedIds.length !== 1) return false
   const nodes = useScene.getState().nodes
   const selected = nodes[selectedIds[0] as AnyNodeId]

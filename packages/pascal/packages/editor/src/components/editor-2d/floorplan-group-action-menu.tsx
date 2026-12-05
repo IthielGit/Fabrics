@@ -1,9 +1,10 @@
 'use client'
 
-import { useScene } from '@pascal-app/core'
+import { type AnyNodeId, useScene } from '@pascal-app/core'
 import { useViewer } from '@pascal-app/viewer'
 import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { alignedWallGroup } from '../../lib/aligned-wall-group'
 import { isActive } from '../../lib/interaction/scope'
 import { canCreateSessionGroup, selectionIntersectsSessionGroup } from '../../lib/session-groups'
 import useEditor from '../../store/use-editor'
@@ -18,6 +19,7 @@ import {
   startGroupPickUp,
 } from '../editor/group-actions'
 import { NodeActionMenu } from '../editor/node-action-menu'
+import { FloorplanAlignedWallsMove } from './floorplan-aligned-walls-move'
 
 /**
  * Floating multi-select pill on the floor plan: Move, Group, Ungroup, Duplicate, Delete.
@@ -38,6 +40,13 @@ export function FloorplanGroupActionMenu() {
   const showUngroup = useMemo(
     () => selectionIntersectsSessionGroup(sessionGroups, selectedIds, liveIds),
     [sessionGroups, selectedIds, liveIds],
+  )
+
+  // Fabrics: walls on one line get a typed-distance push under the pill.
+  const alignedGroup = useMemo(
+    () =>
+      isMultiSelect ? alignedWallGroup(selectedIds.map((id) => sceneNodes[id as AnyNodeId])) : null,
+    [isMultiSelect, selectedIds, sceneNodes],
   )
 
   const [position, setPosition] = useState<{ left: number; top: number } | null>(null)
@@ -88,6 +97,7 @@ export function FloorplanGroupActionMenu() {
         onPointerUp={(event) => event.stopPropagation()}
         onUngroup={showUngroup ? () => ungroupCurrentSelection() : undefined}
       />
+      {alignedGroup ? <FloorplanAlignedWallsMove group={alignedGroup} /> : null}
     </div>,
     document.body,
   )

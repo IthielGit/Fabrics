@@ -1456,6 +1456,22 @@ export function beginWallGroupPush(wallIds: readonly string[], levelId: string):
   }
 }
 
+/**
+ * Fabrics: moves walls standing on one line (`alignedWallGroup`) `distance`
+ * metres along `axis`, each as its push arrow would, the walls joined to them
+ * following. One undo step; false when the planner refuses.
+ */
+export function commitAlignedWallsPush(
+  wallIds: readonly string[],
+  axis: Point,
+  distance: number,
+): boolean {
+  endRoomPushPreview()
+  if (wallIds.length === 0 || Math.abs(distance) < 1e-6) return false
+  const drag: Point = [axis[0] * distance, axis[1] * distance]
+  return commitPushPlan((nodes) => planWallGroupPush(nodes, wallIds, drag))
+}
+
 /** A node as the push preview draws it: the scene's, with its live override merged. */
 function livePreviewNode(id: string): AnyNode | undefined {
   const node = useScene.getState().nodes[id as AnyNodeId]
