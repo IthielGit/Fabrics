@@ -1,5 +1,6 @@
 # ADR 0004 — L'éditeur actuel pendant M18 : vue calculée de la scène Pascal
 
+> **Close par l’ADR 0008 « Fabrics unifié » (2026-12-05)** : la transition s’achève en M24 bis.
 - Statut : **accepté** (choix de l'utilisateur, plan M18, point 1 A, 2026-11-18)
 - Jalon : M18 ; prend fin en M19 (éditeur de Pascal)
 

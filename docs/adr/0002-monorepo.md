@@ -1,5 +1,6 @@
 # ADR 0002 — Organisation du dépôt avec Pascal
 
+> **Remplacée par l’ADR 0008 « Fabrics unifié » (2026-12-05).** Conservée pour l’historique.
 - Statut : **accepté**. Plan M17 validé le 2026-11-17 (point 3.2 : workspaces npm, avec repli sur une
   installation Bun séparée si les résultats de Pascal diffèrent). **Le repli a été appliqué le
   2026-11-18**, preuves ci-dessous.

@@ -58,7 +58,7 @@ Pour chaque ligne, cocher **Oui** ou **Non** et noter la remarque. Tout « Non �
 | D2 | Cartouche : projet, émetteur, titre, n° de plan, indice, date, statut, échelle, format | | | |
 | D3 | Épaisseurs de traits hiérarchisées : coupé > vu > filets > hachures (D20-16) | | | |
 | D4 | Police nette à l'impression, textes d'au moins 7 pt | | | |
-| D5 | Unités : tout en mm (longueurs) et m² (surfaces), aucun cm ni m | | | |
+| D5 | Unités : longueurs en cm (`280 cm`, `280,5 cm`) et m² (surfaces), aucun mm ni m affiché (D83, 2026-12-05) | | | |
 
 ## E. Révisions et nomenclatures
 

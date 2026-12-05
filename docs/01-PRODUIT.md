@@ -49,14 +49,15 @@ même export). Seuls les outils disponibles et l'unité changent.
 - Mise en ligne publique sur Cloudflare Pages (jalon M12), après la phase « Bâtiment ».
 - Partage d'un projet par lien en lecture seule (jalon M13).
 
-**Exclus du MVP**
+**Exclus du MVP** (périmètre d'origine ; plusieurs points ont été livrés depuis, indiqués entre parenthèses)
 - Devis, prix, quotations : exclus du MVP ; **demandés le 2026-11-17** (D76), planifiés en M23
   (voir « Phase Fabrics + Pascal » ci-dessous).
-- Collaboration temps réel (jalon M14).
-- Espaces de travail multi-membres, rôles, commentaires.
-- Modèles, identité de marque, historique de versions.
+- Collaboration temps réel (livrée en M14).
+- Espaces de travail multi-membres, rôles, commentaires (commentaires ancrés livrés en M16).
+- Modèles, identité de marque, historique de versions (historique livré en M15).
 - Abonnements, paiements, statistiques d'administration.
-- Traduction anglais / malgache, mode sombre (préparés mais non livrés).
+- Traduction anglais / malgache (non livrée ; l'interface est en français seulement). Mode sombre :
+  l'éditeur a un thème sombre fixe depuis M19 ; il n'y a pas de bascule clair / sombre.
 - Assistant IA : exclu du MVP ; planifié en M25.
 
 ## Phase « Fabrics + Pascal » (jalons M17 à M25)

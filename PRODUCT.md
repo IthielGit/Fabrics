@@ -45,14 +45,18 @@ openings, 3D view, facades and sections, all derived from what was drawn.
 
 ## Capabilities and Constraints
 
-- Two project kinds sharing one editor: Visual (`design`, pixels) and Plan (`plan`, mm).
+- Two project kinds: Visual (`design`, pixels, canvas editor) and Plan (`plan`, BIM scene, 2D/3D editor).
 - Plan mode: walls with thickness, rooms, dimensions, image calibration, Métrés panel,
   openings, levels, axes, furniture library, 3D view, facades and sections, DXF import/export.
-- Units are always « Métrique architectural »: lengths in integer mm (`3500 mm`), areas in m²,
-  volumes in m³, everywhere including marketing copy.
-- Never: quotes, prices, quotations. Quantities stop at quantities.
-- Out of scope today: real-time collaboration, teams and roles, templates, subscriptions,
-  dark mode, other languages, AI assistant.
+- Units: lengths in centimetres (`280 cm`, `280,5 cm` when needed), areas in m², volumes in m³,
+  everywhere including marketing copy (D83, 2026-12-05). Only exception: DQE quantities use each
+  item's own unit (`12,50 ml`).
+- Priced bill of quantities (DQE) since M23 (D76): prices come only from the user's own price
+  library, exact amounts, never invented or estimated by AI.
+- Shipped since the MVP: real-time collaboration (M14), version history (M15), anchored comments
+  (M16), IFC exchange (M22). The editor uses a fixed dark theme (no light/dark switch).
+- Out of scope today: teams and roles, templates, subscriptions, other languages. AI assistant:
+  planned in M25.
 
 ## Brand Commitments
 

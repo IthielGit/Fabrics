@@ -45,6 +45,11 @@ Tests : `idb-keyval` est simulé avec `vi.mock` (pas de `fake-indexeddb`).
 
 ## Structure des dossiers
 
+> **Arborescence d'origine (MVP), en partie périmée.** Aujourd'hui s'y ajoutent `packages/pascal/`
+> (éditeur, scène, 3D, IFC…, intégré en M17), `src/pascal/` (pont avec l'éditeur) et `src/features/scene/`.
+> **Cible M24 bis (ADR 0008)** : modules `packages/core`, `editor`, `nodes`, `viewer`, `ifc`, `mcp`, `cli`
+> (`@fabrics/*`) et l'application dans `src/`. Cette section sera réécrite au lot U10.
+
 ```
 fabrics/
 ├── CLAUDE.md
@@ -60,12 +65,12 @@ fabrics/
     ├── App.tsx                # routes
     ├── index.css              # @import "tailwindcss";
     ├── i18n/
-    │   └── fr.ts              # tous les textes d'interface
+    │   └── fr.ts              # textes d'interface, versés dans Lingui au lot U8 de M24 bis
     ├── types/
     │   └── document.ts        # modèle de données (voir plus bas) — source de vérité des types
     ├── features/              # logique pure, testée, sans React
     │   ├── geometry/          # distances, aires, polygones, aimantation
-    │   ├── units/             # mm ↔ m/cm, formatage « 12,40 m² »
+    │   ├── units/             # conversions et affichage en cm (« 280 cm »), « 12,40 m² »
     │   ├── measurements/      # calcul des métrés d'un document
     │   ├── export/            # PNG, JPG, PDF, CSV
     │   └── persistence/       # adaptateurs local / Supabase
@@ -733,7 +738,8 @@ Sans ces variables, l'application fonctionne en mode local (pas de bouton de con
 
 ## Hébergement
 
-- **Cloudflare Pages** (M12) : build `npm run build`, dossier `dist`. Ajouter une règle de
+- **Cloudflare Pages** (M12) : dossier `dist`. Commande de build actuelle (avec Bun, jusqu'au lot U2 de
+  M24 bis) : voir `docs/05-INSTALLATION.md` ; elle redeviendra `npm run build` après U2 (ADR 0008). Ajouter une règle de
   redirection SPA : fichier `public/_redirects` contenant `/* /index.html 200`.
 - **Supabase** (M13) : offre gratuite. Attention : un projet gratuit inactif peut être mis en
   pause ; vérifier les limites actuelles sur le site de Supabase.

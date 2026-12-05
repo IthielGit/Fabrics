@@ -40,7 +40,7 @@ Pour chaque ligne, cocher **Oui** ou **Non** et noter la remarque. Tout « Non �
 | A3 | Chaînes de cotes fermées : la somme d'une chaîne égale la cote d'ensemble | | | |
 | A4 | **(bloquant)** Aucun texte n'en recouvre un autre ni ne rend une cote illisible | | | |
 | A5 | Tableau des surfaces : noms et surfaces justes (comparer au `spec.json`) | | | |
-| A6 | Unités : longueurs en mm, surfaces en m², aucun cm ni m | | | |
+| A6 | Unités : longueurs en cm (`280 cm`, `280,5 cm`), surfaces en m², aucun mm ni m affiché (D83, 2026-12-05) | | | |
 | A7 | IMM-01 : les quatre niveaux identiques (mêmes cotes, mêmes surfaces) | | | |
 
 La liste détaillée de M20 (`docs/phases/M20-review-checklist.md`) reste valable pour un projet réel

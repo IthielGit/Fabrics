@@ -20,6 +20,11 @@ Vite) (open source MIT, clone local
 Revit : plans professionnels, métrés traçables, IFC, **DQE chiffré** (autorisé depuis D76) et
 assistant IA. La **scène Pascal** est l'unique source de vérité des projets Plan (D79).
 
+**Depuis le 2026-12-05 (D83 à D87, ADR 0008) : Fabrics unifié.** Il n'y a plus de distinction entre
+Fabrics et Pascal. Tout le code devient du code Fabrics, avec un seul propriétaire par capacité, un
+seul jeu d'outils (npm, Vitest, oxlint), un seul système de textes (Lingui), et des gardes
+automatiques contre les doublons. Le passage se fait au jalon M24 bis, lots U0 à U10.
+
 ## Ordre de lecture des documents
 
 | Ordre | Fichier | Rôle |
@@ -35,7 +40,7 @@ assistant IA. La **scène Pascal** est l'unique source de vérité des projets P
 | — | `supabase/schema.sql` | Schéma de base de données (jalon M13 uniquement) |
 | — | `docs/capabilities.md` | Registre unique des capacités (à partir de M17) : un module propriétaire par capacité |
 | — | `docs/regression-checklist.md` | Liste de non-régression (à partir de M17) |
-| — | `AGENTS.md`, `DECISIONS.md`, `CONTRIBUTING.md` de Pascal | Règles du code de `packages/pascal/` (à partir de M17) |
+| — | `docs/adr/0008-fabrics-unifie.md` | Fabrics unifié (M24 bis) : plus de distinction Fabrics / Pascal |
 
 Il n'existe **qu'un seul roadmap** : `docs/03-ROADMAP.md`. Aucun autre fichier ne doit en tenir lieu.
 
@@ -116,10 +121,9 @@ L'utilisateur part de zéro sur VS Code. Il ne lit pas forcément le code.
 - TypeScript strict. Pas de `any` sauf justification en commentaire.
 - Composants React en fonctions, un composant par fichier, nommage `PascalCase.tsx`.
 - Code (variables, fonctions, fichiers) en **anglais** ; interface utilisateur en **français**.
-  Système de traduction retenu en M17 : **Lingui** (catalogue français de Pascal, choix de
-  l'utilisateur du 2026-11-18, ADR 0003). Les composants repris de Pascal passent par Lingui ; les
-  textes de `src/i18n/fr.ts` y sont versés écran par écran en M19 (lot A), puis `fr.ts` disparaît.
-  D'ici là, un texte d'un écran Fabrics pas encore reconstruit reste dans `fr.ts`.
+  Système de traduction : **Lingui seul** (ADR 0003, D86). Tout nouveau texte va dans Lingui. Les
+  textes restants de `src/i18n/fr.ts` y sont versés écran par écran au lot U8 de M24 bis, puis
+  `fr.ts` disparaît. D'ici là, on ne touche un texte de `fr.ts` que pour le corriger.
 - Logique métier (géométrie, métrés, unités) dans `src/features/*/` en **fonctions pures**,
   testées avec Vitest. Aucun calcul de métré dans un composant React.
 - **Unités : longueurs en centimètres partout (choix de l'utilisateur du 2026-12-05, remplace les
@@ -133,8 +137,10 @@ L'utilisateur part de zéro sur VS Code. Il ne lit pas forcément le code.
   **Seule exception (D23-17, choix de l'utilisateur le 2026-11-26)** : dans le DQE et ses exports,
   la quantité d'un poste s'écrit dans l'unité de ce poste (`12,50 ml × 8 500,0 Ar/ml`), comme dans les
   devis du BTP. Plans, métrés, cotes et nomenclatures restent en cm.
-- Code de `packages/pascal/` : on y suit les conventions de Pascal (Biome, Lingui, règles E-001…) ;
-  chaque modification de Fabrics y est notée dans `packages/pascal/FABRICS_CHANGES.md`.
+- Code de `packages/pascal/` (jusqu'au déménagement du lot U2 de M24 bis, ADR 0008) : c'est du code
+  Fabrics. On garde le format de Biome pour que `lint:pascal` passe, et chaque modification est
+  notée dans `packages/pascal/FABRICS_CHANGES.md`. Les règles propres à Pascal **ne s'appliquent
+  plus** : `AGENTS.md`, `DECISIONS.md`, `CONTRIBUTING.md`, PR, dépendances, publication, règles E-001….
 - Identifiants : `crypto.randomUUID()`.
 - Styles : Tailwind CSS uniquement.
 
@@ -143,7 +149,7 @@ L'utilisateur part de zéro sur VS Code. Il ne lit pas forcément le code.
 ```bash
 npm run dev      # serveur de développement → http://localhost:5173
 npm run build    # vérification TypeScript + build de production
-npm run lint     # ESLint
+npm run lint     # oxlint
 npm test         # Vitest (à partir du jalon M1)
 # À partir de M17 :
 npm run test:pascal   # tests des paquets Pascal (bun)
@@ -155,6 +161,6 @@ npm run check:all     # tout : build, lint, tests, références, doublons
 
 - [ ] Le critère d'acceptation de `docs/03-ROADMAP.md` est rempli et testé dans le navigateur
 - [ ] `npm run build`, `npm run lint` et `npm test` passent (`npm test` à partir du jalon M1)
-- [ ] Les textes d'interface sont en français via `src/i18n/fr.ts`
+- [ ] Les textes d'interface sont en français via Lingui
 - [ ] La case est cochée dans la roadmap et `docs/PROGRESS.md` est à jour
 - [ ] L'utilisateur sait comment vérifier le résultat
