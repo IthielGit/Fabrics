@@ -2,58 +2,58 @@
 Projet;Exemple : grande maison R+3
 Date;17/11/2026
 Application;Fabrics
-Unités;Longueurs en mm, surfaces en m², volumes en m³
+Unités;Longueurs en cm, surfaces en m², volumes en m³
 Remarque;Surface au sol : surface de chaque pièce, trémies d’escalier retirées.
 
 Vos pièces
-Niveau;Pièce;Dimensions (mm);Périmètre (mm);Hauteur sous plafond (mm);Surface au sol (m²)
-Rez-de-chaussée;Séjour;4400 × 9600;28000;2500;42,24
-Rez-de-chaussée;Hall;2800 × 9600;24800;2500;26,88
-Rez-de-chaussée;Cuisine;4000 × 4700;17400;2500;18,80
-Rez-de-chaussée;Buanderie;1900 × 4700;13200;2500;8,93
-Rez-de-chaussée;WC;1900 × 4700;13200;2500;8,93
-Rez-de-chaussée;Garage;6000 × 6000;24000;2500;36,00
-Rez-de-chaussée;Véranda;5000 × 3800;17600;2500;19,00
-Étage 1;Chambre 1;4400 × 4700;18200;2500;20,68
-Étage 1;Chambre 2;4400 × 4700;18200;2500;20,68
-Étage 1;Palier;2800 × 9600;24800;2500;20,61
-Étage 1;Chambre 3;4000 × 4700;17400;2500;18,80
-Étage 1;Salle de bains;4000 × 4700;17400;2500;18,80
-Étage 2;Suite parentale;4400 × 4700;18200;2500;20,68
-Étage 2;Chambre des enfants;4400 × 4700;18200;2500;20,68
-Étage 2;Palier;2800 × 9600;24800;2500;20,61
-Étage 2;Salle de bains parentale;4000 × 4700;17400;2500;18,80
-Étage 2;Chambre 5;4000 × 4700;17400;2500;18,80
-Étage 3;Salle de jeux;4400 × 9600;28000;2500;42,24
-Étage 3;Palier;2800 × 9600;24800;2500;20,61
-Étage 3;Bureau;4000 × 4700;17400;2500;18,80
-Étage 3;Chambre d’amis;4000 × 4700;17400;2500;18,80
+Niveau;Pièce;Dimensions (cm);Périmètre (cm);Hauteur sous plafond (cm);Surface au sol (m²)
+Rez-de-chaussée;Séjour;440 × 960;2800;250;42,24
+Rez-de-chaussée;Hall;280 × 960;2480;250;26,88
+Rez-de-chaussée;Cuisine;400 × 470;1740;250;18,80
+Rez-de-chaussée;Buanderie;190 × 470;1320;250;8,93
+Rez-de-chaussée;WC;190 × 470;1320;250;8,93
+Rez-de-chaussée;Garage;600 × 600;2400;250;36,00
+Rez-de-chaussée;Véranda;500 × 380;1760;250;19,00
+Étage 1;Chambre 1;440 × 470;1820;250;20,68
+Étage 1;Chambre 2;440 × 470;1820;250;20,68
+Étage 1;Palier;280 × 960;2480;250;20,61
+Étage 1;Chambre 3;400 × 470;1740;250;18,80
+Étage 1;Salle de bains;400 × 470;1740;250;18,80
+Étage 2;Suite parentale;440 × 470;1820;250;20,68
+Étage 2;Chambre des enfants;440 × 470;1820;250;20,68
+Étage 2;Palier;280 × 960;2480;250;20,61
+Étage 2;Salle de bains parentale;400 × 470;1740;250;18,80
+Étage 2;Chambre 5;400 × 470;1740;250;18,80
+Étage 3;Salle de jeux;440 × 960;2800;250;42,24
+Étage 3;Palier;280 × 960;2480;250;20,61
+Étage 3;Bureau;400 × 470;1740;250;18,80
+Étage 3;Chambre d’amis;400 × 470;1740;250;18,80
 Total;;;;;460,37
 
 Plafonds
 Surface de plafond : surface au sol de la pièce, trémies d’escalier retirées. Un faux plafond est listé sur une ligne à part : sa surface n’est pas ajoutée au total.
-Niveau;Pièce;Surface de plafond (m²);Hauteur sous plafond (mm);Périmètre (mm)
-Rez-de-chaussée;Séjour;42,24;2500;28000
-Rez-de-chaussée;Hall;26,88;2500;24800
-Rez-de-chaussée;Cuisine;18,80;2500;17400
-Rez-de-chaussée;Buanderie;8,93;2500;13200
-Rez-de-chaussée;WC;8,93;2500;13200
-Rez-de-chaussée;Garage;36,00;2500;24000
-Rez-de-chaussée;Véranda;19,00;2500;17600
-Étage 1;Chambre 1;20,68;2500;18200
-Étage 1;Chambre 2;20,68;2500;18200
-Étage 1;Palier;20,61;2500;24800
-Étage 1;Chambre 3;18,80;2500;17400
-Étage 1;Salle de bains;18,80;2500;17400
-Étage 2;Suite parentale;20,68;2500;18200
-Étage 2;Chambre des enfants;20,68;2500;18200
-Étage 2;Palier;20,61;2500;24800
-Étage 2;Salle de bains parentale;18,80;2500;17400
-Étage 2;Chambre 5;18,80;2500;17400
-Étage 3;Salle de jeux;42,24;2500;28000
-Étage 3;Palier;20,61;2500;24800
-Étage 3;Bureau;18,80;2500;17400
-Étage 3;Chambre d’amis;18,80;2500;17400
+Niveau;Pièce;Surface de plafond (m²);Hauteur sous plafond (cm);Périmètre (cm)
+Rez-de-chaussée;Séjour;42,24;250;2800
+Rez-de-chaussée;Hall;26,88;250;2480
+Rez-de-chaussée;Cuisine;18,80;250;1740
+Rez-de-chaussée;Buanderie;8,93;250;1320
+Rez-de-chaussée;WC;8,93;250;1320
+Rez-de-chaussée;Garage;36,00;250;2400
+Rez-de-chaussée;Véranda;19,00;250;1760
+Étage 1;Chambre 1;20,68;250;1820
+Étage 1;Chambre 2;20,68;250;1820
+Étage 1;Palier;20,61;250;2480
+Étage 1;Chambre 3;18,80;250;1740
+Étage 1;Salle de bains;18,80;250;1740
+Étage 2;Suite parentale;20,68;250;1820
+Étage 2;Chambre des enfants;20,68;250;1820
+Étage 2;Palier;20,61;250;2480
+Étage 2;Salle de bains parentale;18,80;250;1740
+Étage 2;Chambre 5;18,80;250;1740
+Étage 3;Salle de jeux;42,24;250;2800
+Étage 3;Palier;20,61;250;2480
+Étage 3;Bureau;18,80;250;1740
+Étage 3;Chambre d’amis;18,80;250;1740
 Total;;460,37;;
 
 Récapitulatif

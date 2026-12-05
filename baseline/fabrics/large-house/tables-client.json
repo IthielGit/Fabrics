@@ -12,15 +12,15 @@
         "align": "left"
       },
       {
-        "header": "Dimensions (mm)",
+        "header": "Dimensions (cm)",
         "align": "right"
       },
       {
-        "header": "Périmètre (mm)",
+        "header": "Périmètre (cm)",
         "align": "right"
       },
       {
-        "header": "Hauteur sous plafond (mm)",
+        "header": "Hauteur sous plafond (cm)",
         "align": "right"
       },
       {
@@ -32,15 +32,15 @@
       [
         "Rez-de-chaussée",
         "Séjour",
-        "4400 × 9600",
+        "440 × 960",
         {
-          "text": "28000",
-          "value": 28000,
+          "text": "2800",
+          "value": 2800,
           "unit": "mm"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
@@ -52,15 +52,15 @@
       [
         "Rez-de-chaussée",
         "Hall",
-        "2800 × 9600",
+        "280 × 960",
         {
-          "text": "24800",
-          "value": 24800,
+          "text": "2480",
+          "value": 2480,
           "unit": "mm"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
@@ -72,15 +72,15 @@
       [
         "Rez-de-chaussée",
         "Cuisine",
-        "4000 × 4700",
+        "400 × 470",
         {
-          "text": "17400",
-          "value": 17400,
+          "text": "1740",
+          "value": 1740,
           "unit": "mm"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
@@ -92,15 +92,15 @@
       [
         "Rez-de-chaussée",
         "Buanderie",
-        "1900 × 4700",
+        "190 × 470",
         {
-          "text": "13200",
-          "value": 13200,
+          "text": "1320",
+          "value": 1320,
           "unit": "mm"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
@@ -112,15 +112,15 @@
       [
         "Rez-de-chaussée",
         "WC",
-        "1900 × 4700",
+        "190 × 470",
         {
-          "text": "13200",
-          "value": 13200,
+          "text": "1320",
+          "value": 1320,
           "unit": "mm"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
@@ -132,15 +132,15 @@
       [
         "Rez-de-chaussée",
         "Garage",
-        "6000 × 6000",
+        "600 × 600",
         {
-          "text": "24000",
-          "value": 24000,
+          "text": "2400",
+          "value": 2400,
           "unit": "mm"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
@@ -152,15 +152,15 @@
       [
         "Rez-de-chaussée",
         "Véranda",
-        "5000 × 3800",
+        "500 × 380",
         {
-          "text": "17600",
-          "value": 17600,
+          "text": "1760",
+          "value": 1760,
           "unit": "mm"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
@@ -172,15 +172,15 @@
       [
         "Étage 1",
         "Chambre 1",
-        "4400 × 4700",
+        "440 × 470",
         {
-          "text": "18200",
-          "value": 18200,
+          "text": "1820",
+          "value": 1820,
           "unit": "mm"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
@@ -192,15 +192,15 @@
       [
         "Étage 1",
         "Chambre 2",
-        "4400 × 4700",
+        "440 × 470",
         {
-          "text": "18200",
-          "value": 18200,
+          "text": "1820",
+          "value": 1820,
           "unit": "mm"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
@@ -212,15 +212,15 @@
       [
         "Étage 1",
         "Palier",
-        "2800 × 9600",
+        "280 × 960",
         {
-          "text": "24800",
-          "value": 24800,
+          "text": "2480",
+          "value": 2480,
           "unit": "mm"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
@@ -232,15 +232,15 @@
       [
         "Étage 1",
         "Chambre 3",
-        "4000 × 4700",
+        "400 × 470",
         {
-          "text": "17400",
-          "value": 17400,
+          "text": "1740",
+          "value": 1740,
           "unit": "mm"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
@@ -252,15 +252,15 @@
       [
         "Étage 1",
         "Salle de bains",
-        "4000 × 4700",
+        "400 × 470",
         {
-          "text": "17400",
-          "value": 17400,
+          "text": "1740",
+          "value": 1740,
           "unit": "mm"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
@@ -272,15 +272,15 @@
       [
         "Étage 2",
         "Suite parentale",
-        "4400 × 4700",
+        "440 × 470",
         {
-          "text": "18200",
-          "value": 18200,
+          "text": "1820",
+          "value": 1820,
           "unit": "mm"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
@@ -292,15 +292,15 @@
       [
         "Étage 2",
         "Chambre des enfants",
-        "4400 × 4700",
+        "440 × 470",
         {
-          "text": "18200",
-          "value": 18200,
+          "text": "1820",
+          "value": 1820,
           "unit": "mm"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
@@ -312,15 +312,15 @@
       [
         "Étage 2",
         "Palier",
-        "2800 × 9600",
+        "280 × 960",
         {
-          "text": "24800",
-          "value": 24800,
+          "text": "2480",
+          "value": 2480,
           "unit": "mm"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
@@ -332,15 +332,15 @@
       [
         "Étage 2",
         "Salle de bains parentale",
-        "4000 × 4700",
+        "400 × 470",
         {
-          "text": "17400",
-          "value": 17400,
+          "text": "1740",
+          "value": 1740,
           "unit": "mm"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
@@ -352,15 +352,15 @@
       [
         "Étage 2",
         "Chambre 5",
-        "4000 × 4700",
+        "400 × 470",
         {
-          "text": "17400",
-          "value": 17400,
+          "text": "1740",
+          "value": 1740,
           "unit": "mm"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
@@ -372,15 +372,15 @@
       [
         "Étage 3",
         "Salle de jeux",
-        "4400 × 9600",
+        "440 × 960",
         {
-          "text": "28000",
-          "value": 28000,
+          "text": "2800",
+          "value": 2800,
           "unit": "mm"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
@@ -392,15 +392,15 @@
       [
         "Étage 3",
         "Palier",
-        "2800 × 9600",
+        "280 × 960",
         {
-          "text": "24800",
-          "value": 24800,
+          "text": "2480",
+          "value": 2480,
           "unit": "mm"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
@@ -412,15 +412,15 @@
       [
         "Étage 3",
         "Bureau",
-        "4000 × 4700",
+        "400 × 470",
         {
-          "text": "17400",
-          "value": 17400,
+          "text": "1740",
+          "value": 1740,
           "unit": "mm"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
@@ -432,15 +432,15 @@
       [
         "Étage 3",
         "Chambre d’amis",
-        "4000 × 4700",
+        "400 × 470",
         {
-          "text": "17400",
-          "value": 17400,
+          "text": "1740",
+          "value": 1740,
           "unit": "mm"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
@@ -481,11 +481,11 @@
         "align": "right"
       },
       {
-        "header": "Hauteur sous plafond (mm)",
+        "header": "Hauteur sous plafond (cm)",
         "align": "right"
       },
       {
-        "header": "Périmètre (mm)",
+        "header": "Périmètre (cm)",
         "align": "right"
       }
     ],
@@ -499,13 +499,13 @@
           "unit": "m2"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
-          "text": "28000",
-          "value": 28000,
+          "text": "2800",
+          "value": 2800,
           "unit": "mm"
         }
       ],
@@ -518,13 +518,13 @@
           "unit": "m2"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
-          "text": "24800",
-          "value": 24800,
+          "text": "2480",
+          "value": 2480,
           "unit": "mm"
         }
       ],
@@ -537,13 +537,13 @@
           "unit": "m2"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
-          "text": "17400",
-          "value": 17400,
+          "text": "1740",
+          "value": 1740,
           "unit": "mm"
         }
       ],
@@ -556,13 +556,13 @@
           "unit": "m2"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
-          "text": "13200",
-          "value": 13200,
+          "text": "1320",
+          "value": 1320,
           "unit": "mm"
         }
       ],
@@ -575,13 +575,13 @@
           "unit": "m2"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
-          "text": "13200",
-          "value": 13200,
+          "text": "1320",
+          "value": 1320,
           "unit": "mm"
         }
       ],
@@ -594,13 +594,13 @@
           "unit": "m2"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
-          "text": "24000",
-          "value": 24000,
+          "text": "2400",
+          "value": 2400,
           "unit": "mm"
         }
       ],
@@ -613,13 +613,13 @@
           "unit": "m2"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
-          "text": "17600",
-          "value": 17600,
+          "text": "1760",
+          "value": 1760,
           "unit": "mm"
         }
       ],
@@ -632,13 +632,13 @@
           "unit": "m2"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
-          "text": "18200",
-          "value": 18200,
+          "text": "1820",
+          "value": 1820,
           "unit": "mm"
         }
       ],
@@ -651,13 +651,13 @@
           "unit": "m2"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
-          "text": "18200",
-          "value": 18200,
+          "text": "1820",
+          "value": 1820,
           "unit": "mm"
         }
       ],
@@ -670,13 +670,13 @@
           "unit": "m2"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
-          "text": "24800",
-          "value": 24800,
+          "text": "2480",
+          "value": 2480,
           "unit": "mm"
         }
       ],
@@ -689,13 +689,13 @@
           "unit": "m2"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
-          "text": "17400",
-          "value": 17400,
+          "text": "1740",
+          "value": 1740,
           "unit": "mm"
         }
       ],
@@ -708,13 +708,13 @@
           "unit": "m2"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
-          "text": "17400",
-          "value": 17400,
+          "text": "1740",
+          "value": 1740,
           "unit": "mm"
         }
       ],
@@ -727,13 +727,13 @@
           "unit": "m2"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
-          "text": "18200",
-          "value": 18200,
+          "text": "1820",
+          "value": 1820,
           "unit": "mm"
         }
       ],
@@ -746,13 +746,13 @@
           "unit": "m2"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
-          "text": "18200",
-          "value": 18200,
+          "text": "1820",
+          "value": 1820,
           "unit": "mm"
         }
       ],
@@ -765,13 +765,13 @@
           "unit": "m2"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
-          "text": "24800",
-          "value": 24800,
+          "text": "2480",
+          "value": 2480,
           "unit": "mm"
         }
       ],
@@ -784,13 +784,13 @@
           "unit": "m2"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
-          "text": "17400",
-          "value": 17400,
+          "text": "1740",
+          "value": 1740,
           "unit": "mm"
         }
       ],
@@ -803,13 +803,13 @@
           "unit": "m2"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
-          "text": "17400",
-          "value": 17400,
+          "text": "1740",
+          "value": 1740,
           "unit": "mm"
         }
       ],
@@ -822,13 +822,13 @@
           "unit": "m2"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
-          "text": "28000",
-          "value": 28000,
+          "text": "2800",
+          "value": 2800,
           "unit": "mm"
         }
       ],
@@ -841,13 +841,13 @@
           "unit": "m2"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
-          "text": "24800",
-          "value": 24800,
+          "text": "2480",
+          "value": 2480,
           "unit": "mm"
         }
       ],
@@ -860,13 +860,13 @@
           "unit": "m2"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
-          "text": "17400",
-          "value": 17400,
+          "text": "1740",
+          "value": 1740,
           "unit": "mm"
         }
       ],
@@ -879,13 +879,13 @@
           "unit": "m2"
         },
         {
-          "text": "2500",
-          "value": 2500,
+          "text": "250",
+          "value": 250,
           "unit": "mm"
         },
         {
-          "text": "17400",
-          "value": 17400,
+          "text": "1740",
+          "value": 1740,
           "unit": "mm"
         }
       ]
