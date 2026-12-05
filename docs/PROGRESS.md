@@ -4,7 +4,7 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## État actuel
 
-- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés). Suite : U0.
+- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes). Suite : U1 à U10 enchaînés, essai à la fin (demande de l'utilisateur).
 - **Jalon précédent :** M24 Contrôles qualité, performance et sécurité (gate G7), en cours depuis le 2026-11-28 (plan replanifié : `docs/phases/M24-plan.md`, décisions `M24-decisions.md`). Fait : contrôles (24.1), imports et exports sûrs (24.2), ne rien perdre (24.3, sauvegarde, journal d'audit). **Reste** (plan à six sous-lots, `docs/03-ROADMAP.md`) : 24.4 plans d'essai et anti-régression, 24.5 performance (seuils D24-1), 24.6 revue et gate G7. **À faire de l'utilisateur** : lancer `supabase/m24-audit.sql` dans Supabase ; valider D24-1 à D24-9. M23 Bibliothèque de prix et DQE **terminé et validé par l'utilisateur le 2026-11-27 : gate G6 validé** ; contrôle des scripts SQL ajouté à `npm run check:all` (PGlite). M22 Échanges IFC **terminé et validé par l'utilisateur le 2026-11-24** (essai dans le navigateur et HOUSE-01 dans 2 visionneuses : **gate G5 validé**). M21 : sous-lots faits, essai de l'utilisateur OK le 2026-11-24 ; **gate G4 encore ouvert** (revue d'un métreur à faire). M20 : tous les sous-lots faits, essai de l'utilisateur OK le 2026-11-23 ; **gate G3 encore ouvert** (mesure à la règle confirmée et revue d'un professionnel à faire). M19 terminé, **gate G2 validé PASS par l'utilisateur le 2026-11-21**.
 - **Branche :** tout le travail se fait sur la branche `pascal` (commit + push sur `pascal`). `main` est la version en ligne : chaque push la redéploie. On fusionne `pascal` dans `main` seulement avec l'accord explicite de l'utilisateur, après un `npm run check:all` réussi (mises à jour M17 → M24 mises en production le 2026-12-04, correctifs le 2026-12-05).
 - **Lot Performance :** lots 1 et 2 faits (lot 2 le 2026-12-04, essai de l'utilisateur à faire) ; lot 3 remis à plus tard (voir « Idées »).
@@ -54,6 +54,24 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 | M25 Assistant IA (G8) | à faire | |
 
 ## Journal
+
+### 2026-12-05 — M24 bis · U0 Décisions, documents, gardes : fait
+
+- **Documents** (commit `b6baaf4`) : ADR 0008 « Fabrics unifié » (remplace 0002, clôt 0004) ; grilles de revue
+  M24 A6 et M20 D5 en cm ; CLAUDE.md (Lingui seul, oxlint, règles de Pascal non applicables) ; les 5 lignes
+  « à décider » de `capabilities.md` ont un propriétaire ; branche, commande Cloudflare, arborescence, périmètre
+  de `01-PRODUIT.md` et `PRODUCT.md` (DQE, collaboration, thème sombre) mis à jour.
+- **Gardes** (commit `0351eb2`) : `npm run check:unified` (garde 1 unités, 3 nommage, 5 doublons de tout le code
+  avec jscpd, 6 capacités, 7 valeurs par défaut) et `npm run check:display` (garde 2 : maison d'exemple ouverte
+  dans Chromium, 3D, 2D, Métrés, Contrôles ; aucune longueur en m ou en mm). Les deux sont dans `check:all`.
+  Elles fonctionnent en **cliquet** sur `baseline/unified/` : les écarts d'aujourd'hui sont listés, tout nouvel
+  écart bloque, et un écart corrigé fait baisser la référence (`-- --update`). Gardes 4 (imports) et 8 (baseline
+  métrés/DQE) : tests existants.
+- **État mesuré** : unités 388 écarts, nommage 6 047, doublons 1 096 (3,3 %), capacités 0 (bloquante pour de bon),
+  valeurs par défaut 12, affichage 0. Essai : un fichier avec `${x.toFixed(2)} m` et « pascal » est bien refusé.
+- Démarrage de Vite et Chromium mis en commun (`scripts/lib/app-browser.mjs`), repris par `visual-3d.mjs`.
+- Remarque pour U4/U8 : l'escalier du plan 2D affiche encore « UP » et « 8 R @ 18 · T 21.9 · CLR W 100 »
+  (notation anglaise de Pascal).
 
 ### 2026-12-05 — M24 bis · P1 Déplacer avec précision plusieurs murs alignés : fait (essai de l'utilisateur à faire)
 

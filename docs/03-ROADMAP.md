@@ -1520,7 +1520,8 @@ du jalon, à verser dans `docs/capabilities.md` et l'ADR 0008 au lot U0).
 
 - [x] **P1** Déplacer avec précision plusieurs murs alignés (champ « Déplacer les murs » en cm, boutons − / +,
       flèches du clavier, une seule annulation) — fait le 2026-12-05
-- [ ] **U0** Décisions D83 à D87, ADR 0008, contradictions des documents corrigées, gardes 1 à 8 en mode signalement
+- [x] **U0** Décisions D83 à D87, ADR 0008, contradictions des documents corrigées, gardes 1 à 8 en cliquet
+      (`check:unified`, `check:display`, références `baseline/unified/`) — fait le 2026-12-05
 - [ ] **U1** Doublons visibles : un seul export PDF, angles de murs, cotes, altitudes de niveau, barre d'échelle en cm
 - [ ] **U2** Déménagement : `packages/pascal/packages/*` → `packages/*`, `@pascal-app/*` → `@fabrics/*`, npm workspaces, `packages/pascal/` supprimé
 - [ ] **U3** Outils : Vitest + oxlint pour tout le code (Biome et `bun test` retirés)
