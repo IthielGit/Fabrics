@@ -16,7 +16,7 @@ Relevé du 2026-11-17 (M17), à partir du clone de Pascal Editor au commit `7f30
 
 | Contenu | Emplacement | Licence | État |
 |---|---|---|---|
-| Polices du PDF : GeistMono, Liberation Sans | `packages/pascal/packages/editor/src/lib/floorplan/pdf-fonts/` | SIL OFL 1.1 (fichiers `LICENSE-*.txt` présents) | Confirmé |
+| Polices du PDF : Liberation Sans (GeistMono retirée avec l’export pdfkit, M24 bis U1) | `packages/pascal/packages/editor/src/lib/floorplan/pdf-fonts/` | SIL OFL 1.1 (fichiers `LICENSE-*.txt` présents) | Confirmé |
 | Médias de démonstration (MP4, GIF) | `packages/pascal/docs/media/next-demo/` | CC BY 4.0 (`LICENSE.md`) | Confirmé, attribution requise |
 | Polices de l'application : Plus Jakarta Sans, Geist (`public/fonts`, `app/fonts`) | `packages/pascal/apps/editor/` | OFL 1.1 en amont | **À vérifier** (aucun fichier de licence dans le dépôt) |
 | 145 objets 3D (GLB) et vignettes | `packages/pascal/apps/editor/public/items/` | Non indiquée | **À vérifier** avant toute diffusion |

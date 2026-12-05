@@ -1522,7 +1522,9 @@ du jalon, à verser dans `docs/capabilities.md` et l'ADR 0008 au lot U0).
       flèches du clavier, une seule annulation) — fait le 2026-12-05
 - [x] **U0** Décisions D83 à D87, ADR 0008, contradictions des documents corrigées, gardes 1 à 8 en cliquet
       (`check:unified`, `check:display`, références `baseline/unified/`) — fait le 2026-12-05
-- [ ] **U1** Doublons visibles : un seul export PDF, angles de murs, cotes, altitudes de niveau, barre d'échelle en cm
+- [x] **U1** Doublons visibles : un seul export PDF (A1), altitudes de niveau du cœur (A4), barre d'échelle en cm
+      (A5) — fait le 2026-12-05. Angles de murs (A2) et cotes (A3) changent les métrés et l'éditeur : traités
+      avec le modèle en U5 et avec l'éditeur unique en U6
 - [ ] **U2** Déménagement : `packages/pascal/packages/*` → `packages/*`, `@pascal-app/*` → `@fabrics/*`, npm workspaces, `packages/pascal/` supprimé
 - [ ] **U3** Outils : Vitest + oxlint pour tout le code (Biome et `bun test` retirés)
 - [ ] **U4** Unités : une seule fonction de mise en forme et de saisie ; garde unités et test d'affichage bloquants

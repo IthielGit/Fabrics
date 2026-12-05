@@ -157,7 +157,6 @@ export default function ViewsPdfDialog({
           ),
           side,
         },
-        scaleBarUnit: fr.export.cartouche.scaleBarUnit,
         northAngle: showNorth ? northAngle : undefined,
         northLabel: fr.viewer3d.cardinal.north,
         note: execution ? fr.dimensioning.baysNote : undefined,

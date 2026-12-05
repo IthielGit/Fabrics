@@ -216,7 +216,6 @@ export async function exportProject(project: Project, options: ExportOptions): P
       },
       fr.export.cartouche,
     ),
-    scaleBarUnit: fr.export.cartouche.scaleBarUnit,
     northAngle: doc.plan?.northAngle ?? 0,
     northLabel: fr.viewer3d.cardinal.north,
     // Note sur les baies : imprimée sur tout document d'exécution (D39).

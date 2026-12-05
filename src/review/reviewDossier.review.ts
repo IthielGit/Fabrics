@@ -84,7 +84,6 @@ describe.each(PROJECTS)('dossier de revue $key', ({ key, name, document }) => {
               { label: fr.export.cartouche.dateLabel, value: DATE_TEXT },
               { label: fr.export.cartouche.sheetLabel, value: format.toUpperCase() },
             ],
-            scaleBarUnit: fr.export.cartouche.scaleBarUnit,
           })
           await save(`${dir}/${String(index + 1).padStart(2, '0')}-plan-${level.name}-1-${scale}-${format}.pdf`, blob)
           written = true

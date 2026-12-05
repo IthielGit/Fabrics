@@ -9,12 +9,10 @@ import {
 import { FloorplanPreview } from '@pascal-app/viewer/ui'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { z } from 'zod'
-import { DEFAULT_FLOORPLAN_ANNOTATION_VISIBILITY } from './annotation-visibility'
-import { collectFloorplanGeometry, floorplanExportInstalledPlugins } from './floorplan-export'
 
 // Plugin API v1, no-install case: a plugin kind's floor-plan output appears in
-// the read-only preview and the PDF export only while the project has the
-// plugin installed.
+// the read-only preview only while the project has the plugin installed.
+// (Fabrics: the Pascal PDF export was removed, M24 bis U1 A1.)
 
 const PLUGIN_ID = 'fixture:floorplan'
 const KIND = 'fixture:bed'
@@ -80,20 +78,6 @@ afterEach(() => {
   restoreRegistry()
 })
 
-function exportedIds(installedPlugins: readonly string[] | undefined) {
-  return collectFloorplanGeometry(
-    nodes,
-    level.id,
-    'full',
-    'metric',
-    'meters',
-    DEFAULT_FLOORPLAN_ANNOTATION_VISIBILITY,
-    'floor-plan',
-    'both',
-    installedPlugins,
-  ).map(({ id }) => id)
-}
-
 function previewMarkup(installedPlugins: readonly string[]) {
   return renderToStaticMarkup(
     <FloorplanPreview
@@ -109,29 +93,5 @@ describe('floor-plan output of a plugin kind', () => {
   test('the read-only preview draws it only while the plugin is installed', () => {
     expect(previewMarkup([PLUGIN_ID])).toContain(MARKER_FILL)
     expect(previewMarkup([])).not.toContain(MARKER_FILL)
-  })
-
-  test('the PDF export draws level and linked-level kinds while the plugin is installed', () => {
-    expect(exportedIds([PLUGIN_ID]).sort()).toEqual([bed.id, shaft.id].sort())
-  })
-
-  test('the PDF export omits level and linked-level kinds while the plugin is not installed', () => {
-    expect(exportedIds([])).toEqual([])
-  })
-
-  test('a legacy scene without explicit install state draws every loaded plugin kind', () => {
-    const legacy = floorplanExportInstalledPlugins({
-      installedPlugins: ['host:default-panel'],
-      hasExplicitPluginInstallState: false,
-    })
-
-    expect(legacy).toBeUndefined()
-    expect(exportedIds(legacy).sort()).toEqual([bed.id, shaft.id].sort())
-    expect(
-      floorplanExportInstalledPlugins({
-        installedPlugins: [],
-        hasExplicitPluginInstallState: true,
-      }),
-    ).toEqual([])
   })
 })

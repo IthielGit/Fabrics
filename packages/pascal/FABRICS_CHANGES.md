@@ -256,3 +256,35 @@ l'hôte, Pascal se comporte exactement comme avant (mètres, 1 décimale, menu d
   sélection multiple (`floorplan-group-action-menu.tsx`) : champ « Déplacer les murs » (cm), boutons − / +
   fléchés dans le sens de l'écran, Entrée = sens +.
 - Textes `editor.alignedWalls.*` dans `i18n/fabrics-fr.json` et `en`/`fr` `messages.po`.
+
+## 2026-12-05 — Un seul export PDF (M24 bis, U1, A1)
+
+Fabrics garde un seul export PDF de plan, le sien (jsPDF, `src/features/export`) ; ADR 0007 et 0008.
+
+- `editor/src/components/ui/sidebar/panels/settings-panel/index.tsx` : sous-section « Floor plan » de
+  l'export retirée (boutons « Full floor plan » / « Structure only », `handleFloorplanExport`) et bloc
+  « Send to Blender » retiré (bouton, lien vers l'extension, messages, `handleSendToBlender`), service externe
+  sans ADR. Les exports de maquette (GLB, USDZ, STL, OBJ, IFC) et l'impression 3D (`PrintExportButton`)
+  restent ; leurs boutons ne dépendent plus que de `activeModelExport` et `modelExport`.
+- `editor/src/lib/floorplan/floorplan-export.tsx` : `exportFloorplanPdf` et tout ce qu'il était seul à
+  utiliser (montage SVG caché, mise en page A4, pages de nomenclatures, `collectFloorplanGeometry`,
+  `resolveExportLevels`…) retirés. Restent les aides partagées : `collectFloorplanSchedules`,
+  `isFloorplanNodeInExportScope`, `resolveFloorplanExportViewState`, `resolveFloorplanExportRotationDeg`,
+  `filterFloorplanExportOverlay`, `resolveFloorplanExportNodeGeometry`, `partitionFloorplanExportOverlay`,
+  `isFloorplanExportAnnotationGeometry`.
+- `editor/src/lib/floorplan/sheet-export.ts` : `exportSheetsToPdf`, `SheetPdfPage`, `SheetPdfWindow` et
+  `POINTS_PER_INCH` retirés ; `collectSheetGeometry` (lu par `src/features/scene/view/levelPlanSymbols.ts`)
+  et `resolveSheetRotationDeg` restent.
+- Supprimés : `floorplan-pdfkit-document.ts`, `floorplan-pdfkit-renderer.ts` (+ test),
+  `pdfkit-standard-fonts.d.ts`, `sheet-export.test.ts`, `pdf-fonts/GeistMono-*.ttf` et
+  `LICENSE-GeistMono.txt` (les polices Liberation Sans restent : l'export PDF de Fabrics les lit),
+  `editor/src/lib/send-to-app.ts` (+ test), `editor/src/store/use-send-to-app.ts`,
+  `apps/editor/lib/floorplan-export-surface.test.ts`.
+- `editor/src/index.tsx` : n'exporte plus `exportFloorplanPdf`, `exportSheetsToPdf`, `POINTS_PER_INCH`,
+  `SheetPdfPage`, `SheetPdfWindow` (le type `FloorplanExportScope` reste).
+- Tests adaptés : `floorplan-export.test.ts` (seuls les tests des aides gardées restent),
+  `floorplan-plugin-install.test.tsx` (seul le test de l'aperçu reste).
+- `editor/package.json` : dépendances `pdfkit`, `blob-stream`, `@types/pdfkit`, `@types/blob-stream`
+  retirées. `bun.lock` reste à régénérer (`bun install --cwd packages/pascal`, sans `--frozen-lockfile`) :
+  d'ici là, `npm run install:pascal` (gelé) refuse le manifeste modifié.
+- Catalogues Lingui (`messages.po`) non nettoyés : les identifiants devenus inutiles sont sans effet.

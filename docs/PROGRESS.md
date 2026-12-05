@@ -55,6 +55,19 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-05 — M24 bis · U1 Doublons visibles : fait (A1, A4, A5 ; A2 en U5, A3 en U6)
+
+- **A1, un seul export PDF** : l'export PDF du plan du panneau Réglages (pdfkit, « Full floor plan / Structure
+  only ») et « Send to Blender » sont retirés ; `pdfkit` et `blob-stream` enlevés des dépendances, `bun.lock`
+  régénéré. `collectSheetGeometry` (géométrie des escaliers et du mobilier pour les feuilles, ADR 0007) reste.
+  Garde : `src/` ne peut plus importer `pdfkit`, `exportSheetsToPdf` ni `exportFloorplanPdf`.
+- **A4, altitudes des niveaux** : `toFabricsView.ts` lit `getLevelElevations` du cœur (comme la 3D) au lieu de
+  refaire l'empilement ; baseline des métrés identique. Constantes `PASCAL_WALL_THICKNESS` / `PASCAL_LEVEL_HEIGHT`
+  remplacées par celles du cœur.
+- **A5, barre d'échelle des PDF en cm** : graduations par la fonction d'unités unique (`scaleBarLabels`, testée) ;
+  le libellé `scaleBarUnit` (« mm ») disparaît des 7 appelants.
+- Gardes : unités 386 (−2), nommage 6 020 (−27), valeurs par défaut 9 (−3).
+
 ### 2026-12-05 — M24 bis · U0 Décisions, documents, gardes : fait
 
 - **Documents** (commit `b6baaf4`) : ADR 0008 « Fabrics unifié » (remplace 0002, clôt 0004) ; grilles de revue

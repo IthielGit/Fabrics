@@ -1177,7 +1177,6 @@ export const fr = {
       dateLabel: 'Date',
       sheetLabel: 'Feuille',
       area: (area: string) => `Pièces : ${area}`,
-      scaleBarUnit: 'mm',
     },
   },
   // Import d'un fichier IFC en nouveau projet Plan (M22, 22.4, D22-6), avec son bilan.

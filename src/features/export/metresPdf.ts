@@ -384,7 +384,6 @@ export async function buildMetresPdf(
       projectName: c.projectName,
       subtitle: c.subtitle,
       fields,
-      scaleBarUnit: '',
     })
   }
   const blob = pdf.output('blob')

@@ -1,5 +1,5 @@
 {
-  "total": 388,
+  "total": 386,
   "deviations": {
     "src/components/editor/ImportDxfDialog.tsx": 3,
     "src/components/editor/useElementInteractions.ts": 1,
@@ -7,13 +7,12 @@
     "src/features/documents/pageSize.ts": 1,
     "src/features/export/metresXlsx.ts": 1,
     "src/features/export/pdf.ts": 1,
-    "src/features/export/printedPdf.ts": 1,
     "src/features/pricing/estimate.ts": 1,
     "src/features/pricing/units.ts": 2,
     "src/features/scene/fixturePlan.ts": 1,
     "src/features/scene/migrate/fixtureDocuments.ts": 1,
     "src/features/testing/planGenerator.ts": 1,
-    "src/i18n/fr.ts": 9,
+    "src/i18n/fr.ts": 8,
     "src/perf/performance.perf.ts": 1,
     "packages/pascal/packages/core/src/agent-operations/author-scene.ts": 1,
     "packages/pascal/packages/core/src/agent-operations/room-checks.ts": 1,

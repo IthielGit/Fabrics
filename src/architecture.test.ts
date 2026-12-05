@@ -4,7 +4,8 @@
  * 1. Le code de Fabrics (`src/`) n'importe Pascal que par les exports publics de ses paquets
  *    (`@pascal-app/*`), jamais par un chemin vers `packages/pascal/` ni vers leur `src/`.
  * 2. Aucun module retiré (voir `docs/adr/0003-doublons.md`) n'est importé. La liste grandit à
- *    chaque retrait (M19 : vue 3D de Fabrics, M20 : `jspdf` ou `pdfkit`, M22 : export IFC de Fabrics).
+ *    chaque retrait (M19 : vue 3D de Fabrics, M22 : export IFC de Fabrics, M24 bis U1 : `pdfkit` et
+ *    les exports PDF de Pascal `exportSheetsToPdf` / `exportFloorplanPdf`).
  * 3. Lot Performance 2 : l'accueil (tout ce que `main.tsx` importe sans `import()`) ne charge ni le
  *    moteur de Pascal ni three.js ; l'éditeur et les conversions de scène viennent à la demande.
  */
@@ -17,10 +18,14 @@ const SOURCES = import.meta.glob<string>(['./**/*.{ts,tsx}', '!./**/*.test.{ts,t
   eager: true,
 })
 
-/** Modules retirés : motif d'import interdit et raison (ADR). Vide en M17 : rien n'est retiré. */
+/** Modules retirés : motif d'import interdit et raison (ADR). */
 const RETIRED: readonly { pattern: RegExp; reason: string }[] = [
   { pattern: /features\/export\/ifc$/, reason: 'M22 (D22-4) : export IFC2x3 de Fabrics remplacé par l’exportateur IFC4 de Pascal' },
+  { pattern: /^pdfkit(?:\/|$)/, reason: 'M24 bis U1 (ADR 0007) : un seul export PDF de plan, celui de Fabrics (jsPDF, src/features/export)' },
 ]
+
+/** Exports PDF de Pascal retirés (M24 bis U1, ADR 0007) : aucun fichier de `src/` ne doit les nommer. */
+const RETIRED_PDF_EXPORTS = /\b(?:exportSheetsToPdf|exportFloorplanPdf)\b/
 
 const IMPORT = /(?:import|export)\s[^'"]*?from\s*['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]\s*\)/g
 
@@ -61,6 +66,11 @@ describe('architecture de Fabrics', () => {
         RETIRED.filter((r) => r.pattern.test(spec)).map((r) => `${file} → ${spec} (${r.reason})`),
       ),
     )
+    expect(offenders).toEqual([])
+  })
+
+  it("n'utilise pas les exports PDF de Pascal retirés (exportSheetsToPdf, exportFloorplanPdf)", () => {
+    const offenders = files.filter(([, text]) => RETIRED_PDF_EXPORTS.test(text)).map(([file]) => file)
     expect(offenders).toEqual([])
   })
 })

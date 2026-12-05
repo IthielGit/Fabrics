@@ -1,9 +1,9 @@
 {
-  "total": 12,
+  "total": 9,
   "deviations": {
-    "hauteur de niveau par défaut": 2,
+    "hauteur de niveau par défaut": 1,
     "épaisseur de dalle par défaut": 2,
-    "épaisseur de mur par défaut": 4,
+    "épaisseur de mur par défaut": 2,
     "épaisseur de mur de gaine d’ascenseur": 1,
     "épaisseur visible minimale de mur (plan)": 2,
     "épaisseur minimale de mur": 1

@@ -4,6 +4,7 @@
  * Inverse exact de `fabricsToScene` : un plan converti puis relu redonne le même document, au
  * millionième de mm près. La vue n'est jamais enregistrée : la scène reste la seule source.
  */
+import { type AnyNode, type AnyNodeId, DEFAULT_LEVEL_HEIGHT, DEFAULT_WALL_THICKNESS, getLevelElevations } from '@pascal-app/core'
 import type {
   CanvasElement,
   FabricsDocument,
@@ -94,9 +95,6 @@ const NATIVE_ORDER_BASE = 1_000_000
 const NATIVE_WALL_FILL = '#475569'
 const NATIVE_ROOM_PROPS = { fill: 'rgba(99, 102, 241, 0.18)', showLabel: true }
 
-/** Épaisseur et hauteur par défaut d'un mur de Pascal (m), comme son panneau. */
-const PASCAL_WALL_THICKNESS = 0.1
-const PASCAL_LEVEL_HEIGHT = 2.5
 const NATIVE_SLAB_THICKNESS_MM = 200
 
 /** Copie sans les clés `undefined`. */
@@ -127,13 +125,13 @@ export function sceneToFabricsView(scene: PlanScene): FabricsDocument {
     })
   const levels: Level[] = []
   const levelHeights = new Map<string, number>()
-  let previousTop: number | null = null
+  // Altitudes et hauteurs : celles du cœur, comme la 3D et le sélecteur de niveaux (M24 bis, A4).
+  const elevations = getLevelElevations(nodes as unknown as Record<AnyNodeId, AnyNode>)
   for (const node of levelNodes) {
     const meta = metaOf(node) as (FabricsNodeMeta & { slabThickness: number }) | undefined
-    const height = mToMm((node.height as number | undefined) ?? PASCAL_LEVEL_HEIGHT)
-    const base = mToMm((node.baseElevation as number | undefined) ?? 0)
-    const elevation = roundMm(previousTop === null ? base : previousTop + base)
-    previousTop = elevation + height
+    const stacked = elevations.get(node.id)
+    const height = mToMm(stacked?.height ?? (node.height as number | undefined) ?? DEFAULT_LEVEL_HEIGHT)
+    const elevation = roundMm(mToMm(stacked?.baseY ?? 0))
     const slabThickness = meta ? mToMm(meta.slabThickness) : NATIVE_SLAB_THICKNESS_MM
     levels.push({ id: meta?.id ?? node.id, name: meta ? (node.name ?? '') : nativeElementName(node), elevation, height, slabThickness })
     levelHeights.set(node.id, height)
@@ -277,10 +275,10 @@ export function sceneToFabricsView(scene: PlanScene): FabricsDocument {
       type: 'wall',
       points,
       // Mur de Pascal sans épaisseur ni hauteur : celles de son panneau (0,1 m, hauteur du niveau).
-      thickness: mToMm((first.thickness as number | undefined) ?? PASCAL_WALL_THICKNESS),
+      thickness: mToMm((first.thickness as number | undefined) ?? DEFAULT_WALL_THICKNESS),
       height:
         first.height === undefined || first.height === null
-          ? (levelHeights.get(levelNodeOf(first, nodes)?.id ?? '') ?? mToMm(PASCAL_LEVEL_HEIGHT))
+          ? (levelHeights.get(levelNodeOf(first, nodes)?.id ?? '') ?? mToMm(DEFAULT_LEVEL_HEIGHT))
           : mToMm(first.height as number),
       ...(meta.props as { fill: string; material?: WallElement['material'] }),
       ...wallLayersOf(first),

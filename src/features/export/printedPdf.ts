@@ -50,7 +50,7 @@ export async function printedDrawing(
 ) {
   const sheet = sheetSize(format, orientation)
   const placement = planPdfPlacement({ width: drawing.width, height: drawing.height }, sheet, scale, options.template ?? 'band')
-  const blob = await buildDrawingPdf(drawing, sheet, placement.rect, scale, { projectName: 'ROOMIT', fields: [], scaleBarUnit: 'mm', ...options.labels })
+  const blob = await buildDrawingPdf(drawing, sheet, placement.rect, scale, { projectName: 'ROOMIT', fields: [], ...options.labels })
   const segments = await pdfSegments(blob, sheet.height)
   const onPaper = (l: Drawing['lines'][number]): Segment | undefined => {
     const x1 = placement.rect.x + l.x1 / scale

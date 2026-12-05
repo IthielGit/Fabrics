@@ -28,12 +28,10 @@ import {
   Download,
   Layers,
   ListTree,
-  Map as MapIcon,
   Monitor,
   Moon,
   Save,
   ChevronDown,
-  Send,
   Sun,
   Trash2,
   Upload,
@@ -51,16 +49,6 @@ import {
   useSyncExternalStore,
 } from 'react'
 import { useShallow } from 'zustand/react/shallow'
-import {
-  exportFloorplanPdf,
-  type FloorplanExportScope,
-} from '../../../../../lib/floorplan/floorplan-export'
-import {
-  LocalAppError,
-  probeLocalApp,
-  sendGlbToLocalApp,
-  waitForLocalImport,
-} from '../../../../../lib/send-to-app'
 import { SegmentedControl } from './../../../../../components/ui/controls/segmented-control'
 import { Button } from '@pascal-app/viewer/ui'
 import {
@@ -79,7 +67,6 @@ import { deleteLevelWithFallbackSelection } from './../../../../../lib/level-sel
 import { bringBuildArtifacts } from './../../../../../lib/scene-clipboard'
 import useEditor, { selectDefaultBuildingAndLevel } from './../../../../../store/use-editor'
 import useFloorplanMode from './../../../../../store/use-floorplan-mode'
-import { type SendToAppStep, useSendToApp } from './../../../../../store/use-send-to-app'
 import { AudioSettingsDialog } from './audio-settings-dialog'
 import { AnimationSpeedSetting } from './animation-speed-setting'
 import { ConstructionAnimationSetting } from './construction-animation-setting'
@@ -119,15 +106,6 @@ const MODEL_EXPORT_FORMATS = [
 ] as const
 
 type ModelExportFormat = (typeof MODEL_EXPORT_FORMATS)[number]['format']
-
-const SEND_TO_BLENDER_STEP_LABEL: Record<SendToAppStep, string> = {
-  probing: 'Looking for Blender…',
-  exporting: 'Preparing the scene…',
-  sending: 'Sending to Blender…',
-  importing: 'Blender is importing…',
-}
-
-const BLENDER_ADDON_URL = 'https://github.com/pascalorg/blender-addon#install'
 
 type ExportableNodeType = {
   type: string
@@ -364,7 +342,7 @@ export interface SettingsPanelProps {
   /** Merged onto the scrolling root so hosts can restyle padding (e.g. inside a dialog). */
   className?: string
   projectId?: string
-  /** Shown as the scene name in apps the scene is sent to (Blender collection name). */
+  /** Scene name passed to model exports. */
   projectName?: string
   projectVisibility?: ProjectVisibility
   onVisibilityChange?: (
@@ -513,7 +491,6 @@ export function SettingsPanel({
   const modelExport = useEditor((state) => state.modelExport)
   const shadows = useViewer((state) => state.shadows)
   const setPhase = useEditor((state) => state.setPhase)
-  const floorplanMode = useFloorplanMode((state) => state.mode)
   const registryVersion = useRegistryVersion()
   const visibleOnlySwitchId = useId()
   const includeNodeTypeIdPrefix = useId()
@@ -525,14 +502,6 @@ export function SettingsPanel({
   const [activeModelExport, setActiveModelExport] = useState<ModelExportFormat | null>(null)
   const [modelExportError, setModelExportError] = useState<string | null>(null)
   const [modelExportWarning, setModelExportWarning] = useState<string | null>(null)
-  const sendToBlenderStep = useSendToApp((state) => state.step)
-  const sendToBlenderMessage = useSendToApp((state) => state.message)
-  const setSendToBlenderStep = useSendToApp((state) => state.setStep)
-  const setSendToBlenderMessage = useSendToApp((state) => state.setMessage)
-  const [activeFloorplanExport, setActiveFloorplanExport] = useState<FloorplanExportScope | null>(
-    null,
-  )
-  const [floorplanExportError, setFloorplanExportError] = useState<string | null>(null)
   const [pendingImport, setPendingImport] = useState<PendingImport | null>(null)
   const [projectIdCopyState, setProjectIdCopyState] = useState<'idle' | 'copied' | 'error'>('idle')
   const exportableNodeTypes = useMemo(() => {
@@ -780,7 +749,7 @@ export function SettingsPanel({
   }, [])
 
   const handleModelExport = async (format: ModelExportFormat, label: string) => {
-    if (!modelExport || activeModelExport || useSendToApp.getState().step) return
+    if (!modelExport || activeModelExport) return
 
     setActiveModelExport(format)
     setModelExportError(null)
@@ -807,78 +776,6 @@ export function SettingsPanel({
       )
     } finally {
       setActiveModelExport(null)
-    }
-  }
-
-  const handleSendToBlender = async () => {
-    if (!modelExport || activeModelExport || useSendToApp.getState().step) return
-
-    setSendToBlenderMessage(null)
-    setSendToBlenderStep('probing')
-    try {
-      const probe = await probeLocalApp()
-      if (probe.status === 'unreachable') {
-        setSendToBlenderMessage({
-          tone: 'error',
-          text: 'Blender isn’t listening. Open Blender with the Pascal add-on installed and enabled, then try again.',
-        })
-        return
-      }
-      if (probe.status === 'refused') {
-        setSendToBlenderMessage({
-          tone: 'error',
-          text: `Blender is open but hasn’t allowed ${window.location.origin} yet. In Blender, open the Pascal tab in the 3D viewport sidebar (N) and click Allow.`,
-        })
-        return
-      }
-
-      setSendToBlenderStep('exporting')
-      const artifact = await modelExport('glb', {
-        onlyVisible: exportOnlyVisible,
-        excludedNodeTypes,
-        includedPresentationIds: includedPresentationIds.filter((id) =>
-          exportablePresentations.some((contribution) => contribution.id === id),
-        ),
-        download: false,
-      })
-      if (!artifact) throw new Error('Model export did not produce a file')
-
-      setSendToBlenderStep('sending')
-      const queued = await sendGlbToLocalApp(probe.base, artifact.blob, {
-        name: projectName,
-        projectId,
-      })
-
-      setSendToBlenderStep('importing')
-      const done = await waitForLocalImport(probe.base, queued.id)
-      setSendToBlenderMessage({
-        tone: 'info',
-        text: done.summary ? `Sent to Blender. ${done.summary}.` : 'Sent to Blender.',
-      })
-    } catch (error) {
-      const text =
-        error instanceof LocalAppError || error instanceof Error
-          ? error.message
-          : 'Couldn’t send the scene to Blender. Try again.'
-      setSendToBlenderMessage({ tone: 'error', text })
-    } finally {
-      setSendToBlenderStep(null)
-    }
-  }
-
-  const handleFloorplanExport = async (scope: FloorplanExportScope) => {
-    if (activeFloorplanExport) return
-
-    setActiveFloorplanExport(scope)
-    setFloorplanExportError(null)
-    try {
-      await exportFloorplanPdf(scope)
-    } catch (error) {
-      setFloorplanExportError(
-        `Couldn’t export the floor plan. ${error instanceof Error ? error.message : 'Try again.'}`,
-      )
-    } finally {
-      setActiveFloorplanExport(null)
     }
   }
 
@@ -1080,9 +977,7 @@ export function SettingsPanel({
                   <Button
                     aria-busy={isActive}
                     className="w-full justify-start gap-2"
-                    disabled={
-                      activeModelExport !== null || sendToBlenderStep !== null || !modelExport
-                    }
+                    disabled={activeModelExport !== null || !modelExport}
                     key={format}
                     onClick={() => void handleModelExport(format, label)}
                     variant="outline"
@@ -1093,45 +988,6 @@ export function SettingsPanel({
                 )
               })}
             </div>
-
-            <div className="space-y-2">
-              <Button
-                aria-busy={sendToBlenderStep !== null}
-                className="w-full justify-start gap-2"
-                disabled={activeModelExport !== null || sendToBlenderStep !== null || !modelExport}
-                onClick={() => void handleSendToBlender()}
-                variant="outline"
-              >
-                <Send aria-hidden="true" className="size-4" />
-                {sendToBlenderStep
-                  ? SEND_TO_BLENDER_STEP_LABEL[sendToBlenderStep]
-                  : i18n._({ id: 'editor.sidebar.panels.settingsPanel.sendToBlender', message: 'Send to Blender' })}
-              </Button>
-              <p className="text-muted-foreground text-xs">
-                {i18n._({ id: 'editor.sidebar.panels.settingsPanel.needsThe', message: 'Needs the' })}{' '}
-                <a
-                  className="underline underline-offset-2"
-                  href={BLENDER_ADDON_URL}
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  {i18n._({ id: 'editor.sidebar.panels.settingsPanel.pascalAddOnForBlender', message: 'Pascal add-on for Blender' })}
-                </a>{' '}
-                {i18n._({ id: 'editor.sidebar.panels.settingsPanel.runningInAnOpenBlender', message: 'running in an open Blender.' })}
-              </p>
-            </div>
-            {sendToBlenderMessage ? (
-              <p
-                className={
-                  sendToBlenderMessage.tone === 'error'
-                    ? 'text-destructive text-xs'
-                    : 'text-foreground text-xs'
-                }
-                role={sendToBlenderMessage.tone === 'error' ? 'alert' : 'status'}
-              >
-                {sendToBlenderMessage.text}
-              </p>
-            ) : null}
 
             {activeModelExport ? (
               <p className="text-muted-foreground text-xs" role="status">
@@ -1154,46 +1010,6 @@ export function SettingsPanel({
             </div>
           </div>
 
-          <div className="space-y-3 pt-2">
-            <div className="flex items-center justify-between">
-              <SettingsSubheading>{i18n._({ id: 'editor.sidebar.panels.settingsPanel.floorPlan', message: 'Floor plan' })}</SettingsSubheading>
-              <span className="text-muted-foreground text-xs">
-                {floorplanMode === 'default' ? i18n._({ id: 'editor.sidebar.panels.settingsPanel.defaultMode', message: 'Default mode' }) : i18n._({ id: 'editor.sidebar.panels.settingsPanel.expertMode', message: 'Expert mode' })}
-              </span>
-            </div>
-            <div className="grid gap-2 @sm:grid-cols-2">
-              <Button
-                aria-busy={activeFloorplanExport === 'full'}
-                className="w-full justify-start gap-2"
-                disabled={activeFloorplanExport !== null}
-                onClick={() => void handleFloorplanExport('full')}
-                variant="outline"
-              >
-                <MapIcon className="size-4" />
-                {i18n._({ id: 'editor.sidebar.panels.settingsPanel.fullFloorPlan', message: 'Full floor plan' })}
-              </Button>
-              <Button
-                aria-busy={activeFloorplanExport === 'structure'}
-                className="w-full justify-start gap-2"
-                disabled={activeFloorplanExport !== null}
-                onClick={() => void handleFloorplanExport('structure')}
-                variant="outline"
-              >
-                <MapIcon className="size-4" />
-                {i18n._({ id: 'editor.sidebar.panels.settingsPanel.structureOnly', message: 'Structure only' })}
-              </Button>
-            </div>
-            {activeFloorplanExport ? (
-              <p className="text-muted-foreground text-xs" role="status">
-                {i18n._({ id: 'editor.sidebar.panels.settingsPanel.preparingFloorPlanPdf', message: 'Preparing floor-plan PDF…' })}
-              </p>
-            ) : null}
-            {floorplanExportError ? (
-              <p className="break-words text-destructive text-xs" role="alert">
-                {floorplanExportError}
-              </p>
-            ) : null}
-          </div>
         </SettingsSection>
 
         {/* Thumbnail (only for cloud projects) */}

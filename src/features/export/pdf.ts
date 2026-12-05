@@ -2,6 +2,7 @@ import { FILL_COLORS, paintBatches, type Drawing, type DrawPolygon } from '../bu
 import { lineWeights, textMask } from '../building/views/graphicStyles'
 import { embedSheetFonts, setSheetFont } from './pdfFonts'
 import { printedTextSize } from './printedText'
+import { formatCmValue, formatLength } from '../units/format'
 import {
   cartoucheArea,
   columnArea,
@@ -66,8 +67,6 @@ export interface PlanPdfLabels {
   subtitle?: string
   /** Cellules de droite du cartouche, de gauche à droite (échelle, date, feuille). */
   fields: CartoucheField[]
-  /** Unité de la barre d'échelle graphique (« mm »). */
-  scaleBarUnit: string
   /** Nord, en degrés dans le sens horaire depuis le haut de la feuille ; absent : pas de flèche. */
   northAngle?: number
   /** Lettre de la flèche du nord (« N »). */
@@ -182,7 +181,13 @@ function drawNorthArrow(pdf: Pdf, cx: number, cy: number, angle: number, letter:
 }
 
 /** Barre d'échelle graphique à deux segments, l'un plein, l'autre blanc, graduée en mm. */
-function drawScaleBar(pdf: Pdf, x: number, y: number, available: number, scale: number, unit: string): void {
+/** Graduations d'une barre d'échelle de deux segments de `segmentMm` : en cm, par la fonction d'unités unique (D83). */
+export function scaleBarLabels(segmentMm: number): [string, string, string] {
+  return ['0', formatCmValue(segmentMm), formatLength(segmentMm * 2)]
+}
+
+/** Barre d'échelle graphique. */
+function drawScaleBar(pdf: Pdf, x: number, y: number, available: number, scale: number): void {
   const spec = scaleBarSpec(scale, available)
   const segment = spec.paperLength / 2
   const height = 1.6
@@ -196,9 +201,10 @@ function drawScaleBar(pdf: Pdf, x: number, y: number, available: number, scale: 
   pdf.setFontSize(6.5)
   pdf.setTextColor(...INK)
   const labelY = y + height + 3.2
-  pdf.text('0', x, labelY, { align: 'center' })
-  pdf.text(String(spec.segmentMm), x + segment, labelY, { align: 'center' })
-  pdf.text(`${spec.segmentMm * 2} ${unit}`, x + segment * 2, labelY, { align: 'center' })
+  const [start, middle, end] = scaleBarLabels(spec.segmentMm)
+  pdf.text(start, x, labelY, { align: 'center' })
+  pdf.text(middle, x + segment, labelY, { align: 'center' })
+  pdf.text(end, x + segment * 2, labelY, { align: 'center' })
 }
 
 /**
@@ -260,7 +266,7 @@ export function drawCartouche(
     }
     const available = strip.x + leftWidth - barX - 8
     if (scale !== null && available >= 12) {
-      drawScaleBar(pdf, barX, centerY - 1.2, available, scale, labels.scaleBarUnit)
+      drawScaleBar(pdf, barX, centerY - 1.2, available, scale)
     }
   }
 
@@ -390,7 +396,7 @@ export function drawColumnSheet(pdf: Pdf, sheet: SheetSize, scale: number | null
   }
 
   // Barre d'échelle et note, juste au-dessus du cartouche.
-  if (scale !== null) drawScaleBar(pdf, col.x + pad + 2, boxY - 10, textW - 12, scale, labels.scaleBarUnit)
+  if (scale !== null) drawScaleBar(pdf, col.x + pad + 2, boxY - 10, textW - 12, scale)
   if (labels.note) {
     setSheetFont(pdf, 'italic')
     pdf.setFontSize(5.5)

@@ -624,10 +624,9 @@ export {
   planDimensionDrive,
   resolveDimensionDrive,
 } from './lib/floorplan/dimension-drive'
-export {
-  exportFloorplanPdf,
-  type FloorplanExportScope,
-} from './lib/floorplan/floorplan-export'
+// Fabrics (M24 bis, U1, A1): the pdfkit floor-plan PDF export was removed;
+// Fabrics keeps a single plan PDF export (src/features/export).
+export type { FloorplanExportScope } from './lib/floorplan/floorplan-export'
 export {
   FLOORPLAN_NODE_EXTENSION_KEY,
   type FloorplanNodeExtension,
@@ -653,18 +652,14 @@ export {
   type ScheduleUnit,
   windowSchedule,
 } from './lib/floorplan/schedules'
-// Sheets — headless floor-plan geometry collection + the multi-sheet vector
-// PDF writer.
+// Sheets — headless floor-plan geometry collection (Fabrics: the multi-sheet
+// pdfkit PDF writer was removed, M24 bis U1 A1).
 export {
   collectFloorplanSchedules,
   collectSheetGeometry,
-  exportSheetsToPdf,
-  POINTS_PER_INCH,
   resolveSheetRotationDeg,
   type SheetGeometryEntry,
   type SheetGeometryOptions,
-  type SheetPdfPage,
-  type SheetPdfWindow,
 } from './lib/floorplan/sheet-export'
 // ── Site plan (WS1) ──────────────────────────────────────────────────
 export {

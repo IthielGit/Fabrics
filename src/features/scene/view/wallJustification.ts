@@ -5,10 +5,9 @@
  * demi-épaisseur pour la vue, et on fait l'inverse quand Fabrics réécrit le mur. Fonctions pures, en m.
  */
 
-type Vec2 = [number, number]
+import { DEFAULT_WALL_THICKNESS } from '@pascal-app/core'
 
-/** Épaisseur d'un mur de Pascal sans épaisseur (m), comme son panneau. */
-const PASCAL_WALL_THICKNESS = 0.1
+type Vec2 = [number, number]
 
 interface JustifiedWall {
   start: Vec2
@@ -22,7 +21,7 @@ interface JustifiedWall {
  * le corps est côté `a`, `-e/2` côté `b`, `0` pour un mur centré (comme `getWallBodyCenterOffset`).
  */
 export function wallAxisOffset(wall: Pick<JustifiedWall, 'thickness' | 'justification'>): number {
-  const thickness = wall.thickness ?? PASCAL_WALL_THICKNESS
+  const thickness = wall.thickness ?? DEFAULT_WALL_THICKNESS
   if (wall.justification === 'a') return thickness / 2
   if (wall.justification === 'b') return -thickness / 2
   return 0

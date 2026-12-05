@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Drawing } from '../building/views/drawing'
-import { buildDesignPdf, buildDrawingPdf, buildPlanPdf } from './pdf'
+import { buildDesignPdf, buildDrawingPdf, buildPlanPdf, scaleBarLabels } from './pdf'
 import { planPdfPlacement, sheetSize } from './pdfLayout'
 
 // PNG de 1 × 1 pixel.
@@ -41,7 +41,6 @@ describe('PDF', () => {
         { label: 'Date', value: '10/11/2026' },
         { label: 'Feuille', value: 'A3' },
       ],
-      scaleBarUnit: 'mm',
       northAngle: 30,
     })
     const text = await textOf(blob)
@@ -79,12 +78,16 @@ describe('PDF', () => {
         { label: 'Date', value: '10/11/2026' },
         { label: 'Feuille', value: 'A4' },
       ],
-      scaleBarUnit: 'mm',
     })
     const text = await textOf(blob)
     expect(text.startsWith('%PDF-')).toBe(true)
     const [width, height] = mediaBox(text)
     expect(width).toBeCloseTo(841.89, 1)
     expect(height).toBeCloseTo(595.28, 1)
+  })
+
+  it('gradue la barre d’échelle en cm, jamais en mm (D83)', () => {
+    expect(scaleBarLabels(1000)).toEqual(['0', '100', '200 cm'])
+    expect(scaleBarLabels(2500)).toEqual(['0', '250', '500 cm'])
   })
 })

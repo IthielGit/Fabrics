@@ -1,27 +1,19 @@
 'use client'
 
 /**
- * Sheets — geometry collection + multi-sheet vector PDF.
+ * Sheets — headless geometry collection.
  *
- * Two jobs, both of them thin wrappers over machinery that already exists:
+ * `collectSheetGeometry` re-runs the registry-driven floor-plan pipeline
+ * (`def.floorplan(node, ctx)`) headlessly for one level, with a per-viewport
+ * annotation-visibility record and category filter instead of the live
+ * editor's global one. It returns the same `FloorplanGeometry` trees the 2D
+ * editor draws, so a sheet viewport and the 2D editor cannot drift.
  *
- * 1. `collectSheetGeometry` re-runs the registry-driven floor-plan pipeline
- *    (`def.floorplan(node, ctx)`) headlessly for one level, exactly the way
- *    `floorplan-export.tsx` does for its own PDF, but with a per-viewport
- *    annotation-visibility record and category filter instead of the live
- *    editor's global one. It returns the same `FloorplanGeometry` trees the
- *    2D editor draws, so a sheet viewport and the 2D editor cannot drift.
+ * Fabrics (M24 bis, U1, A1): Pascal's pdfkit multi-sheet PDF writer
+ * (`exportSheetsToPdf`) was removed — Fabrics keeps a single plan PDF export,
+ * its own (`src/features/export`).
  *
- * 2. `exportSheetsToPdf` writes a page per sheet at the sheet's own paper
- *    size through the existing pdfkit renderer
- *    (`floorplan-pdfkit-renderer.ts` / `floorplan-pdfkit-document.ts`). The
- *    title block is passed in as ordinary geometry in SHEET INCHES, so the
- *    PDF and the screen draw the same primitives. Each page is bookmarked by
- *    its sheet ("A2.0 Ground floor floor plan") — e-plan review portals
- *    require one bookmark per sheet.
- *
- * This module owns no layout opinions — the caller builds the pages and
- * calls in here.
+ * This module owns no layout opinions — the caller builds the pages.
  */
 import type {
   AnyNode,
@@ -56,11 +48,6 @@ import {
   resolveFloorplanExportRotationDeg,
   resolveFloorplanExportViewState,
 } from './floorplan-export'
-import { createFloorplanPdfDocument } from './floorplan-pdfkit-document'
-import { renderFloorplanGeometryToPdfKit } from './floorplan-pdfkit-renderer'
-
-/** PDF user-space units per inch. */
-export const POINTS_PER_INCH = 72
 
 /**
  * The schedules the kinds on a level contribute
@@ -206,117 +193,3 @@ export function resolveSheetRotationDeg(
   const buildingRotationY = building?.type === 'building' ? (building.rotation[1] ?? 0) : 0
   return resolveFloorplanExportRotationDeg(buildingRotationY, undefined)
 }
-
-/* ----------------------------------------------------------------- PDF */
-
-export type SheetPdfWindow = {
-  /** Placement on the paper, in sheet inches from the top-left. */
-  rect: { x: number; y: number; w: number; h: number }
-  /** World window shown inside `rect`, in ROTATED plan metres. */
-  viewport: { x: number; y: number; width: number; height: number }
-  rotationDeg: number
-  model: FloorplanGeometry | null
-  annotations: FloorplanGeometry | null
-}
-
-export type SheetPdfPage = {
-  /** Sheet number and title — the page's bookmark. */
-  number: string
-  title: string
-  widthIn: number
-  heightIn: number
-  /** Paper, border and title block — drawn UNDER the live windows. */
-  plate: FloorplanGeometry[]
-  windows: SheetPdfWindow[]
-  /** Viewport labels, tables, notes, images — drawn OVER the live windows. */
-  overlay: FloorplanGeometry[]
-}
-
-// `fit` (missing from @types/pdfkit) points a bookmark at the whole sheet;
-// pdfkit's default XYZ destination opens the page scrolled past its right edge.
-const SHEET_BOOKMARK = { expanded: false, fit: true }
-
-/** Every sheet, one PDF titled `documentTitle`, each page at its own paper size. */
-export async function exportSheetsToPdf(
-  pages: readonly SheetPdfPage[],
-  filename: string,
-  documentTitle: string,
-): Promise<void> {
-  if (pages.length === 0) return
-  const first = pages[0]
-  if (!first) return
-  const { doc, save } = await createFloorplanPdfDocument(
-    [first.widthIn * POINTS_PER_INCH, first.heightIn * POINTS_PER_INCH],
-    { title: documentTitle },
-  )
-
-  for (const page of pages) {
-    const pw = page.widthIn * POINTS_PER_INCH
-    const ph = page.heightIn * POINTS_PER_INCH
-    doc.addPage([pw, ph])
-    doc.raw.outline.addItem(`${page.number} ${page.title}`.trim(), SHEET_BOOKMARK)
-
-    // Paper and title block, then the live windows, then everything that is
-    // meant to read on top of a drawing.
-    await drawPlate(doc, page.plate, page, pw, ph)
-
-    for (const win of page.windows) {
-      if (!win.model && !win.annotations) continue
-      if (win.viewport.width <= 0 || win.viewport.height <= 0) continue
-      const placement = {
-        x: win.rect.x * POINTS_PER_INCH,
-        y: win.rect.y * POINTS_PER_INCH,
-        width: win.rect.w * POINTS_PER_INCH,
-        height: win.rect.h * POINTS_PER_INCH,
-      }
-      doc.raw.save()
-      doc.raw.rect(placement.x, placement.y, placement.width, placement.height).clip()
-      if (win.model) {
-        await renderFloorplanGeometryToPdfKit(doc, win.model, {
-          annotationLayer: false,
-          placement,
-          rotationDeg: win.rotationDeg,
-          viewport: win.viewport,
-        })
-      }
-      if (win.annotations) {
-        await renderFloorplanGeometryToPdfKit(doc, win.annotations, {
-          annotationLayer: true,
-          // ~7 pt caps in the embedded mono: the 3/32 in dimension text a sheet is read at
-          dimensionTextSizePt: 10,
-          placement,
-          rotationDeg: win.rotationDeg,
-          viewport: win.viewport,
-        })
-      }
-      doc.raw.restore()
-    }
-
-    await drawPlate(doc, page.overlay, page, pw, ph)
-  }
-
-  await save(filename)
-}
-
-/** Geometry authored in sheet inches, painted 1:1 onto the page. */
-async function drawPlate(
-  doc: Awaited<ReturnType<typeof createFloorplanPdfDocument>>['doc'],
-  geometry: readonly FloorplanGeometry[],
-  page: SheetPdfPage,
-  pw: number,
-  ph: number,
-): Promise<void> {
-  if (geometry.length === 0) return
-  await renderFloorplanGeometryToPdfKit(
-    doc,
-    { kind: 'group', children: [...geometry] },
-    {
-      annotationLayer: false,
-      placement: { x: 0, y: 0, width: pw, height: ph },
-      rotationDeg: 0,
-      viewport: { x: 0, y: 0, width: page.widthIn, height: page.heightIn },
-    },
-  )
-}
-
-export type { FloorplanSchedule } from '@pascal-app/core'
