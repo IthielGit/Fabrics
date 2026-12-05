@@ -13,6 +13,8 @@
     "test:pascal": "node scripts/test-pascal.mjs",
     "lint:pascal": "bun run --cwd packages/pascal lint",
     "check:duplicates": "jscpd",
+    "check:unified": "node scripts/check-unified.mjs",
+    "check:display": "node scripts/check-display-units.mjs",
     "check:all": "node scripts/check-all.mjs",
     "check:ifc-quantities": "node scripts/ifc-quantities.mjs",
     "check:ifc": "node scripts/ifc-g5.mjs",
