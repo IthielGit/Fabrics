@@ -18,8 +18,11 @@ export function getLinearDisplay(
   // Host-pinned centimetres or millimetres (Fabrics): shown to the millimetre at most.
   const fine = unit === 'm' && viewerUnit === 'metric' ? fineMetricUnit(metricNotation) : null
   const displayUnit = isImperial ? getLinearUnitLabel('imperial') : fine ? fine.label : unit
-  // cm keeps one decimal (to the millimetre) but drops a useless `,0`: `280`, `280,5`.
-  const displayPrecision = fine ? fine.fractionDigits : precision
+  // cm keeps one decimal (to the millimetre) but drops a useless `,0`: `280`, `280,5`. A field
+  // finer than the millimetre keeps its extra digits (precision 4 in m → 0.1 mm).
+  const displayPrecision = fine
+    ? Math.max(fine.fractionDigits, precision - Math.round(Math.log10(fine.factor)))
+    : precision
   const minPrecision = fine ? 0 : displayPrecision
   const displayStep = fine ? step * fine.factor : step
   const parseUnit = isImperial ? 'ft' : fine ? fine.label : undefined
