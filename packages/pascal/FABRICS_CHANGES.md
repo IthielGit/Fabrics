@@ -241,3 +241,4 @@ l'hôte, Pascal se comporte exactement comme avant (mètres, 1 décimale, menu d
 - `nodes/src/fence/floorplan.ts` : l'étiquette de longueur d'une clôture passe par `formatLinearMeasurement` (était `…m` en dur).
 - `nodes/src/construction-dimension/panel.tsx` : le choix « Notation métrique » d'une cote est masqué quand la notation est verrouillée.
 - Test : `nodes/src/shared/construction-length-locked.test.ts`.
+- `editor/src/components/ui/floating-level-selector.tsx` : les hauteurs proposées (« 2.5 m ») et la ligne « Sol · +0.00 » sont écrites dans l'unité d'affichage et à la française (`250 cm`, `Sol · +20`).

@@ -205,11 +205,11 @@ function LevelRow({
         { label: i18n._({ id: 'editor.floatingLevelSelector.n9Ft', message: '9 ft' }), height: 2.7432 },
         { label: i18n._({ id: 'editor.floatingLevelSelector.n10Ft', message: '10 ft' }), height: 3.048 },
       ]
-    : [
-        { label: '2.5 m', height: 2.5 },
-        { label: '3.0 m', height: 3.0 },
-        { label: '3.5 m', height: 3.5 },
-      ]
+    : [2.5, 3.0, 3.5].map((height) => ({
+        // Written in the display unit (Fabrics: `250 cm`).
+        label: `${formatNumber(toDisplay(height), { locale, min: Math.max(0, displayPrecision - 1), max: displayPrecision })} ${displayUnit}`,
+        height,
+      }))
 
   return (
     <div className="group/level">
@@ -483,14 +483,17 @@ type GroundLineState = {
  */
 function GroundLine({ ground, onSeat }: { ground: GroundLineState; onSeat: () => void }) {
   const i18n = usePascalI18n()
-  const { toDisplay, displayUnit, precision } = useLinearDisplay('m', 2)
+  const locale = useLocale()
+  const { toDisplay, displayUnit, precision, minPrecision } = useLinearDisplay('m', 2)
   const over = toDisplay(ground.offset)
+  // Locale-formatted; centimetres drop a useless `,0` (`Ground · +20`, `20 cm`).
+  const format = (value: number) => formatNumber(value, { locale, min: minPrecision, max: precision })
   const label = i18n._({
     id: 'editor.floatingLevelSelector.groundOffset',
     message: 'Ground · {offset}',
-    values: { offset: `${over > 0 ? '+' : ''}${over.toFixed(precision)}` },
+    values: { offset: `${over > 0 ? '+' : ''}${format(over)}` },
   })
-  const distance = `${Math.abs(over).toFixed(precision)} ${displayUnit}`
+  const distance = `${format(Math.abs(over))} ${displayUnit}`
   return (
     <div
       className="relative flex items-center gap-1.5 px-2 py-0.5"
