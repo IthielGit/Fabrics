@@ -23,7 +23,11 @@ export function formatConstructionLength(
 
   if (unit === 'metric') {
     // Fabrics pins centimetres: document and editor strings then read in cm (`280`, `280,5`).
-    const notation = options.metricNotation ?? getMeasurementDisplayDefaults().metricNotation
+    // A host-locked notation (Fabrics: cm) wins over the one each dimension stores (`meters` by default).
+    const defaults = getMeasurementDisplayDefaults()
+    const notation = defaults.locked
+      ? defaults.metricNotation
+      : (options.metricNotation ?? defaults.metricNotation)
     if (notation === 'centimeters') {
       return formatNumber(Math.round(meters * 1000) / 10, { max: 1 })
     }

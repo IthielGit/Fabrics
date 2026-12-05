@@ -234,3 +234,10 @@ l'hôte, Pascal se comporte exactement comme avant (mètres, 1 décimale, menu d
   valeur formatée par `formatLinearMeasurement` (catalogues de toutes les langues adaptés).
 - Traductions françaises (`i18n/fabrics-fr.json`, `fr/messages.po`) : préréglages de murs, raccourcis, aides
   et hauteurs de niveau en cm.
+
+### 2026-12-05 — cotes enregistrées en mètres affichées en cm
+
+- `core/src/utils/measurement-format.ts` (`formatLinearMeasurement`) et `nodes/src/shared/construction-length.ts` : quand l'hôte verrouille la notation (`configureMeasurementDisplay({ locked: true })`), elle passe avant celle que porte chaque cote (`meters` par défaut) ou celle passée en argument.
+- `nodes/src/fence/floorplan.ts` : l'étiquette de longueur d'une clôture passe par `formatLinearMeasurement` (était `…m` en dur).
+- `nodes/src/construction-dimension/panel.tsx` : le choix « Notation métrique » d'une cote est masqué quand la notation est verrouillée.
+- Test : `nodes/src/shared/construction-length-locked.test.ts`.

@@ -2,6 +2,7 @@ import {
   type FenceWithFeatures,
   type FloorplanGeometry,
   fenceWithFeatures,
+  formatLinearMeasurement,
   type GeometryContext,
   getFenceCenterlineFrameAt,
   getFenceCenterlineLength,
@@ -599,7 +600,7 @@ export function buildFenceFloorplan(
         kind: 'dimension-label',
         cx: midX,
         cy: midZ,
-        text: `${Number.parseFloat(length.toFixed(2))}m`,
+        text: formatLinearMeasurement(length, view?.unit ?? 'metric'),
         angle,
       })
     }

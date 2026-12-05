@@ -11,6 +11,7 @@ import {
   type ConstructionDimensionTerminator,
   type ConstructionDimensionTextPosition,
   type ConstructionDrawingType,
+  getMeasurementDisplayDefaults,
   type MessageDescriptor,
   resolveConstructionDimensionDrawingOverride,
   resolveConstructionDimensionDrawingPresentation,
@@ -478,20 +479,23 @@ export default function ConstructionDimensionPanel() {
           }))}
           value={dimension.imperialPrecision}
         />
-        <SelectField
-          label={i18n._({
-            id: 'node.constructionDimension.panel.metricNotation',
-            message: 'Metric notation',
-          })}
-          onChange={(metricNotation) =>
-            update({ metricNotation: metricNotation as ConstructionDimensionMetricNotation })
-          }
-          options={METRIC_NOTATION_OPTIONS.map((option) => ({
-            ...option,
-            label: i18n._(option.label),
-          }))}
-          value={dimension.metricNotation}
-        />
+        {/* Fabrics pins one notation (cm) for every length: no per-dimension choice then. */}
+        {!getMeasurementDisplayDefaults().locked && (
+          <SelectField
+            label={i18n._({
+              id: 'node.constructionDimension.panel.metricNotation',
+              message: 'Metric notation',
+            })}
+            onChange={(metricNotation) =>
+              update({ metricNotation: metricNotation as ConstructionDimensionMetricNotation })
+            }
+            options={METRIC_NOTATION_OPTIONS.map((option) => ({
+              ...option,
+              label: i18n._(option.label),
+            }))}
+            value={dimension.metricNotation}
+          />
+        )}
         <SliderControl
           label={i18n._({
             id: 'node.constructionDimension.panel.extensionGap',

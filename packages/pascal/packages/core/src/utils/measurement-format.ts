@@ -244,7 +244,10 @@ export function formatLinearMeasurement(
     return `${sign}${wholeFeet}'${inches}"`
   }
 
-  const fine = fineMetricUnit(metricNotation)
+  // A host-locked notation (Fabrics: cm) wins over a stored or passed one (old documents saved `meters`).
+  const fine = fineMetricUnit(
+    measurementDisplayDefaults.locked ? measurementDisplayDefaults.metricNotation : metricNotation,
+  )
   if (fine) {
     // Rounded to the millimetre in both notations (`280,5cm`, `2805mm`).
     const step = 10 ** fine.fractionDigits
