@@ -53,6 +53,10 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-05 — Mise en production des correctifs du 2026-12-04
+
+- `pascal` fusionné dans `main` (avance rapide, `a714c56`) avec l'accord de l'utilisateur, après un `npm run check:all` réussi (597 s). Les trois exécutions précédentes s'étaient arrêtées chacune sur un test de Pascal différent, qui passait relancé seul (tests sensibles à la charge de la machine).
+
 ### 2026-12-04 — Correctifs après essai de l'utilisateur (8 points : cotes, raccourcis, murs, couleurs)
 
 - **Pastilles « à corriger » en haut à droite** : retirées (`PlanSignals.tsx` supprimé). La pastille « N points à vérifier » de la barre du haut reste et ouvre l'onglet Contrôles.
