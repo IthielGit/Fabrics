@@ -23,7 +23,7 @@ import { join, relative } from 'node:path'
 const repo = join(import.meta.dirname, '..')
 const UPDATE = process.argv.includes('--update')
 const REF_DIR = join(repo, 'baseline/unified')
-const PASCAL_PACKAGES = 'packages/pascal/packages'
+const PASCAL_PACKAGES = 'packages'
 /** Codes de couleur du terminal (caractère d'échappement 27, puis « [ … m »). */
 const ANSI_COLOR = new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`, 'g')
 
@@ -88,13 +88,13 @@ function unitsGuard() {
 const NAMING_FILES = [
   ...SOURCE_ROOTS.flatMap((dir) => walk(dir, ['.ts', '.tsx', '.css'])),
   `${PASCAL_PACKAGES}/editor/src/i18n/locales/fr/messages.po`,
-  'packages/pascal/i18n/fabrics-fr.json',
+  'i18n/fabrics-fr.json',
 ].filter((file) => existsSync(join(repo, file)))
 
 function namingGuard() {
   const counts = {}
   for (const file of NAMING_FILES) {
-    // Le chemin `packages/pascal/` lui-même disparaît en U2 : seul le nom du fichier compte ici.
+    // Seul le nom du fichier compte ici, pas les dossiers qui le contiennent.
     const name = file.split('/').pop()
     const n = (read(file).match(/pascal/gi)?.length ?? 0) + (/pascal/i.test(name) ? 1 : 0)
     if (n) counts[file] = n
@@ -134,7 +134,7 @@ const PATH_BASES = [
   'src/',
   'src/features/',
   ...readdirSync(join(repo, 'src/features')).map((name) => `src/features/${name}/`),
-  'packages/pascal/',
+  'apps/editor/',
   `${PASCAL_PACKAGES}/`,
   ...SOURCE_ROOTS.filter((dir) => dir !== 'src').flatMap((dir) => [`${dir}/`, `${dir}/lib/`]),
 ]

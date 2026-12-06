@@ -1,5 +1,5 @@
 // Types minimaux des composants de l'application Pascal repris tels quels (`@pascal-app-host/*` →
-// `packages/pascal/apps/editor/components/*`, M19 A5). `paths` (tsconfig.app.json) envoie ici ces
+// `apps/editor/components/*`, M19 A5). `paths` (tsconfig.app.json) envoie ici ces
 // imports pour que `tsc` ne parcoure pas le code de l'application Pascal (ADR 0002 § 5).
 import type { ComponentType, ReactNode } from 'react'
 

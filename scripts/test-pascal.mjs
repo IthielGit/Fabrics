@@ -1,8 +1,8 @@
 // Tests de Pascal sous bun (M17, ADR 0002) : `npm run test:pascal`.
 //
-// Lance `bun run test` dans chaque paquet de packages/pascal qui a un script `test` (comme
+// Lance `bun run test` dans chaque paquet de packages/, apps/ et tooling/ qui a un script `test` (comme
 // `turbo run test` de Pascal), puis les tests de scripts de sa racine. Compare la liste des tests en
-// échec à la référence de la plateforme (packages/pascal/.fabrics/known-failures-<plateforme>.json,
+// échec à la référence de la plateforme (baseline/bun-tests/known-failures-<plateforme>.json,
 // relevée dans le dossier d'origine de Pascal) :
 //   - un nouvel échec  → code de sortie 1 ;
 //   - un échec connu qui passe désormais → signalé (mettre la référence à jour, commit séparé).
@@ -11,10 +11,10 @@ import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const COPY = join(import.meta.dirname, '..', 'packages', 'pascal')
+const COPY = join(import.meta.dirname, '..')
 // PASCAL_ROOT : lancer les mêmes tests dans le clone d'origine (pour relever la référence).
 const ROOT = process.env.PASCAL_ROOT ?? COPY
-const REF_DIR = join(COPY, '.fabrics')
+const REF_DIR = join(COPY, 'baseline', 'bun-tests')
 const REF_FILE = join(REF_DIR, `known-failures-${process.platform}.json`)
 const ROOT_TESTS = [
   'scripts/i18n.test.ts',
@@ -31,7 +31,7 @@ function workspaces() {
   return ['packages', 'apps', 'tooling'].flatMap((group) => {
     const dir = join(ROOT, group)
     return readdirSync(dir, { withFileTypes: true })
-      .filter((d) => d.isDirectory() && existsSync(join(dir, d.name, 'package.json')))
+      .filter((d) => d.isDirectory() && d.name !== 'pascal' && existsSync(join(dir, d.name, 'package.json')))
       .map((d) => {
         const path = join(dir, d.name)
         const pkg = JSON.parse(readFileSync(join(path, 'package.json'), 'utf8'))
@@ -86,14 +86,14 @@ function run(label, cwd, bunArgs) {
 const results = []
 // Fichiers IFC d'exemple de Pascal : tests locaux seulement (licences non vérifiées, CLAUDE.md), donc
 // absents de Git et de la CI. Sans eux, on lance les tests de ifc-converter sauf ceux qui les lisent.
-const IFC_SAMPLES = join(ROOT, 'apps', 'ifc-converter', 'public', 'test-ifc-files')
+const IFC_SAMPLES = join(ROOT, 'fixtures', 'ifc-samples')
 const IFC_SAMPLES_PRESENT = existsSync(join(IFC_SAMPLES, '01-duplex.ifc'))
 
 /** Arguments bun pour ifc-converter sans les fichiers de tests qui lisent les IFC d'exemple. */
 function ifcConverterArgsWithoutSamples(path) {
   const testsDir = join(path, 'tests')
   const files = readdirSync(testsDir).filter((f) => /\.test\.tsx?$/.test(f))
-  const needSamples = files.filter((f) => readFileSync(join(testsDir, f), 'utf8').includes('test-ifc-files'))
+  const needSamples = files.filter((f) => readFileSync(join(testsDir, f), 'utf8').includes('ifc-samples'))
   console.log(
     `@pascal-app/ifc-converter : fichiers IFC d'exemple absents (tests locaux seulement) ; ` +
       `${needSamples.length} fichiers de tests sautés : ${needSamples.join(', ')}`,

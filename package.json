@@ -10,7 +10,7 @@
     "test": "vitest run",
     "postinstall": "node scripts/apply-patches.mjs && node scripts/build-sandbox.mjs",
     "test:pascal": "node scripts/test-pascal.mjs",
-    "lint:pascal": "cd packages/pascal && biome lint",
+    "lint:pascal": "biome lint",
     "check:duplicates": "jscpd",
     "check:unified": "node scripts/check-unified.mjs",
     "check:display": "node scripts/check-display-units.mjs",
@@ -25,8 +25,7 @@
     "check:perf": "vitest run --config vitest.perf.config.ts",
     "review:dossier": "vitest run --config vitest.review.config.ts",
     "measure:load": "node scripts/measure-load.mjs",
-    "check:weight": "node scripts/check-weight.mjs",
-    "lock:versions": "node scripts/lock-versions-from-bun.mjs"
+    "check:weight": "node scripts/check-weight.mjs"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",
@@ -83,19 +82,19 @@
     "vitest": "^5.1.0"
   },
   "workspaces": [
-    "packages/pascal/packages/cli",
-    "packages/pascal/packages/core",
-    "packages/pascal/packages/editor",
-    "packages/pascal/packages/geometry-script",
-    "packages/pascal/packages/ifc-converter",
-    "packages/pascal/packages/mcp",
-    "packages/pascal/packages/nodes",
-    "packages/pascal/packages/viewer",
-    "packages/pascal/plugins/plugin-bath-space",
-    "packages/pascal/plugins/plugin-bones",
-    "packages/pascal/plugins/plugin-landscape",
-    "packages/pascal/apps/editor",
-    "packages/pascal/tooling/typescript"
+    "packages/cli",
+    "packages/core",
+    "packages/editor",
+    "packages/geometry-script",
+    "packages/ifc-converter",
+    "packages/mcp",
+    "packages/nodes",
+    "packages/viewer",
+    "plugins/plugin-bath-space",
+    "plugins/plugin-bones",
+    "plugins/plugin-landscape",
+    "apps/editor",
+    "tooling/typescript"
   ],
   "overrides": {
     "@ai-sdk/anthropic": "$@ai-sdk/anthropic",

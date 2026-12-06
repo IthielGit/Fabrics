@@ -23,7 +23,7 @@ import { loadScene } from './load-scene'
 // checks the room-first structure the loader ends up with.
 
 const fixtures = fileURLToPath(
-  new URL('../../../apps/ifc-converter/public/test-ifc-files/', import.meta.url),
+  new URL('../../../fixtures/ifc-samples/', import.meta.url),
 )
 const wasmPath = `${dirname(fileURLToPath(import.meta.resolve('web-ifc')))}/`
 const quietLog = console.log

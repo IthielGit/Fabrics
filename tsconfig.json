@@ -2,25 +2,25 @@
   "files": [],
   "references": [
     {
-      "path": "./packages/pascal/packages/core"
+      "path": "./packages/core"
     },
     {
-      "path": "./packages/pascal/packages/viewer"
+      "path": "./packages/viewer"
     },
     {
-      "path": "./packages/pascal/packages/nodes"
+      "path": "./packages/nodes"
     },
     {
-      "path": "./packages/pascal/packages/ifc-converter"
+      "path": "./packages/ifc-converter"
     },
     {
-      "path": "./packages/pascal/packages/geometry-script"
+      "path": "./packages/geometry-script"
     },
     {
-      "path": "./packages/pascal/packages/mcp"
+      "path": "./packages/mcp"
     },
     {
-      "path": "./packages/pascal/packages/cli"
+      "path": "./packages/cli"
     },
     {
       "path": "./tsconfig.app.json"

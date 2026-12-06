@@ -15,7 +15,7 @@ import { decodeStepString, importReportHasIssues, importReportSections, stepArgu
 import { fr } from '../../i18n/fr'
 
 const WASM = `${process.cwd()}/node_modules/web-ifc/`.split(String.fromCharCode(92)).join('/')
-const FIXTURES = 'packages/pascal/packages/ifc-converter/tests/fixtures'
+const FIXTURES = 'packages/ifc-converter/tests/fixtures'
 const encode = (text: string) => new TextEncoder().encode(text)
 
 describe('lecture du texte STEP', () => {

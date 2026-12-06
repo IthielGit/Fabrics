@@ -6,7 +6,7 @@ import { convertIfcToPascal } from '../src'
 
 const fixture = fileURLToPath(
   new URL(
-    '../../../apps/ifc-converter/public/test-ifc-files/04-ifc-open-house.ifc',
+    '../../../fixtures/ifc-samples/04-ifc-open-house.ifc',
     import.meta.url,
   ),
 )

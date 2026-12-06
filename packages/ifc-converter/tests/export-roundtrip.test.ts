@@ -22,7 +22,7 @@ import { expectWellFormedStep } from './export-step-check'
 
 const wasmPath = `${dirname(fileURLToPath(import.meta.resolve('web-ifc')))}/`
 const sampleHouse = fileURLToPath(
-  new URL('../../../apps/ifc-converter/public/test-ifc-files/10-sample-house.ifc', import.meta.url),
+  new URL('../../../fixtures/ifc-samples/10-sample-house.ifc', import.meta.url),
 )
 const MM = 3 // toBeCloseTo digits: |a - b| < 0.5e-3
 const EPOCH = new Date(Date.UTC(2026, 0, 1))

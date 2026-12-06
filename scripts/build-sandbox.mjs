@@ -6,7 +6,7 @@ import { build } from 'esbuild'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const root = join(import.meta.dirname, '..', 'packages', 'pascal', 'packages', 'geometry-script')
+const root = join(import.meta.dirname, '..', 'packages', 'geometry-script')
 const result = await build({
   entryPoints: [join(root, 'src', 'sandbox-worker.ts')],
   bundle: true,

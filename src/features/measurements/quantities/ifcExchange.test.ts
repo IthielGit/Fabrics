@@ -24,7 +24,7 @@ interface IfcExporter {
 }
 
 // Chargé par un chemin calculé : TypeScript ne vérifie pas le code de Pascal avec les règles de Fabrics.
-const EXPORTER = ['..', '..', '..', '..', 'packages', 'pascal', 'packages', 'ifc-converter', 'src', 'export', 'index.ts'].join('/')
+const EXPORTER = ['..', '..', '..', '..', 'packages', 'ifc-converter', 'src', 'export', 'index.ts'].join('/')
 const loadExporter = () => import(/* @vite-ignore */ EXPORTER) as Promise<IfcExporter>
 
 const NOW = new Date('2026-11-17T00:00:00Z')

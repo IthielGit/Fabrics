@@ -7,7 +7,7 @@ import { convertIfcToPascal, type PascalSceneGraph } from '../src'
 
 const fixture = new URL('./fixtures/beams.ifc', import.meta.url)
 const duplex = new URL(
-  '../../../apps/ifc-converter/public/test-ifc-files/01-duplex.ifc',
+  '../../../fixtures/ifc-samples/01-duplex.ifc',
   import.meta.url,
 )
 const originalSetWasmPath = WebIFC.IfcAPI.prototype.SetWasmPath

@@ -13,7 +13,7 @@ import {
 } from '../src'
 
 const fixturesDirectory = fileURLToPath(
-  new URL('../../../apps/ifc-converter/public/test-ifc-files/', import.meta.url),
+  new URL('../../../fixtures/ifc-samples/', import.meta.url),
 )
 const wasmPath = `${dirname(fileURLToPath(import.meta.resolve('web-ifc')))}/`
 

@@ -3,6 +3,10 @@
 # `text=auto` : les fichiers binaires (images, polices, modèles 3D) restent intacts.
 baseline/** text=auto eol=lf
 fixtures/** text=auto eol=lf
-packages/pascal/** text=auto eol=lf
+packages/** text=auto eol=lf
+apps/** text=auto eol=lf
+plugins/** text=auto eol=lf
+tooling/** text=auto eol=lf
+i18n/** text=auto eol=lf
 # CSV des métrés : fins de ligne CRLF voulues (Excel) ; gardés octet pour octet, sans conversion.
 baseline/**/*.csv -text

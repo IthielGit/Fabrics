@@ -2,7 +2,7 @@
  * Test d'architecture (M17, mécanisme anti-duplication du roadmap).
  *
  * 1. Le code de Fabrics (`src/`) n'importe Pascal que par les exports publics de ses paquets
- *    (`@pascal-app/*`), jamais par un chemin vers `packages/pascal/` ni vers leur `src/`.
+ *    (`@pascal-app/*`), jamais par un chemin vers `packages/`, `apps/`, `plugins/` ni vers leur `src/`.
  * 2. Aucun module retiré (voir `docs/adr/0003-doublons.md`) n'est importé. La liste grandit à
  *    chaque retrait (M19 : vue 3D de Fabrics, M22 : export IFC de Fabrics, M24 bis U1 : `pdfkit` et
  *    les exports PDF de Pascal `exportSheetsToPdf` / `exportFloorplanPdf`).
@@ -43,7 +43,7 @@ describe('architecture de Fabrics', () => {
   it("n'importe jamais le code interne de Pascal par un chemin", () => {
     const offenders = files.flatMap(([file, text]) =>
       importsOf(text)
-        .filter((spec) => /packages[\\/]pascal|@pascal-app\/[^/]+\/src\b/.test(spec))
+        .filter((spec) => /^(?:\.\.\/)+(?:packages|apps|plugins)\/|@pascal-app\/[^/]+\/src\b/.test(spec))
         .map((spec) => `${file} → ${spec}`),
     )
     expect(offenders).toEqual([])

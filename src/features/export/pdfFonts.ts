@@ -13,8 +13,8 @@ export const SHEET_FONT = 'LiberationSans'
 export type SheetFontStyle = 'normal' | 'bold' | 'italic'
 
 const FILES = {
-  normal: new URL('../../../packages/pascal/packages/editor/src/lib/floorplan/pdf-fonts/LiberationSans-Regular.ttf', import.meta.url),
-  bold: new URL('../../../packages/pascal/packages/editor/src/lib/floorplan/pdf-fonts/LiberationSans-Bold.ttf', import.meta.url),
+  normal: new URL('../../../packages/editor/src/lib/floorplan/pdf-fonts/LiberationSans-Regular.ttf', import.meta.url),
+  bold: new URL('../../../packages/editor/src/lib/floorplan/pdf-fonts/LiberationSans-Bold.ttf', import.meta.url),
 } as const
 
 /** Lit un fichier de police ; `null` s'il ne peut pas être lu. */

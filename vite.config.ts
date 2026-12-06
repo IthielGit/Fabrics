@@ -7,9 +7,9 @@ import type { Alias, Plugin } from 'vite'
 import { configDefaults, defineConfig } from 'vitest/config'
 
 // Fichiers publics de Pascal (icônes, objets, matières, sons, HDRI) : son code les demande à la racine
-// du site (`/icons/…`, `/material/…`). Servis depuis `packages/pascal/apps/editor/public` en
+// du site (`/icons/…`, `/material/…`). Servis depuis `apps/editor/public` en
 // développement, copiés dans `dist` au build : pas de doublon de 29 Mo dans le dépôt (M19 A2).
-const PASCAL_PUBLIC = fileURLToPath(new URL('./packages/pascal/apps/editor/public', import.meta.url))
+const PASCAL_PUBLIC = fileURLToPath(new URL('./apps/editor/public', import.meta.url))
 const PASCAL_PUBLIC_DIRS = ['icons', 'items', 'material', 'audios', 'hdri', 'demos', 'fonts']
 const CONTENT_TYPES: Record<string, string> = {
   '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml',
@@ -49,7 +49,7 @@ function pascalPublicFiles() {
 // alias vers sa source (`./src/x/index.ts`), sous-chemins compris (`@pascal-app/core/schema`,
 // `@pascal-app/viewer/ui`…) : une seule copie de chaque module, en source. Une modification du code de
 // Pascal est prise en compte au rechargement de la page, sans `--force`.
-const PASCAL_PACKAGES = fileURLToPath(new URL('./packages/pascal/packages/', import.meta.url))
+const PASCAL_PACKAGES = fileURLToPath(new URL('./packages/', import.meta.url))
 const PASCAL_SOURCE_PACKAGES = ['core', 'viewer', 'nodes', 'editor', 'ifc-converter', 'geometry-script', 'mcp']
 type ExportTarget = string | { import?: string; default?: string; style?: string }
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\/]/g, (char) => `\\${char}`)
@@ -145,11 +145,11 @@ export default defineConfig({
       // `@/…` désignent cette application (Fabrics n'utilise pas `@/`).
       {
         find: /^@pascal-app-host\/(.*)$/,
-        replacement: `${fileURLToPath(new URL('./packages/pascal/apps/editor/components/', import.meta.url))}$1`,
+        replacement: `${fileURLToPath(new URL('./apps/editor/components/', import.meta.url))}$1`,
       },
       {
         find: /^@\/(.*)$/,
-        replacement: `${fileURLToPath(new URL('./packages/pascal/apps/editor/', import.meta.url))}$1`,
+        replacement: `${fileURLToPath(new URL('./apps/editor/', import.meta.url))}$1`,
       },
       // Modules d'extension de Pascal (arbres, environnement, piscine…, M19 A5) : fournis en source.
       {
@@ -170,7 +170,7 @@ export default defineConfig({
     dedupe: ['react', 'react-dom', 'three', '@react-three/fiber'],
   },
   // collab-server/ a ses propres dépendances et ses propres tests (npm test dans ce dossier).
-  // packages/pascal/ : tests de Pascal sous bun (npm run test:pascal), jamais sous Vitest (ADR 0002).
+  // packages/, apps/, plugins/, tooling/ et scripts/i18n* : tests sous bun (npm run test:pascal) jusqu'au lot U3.
   // `tmp/` : brouillons hors de Git (jamais lancés par la CI).
-  test: { exclude: [...configDefaults.exclude, 'collab-server/**', 'packages/pascal/**', 'tmp/**'] },
+  test: { exclude: [...configDefaults.exclude, 'collab-server/**', 'packages/**', 'apps/**', 'plugins/**', 'tooling/**', 'scripts/i18n*.test.ts', 'tmp/**'] },
 })

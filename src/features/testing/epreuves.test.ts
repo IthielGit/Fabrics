@@ -58,7 +58,7 @@ describe.each(PLANS)('épreuve : %s', (name, create) => {
 })
 
 describe('épreuve : IFC extérieurs (exemples de Pascal, tests locaux)', () => {
-  const dir = 'packages/pascal/packages/ifc-converter/tests/fixtures'
+  const dir = 'packages/ifc-converter/tests/fixtures'
   const files = readdirSync(dir).filter((name) => name.toLowerCase().endsWith('.ifc'))
   it.each(files)('%s passe le contrôle avant lecture', (file) => {
     expect(guardIfcFile(ends(new Uint8Array(readFileSync(`${dir}/${file}`)))).ok).toBe(true)
