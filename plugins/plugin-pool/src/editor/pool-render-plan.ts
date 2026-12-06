@@ -1,0 +1,324 @@
+import type { AnyNode } from '@pascal-app/core'
+import { resolvePoolPolygon, type PoolNode } from '../core/schema'
+import { getPoolDepthRange } from '../design/depth-profile'
+import { Euler, Quaternion, Vector3 } from 'three'
+
+type ConnectionNode = AnyNode & {
+  poolIds?: unknown
+  sourcePoolId?: unknown
+  targetPoolId?: unknown
+}
+
+type PoolConnectionIndex = {
+  pipesByPool: Map<string, AnyNode[]>
+  renderNodesByPool: Map<string, AnyNode[]>
+  visiblePoolCount: number
+}
+
+const poolConnectionIndices = new WeakMap<object, PoolConnectionIndex>()
+
+function poolConnectionIndex(nodes: Record<string, AnyNode>) {
+  const cached = poolConnectionIndices.get(nodes)
+  if (cached) return cached
+
+  const pipesByPool = new Map<string, AnyNode[]>()
+  const renderNodesByPool = new Map<string, AnyNode[]>()
+  const sceneOrder = new Map<string, number>()
+  let visiblePoolCount = 0
+  const addRenderNode = (poolId: string, node: AnyNode) => {
+    const related = renderNodesByPool.get(poolId) ?? []
+    related.push(node)
+    renderNodesByPool.set(poolId, related)
+  }
+  for (const [order, node] of Object.values(nodes).entries()) {
+    sceneOrder.set(node.id, order)
+    const candidate = node as ConnectionNode
+    if (String(node.type) === 'pool:pool' && node.visible !== false) visiblePoolCount++
+    if (String(node.type) === 'pool:spillover') {
+      const source = candidate.sourcePoolId
+      const target = candidate.targetPoolId
+      if (typeof source === 'string') {
+        addRenderNode(source, node)
+        if (typeof target === 'string' && target !== source && nodes[target]) addRenderNode(source, nodes[target]!)
+      }
+      if (typeof target === 'string' && target !== source) {
+        addRenderNode(target, node)
+        if (typeof source === 'string' && nodes[source]) addRenderNode(target, nodes[source]!)
+      }
+    } else if (String(node.type) === 'pool:shared-joint' && Array.isArray(candidate.poolIds)) {
+      for (const poolId of candidate.poolIds) if (typeof poolId === 'string') addRenderNode(poolId, node)
+    }
+    if (node.type !== 'pipe-segment' && node.type !== 'pipe-fitting') continue
+    const connection = (node as AnyNode & {
+      metadata?: { poolConnection?: { poolId?: string } }
+    }).metadata?.poolConnection
+    if (!connection?.poolId) continue
+    const pipes = pipesByPool.get(connection.poolId) ?? []
+    pipes.push(node)
+    pipesByPool.set(connection.poolId, pipes)
+  }
+  for (const related of renderNodesByPool.values()) {
+    related.sort((left, right) => (sceneOrder.get(left.id) ?? 0) - (sceneOrder.get(right.id) ?? 0))
+  }
+
+  const index = { pipesByPool, renderNodesByPool, visiblePoolCount }
+  poolConnectionIndices.set(nodes, index)
+  return index
+}
+
+/**
+ * Returns only nodes whose identity can change this pool's generated mesh.
+ * Object references are preserved so a shallow selector ignores unrelated
+ * scene edits.
+ */
+export function selectPoolRenderNodes(
+  nodes: Record<string, AnyNode>,
+  poolId: string,
+): AnyNode[] {
+  return poolConnectionIndex(nodes).renderNodesByPool.get(poolId) ?? []
+}
+
+/** Returns pipe members explicitly owned by this pool's generated connection. */
+export function selectPoolConnectedPipes(
+  nodes: Record<string, AnyNode>,
+  poolId: string,
+) {
+  return poolConnectionIndex(nodes).pipesByPool.get(poolId) ?? []
+}
+
+export function countPools(nodes: Record<string, AnyNode>) {
+  return poolConnectionIndex(nodes).visiblePoolCount
+}
+
+/** Match the host renderer's live move pose for pool-owned shell and water. */
+export function getPoolRenderPose(
+  node: PoolNode,
+  liveTransform?: { position?: readonly [number, number, number]; rotation?: number } | null,
+) {
+  return {
+    position: liveTransform?.position
+      ? [...liveTransform.position] as [number, number, number]
+      : node.position,
+    rotation: liveTransform?.rotation === undefined
+      ? node.rotation
+      : [node.rotation[0], liveTransform.rotation, node.rotation[2]] as [number, number, number],
+  }
+}
+
+/** Water cost drops in steps, so adding a pool only rebuilds existing pools at a threshold. */
+export function getPoolWaterResolution(
+  visiblePoolCount: number,
+  quality: PoolNode['waterQuality'] = 'high',
+) {
+  const qualityLimit = { low: 64, medium: 128, high: 256, ultra: 384 }[quality]
+  const sceneLimit = visiblePoolCount <= 2 ? 384 : visiblePoolCount <= 8 ? 128 : 64
+  return Math.min(qualityLimit, sceneLimit)
+}
+
+/** Fields that affect the existing water effect's uniforms or textures. */
+export function getPoolWaterSettingsSignature(node: PoolNode) {
+  return JSON.stringify({
+    waterPreset: node.waterPreset,
+    waterQuality: node.waterQuality,
+    shallowWaterColor: node.shallowWaterColor,
+    deepWaterColor: node.deepWaterColor,
+    waterColor: node.waterColor,
+    surfaceDetail: node.surfaceDetail,
+    viscosity: node.viscosity,
+    rippleSize: node.rippleSize,
+    clarity: node.clarity,
+    rain: node.rain,
+    breeze: node.breeze,
+    normalScale: node.normalScale,
+    normalStrength: node.normalStrength,
+    normalSpeed: node.normalSpeed,
+    reflectionStrength: node.reflectionStrength,
+    reflectionFresnel: node.reflectionFresnel,
+    reflectionDistortion: node.reflectionDistortion,
+    refractionStrength: node.refractionStrength,
+    causticsStrength: node.causticsStrength,
+    causticsScale: node.causticsScale,
+    causticsSpeed: node.causticsSpeed,
+    intersectionStrength: node.intersectionStrength,
+    intersectionColor: node.intersectionColor,
+    intersectionWidth: node.intersectionWidth,
+    shorelineStrength: node.shorelineStrength,
+    shorelineWidth: node.shorelineWidth,
+    shorelineSpeed: node.shorelineSpeed,
+    specularStrength: node.specularStrength,
+    specularSize: node.specularSize,
+    specularHardness: node.specularHardness,
+    sunElevation: node.sunElevation,
+    sunAzimuth: node.sunAzimuth,
+    waterMode: node.waterMode,
+  })
+}
+
+function polygonBounds(node: PoolNode) {
+  const points = resolvePoolPolygon(node)
+  const xs = points.map(([x]) => x)
+  const zs = points.map(([, z]) => z)
+  return {
+    centerX: (Math.min(...xs) + Math.max(...xs)) / 2,
+    centerZ: (Math.min(...zs) + Math.max(...zs)) / 2,
+    length: Math.max(...xs) - Math.min(...xs),
+    width: Math.max(...zs) - Math.min(...zs),
+  }
+}
+
+/** Reuses the committed basin mesh while a horizontal resize is in flight. */
+export function getPoolResizePreviewTransform(committed: PoolNode, preview: PoolNode) {
+  const source = polygonBounds(committed)
+  const target = polygonBounds(preview)
+  const scaleX = target.length / Math.max(source.length, Number.EPSILON)
+  const scaleZ = target.width / Math.max(source.width, Number.EPSILON)
+  return {
+    position: [
+      target.centerX - source.centerX * scaleX,
+      0,
+      target.centerZ - source.centerZ * scaleZ,
+    ] as [number, number, number],
+    scale: [scaleX, 1, scaleZ] as [number, number, number],
+  }
+}
+
+/** Applies the horizontal pool resize preview to a direct generic child. */
+export function getPoolChildResizePreviewPosition(
+  committed: PoolNode,
+  preview: PoolNode,
+  position: readonly [number, number, number],
+) {
+  const transform = getPoolResizePreviewTransform(committed, preview)
+  return [
+    transform.position[0] + position[0] * transform.scale[0],
+    position[1],
+    transform.position[2] + position[2] * transform.scale[2],
+  ] as [number, number, number]
+}
+
+/** Maps a level-local point through a pool's horizontal resize preview. */
+export function getPoolLevelResizePreviewPosition(
+  committed: PoolNode,
+  preview: PoolNode,
+  position: readonly [number, number, number],
+) {
+  const local = new Vector3(...position)
+    .sub(new Vector3(...committed.position))
+    .applyQuaternion(new Quaternion().setFromEuler(new Euler(...committed.rotation)).invert())
+  const resized = getPoolChildResizePreviewPosition(committed, preview, local.toArray() as [number, number, number])
+  return new Vector3(...resized)
+    .applyQuaternion(new Quaternion().setFromEuler(new Euler(...committed.rotation)))
+    .add(new Vector3(...committed.position))
+    .toArray() as [number, number, number]
+}
+
+export function getPoolLevelResizePreviewPath(
+  committed: PoolNode,
+  preview: PoolNode,
+  path: readonly (readonly [number, number, number])[],
+) {
+  return path.map((point) => getPoolLevelResizePreviewPosition(committed, preview, point))
+}
+
+/** Carries a level-local pipe point with the pool when its pose or outline changes. */
+export function getPoolLevelAttachedPosition(
+  committed: PoolNode,
+  preview: PoolNode,
+  position: readonly [number, number, number],
+) {
+  const oldRotation = new Quaternion().setFromEuler(new Euler(...committed.rotation))
+  const newRotation = new Quaternion().setFromEuler(new Euler(...preview.rotation))
+  const local = new Vector3(...position)
+    .sub(new Vector3(...committed.position))
+    .applyQuaternion(oldRotation.invert())
+  const resized = getPoolChildResizePreviewPosition(committed, preview, local.toArray() as [number, number, number])
+  return new Vector3(...resized)
+    .applyQuaternion(newRotation)
+    .add(new Vector3(...preview.position))
+    .toArray() as [number, number, number]
+}
+
+export function getPoolLevelAttachedPath(
+  committed: PoolNode,
+  preview: PoolNode,
+  path: readonly (readonly [number, number, number])[],
+) {
+  return path.map((point) => getPoolLevelAttachedPosition(committed, preview, point))
+}
+
+export function getPoolLevelAttachedRotation(
+  committed: PoolNode,
+  preview: PoolNode,
+  rotation: readonly [number, number, number],
+) {
+  const oldPoolRotation = new Quaternion().setFromEuler(new Euler(...committed.rotation))
+  const newPoolRotation = new Quaternion().setFromEuler(new Euler(...preview.rotation))
+  const fittingRotation = new Quaternion().setFromEuler(new Euler(...rotation))
+  const result = newPoolRotation.multiply(oldPoolRotation.invert()).multiply(fittingRotation)
+  const euler = new Euler().setFromQuaternion(result)
+  return [euler.x, euler.y, euler.z] as [number, number, number]
+}
+
+/** Reuses the committed basin mesh while the depth handle is moving. */
+export function getPoolDepthResizePreviewTransform(committed: PoolNode, preview: PoolNode) {
+  const sourceDepth = getPoolDepthRange(committed).maximum
+  const targetDepth = getPoolDepthRange(preview).maximum
+  const scaleY = targetDepth / Math.max(sourceDepth, Number.EPSILON)
+  return {
+    position: [0, preview.finishedDeckElevation * (1 - scaleY), 0] as [number, number, number],
+    scale: [1, Math.min(4, Math.max(0.25, scaleY)), 1] as [number, number, number],
+  }
+}
+
+/**
+ * Water uniforms update in place. This signature contains only properties
+ * that require a new Three.js mesh or a different water elevation.
+ */
+export function getPoolGeometrySignature(node: PoolNode, includeCoping = true) {
+  return JSON.stringify({
+    shape: node.shape,
+    length: node.length,
+    width: node.width,
+    polygon: node.polygon,
+    outlineControlPoints: node.outlineControlPoints,
+    floorProfile: node.floorProfile,
+    depth: node.depth,
+    shallowDepth: node.shallowDepth,
+    deepDepth: node.deepDepth,
+    slopeStart: node.slopeStart,
+    slopeEnd: node.slopeEnd,
+    coveRadius: node.coveRadius,
+    entryFeature: node.entryFeature,
+    entryLength: node.entryLength,
+    entryWaterDepth: node.entryWaterDepth,
+    stepCount: node.stepCount,
+    benchEnabled: node.benchEnabled,
+    benchStyle: node.benchStyle,
+    benchWall: node.benchWall,
+    benchBoundaryT: node.benchBoundaryT,
+    benchLength: node.benchLength,
+    benchWidth: node.benchWidth,
+    benchWaterDepth: node.benchWaterDepth,
+    copingWidth: node.copingWidth,
+    ...(includeCoping ? {
+      copingThickness: node.copingThickness,
+      copingStyle: node.copingStyle,
+      copingStoneLength: node.copingStoneLength,
+      copingJointWidth: node.copingJointWidth,
+      copingIrregularity: node.copingIrregularity,
+      copingSeed: node.copingSeed,
+      copingColor: node.copingColor,
+      copingProfile: node.copingProfile,
+      copingCorner: node.copingCorner,
+    } : {}),
+    shellThickness: node.shellThickness,
+    shellColor: node.shellColor,
+    floorThickness: node.floorThickness,
+    openingClearance: node.openingClearance,
+    finishedDeckElevation: node.finishedDeckElevation,
+    designWaterElevation: node.designWaterElevation,
+    // Quality changes both simulation resolution and the compiled screen-space
+    // reflection/refraction graph, so it intentionally rebuilds the material.
+    waterQuality: node.waterQuality,
+  })
+}

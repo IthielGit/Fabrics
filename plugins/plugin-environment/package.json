@@ -1,0 +1,33 @@
+{
+  "name": "@pascal-app/plugin-environment",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pascal plugin for terrain-dependent ground cover and future environment systems.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./lab": {
+      "types": "./src/lab/index.ts",
+      "default": "./src/lab/index.ts"
+    },
+    "./lab/catalog": {
+      "types": "./src/lab/catalog.ts",
+      "default": "./src/lab/catalog.ts"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AxiomeCG/environment.git"
+  },
+  "dependencies": {
+    "@dgreenheck/ez-tree": "^1.1.0",
+    "@radix-ui/react-tooltip": "^1.4.1",
+    "react-colorful": "^5.8.1"
+  }
+}

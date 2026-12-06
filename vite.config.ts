@@ -154,7 +154,7 @@ export default defineConfig({
       // Modules d'extension de Pascal (arbres, environnement, piscine…, M19 A5) : fournis en source.
       {
         find: /^@pascal-app\/plugin-([a-z-]+)$/,
-        replacement: `${fileURLToPath(new URL('./node_modules/@pascal-app/', import.meta.url))}plugin-$1/src/index.ts`,
+        replacement: `${fileURLToPath(new URL('./plugins/', import.meta.url))}plugin-$1/src/index.ts`,
       },
       // Module WebXR (réalité virtuelle, M19 A6) : fourni en source, chargé seulement s'il est installé.
       {
