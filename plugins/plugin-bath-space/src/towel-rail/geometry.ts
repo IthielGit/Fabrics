@@ -1,5 +1,5 @@
-import type {GeometryContext} from '@pascal-app/core'
-import {createDefaultMaterial,resolveMaterialRef} from '@pascal-app/viewer'
+import type {GeometryContext} from '@fabrics/core'
+import {createDefaultMaterial,resolveMaterialRef} from '@fabrics/viewer'
 import {Group,Mesh,CylinderGeometry,SphereGeometry} from 'three'
 import type {TowelRailNode} from './schema'
 export function buildTowelRailGeometry(n:TowelRailNode,ctx?:GeometryContext){

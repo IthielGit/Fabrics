@@ -1,4 +1,4 @@
-import { type AnyNodeId, useLiveNodeOverrides, useScene } from '@pascal-app/core'
+import { type AnyNodeId, useLiveNodeOverrides, useScene } from '@fabrics/core'
 import type { MailboxNode } from './schema'
 
 type MailboxAnimation = { frame: number; target: 0 | 1 }

@@ -2713,7 +2713,7 @@ export type RevealPhase =
  * - `cut` pops it open from its centre (doors, windows);
  * - `assemble` holds the node still while its child nodes, its parts, drop in one by one from
  *   `height` (a roof and its segments). Its renderer reads `isRevealAssembling` and
- *   `subscribeRevealAssembling` (`@pascal-app/viewer`) to draw them apart.
+ *   `subscribeRevealAssembling` (`@fabrics/viewer`) to draw them apart.
  */
 export type RevealStyle = 'rise' | 'scale' | 'settle' | 'drop' | 'cut' | 'assemble'
 

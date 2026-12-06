@@ -9,7 +9,7 @@ import {
   type RoofSegmentNode,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   consumePlacementDragRelease,
   isGridSnapActive,
@@ -17,7 +17,7 @@ import {
   stripPlacementMetadataFlags,
   triggerSFX,
   useEditor,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { useCallback, useEffect, useState } from 'react'
 import {
   createRelativeRoofDrag,

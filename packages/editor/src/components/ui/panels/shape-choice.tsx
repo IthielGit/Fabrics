@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
+import { usePascalI18n } from '@fabrics/core'
 import { Pentagon, Square } from 'lucide-react'
 import { cn } from '../../../lib/utils'
 

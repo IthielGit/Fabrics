@@ -1,8 +1,8 @@
 'use client'
 
-import { usePascalI18n, useScene } from '@pascal-app/core'
-import { LiveWalkthroughController, useFirstPersonHud, useViewer } from '@pascal-app/viewer'
-import { DroneHud, WalkthroughHud } from '@pascal-app/viewer/ui'
+import { usePascalI18n, useScene } from '@fabrics/core'
+import { LiveWalkthroughController, useFirstPersonHud, useViewer } from '@fabrics/viewer'
+import { DroneHud, WalkthroughHud } from '@fabrics/viewer/ui'
 import { useCallback } from 'react'
 import useEditor from '../../store/use-editor'
 

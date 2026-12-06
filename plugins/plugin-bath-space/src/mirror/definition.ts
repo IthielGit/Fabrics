@@ -1,4 +1,4 @@
-import type { NodeDefinition } from '@pascal-app/core'
+import type { NodeDefinition } from '@fabrics/core'
 import { MirrorNode, MIRROR } from './schema'
 import { buildMirrorGeometry, mirrorGeometryKey } from './geometry'
 import { mirrorFloorplan, mirrorFloorplanMove } from './floorplan'

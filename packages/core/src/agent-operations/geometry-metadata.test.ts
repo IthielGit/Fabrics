@@ -1,19 +1,19 @@
 import { expect, test } from 'bun:test'
-import { type ScriptedNode, scriptedObjectMeta } from '@pascal-app/core'
+import { type ScriptedNode, scriptedObjectMeta } from '@fabrics/core'
 import {
   addColumn,
   addObject,
   applySceneChanges,
   editedScriptLanguage,
   rescriptOpening,
-} from '@pascal-app/core/agent-operations'
+} from '@fabrics/core/agent-operations'
 import {
   addColumnTool,
   addDoorTool,
   addObjectTool,
   addWindowTool,
-} from '@pascal-app/core/agent-tools'
-import { planWallOpening } from '@pascal-app/core/building'
+} from '@fabrics/core/agent-tools'
+import { planWallOpening } from '@fabrics/core/building'
 import {
   type AnyNode,
   type CompiledGeometryScript,
@@ -21,7 +21,7 @@ import {
   GeometryScriptSource,
   LevelNode,
   WallNode,
-} from '@pascal-app/core/schema'
+} from '@fabrics/core/schema'
 import { z } from 'zod'
 
 const compiled: CompiledGeometryScript = {

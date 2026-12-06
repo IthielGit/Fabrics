@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import type { LinearResizeHandle } from '@pascal-app/core'
+import type { LinearResizeHandle } from '@fabrics/core'
 import { Euler, Vector3 } from 'three'
 import { poolDefinition } from './definition'
 import { PoolNode, resolvePoolPolygon } from './schema'

@@ -1,6 +1,6 @@
 'use client'
-import type { SeparatorNode } from '@pascal-app/core'
-import { useEditor } from '@pascal-app/editor'
+import type { SeparatorNode } from '@fabrics/core'
+import { useEditor } from '@fabrics/editor'
 import SeparatorRenderer from './renderer'
 
 export default function EditorSeparatorRenderer({ node }: { node: SeparatorNode }) {

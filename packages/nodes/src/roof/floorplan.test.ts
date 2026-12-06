@@ -8,7 +8,7 @@ import {
   getRoofSegmentVisibleTopBounds,
   RoofNode,
   RoofSegmentNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { buildRoofFloorplan } from './floorplan'
 
 /**

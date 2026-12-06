@@ -10,13 +10,13 @@ import {
   runAsSceneCommitAuthor,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type RevealGroupEvent,
   startConstructionReveal,
   subscribeRevealEvents,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import { BoxGeometry, Mesh, MeshBasicMaterial } from 'three'
 import { sfxEmitter } from '../../lib/sfx-bus'

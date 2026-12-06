@@ -6,7 +6,7 @@ import {
   type AnyNodeId,
   type GeometryContext,
   type FloorplanGeometry,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Vector3, Euler } from 'three'
 import { handShowerHost } from './attachment'
 import { showerArmPlacement, showerArmPlanPose } from '../shower-arm/placement'

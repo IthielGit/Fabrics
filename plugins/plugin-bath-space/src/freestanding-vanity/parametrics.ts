@@ -1,4 +1,4 @@
-import type { ParamField } from '@pascal-app/core'
+import type { ParamField } from '@fabrics/core'
 import { type VanityNode, WALL_MOUNTED_VANITY } from './schema'
 import { vanityBays } from './layout'
 

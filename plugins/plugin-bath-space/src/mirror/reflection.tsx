@@ -4,8 +4,8 @@ import {
 	useLiveNodeOverrides,
 	useScene,
 	type AnyNodeId,
-} from "@pascal-app/core";
-import { useViewer, SCENE_LAYER, resolveMaterialRef } from "@pascal-app/viewer";
+} from "@fabrics/core";
+import { useViewer, SCENE_LAYER, resolveMaterialRef } from "@fabrics/viewer";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useRef } from "react";
 import {

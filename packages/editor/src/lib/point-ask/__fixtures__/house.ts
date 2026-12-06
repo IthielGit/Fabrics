@@ -6,7 +6,7 @@ import {
   WindowNode,
   ZoneNode,
   DoorNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 // One 4 × 3 m kitchen on a ground level, as the point-ask tests share it: four walls, the room they
 // make, a window in the north wall, a door in the south wall and a sofa on the floor.

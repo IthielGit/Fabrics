@@ -6,7 +6,7 @@ import {
   type AnyNode,
   type AnyNodeId,
   type MovableParentFrame,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { Object3D } from 'three'
 import { cornerVanityOutline } from '../freestanding-vanity/corner-geometry'
 import {

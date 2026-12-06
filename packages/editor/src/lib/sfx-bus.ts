@@ -1,5 +1,5 @@
-import type { TerrainVerb } from '@pascal-app/core'
-import { initInteractionSounds } from '@pascal-app/viewer/sfx'
+import type { TerrainVerb } from '@fabrics/core'
+import { initInteractionSounds } from '@fabrics/viewer/sfx'
 import mitt from 'mitt'
 import {
   disposeSFX,

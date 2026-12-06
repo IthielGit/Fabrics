@@ -1,12 +1,12 @@
 'use client'
 
-import { type AnyNodeId, emitter, raycastTerrain, terrainFieldOf } from '@pascal-app/core'
+import { type AnyNodeId, emitter, raycastTerrain, terrainFieldOf } from '@fabrics/core'
 import {
   markToolCancelConsumed,
   useInteractionScope,
   useRegistryToolContext,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import { Raycaster, Vector2 } from 'three'

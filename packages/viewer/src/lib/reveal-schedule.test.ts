@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import type { RevealPhase } from '@pascal-app/core'
+import type { RevealPhase } from '@fabrics/core'
 import {
   ANIMATION_SPEEDS,
   FRAMING_PACE,

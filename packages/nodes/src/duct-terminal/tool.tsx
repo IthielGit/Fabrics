@@ -15,7 +15,7 @@ import {
   usePascalI18n,
   useScene,
   type WallEvent,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   CursorSphere,
   getFloorStackPreviewPosition,
@@ -25,14 +25,14 @@ import {
   isTypingTarget,
   triggerSFX,
   useEditor,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import {
   alignDrawPoint,
   clearDrawAlignment,
   collectScenePorts,
   findNearestPort3D,
-} from '@pascal-app/editor/distribution'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor/distribution'
+import { useViewer } from '@fabrics/viewer'
 import { Html } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'

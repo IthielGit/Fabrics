@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
-import type { AnyNode } from '@pascal-app/core'
-import { setSurfaceRaycastLayers } from '@pascal-app/viewer'
+import type { AnyNode } from '@fabrics/core'
+import { setSurfaceRaycastLayers } from '@fabrics/viewer'
 import {
   BoxGeometry,
   ExtrudeGeometry,

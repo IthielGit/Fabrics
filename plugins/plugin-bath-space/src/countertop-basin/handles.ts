@@ -1,4 +1,4 @@
-import type { HandleDescriptor, SceneApi } from '@pascal-app/core'
+import type { HandleDescriptor, SceneApi } from '@fabrics/core'
 import { basinDepth, isInsetBasinKind, SEMI_RECESSED_BASIN, type BasinNode } from './schema'
 import { basinDetachPatch, basinEditSupportPatch } from './attachment'
 

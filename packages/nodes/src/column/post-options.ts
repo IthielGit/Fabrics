@@ -3,8 +3,8 @@ import {
   FRAMING_POST_BASE_LABELS,
   type FramingPostSize,
   type ToolOption,
-} from '@pascal-app/core'
-import { useEditor } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { useEditor } from '@fabrics/editor'
 import {
   armFramingPostTool,
   dropInflightColumnPlacement,

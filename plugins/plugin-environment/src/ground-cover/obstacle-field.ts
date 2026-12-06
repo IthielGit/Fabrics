@@ -1,4 +1,4 @@
-import { pointInPolygon2D } from '@pascal-app/core'
+import { pointInPolygon2D } from '@fabrics/core'
 import type { SiteBounds } from './paint-field'
 
 export const MAX_GRASS_OBSTACLE_DISTANCE = 3

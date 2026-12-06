@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
-import { registerNode } from '@pascal-app/core'
-import { beamDefinition, columnDefinition } from '@pascal-app/nodes'
+import { registerNode } from '@fabrics/core'
+import { beamDefinition, columnDefinition } from '@fabrics/nodes'
 import { collectBuildTypes } from './build-palette'
 
 // The beam brings its plan tool; the post is the column tool armed with a framing post.

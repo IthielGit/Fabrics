@@ -16,14 +16,14 @@ import {
   slotPaintMaterial,
   toSceneMaterialRef,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   createMaterial,
   createMaterialFromPresetRef,
   registerMaterialCacheCleanup,
   setSurfaceRaycastLayers,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { type Material, type Mesh, type Object3D, Raycaster } from 'three'
 import { swapPreviewMaterial } from './swap-preview-material'
 

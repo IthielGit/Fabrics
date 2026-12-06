@@ -4,7 +4,7 @@ import {
   type ParametricDescriptor,
   type RoofSegmentNode,
   roofTypeHasRakes,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 export const roofSegmentParametrics: ParametricDescriptor<RoofSegmentNode> = {
   groups: [

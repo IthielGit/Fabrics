@@ -1,5 +1,5 @@
 import type { McpServer } from '@modelcontextprotocol/server'
-import type { ProjectFileReader } from '@pascal-app/core/agent-operations'
+import type { ProjectFileReader } from '@fabrics/core/agent-operations'
 import type { SceneOperations } from '../operations'
 import { registerAddColumn } from './add-column'
 import {

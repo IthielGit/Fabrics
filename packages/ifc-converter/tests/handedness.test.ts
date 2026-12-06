@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, test } from 'bun:test'
 import { readFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { AnyNode, DoorNode, ImportedMeshNode, SlabNode, WallNode } from '@pascal-app/core'
+import type { AnyNode, DoorNode, ImportedMeshNode, SlabNode, WallNode } from '@fabrics/core'
 import { convertIfcToPascal, type PascalSceneGraph } from '../src'
 
 // Pascal is Y-up and right-handed; IFC is Z-up and right-handed. Seen from

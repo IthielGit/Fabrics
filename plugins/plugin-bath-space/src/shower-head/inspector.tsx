@@ -7,9 +7,9 @@ import {
   PanelButton,
   PanelSelect,
 } from '../inspector-controls'
-import { useScene, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { useScene, type AnyNode, type AnyNodeId } from '@fabrics/core'
 
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { ShowerHeadNode, showerHeadPresets } from './schema'
 import { isCircularHead } from './geometry'
 import { ShowerHeadPreview } from './catalog'

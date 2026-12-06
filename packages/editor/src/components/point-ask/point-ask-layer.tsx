@@ -6,8 +6,8 @@ import {
   registerPointAskHandler,
   useHasPointAskHandler,
   useScene,
-} from '@pascal-app/core'
-import { subscribeRevealEvents, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { subscribeRevealEvents, useViewer } from '@fabrics/viewer'
 import { useEffect } from 'react'
 import { startPointAskSession } from '../../lib/point-ask/session'
 import { usePointAsk } from '../../store/use-point-ask'

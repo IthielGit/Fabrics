@@ -1,4 +1,4 @@
-import type { ColumnNode } from '@pascal-app/core'
+import type { ColumnNode } from '@fabrics/core'
 import {
   columnCapitalBlocks,
   columnShaftLayout,

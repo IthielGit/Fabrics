@@ -4,8 +4,8 @@ import {
   DuctFittingNode,
   DuctSegmentNode,
   type PortConnection,
-} from '@pascal-app/core'
-import type { ScenePort } from '@pascal-app/editor/distribution'
+} from '@fabrics/core'
+import type { ScenePort } from '@fabrics/editor/distribution'
 import { getDuctFittingPorts } from '../duct-fitting/ports'
 import { type DuctProfile, planElbowAtPort, profileDiameterIn } from './auto-fitting'
 import { planRunTranslationOffsets } from './run-translation-offset'

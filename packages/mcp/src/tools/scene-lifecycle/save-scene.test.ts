@@ -7,7 +7,7 @@ import {
   RoofNode,
   RoofSegmentNode,
   WallNode,
-} from '@pascal-app/core/schema'
+} from '@fabrics/core/schema'
 import { SceneBridge } from '../../bridge/scene-bridge'
 import { registerSaveScene } from './save-scene'
 import {

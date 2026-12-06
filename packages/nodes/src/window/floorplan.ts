@@ -5,7 +5,7 @@ import type {
   GeometryContext,
   WallNode,
   WindowNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type AnyNode,
   cornerPair,
@@ -14,7 +14,7 @@ import {
   openingExteriorFace,
   openingHostFacing,
   readFloorplanContext,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { buildOpeningCasingPlan } from '../shared/opening-casing'
 import {
   buildOpeningMarkAnnotation,

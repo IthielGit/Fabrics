@@ -5,9 +5,9 @@ import {
   type DuctSegmentNode,
   PipeFittingNode,
   type PipeSegmentNode,
-} from '@pascal-app/core'
-import { queryNodes } from '@pascal-app/core/runtime'
-import type { ScenePort } from '@pascal-app/editor/distribution'
+} from '@fabrics/core'
+import { queryNodes } from '@fabrics/core/runtime'
+import type { ScenePort } from '@fabrics/editor/distribution'
 import { Euler, Quaternion, Vector3 } from 'three'
 import { localFittingPorts } from '../duct-fitting/ports'
 import { ductPortDiameterIn } from '../duct-segment/profile'

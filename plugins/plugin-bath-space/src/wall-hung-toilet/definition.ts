@@ -3,7 +3,7 @@ import {
   type AnyNode,
   type AnyNodeId,
   type NodeDefinition,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { WallHungToiletNode, WALL_HUNG_TOILET } from './schema'
 import { buildWallHungToiletGeometry, toiletGeometryKey } from './geometry'
 import { toiletFloorplan, toiletFloorplanMove } from './floorplan'

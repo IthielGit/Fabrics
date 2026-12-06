@@ -1,6 +1,6 @@
-import { type NodeWrite, seatWrittenRoofs } from '@pascal-app/core/agent-operations'
-import { isAgentRefusal } from '@pascal-app/core/agent-tools'
-import type { AnyNode } from '@pascal-app/core/schema'
+import { type NodeWrite, seatWrittenRoofs } from '@fabrics/core/agent-operations'
+import { isAgentRefusal } from '@fabrics/core/agent-tools'
+import type { AnyNode } from '@fabrics/core/schema'
 import type { Patch } from '../bridge/scene-bridge'
 import { type PatchRefusalCode, PatchRefusedError, registerPatchGuard } from './patch-guards'
 

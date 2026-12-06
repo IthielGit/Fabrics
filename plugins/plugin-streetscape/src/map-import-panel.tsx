@@ -1,8 +1,8 @@
 'use client'
 
-import { type AnyNodeId, emitter } from '@pascal-app/core'
-import { getActiveBuildingPose, useEditor } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { type AnyNodeId, emitter } from '@fabrics/core'
+import { getActiveBuildingPose, useEditor } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useRef, useState } from 'react'
 import './map-import-panel.css'
 import { MapGlobeView } from './map-globe-view'

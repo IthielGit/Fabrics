@@ -6,13 +6,13 @@ import {
   type AnyNodeId,
   type BuildingNode,
   type SiteNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   markToolCancelConsumed,
   useInteractionScope,
   type FloorplanToolContext,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useEnvironmentStore, type PondToolTarget } from '../store'
 import { useSceneApiNodes } from '../use-scene-api-nodes'

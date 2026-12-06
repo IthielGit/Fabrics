@@ -6,7 +6,7 @@ import {
   structureChangeBatch,
   useScene,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { alignedWallGroup } from './aligned-wall-group'
 import { commitAlignedWallsPush } from './room-handle-drag'
 

@@ -8,8 +8,8 @@ import {
   removeFloorOpening,
   structureChangeBatch,
   useScene,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { create } from 'zustand'
 import { markToolCancelConsumed } from '../hooks/use-keyboard'
 import useEditor from '../store/use-editor'

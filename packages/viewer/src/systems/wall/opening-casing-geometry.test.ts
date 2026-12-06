@@ -9,7 +9,7 @@ import {
   useScene,
   WallNode,
   WindowNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import * as THREE from 'three'
 import { buildDoorPreviewMesh } from '../door/door-system'
 import { buildWindowPreviewMesh } from '../window/window-system'

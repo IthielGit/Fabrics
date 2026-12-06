@@ -28,13 +28,13 @@ import {
   useLocale,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   MEASUREMENT_ACTIVE_COLOR,
   measurementPolygonLabelAnchor,
   useViewer,
-} from '@pascal-app/viewer'
-import { resolveFloorplanLabelAngle } from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer'
+import { resolveFloorplanLabelAngle } from '@fabrics/viewer/ui'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   clearSurfacePlanSnapFeedback,

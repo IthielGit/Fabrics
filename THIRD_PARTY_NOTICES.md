@@ -4,48 +4,73 @@ Fabrics réutilise du code et des contenus open source (décision D77). Ce fichi
 licences. **À revoir avant toute diffusion commerciale** : les lignes marquées « à vérifier » ne
 sont pas encore confirmées.
 
-Relevé du 2026-11-17 (M17), à partir du clone de Pascal Editor au commit `7f30521`.
+## Pascal Editor (origine des modules `packages/`, `apps/editor`, `plugins/`)
 
-## Pascal Editor — `packages/pascal/`
+Relevé du 2026-11-17 (M17), à partir du clone de Pascal Editor au commit `7f30521`. Depuis M24 bis
+(ADR 0008, D84), ce code est devenu du code Fabrics : il a été déménagé dans `packages/`, `apps/editor`
+et `plugins/`, et ses paquets renommés `@fabrics/*`. Aucune mise à jour de Pascal n'est reprise.
+L'historique des modifications faites avant ce déménagement est dans
+`docs/history/pascal-changes.md`.
 
-- Code : **MIT**, © 2026 Pascal Group Inc. Texte complet : `packages/pascal/LICENSE` (et un `LICENSE`
-  dans chaque paquet : cli, core, editor, geometry-script, ifc-converter, mcp, nodes, viewer).
-- Modifications faites par Fabrics : `packages/pascal/FABRICS_CHANGES.md`.
+Texte de la licence d'origine (aussi présent dans le `LICENSE` de chaque paquet : cli, core, editor,
+geometry-script, ifc-converter, mcp, nodes, viewer) :
 
-### Contenus inclus dans Pascal
+```text
+MIT License
+
+Copyright (c) 2026 Pascal Group Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### Contenus inclus
 
 | Contenu | Emplacement | Licence | État |
 |---|---|---|---|
-| Polices du PDF : Liberation Sans (GeistMono retirée avec l’export pdfkit, M24 bis U1) | `packages/pascal/packages/editor/src/lib/floorplan/pdf-fonts/` | SIL OFL 1.1 (fichiers `LICENSE-*.txt` présents) | Confirmé |
-| Médias de démonstration (MP4, GIF) | `packages/pascal/docs/media/next-demo/` | CC BY 4.0 (`LICENSE.md`) | Confirmé, attribution requise |
-| Polices de l'application : Plus Jakarta Sans, Geist (`public/fonts`, `app/fonts`) | `packages/pascal/apps/editor/` | OFL 1.1 en amont | **À vérifier** (aucun fichier de licence dans le dépôt) |
-| 145 objets 3D (GLB) et vignettes | `packages/pascal/apps/editor/public/items/` | Non indiquée | **À vérifier** avant toute diffusion |
-| ~300 textures de matériaux (KTX2, WebP, JPG) | `packages/pascal/apps/editor/public/material/` | Non indiquée | **À vérifier** |
-| Ciel HDRI `venice_sunset_1k.hdr` | `packages/pascal/apps/editor/public/hdri/` | Probablement CC0 (Poly Haven) | **À vérifier** |
-| Sons (38 MP3) | `packages/pascal/apps/editor/public/audios/sfx/` | Non indiquée | **À vérifier** |
-| Icônes (WebP, SVG) | `packages/pascal/apps/editor/public/icons/` | Non indiquée (certaines générées par IA selon `icons/fittings/README.md`) | **À vérifier** |
-| Fichiers IFC d'exemple | `packages/pascal/apps/ifc-converter/public/test-ifc-files/` | Variable ; `01-duplex.ifc` (NIBS) a des conditions **contradictoires** (CC BY 4.0 / CC BY-ND 3.0) | **Tests locaux seulement**, exclus de Git (`.gitignore`), jamais redistribués |
+| Polices du PDF : Liberation Sans (GeistMono retirée avec l’export pdfkit, M24 bis U1) | `packages/editor/src/lib/floorplan/pdf-fonts/` | SIL OFL 1.1 (fichiers `LICENSE-*.txt` présents) | Confirmé |
+| Polices de l'application : Plus Jakarta Sans, Geist (`public/fonts`, `app/fonts`) | `apps/editor/` | OFL 1.1 en amont | **À vérifier** (aucun fichier de licence dans le dépôt) |
+| 145 objets 3D (GLB) et vignettes | `apps/editor/public/items/` | Non indiquée | **À vérifier** avant toute diffusion |
+| ~300 textures de matériaux (KTX2, WebP, JPG) | `apps/editor/public/material/` | Non indiquée | **À vérifier** |
+| Ciel HDRI `venice_sunset_1k.hdr` | `apps/editor/public/hdri/` | Probablement CC0 (Poly Haven) | **À vérifier** |
+| Sons (38 MP3) | `apps/editor/public/audios/sfx/` | Non indiquée | **À vérifier** |
+| Icônes (WebP, SVG) | `apps/editor/public/icons/` | Non indiquée (certaines générées par IA selon `icons/fittings/README.md`) | **À vérifier** |
+| Fichiers IFC d'exemple | `fixtures/ifc-samples/` (à déposer à la main) | Variable ; `01-duplex.ifc` (NIBS) a des conditions **contradictoires** (CC BY 4.0 / CC BY-ND 3.0) | **Tests locaux seulement**, exclus de Git (`.gitignore`), jamais redistribués |
 
-### Greffons tiers de l'application Pascal
+### Extensions (`plugins/`)
 
-`packages/pascal/apps/editor` installe des greffons depuis GitHub, épinglés par commit (mint,
-plugin-bones, plugin-environment, bath-space, landscape, pool, streetscape, trees, webxr).
+Copiées depuis leurs dépôts GitHub (commits épinglés par Pascal) en M24 bis (U2), renommées
+`@fabrics/plugin-*`. Vérifié le 2026-11-18 (M19 A5) dans leur `package.json` : **toutes sous licence
+MIT** (fichier `LICENSE` conservé dans chaque dossier).
 
-Vérifié le 2026-11-18 (M19 A5) dans leur `package.json` : **tous sous licence MIT**.
-
-| Greffon | Dans Fabrics | Services externes appelés (seulement quand on l'utilise) |
+| Extension | Origine | Services externes appelés (seulement quand on l'utilise) |
 |---|---|---|
-| `@pascal-app/plugin-trees` (arbres) | Oui (A5) | — |
-| `@pascal-app/plugin-environment` (sol, eau, ciel) | Oui (A5) | Décodeur Draco de Google (`gstatic.com`) pour certains modèles |
-| `@pascal-app/plugin-bones` (ossature, non installé par défaut) | Oui (A5) | Un modèle 3D sur le stockage Supabase de Pascal |
-| `@pascal-app/plugin-pool` (piscine) | Oui (A5) | Icônes `api.iconify.design` |
-| `@pascal-app/plugin-landscape` (paysage) | Oui (A5) | — (modèles inclus dans le greffon) |
-| `@pascal-app/plugin-bath-space` (salle de bain) | Oui (A5) | Liens vers des fiches de fabricants (simples liens) |
-| `@pascal-app/plugin-streetscape` (rues) | Oui (A5) | Fonds de carte CARTO (`basemaps.cartocdn.com`) |
-| `@webxr/plugin` (réalité virtuelle) | Oui (A6) : chargé seulement quand il est installé dans le projet ; dépend de `@react-three/xr` (MIT), `iwer` et `@iwer/devui` (MIT, émulateur de casque) | — (aucun service externe) |
-| `@mint/pascal-plugin` (génération d'objets 3D) | **Non** : essayé puis retiré à la demande de l'utilisateur (2026-11-18) | `api.mint.gg` |
+| `plugin-trees` (arbres) | `pascalorg/plugin-trees` | — |
+| `plugin-environment` (sol, eau, ciel) | `AxiomeCG/environment` | Décodeur Draco de Google (`gstatic.com`) pour certains modèles |
+| `plugin-bones` (ossature) | `pascalorg/plugin-bones` | Un modèle 3D sur le stockage Supabase de Pascal |
+| `plugin-pool` (piscine) | `sudhir9297/pool-pascal-plugin` | Icônes `api.iconify.design` |
+| `plugin-landscape` (paysage) | `pascalorg/plugin-landscape` | — (modèles inclus) |
+| `plugin-bath-space` (salle de bain) | `pascalorg/plugin-bath-space` | Liens vers des fiches de fabricants (simples liens) |
+| `plugin-streetscape` (rues) | `pascalorg/plugin-streetscape` | Fonds de carte CARTO (`basemaps.cartocdn.com`) |
+| `plugin-webxr` (réalité virtuelle) | `sudhir9297/webxr-pascal-plugin` ; dépend de `@react-three/xr` (MIT), `iwer` et `@iwer/devui` (MIT, émulateur de casque) | — |
+| `@mint/pascal-plugin` (génération d'objets 3D) | **Non repris** : essayé puis retiré à la demande de l'utilisateur (2026-11-18) | `api.mint.gg` |
 
-Le moteur de Pascal charge aussi les objets de son catalogue depuis son CDN (`editor.pascal.app`,
+Le moteur charge aussi les objets de son catalogue depuis le CDN de Pascal (`editor.pascal.app`,
 adresse par défaut de `configureViewer`) et les décodeurs Draco / Basis depuis `gstatic.com` et
 `cdn.jsdelivr.net`.
 
@@ -54,12 +79,13 @@ adresse par défaut de `configureViewer`) et les décodeurs Draco / Basis depuis
 | Outil | Licence | Usage |
 |---|---|---|
 | IfcOpenShell 0.9.0.post1 (Python) | **LGPL-3.0** | Contrôle des fichiers IFC (`tools/ifc/`), dans un environnement Python séparé. Ni inclus ni distribué avec l'application. Un service hébergé exigerait une ADR. |
-| Bun 1.4.4 | MIT | Lancement des tests de Pascal (développement seulement) |
+| Bun 1.4.4 | MIT | Tests des modules `packages/` (développement seulement, jusqu'au lot U3 de M24 bis) |
 | PGlite 0.5.15 (`@electric-sql/pglite`) | Apache-2.0 (code) ; PostgreSQL License (Postgres compilé en WASM) | Contrôle des scripts SQL de Supabase (`npm run check:sql`), développement seulement : ni inclus ni distribué avec l'application |
 
 ## Dépendances npm
 
-Les dépendances de Fabrics (`package.json`) et de Pascal (`packages/pascal/**/package.json`) gardent
-leurs propres licences, consultables dans `node_modules/<paquet>/LICENSE`. Points à examiner avant
-une diffusion commerciale : `web-ifc` (WASM, MPL-2.0), `manifold-3d` (WASM, Apache-2.0),
-`gsap` (licence GreenSock « no charge »).
+Les dépendances (`package.json` de la racine, de `packages/*`, `apps/editor` et `plugins/*`) gardent
+leurs propres licences, consultables dans `node_modules/<paquet>/LICENSE`. `@pascal-app/lingo`
+(analyse des quantités saisies, MIT) reste une dépendance npm externe. Points à examiner avant une
+diffusion commerciale : `web-ifc` (WASM, MPL-2.0), `manifold-3d` (WASM, Apache-2.0), `gsap` (licence
+GreenSock « no charge »).

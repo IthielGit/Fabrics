@@ -1,4 +1,4 @@
-import { getLevelElevations, type GeometryContext } from '@pascal-app/core'
+import { getLevelElevations, type GeometryContext } from '@fabrics/core'
 import type { PondNode } from './schema'
 
 type Nodes = NonNullable<GeometryContext['sceneNodes']>

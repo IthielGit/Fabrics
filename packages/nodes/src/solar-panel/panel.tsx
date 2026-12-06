@@ -12,7 +12,7 @@ import {
   useLiveNodeOverrides,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   ActionButton,
   ActionGroup,
@@ -21,8 +21,8 @@ import {
   SegmentedControl,
   SliderControl,
   triggerSFX,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { LayoutGrid, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { computeAutoFit, flippedPanelDims } from './geometry'

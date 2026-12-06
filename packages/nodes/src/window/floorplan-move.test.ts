@@ -8,7 +8,7 @@ import {
   useScene,
   WallNode,
   WindowNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { windowFloorplanMoveTarget } from './floorplan-move'
 
 // 2D and 3D share the corner join: a window dragged in the plan to a corner where another waits

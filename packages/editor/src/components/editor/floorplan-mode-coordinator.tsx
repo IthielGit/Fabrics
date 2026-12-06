@@ -1,6 +1,6 @@
 'use client'
 
-import { emitter, nodeRegistry, usePascalI18n } from '@pascal-app/core'
+import { emitter, nodeRegistry, usePascalI18n } from '@fabrics/core'
 import { X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { getFloorplanNodeExtension } from '../../lib/floorplan/floorplan-extension'

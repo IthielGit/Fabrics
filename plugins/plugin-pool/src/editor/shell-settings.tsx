@@ -1,8 +1,8 @@
 'use client'
 
-import { useScene } from '@pascal-app/core'
-import { SliderControl, ToggleControl, useEditor } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { useScene } from '@fabrics/core'
+import { SliderControl, ToggleControl, useEditor } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { createContext, useContext, useState, type ReactNode } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { DEFAULT_POOL_SHAPE_DIMENSIONS, POOL_SHAPE_OPTIONS, type PoolShape } from '../design/shapes'

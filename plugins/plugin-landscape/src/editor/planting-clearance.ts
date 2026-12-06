@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { PlantNode } from '../plant/domain/schema'
 import { TreeNode } from '../tree/domain/schema'
 import { PLANT_PRESET_BY_KEY } from '../plant/domain/catalog'

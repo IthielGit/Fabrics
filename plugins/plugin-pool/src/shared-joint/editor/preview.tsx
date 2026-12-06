@@ -1,6 +1,6 @@
 'use client'
 
-import { useLiveNodeOverrides, useScene, type AnyNode } from '@pascal-app/core'
+import { useLiveNodeOverrides, useScene, type AnyNode } from '@fabrics/core'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import { useShallow } from 'zustand/react/shallow'

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test'
-import { LevelNode, useScene, WallNode } from '@pascal-app/core'
+import { LevelNode, useScene, WallNode } from '@fabrics/core'
 import { BoxGeometry, Mesh, MeshBasicMaterial } from 'three'
 import { hasMaterialsForGroups } from '../../lib/pointer-events'
 import useViewer from '../../store/use-viewer'

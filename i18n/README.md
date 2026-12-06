@@ -89,8 +89,8 @@ CI and releases allow drafts, never regressions:
 - `bun scripts/i18n.ts release-check` runs in the release workflow and, as part
   of `i18n:check`, in CI. It compares the committed catalogs with a base
   revision. In CI that is the pull request base. In a release it is the latest
-  `@pascal-app/editor@<version>` tag reachable from HEAD (the release workflow
-  tags every package `@pascal-app/<pkg>@<version>`, and the catalogs ship in
+  `@fabrics/editor@<version>` tag reachable from HEAD (the release workflow
+  tags every package `@fabrics/<pkg>@<version>`, and the catalogs ship in
   the editor package), or `--base <rev>`. When that tag predates the catalogs
   it falls back to `origin/main` if that is another commit with catalogs, then
   to the commit that introduced the catalogs. It never compares with a base
@@ -167,7 +167,7 @@ bun run i18n:literals -- convert --apply --keys=name,detail --vars=levelModeLabe
 # { name: 'Solid' }  →  { name: /* i18n */ { id: 'app.viewerToolbar.solid', message: 'Solid' } }
 ```
 
-Type the field as `MessageDescriptor` (exported by `@pascal-app/core`) and
+Type the field as `MessageDescriptor` (exported by `@fabrics/core`) and
 render it with `i18n._(option.name)` inside the component; the type checker
 lists every consumer to update. Review the diff, run `bun run i18n:extract`, and translate.
 
@@ -191,7 +191,7 @@ bun run i18n:pseudo-audit -- --base http://localhost:3002 --out .i18n-audit [sur
 Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` if Chrome is not at
 `/usr/local/bin/google-chrome`. A PR that localizes a surface adds it to the
 manifest (with the steps that open menus or dialogs) and includes the
-screenshots. Copy from external plugins (`@pascal-app/plugin-*`) is the
+screenshots. Copy from external plugins (`@fabrics/plugin-*`) is the
 plugin's own to translate through `registerMessages`.
 
 `bun run i18n:compile` runs Lingui’s strict compiler directly when only the
@@ -208,8 +208,8 @@ Keep namespaces with their owner: `core.*`, `viewer.*`, `editor.*`,
 strings and are compiled atomically through the lazy authoring path:
 
 ```ts
-import { registerMessages, setLocale } from '@pascal-app/core/i18n'
-import { registerBundledLocales } from '@pascal-app/editor/locales'
+import { registerMessages, setLocale } from '@fabrics/core/i18n'
+import { registerBundledLocales } from '@fabrics/editor/locales'
 
 registerBundledLocales()
 

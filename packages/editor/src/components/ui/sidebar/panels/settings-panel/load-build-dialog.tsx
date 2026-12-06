@@ -1,5 +1,5 @@
-import type { BuildStats, SchemaIssue, ValidateBuildJsonResult } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import type { BuildStats, SchemaIssue, ValidateBuildJsonResult } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import {
   AlertTriangle,
   AppWindow,
@@ -14,7 +14,7 @@ import {
   XCircle,
 } from 'lucide-react'
 import { useState } from 'react'
-import { Button } from '@pascal-app/viewer/ui'
+import { Button } from '@fabrics/viewer/ui'
 import {
   Dialog,
   DialogContent,
@@ -23,7 +23,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '../../../../../components/ui/primitives/dialog'
-import { getAreaUnitLabel, type LinearUnit, squareMetersToAreaUnit, type MessageDescriptor, usePascalI18n } from '@pascal-app/core'
+import { getAreaUnitLabel, type LinearUnit, squareMetersToAreaUnit, type MessageDescriptor, usePascalI18n } from '@fabrics/core'
 
 export type PendingImport = {
   fileName: string

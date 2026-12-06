@@ -1,7 +1,7 @@
 import {
   type AnyNodeId, type AnyNode, type GroupMoveSnapArgs, type GroupMoveSnapResult,
   collectLevelWallSegments, closestOnSegment, isCurvedWall, WALL_SNAP_DISTANCE_M,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { bathCornerSnap } from './corner-snap'
 import { BATHTUB, BathtubNode } from './schema'
 

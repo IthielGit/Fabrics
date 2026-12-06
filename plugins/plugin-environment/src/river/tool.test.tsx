@@ -4,9 +4,9 @@ import {
   useScene,
   type AnyNode,
   type AnyNodeId,
-} from '@pascal-app/core'
-import { useEditor, useInteractionScope } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useEditor, useInteractionScope } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import { expect, test } from 'bun:test'
 import { StrictMode, type ComponentType, type ReactNode } from 'react'
@@ -136,7 +136,7 @@ test('river replacement preserves authored draft until true deactivation', async
   }
   const registryToolModule = new URL(
     './components/tools/registry-tool-context.tsx',
-    import.meta.resolve('@pascal-app/editor'),
+    import.meta.resolve('@fabrics/editor'),
   ).href
   const { RegistryToolProvider } = (await import(registryToolModule)) as {
     RegistryToolProvider: ComponentType<{

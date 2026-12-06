@@ -2,9 +2,9 @@
 
 import { basinModelRotation } from './orientation'
 
-import { emitter, sceneRegistry, useScene, type AnyNode, type AnyNodeId, type GridEvent } from '@pascal-app/core'
-import { isGridSnapActive, triggerSFX, useEditor, usePlacementPreview } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { emitter, sceneRegistry, useScene, type AnyNode, type AnyNodeId, type GridEvent } from '@fabrics/core'
+import { isGridSnapActive, triggerSFX, useEditor, usePlacementPreview } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { createPortal, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useState } from 'react'
 import { Matrix4, Ray, Raycaster, Vector2, Vector3, type Mesh, type Material, type Color } from 'three'

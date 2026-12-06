@@ -9,8 +9,8 @@ import {
   transformZone,
   useScene,
   type ZoneTransformPlan,
-} from '@pascal-app/core'
-import { isTypingTarget, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { isTypingTarget, useViewer } from '@fabrics/viewer'
 import { Plane, Vector2, Vector3 } from 'three'
 import { create } from 'zustand'
 import { levelFrame } from '../components/editor/group-transform-shared'

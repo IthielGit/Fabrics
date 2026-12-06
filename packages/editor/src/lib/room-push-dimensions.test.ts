@@ -6,7 +6,7 @@ import {
   LevelNode,
   type Point,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   DIMENSION_FLOOR_LIFT,
   mezzanineEdgeDimensions,

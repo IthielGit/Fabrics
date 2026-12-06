@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { BufferGeometry, Matrix4, Mesh, type Object3D } from 'three'
 import { SEMI_RECESSED_BASIN } from '../countertop-basin/schema'
 import { basinDrawerVolumes, carveClearance } from './drawer-clearance'

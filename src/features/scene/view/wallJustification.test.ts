@@ -2,7 +2,7 @@
  * Murs tracés « face extérieure sur le trait » (correctif du 2026-12-04) : Fabrics les lit à leur axe
  * (vue, métrés) et remet leur trait quand il les réécrit.
  */
-import { WallNode } from '@pascal-app/core'
+import { WallNode } from '@fabrics/core'
 import { describe, expect, it } from 'vitest'
 import type { CanvasElement, FabricsDocument, WallElement } from '../../../types/document'
 import { computeBuildingMeasurements } from '../../measurements/measurements'

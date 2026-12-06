@@ -5,7 +5,7 @@ import {
   type HandleDescriptor,
   type RoofSegmentNode as RoofSegmentNodeType,
   type SceneApi,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import { chimneyPaint } from './paint'
 import { chimneyParametrics } from './parametrics'

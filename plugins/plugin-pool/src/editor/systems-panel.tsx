@@ -1,8 +1,8 @@
 'use client'
 
-import { useScene } from '@pascal-app/core'
-import { SegmentedControl, SliderControl, useEditor } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { useScene } from '@fabrics/core'
+import { SegmentedControl, SliderControl, useEditor } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { type KeyboardEvent as ReactKeyboardEvent, type ReactNode, useMemo } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import type { PoolNode } from '../core/schema'

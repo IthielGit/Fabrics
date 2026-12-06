@@ -8,9 +8,9 @@ import {
 } from '../inspector-controls'
 import { ShowerSectionAccordion } from '../section/shower-section-card'
 import { showerConnectorSection } from './section'
-import { useScene, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { useScene, type AnyNode, type AnyNodeId } from '@fabrics/core'
 
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { ShowerConnectorNode, showerConnectorPresets, connectorPresetNode } from './schema'
 export default function ShowerConnectorInspector({ node: n }: { node: ShowerConnectorNode }) {
   const update = (patch: Partial<ShowerConnectorNode>) =>

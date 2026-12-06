@@ -9,8 +9,8 @@ import {
   LevelNode,
   useScene,
   type ZoneNode,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import useEditor from '../store/use-editor'
 import useInteractionScope from '../store/use-interaction-scope'
 import {

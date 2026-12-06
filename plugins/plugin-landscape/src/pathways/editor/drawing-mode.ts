@@ -1,5 +1,5 @@
-import type { ToolHint } from '@pascal-app/core'
-import { useEditor } from '@pascal-app/editor'
+import type { ToolHint } from '@fabrics/core'
+import { useEditor } from '@fabrics/editor'
 import { PATHWAY_KIND } from '../domain/schema'
 import { sendPathwayCommand } from './session'
 

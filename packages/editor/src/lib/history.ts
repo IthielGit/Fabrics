@@ -6,8 +6,8 @@ import {
   useLiveNodeOverrides,
   useLiveTransforms,
   useScene,
-} from '@pascal-app/core'
-import { markPerfAction } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { markPerfAction } from '@fabrics/viewer'
 import useInteractionScope from '../store/use-interaction-scope'
 import { cancelGestures } from './gesture-lifecycle'
 import { registeredDraftingConfig } from './interaction/registered-drafting'

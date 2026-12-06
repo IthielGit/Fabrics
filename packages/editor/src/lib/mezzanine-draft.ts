@@ -10,8 +10,8 @@ import {
   type MultiPolygon,
   type StructurePlan,
   useScene,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { create } from 'zustand'
 import { getRoomSelectionIndex } from '../hooks/use-selected-room'
 import useEditor from '../store/use-editor'

@@ -1,4 +1,4 @@
-import { BaseNode, nodeType, objectId } from '@pascal-app/core'
+import { BaseNode, nodeType, objectId } from '@fabrics/core'
 import { z } from 'zod'
 import { GrassPaintFieldData } from './paint-field'
 export const GRASS_FIELD_KIND = 'environment:ground-cover'

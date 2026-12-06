@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { emitter } from '@pascal-app/core'
+import { emitter } from '@fabrics/core'
 import { Object3D, Vector3 } from 'three'
 import { useNodeEvents, useViewer } from '../index'
 import {

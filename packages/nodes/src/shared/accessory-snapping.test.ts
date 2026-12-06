@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { useEditor } from '@pascal-app/editor'
+import { useEditor } from '@fabrics/editor'
 import {
   findAccessoryPort,
   snapAccessoryPoint,

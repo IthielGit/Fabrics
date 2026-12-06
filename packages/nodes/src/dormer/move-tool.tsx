@@ -7,9 +7,9 @@ import {
   type RoofSegmentNode,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
-import { commitFreshPlacementSubtree, useEditor } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { commitFreshPlacementSubtree, useEditor } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useMemo } from 'react'
 import { DormerPlacementGuides } from './placement-guides'
 import DormerPreview from './preview'

@@ -1,6 +1,6 @@
 'use client'
 
-import { useLocale, usePascalI18n } from '@pascal-app/core'
+import { useLocale, usePascalI18n } from '@fabrics/core'
 import { useState } from 'react'
 import type { AlignedWallGroup } from '../../lib/aligned-wall-group'
 import { commitAlignedWallsPush } from '../../lib/room-handle-drag'

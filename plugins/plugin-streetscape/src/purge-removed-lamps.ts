@@ -1,4 +1,4 @@
-import { type AnyNodeId, useScene } from '@pascal-app/core'
+import { type AnyNodeId, useScene } from '@fabrics/core'
 
 /** Node kinds intentionally removed from the streetscape catalog. */
 export const REMOVED_STREETSCAPE_NODE_TYPES = ['streetscape:in-ground-uplight'] as const

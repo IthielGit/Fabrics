@@ -21,7 +21,7 @@ import {
   type WallMoveAxis,
   type WallMoveJunctionPlan,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   CursorSphere,
   EDITOR_LAYER,
@@ -39,8 +39,8 @@ import {
   WALL_CONNECT_SNAP_RADIUS,
   type WallParallelTarget,
   wallParallelTargets,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BufferGeometry, DoubleSide, Float32BufferAttribute } from 'three'
 import {

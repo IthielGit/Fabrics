@@ -1,6 +1,6 @@
 import {expect,test} from 'bun:test'
 import {Box3,Mesh,MeshStandardMaterial} from 'three'
-import {WallNode} from '@pascal-app/core'
+import {WallNode} from '@fabrics/core'
 import {WallLightNode} from './schema'
 import {buildWallLightGeometry} from './geometry'
 import {wallLightPlacement} from './placement'

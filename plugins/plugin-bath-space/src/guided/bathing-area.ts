@@ -1,6 +1,6 @@
 import { tapOccupancySlot } from "../countertop-basin/tap-attachment";
 import { TAP } from "../taps/schema";
-import type { AnyNode } from "@pascal-app/core";
+import type { AnyNode } from "@fabrics/core";
 import { BATHTUB } from "../bathtub/schema";
 import { SHOWER_ARM } from "../shower-arm/schema";
 import { SHOWER_HEAD } from "../shower-head/schema";

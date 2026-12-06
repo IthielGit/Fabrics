@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { INTERACTION_SOUNDS, SOUNDS } from '@pascal-app/viewer/sfx'
+import { INTERACTION_SOUNDS, SOUNDS } from '@fabrics/viewer/sfx'
 
 test('every core interaction maps to a viewer cue with its intended gain', () => {
   expect(INTERACTION_SOUNDS).toEqual({
@@ -27,7 +27,7 @@ test('a fresh import starts no audio, storage access or browser listeners', () =
       process.execPath,
       '--eval',
       `
-      const { emitter } = await import('@pascal-app/core')
+      const { emitter } = await import('@fabrics/core')
       const { Howler } = await import('howler')
       const before = emitter.all.get('interaction:sound')?.length ?? 0
       let browserWork = 0
@@ -38,7 +38,7 @@ test('a fresh import starts no audio, storage access or browser listeners', () =
         })
       }
       globalThis.addEventListener = () => { browserWork++ }
-      await import('@pascal-app/viewer/sfx')
+      await import('@fabrics/viewer/sfx')
       if (browserWork || Howler._howls.length || (emitter.all.get('interaction:sound')?.length ?? 0) !== before)
         throw new Error('SFX import performed browser or audio work')
     `,

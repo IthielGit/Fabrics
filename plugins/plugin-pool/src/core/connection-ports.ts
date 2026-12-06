@@ -1,4 +1,4 @@
-import { useScene, type NodePort } from '@pascal-app/core'
+import { useScene, type NodePort } from '@fabrics/core'
 
 export const METERS_PER_INCH = 0.0254
 

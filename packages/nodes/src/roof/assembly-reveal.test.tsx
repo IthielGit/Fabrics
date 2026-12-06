@@ -12,7 +12,7 @@ import {
   runAsSceneCommitAuthor,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type ConstructionRevealDriver,
   isNodeRevealing,
@@ -21,7 +21,7 @@ import {
   RoofSystem,
   startConstructionReveal,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import type { Mesh, Object3D } from 'three'
 import { builtinPlugin } from '../index'

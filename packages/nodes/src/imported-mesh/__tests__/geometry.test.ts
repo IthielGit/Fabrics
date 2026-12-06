@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
-import { ImportedMeshNode } from '@pascal-app/core'
-import { disposeObject3DResources } from '@pascal-app/viewer'
+import { ImportedMeshNode } from '@fabrics/core'
+import { disposeObject3DResources } from '@fabrics/viewer'
 import type { Mesh, MeshStandardMaterial } from 'three'
 import { importedMeshDefinition } from '../definition'
 import { buildImportedMeshGeometry } from '../geometry'

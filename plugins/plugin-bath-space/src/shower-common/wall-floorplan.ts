@@ -4,8 +4,8 @@ import {
   type FloorplanMoveTarget,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
-import { isGridSnapActive, useEditor } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { isGridSnapActive, useEditor } from '@fabrics/editor'
 import type { WallFixture } from './wall-tool'
 import { vanityLevelId } from '../freestanding-vanity/wall-placement'
 import {

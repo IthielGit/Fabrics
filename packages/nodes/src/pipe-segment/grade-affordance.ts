@@ -7,8 +7,8 @@ import {
   type PipeSegmentNode,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
-import { isGridSnapActive, snapPointToGrid, useFloorplanMode } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { isGridSnapActive, snapPointToGrid, useFloorplanMode } from '@fabrics/editor'
 import { planRunEndCapFollowUpdates } from '../shared/automatic-run-end-cap'
 import { detectFittingEndpoint, planFittingEndpointReaim } from '../shared/fitting-endpoint-reaim'
 import { editPipeGrade, pipeUpdatesPreserveGrades } from './grade-operation'

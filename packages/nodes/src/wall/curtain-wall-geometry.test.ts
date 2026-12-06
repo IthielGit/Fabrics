@@ -9,8 +9,8 @@ import {
   useLiveNodeOverrides,
   WallNode,
   WindowNode,
-} from '@pascal-app/core'
-import { generateExtrudedWall } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { generateExtrudedWall } from '@fabrics/viewer'
 import { DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three'
 import { buildCurtainOpeningFrame } from './curtain-opening-frame'
 import { curtainWallGeometryAdapter } from './curtain-wall-adapter'

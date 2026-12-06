@@ -1,5 +1,5 @@
 import { expect,test } from 'bun:test'
-import { cloneNodesInto,LevelNode,nodeRegistry,registerNode,useScene,type AnyNode,type AnyNodeDefinition,type AnyNodeId } from '@pascal-app/core'
+import { cloneNodesInto,LevelNode,nodeRegistry,registerNode,useScene,type AnyNode,type AnyNodeDefinition,type AnyNodeId } from '@fabrics/core'
 import { bathtubDefinition } from '../bathtub/definition'
 import { BathtubNode } from '../bathtub/schema'
 import { bathDeckDefinition } from './definition'

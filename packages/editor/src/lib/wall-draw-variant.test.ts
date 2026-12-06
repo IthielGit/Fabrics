@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test'
-import { emitter } from '@pascal-app/core'
+import { emitter } from '@fabrics/core'
 import useEditor from '../store/use-editor'
 import { CONTINUATION_PROFILES } from './continuation'
 import { toolHudTitle } from './hud-title'

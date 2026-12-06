@@ -7,7 +7,7 @@ import {
   type AnyNodeId,
   type SceneStoreLike,
   type TerrainField,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { describe, expect, test } from 'bun:test'
 import {
   commitPondLevelAction,

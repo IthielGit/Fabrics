@@ -6,7 +6,7 @@ import {
   isFloorplanAnnotationObstacleGeometry,
   loadAssetUrl,
   readFloorplanGeometryMetadata,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { memo, useEffect, useState } from 'react'
 import {
   FloorplanDimensionRenderer,

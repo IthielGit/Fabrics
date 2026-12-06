@@ -1,4 +1,4 @@
-import { type GeometryContext, type SiteNode, terrainFieldOf } from '@pascal-app/core'
+import { type GeometryContext, type SiteNode, terrainFieldOf } from '@fabrics/core'
 import { resolveSurfaceMaterialField, type SurfaceMaterialField } from './field'
 import { SURFACE_MATERIAL_KIND, type SurfaceMaterialNode } from './schema'
 import { siteBounds } from '../ground-cover/paint-field'

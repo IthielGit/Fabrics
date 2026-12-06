@@ -1,8 +1,8 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
-import { useIsMobile } from '@pascal-app/viewer/ui'
+import { usePascalI18n } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
+import { useIsMobile } from '@fabrics/viewer/ui'
 import { X } from 'lucide-react'
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef } from 'react'
 import {

@@ -1,5 +1,5 @@
 /**
- * Programmatic `@pascal-app/mcp` usage.
+ * Programmatic `@fabrics/mcp` usage.
  *
  * Runs a full MCP client/server pair over the in-memory transport inside a
  * single Bun process. Useful for agent frameworks and tests that want to
@@ -11,7 +11,7 @@
  */
 
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
-import { createPascalMcpServer, SceneBridge } from '@pascal-app/mcp'
+import { createPascalMcpServer, SceneBridge } from '@fabrics/mcp'
 
 async function main(): Promise<void> {
   // 1. Spin up the headless bridge. `loadDefault()` seeds a Site → Building →

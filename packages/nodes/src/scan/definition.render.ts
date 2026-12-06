@@ -1,4 +1,4 @@
-import { ScanNode as ScanNodeSchema } from '@pascal-app/core'
+import { ScanNode as ScanNodeSchema } from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { ScanNode } from './schema'
 

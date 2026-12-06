@@ -6,7 +6,7 @@ import {
   RAILING_GUARD_HEIGHT,
   railingWallDefaults,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { GuardBox } from '../stair/guard-path'
 import { buildRailingWallFloorplan } from './railing-wall-floorplan'
 import {

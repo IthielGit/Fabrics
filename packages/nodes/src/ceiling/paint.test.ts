@@ -6,8 +6,8 @@ import {
   LevelNode,
   useScene,
   ZoneNode,
-} from '@pascal-app/core'
-import { CEILING_REGION_MESH, createMaterial, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { CEILING_REGION_MESH, createMaterial, useViewer } from '@fabrics/viewer'
 import { BackSide, FrontSide, Mesh, MeshBasicMaterial, Object3D } from 'three'
 import type { MeshStandardNodeMaterial } from 'three/webgpu'
 import { ceilingPaint } from './paint'

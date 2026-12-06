@@ -6,8 +6,8 @@ import {
   useLiveNodeOverrides,
   useRegistry,
   useScene,
-} from '@pascal-app/core'
-import { useNodeEvents, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useNodeEvents, useViewer } from '@fabrics/viewer'
 import { useEffect, useMemo, useRef } from 'react'
 import { BufferGeometry, Float32BufferAttribute, type Group } from 'three'
 import { LineBasicNodeMaterial, MeshBasicNodeMaterial } from 'three/webgpu'

@@ -9,19 +9,19 @@ import {
   type ZoneNode, usePascalI18n,
   type PascalI18n,
   useLocale,
-} from '@pascal-app/core'
-import { type SceneChanges, setRoomFloorScript } from '@pascal-app/core/agent-operations'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { type SceneChanges, setRoomFloorScript } from '@fabrics/core/agent-operations'
+import { useViewer } from '@fabrics/viewer'
 import { Check, ChevronDown, Plus } from 'lucide-react'
 import { type KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { startCeilingEdit } from '../../../lib/ceiling-edit-session'
 import { resolveOverlayPolicy } from '../../../lib/interaction/overlay-policy'
 import { finishScriptCode } from '../../../lib/geometry-script/finish-scripts'
-import { formatAreaLabel, formatLinearMeasurement } from '@pascal-app/core'
+import { formatAreaLabel, formatLinearMeasurement } from '@fabrics/core'
 import { addMezzanineStairs } from '../../../lib/mezzanine-stairs'
 import { roomFloorBase, roomRelativeFloorHeight } from '../../../lib/room-construction-commands'
 import { mezzanineElevationBounds } from '../../../lib/room-handle-drag'
-import type { RoomSelectionRecord } from '@pascal-app/viewer/ui'
+import type { RoomSelectionRecord } from '@fabrics/viewer/ui'
 import {
   baseRoomName,
   type RoomNameSection,
@@ -39,9 +39,9 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import { ColorDot } from '../primitives/color-dot'
-import { Popover, PopoverAnchor, PopoverContent } from '@pascal-app/viewer/ui'
+import { Popover, PopoverAnchor, PopoverContent } from '@fabrics/viewer/ui'
 import { ShortcutToken } from '../primitives/shortcut-token'
 import { PanelWrapper } from './panel-wrapper'
 import { RoomOpeningsField } from './room-openings-field'
@@ -59,9 +59,9 @@ import {
   type RoomNameOption,
   roomNameOptions,
 } from './room-name-options'
-import { localizedLevelName } from '@pascal-app/viewer/ui'
+import { localizedLevelName } from '@fabrics/viewer/ui'
 import { messageWithSlot } from '../../../i18n/message-slot'
-import { displayRoomName } from '@pascal-app/viewer/ui'
+import { displayRoomName } from '@fabrics/viewer/ui'
 import { localizedRoomNameSections } from '../../../lib/room-name-messages'
 
 /** "Room · Ground floor", "Mezzanine · in Kitchen", "Room · not enclosed". */

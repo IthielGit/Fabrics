@@ -1,5 +1,5 @@
 import { afterEach, expect, spyOn, test } from 'bun:test'
-import { LevelNode, nodeRegistry, sceneRegistry, useScene, type AnyNode, type PipeFittingNode } from '@pascal-app/core'
+import { LevelNode, nodeRegistry, sceneRegistry, useScene, type AnyNode, type PipeFittingNode } from '@fabrics/core'
 import { BoxGeometry, Euler, Group, Mesh, MeshBasicMaterial, Vector3 } from 'three'
 import { PoolHeaterNode } from '../heater/core/schema'
 import { createPipeRoute } from './create-pipe-route'

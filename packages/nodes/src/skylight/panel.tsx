@@ -14,7 +14,7 @@ import {
   useLiveNodeOverrides,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   ActionButton,
   ActionGroup,
@@ -23,8 +23,8 @@ import {
   SegmentedControl,
   SliderControl,
   triggerSFX,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { Trash2 } from 'lucide-react'
 import { useCallback } from 'react'
 import { Vector3 } from 'three'

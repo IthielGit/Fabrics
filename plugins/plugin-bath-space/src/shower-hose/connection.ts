@@ -8,7 +8,7 @@ import {
   type AnyNode,
   type AnyNodeId,
   type GeometryContext,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Euler, Matrix4, Vector3 } from 'three'
 import { HandShowerNode, HAND_SHOWER } from '../hand-shower/schema'
 import { handShowerHoseTarget } from '../hand-shower/geometry'

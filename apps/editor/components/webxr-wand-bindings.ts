@@ -1,7 +1,7 @@
 'use client'
 
-import { useEditor } from '@pascal-app/editor'
-import type { PascalXRWandBindings } from '@webxr/plugin/pascal-editor'
+import { useEditor } from '@fabrics/editor'
+import type { PascalXRWandBindings } from '@fabrics/plugin-webxr/editor'
 import {
   activateBuildTool,
   activateModularCabinetTool,

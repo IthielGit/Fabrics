@@ -1,6 +1,6 @@
 'use client'
 
-import { type AssetInput, type MessageDescriptor, usePascalI18n } from '@pascal-app/core'
+import { type AssetInput, type MessageDescriptor, usePascalI18n } from '@fabrics/core'
 import { Root as TooltipRoot } from '@radix-ui/react-tooltip'
 import NextImage from 'next/image'
 import { useMemo, useState } from 'react'
@@ -11,7 +11,7 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 
 /** A function-axis taxonomy node, assembled into a tree by the embedder. */
 export type FunctionTreeNode = {

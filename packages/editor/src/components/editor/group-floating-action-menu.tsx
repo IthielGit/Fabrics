@@ -1,8 +1,8 @@
 'use client'
 
-import { type AnyNodeId, useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
-import { LocalizedHtml as Html } from '@pascal-app/viewer/ui'
+import { type AnyNodeId, useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
+import { LocalizedHtml as Html } from '@fabrics/viewer/ui'
 import { useFrame } from '@react-three/fiber'
 import { useCallback, useMemo, useRef } from 'react'
 import * as THREE from 'three'

@@ -1,4 +1,4 @@
-import { usePascalI18n } from '@pascal-app/core'
+import { usePascalI18n } from '@fabrics/core'
 import NumberFlow from '@number-flow/react'
 import { useState } from 'react'
 

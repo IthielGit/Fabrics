@@ -1,14 +1,14 @@
 import { expect, test } from 'bun:test'
 import { Client } from '@modelcontextprotocol/client'
 import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server'
-import { nodeRegistry, registerNode } from '@pascal-app/core'
-import { CabinetModuleNode, CabinetNode, LevelNode, WallNode } from '@pascal-app/core/schema'
-import { SceneBridge } from '@pascal-app/mcp/bridge'
-import { createSceneOperations } from '@pascal-app/mcp/operations'
-import { registerOperationTool } from '@pascal-app/mcp/tools/shared-tools'
-import { cabinetDefinition, cabinetModuleDefinition } from '@pascal-app/nodes'
-import { builtinAgentOperations } from '@pascal-app/nodes/agent-operations'
-import { builtinAgentTools } from '@pascal-app/nodes/agent-tools'
+import { nodeRegistry, registerNode } from '@fabrics/core'
+import { CabinetModuleNode, CabinetNode, LevelNode, WallNode } from '@fabrics/core/schema'
+import { SceneBridge } from '@fabrics/mcp/bridge'
+import { createSceneOperations } from '@fabrics/mcp/operations'
+import { registerOperationTool } from '@fabrics/mcp/tools/shared-tools'
+import { cabinetDefinition, cabinetModuleDefinition } from '@fabrics/nodes'
+import { builtinAgentOperations } from '@fabrics/nodes/agent-operations'
+import { builtinAgentTools } from '@fabrics/nodes/agent-tools'
 
 // The kitchen tools as a host registers them: the plugin's contracts and operations, the host's
 // annotations, through the shared-tool runner and a real client.

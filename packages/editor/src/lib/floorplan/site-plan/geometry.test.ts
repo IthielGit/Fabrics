@@ -10,7 +10,7 @@ import {
   setbackForRole,
   sightTriangle,
   streetCorners,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   castYardDimensions,
   formatFeetInches,

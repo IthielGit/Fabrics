@@ -1,6 +1,6 @@
 'use client'
-import { type AnyNodeId, getLevelElevations, sceneRegistry, useLiveNodeOverrides, useLiveTransforms, useRegistry, useScene } from '@pascal-app/core'
-import { useNodeEvents, useSceneAtmosphere, useViewer } from '@pascal-app/viewer'
+import { type AnyNodeId, getLevelElevations, sceneRegistry, useLiveNodeOverrides, useLiveTransforms, useRegistry, useScene } from '@fabrics/core'
+import { useNodeEvents, useSceneAtmosphere, useViewer } from '@fabrics/viewer'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { Frustum, Matrix4, Sphere, Vector3, type Group } from 'three'

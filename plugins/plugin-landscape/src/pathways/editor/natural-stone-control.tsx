@@ -1,6 +1,6 @@
 'use client'
 
-import { SliderControl } from '@pascal-app/editor'
+import { SliderControl } from '@fabrics/editor'
 import { isNaturalStoneFinish, type PathwayNode } from '../domain/schema'
 import { naturalStoneDefaults } from '../rendering/natural-stones'
 

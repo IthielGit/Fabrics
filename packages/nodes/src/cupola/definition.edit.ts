@@ -1,4 +1,4 @@
-import type { CupolaNode as CupolaNodeType, HandleDescriptor } from '@pascal-app/core'
+import type { CupolaNode as CupolaNodeType, HandleDescriptor } from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import { cupolaPaint } from './paint'
 import { cupolaParametrics } from './parametrics'

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { Client } from '@modelcontextprotocol/client'
 import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server'
-import { NOT_SAVED_NOTE } from '@pascal-app/core/agent-tools'
+import { NOT_SAVED_NOTE } from '@fabrics/core/agent-tools'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { createSceneOperations, type SceneOperations } from '../operations'
 import type { SceneStore } from '../storage/types'

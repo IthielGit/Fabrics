@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { type AnyNodeId, useScene } from '@pascal-app/core'
-import { ActionButton, SegmentedControl } from '@pascal-app/editor'
+import { type AnyNodeId, useScene } from '@fabrics/core'
+import { ActionButton, SegmentedControl } from '@fabrics/editor'
 
 export type InspectorTab = 'properties' | 'materials' | 'notes'
 

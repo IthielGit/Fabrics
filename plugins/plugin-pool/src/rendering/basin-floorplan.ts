@@ -1,4 +1,4 @@
-import type { FloorplanGeometry, GeometryContext } from '@pascal-app/core'
+import type { FloorplanGeometry, GeometryContext } from '@fabrics/core'
 import { ShapeUtils, Vector2 } from 'three'
 import { createPoolAssemblyPlan } from '../core/pool-assembly-plan'
 import type { PoolNode, PoolPoint } from '../core/schema'

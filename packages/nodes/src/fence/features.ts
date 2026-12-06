@@ -1,6 +1,6 @@
-import { emitter } from '@pascal-app/core'
-import { useEditor } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { emitter } from '@fabrics/core'
+import { useEditor } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 
 export function beginFenceFeaturePlacement(kind: 'gate' | 'opening') {
   emitter.emit('tool:cancel')

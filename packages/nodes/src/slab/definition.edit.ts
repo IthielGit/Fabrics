@@ -8,7 +8,7 @@ import {
   type SceneApi,
   type SlabNode as SlabNodeType,
   syncStairRises,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 import {
   clearStructuralElevationGuide,
@@ -17,7 +17,7 @@ import {
   type FloorplanNodeExtension,
   publishStructuralElevationGuide,
   resolveStructuralElevationSnap,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import type { NodeEditContribution } from '../definition-contributions'
 import { sameOutlineSurfaceCounterparts } from '../shared/surface-counterparts'
 import {

@@ -1,4 +1,4 @@
-import type { GeometryContext } from '@pascal-app/core'
+import type { GeometryContext } from '@fabrics/core'
 import { BodyJetNode } from './schema'
 import { buildBodyJetGeometry } from './geometry'
 import { roundBodyJet } from './targets'

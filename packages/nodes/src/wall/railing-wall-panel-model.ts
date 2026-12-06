@@ -9,8 +9,8 @@ import {
   type RailingWallStyle,
   railingWallDefaults,
   type WallNode,
-} from '@pascal-app/core'
-import type { PanelRow } from '@pascal-app/editor'
+} from '@fabrics/core'
+import type { PanelRow } from '@fabrics/editor'
 
 const INCH = 0.0254
 

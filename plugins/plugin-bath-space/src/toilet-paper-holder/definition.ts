@@ -1,4 +1,4 @@
-import type {NodeDefinition} from '@pascal-app/core'
+import type {NodeDefinition} from '@fabrics/core'
 import {ToiletPaperHolderNode,TOILET_PAPER_HOLDER} from './schema'
 import {buildHolderGeometry,holderGeometryKey} from './geometry'
 import {holderFloorplan,holderFloorplanMove} from './floorplan'

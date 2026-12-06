@@ -1,5 +1,5 @@
 import { commitTerrainField, createTerrainField, heightAt, persistedTerrainFieldOf, quantize,
-  SiteNode, TerrainData, getLevelElevations, type TerrainField, type AnyNode, type GeometryContext } from '@pascal-app/core'
+  SiteNode, TerrainData, getLevelElevations, type TerrainField, type AnyNode, type GeometryContext } from '@fabrics/core'
 import { PondNode } from './schema'
 import { createPondTerrainField } from './terrain'
 

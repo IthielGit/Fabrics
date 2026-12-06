@@ -1,4 +1,4 @@
-import { type AnyNode, SiteNode } from '@pascal-app/core'
+import { type AnyNode, SiteNode } from '@fabrics/core'
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { exportEnvironmentConfiguration, importEnvironmentConfiguration } from './presentation-configuration'
 import { environmentPresentation } from './presentation'

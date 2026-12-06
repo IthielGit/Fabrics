@@ -7,7 +7,7 @@ import {
   readFloorplanGeometryMetadata,
   StairNode,
   StairSegmentNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { buildFloorplanStairEntry } from '../index'
 import {
   buildStairDocumentation,

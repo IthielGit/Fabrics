@@ -4,7 +4,7 @@ import {
   sceneRegistry,
   type AnyNodeId,
   type SceneApi,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useFrame } from '@react-three/fiber'
 import { SHOWER_ARM, ShowerArmNode } from './schema'
 import { showerHeadTarget, SHOWER_HEAD_SLOT, SHOWER_HEAD_TARGET_NAME } from './attachment'

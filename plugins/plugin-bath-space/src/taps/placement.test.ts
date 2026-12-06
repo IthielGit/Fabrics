@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { LevelNode, nodeRegistry, registerNode, useScene, type AnyNode, type AnyNodeDefinition, type AnyNodeId } from '@pascal-app/core'
+import { LevelNode, nodeRegistry, registerNode, useScene, type AnyNode, type AnyNodeDefinition, type AnyNodeId } from '@fabrics/core'
 import { BoxGeometry, Group, Matrix4, Mesh, MeshBasicMaterial, Ray, Vector3 } from 'three'
 import { CountertopBasinNode, UndermountBasinNode, DropInBasinNode, SemiRecessedBasinNode, WallHungBasinNode, FullPedestalBasinNode, FULL_PEDESTAL_BASIN } from '../countertop-basin/schema'
 import { basinTapTarget, basinTapMoveChanges, basinTapSlotOccupants } from '../countertop-basin/tap-attachment'

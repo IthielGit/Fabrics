@@ -9,7 +9,7 @@ import {
   type GeometryContext,
   getMeasurementDisplayDefaults,
   readFloorplanMetricNotationOverride,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 /** Hidden work: a beam is over the plan's cut, so it is drawn dashed, as a framing plan draws it. */
 const HIDDEN_DASH = '8 4'

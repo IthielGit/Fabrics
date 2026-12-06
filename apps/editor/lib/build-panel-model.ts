@@ -7,11 +7,11 @@ import {
   usePascalI18n,
   useRegistryVersion,
   useScene,
-} from '@pascal-app/core'
-import { type PanelToolOption, useEditor, useFloorplanMode } from '@pascal-app/editor'
-import { framingPostToolChoices, useLiquidLineToolOptions } from '@pascal-app/nodes'
-import { useViewer } from '@pascal-app/viewer'
-import type { XRWandBuildItem, XRWandBuildModel } from '@webxr/plugin'
+} from '@fabrics/core'
+import { type PanelToolOption, useEditor, useFloorplanMode } from '@fabrics/editor'
+import { framingPostToolChoices, useLiquidLineToolOptions } from '@fabrics/nodes'
+import { useViewer } from '@fabrics/viewer'
+import type { XRWandBuildItem, XRWandBuildModel } from '@fabrics/plugin-webxr'
 import {
   activateBuildTool,
   activateFenceFeaturePlacement,

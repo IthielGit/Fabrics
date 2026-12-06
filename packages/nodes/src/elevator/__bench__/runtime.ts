@@ -6,7 +6,7 @@ import {
   stepElevatorRuntimes,
   useInteractive,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 const building = BuildingNode.parse({})
 const levels = [0, 1].map((level) => LevelNode.parse({ parentId: building.id, level, height: 3 }))

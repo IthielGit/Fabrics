@@ -1,5 +1,5 @@
 import { getSegmentGridStep, type PolygonEditorPlanPointSnapContext,
-  resolveSlabEdgeBandSnap, resolveSlabPlanPointSnap, snapScalarToGrid } from '@pascal-app/editor'
+  resolveSlabEdgeBandSnap, resolveSlabPlanPointSnap, snapScalarToGrid } from '@fabrics/editor'
 import type { Point } from '../domain/schema'
 
 type EditableBoundary = { id: string; parentId: string | null }

@@ -1,6 +1,6 @@
 // @ts-expect-error — Bun types are not part of the viewer's production declaration build.
 import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
-import { BuildingNode, LevelNode, sceneRegistry, useInteractive, useScene } from '@pascal-app/core'
+import { BuildingNode, LevelNode, sceneRegistry, useInteractive, useScene } from '@fabrics/core'
 import { create } from '@react-three/test-renderer'
 import { createElement } from 'react'
 import { Box3, BoxGeometry, Group, Mesh, MeshBasicMaterial, type Vector3 } from 'three'

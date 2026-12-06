@@ -1,6 +1,6 @@
 import { Group } from 'three'
 import { expect, test } from 'bun:test'
-import { LevelNode, WallNode, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { LevelNode, WallNode, type AnyNode, type AnyNodeId } from '@fabrics/core'
 import { Box3, Mesh, Raycaster, Vector3 } from 'three'
 import { FullPedestalBasinNode, fullPedestalBasinPresets } from '../countertop-basin/schema'
 import { BASIN_TAP_TARGET_NAME, basinTapTarget, basinTapLocalToLevel } from '../countertop-basin/tap-attachment'

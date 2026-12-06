@@ -1,10 +1,10 @@
-import { type AnyNodeId, useScene } from '@pascal-app/core'
+import { type AnyNodeId, useScene } from '@fabrics/core'
 import {
   baseRoomName,
   numberedRoomName,
   type RoomNameSection,
 } from '../../../lib/room-name-catalog'
-import { type DescriptorTranslator, displayRoomName, editedRoomName } from '@pascal-app/viewer/ui'
+import { type DescriptorTranslator, displayRoomName, editedRoomName } from '@fabrics/viewer/ui'
 import { renameRoom } from '../../../lib/room-structure-commands'
 
 export type RoomNameOption = {

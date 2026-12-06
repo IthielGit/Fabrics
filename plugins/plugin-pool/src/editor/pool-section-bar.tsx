@@ -1,7 +1,7 @@
 'use client'
 
-import { useLiveNodeOverrides, useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { useLiveNodeOverrides, useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import type { PoolNode } from '../core/schema'
 import { getPoolFittingSummary } from '../design/pool-fitting-layout'
 import { POOL_SHAPE_OPTIONS } from '../design/shapes'

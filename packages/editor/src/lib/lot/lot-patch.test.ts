@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { edgeLength } from '@pascal-app/core'
+import { edgeLength } from '@fabrics/core'
 import {
   DEFAULT_SETBACKS_M,
   DEFAULT_SETBACKS_SOURCE,

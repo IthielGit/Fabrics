@@ -1,6 +1,6 @@
 "use client";
 
-import { SegmentedControl, ToggleControl } from "@pascal-app/editor";
+import { SegmentedControl, ToggleControl } from "@fabrics/editor";
 import {
 	ROAD_PANEL_SELECT_CLASS,
 	RoadPanelField,

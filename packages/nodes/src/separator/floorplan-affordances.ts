@@ -3,8 +3,8 @@ import type {
   FloorplanAffordance,
   FloorplanAffordanceSession,
   SeparatorNode,
-} from '@pascal-app/core'
-import { beginSeparatorEndDrag } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { beginSeparatorEndDrag } from '@fabrics/editor'
 
 type SeparatorEndpointPayload = { separatorId: AnyNodeId; endpoint: 'start' | 'end' }
 

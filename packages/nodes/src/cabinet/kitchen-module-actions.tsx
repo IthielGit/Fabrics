@@ -8,9 +8,9 @@ import {
   runAsSingleSceneHistoryStep,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
-import { ActionButton } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { ActionButton } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useState } from 'react'
 import { applyCabinetModuleInsertion, cabinetModuleForRunInsertion } from './insertion'
 import { KITCHEN_ITEM_LABELS } from './kitchen-catalog'

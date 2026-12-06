@@ -1,4 +1,4 @@
-import { type CameraPose, criticallyDamped } from '@pascal-app/core'
+import { type CameraPose, criticallyDamped } from '@fabrics/core'
 
 /**
  * Follow Pascal: the camera follows what the agent is building (the owner, 2026-10-08). It eases to

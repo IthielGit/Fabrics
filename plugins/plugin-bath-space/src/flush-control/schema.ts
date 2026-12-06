@@ -1,4 +1,4 @@
-import { BaseNode, nodeType, objectId } from '@pascal-app/core'
+import { BaseNode, nodeType, objectId } from '@fabrics/core'
 import { z } from 'zod'
 export const WALL_FLUSH_PLATE = 'bath-space:wall-flush-plate'
 export const CISTERN_FLUSH_CONTROL = 'bath-space:cistern-flush-control'

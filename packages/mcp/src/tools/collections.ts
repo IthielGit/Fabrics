@@ -6,14 +6,14 @@ import {
   editCollection,
   listCollections,
   writeCollections,
-} from '@pascal-app/core/agent-operations'
+} from '@fabrics/core/agent-operations'
 import {
   editCollectionTool,
   listCollectionsTool,
   surfaceDescription,
-} from '@pascal-app/core/agent-tools'
-import { untracked } from '@pascal-app/core/runtime'
-import type { AnyNodeId } from '@pascal-app/core/schema'
+} from '@fabrics/core/agent-tools'
+import { untracked } from '@fabrics/core/runtime'
+import type { AnyNodeId } from '@fabrics/core/schema'
 import { z } from 'zod'
 import type { SceneOperations } from '../operations'
 import { DESTRUCTIVE_TOOL_ANNOTATIONS, READ_ONLY_TOOL_ANNOTATIONS } from './annotations'

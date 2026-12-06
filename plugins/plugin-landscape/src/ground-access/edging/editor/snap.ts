@@ -1,5 +1,5 @@
-import { useScene } from '@pascal-app/core'
-import { clearSlabSnapFeedback, resolveSlabPlanPointSnap, useWallSnapIndicator } from '@pascal-app/editor'
+import { useScene } from '@fabrics/core'
+import { clearSlabSnapFeedback, resolveSlabPlanPointSnap, useWallSnapIndicator } from '@fabrics/editor'
 import { EDGING_KIND, EdgingNode } from '../domain/schema'
 import { levelPoints, type Point } from '../domain/route'
 import { snapToHardscape } from '../../shared/hardscape-snap'

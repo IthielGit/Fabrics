@@ -1,6 +1,6 @@
 'use client'
 
-import { ARTIFACT_URL_PREFIX, resolveArtifactUrl } from '@pascal-app/core'
+import { ARTIFACT_URL_PREFIX, resolveArtifactUrl } from '@fabrics/core'
 import { type ImageConfigComplete, imageConfigDefault } from 'next/dist/shared/lib/image-config'
 import { ImageConfigContext } from 'next/dist/shared/lib/image-config-context.shared-runtime'
 import { hasRemoteMatch } from 'next/dist/shared/lib/match-remote-pattern'

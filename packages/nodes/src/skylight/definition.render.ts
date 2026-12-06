@@ -3,7 +3,7 @@ import {
   type RoofSegmentNode,
   SkylightNode as SkylightNodeSchema,
   type SkylightNode as SkylightNodeType,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { buildSkylightFloorplan } from './floorplan'
 import { buildSkylightRoofCut } from './roof-cut'

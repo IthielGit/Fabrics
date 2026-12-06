@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { readFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { WallNode } from '@pascal-app/core'
+import type { WallNode } from '@fabrics/core'
 import { convertIfcToPascal } from '../src'
 
 const fixture = fileURLToPath(new URL('./fixtures/wall-extents.ifc', import.meta.url))

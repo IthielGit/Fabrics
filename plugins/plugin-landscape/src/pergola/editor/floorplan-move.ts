@@ -1,5 +1,5 @@
-import { type AnyNode, type AnyNodeId, type FloorplanMoveTarget, snapPointToGrid, useLiveNodeOverrides, useScene } from '@pascal-app/core'
-import { isGridSnapActive, useEditor } from '@pascal-app/editor'
+import { type AnyNode, type AnyNodeId, type FloorplanMoveTarget, snapPointToGrid, useLiveNodeOverrides, useScene } from '@fabrics/core'
+import { isGridSnapActive, useEditor } from '@fabrics/editor'
 import type { PergolaNode } from '../domain/schema'
 import { resolvePergolaSupportPatch } from '../domain/support-state'
 import { pergolaParentFrame } from './parent-frame'

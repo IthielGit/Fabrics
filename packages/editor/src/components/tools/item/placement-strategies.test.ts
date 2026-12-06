@@ -11,8 +11,8 @@ import {
   useScene,
   type WallEvent,
   type WallNode,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { BufferGeometry, Mesh, MeshBasicMaterial, type Object3D, Vector3 } from 'three'
 import { GROUP_MOVE_DRAG_LABEL } from '../../../lib/contextual-help'
 import useEditor from '../../../store/use-editor'

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { LevelNode } from '@pascal-app/core/schema'
+import { LevelNode } from '@fabrics/core/schema'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { FloorplanPreviewScene } from '../floorplan/floorplan-preview'
 import { ViewerStage } from './viewer-stage'

@@ -1,4 +1,4 @@
-import { type AnyNodeId, type HandleDescriptor, type SceneApi } from '@pascal-app/core'
+import { type AnyNodeId, type HandleDescriptor, type SceneApi } from '@fabrics/core'
 import { MirrorNode } from './schema'
 import { mirrorPlacement } from './placement'
 import { mirrorProjection } from './geometry'

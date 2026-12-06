@@ -1,4 +1,4 @@
-import { findLevelAncestorId, nodeRegistry, type AnyNode } from '@pascal-app/core'
+import { findLevelAncestorId, nodeRegistry, type AnyNode } from '@fabrics/core'
 import { runtimeConnections } from '../core/runtime-connections'
 
 export function connectionIndex(nodes: Record<string, AnyNode>) {

@@ -1,5 +1,5 @@
 /** M19 B6 — Toiture et escalier dessinés dans Pascal : présents dans les métrés de leur niveau. */
-import { RoofNode, RoofSegmentNode, StairNode, StairSegmentNode } from '@pascal-app/core'
+import { RoofNode, RoofSegmentNode, StairNode, StairSegmentNode } from '@fabrics/core'
 import { describe, expect, it } from 'vitest'
 import { computeBuildingMeasurements } from '../../measurements/measurements'
 import type { FabricsDocument } from '../../../types/document'

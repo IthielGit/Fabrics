@@ -1,4 +1,4 @@
-import { BoxVentNode as BoxVentNodeSchema, boxVentSlots } from '@pascal-app/core'
+import { BoxVentNode as BoxVentNodeSchema, boxVentSlots } from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { buildBoxVentFloorplan } from './floorplan'
 import { BoxVentNode } from './schema'

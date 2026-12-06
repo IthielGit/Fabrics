@@ -1,4 +1,4 @@
-import { type AnyNode, type AnyNodeId, type NodeDefinition } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, type NodeDefinition } from '@fabrics/core'
 import { WallSpoutNode, WALL_SPOUT } from './schema'
 import { buildWallSpoutGeometry, wallSpoutGeometryKey } from './geometry'
 import { wallSpoutFloorplan, wallSpoutFloorplanMove } from './floorplan'

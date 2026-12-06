@@ -1,5 +1,5 @@
-import { type AnyNode, useScene } from '@pascal-app/core'
-import { triggerSFX, useEditor } from '@pascal-app/editor'
+import { type AnyNode, useScene } from '@fabrics/core'
+import { triggerSFX, useEditor } from '@fabrics/editor'
 import { Euler, Quaternion, Vector3 } from 'three'
 import type { DuctFittingNode } from '../duct-fitting/schema'
 

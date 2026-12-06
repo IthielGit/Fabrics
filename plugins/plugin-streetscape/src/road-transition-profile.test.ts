@@ -9,7 +9,7 @@ import {
 import { RoadNetworkNode, type RoadGraphEdge } from './schema'
 import { buildRoadNetworkFloorplan } from './road-network-floorplan'
 import { buildRoadNetworkMarkings } from './road-network-markings'
-import type { GeometryContext } from '@pascal-app/core'
+import type { GeometryContext } from '@fabrics/core'
 
 function twoStyleRoad(turn = false) {
   const first = insertRoadSegment(createEmptyRoadGraph(), [-40, 0, 0], [0, 0, 0])

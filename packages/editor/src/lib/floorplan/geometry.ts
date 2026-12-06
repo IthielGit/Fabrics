@@ -1,4 +1,4 @@
-import { clampPlanValue, type Point2D, rotatePlanVector } from '@pascal-app/core'
+import { clampPlanValue, type Point2D, rotatePlanVector } from '@fabrics/core'
 import type { FloorplanSelectionBounds } from './types'
 
 export function getRotatedRectanglePolygon(

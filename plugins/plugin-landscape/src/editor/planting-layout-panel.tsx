@@ -1,8 +1,8 @@
 'use client'
 import { ActionButton, PanelSection } from './panel-controls'
-import { type AnyNode, useScene } from '@pascal-app/core'
-import { MetricControl, SegmentedControl, useEditor } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { type AnyNode, useScene } from '@fabrics/core'
+import { MetricControl, SegmentedControl, useEditor } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { GROUND_AREA_KIND, GroundAreaNode } from '../ground-areas/domain/schema'
 import { PathwayNode, type Point } from '../pathways/domain/schema'
@@ -14,7 +14,7 @@ import { initialPlantingBatch, plantingBatch, savePlantingBatch, type PlantingBa
 import { selectLandscapeObjects } from './objects-panel'
 
 import { subtractPoolCutouts } from '../shared/pool-cutouts'
-import type { GeometryContext } from '@pascal-app/core'
+import type { GeometryContext } from '@fabrics/core'
 import { GroundAreaPanel } from '../ground-areas/editor/panel'
 import { PanelSelect } from './panel-select'
 

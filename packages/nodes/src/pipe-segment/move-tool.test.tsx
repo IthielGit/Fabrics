@@ -9,9 +9,9 @@ import {
   registerNode,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
-import { getMovingNode, useEditor } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { getMovingNode, useEditor } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { Html } from '@react-three/drei'
 import { act, create } from '@react-three/test-renderer'
 import { isValidElement, type ReactNode } from 'react'

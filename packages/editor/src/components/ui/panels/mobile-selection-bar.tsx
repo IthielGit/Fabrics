@@ -1,7 +1,7 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
-import type { AnyNode } from '@pascal-app/core'
+import { usePascalI18n } from '@fabrics/core'
+import type { AnyNode } from '@fabrics/core'
 import { Copy, Move, SlidersHorizontal, Trash2 } from 'lucide-react'
 import type { MouseEventHandler } from 'react'
 import { cn } from '../../../lib/utils'

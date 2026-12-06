@@ -2,7 +2,7 @@
  * Test d'architecture (M17, mécanisme anti-duplication du roadmap).
  *
  * 1. Le code de Fabrics (`src/`) n'importe Pascal que par les exports publics de ses paquets
- *    (`@pascal-app/*`), jamais par un chemin vers `packages/`, `apps/`, `plugins/` ni vers leur `src/`.
+ *    (`@fabrics/*`), jamais par un chemin vers `packages/`, `apps/`, `plugins/` ni vers leur `src/`.
  * 2. Aucun module retiré (voir `docs/adr/0003-doublons.md`) n'est importé. La liste grandit à
  *    chaque retrait (M19 : vue 3D de Fabrics, M22 : export IFC de Fabrics, M24 bis U1 : `pdfkit` et
  *    les exports PDF de Pascal `exportSheetsToPdf` / `exportFloorplanPdf`).
@@ -43,7 +43,7 @@ describe('architecture de Fabrics', () => {
   it("n'importe jamais le code interne de Pascal par un chemin", () => {
     const offenders = files.flatMap(([file, text]) =>
       importsOf(text)
-        .filter((spec) => /^(?:\.\.\/)+(?:packages|apps|plugins)\/|@pascal-app\/[^/]+\/src\b/.test(spec))
+        .filter((spec) => /^(?:\.\.\/)+(?:packages|apps|plugins)\/|@fabrics\/[^/]+\/src\b/.test(spec))
         .map((spec) => `${file} → ${spec}`),
     )
     expect(offenders).toEqual([])
@@ -51,10 +51,10 @@ describe('architecture de Fabrics', () => {
 
   // M18 (ADR 0004) : un seul point d'entrée vers la scène Pascal, `src/features/scene/`.
   // M19 : `src/i18n/` (système de traduction de Pascal, A1) et `src/pascal/` (branchement de l'éditeur, A2).
-  it("n'importe @pascal-app/core que depuis src/features/scene/, src/i18n/ et src/pascal/", () => {
+  it("n'importe @fabrics/core que depuis src/features/scene/, src/i18n/ et src/pascal/", () => {
     const offenders = files.flatMap(([file, text]) =>
       importsOf(text)
-        .filter((spec) => spec.startsWith('@pascal-app/core') && !file.startsWith('./features/scene/') && !file.startsWith('./i18n/') && !file.startsWith('./pascal/'))
+        .filter((spec) => spec.startsWith('@fabrics/core') && !file.startsWith('./features/scene/') && !file.startsWith('./i18n/') && !file.startsWith('./pascal/'))
         .map((spec) => `${file} → ${spec}`),
     )
     expect(offenders).toEqual([])
@@ -88,8 +88,8 @@ function resolveRelative(from: string, spec: string): string | undefined {
   return [base, `${base}.ts`, `${base}.tsx`, `${base}/index.ts`, `${base}/index.tsx`].find((candidate) => candidate in SOURCES)
 }
 
-/** Moteur de Pascal et 3D : interdits à l'accueil. Les traductions seules (`@pascal-app/core/i18n`) sont permises. */
-const ENGINE = /^(?:@pascal-app\/(?:core|editor|viewer|nodes|plugin-[a-z-]+)|three|three\/.*|@react-three\/.*)$/
+/** Moteur de Pascal et 3D : interdits à l'accueil. Les traductions seules (`@fabrics/core/i18n`) sont permises. */
+const ENGINE = /^(?:@fabrics\/(?:core|editor|viewer|nodes|plugin-[a-z-]+)|three|three\/.*|@react-three\/.*)$/
 
 describe('poids de l’accueil (lot Performance 2)', () => {
   it('ce que main.tsx charge sans import() ne contient ni le moteur de Pascal ni three.js', () => {

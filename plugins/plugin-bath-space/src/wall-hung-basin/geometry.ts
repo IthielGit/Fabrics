@@ -1,5 +1,5 @@
-import type { GeometryContext } from '@pascal-app/core'
-import { createDefaultMaterial, resolveMaterialRef } from '@pascal-app/viewer'
+import type { GeometryContext } from '@fabrics/core'
+import { createDefaultMaterial, resolveMaterialRef } from '@fabrics/viewer'
 import { CylinderGeometry, Group, Mesh, MeshStandardMaterial, TorusGeometry, type BufferGeometry, type Material } from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { basinOutline, basinGeometryKey } from '../countertop-basin/geometry'

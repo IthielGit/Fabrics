@@ -29,7 +29,7 @@ import {
   type RailingWallConfig,
   sampleWallCenterline,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   add,
   barBox,

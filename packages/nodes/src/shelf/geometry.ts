@@ -5,14 +5,14 @@ import {
   SHELF_SLOT_DEFAULT_COLOR,
   type ShelfSlotId,
   shelfBoardDimensions,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   applyMaterialPresetToMaterials,
   createDefaultMaterial,
   createMaterial,
   type RenderShading,
   resolveMaterialRef,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { BoxGeometry, Group, type Material, Mesh } from 'three'
 import { sanitizeShelfDimensions } from './dimensions'
 import type { ShelfNode } from './schema'

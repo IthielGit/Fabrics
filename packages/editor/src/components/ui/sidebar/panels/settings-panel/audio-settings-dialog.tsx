@@ -1,6 +1,6 @@
-import { usePascalI18n } from '@pascal-app/core'
+import { usePascalI18n } from '@fabrics/core'
 import { Volume2, VolumeX } from 'lucide-react'
-import { Button } from '@pascal-app/viewer/ui'
+import { Button } from '@fabrics/viewer/ui'
 import {
   Dialog,
   DialogContent,
@@ -10,7 +10,7 @@ import {
   DialogTrigger,
 } from '../../../../../components/ui/primitives/dialog'
 import { Slider } from '../../../../../components/ui/slider'
-import { useAudioSettings as useAudio } from '@pascal-app/viewer/sfx'
+import { useAudioSettings as useAudio } from '@fabrics/viewer/sfx'
 
 export function AudioSettingsDialog() {
   const i18n = usePascalI18n()

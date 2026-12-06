@@ -1,4 +1,4 @@
-import type { HandleDescriptor } from '@pascal-app/core'
+import type { HandleDescriptor } from '@fabrics/core'
 import { ShapeUtils, Vector2 } from 'three'
 import { isCurvedSurface, surfaceOutline, type DrawnSurface } from './outline'
 

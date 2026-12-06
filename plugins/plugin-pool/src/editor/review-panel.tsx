@@ -1,7 +1,7 @@
 'use client'
 
-import { useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { useMemo } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { getPoolFittingSummary, placedPoolFittingIssues } from '../design/pool-fitting-layout'

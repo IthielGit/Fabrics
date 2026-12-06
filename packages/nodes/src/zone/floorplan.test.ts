@@ -7,7 +7,7 @@ import {
   type GeometryContext,
   readFloorplanGeometryMetadata,
   ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { buildZoneFloorplan } from './floorplan'
 
 const context = {
@@ -210,7 +210,7 @@ describe('buildZoneFloorplan floor lift chip', () => {
 
 describe('buildZoneFloorplan after a scene load', () => {
   test('legacy zones stored without holes build once loaded, and the editor loads like the viewer', async () => {
-    const { materializeRegisteredNodeDefaults, useScene } = await import('@pascal-app/core')
+    const { materializeRegisteredNodeDefaults, useScene } = await import('@fabrics/core')
     const source = JSON.parse(
       readFileSync(
         new URL(

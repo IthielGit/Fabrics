@@ -1,6 +1,6 @@
 'use client'
 
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { useThree } from '@react-three/fiber'
 import { useEffect, useState } from 'react'
 

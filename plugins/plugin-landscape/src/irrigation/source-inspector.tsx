@@ -1,8 +1,8 @@
 'use client'
 import { SceneMetricControl, SceneToggleControl } from '../editor/scene-property-controls'
-import { type AnyNode, type AnyNodeId, useScene } from '@pascal-app/core'
-import { PanelSection } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { type AnyNode, type AnyNodeId, useScene } from '@fabrics/core'
+import { PanelSection } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { sourceReadiness } from './readiness'
 import { IrrigationSourceNode } from './source'
 export default function IrrigationSourceInspector({ node: raw }: { node?: AnyNode } = {}) {

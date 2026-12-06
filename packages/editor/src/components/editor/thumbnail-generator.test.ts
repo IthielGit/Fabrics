@@ -8,8 +8,8 @@ import {
   getLevelElevations,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
-import { type SceneViewPose, sceneViewPlan } from '@pascal-app/core/agent-operations'
+} from '@fabrics/core'
+import { type SceneViewPose, sceneViewPlan } from '@fabrics/core/agent-operations'
 import {
   BuildingNode,
   CeilingNode,
@@ -17,7 +17,7 @@ import {
   SiteNode,
   SlabNode,
   WallNode,
-} from '@pascal-app/core/schema'
+} from '@fabrics/core/schema'
 import {
   groundWindowBoxNow,
   hideFromScene,
@@ -25,7 +25,7 @@ import {
   SITE_GROUND,
   setGroundWindow,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import {
   Group,
   Layers,

@@ -1,7 +1,7 @@
 'use client'
 
-import { linearUnitToMeters, metersToLinearUnit } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { linearUnitToMeters, metersToLinearUnit } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useId, useRef, useState } from 'react'
 
 function RadialSlider({

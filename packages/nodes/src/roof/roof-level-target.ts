@@ -12,9 +12,9 @@ import {
   seatRoofs,
   standsOverStorey,
   useScene,
-} from '@pascal-app/core'
-import { applySceneChanges } from '@pascal-app/core/agent-operations'
-import { selectPlacedNode } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { applySceneChanges } from '@fabrics/core/agent-operations'
+import { selectPlacedNode } from '@fabrics/editor'
 
 /**
  * Where a roof drawn by hand goes, by core's rule for every roof writer (`planRoofLevel`): on the

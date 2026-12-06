@@ -9,8 +9,8 @@ import {
   type FloorplanGeometry,
   type GeometryContext,
   LevelNode,
-} from '@pascal-app/core'
-import { useEditor } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { useEditor } from '@fabrics/editor'
 import { buildColumnFloorplan } from './floorplan'
 import { columnPlaceOption, postBaseOption } from './post-options'
 import {

@@ -1,4 +1,4 @@
-import type { AnyNode } from "@pascal-app/core";
+import type { AnyNode } from "@fabrics/core";
 import { WALL_HUNG_TOILET } from "../wall-hung-toilet/schema";
 import { FLOOR_STANDING_TOILET } from "../floor-standing-toilet/schema";
 import { TOILET_PAPER_HOLDER } from "../toilet-paper-holder/schema";

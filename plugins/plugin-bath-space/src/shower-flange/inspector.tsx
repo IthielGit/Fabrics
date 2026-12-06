@@ -2,9 +2,9 @@
 import { PanelWrapper, PanelSection, SliderControl, PanelButton } from '../inspector-controls'
 import { ShowerSectionAccordion } from '../section/shower-section-card'
 import { showerFlangeSection } from './section'
-import { useScene, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { useScene, type AnyNode, type AnyNodeId } from '@fabrics/core'
 
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { ShowerFlangeNode, showerFlangePresets, flangePresetNode } from './schema'
 export default function ShowerFlangeInspector({ node: n }: { node: ShowerFlangeNode }) {
   const update = (patch: Partial<ShowerFlangeNode>) =>

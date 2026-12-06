@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
+import { usePascalI18n } from '@fabrics/core'
 import { useEffect, useMemo, useRef } from 'react'
 import { useWalkthroughInputLifecycle } from '../../hooks/use-walkthrough-input-lifecycle'
 import { createWalkthroughInput, onWalkthroughInputClear } from '../../lib/walkthrough-input'

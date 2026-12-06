@@ -6,8 +6,8 @@ import {
   pauseSceneHistory,
   resumeSceneHistory,
   useScene,
-} from '@pascal-app/core'
-import { FloorplanGeometryRenderer } from '@pascal-app/viewer/ui'
+} from '@fabrics/core'
+import { FloorplanGeometryRenderer } from '@fabrics/viewer/ui'
 import { type PointerEvent as ReactPointerEvent, useCallback, useMemo, useRef } from 'react'
 import { clientToPlan } from '../plan-coords'
 import { buildSitePlanDrawing } from './build-site-plan-drawing'

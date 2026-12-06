@@ -1,8 +1,8 @@
 'use client'
 
-import { type AlignmentGuide, sceneRegistry } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
-import { LocalizedHtml as Html } from '@pascal-app/viewer/ui'
+import { type AlignmentGuide, sceneRegistry } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
+import { LocalizedHtml as Html } from '@fabrics/viewer/ui'
 import { useFrame } from '@react-three/fiber'
 import { memo, useMemo, useRef } from 'react'
 import { BoxGeometry, CircleGeometry, type Group, RingGeometry, Vector3 } from 'three'

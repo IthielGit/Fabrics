@@ -7,7 +7,7 @@ import {
   resolveSupportSlabPatch,
   ShelfNode,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   getFloorStackPreviewPosition,
   isAlignmentGuideActive,
@@ -17,8 +17,8 @@ import {
   triggerSFX,
   useAlignmentGuides,
   useEditor,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Group } from 'three'
 import {

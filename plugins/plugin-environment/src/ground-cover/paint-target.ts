@@ -4,7 +4,7 @@ import type {
   BuildingNode,
   LevelNode,
   SiteNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 export type ActivePaintSite = {
   building: BuildingNode

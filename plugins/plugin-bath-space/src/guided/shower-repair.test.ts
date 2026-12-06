@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { LevelNode, WallNode, type AnyNode } from '@pascal-app/core'
+import { LevelNode, WallNode, type AnyNode } from '@fabrics/core'
 import { kitAnchor, createKitChanges, showerKitPresets } from '../shower-kit/bundle'
 import { ShowerAssemblyNode } from '../shower-assembly/schema'
 import { createAssemblyChanges } from '../shower-assembly/children'

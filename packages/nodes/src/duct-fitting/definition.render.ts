@@ -1,4 +1,4 @@
-import { ductBodySlots } from '@pascal-app/core'
+import { ductBodySlots } from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { buildDuctFittingFloorplan } from './floorplan'
 import { buildDuctFittingGeometry } from './geometry'

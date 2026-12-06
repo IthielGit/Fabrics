@@ -1,5 +1,5 @@
 import { bathroomLayout } from './layout'
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { accessoryChoices, areaAnchors, areas, bathroomIssues, levelFixtures, matchedAccessories } from './bathroom-review'
 
 export type BathroomStage = 'layout' | 'wash-area' | 'toilet' | 'bathing' | 'accessories' | 'review'

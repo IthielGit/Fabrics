@@ -9,17 +9,17 @@ import {
   useLiveNodeOverrides,
   useScene,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   applyPatchWithDependencies,
   captureRegistryVersions,
   effectIds,
   openDetachedScene,
   type SceneSnapshot,
-} from '@pascal-app/core/runtime'
-import { useFloorplanMode } from '@pascal-app/editor'
-import { pipeFittingDefinition, pipeSegmentDefinition } from '@pascal-app/nodes'
-import { builtinAgentOperations } from '@pascal-app/nodes/agent-operations'
+} from '@fabrics/core/runtime'
+import { useFloorplanMode } from '@fabrics/editor'
+import { pipeFittingDefinition, pipeSegmentDefinition } from '@fabrics/nodes'
+import { builtinAgentOperations } from '@fabrics/nodes/agent-operations'
 import { pipeGradeBlockedNotice, pipeGradePointAffordance } from '../pipe-segment/grade-affordance'
 
 let restore: ReturnType<typeof nodeRegistry._snapshot>
@@ -448,10 +448,10 @@ test('stretching a run whose U loops back to its own start corner is refused, no
 test('grade tool works through MCP and undoes as one edit', async () => {
   const { Client } = await import('@modelcontextprotocol/client')
   const { InMemoryTransport, McpServer } = await import('@modelcontextprotocol/server')
-  const { SceneBridge } = await import('@pascal-app/mcp/bridge')
-  const { createSceneOperations } = await import('@pascal-app/mcp/operations')
-  const { registerOperationTool } = await import('@pascal-app/mcp/tools/shared-tools')
-  const { builtinAgentTools } = await import('@pascal-app/nodes/agent-tools')
+  const { SceneBridge } = await import('@fabrics/mcp/bridge')
+  const { createSceneOperations } = await import('@fabrics/mcp/operations')
+  const { registerOperationTool } = await import('@fabrics/mcp/tools/shared-tools')
+  const { builtinAgentTools } = await import('@fabrics/nodes/agent-tools')
   const pipe = makePipe()
   const bridge = new SceneBridge()
   bridge.setScene(scene({ ...level, children: [pipe.id] }, pipe), [level.id])

@@ -1,8 +1,8 @@
-import type { DoorNode as DoorNodeType, RoofSegmentNode } from '@pascal-app/core'
+import type { DoorNode as DoorNodeType, RoofSegmentNode } from '@fabrics/core'
 
-import { doorSlots } from '@pascal-app/core'
+import { doorSlots } from '@fabrics/core'
 
-import { NEW_DOOR_FRAME_THICKNESS } from '@pascal-app/core/building'
+import { NEW_DOOR_FRAME_THICKNESS } from '@fabrics/core/building'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { doorBatchable } from '../shared/node-batch/batchable'
 import { computeDoorFloorplanLevelData } from '../shared/opening-documentation'

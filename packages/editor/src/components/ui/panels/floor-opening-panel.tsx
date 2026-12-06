@@ -7,20 +7,20 @@ import {
   floorOpeningHints,
   useScene, usePascalI18n,
   useLocale,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import {
   deleteFloorOpening,
   finishFloorOpening,
   openingRoom,
 } from '../../../lib/floor-edit-session'
-import { formatAreaLabel } from '@pascal-app/core'
-import { Button } from '@pascal-app/viewer/ui'
-import { Switch } from '@pascal-app/viewer/ui'
+import { formatAreaLabel } from '@fabrics/core'
+import { Button } from '@fabrics/viewer/ui'
+import { Switch } from '@fabrics/viewer/ui'
 import { PanelWrapper } from './panel-wrapper'
-import { localizedLevelName } from '@pascal-app/viewer/ui'
+import { localizedLevelName } from '@fabrics/viewer/ui'
 import { nodeLabel } from '../../../i18n/node-messages'
-import { displayRoomName } from '@pascal-app/viewer/ui'
+import { displayRoomName } from '@fabrics/viewer/ui'
 
 /**
  * A floor (or ceiling) opening: where it is, what it cuts, and the switch for

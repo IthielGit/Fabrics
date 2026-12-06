@@ -13,7 +13,7 @@ import {
   isSplineFence,
   resolveFenceFeatures,
   sampleFenceCenterline,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { buildFenceFeatureSymbol } from '../fence-feature/floorplan'
 import type { FenceNode } from './schema'
 

@@ -9,7 +9,7 @@ import {
   type RoofNode,
   type RoofSegmentNode,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 type Pt = readonly [number, number]
 

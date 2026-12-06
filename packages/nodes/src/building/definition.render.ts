@@ -1,4 +1,4 @@
-import { BuildingNode as BuildingNodeSchema } from '@pascal-app/core'
+import { BuildingNode as BuildingNodeSchema } from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { BuildingNode } from './schema'
 

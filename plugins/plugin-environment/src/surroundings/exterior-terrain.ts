@@ -1,4 +1,4 @@
-import { surfaceHeightAt, type TerrainField } from '@pascal-app/core'
+import { surfaceHeightAt, type TerrainField } from '@fabrics/core'
 import { ShapeUtils, Vector2 } from 'three'
 import type { Point2 } from './frontages'
 import { createLandscapeHeight, LANDSCAPE_EXTENT } from './landscape-noise'

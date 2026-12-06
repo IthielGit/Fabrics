@@ -1,5 +1,5 @@
-import { DuctFittingNode } from '@pascal-app/core'
-import type { ScenePort } from '@pascal-app/editor/distribution'
+import { DuctFittingNode } from '@fabrics/core'
+import type { ScenePort } from '@fabrics/editor/distribution'
 import { Euler, Matrix4, Vector3 } from 'three'
 import { fittingLegLength } from '../duct-fitting/ports'
 import { rectSectionAxes } from '../duct-segment/profile'

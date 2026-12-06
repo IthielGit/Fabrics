@@ -6,7 +6,7 @@ import {
   sceneRegistry,
   useInteractive,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useFrame } from '@react-three/fiber'
 import { type ReactNode, useCallback, useState } from 'react'
 import type { Object3D } from 'three'

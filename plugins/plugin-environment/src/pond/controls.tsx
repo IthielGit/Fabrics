@@ -1,7 +1,7 @@
 'use client'
 
-import { createSceneApi, terrainFieldOf, type AnyNodeId, useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { createSceneApi, terrainFieldOf, type AnyNodeId, useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import {
   type LucideIcon,
   ArrowDownToLine,

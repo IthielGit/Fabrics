@@ -1,7 +1,7 @@
 'use client'
 
-import { type AnyNodeId, sceneRegistry } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { type AnyNodeId, sceneRegistry } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { type ReactNode, useEffect, useRef } from 'react'
 import type { Group } from 'three'
 

@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId, LiveTransformLike } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId, LiveTransformLike } from '@fabrics/core'
 
 const isRoofPart = (node: AnyNode | undefined) =>
   node?.type === 'roof' || node?.type === 'roof-segment'

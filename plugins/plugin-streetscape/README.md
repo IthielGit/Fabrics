@@ -13,7 +13,7 @@ bun run check-types
 bun test
 ```
 
-The package uses only public `@pascal-app/*` APIs and is structurally identical
+The package uses only public `@fabrics/*` APIs and is structurally identical
 to a third-party plugin.
 
 ## What it contributes
@@ -108,7 +108,7 @@ to a third-party plugin.
 ## Manifest
 
 ```ts
-import { streetscapePlugin } from '@pascal-app/plugin-streetscape'
+import { streetscapePlugin } from '@fabrics/plugin-streetscape'
 
 setPluginDiscovery(async () => [streetscapePlugin])
 ```

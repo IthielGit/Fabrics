@@ -6,7 +6,7 @@ import {
   sceneRegistry,
   type AnyNodeId,
   type SceneApi,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useFrame } from '@react-three/fiber'
 import { FLOOR_STANDING_TOILET, FloorStandingToiletNode } from './schema'
 import { toiletPlacement } from './placement'
@@ -24,7 +24,7 @@ export default function ToiletSystem({ sceneApi }: { sceneApi: SceneApi }) {
       if (target) {
         root.position.set(
           ...wallFloorPosition(
-            n as unknown as import('@pascal-app/core').AnyNode,
+            n as unknown as import('@fabrics/core').AnyNode,
             getEffectiveNode(wall),
             target.position,
             target.rotation,

@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
+import { usePascalI18n } from '@fabrics/core'
 import { LayoutGrid } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { showSidebarPanel } from '../../../lib/sidebar-panel'

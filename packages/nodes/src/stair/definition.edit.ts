@@ -8,7 +8,7 @@ import {
   type StairNode as StairNodeType,
   type StairSegmentNode,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import {
   curvedStairInnerRadiusAffordance,

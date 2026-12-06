@@ -9,7 +9,7 @@ import {
   registerPointAskHandler,
   useScene,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { asksWait, type BubbleTarget, usePointAsk } from '../../store/use-point-ask'
 import { setPointAskBehindQueue, setPointAskBusy } from './host-api'
 import { endCompare, sendBubble, startCompare, startPointAskSession } from './session'

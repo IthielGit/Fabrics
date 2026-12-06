@@ -5,7 +5,7 @@
  * demi-épaisseur pour la vue, et on fait l'inverse quand Fabrics réécrit le mur. Fonctions pures, en m.
  */
 
-import { DEFAULT_WALL_THICKNESS } from '@pascal-app/core'
+import { DEFAULT_WALL_THICKNESS } from '@fabrics/core'
 
 type Vec2 = [number, number]
 

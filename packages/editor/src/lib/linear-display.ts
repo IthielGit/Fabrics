@@ -5,7 +5,7 @@ import {
   linearUnitToMeters,
   type MetricNotation,
   metersToLinearUnit,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 export function getLinearDisplay(
   unit: string,

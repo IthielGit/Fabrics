@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { Client } from '@modelcontextprotocol/client'
 import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server'
-import type { SceneGraph } from '@pascal-app/core/clone-scene-graph'
-import { type AnyNodeId, AnyNode as AnyNodeSchema } from '@pascal-app/core/schema'
+import type { SceneGraph } from '@fabrics/core/clone-scene-graph'
+import { type AnyNodeId, AnyNode as AnyNodeSchema } from '@fabrics/core/schema'
 import { SceneBridge } from '../../bridge/scene-bridge'
 import { createSceneOperations } from '../../operations'
 import {

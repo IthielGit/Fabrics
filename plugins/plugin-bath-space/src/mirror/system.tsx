@@ -6,8 +6,8 @@ import {
 	useScene,
 	type AnyNodeId,
 	type SceneApi,
-} from "@pascal-app/core";
-import { useItemLightPool } from "@pascal-app/viewer";
+} from "@fabrics/core";
+import { useItemLightPool } from "@fabrics/viewer";
 import { useEffect } from "react";
 import { useFrame } from "@react-three/fiber";
 import { MIRROR } from "./schema";

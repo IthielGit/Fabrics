@@ -1,7 +1,7 @@
 'use client'
 
-import type { LazyComponent } from '@pascal-app/core'
-import { usePascalI18n } from '@pascal-app/core'
+import type { LazyComponent } from '@fabrics/core'
+import { usePascalI18n } from '@fabrics/core'
 import { type ComponentType, lazy, Suspense } from 'react'
 import type { EditorViewDescriptor } from '../../../lib/editor-views'
 import { ErrorBoundary } from '../../ui/primitives/error-boundary'

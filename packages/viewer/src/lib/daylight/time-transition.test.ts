@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, setSystemTime, spyOn, test } from 'bun:test'
-import { SiteNode, useScene } from '@pascal-app/core'
+import { SiteNode, useScene } from '@fabrics/core'
 import { presetInstant, solarClockMinutes, transitionTimeOfDay, useViewer } from '../../index'
 import { cancelTimeTransition } from './time-transition'
 

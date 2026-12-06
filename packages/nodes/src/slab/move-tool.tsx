@@ -13,7 +13,7 @@ import {
   useLiveTransforms,
   useScene,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   CursorSphere,
   consumePlacementDragRelease,
@@ -27,8 +27,8 @@ import {
   triggerSFX,
   useAlignmentGuides,
   useEditor,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type * as THREE from 'three'
 import { snapFenceDraftPoint } from '../fence/drafting'

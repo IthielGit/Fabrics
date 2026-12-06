@@ -1,4 +1,4 @@
-import { createTerrainField, surfaceHeightAt, type TerrainField } from '@pascal-app/core'
+import { createTerrainField, surfaceHeightAt, type TerrainField } from '@fabrics/core'
 import { describe, expect, test } from 'bun:test'
 import { BufferAttribute, BufferGeometry, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three'
 import {

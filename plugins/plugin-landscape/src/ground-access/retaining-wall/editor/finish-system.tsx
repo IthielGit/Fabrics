@@ -1,6 +1,6 @@
 'use client'
-import { type AnyNode, type AnyNodeId, useScene } from '@pascal-app/core'
-import { useEditor } from '@pascal-app/editor'
+import { type AnyNode, type AnyNodeId, useScene } from '@fabrics/core'
+import { useEditor } from '@fabrics/editor'
 import { useEffect } from 'react'
 import { RetainingWallNode, RETAININGWALL_KIND } from '../domain/schema'
 

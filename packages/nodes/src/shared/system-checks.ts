@@ -10,8 +10,8 @@ import {
   getWallFaceOffsets,
   nodeRegistry,
   validateDwv,
-} from '@pascal-app/core'
-import { connectionCompatibility } from '@pascal-app/editor/distribution'
+} from '@fabrics/core'
+import { connectionCompatibility } from '@fabrics/editor/distribution'
 import { Box3, Ray, Vector3 } from 'three'
 import { planRunHangerSlots } from './run-hangers'
 

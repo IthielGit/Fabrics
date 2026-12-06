@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { useScene } from '@pascal-app/core'
+import { useScene } from '@fabrics/core'
 import { computeLevel } from '../framing/compute'
 import { FramingNode } from '../framing/schema'
 import { serviceDefinition } from './definition'

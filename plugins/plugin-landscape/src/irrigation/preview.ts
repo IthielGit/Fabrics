@@ -1,4 +1,4 @@
-import { BaseNode, nodeType, objectId, nodeRegistry, type AnyNode, type AnyNodeId, type FloorplanGeometry, type GeometryContext, type NodeDefinition } from '@pascal-app/core'
+import { BaseNode, nodeType, objectId, nodeRegistry, type AnyNode, type AnyNodeId, type FloorplanGeometry, type GeometryContext, type NodeDefinition } from '@fabrics/core'
 import { z } from 'zod'
 import type { IrrigationPlan } from './network'
 /** Transient composite: context nodes alone are not drawn by the host preview layer. */

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
-import { DESIGN_EXAMPLE } from '@pascal-app/core/procedural-items'
-import { DoorNode, WallNode, ZoneNode } from '@pascal-app/core/schema'
+import { DESIGN_EXAMPLE } from '@fabrics/core/procedural-items'
+import { DoorNode, WallNode, ZoneNode } from '@fabrics/core/schema'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { createPascalMcpServer } from '../server'
 

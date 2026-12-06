@@ -1,6 +1,6 @@
 'use client'
-import { useScene } from '@pascal-app/core'
-import { MetricControl, ToggleControl, useLinearDisplay } from '@pascal-app/editor'
+import { useScene } from '@fabrics/core'
+import { MetricControl, ToggleControl, useLinearDisplay } from '@fabrics/editor'
 import type { ComponentProps, ReactNode } from 'react'
 
 function ReadOnlyProperty({ label, children }: { label: ReactNode; children: ReactNode }) {

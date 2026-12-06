@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import type { AnyNode } from "@pascal-app/core";
+import type { AnyNode } from "@fabrics/core";
 import { FloorStandingToiletNode } from "../floor-standing-toilet/schema";
 import { WallHungToiletNode } from "../wall-hung-toilet/schema";
 import {

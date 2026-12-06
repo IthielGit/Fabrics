@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { type AnyNodeId, useInteractive } from '@pascal-app/core'
+import { type AnyNodeId, useInteractive } from '@fabrics/core'
 import * as THREE from 'three'
 import {
   bindGlbShutters,

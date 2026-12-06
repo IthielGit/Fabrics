@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { RoofSegmentNode } from '@pascal-app/core'
+import { RoofSegmentNode } from '@fabrics/core'
 import * as THREE from 'three'
 import { ROOF_PLANE_CASES, type RoofPlaneCall } from './__fixtures__/roof-plane-cases'
 import { generateRoofSegmentGeometry } from './roof-system'

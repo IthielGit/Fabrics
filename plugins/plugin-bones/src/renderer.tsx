@@ -1,7 +1,7 @@
 'use client'
 
-import { useLiveNodeOverrides, useLiveTransforms, useRegistry } from '@pascal-app/core'
-import { useNodeEvents } from '@pascal-app/viewer'
+import { useLiveNodeOverrides, useLiveTransforms, useRegistry } from '@fabrics/core'
+import { useNodeEvents } from '@fabrics/viewer'
 import { useMemo, useRef } from 'react'
 import type { Group } from 'three'
 import { LUMBER_COLOR, lumberBoxDims } from './lumber'

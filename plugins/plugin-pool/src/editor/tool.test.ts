@@ -7,7 +7,7 @@ test('pool tool owns freehand strokes and gives one placement sound with grid sn
   const script = `
     import { mock } from 'bun:test'
     import * as React from 'react'
-    import * as Core from '@pascal-app/core'
+    import * as Core from '@fabrics/core'
     import { Group } from 'three'
     import { DEFAULT_POOL } from ${JSON.stringify(import.meta.resolve('../core/schema'))}
     const frames = new Map()
@@ -30,10 +30,10 @@ test('pool tool owns freehand strokes and gives one placement sound with grid sn
       useMemo: fn => fn(), useState: value => [value, () => {}],
       useEffect: fn => { const cleanup = fn(); if (cleanup) cleanups.push(cleanup) },
     }))
-    mock.module('@pascal-app/core', () => ({ ...Core, emitter,
+    mock.module('@fabrics/core', () => ({ ...Core, emitter,
       useScene: Object.assign(selector => selector(scene), { getState: () => scene }),
     }))
-    mock.module('@pascal-app/viewer', () => ({ useViewer: selector => selector({
+    mock.module('@fabrics/viewer', () => ({ useViewer: selector => selector({
       selection: { levelId: 'level_test' }, setSelection() {},
     }) }))
     mock.module('@react-three/fiber', () => ({ useThree: selector => selector({ camera: {} }) }))
@@ -42,7 +42,7 @@ test('pool tool owns freehand strokes and gives one placement sound with grid sn
       nextSwimmingPoolName: () => 'Test Pool', getPoolNodes: () => [],
       createPoolPluginNode: node => created.push(node),
     }))
-    mock.module('@pascal-app/editor', () => ({
+    mock.module('@fabrics/editor', () => ({
       CursorSphere() {}, EDITOR_LAYER: 0, clearPlacementSurface() {}, clearSlabSnapFeedback() {},
       isAngleSnapActive: () => false, isGridSnapActive: () => gridSnap,
       markToolCancelConsumed() {}, publishHorizontalConstructionPlane() {}, publishPlacementSurface() {},

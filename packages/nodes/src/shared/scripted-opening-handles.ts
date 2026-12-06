@@ -4,8 +4,8 @@ import type {
   HandleDescriptor,
   LinearResizeHandle,
   WindowNode,
-} from '@pascal-app/core'
-import { rebuildAuthoredObject } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { rebuildAuthoredObject } from '@fabrics/editor'
 
 type Opening = WindowNode | DoorNode
 

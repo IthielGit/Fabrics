@@ -6,14 +6,14 @@ import {
   type PipeFittingNode,
   PipeSegmentNode,
   usePascalI18n,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   EDITOR_LAYER,
   triggerSFX,
   useEditor,
   usePathDraftPreview,
   useRegistryToolContext,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import {
   collectScenePorts,
   createRunWallAttachment,
@@ -28,7 +28,7 @@ import {
   type ScenePort,
   stepNominalRunSize,
   useDistributionRunTool,
-} from '@pascal-app/editor/distribution'
+} from '@fabrics/editor/distribution'
 import { useEffect, useRef } from 'react'
 import { Vector3 } from 'three'
 import {

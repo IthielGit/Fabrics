@@ -1,6 +1,6 @@
 'use client'
 
-import { ViewerControlsBar, ViewerSceneHeader } from '@pascal-app/viewer/ui'
+import { ViewerControlsBar, ViewerSceneHeader } from '@fabrics/viewer/ui'
 import { flushSync } from 'react-dom'
 import { requestWalkthroughPointerLock } from '../lib/walkthrough-pointer-lock'
 import useEditor from '../store/use-editor'

@@ -5,7 +5,7 @@ import {
   getMeasurementDisplayDefaults,
   type MessageDescriptor,
   usePascalI18n,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   DaylightMenu,
   DropdownMenu,
@@ -29,8 +29,8 @@ import {
   useSidebarStore,
   useWallsBelowSetting,
   visibleScene,
-} from '@pascal-app/editor'
-import { CLAY_PALETTE, getSceneTheme, SCENE_THEMES, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { CLAY_PALETTE, getSceneTheme, SCENE_THEMES, useViewer } from '@fabrics/viewer'
 import {
   ArrowDown,
   ArrowUp,

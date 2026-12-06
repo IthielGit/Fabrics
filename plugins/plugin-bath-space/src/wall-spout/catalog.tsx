@@ -2,7 +2,7 @@
 import { useMemo } from 'react'
 import { wallSpoutSection } from './section'
 import { FixturePreview } from '../section/fixture-preview'
-import { useEditor } from '@pascal-app/editor'
+import { useEditor } from '@fabrics/editor'
 import ShowerPresetCatalog, { type ShowerCatalogFilterProps } from '../shower-common/preset-catalog'
 import { WALL_SPOUT, wallSpoutPresets, wallSpoutPresetNode } from './schema'
 import { setWallSpoutPreset, useWallSpoutPreset, type SpoutPresetId } from './placement-settings'

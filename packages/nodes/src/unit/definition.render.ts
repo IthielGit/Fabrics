@@ -1,4 +1,4 @@
-import { UnitNode as UnitNodeSchema } from '@pascal-app/core'
+import { UnitNode as UnitNodeSchema } from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { UnitNode } from './schema'
 

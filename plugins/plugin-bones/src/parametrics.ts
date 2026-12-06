@@ -1,4 +1,4 @@
-import type { ParametricDescriptor } from '@pascal-app/core'
+import type { ParametricDescriptor } from '@fabrics/core'
 import { LUMBER_ORIENTATIONS, LUMBER_SIZES } from './lumber'
 import type { LumberNode } from './schema'
 

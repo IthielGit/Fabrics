@@ -5,9 +5,9 @@ import {
   type AnyNodeId,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
-import { EDITOR_LAYER, triggerSFX } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { EDITOR_LAYER, triggerSFX } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { type ThreeEvent, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ExtrudeGeometry, OrthographicCamera, Ray, Shape, Vector2, Vector3 } from 'three'

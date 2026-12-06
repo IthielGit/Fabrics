@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
-import { DoorNode, RoofSegmentNode, type RoofType } from '@pascal-app/core'
-import { buildPrintableRoofSegmentSolids } from '@pascal-app/editor'
+import { DoorNode, RoofSegmentNode, type RoofType } from '@fabrics/core'
+import { buildPrintableRoofSegmentSolids } from '@fabrics/editor'
 import * as THREE from 'three'
 
 const ROOF_TYPES: RoofType[] = [

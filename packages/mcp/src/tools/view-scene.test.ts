@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { Client } from '@modelcontextprotocol/client'
 import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server'
-import { refuse } from '@pascal-app/core/agent-tools'
-import { type AnyNode, type AnyNodeId, WallNode, ZoneNode } from '@pascal-app/core/schema'
+import { refuse } from '@fabrics/core/agent-tools'
+import { type AnyNode, type AnyNodeId, WallNode, ZoneNode } from '@fabrics/core/schema'
 import {
   VIEW_SCENE_CASES,
   viewSceneCaseProblems,

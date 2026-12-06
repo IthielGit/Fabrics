@@ -16,7 +16,7 @@ import {
   encodeTerrainField,
   type AnyNode,
   type AnyNodeId,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { bathSpacePlugin } from '../index'
 import { BathtubNode, bathtubPresets } from '../bathtub/schema'
 import { BathDeckNode } from '../bath-deck/schema'

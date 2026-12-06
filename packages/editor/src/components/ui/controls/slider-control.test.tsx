@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { createI18n, getLocale, PascalI18nProvider, setLocale } from '@pascal-app/core'
+import { createI18n, getLocale, PascalI18nProvider, setLocale } from '@fabrics/core'
 import { renderToString } from 'react-dom/server'
 import { parseSliderBareValue, SliderControl } from './slider-control'
 

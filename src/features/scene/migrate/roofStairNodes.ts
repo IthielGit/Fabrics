@@ -9,7 +9,7 @@
  * cotes sont prises. Une forme que Fabrics ne sait pas représenter (mansarde, pan découpé, escalier
  * hélicoïdal…) donne `null` : ses quantités viennent alors de `view/pascalQuantities.ts`.
  */
-import { getRoofSegmentDeckReach, RoofNode, RoofSegmentNode, StairNode, StairSegmentNode } from '@pascal-app/core'
+import { getRoofSegmentDeckReach, RoofNode, RoofSegmentNode, StairNode, StairSegmentNode } from '@fabrics/core'
 import type { RoofElement, StairElement } from '../../../types/document'
 import { isRoofRectangle, MAX_PITCH, MIN_PITCH } from '../../building/roof'
 import { riserCount, stairLayout, stairToWorld } from '../../stairs/stairs'

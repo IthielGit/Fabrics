@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId, FloorplanGeometry } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId, FloorplanGeometry } from '@fabrics/core'
 import { IrrigationRunNode } from './run'
 import { movedEquipmentPlan } from './network'
 import { resolveIrrigationPort, type Point } from './ports'

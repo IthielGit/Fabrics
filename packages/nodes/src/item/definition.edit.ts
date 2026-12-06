@@ -5,9 +5,9 @@ import {
   type ItemNode as ItemNodeType,
   resolveCutterHost,
   toggleMechanism,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
-import type { FloorplanNodeExtension } from '@pascal-app/editor'
+import type { FloorplanNodeExtension } from '@fabrics/editor'
 import type { NodeEditContribution } from '../definition-contributions'
 import { itemHasLights, itemMechanism, toggleItemLights } from '../shared/item-interactions'
 import { restingFloorplanAffectedIds } from '../shared/resting-surface-plan'

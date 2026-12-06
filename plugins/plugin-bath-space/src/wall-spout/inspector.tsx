@@ -10,9 +10,9 @@ import { WallSpoutPreview } from './catalog'
 import { FixtureFinishes } from '../section/fixture-finishes'
 import { ShowerSectionAccordion } from '../section/shower-section-card'
 import { wallSpoutSection } from './section'
-import { useScene, type AnyNode, type AnyNodeId } from '@pascal-app/core'
-import { useEditor } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { useScene, type AnyNode, type AnyNodeId } from '@fabrics/core'
+import { useEditor } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import {
   WallSpoutNode,
   wallSpoutPresets,

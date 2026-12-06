@@ -3,7 +3,7 @@ import {
   planStairFlightHeightEdit,
   resolveStairWinder,
   type StairSegmentNode as StairSegmentNodeType,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import { stairSegmentPaint } from '../stair/paint'
 import { stairSegmentParametrics } from './parametrics'

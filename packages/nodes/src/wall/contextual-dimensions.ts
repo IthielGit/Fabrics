@@ -11,7 +11,7 @@ import {
   readFloorplanContext,
   readFloorplanMetricNotationOverride,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 type WallHostedOpening = {
   position: readonly [number, number, number]

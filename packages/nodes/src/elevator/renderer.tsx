@@ -23,7 +23,7 @@ import {
   useLiveTransforms,
   useRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type ColorPreset,
   createDefaultMaterial,
@@ -34,7 +34,7 @@ import {
   resolveSlotDefaultMaterial,
   useNodeEvents,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { useFrame } from '@react-three/fiber'
 import {
   Children,

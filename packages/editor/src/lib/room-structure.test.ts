@@ -14,8 +14,8 @@ import {
   structureChangeBatch,
   useScene,
   WallNode,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { deleteConfirmationContent } from '../components/editor/delete-confirmation-dialog'

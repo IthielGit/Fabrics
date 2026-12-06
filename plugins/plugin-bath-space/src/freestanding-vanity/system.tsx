@@ -1,6 +1,6 @@
 'use client'
 
-import { type AnyNodeId, getEffectiveNode, type SceneApi, sceneRegistry } from '@pascal-app/core'
+import { type AnyNodeId, getEffectiveNode, type SceneApi, sceneRegistry } from '@fabrics/core'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo } from 'react'
 import { InsetBasinCutCache } from '../countertop-basin/inset-cut'

@@ -1,4 +1,4 @@
-import { emitter, type MessageDescriptor, nodeRegistry, type RoofType } from '@pascal-app/core'
+import { emitter, type MessageDescriptor, nodeRegistry, type RoofType } from '@fabrics/core'
 import {
   CATALOG_ITEMS,
   type FloorplanMode,
@@ -7,9 +7,9 @@ import {
   nodeLabelDescriptor,
   useEditor,
   useFloorplanMode,
-} from '@pascal-app/editor'
-import { armFramingPostTool, beginFenceFeaturePlacement } from '@pascal-app/nodes'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { armFramingPostTool, beginFenceFeaturePlacement } from '@fabrics/nodes'
+import { useViewer } from '@fabrics/viewer'
 import { getRoofFootprintSource, type RoofFootprintSource } from '@/lib/build-tab-state'
 
 export type BuildType = {

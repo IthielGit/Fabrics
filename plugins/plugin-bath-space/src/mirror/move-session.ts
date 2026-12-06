@@ -1,4 +1,4 @@
-import {useScene,useLiveNodeOverrides,type FloorplanMoveTarget,type AnyNode,type AnyNodeId} from '@pascal-app/core'
+import {useScene,useLiveNodeOverrides,type FloorplanMoveTarget,type AnyNode,type AnyNodeId} from '@fabrics/core'
 import {vanityLevelId} from '../freestanding-vanity/wall-placement'
 import {mirrorPlacementInPlan,mirrorPlanPose,type MirrorPlacement} from './placement'
 import type {MirrorNode} from './schema'

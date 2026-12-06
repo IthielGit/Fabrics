@@ -9,15 +9,15 @@ import {
   type RoofSegmentNode,
   type RoofSurfaceMaterialRole,
   useScene,
-} from '@pascal-app/core'
-import { buildRoofSurfaceMaterialPatch, resolveRoofWallHit } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { buildRoofSurfaceMaterialPatch, resolveRoofWallHit } from '@fabrics/editor'
 import {
   getRoofMaterialArray,
   levelWallCladdingRef,
   levelWallFaceRef,
   ROOF_HEEL_MATERIAL_INDEX,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { type Mesh, Vector3 } from 'three'
 import { wallBandPatch } from '../roof-segment/paint'
 import { swapPreviewMaterial } from '../shared/swap-preview-material'

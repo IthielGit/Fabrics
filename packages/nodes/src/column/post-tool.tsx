@@ -8,7 +8,7 @@ import {
   type GridEvent,
   resolveSupportSlabPatch,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   getFloorStackPreviewPosition,
   triggerSFX,
@@ -16,8 +16,8 @@ import {
   usePlacementPreview,
   useWallSnapIndicator,
   type WallPlanPoint,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useRef, useState } from 'react'
 import type { Group } from 'three'
 import {

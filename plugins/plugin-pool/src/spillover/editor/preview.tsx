@@ -1,8 +1,8 @@
 'use client'
 
-import { useLiveNodeOverrides, useScene } from '@pascal-app/core'
+import { useLiveNodeOverrides, useScene } from '@fabrics/core'
 import { useFrame } from '@react-three/fiber'
-import { useSceneAtmosphere } from '@pascal-app/viewer'
+import { useSceneAtmosphere } from '@fabrics/viewer'
 import { useEffect, useMemo, useRef } from 'react'
 import { Box3, Frustum, Group, Matrix4, Sphere, Vector3 } from 'three'
 import { useShallow } from 'zustand/react/shallow'

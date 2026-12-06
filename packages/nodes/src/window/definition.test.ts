@@ -10,7 +10,7 @@ import {
   type SceneApi,
   WallNode,
   WindowNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Mesh, MeshStandardMaterial } from 'three'
 import { resolveWindowHandlePortalTarget, windowDefinition } from './definition'
 

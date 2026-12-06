@@ -1,5 +1,5 @@
 'use client'
-import { SegmentedControl } from '@pascal-app/editor'
+import { SegmentedControl } from '@fabrics/editor'
 import { isCurvedPathEdge, setPathJunctionMode, visiblePathVertices } from '../domain/edit-curve'
 import type { PathwayNode } from '../domain/schema'
 

@@ -8,8 +8,8 @@ import {
   useLiveNodeOverrides,
   useScene,
   WallNode,
-} from '@pascal-app/core'
-import { buildDoorPreviewMesh, runWallBuildFrame } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { buildDoorPreviewMesh, runWallBuildFrame } from '@fabrics/viewer'
 import { DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three'
 import { curtainWallGeometryAdapter } from './curtain-wall-adapter'
 import { wallDefinition } from './definition'

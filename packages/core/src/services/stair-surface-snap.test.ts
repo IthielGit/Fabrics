@@ -6,7 +6,7 @@ import {
   registerNode,
   resolveStairSurfaceSnap,
   StairNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { z } from 'zod'
 
 const stair = StairNode.parse({ parentId: 'level_1', position: [0, 0, -2], width: 1 })

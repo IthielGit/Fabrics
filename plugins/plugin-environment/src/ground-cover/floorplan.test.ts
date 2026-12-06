@@ -3,7 +3,7 @@ import {
   type AnyNodeId,
   type GeometryContext,
   SiteNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { describe, expect, test } from 'bun:test'
 import { inflateSync } from 'node:zlib'
 import { buildGrassFieldFloorplan } from './floorplan'

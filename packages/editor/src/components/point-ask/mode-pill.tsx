@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
+import { usePascalI18n } from '@fabrics/core'
 import { useEffect, useRef } from 'react'
 import { EASE_OUT, ENTER_MS } from '../../lib/point-ask/choreography'
 import { canvasRect, freeViewport } from '../../lib/point-ask/projector'

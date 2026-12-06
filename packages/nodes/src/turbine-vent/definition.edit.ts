@@ -1,4 +1,4 @@
-import type { HandleDescriptor, TurbineVentNode as TurbineVentNodeType } from '@pascal-app/core'
+import type { HandleDescriptor, TurbineVentNode as TurbineVentNodeType } from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import { turbineVentPaint } from './paint'
 import { turbineVentParametrics } from './parametrics'

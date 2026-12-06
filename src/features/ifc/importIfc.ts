@@ -24,7 +24,7 @@ export interface IfcImportResult {
 }
 
 export async function importIfc(bytes: Uint8Array, options: IfcImportOptions = {}): Promise<IfcImportResult> {
-  const { convertIfcToPascalWithReport } = await import('@pascal-app/ifc-converter')
+  const { convertIfcToPascalWithReport } = await import('@fabrics/ifc-converter')
   const { scene, report } = await convertIfcToPascalWithReport(bytes, (_message, percent) => options.onProgress?.(percent), {
     wasmPath: options.wasmPath,
     locateWasmFile: options.locateWasmFile,

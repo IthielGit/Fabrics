@@ -1,8 +1,8 @@
 import {
   type AnyNode, type AnyNodeId, type FloorplanGeometry, type FloorplanMoveTarget,
   type GeometryContext, getEffectiveNode, useLiveNodeOverrides, useScene,
-} from '@pascal-app/core'
-import { isGridSnapActive, useEditor } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { isGridSnapActive, useEditor } from '@fabrics/editor'
 import type { WallMountedVanityNode } from './schema'
 import { vanityLevelId, wallVanityPlacement, wallVanityPlacementInPlan, wallVanityPlanPose, type WallVanityPlacement } from './wall-placement'
 

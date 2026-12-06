@@ -1,4 +1,4 @@
-import type { MessageDescriptor, PascalI18n } from '@pascal-app/core'
+import type { MessageDescriptor, PascalI18n } from '@fabrics/core'
 import { prettifyEnumValue, prettifyKey } from '../components/ui/panels/parametric-field-utils'
 
 /**

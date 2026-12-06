@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to `@pascal-app/mcp` will be documented in this file.
+All notable changes to `@fabrics/mcp` will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `registerOperationTool(server, operations, tool, catalog?)` from
-  `@pascal-app/mcp/tools/shared-tools`: the shared tools' runner, so a host
+  `@fabrics/mcp/tools/shared-tools`: the shared tools' runner, so a host
   registers a plugin's `'operation'` tools the same way, with its own
   annotations ([#1026](https://github.com/pascalorg/editor/pull/1026)).
 - `createSceneOperations({ activeLevelId })`: the floor the host's person is
@@ -97,7 +97,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Initial release.
-- `SceneBridge` headless adapter for `@pascal-app/core` with RAF polyfill so
+- `SceneBridge` headless adapter for `@fabrics/core` with RAF polyfill so
   the Zustand store and Zundo temporal middleware run cleanly in Node.
 - 19 MCP tools covering scene querying (`get_scene`, `get_node`,
   `describe_node`, `find_nodes`, `measure`), mutation (`apply_patch`,

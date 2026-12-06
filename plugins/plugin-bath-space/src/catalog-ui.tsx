@@ -1,6 +1,6 @@
 "use client";
-import { formatLinearMeasurement } from "@pascal-app/editor";
-import { useViewer } from "@pascal-app/viewer";
+import { formatLinearMeasurement } from "@fabrics/editor";
+import { useViewer } from "@fabrics/viewer";
 import { defaultRangeExtractor, useVirtualizer } from "@tanstack/react-virtual";
 import {
 	type ButtonHTMLAttributes,

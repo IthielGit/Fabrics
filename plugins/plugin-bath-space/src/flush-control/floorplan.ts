@@ -2,8 +2,8 @@ import {
   useScene,
   useLiveNodeOverrides,
   type FloorplanMoveTarget,
-} from '@pascal-app/core'
-import { isGridSnapActive, useEditor } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { isGridSnapActive, useEditor } from '@fabrics/editor'
 import { vanityLevelId } from '../freestanding-vanity/wall-placement'
 import {
   flushPlatePlacementInPlan,
@@ -14,7 +14,7 @@ import {
   type AnyNode,
   type AnyNodeId,
   type GeometryContext,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { controlWallPose } from './attachment'
 import type { FlushControlNode } from './schema'
 import { controlDimensions } from './schema'

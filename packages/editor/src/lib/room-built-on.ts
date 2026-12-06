@@ -6,7 +6,7 @@ import {
   roomDrawnFloor,
   type SlabNode,
   type ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 // "Built on": which floor a room stands on. By default a room is part of its
 // connected footprint's shared floor (`floor.footprint` absent); a floor key

@@ -1,4 +1,4 @@
-import type { EyebrowVentNode } from '@pascal-app/core'
+import type { EyebrowVentNode } from '@fabrics/core'
 import * as THREE from 'three'
 import {
   copyUvToSecondaryChannel,

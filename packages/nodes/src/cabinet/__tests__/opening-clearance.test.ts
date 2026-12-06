@@ -8,7 +8,7 @@ import {
   registerNode,
   SlabNode,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { checkKitchenClearance } from '../../agent-operations'
 import { itemDefinition } from '../../item/definition'
 import { cabinetDefinition, cabinetModuleDefinition } from '../definition'

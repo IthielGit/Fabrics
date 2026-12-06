@@ -27,8 +27,8 @@ import {
   groundSeat,
   LevelNode,
   useScene,
-} from '@pascal-app/core'
-import { markPerfAction, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { markPerfAction, useViewer } from '@fabrics/viewer'
 import {
   ArrowDownToLine,
   ClipboardPaste,
@@ -53,22 +53,22 @@ import { pasteSelectionAndPickUp } from '../editor/group-actions'
 import {
   buildLevelDuplicateCreateOps,
   type LevelDuplicatePreset,
-} from '@pascal-app/core/building'
+} from '@fabrics/core/building'
 import {
   formatNumber,
   roofLevelOrderBreach,
   servesAsRoofLevel,
   useLocale,
   usePascalI18n,
-} from '@pascal-app/core'
-import { authoredLevelName, localizedLevelName } from '@pascal-app/viewer/ui'
+} from '@fabrics/core'
+import { authoredLevelName, localizedLevelName } from '@fabrics/viewer/ui'
 import { messageWithSlot } from '../../i18n/message-slot'
 import { addStoreyBelow, addStoreyOnTop, setGroundFloor } from '../../lib/add-storey'
 import { deleteLevelWithFallbackSelection } from '../../lib/level-selection'
 import { unitMemberLevels, leaveUnitFocus } from '../../lib/units'
 import { useLinearDisplay } from '../../lib/use-linear-display'
 import { cn } from '../../lib/utils'
-import { useIsMobile } from '@pascal-app/viewer/ui'
+import { useIsMobile } from '@fabrics/viewer/ui'
 import { ActionButton } from './controls/action-button'
 import { SliderControl } from './controls/slider-control'
 import { LevelDuplicateDialog } from './level-duplicate-dialog'
@@ -81,7 +81,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from './primitives/dialog'
-import { Popover, PopoverContent, PopoverTrigger } from '@pascal-app/viewer/ui'
+import { Popover, PopoverContent, PopoverTrigger } from '@fabrics/viewer/ui'
 
 // ── Inline rename input for a level row ─────────────────────────────────────
 

@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
-import { type AnyNode, type AnyNodeId, nodeRegistry, registerNode } from '@pascal-app/core'
-import { commitRevealCandidates } from '@pascal-app/viewer'
+import { type AnyNode, type AnyNodeId, nodeRegistry, registerNode } from '@fabrics/core'
+import { commitRevealCandidates } from '@fabrics/viewer'
 import { builtinPlugin } from './index'
 
 // What an agent builds appears as a construction, not a pop (the construction reveal). A kind either

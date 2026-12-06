@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { LevelNode, PipeSegmentNode, PipeFittingNode, registerNode, useScene, type AnyNode, type AnyNodeDefinition } from '@pascal-app/core'
+import { LevelNode, PipeSegmentNode, PipeFittingNode, registerNode, useScene, type AnyNode, type AnyNodeDefinition } from '@fabrics/core'
 import { PoolPumpNode } from '../pump/core/schema'
 import { PoolFilterNode } from '../filter/core/schema'
 import { PoolHeaterNode } from '../heater/core/schema'

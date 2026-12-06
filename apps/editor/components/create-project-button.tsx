@@ -1,6 +1,6 @@
 'use client'
 
-import type { SceneGraph } from '@pascal-app/editor'
+import type { SceneGraph } from '@fabrics/editor'
 import { Plus } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useCallback, useState } from 'react'

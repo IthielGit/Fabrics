@@ -1,7 +1,7 @@
 'use client'
 
-import { type MessageDescriptor, usePascalI18n } from '@pascal-app/core'
-import type { ConstructionRevealLevel } from '@pascal-app/viewer'
+import { type MessageDescriptor, usePascalI18n } from '@fabrics/core'
+import type { ConstructionRevealLevel } from '@fabrics/viewer'
 import {
   chooseConstructionLevel,
   useConstructionRevealLevel,
@@ -9,7 +9,7 @@ import {
 } from '../../../../../store/use-construction-reveal'
 import { SegmentedControl } from '../../../controls/segmented-control'
 import { Badge } from '../../../primitives/badge'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@pascal-app/viewer/ui'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@fabrics/viewer/ui'
 
 /** Why Framing is greyed out. */
 export const FRAMING_NEEDS_ARCHITECT = 'Framing needs the Architect plugin.'

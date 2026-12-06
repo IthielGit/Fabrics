@@ -27,7 +27,7 @@ import {
   useLocale,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   commitMeasurementDraft,
   EDITOR_LAYER,
@@ -44,13 +44,13 @@ import {
   useEditor,
   useInteractionScope,
   useMeasurementDraft,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import {
   MEASUREMENT_ACTIVE_COLOR,
   measurementPolygonLabelAnchor,
   setSurfaceRaycastLayers,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { Html } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { type FC, useEffect, useMemo, useRef, useState } from 'react'

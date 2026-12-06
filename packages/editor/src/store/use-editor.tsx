@@ -1,6 +1,6 @@
 'use client'
 
-import type { AssetInput } from '@pascal-app/core'
+import type { AssetInput } from '@fabrics/core'
 import {
   type AnyNode,
   type AnyNodeId,
@@ -22,8 +22,8 @@ import {
   useScene,
   wallAssemblyPatch,
   type WallSurfaceSide,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import {
   cameraPoseStore,
   type NavigationSyncPose,
@@ -32,7 +32,7 @@ import {
   type RoomKey,
   sameRoom,
   subscribeNavigationSyncPose,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import {

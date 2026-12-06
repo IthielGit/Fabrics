@@ -10,7 +10,7 @@ import {
   registerPointAskHandler,
   useScene,
   ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { type BubbleTarget, usePointAsk } from '../../store/use-point-ask'
 import { endCompare, sendBubble, startCompare, startPointAskSession } from './session'
 

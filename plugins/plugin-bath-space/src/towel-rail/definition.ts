@@ -1,4 +1,4 @@
-import type { NodeDefinition } from '@pascal-app/core'
+import type { NodeDefinition } from '@fabrics/core'
 import { TowelRailNode, TOWEL_RAIL } from './schema'
 import { buildTowelRailGeometry, towelRailGeometryKey } from './geometry'
 import { towelRailFloorplan, towelRailFloorplanMove } from './floorplan'

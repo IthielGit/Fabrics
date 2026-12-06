@@ -1,5 +1,5 @@
 import type { McpServer } from '@modelcontextprotocol/server'
-import type { AnyNode, AnyNodeId } from '@pascal-app/core/schema'
+import type { AnyNode, AnyNodeId } from '@fabrics/core/schema'
 import { z } from 'zod'
 import type { SceneOperations } from '../operations'
 import { READ_ONLY_TOOL_ANNOTATIONS } from './annotations'

@@ -11,7 +11,7 @@ import {
   type SceneMaterial,
   type SceneMaterialId,
   type SurfaceRole,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { addAfterEffect, invalidate } from '@react-three/fiber'
 import * as THREE from 'three'
 import { float, mix, normalView, positionViewDirection } from 'three/tsl'

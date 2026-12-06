@@ -8,7 +8,7 @@ import {
   type AnyNode,
   type AnyNodeId,
   type AnyNodeDefinition,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { showerArmDefinition } from '../shower-arm/definition'
 import { showerHeadDefinition } from '../shower-head/definition'
 import { ShowerArmNode } from '../shower-arm/schema'

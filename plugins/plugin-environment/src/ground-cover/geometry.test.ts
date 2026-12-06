@@ -4,7 +4,7 @@ import {
   type GeometryContext,
   SiteNode,
   surfaceHeightAt,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { expect, test } from 'bun:test'
 import {
   FrontSide,

@@ -1,6 +1,6 @@
-import { NEW_DOOR_FRAME_THICKNESS } from '@pascal-app/core/building'
-import type { SceneGraph } from '@pascal-app/core/clone-scene-graph'
-import type { AnyNode, AnyNodeId } from '@pascal-app/core/schema'
+import { NEW_DOOR_FRAME_THICKNESS } from '@fabrics/core/building'
+import type { SceneGraph } from '@fabrics/core/clone-scene-graph'
+import type { AnyNode, AnyNodeId } from '@fabrics/core/schema'
 
 /**
  * 80 m² two-bedroom apartment.

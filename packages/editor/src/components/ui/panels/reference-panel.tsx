@@ -9,7 +9,7 @@ import {
   useLocale,
   useScene, usePascalI18n,
   type PascalI18n,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   Eye,
   EyeOff,

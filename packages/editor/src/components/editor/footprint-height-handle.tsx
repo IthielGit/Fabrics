@@ -10,9 +10,9 @@ import {
   upperFloorHeightControl,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
-import { LocalizedHtml as Html } from '@pascal-app/viewer/ui'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
+import { LocalizedHtml as Html } from '@fabrics/viewer/ui'
 import { type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
 import { useRef, useState } from 'react'
 import { type Group, Plane, Vector2, Vector3 } from 'three'

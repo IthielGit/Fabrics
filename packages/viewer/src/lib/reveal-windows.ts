@@ -1,4 +1,4 @@
-import type { RevealPhase, SceneCommit } from '@pascal-app/core'
+import type { RevealPhase, SceneCommit } from '@fabrics/core'
 import { type ConstructionRevealLevel, commitRevealCandidates } from './reveal-candidates'
 import {
   planReveal,

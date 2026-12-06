@@ -3,9 +3,9 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Client } from '@modelcontextprotocol/client'
 import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server'
-import { nodeRegistry, registerNode } from '@pascal-app/core'
-import { shelfRecipe } from '@pascal-app/core/procedural-items'
-import * as schema from '@pascal-app/core/schema'
+import { nodeRegistry, registerNode } from '@fabrics/core'
+import { shelfRecipe } from '@fabrics/core/procedural-items'
+import * as schema from '@fabrics/core/schema'
 import {
   AnyNode,
   type AnyNodeId,
@@ -26,7 +26,7 @@ import {
   WallNode,
   WindowNode,
   ZoneNode,
-} from '@pascal-app/core/schema'
+} from '@fabrics/core/schema'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { registerMeasure } from './measure'
 import { HEADLESS_UNRESOLVED_FLOOR_LIFT_KINDS, resolveNodeWorldPoint } from './node-world-point'
@@ -486,7 +486,7 @@ describe('measure in world space', () => {
 
   test('the floor-lift flag list matches the built-in definitions that declare floorPlaced', () => {
     // Source scan, like core's metadata-reference inventory: MCP cannot load
-    // @pascal-app/nodes (React, three), so keep this list in step with it.
+    // @fabrics/nodes (React, three), so keep this list in step with it.
     // Capabilities live in each kind's render contribution.
     const nodesSrc = join(import.meta.dir, '../../../nodes/src')
     const declared: string[] = []

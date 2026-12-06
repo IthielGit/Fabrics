@@ -1,7 +1,7 @@
 'use client'
 
-import { type AnyNodeId, sceneRegistry, useLiveNodeOverrides, useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { type AnyNodeId, sceneRegistry, useLiveNodeOverrides, useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { createPortal, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import {

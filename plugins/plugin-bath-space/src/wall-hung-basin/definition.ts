@@ -1,5 +1,5 @@
 import { clearBasinServiceLinks } from '../attachments/lifecycle'
-import { type AnyNode, type AnyNodeId, type HandleDescriptor, type NodeDefinition, useScene } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, type HandleDescriptor, type NodeDefinition, useScene } from '@fabrics/core'
 import { countertopBasinDefinition } from '../countertop-basin/definition'
 import { WALL_HUNG_BASIN, WallHungBasinNode } from '../countertop-basin/schema'
 import { buildWallHungBasinGeometry, wallHungBasinGeometryKey } from './geometry'

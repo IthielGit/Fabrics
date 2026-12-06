@@ -1,4 +1,4 @@
-import type { MessageDescriptor } from '@pascal-app/core'
+import type { MessageDescriptor } from '@fabrics/core'
 
 /** Anything that translates a descriptor: a `PascalI18n`, or a stand-in in tests. */
 export type DescriptorTranslator = { _(descriptor: MessageDescriptor): string }

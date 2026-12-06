@@ -1,4 +1,4 @@
-import type { ViewerPresentationConfiguration } from '@pascal-app/viewer'
+import type { ViewerPresentationConfiguration } from '@fabrics/viewer'
 import { z } from 'zod'
 import type { SkySettings } from './atmosphere/settings'
 import { useEnvironmentStore } from './store'

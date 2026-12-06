@@ -5,7 +5,7 @@ import {
   type DoorNode,
   type WallNode,
   type WindowNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { joinWallEnds, splitCrossingWalls } from './wall-joins'
 
 type SceneNodes = Record<string, AnyNode>

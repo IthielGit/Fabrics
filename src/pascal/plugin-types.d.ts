@@ -1,7 +1,7 @@
-// Types minimaux des modules d'extension de Pascal (`@pascal-app/plugin-*`, M19 A5). Ils sont fournis
+// Types minimaux des modules d'extension de Pascal (`@fabrics/plugin-*`, M19 A5). Ils sont fournis
 // en source TypeScript, compilée par Vite ; `paths` (tsconfig.app.json) envoie ici leurs imports pour
 // que `tsc` ne parcoure pas leur code avec les réglages stricts de Fabrics (ADR 0002 § 5).
-import type { Plugin } from '@pascal-app/core'
+import type { Plugin } from '@fabrics/core'
 
 type HostPanel = { id: string; [key: string]: unknown }
 type Presentation = { [key: string]: unknown }

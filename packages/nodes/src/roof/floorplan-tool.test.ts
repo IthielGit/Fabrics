@@ -16,14 +16,14 @@ import {
   useScene,
   WallNode,
   ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type FloorplanToolContext,
   sceneLayout,
   useEditor,
   useFloorplanDraftPreview,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import { createElement } from 'react'
 import RoofFloorplanTool from './floorplan-tool'

@@ -8,7 +8,7 @@ import {
   snapPointAlongAngleRay,
   snapPointToGrid,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   CursorSphere,
   clearCeilingSnapFeedback,
@@ -21,8 +21,8 @@ import {
   useEditor,
   useFloorplanDraftPreview,
   visibleScene,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { BufferGeometry, DoubleSide, type Group, type Line, Shape, Vector3 } from 'three'
 import { mix, positionLocal } from 'three/tsl'

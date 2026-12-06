@@ -6,9 +6,9 @@ import {
   usePascalI18n,
   useScene,
   type WindowNode,
-} from '@pascal-app/core'
-import { SliderControl } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { SliderControl } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 
 const INCH = 0.0254
 

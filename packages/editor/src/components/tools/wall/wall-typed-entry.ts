@@ -1,4 +1,4 @@
-import { formatAngleRadians } from '@pascal-app/core'
+import { formatAngleRadians } from '@fabrics/core'
 import { type ParseMeasurementOptions, parseMeasurement } from '../../../lib/measurement-parser'
 import type { PlacementTypingValues } from '../../../store/use-placement-typing'
 import type { WallPlanPoint } from './wall-drafting'

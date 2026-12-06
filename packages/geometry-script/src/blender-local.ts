@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { GeometryScriptParamValue } from '@pascal-app/core'
+import type { GeometryScriptParamValue } from '@fabrics/core'
 import { type BlenderRun, blenderRun } from './blender'
 
 /** The runner every Blender host executes; it ships beside `dist` and `src`. */

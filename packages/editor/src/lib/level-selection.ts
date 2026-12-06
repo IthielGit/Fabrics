@@ -1,6 +1,6 @@
-import type { AnyNode, AnyNodeId, BuildingNode, LevelNode } from '@pascal-app/core'
-import { findLevelAncestorId, useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import type { AnyNode, AnyNodeId, BuildingNode, LevelNode } from '@fabrics/core'
+import { findLevelAncestorId, useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 
 function getAdjacentLevelIdForDeletion(levelId: AnyNodeId): LevelNode['id'] | null {
   const { nodes } = useScene.getState()

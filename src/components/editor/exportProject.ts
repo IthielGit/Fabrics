@@ -83,7 +83,7 @@ export async function exportIfcFile(project: Project, options: Pick<ExportOption
   if (blockingSurfaceWarnings(doc, null).length > 0) throw new MetresCoverageError()
   if (!project.scene) throw new Error(fr.export.planEmpty)
   const fileName = exportFileName(options.fileName, 'ifc', fr.export.planFallbackName)
-  const { useEditor } = await import('@pascal-app/editor')
+  const { useEditor } = await import('@fabrics/editor')
   const modelExport = useEditor.getState().modelExport
   if (modelExport) {
     const artifact = await modelExport('ifc', { projectName: project.name, download: false })

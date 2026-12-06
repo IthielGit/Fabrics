@@ -1,4 +1,4 @@
-import type { LinearUnit } from '@pascal-app/core'
+import type { LinearUnit } from '@fabrics/core'
 
 const METRES_PER_INCH = 0.0254
 

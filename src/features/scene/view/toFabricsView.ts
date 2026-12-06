@@ -4,7 +4,7 @@
  * Inverse exact de `fabricsToScene` : un plan converti puis relu redonne le même document, au
  * millionième de mm près. La vue n'est jamais enregistrée : la scène reste la seule source.
  */
-import { type AnyNode, type AnyNodeId, DEFAULT_LEVEL_HEIGHT, DEFAULT_WALL_THICKNESS, getLevelElevations } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, DEFAULT_LEVEL_HEIGHT, DEFAULT_WALL_THICKNESS, getLevelElevations } from '@fabrics/core'
 import type {
   CanvasElement,
   FabricsDocument,

@@ -1,5 +1,5 @@
 import { sampleCurve } from '../../../ground-areas/domain/freehand-curve'
-import { getFenceControlHandle, getTwoPointFenceCurveTangents, sampleFenceSpline } from '@pascal-app/core'
+import { getFenceControlHandle, getTwoPointFenceCurveTangents, sampleFenceSpline } from '@fabrics/core'
 import type { EdgingNode } from './schema'
 
 type Point = EdgingNode['points'][number]

@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { reconcileBathingArea, type BathingFlow } from './bathing-area'
 import { bathroomReviewFix, bathroomReviewState } from './review-state'
 const node = (id: string, kind: string, parentId = 'level', extra = {}) => ({ id, type: kind === 'level' ? kind : `bath-space:${kind}`, parentId, metadata: {}, ...extra }) as unknown as AnyNode

@@ -7,7 +7,7 @@ import {
   resolveSupportSlabPatch,
   SpawnNode,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   EDITOR_LAYER,
   getFloorStackPreviewPosition,
@@ -19,8 +19,8 @@ import {
   useAlignmentGuides,
   useEditor,
   usePlacementPreview,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Group } from 'three'
 import {

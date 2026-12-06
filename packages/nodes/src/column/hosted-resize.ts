@@ -4,7 +4,7 @@ import {
   type ColumnNode,
   createSceneApi,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { planHostedEdit } from '../shared/hosted-resize'
 import { columnEditPatch } from './edit-policy'
 

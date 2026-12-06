@@ -1,4 +1,4 @@
-import type { RevealStyle } from '@pascal-app/core'
+import type { RevealStyle } from '@fabrics/core'
 import type { Material, Mesh, Object3D } from 'three'
 import { positionWorld, uniform } from 'three/tsl'
 import type { Node, NodeMaterial } from 'three/webgpu'

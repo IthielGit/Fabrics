@@ -13,7 +13,7 @@ import {
   runAsSingleSceneHistoryStep,
   useScene,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { finishKitchenRun } from '../../agent-operations'
 import { cabinetDefinition, cabinetModuleDefinition } from '../definition'
 import { applyCabinetModuleInsertion } from '../insertion'

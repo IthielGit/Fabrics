@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { WallNode, type GeometryContext } from '@pascal-app/core'
+import { WallNode, type GeometryContext } from '@fabrics/core'
 import { Box3, Mesh, Raycaster, Vector3 } from 'three'
 import { WallHungToiletNode, toiletLayout, toiletPresets } from './schema'
 import { buildWallHungToiletGeometry, toiletGeometryKey } from './geometry'

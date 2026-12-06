@@ -3,7 +3,7 @@ import {
   RETIRED_MCP_TOOLS,
   type RetiredTool,
   retiredToolRefusal,
-} from '@pascal-app/core/agent-tools'
+} from '@fabrics/core/agent-tools'
 import { toolError } from './errors'
 
 type RequestHandler = (request: unknown, extra: unknown) => Promise<unknown>

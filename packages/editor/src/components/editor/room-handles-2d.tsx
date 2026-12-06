@@ -10,9 +10,9 @@ import {
   roomDrawnFloor,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
-import { MEASUREMENT_FLOORPLAN_COLOR, useViewer } from '@pascal-app/viewer'
-import { FloorplanGeometryRenderer } from '@pascal-app/viewer/ui'
+} from '@fabrics/core'
+import { MEASUREMENT_FLOORPLAN_COLOR, useViewer } from '@fabrics/viewer'
+import { FloorplanGeometryRenderer } from '@fabrics/viewer/ui'
 import { Minus, Plus } from 'lucide-react'
 import { type PointerEvent as ReactPointerEvent, useMemo, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'

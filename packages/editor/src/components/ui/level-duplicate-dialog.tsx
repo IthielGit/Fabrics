@@ -1,10 +1,10 @@
 'use client'
 
-import type { LevelNode, MessageDescriptor } from '@pascal-app/core'
+import type { LevelNode, MessageDescriptor } from '@fabrics/core'
 import { useEffect, useState } from 'react'
-import type { LevelDuplicatePreset } from '@pascal-app/core/building'
-import { useLocale, usePascalI18n } from '@pascal-app/core'
-import { localizedLevelName } from '@pascal-app/viewer/ui'
+import type { LevelDuplicatePreset } from '@fabrics/core/building'
+import { useLocale, usePascalI18n } from '@fabrics/core'
+import { localizedLevelName } from '@fabrics/viewer/ui'
 import { cn } from '../../lib/utils'
 import {
   Dialog,

@@ -13,7 +13,7 @@ import { createFinishTexture } from './finishes'
 import { pathwayStoneFootprints } from './stone-footprints'
 import { pavingPolygons } from './paving-polygons'
 import { pavingBorder } from './paving-border'
-import type { GeometryContext } from '@pascal-app/core'
+import type { GeometryContext } from '@fabrics/core'
 import { subtractPoolCutouts } from '../../shared/pool-cutouts'
 
 function bevel(profile: PathwayEdgeProfile, depth: number) {

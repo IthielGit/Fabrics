@@ -10,7 +10,7 @@ import {
   useRegistry,
   useRegistryVersion,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   getRoofMaterialArray,
   isRevealAssembling,
@@ -20,7 +20,7 @@ import {
   subscribeRevealAssembling,
   useNodeEvents,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import type * as THREE from 'three'
 import { useShallow } from 'zustand/react/shallow'

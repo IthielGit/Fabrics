@@ -1,5 +1,5 @@
-import { emitter, sceneRegistry, useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { emitter, sceneRegistry, useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { Box3, Vector3 } from 'three'
 import { pascalNodeIdsOf, pascalLevelIdOf, type PlanBox } from '../features/scene/view/pascalTargets'
 import type { SceneNodeData } from '../features/scene/sceneTypes'

@@ -12,9 +12,9 @@ import {
   useScene,
   WallNode,
   ZoneNode,
-} from '@pascal-app/core'
-import { useEditor, useInteractionScope } from '@pascal-app/editor'
-import { builtinPlugin } from '@pascal-app/nodes'
+} from '@fabrics/core'
+import { useEditor, useInteractionScope } from '@fabrics/editor'
+import { builtinPlugin } from '@fabrics/nodes'
 import { roofSegmentDefinition } from './definition'
 import { roofSegmentMoveTarget, roofSegmentResizeAffordance } from './floorplan-affordances'
 

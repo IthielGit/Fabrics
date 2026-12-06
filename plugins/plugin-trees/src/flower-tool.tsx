@@ -1,8 +1,8 @@
 'use client'
 
-import { type AnyNode, type AnyNodeId, useScene } from '@pascal-app/core'
-import { triggerSFX } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { type AnyNode, type AnyNodeId, useScene } from '@fabrics/core'
+import { triggerSFX } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useMemo } from 'react'
 import { FLOWER_PRESETS, FLOWER_SEED_POOL } from './flower-presets'
 import FlowerPreview from './flower-preview'

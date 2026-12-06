@@ -7,7 +7,7 @@ import {
   isCurvedWall,
   type WallFace,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 /** How far in front of the face a floor opening must reach to break the skirting. */
 const REACH = 0.05

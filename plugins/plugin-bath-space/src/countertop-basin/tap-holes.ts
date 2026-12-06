@@ -1,4 +1,4 @@
-import { Brush, Evaluator, SUBTRACTION, ensureRenderableGeometryAttributes } from '@pascal-app/viewer'
+import { Brush, Evaluator, SUBTRACTION, ensureRenderableGeometryAttributes } from '@fabrics/viewer'
 import { CylinderGeometry, MeshBasicMaterial, type BufferGeometry } from 'three'
 import { basinTapMountingPoints } from './tap-layout'
 import type { BasinNode } from './schema'

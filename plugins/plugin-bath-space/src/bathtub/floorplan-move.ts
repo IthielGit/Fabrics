@@ -1,4 +1,4 @@
-import { isGridSnapActive, isMagneticSnapActive, useEditor } from '@pascal-app/editor'
+import { isGridSnapActive, isMagneticSnapActive, useEditor } from '@fabrics/editor'
 import {
   resolveSupportSlabPatch,
   useLiveNodeOverrides,
@@ -6,7 +6,7 @@ import {
   type AnyNode,
   type AnyNodeId,
   type FloorplanMoveTarget,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { bathDeckFrame, bathDeckParent, bathLevelNode } from '../bath-deck/attachment'
 import { fitBathToDeck } from '../bath-deck/fit'
 import { BathtubNode } from './schema'

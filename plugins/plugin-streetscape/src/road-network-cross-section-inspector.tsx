@@ -1,7 +1,7 @@
 'use client'
 
 import { roadSurfaceDescription } from './road-surface-material'
-import { ActionButton, SliderControl } from '@pascal-app/editor'
+import { ActionButton, SliderControl } from '@fabrics/editor'
 import { RoadPanelSubheading } from './road-panel-controls'
 import {
   editRoadEdgeRoadway,

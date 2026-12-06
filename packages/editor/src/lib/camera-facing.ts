@@ -1,4 +1,4 @@
-import { cameraPoseStore, navigationSyncPoseStore } from '@pascal-app/viewer/ui'
+import { cameraPoseStore, navigationSyncPoseStore } from '@fabrics/viewer/ui'
 import { getActiveBuildingPose } from './world-grid-snap'
 
 const QUARTER_TURN = Math.PI / 2

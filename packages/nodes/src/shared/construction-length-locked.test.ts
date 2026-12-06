@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from 'bun:test'
-import { configureMeasurementDisplay, formatLinearMeasurement } from '@pascal-app/core'
+import { configureMeasurementDisplay, formatLinearMeasurement } from '@fabrics/core'
 import { formatConstructionLength } from './construction-length'
 
 afterEach(() => configureMeasurementDisplay({ metricNotation: 'meters', locked: false }))

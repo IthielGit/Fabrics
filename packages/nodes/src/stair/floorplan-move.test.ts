@@ -12,8 +12,8 @@ import {
   StairSegmentNode,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
-import { commitFreshPlacementSubtree, useEditor, useInteractionScope } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { commitFreshPlacementSubtree, useEditor, useInteractionScope } from '@fabrics/editor'
 import { z } from 'zod'
 import { stairDefinition } from './definition'
 

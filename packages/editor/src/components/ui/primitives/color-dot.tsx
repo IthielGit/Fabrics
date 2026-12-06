@@ -1,10 +1,10 @@
 'use client'
 
-import { ZONE_COLOR_PALETTE } from '@pascal-app/core'
+import { ZONE_COLOR_PALETTE } from '@fabrics/core'
 import { useState } from 'react'
 import { cn } from '../../../lib/utils'
-import { Popover, PopoverContent, PopoverTrigger } from '@pascal-app/viewer/ui'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@pascal-app/viewer/ui'
+import { Popover, PopoverContent, PopoverTrigger } from '@fabrics/viewer/ui'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@fabrics/viewer/ui'
 
 export const PALETTE_COLORS = ZONE_COLOR_PALETTE
 

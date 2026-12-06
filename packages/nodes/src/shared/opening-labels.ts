@@ -1,5 +1,5 @@
-import type { MessageDescriptor, WindowNode } from '@pascal-app/core'
-import type { DoorStyle, WindowStyle } from '@pascal-app/core/building'
+import type { MessageDescriptor, WindowNode } from '@fabrics/core'
+import type { DoorStyle, WindowStyle } from '@fabrics/core/building'
 
 /**
  * The door and window panels' card names. Core's `DOOR_STYLE_LABELS`,

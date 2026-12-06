@@ -1,4 +1,4 @@
-import { type AnyNode, type AnyNodeId, getFloorStackedPosition } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, getFloorStackedPosition } from '@fabrics/core'
 import { PergolaNode } from './schema'
 import { findPergolaSupportSurface, pergolaPointFromSupport, pergolaPointOnSupport, pergolaSupportPose, pergolaSupportSurfaceTop } from './support-surface'
 

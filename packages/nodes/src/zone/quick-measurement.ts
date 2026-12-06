@@ -1,4 +1,4 @@
-import type { QuickMeasurementReport, ZoneNode } from '@pascal-app/core'
+import type { QuickMeasurementReport, ZoneNode } from '@fabrics/core'
 import {
   polygonBoundaryLength,
   polygonReportAnchor,

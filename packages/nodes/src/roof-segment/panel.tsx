@@ -25,7 +25,7 @@ import {
   roofTypeHasRakes,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   ActionButton,
   ActionGroup,
@@ -38,8 +38,8 @@ import {
   triggerSFX,
   useEditor,
   useInteractionScope,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { Check, Copy, Move, Pencil, RotateCcw, Trash2 } from 'lucide-react'
 import { useCallback } from 'react'
 import { BarrelRoofPanel } from '../roof/barrel-panel'

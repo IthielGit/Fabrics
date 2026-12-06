@@ -5,12 +5,12 @@ import type {
   SceneApi,
   WallNode,
   WindowNode as WindowNodeType,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   getDormerWallHorizontalBoundsAtHeight,
   getDormerWallOpeningVerticalBounds,
-} from '@pascal-app/core'
-import type { FloorplanNodeExtension } from '@pascal-app/editor'
+} from '@fabrics/core'
+import type { FloorplanNodeExtension } from '@fabrics/editor'
 import type { NodeEditContribution } from '../definition-contributions'
 import { curtainOpeningResizeMax } from '../shared/curtain-opening-limits'
 import { buildWindowFloorplanSchedule } from '../shared/opening-documentation'

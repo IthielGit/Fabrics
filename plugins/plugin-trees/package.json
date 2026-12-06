@@ -1,8 +1,8 @@
 {
-  "name": "@pascal-app/plugin-trees",
+  "name": "@fabrics/plugin-trees",
   "version": "0.1.0",
   "private": true,
-  "description": "First-party example Pascal editor plugin — a procedural trees node with a presets rail panel. Structurally identical to a third-party plugin (peer-deps on @pascal-app/*).",
+  "description": "First-party example Pascal editor plugin — a procedural trees node with a presets rail panel. Structurally identical to a third-party plugin (peer-deps on @fabrics/*).",
   "license": "MIT",
   "type": "module",
   "main": "./src/index.ts",

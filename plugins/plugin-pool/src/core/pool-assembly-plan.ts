@@ -1,4 +1,4 @@
-import type { SceneAtmosphereSource } from '@pascal-app/viewer'
+import type { SceneAtmosphereSource } from '@fabrics/viewer'
 import type { PoolOverlap } from '../design/pool-overlap'
 import { getPoolDepthRange, getPoolDepthResolver } from '../design/depth-profile'
 import { buildPoolOutlines } from '../design/outlines'

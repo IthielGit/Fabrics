@@ -1,6 +1,6 @@
 'use client'
 import type { ComponentProps } from 'react'
-import { useScene } from '@pascal-app/core'
+import { useScene } from '@fabrics/core'
 import { PanelButton, SliderControl } from '../inspector-controls'
 import { useSectionSizingMode } from '../section/sizing-mode'
 import { vanityDimensionReferences } from './size-options'

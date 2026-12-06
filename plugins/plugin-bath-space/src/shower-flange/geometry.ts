@@ -1,5 +1,5 @@
-import { type GeometryContext, type AnyNodeId } from '@pascal-app/core'
-import { createDefaultMaterial, resolveMaterialRef } from '@pascal-app/viewer'
+import { type GeometryContext, type AnyNodeId } from '@fabrics/core'
+import { createDefaultMaterial, resolveMaterialRef } from '@fabrics/viewer'
 import { Group, Mesh, Shape, Path, ExtrudeGeometry, LatheGeometry, Vector2 } from 'three'
 import { ShowerArmNode, SHOWER_ARM } from '../shower-arm/schema'
 import type { ShowerFlangeNode } from './schema'

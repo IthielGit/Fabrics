@@ -4,7 +4,7 @@ import {
   sceneRegistry,
   type AnyNodeId,
   type SceneApi,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useFrame } from '@react-three/fiber'
 import {
   WALL_FLUSH_PLATE,

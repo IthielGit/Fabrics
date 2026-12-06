@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { DoorNode, useScene, WallNode } from '@pascal-app/core'
+import { DoorNode, useScene, WallNode } from '@fabrics/core'
 import * as THREE from 'three'
 import { OPENING_CASING_MESH_NAME } from '../wall/opening-casing-geometry'
 import { buildDoorPreviewMesh } from './door-system'

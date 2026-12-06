@@ -1,7 +1,7 @@
-import { nodeRegistry, PipeSegmentNode } from '@pascal-app/core'
-import type { AgentOperation } from '@pascal-app/core/agent-operations'
-import { refuse } from '@pascal-app/core/agent-tools'
-import { queryNodes } from '@pascal-app/core/runtime'
+import { nodeRegistry, PipeSegmentNode } from '@fabrics/core'
+import type { AgentOperation } from '@fabrics/core/agent-operations'
+import { refuse } from '@fabrics/core/agent-tools'
+import { queryNodes } from '@fabrics/core/runtime'
 import { createPipeRunEndCap } from '../shared/automatic-run-end-cap'
 import { pipeCollar, planPipeCollarConnection } from './collar-connection'
 

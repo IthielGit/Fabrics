@@ -1,6 +1,6 @@
 "use client";
 
-import { useEditor } from "@pascal-app/editor";
+import { useEditor } from "@fabrics/editor";
 import { useCatalogPlacement } from "../catalog-placement";
 import {
 	CatalogChoiceGroup,

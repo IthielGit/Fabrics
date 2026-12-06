@@ -6,7 +6,7 @@ import {
   isCurvedWall,
   nearestWallSegment,
   WALL_SNAP_DISTANCE_M,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { ShowerArmNode } from './schema'
 export type WallMountNode = Pick<ShowerArmNode, 'position' | 'rotation' | 'side' | 'mountingHeight' | 'tubeSize' | 'flangeEnabled' | 'flangeSize'> & {wallId: string | null}
 

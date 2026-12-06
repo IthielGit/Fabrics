@@ -7,7 +7,7 @@ import {
   sceneRegistry,
   useInteractive,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useLoader } from '@react-three/fiber'
 import { act } from '@react-three/test-renderer'
 import {

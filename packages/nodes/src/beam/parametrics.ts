@@ -1,4 +1,4 @@
-import type { BeamNode, ParametricDescriptor } from '@pascal-app/core'
+import type { BeamNode, ParametricDescriptor } from '@fabrics/core'
 
 export const beamParametrics: ParametricDescriptor<BeamNode> = {
   groups: [],

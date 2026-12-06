@@ -21,7 +21,7 @@ import {
   siteFrame,
   type TerrainField,
   terrainContours,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type SitePlanServicePoint,
   type SitePlanServiceRole,

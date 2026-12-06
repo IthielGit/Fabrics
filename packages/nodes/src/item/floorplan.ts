@@ -19,7 +19,7 @@ import {
   roofFacePointToSegment,
   scriptImages,
   useLiveTransforms,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { restingNodePlanFrame } from '../shared/resting-surface-plan'
 import { buildPlanItemSymbol, classifyPlanItem, PLAN_SYMBOL_METADATA_KEY } from './plan-symbols'
 

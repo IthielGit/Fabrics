@@ -6,7 +6,7 @@ import {
   type GeometryContext,
   getMaterialPresetByRef,
   type MaterialSchema,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   applyMaterialPresetToMaterials,
   applyWorldScaleBoxUVs,
@@ -18,7 +18,7 @@ import {
   type RenderShading,
   resolveMaterialRef,
   resolveSlotDefaultMaterial,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import {
   BoxGeometry,
   CylinderGeometry,

@@ -1,5 +1,5 @@
 import { planDripHeader } from './drip-header'
-import { type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId } from '@fabrics/core'
 import { ensureDripControl } from './drip-control'
 import { deviceMethod, portMethod } from './method'
 import { IrrigationRunNode, irrigationRunIssues } from './run'

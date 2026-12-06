@@ -11,7 +11,7 @@ import {
   type WallFaceScript,
   type WallNode,
   wallFaceScriptPlacement,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   getWallFinishRefs,
   NodeRenderer,
@@ -19,7 +19,7 @@ import {
   useLibraryMaterialsVersion,
   useNodeEvents,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { type ComponentProps, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import type { Mesh } from 'three'
 import { useShallow } from 'zustand/react/shallow'
@@ -89,7 +89,7 @@ function WallTreatmentSubscription(
  * items) inside the wall's local frame.
  *
  * Behaviorally identical to the legacy `WallRenderer` in
- * `@pascal-app/viewer/components/renderers/wall/wall-renderer.tsx`.
+ * `@fabrics/viewer/components/renderers/wall/wall-renderer.tsx`.
  * Phase 6 deletes the legacy file; until then both coexist and the Phase 0
  * shims pick which one renders based on `nodeRegistry.has('wall')`.
  *

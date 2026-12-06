@@ -4,7 +4,7 @@ import {
   terrainFieldOf,
   SiteNode,
   type SiteNode as SiteNodeType,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { describe, expect, test } from 'bun:test'
 import { RiverNode, type RiverNode as RiverNodeType } from '../river/schema'
 import { riverSurfaceInset, sampleRiverPath } from '../river/terrain'

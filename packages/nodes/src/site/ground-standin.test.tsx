@@ -12,7 +12,7 @@ import {
   SiteNode,
   SlabNode,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   groundHoleOpenNode,
   SCENE_LAYER,
@@ -22,7 +22,7 @@ import {
   siteSurfaces,
   temporarilyVeilGround,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import { type Mesh, type Object3D, Vector3 } from 'three'
 import type { ClippingGroup } from 'three/webgpu'

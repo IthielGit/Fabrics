@@ -1,4 +1,4 @@
-import type { HandleDescriptor, SolarPanelNode as SolarPanelNodeType } from '@pascal-app/core'
+import type { HandleDescriptor, SolarPanelNode as SolarPanelNodeType } from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import { solarPanelParametrics } from './parametrics'
 import type { SolarPanelNode } from './schema'

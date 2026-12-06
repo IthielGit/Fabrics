@@ -4,7 +4,7 @@ import {
   useScene,
   type WallNode,
   type WallPlanPoint,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 /**
  * Fabrics (2026-12-04): a Walls run closed back on its first corner is the

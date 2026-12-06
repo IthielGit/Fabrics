@@ -11,9 +11,9 @@ import {
   sceneRegistry,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
-import { useDraftNode, useEditor, usePlacementCoordinator } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useDraftNode, useEditor, usePlacementCoordinator } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import { type Mesh, Vector3 } from 'three'
 import { getInitialState } from '../item/move-tool'

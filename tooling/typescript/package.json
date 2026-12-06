@@ -1,5 +1,5 @@
 {
-  "name": "@pascal/typescript-config",
+  "name": "@fabrics/typescript-config",
   "version": "0.0.0",
   "private": true,
   "exports": {

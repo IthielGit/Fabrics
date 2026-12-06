@@ -117,7 +117,7 @@ export async function readRuntimeSource(sourceFile?: string): Promise<RuntimeSou
   ) {
     throw new CliError(
       'invalid_runtime_source',
-      `This CLI cannot resolve the Pascal web runtime it was published with (${file}). Reinstall @pascal-app/cli, or pass "--runtime <directory-or-archive>".`,
+      `This CLI cannot resolve the Pascal web runtime it was published with (${file}). Reinstall @fabrics/cli, or pass "--runtime <directory-or-archive>".`,
     )
   }
   return { version: source.version, url: source.url, sha256: source.sha256, size: source.size }

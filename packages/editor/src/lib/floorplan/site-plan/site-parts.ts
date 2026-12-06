@@ -24,7 +24,7 @@ import {
   turnPlanPoint,
   unionPolygons,
   yawOf,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { type Pt, pointInPolygon, polygonArea, polygonBounds } from './geometry'
 
 /**

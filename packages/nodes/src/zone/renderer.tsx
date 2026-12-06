@@ -9,14 +9,14 @@ import {
   useScene,
   type ZoneFloorScript,
   type ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   createZoneShape,
   createZoneWallGeometry,
   useNodeEvents,
   useViewer,
   ZONE_LAYER,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { Html } from '@react-three/drei'
 import { useEffect, useMemo, useRef } from 'react'
 import { Color, DoubleSide, type Group } from 'three'

@@ -1,6 +1,6 @@
 'use client'
 
-import type { PointAskSubmit, PointCamera } from '@pascal-app/core'
+import type { PointAskSubmit, PointCamera } from '@fabrics/core'
 import { create } from 'zustand'
 import type { CompareRefusal } from '../lib/point-ask/compare'
 import { createPin, type PinEvent, type PinModel, reducePin } from '../lib/point-ask/pin-machine'

@@ -1,4 +1,4 @@
-import { BaseNode, nodeType, objectId } from '@pascal-app/core'
+import { BaseNode, nodeType, objectId } from '@fabrics/core'
 import { z } from 'zod'
 export const TOILET_PAPER_HOLDER = 'bath-space:toilet-paper-holder'
 const length = (min: number, max: number, value: number) => z.number().finite().min(min).max(max).default(value)

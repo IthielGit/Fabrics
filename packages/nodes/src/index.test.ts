@@ -10,10 +10,10 @@ import {
   useScene,
   WallNode,
   ZoneNode,
-} from '@pascal-app/core'
-import { builtinPlugin } from '@pascal-app/nodes'
-import { renderPlugin } from '@pascal-app/nodes/render'
-import { FloorplanPreview } from '@pascal-app/viewer/ui'
+} from '@fabrics/core'
+import { builtinPlugin } from '@fabrics/nodes'
+import { renderPlugin } from '@fabrics/nodes/render'
+import { FloorplanPreview } from '@fabrics/viewer/ui'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 
@@ -217,7 +217,7 @@ test.each([
 ] as const)(
   '%s registry declares a viewer-family decision for every built-in kind',
   async (_entry, plugin) => {
-    const { familyForNode } = await import('@pascal-app/viewer')
+    const { familyForNode } = await import('@fabrics/viewer')
     const restore = nodeRegistry._snapshot()
     const taxonomy: Record<string, string[]> = {
       site: ['site', 'fence', 'fence-gate', 'fence-opening'],

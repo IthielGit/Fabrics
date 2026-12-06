@@ -6,7 +6,7 @@ import {
   WallFaceScript,
   type WallNode,
   ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { BoxGeometry, Mesh, MeshBasicMaterial, Object3D, Ray, Vector3 } from 'three'
 import {
   parseWallPaintRole,

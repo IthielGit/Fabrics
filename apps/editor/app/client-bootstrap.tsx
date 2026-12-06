@@ -1,6 +1,6 @@
 'use client'
 
-// Loads `@pascal-app/nodes`' built-in plugin into the node registry on the
+// Loads `@fabrics/nodes`' built-in plugin into the node registry on the
 // client. Mounted from `layout.tsx` so every page in the standalone
 // editor gets the registry populated before its first `<Viewer>` /
 // `<Editor>` mounts — without this the registry is empty on the client
@@ -9,8 +9,8 @@
 // `loaded` guard inside `../lib/bootstrap` keeps the side effect
 // idempotent under HMR.
 import '../lib/bootstrap'
-import { createI18n, defaultI18n, PascalI18nProvider } from '@pascal-app/core'
-import { registerBundledLocales } from '@pascal-app/editor/locales'
+import { createI18n, defaultI18n, PascalI18nProvider } from '@fabrics/core'
+import { registerBundledLocales } from '@fabrics/editor/locales'
 import { type ReactNode, useEffect, useMemo } from 'react'
 import { registerDevLocales } from '@/lib/dev-locales'
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { SliderControl } from '@pascal-app/editor'
+import { SliderControl } from '@fabrics/editor'
 import type { PathwayNode } from '../domain/schema'
 
 export function PathwayWidthControl({ node, onUpdate }: {

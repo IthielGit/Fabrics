@@ -14,13 +14,13 @@ import {
   type RevealConfig,
   runAsSceneCommitAuthor,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type ConstructionRevealDriver,
   getRevealPlanState,
   startConstructionReveal,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import useEditor from '../../../store/use-editor'

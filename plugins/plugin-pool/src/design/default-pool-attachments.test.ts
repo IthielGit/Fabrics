@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { useScene, type AnyNode } from '@pascal-app/core'
+import { useScene, type AnyNode } from '@fabrics/core'
 import { PoolNode } from '../core/schema'
 import { getPoolDrainPlacement } from '../drain/design/pool-placement'
 import { poolParametrics } from '../editor/parametrics'

@@ -1,6 +1,6 @@
 'use client'
 
-import { computeSceneBoundsXZ, emitter, useScene } from '@pascal-app/core'
+import { computeSceneBoundsXZ, emitter, useScene } from '@fabrics/core'
 import { useEffect, useRef } from 'react'
 
 /**

@@ -1,4 +1,4 @@
-import type { PointAskSubmit } from '@pascal-app/core'
+import type { PointAskSubmit } from '@fabrics/core'
 import type { PinRecord } from '../../store/use-point-ask'
 import { createPin } from './pin-machine'
 

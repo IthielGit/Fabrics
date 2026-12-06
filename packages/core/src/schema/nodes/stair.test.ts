@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { StairNode } from '@pascal-app/core'
+import { StairNode } from '@fabrics/core'
 
 describe('StairNode surface connection', () => {
   test('defaults magnetic surface snapping on and preserves its surface link', () => {

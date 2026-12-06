@@ -2,7 +2,7 @@ import {
   getEffectiveNode,
   type AnyNode,
   type AnyNodeId,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   WallHungToiletNode,
   toiletLayout as wallToiletLayout,

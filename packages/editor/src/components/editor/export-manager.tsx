@@ -1,7 +1,7 @@
 'use client'
 
-import { emitter, getProjectFileSink, type ProjectFileSink } from '@pascal-app/core'
-import { disposeObject3DResources, snapLevelsToTruePositions, useViewer } from '@pascal-app/viewer'
+import { emitter, getProjectFileSink, type ProjectFileSink } from '@fabrics/core'
+import { disposeObject3DResources, snapLevelsToTruePositions, useViewer } from '@fabrics/viewer'
 import { useThree } from '@react-three/fiber'
 import { useEffect } from 'react'
 import * as THREE from 'three'

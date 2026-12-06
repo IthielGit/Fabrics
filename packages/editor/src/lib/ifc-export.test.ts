@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { type AnyNode, DoorNode, LevelNode, sceneRegistry, WallNode } from '@pascal-app/core'
+import { type AnyNode, DoorNode, LevelNode, sceneRegistry, WallNode } from '@fabrics/core'
 import * as THREE from 'three'
 import { collectIfcMeshes, exportPreparedSceneToIfc, ifcFileName } from './ifc-export'
 

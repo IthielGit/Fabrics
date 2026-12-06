@@ -10,7 +10,7 @@ import type {
   GeometryContext,
   NodeDefinition,
   SceneApi,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { ComponentType } from 'react'
 import type { WallSelectionDimension } from '../room-push-dimensions'
 

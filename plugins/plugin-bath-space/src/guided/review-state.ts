@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { tapOccupancySlot } from '../countertop-basin/tap-attachment'
 import { isBasinKind } from '../countertop-basin/schema'
 import { accessoryChoices, areaAnchors, areas, bathroomIssues, levelFixtures, matchedAccessories, type ReviewIssue } from './bathroom-review'

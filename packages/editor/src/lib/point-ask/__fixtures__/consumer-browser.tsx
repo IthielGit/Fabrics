@@ -1,4 +1,4 @@
-import { useScene } from '@pascal-app/core'
+import { useScene } from '@fabrics/core'
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { PerspectiveCamera, Raycaster } from 'three'

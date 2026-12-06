@@ -1,9 +1,9 @@
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import type { CompiledGeometryScript } from '@pascal-app/core'
-import { sdfChecksOn } from '@pascal-app/core/usage-field'
-import { compileBlenderBuild } from '@pascal-app/geometry-script/blender'
-import { runBlenderLocally } from '@pascal-app/geometry-script/blender-local'
+import type { CompiledGeometryScript } from '@fabrics/core'
+import { sdfChecksOn } from '@fabrics/core/usage-field'
+import { compileBlenderBuild } from '@fabrics/geometry-script/blender'
+import { runBlenderLocally } from '@fabrics/geometry-script/blender-local'
 import { DiskArtifactStore } from '../storage/disk-artifact-store'
 import type { GeometryScriptHost } from './add-object'
 

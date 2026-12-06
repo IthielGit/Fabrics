@@ -10,7 +10,7 @@ import {
   type GridEvent,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   consumePlacementDragRelease,
   copyCollectionIds,
@@ -24,9 +24,9 @@ import {
   triggerSFX,
   useAlignmentGuides,
   useEditor,
-} from '@pascal-app/editor'
-import { collectScenePorts } from '@pascal-app/editor/distribution'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { collectScenePorts } from '@fabrics/editor/distribution'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useRef, useState } from 'react'
 import { Matrix4, Vector3 } from 'three'
 import {

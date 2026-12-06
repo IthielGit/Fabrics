@@ -1,6 +1,6 @@
 import { surfaceLevelOutline } from '../shared/outline'
 import { hardscapeSchedule } from '../../editor/schedules'
-import type { NodeDefinition } from '@pascal-app/core'
+import type { NodeDefinition } from '@fabrics/core'
 import { ConcreteSlabNode, CONCRETESLAB_KIND } from './domain/schema'
 import { buildConcreteSlabGeometry, buildConcreteSlabFloorplan } from './rendering/geometry'
 import { drawingModeHint } from '../shared/drawing-mode'

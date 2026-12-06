@@ -1,4 +1,4 @@
-import { usePascalI18n } from '@pascal-app/core'
+import { usePascalI18n } from '@fabrics/core'
 import { Checkbox } from './../../../primitives/checkbox'
 
 /** Membership toggle shown on zone rows while a unit is focused. */

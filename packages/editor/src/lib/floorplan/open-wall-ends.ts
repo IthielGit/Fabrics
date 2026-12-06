@@ -7,7 +7,7 @@ import {
   runAsSingleSceneHistoryStep,
   useScene,
   type WallJoinResult,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 const JOIN_REFUSALS: Record<Extract<WallJoinResult, { ok: false }>['reason'], string> = {
   'covered-existing-wall': 'An existing wall already covers this span',

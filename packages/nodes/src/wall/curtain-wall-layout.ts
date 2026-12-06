@@ -5,7 +5,7 @@ import {
   type DoorNode,
   getDoorOpeningSize,
   openingHostFacing,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 export type CurtainWallPiece = {
   left: number

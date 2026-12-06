@@ -1,6 +1,6 @@
 'use client'
 
-import { type PascalI18n, usePascalI18n } from '@pascal-app/core'
+import { type PascalI18n, usePascalI18n } from '@fabrics/core'
 import {
   Cloud,
   CloudSun,

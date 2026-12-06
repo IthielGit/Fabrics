@@ -1,4 +1,4 @@
-import { type AnyNode, type AnyNodeId, SiteNode, useScene } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, SiteNode, useScene } from '@fabrics/core'
 import { pondSiteFrame } from './site-terrain'
 import { resolvePondTerrainPatch } from './site-terrain'
 

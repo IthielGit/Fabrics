@@ -1,4 +1,4 @@
-import { validateBuildJson } from '@pascal-app/core'
+import { validateBuildJson } from '@fabrics/core'
 import { describe, expect, it } from 'vitest'
 import { createExamplePlanProject, createLargeHouseProject } from '../../documents/createProject'
 import type { CanvasElement, FabricsDocument } from '../../../types/document'

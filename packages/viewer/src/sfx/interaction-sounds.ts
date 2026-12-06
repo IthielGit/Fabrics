@@ -1,4 +1,4 @@
-import { emitter, type InteractionSound } from '@pascal-app/core'
+import { emitter, type InteractionSound } from '@fabrics/core'
 import { playSound, preloadSounds } from './player'
 import type { SoundName } from './sounds'
 

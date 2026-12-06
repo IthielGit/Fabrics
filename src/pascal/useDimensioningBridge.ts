@@ -1,4 +1,4 @@
-import { useFloorplanAnnotationVisibility, useFloorplanMode } from '@pascal-app/editor'
+import { useFloorplanAnnotationVisibility, useFloorplanMode } from '@fabrics/editor'
 import { useEffect } from 'react'
 import {
   DEFAULT_PLAN_DIMENSIONING,

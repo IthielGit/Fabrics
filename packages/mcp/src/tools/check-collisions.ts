@@ -3,8 +3,8 @@ import {
   findItemItemCollisions,
   inspectItemPlanFootprint,
   resolveNodeLevelId,
-} from '@pascal-app/core/agent-operations'
-import { ItemNode } from '@pascal-app/core/schema'
+} from '@fabrics/core/agent-operations'
+import { ItemNode } from '@fabrics/core/schema'
 import { z } from 'zod'
 import type { SceneOperations } from '../operations'
 import { READ_ONLY_TOOL_ANNOTATIONS } from './annotations'

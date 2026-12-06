@@ -1,6 +1,6 @@
 import { poolComponentFloorplan } from '../../rendering/component-floorplan'
 import { poolPlanDependencies, poolPlanMovableFrame } from '../../rendering/plan-frame'
-import type { NodeDefinition } from '@pascal-app/core'
+import type { NodeDefinition } from '@fabrics/core'
 import { connectionPorts } from '../../core/connection-ports'
 import { DEFAULT_POOL_HEATER, PoolHeaterNode } from './schema'
 import { poolHeaterParametrics } from '../editor/parametrics'

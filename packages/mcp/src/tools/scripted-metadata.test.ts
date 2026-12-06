@@ -5,13 +5,13 @@ import {
   GeometryArtifactManifest,
   LevelNode,
   WallNode,
-} from '@pascal-app/core/schema'
+} from '@fabrics/core/schema'
 import {
   createPascalMcpServer,
   createSceneOperations,
   type GeometryScriptHost,
   SceneBridge,
-} from '@pascal-app/mcp'
+} from '@fabrics/mcp'
 import { InMemorySceneStore } from './scene-lifecycle/test-utils'
 
 for (const kind of ['object', 'door', 'window', 'column'] as const) {

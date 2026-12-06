@@ -10,7 +10,7 @@ import {
   SlabNode,
   WallNode,
   ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { type Group, type Material, Mesh } from 'three'
 import { buildSlabGeometry } from '../geometry'
 

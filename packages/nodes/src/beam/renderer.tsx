@@ -7,13 +7,13 @@ import {
   useLiveNodeOverrides,
   useRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   createSurfaceRoleMaterial,
   resolveSlotDefaultMaterial,
   useNodeEvents,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { useEffect, useMemo, useRef } from 'react'
 import type { Group, Material } from 'three'
 import { beamBox, buildBeamGeometry } from './geometry'

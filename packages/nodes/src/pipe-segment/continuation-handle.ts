@@ -1,5 +1,5 @@
-import type { AnyNode } from '@pascal-app/core'
-import type { ScenePort } from '@pascal-app/editor/distribution'
+import type { AnyNode } from '@fabrics/core'
+import type { ScenePort } from '@fabrics/editor/distribution'
 import {
   type RunContinuationHandlePlan,
   resolvePipeContinuationHandle,

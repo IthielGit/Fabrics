@@ -1,5 +1,5 @@
 import { hardscapeSchedule } from '../editor/schedules'
-import type { NodeDefinition } from '@pascal-app/core'
+import type { NodeDefinition } from '@fabrics/core'
 import { PATHWAY_KIND, PathwayNode } from './domain/schema'
 import { PathwayFinishControl } from './editor/finish-control'
 import { PathwayWidthControl } from './editor/width-control'

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test'
-import { useFirstPersonHud, useViewer } from '@pascal-app/viewer'
-import { WalkthroughHud, WalkthroughTouchControls } from '@pascal-app/viewer/ui'
+import { useFirstPersonHud, useViewer } from '@fabrics/viewer'
+import { WalkthroughHud, WalkthroughTouchControls } from '@fabrics/viewer/ui'
 import { renderToStaticMarkup } from 'react-dom/server'
 
 const initialState = { ...useViewer.getInitialState() }

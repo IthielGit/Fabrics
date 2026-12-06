@@ -59,7 +59,7 @@ export function SharePanel({ count, name }: { count: number; name: string }) {
 test('the codemod wraps visible copy in runtime descriptors owned by the component', () => {
   const { output, planned } = convert('apps/editor/components/share-panel.tsx', panel)
 
-  expect(output).toContain("import { usePascalI18n } from '@pascal-app/core'")
+  expect(output).toContain("import { usePascalI18n } from '@fabrics/core'")
   expect(output).toContain('const i18n = usePascalI18n()')
   expect(output).toContain(
     `aria-label={i18n._({ id: 'app.sharePanel.shareProject', message: 'Share project' })}`,
@@ -82,8 +82,8 @@ test('the codemod wraps visible copy in runtime descriptors owned by the compone
 test('a hook already imported from a second core import is not imported again', () => {
   const source = `'use client'
 
-import { useScene } from '@pascal-app/core'
-import { formatNumber, usePascalI18n } from '@pascal-app/core'
+import { useScene } from '@fabrics/core'
+import { formatNumber, usePascalI18n } from '@fabrics/core'
 
 export function Count() {
   return <p>Levels</p>
@@ -91,7 +91,7 @@ export function Count() {
 `
   const { output } = convert('packages/editor/src/components/count.tsx', source)
   expect(output.match(/usePascalI18n\b/g)).toHaveLength(2)
-  expect(output).toContain("import { useScene } from '@pascal-app/core'")
+  expect(output).toContain("import { useScene } from '@fabrics/core'")
 })
 
 test('the codemod leaves module-level copy for a person and never edits it', () => {
@@ -816,7 +816,7 @@ function releaseBeforeLocale(locale: string): string {
     rmSync(join(root, LOCALES_DIR, locale), { recursive: true })
     git('add', '.')
     git('commit', '-q', '-m', 'release')
-    git('tag', '@pascal-app/editor@9.9.9')
+    git('tag', '@fabrics/editor@9.9.9')
     addCatalogs(root)
     git('add', '.')
     git('commit', '-q', '-m', `bundle ${locale}`)
@@ -828,12 +828,12 @@ test('the release job compares with the latest editor release tag and fails on a
     addCatalogs(root)
     git('add', '.')
     git('commit', '-q', '-m', 'release')
-    git('tag', '@pascal-app/editor@9.9.9')
+    git('tag', '@fabrics/editor@9.9.9')
     git('tag', 'v0.0.1')
     markDraft(join(root, LOCALES_DIR), 'editor.buildPanel.advanced')
   })
   const { exitCode, output } = repoReleaseCheck(root)
-  expect(output).toContain('Comparing with @pascal-app/editor@9.9.9')
+  expect(output).toContain('Comparing with @fabrics/editor@9.9.9')
   expect(exitCode).toBe(1)
   expect(output).toContain(
     'fr: "editor.buildPanel.advanced" is reviewed on the base branch with the same English and must stay reviewed',
@@ -845,7 +845,7 @@ test('a release tag without catalogs falls back to the commit that introduced th
     writeFileSync(join(root, 'README.md'), 'before i18n\n')
     git('add', '.')
     git('commit', '-q', '-m', 'old release')
-    git('tag', '@pascal-app/editor@1.0.0')
+    git('tag', '@fabrics/editor@1.0.0')
     addCatalogs(root)
     git('add', '.')
     git('commit', '-q', '-m', 'catalogs')
@@ -856,7 +856,7 @@ test('a release tag without catalogs falls back to the commit that introduced th
   })
   const { exitCode, output } = repoReleaseCheck(root)
   expect(output).toContain(
-    'the commit that introduced the catalogs (@pascal-app/editor@1.0.0 has no catalogs)',
+    'the commit that introduced the catalogs (@fabrics/editor@1.0.0 has no catalogs)',
   )
   expect(exitCode).toBe(1)
   expect(output).toContain('fr: "editor.buildPanel.advanced" is reviewed on the base branch')
@@ -875,9 +875,9 @@ test('with no base that has catalogs the release job fails loudly', () => {
 
 test('a locale bundled since the latest release tag is new there and does not block the release', () => {
   const { exitCode, output } = repoReleaseCheck(releaseBeforeLocale('ja'))
-  expect(output).toContain('Comparing with @pascal-app/editor@9.9.9')
+  expect(output).toContain('Comparing with @fabrics/editor@9.9.9')
   expect(output).toContain(
-    'New locales since @pascal-app/editor@9.9.9, with no reviewed entries to keep: ja',
+    'New locales since @fabrics/editor@9.9.9, with no reviewed entries to keep: ja',
   )
   expect(exitCode).toBe(0)
 })
@@ -887,7 +887,7 @@ test('with a new locale, the release still compares the other locales and scans 
   markDraft(join(root, LOCALES_DIR), 'editor.buildPanel.advanced')
   shipDraft(join(root, LOCALES_DIR), 'ja')
   const { exitCode, output } = repoReleaseCheck(root)
-  expect(output).toContain('Comparing with @pascal-app/editor@9.9.9')
+  expect(output).toContain('Comparing with @fabrics/editor@9.9.9')
   expect(exitCode).toBe(1)
   expect(output).toContain(
     'fr: "editor.buildPanel.advanced" is reviewed on the base branch with the same English and must stay reviewed',
@@ -897,7 +897,7 @@ test('with a new locale, the release still compares the other locales and scans 
 
 test('an explicit base may predate a locale but not the catalogs', () => {
   const root = releaseBeforeLocale('ja')
-  expect(repoReleaseCheck(root, '--base', '@pascal-app/editor@9.9.9').exitCode).toBe(0)
+  expect(repoReleaseCheck(root, '--base', '@fabrics/editor@9.9.9').exitCode).toBe(0)
   const { exitCode, output } = repoReleaseCheck(root, '--base', 'pre-i18n')
   expect(exitCode).toBe(1)
   expect(output).toContain('--base pre-i18n has no bundled PO catalogs to compare with')

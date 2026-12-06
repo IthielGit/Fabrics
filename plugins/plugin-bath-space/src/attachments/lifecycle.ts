@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId } from '@fabrics/core'
 import { TAP, TapNode } from '../taps/schema'
 import { attachedTapPose } from '../taps/attachment'
 

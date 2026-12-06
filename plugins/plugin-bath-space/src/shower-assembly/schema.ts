@@ -1,6 +1,6 @@
 import { ShowerHeadNode } from '../shower-head/schema'
 import { HandShowerNode } from '../hand-shower/schema'
-import { BaseNode, nodeType, objectId } from '@pascal-app/core'
+import { BaseNode, nodeType, objectId } from '@fabrics/core'
 import { z } from 'zod'
 export const SHOWER_ASSEMBLY = 'bath-space:shower-assembly'
 export const ShowerAssemblyNode = BaseNode.extend({

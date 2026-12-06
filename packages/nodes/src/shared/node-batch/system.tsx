@@ -8,7 +8,7 @@ import {
   useLiveNodeOverrides,
   useLiveTransforms,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   familyForNode,
   getPendingWallRebuildCount,
@@ -18,7 +18,7 @@ import {
   registerMaterialCacheCleanup,
   useViewer,
   xrayActive,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import type { Object3D } from 'three'

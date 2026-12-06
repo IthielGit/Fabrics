@@ -4,9 +4,9 @@ import {
   createSceneApi,
   nodeRegistry,
   resolveLevelId,
-} from '@pascal-app/core'
-import type { AgentOperation, SceneChanges } from '@pascal-app/core/agent-operations'
-import { refuse } from '@pascal-app/core/agent-tools'
+} from '@fabrics/core'
+import type { AgentOperation, SceneChanges } from '@fabrics/core/agent-operations'
+import { refuse } from '@fabrics/core/agent-tools'
 import { cabinetHostedChildUpdates } from './hosted-resize'
 import { cabinetPlacementNotice } from './placement-notice'
 import { alignCabinetRun, fitCabinetWallFillers } from './run-finishing'

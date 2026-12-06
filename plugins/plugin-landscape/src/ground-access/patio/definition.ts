@@ -1,5 +1,5 @@
 import { hardscapeSchedule } from '../../editor/schedules'
-import type { HandleDescriptor, NodeDefinition } from '@pascal-app/core'
+import type { HandleDescriptor, NodeDefinition } from '@fabrics/core'
 import { PatioNode, PATIO_KIND } from './domain/schema'
 import { buildPatioGeometry, buildPatioFloorplan } from './rendering/geometry'
 import { patioParametrics } from './editor/parametrics'

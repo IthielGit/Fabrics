@@ -11,7 +11,7 @@ import {
   SiteNode,
   SlabNode,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { describe, expect, test } from 'bun:test'
 import {
   changedGrassObstacleSiteIds,

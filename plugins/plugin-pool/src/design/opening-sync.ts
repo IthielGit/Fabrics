@@ -5,7 +5,7 @@ import {
   SlabNode as SlabNodeSchema,
   type SlabNode,
   polygonContainsPolygon,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { PoolNode, resolvePoolPolygon } from '../core/schema'
 import { PoolSharedJointNode } from '../shared-joint/core/schema'
 import { PoolSpilloverNode } from '../spillover/core/schema'

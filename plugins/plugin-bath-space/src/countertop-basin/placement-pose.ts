@@ -1,5 +1,5 @@
 import { floorPlacementPose } from '../floor-support/placement'
-import { getEffectiveNode, type AnyNode } from '@pascal-app/core'
+import { getEffectiveNode, type AnyNode } from '@fabrics/core'
 import type { Object3D } from 'three'
 import { VanityNode } from '../freestanding-vanity/schema'
 import {

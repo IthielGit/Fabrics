@@ -13,8 +13,8 @@ import {
   toggleMechanism,
   toggleMechanismPart,
   useInteractive,
-} from '@pascal-app/core'
-import { operableParts, type ProceduralItemNode } from '@pascal-app/core/procedural-items'
+} from '@fabrics/core'
+import { operableParts, type ProceduralItemNode } from '@fabrics/core/procedural-items'
 import type {
   CalloutAction,
   CalloutIcon,

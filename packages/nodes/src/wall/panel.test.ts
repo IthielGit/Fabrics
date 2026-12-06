@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { createI18n, FRAMING_SPACINGS } from '@pascal-app/core'
+import { createI18n, FRAMING_SPACINGS } from '@fabrics/core'
 import { formatSpacing } from '../shared/build-up-controls'
 import { studSpacingChoices } from './panel'
 

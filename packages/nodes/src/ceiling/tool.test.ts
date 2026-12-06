@@ -8,9 +8,9 @@ import {
   type GridEvent,
   LevelNode,
   useScene,
-} from '@pascal-app/core'
-import { sceneLayout, useEditor } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { sceneLayout, useEditor } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import { createElement } from 'react'
 import { CeilingTool } from './tool'

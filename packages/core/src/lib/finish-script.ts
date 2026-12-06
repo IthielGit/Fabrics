@@ -83,7 +83,7 @@ export function staleFinishScripts(nodes: SceneNodes): StaleFinishScript[] {
 
 /**
  * How a host runs a finish script: reads its module back by hash, and compiles and stores it for
- * its floor or face (`@pascal-app/geometry-script`'s `compileGeometryScript` with `inputs`, then the
+ * its floor or face (`@fabrics/geometry-script`'s `compileGeometryScript` with `inputs`, then the
  * artifact store), answering the compile with the stored hashes.
  */
 export type FinishScriptHost = {

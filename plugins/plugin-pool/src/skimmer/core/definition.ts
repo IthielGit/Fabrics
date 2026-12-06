@@ -1,7 +1,7 @@
 import { poolFittingFloorplanMove } from '../../editor/floorplan-fitting-move'
 import { poolComponentFloorplan } from '../../rendering/component-floorplan'
 import { poolPlanDependencies, poolPlanMovableFrame } from '../../rendering/plan-frame'
-import { useScene, type NodeDefinition } from '@pascal-app/core'
+import { useScene, type NodeDefinition } from '@fabrics/core'
 import { PoolNode } from '../../core/schema'
 import { resolveMountedSkimmer } from '../design/placement'
 import { connectionPorts } from '../../core/connection-ports'

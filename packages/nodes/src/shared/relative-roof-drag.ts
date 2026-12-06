@@ -4,9 +4,9 @@ import {
   type RoofNode,
   type RoofSegmentNode,
   sceneRegistry,
-} from '@pascal-app/core'
-import { isGridSnapActive, useEditor } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { isGridSnapActive, useEditor } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import * as THREE from 'three'
 import { type RoofSegmentHit, resolveRoofSegmentHit } from './roof-segment-hit'
 import { getSurfaceY } from './roof-surface'

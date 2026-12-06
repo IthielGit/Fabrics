@@ -8,8 +8,8 @@ import {
   sceneRegistry,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
-import { PanelSection, SliderControl } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { PanelSection, SliderControl } from '@fabrics/editor'
 import { useMemo } from 'react'
 import { Vector3 } from 'three'
 

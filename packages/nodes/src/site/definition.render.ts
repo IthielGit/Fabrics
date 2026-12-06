@@ -1,4 +1,4 @@
-import { SiteNode as SiteNodeSchema } from '@pascal-app/core'
+import { SiteNode as SiteNodeSchema } from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { polygonMeasurementFeatures } from '../shared/polygon-measurement'
 import { SiteNode } from './schema'

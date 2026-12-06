@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import type { NodePort } from '@pascal-app/core'
+import type { NodePort } from '@fabrics/core'
 import { poolDrainDefinition } from '../drain/core/definition'
 import { getDrainPortPosition } from '../drain/core/geometry'
 import { PoolDrainNode } from '../drain/core/schema'

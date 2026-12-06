@@ -7,14 +7,14 @@ import {
   getWallFaceOffsets,
   useScene,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   clientToPlan,
   FloorplanDraftMeasurement,
   type FloorplanToolContext,
   useFloorplanRender,
-} from '@pascal-app/editor'
-import { getSceneTheme, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { getSceneTheme, useViewer } from '@fabrics/viewer'
 import { useEffect } from 'react'
 import { bindWallSplitPointer } from './split-pointer'
 import { wallSplitDistance, wallSplitMarkerColor, wallSplitSegmentLabels } from './split-preview'

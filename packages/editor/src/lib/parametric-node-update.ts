@@ -4,7 +4,7 @@ import {
   nodeRegistry,
   type ParametricDescriptor,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 /** A field edit with what its kind's parametrics derive and reconcile from it, as updates. */
 export function parametricNodeUpdates(

@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId } from '@fabrics/core'
 
 export type SlotRef = { hostId: string; slotId: string }
 export type AttachmentSlot = SlotRef & { type: string; capacity: number }

@@ -161,7 +161,7 @@ test('English formatting fallback omits plain messages, keeps escapes and reject
   expect(compiled).not.toContain('editor.buildPanel.advanced')
   expect(compiled).not.toContain('viewer.camera.topView')
   const editor = readFileSync(join(root, 'packages/editor/src/i18n/locales/en/messages.ts'), 'utf8')
-  expect(editor).not.toContain('@pascal-app/core')
+  expect(editor).not.toContain('@fabrics/core')
   expect(editor).toContain('viewer.example.value')
   expect(editor).toContain('viewer.example.plain')
 

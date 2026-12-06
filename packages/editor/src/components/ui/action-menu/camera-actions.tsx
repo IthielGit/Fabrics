@@ -1,11 +1,11 @@
 'use client'
 
-import { emitter, usePascalI18n } from '@pascal-app/core'
+import { emitter, usePascalI18n } from '@fabrics/core'
 import Image from 'next/image'
 import useEditor from '../../../store/use-editor'
 import { visibleScene } from '../../../store/view-layout'
-import { ActionButton } from '@pascal-app/viewer/ui'
-import { FollowPascalToggle } from '@pascal-app/viewer/ui'
+import { ActionButton } from '@fabrics/viewer/ui'
+import { FollowPascalToggle } from '@fabrics/viewer/ui'
 
 export function CameraActions({ hideOrbit = false }: { hideOrbit?: boolean }) {
   const i18n = usePascalI18n()

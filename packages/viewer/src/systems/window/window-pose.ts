@@ -1,4 +1,4 @@
-import { openingExteriorFace, openingHostFacing, useScene, type WindowNode } from '@pascal-app/core'
+import { openingExteriorFace, openingHostFacing, useScene, type WindowNode } from '@fabrics/core'
 import type { Object3D } from 'three'
 
 export const WINDOW_LEFT_SHUTTER_NAME = 'shutter-left'

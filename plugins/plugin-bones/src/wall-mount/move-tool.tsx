@@ -9,7 +9,7 @@ import {
   useLiveNodeOverrides,
   useScene,
   type WallEvent,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   clearPlacementSurface,
   consumePlacementDragRelease,
@@ -19,8 +19,8 @@ import {
   snapToHalf,
   triggerSFX,
   useEditor,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useMemo, useState } from 'react'
 import { BoxGeometry, EdgesGeometry, Vector3 } from 'three'
 import type { DeviceNode } from '../device/schema'

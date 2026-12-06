@@ -1,4 +1,4 @@
-import { type AnyNode, type AnyNodeId, getEffectiveNode, sceneRegistry, useLiveNodeOverrides, useScene } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, getEffectiveNode, sceneRegistry, useLiveNodeOverrides, useScene } from '@fabrics/core'
 import { VanityNode, isVanityKind } from './schema'
 import { vanityParts, vanityPartOpening } from './layout'
 

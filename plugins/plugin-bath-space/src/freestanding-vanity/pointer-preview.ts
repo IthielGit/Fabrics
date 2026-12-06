@@ -1,4 +1,4 @@
-import type { GridEvent } from '@pascal-app/core'
+import type { GridEvent } from '@fabrics/core'
 import { Plane, Raycaster, Vector3, type Camera, type Object3D, type Vector2 } from 'three'
 
 /** Resolve a cursor pose immediately, without waiting for a grid movement event. */

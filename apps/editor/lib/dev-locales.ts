@@ -5,7 +5,7 @@
 export function registerDevLocales(): void {
   if (process.env.NODE_ENV !== 'production') {
     const { registerPseudoLocale } =
-      require('@pascal-app/editor/locales/pseudo') as typeof import('@pascal-app/editor/locales/pseudo')
+      require('@fabrics/editor/locales/pseudo') as typeof import('@fabrics/editor/locales/pseudo')
     registerPseudoLocale()
   }
 }

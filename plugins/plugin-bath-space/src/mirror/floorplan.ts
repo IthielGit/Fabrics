@@ -1,7 +1,7 @@
 import { mirrorProjection } from './geometry'
 import { createMirrorPlanMove } from './move-session'
-import {type FloorplanMoveTarget,type FloorplanGeometry,type GeometryContext,type AnyNodeId} from '@pascal-app/core'
-import {isGridSnapActive,useEditor} from '@pascal-app/editor'
+import {type FloorplanMoveTarget,type FloorplanGeometry,type GeometryContext,type AnyNodeId} from '@fabrics/core'
+import {isGridSnapActive,useEditor} from '@fabrics/editor'
 import {mirrorPlanPose} from './placement'
 import type {MirrorNode} from './schema'
 export function mirrorFloorplan(n: MirrorNode, ctx: GeometryContext): FloorplanGeometry | null {

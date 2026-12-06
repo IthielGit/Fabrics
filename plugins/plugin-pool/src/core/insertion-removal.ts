@@ -1,4 +1,4 @@
-import { PipeFittingNode, PipeSegmentNode, nodeRegistry, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { PipeFittingNode, PipeSegmentNode, nodeRegistry, type AnyNode, type AnyNodeId } from '@fabrics/core'
 import { z } from 'zod'
 
 const recordSchema = z.object({

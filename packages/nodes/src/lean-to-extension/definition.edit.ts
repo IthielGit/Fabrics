@@ -6,12 +6,12 @@ import {
   type RoofSegmentNode,
   type SceneApi,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   clearStructuralElevationGuide,
   type FloorplanNodeExtension,
   publishResolvedElevationGuide,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { leanToResizeAffordance, leanToRotateAffordance } from './floorplan-affordances'
 import { leanToFloorplanMoveTarget } from './floorplan-move'
 import {

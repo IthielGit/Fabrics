@@ -6,8 +6,8 @@ import {
   MeasurementNode,
   SiteNode,
   useScene,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import {
   commitMeasurementDraft,
   finishMeasurementDraft,

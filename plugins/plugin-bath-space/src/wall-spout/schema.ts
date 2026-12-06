@@ -1,4 +1,4 @@
-import { BaseNode, nodeType, objectId } from '@pascal-app/core'
+import { BaseNode, nodeType, objectId } from '@fabrics/core'
 import { z } from 'zod'
 export const WALL_SPOUT = 'bath-space:wall-spout'
 const metres = (min: number, max: number, value: number) =>

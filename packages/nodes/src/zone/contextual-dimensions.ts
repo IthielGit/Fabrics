@@ -5,7 +5,7 @@ import {
   type GeometryContext,
   polygonInteriorPoint,
   type ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 export function buildZoneContextualDimensions(
   node: ZoneNode,

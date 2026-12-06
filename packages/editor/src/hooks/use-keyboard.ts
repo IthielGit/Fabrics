@@ -9,8 +9,8 @@ import {
   resumeSpaceDetection,
   toggleNodeMechanism,
   useScene,
-} from '@pascal-app/core'
-import { cancelPerfAction, isTypingTarget, markPerfAction, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { cancelPerfAction, isTypingTarget, markPerfAction, useViewer } from '@fabrics/viewer'
 import { useEffect } from 'react'
 import {
   cutSelectionToEditorClipboard,

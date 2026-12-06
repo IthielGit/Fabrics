@@ -7,7 +7,7 @@ import {
   useLiveNodeOverrides,
   useRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -1169,7 +1169,7 @@ export const FramingRenderer = ({ node }: { node: FramingNode }) => {
   // dynamic import because the viewer package drags browser-only deps that
   // must never evaluate under bun test (it only runs in the host).
   useEffect(() => {
-    import('@pascal-app/viewer').then(({ useViewer }) => {
+    import('@fabrics/viewer').then(({ useViewer }) => {
       viewerStore.current = useViewer as unknown as {
         getState: () => { levelMode?: string }
       }

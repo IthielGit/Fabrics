@@ -8,7 +8,7 @@ import {
   type AnyNode,
   type AnyNodeId,
   type AnyNodeDefinition,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { showerAssemblyDefinition } from './definition'
 import { assemblyPresetNode, showerAssemblyPresets } from './schema'
 import { createAssemblyChanges } from './children'

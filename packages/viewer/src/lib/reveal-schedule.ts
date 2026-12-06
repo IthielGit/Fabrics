@@ -1,4 +1,4 @@
-import type { RevealPhase, RevealStyle } from '@pascal-app/core'
+import type { RevealPhase, RevealStyle } from '@fabrics/core'
 import { REVEAL_ARRIVAL } from './reveal-pose'
 import type { CoverRange, PlayedStyle } from './reveal-wipe'
 

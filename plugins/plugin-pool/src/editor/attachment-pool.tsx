@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useContext, useMemo } from 'react'
-import { useLiveNodeOverrides, useScene } from '@pascal-app/core'
+import { useLiveNodeOverrides, useScene } from '@fabrics/core'
 import type { PoolNode } from '../core/schema'
 import { getPoolNode } from './scene-nodes'
 

@@ -1,7 +1,7 @@
 import { sampleSpilloverEdge } from '../design/curved-placement'
 import { BoxGeometry, BufferGeometry, Group, Mesh, MeshStandardMaterial } from 'three'
 import { WaterfallWaterEffect, type WaterfallWaterStyle } from '../../shader/waterfall-effect'
-import type { SceneAtmosphereSource } from '@pascal-app/viewer'
+import type { SceneAtmosphereSource } from '@fabrics/viewer'
 import { createSpillwayGeometry } from '../../water-feature/waterfall/core/geometry'
 import type { PoolSpilloverNode } from './schema'
 

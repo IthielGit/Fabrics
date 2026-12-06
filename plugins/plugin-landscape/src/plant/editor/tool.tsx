@@ -1,9 +1,9 @@
 'use client'
 import { landscapeToolColors } from '../../shared/tool-colors'
 import { type AnyNode, type AnyNodeId, emitter, type GridEvent, type NodeEvent,
-  sceneRegistry, snapPointToGrid, useScene } from '@pascal-app/core'
+  sceneRegistry, snapPointToGrid, useScene } from '@fabrics/core'
 import { type FloorplanToolContext, getFloorStackPreviewPosition, isGridSnapActive, useEditor,
-  usePlacementPreview, useRegistryToolContext } from '@pascal-app/editor'
+  usePlacementPreview, useRegistryToolContext } from '@fabrics/editor'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { type Group, Vector3 } from 'three'
 import { PLANT_KIND, PlantNode } from '../domain/schema'

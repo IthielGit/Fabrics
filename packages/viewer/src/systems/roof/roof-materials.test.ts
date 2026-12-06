@@ -6,7 +6,7 @@ import {
   LevelNode,
   RoofNode,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type * as THREE from 'three'
 import { getRoofMaterialArray, levelWallCladdingRef, levelWallFaceRef } from './roof-materials'
 

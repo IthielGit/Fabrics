@@ -1,4 +1,4 @@
-import type { AnyNodeDefinition, Plugin } from '@pascal-app/core'
+import type { AnyNodeDefinition, Plugin } from '@fabrics/core'
 import { BONES_ICON } from './art'
 import { lumberDefinition } from './definition'
 import { deviceDefinition } from './device/definition'
@@ -7,7 +7,7 @@ import { serviceDefinition } from './service/definition'
 
 /**
  * Structural mirror of the host's `InspectorExtension` (editor PR #667).
- * TODO(editor#667): import the type from @pascal-app/core once a published
+ * TODO(editor#667): import the type from @fabrics/core once a published
  * core ships it — this package compiles against the published core, and the
  * host reads the manifest duck-typed via `loadPlugin` either way.
  */

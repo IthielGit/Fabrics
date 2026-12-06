@@ -6,8 +6,8 @@ import {
   SceneMaterial,
   unregisterLibraryMaterials,
   WallNode,
-} from '@pascal-app/core'
-import { resolveMaterialRef } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { resolveMaterialRef } from '@fabrics/viewer'
 import { Texture } from 'three'
 import type { MeshStandardNodeMaterial } from 'three/webgpu'
 import { getCurtainAwareWallMaterials } from './curtain-wall-materials'

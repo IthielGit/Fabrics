@@ -1,6 +1,6 @@
 import { afterAll, beforeEach, describe, expect, mock, test } from 'bun:test'
-import { emitter } from '@pascal-app/core'
-import { configureViewer } from '@pascal-app/viewer'
+import { emitter } from '@fabrics/core'
+import { configureViewer } from '@fabrics/viewer'
 
 type FakeContext = { id: string }
 
@@ -94,7 +94,7 @@ const fakeHowler = {
 
 mock.module('howler', () => ({ Howl: FakeHowl, Howler: fakeHowler }))
 
-const sharedSounds = await import('@pascal-app/viewer/sfx')
+const sharedSounds = await import('@fabrics/viewer/sfx')
 const howlsOnImport = instances.length
 
 const { useAudioSettings: useAudio } = sharedSounds

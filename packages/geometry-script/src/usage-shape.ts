@@ -1,4 +1,4 @@
-import type { GeometryShape } from '@pascal-app/core/schema'
+import type { GeometryShape } from '@fabrics/core/schema'
 import type * as THREE from 'three'
 
 type Point = [number, number]

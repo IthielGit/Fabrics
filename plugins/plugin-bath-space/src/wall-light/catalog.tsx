@@ -1,5 +1,5 @@
 'use client'
-import { useEditor } from '@pascal-app/editor'
+import { useEditor } from '@fabrics/editor'
 import PresetCatalog from '../shower-common/preset-catalog'
 import { WALL_LIGHT, wallLightPresets } from './schema'
 import { useWallLightPlacementShape, setWallLightPlacementShape } from './placement-settings'

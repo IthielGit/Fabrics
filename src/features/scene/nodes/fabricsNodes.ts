@@ -11,7 +11,7 @@
  * `migrate/lengthFields.ts`). Toiture, escalier, cheminée et plateforme deviendront des nœuds natifs de Pascal
  * quand ses outils remplaceront ceux de Fabrics (M19, lot B).
  */
-import { BaseNode, nodeType, objectId, registerNode, type AnyNodeDefinition } from '@pascal-app/core'
+import { BaseNode, nodeType, objectId, registerNode, type AnyNodeDefinition } from '@fabrics/core'
 import { z } from 'zod'
 
 /** Type Fabrics → type de nœud dans la scène. */

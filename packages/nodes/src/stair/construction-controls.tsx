@@ -7,8 +7,8 @@ import {
   type StairSegmentNode,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
-import { MetricControl, SelectControl, ToggleControl } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { MetricControl, SelectControl, ToggleControl } from '@fabrics/editor'
 
 const OPTIONS = [
   {

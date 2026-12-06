@@ -2,7 +2,7 @@
  * M19 B6 — Toitures et escaliers des plans Fabrics convertis en nœuds de Pascal : même place en 3D
  * que sur le plan, aller-retour exact, et modification dans Pascal reprise par les métrés.
  */
-import { computeSegmentTransforms, getRoofSegmentSurfaceY, rotateXZ, useScene } from '@pascal-app/core'
+import { computeSegmentTransforms, getRoofSegmentSurfaceY, rotateXZ, useScene } from '@fabrics/core'
 import { describe, expect, it } from 'vitest'
 import { computeBuildingMeasurements } from '../../measurements/measurements'
 import { stairFootprint } from '../../stairs/stairs'

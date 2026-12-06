@@ -1,6 +1,6 @@
 'use client'
-import { type AnyNode, type AnyNodeId, emitter, type GridEvent, type NodeEvent, nodeRegistry, sceneRegistry, snapPointToGrid, useScene } from '@pascal-app/core'
-import { type FloorplanToolContext, isGridSnapActive, useEditor, usePlacementPreview, useRegistryToolContext, useInteractionScope } from '@pascal-app/editor'
+import { type AnyNode, type AnyNodeId, emitter, type GridEvent, type NodeEvent, nodeRegistry, sceneRegistry, snapPointToGrid, useScene } from '@fabrics/core'
+import { type FloorplanToolContext, isGridSnapActive, useEditor, usePlacementPreview, useRegistryToolContext, useInteractionScope } from '@fabrics/editor'
 import { useEffect, useMemo, useState } from 'react'
 import { Vector3, Object3D, Mesh } from 'three'
 export default function EquipmentTool() {

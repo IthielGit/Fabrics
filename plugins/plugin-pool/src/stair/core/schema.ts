@@ -1,4 +1,4 @@
-import { BaseNode, nodeType, objectId } from '@pascal-app/core'
+import { BaseNode, nodeType, objectId } from '@fabrics/core'
 import { z } from 'zod'
 import { POOL_STAIR_VARIANTS } from '../data/catalog'
 import { Point3Schema } from '../../core/schema-primitives'

@@ -6,8 +6,8 @@ import {
   LevelNode,
   storeyInsertIndex,
   useScene,
-} from '@pascal-app/core'
-import { buildGroundLevelChanges, buildLevelBelowChanges } from '@pascal-app/core/building'
+} from '@fabrics/core'
+import { buildGroundLevelChanges, buildLevelBelowChanges } from '@fabrics/core/building'
 
 /**
  * The editor's "add a floor": an empty storey on top of the building's storeys, under its roof

@@ -9,7 +9,7 @@ import {
   ItemNode,
   LevelNode,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { buildColumnFloorplan } from '../column/floorplan'
 import { buildDoorFloorplan } from '../door/floorplan'
 import { buildItemFloorplan } from '../item/floorplan'

@@ -5,7 +5,7 @@ import {
   type AnyNode,
   type AnyNodeId,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 // Floor-supported fixtures keep their wall attachment, but rest on their own footprint's floor.
 export function wallFloorPosition(

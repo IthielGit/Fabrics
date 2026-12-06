@@ -1,4 +1,4 @@
-import { type AnyNode, emitter } from '@pascal-app/core'
+import { type AnyNode, emitter } from '@fabrics/core'
 import { isCatalogLampKind } from './catalog-lamp-config'
 import type {
   CobraHeadLightNode,

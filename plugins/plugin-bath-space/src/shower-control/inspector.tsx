@@ -9,9 +9,9 @@ import {
 } from '../inspector-controls'
 import { ShowerSectionAccordion } from '../section/shower-section-card'
 import { showerControlSection } from './section'
-import { useScene, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { useScene, type AnyNode, type AnyNodeId } from '@fabrics/core'
 
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { ShowerControlNode, exposedControl, controlFootprint } from './schema'
 import { ShowerControlPreview } from './catalog'
 import { showerControlSockets } from './targets'

@@ -1,5 +1,5 @@
 import {expect,test} from 'bun:test'
-import {useScene,MaterialSchema} from '@pascal-app/core'
+import {useScene,MaterialSchema} from '@fabrics/core'
 import {Mesh, type MeshStandardMaterial} from 'three'
 import {MirrorNode} from './schema'
 import {mirrorPaint} from './finishes'

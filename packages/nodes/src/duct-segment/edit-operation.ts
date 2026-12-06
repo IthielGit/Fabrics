@@ -4,11 +4,11 @@ import {
   DuctFittingNode,
   DuctSegmentNode,
   nodeRegistry,
-} from '@pascal-app/core'
-import type { AgentOperation, SceneChanges, SceneNodes } from '@pascal-app/core/agent-operations'
-import { refuse } from '@pascal-app/core/agent-tools'
-import { queryNodes } from '@pascal-app/core/runtime'
-import type { ScenePort } from '@pascal-app/editor/distribution'
+} from '@fabrics/core'
+import type { AgentOperation, SceneChanges, SceneNodes } from '@fabrics/core/agent-operations'
+import { refuse } from '@fabrics/core/agent-tools'
+import { queryNodes } from '@fabrics/core/runtime'
+import type { ScenePort } from '@fabrics/editor/distribution'
 import { Vector3 } from 'three'
 import { fittingLegLength, getDuctFittingPorts } from '../duct-fitting/ports'
 import { type DuctProfile, planElbowAtPort, profileDiameterIn } from '../shared/auto-fitting'

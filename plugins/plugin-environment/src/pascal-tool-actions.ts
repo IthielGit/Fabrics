@@ -1,4 +1,4 @@
-import { useEditor } from '@pascal-app/editor'
+import { useEditor } from '@fabrics/editor'
 import type { EnvironmentTool } from './environment-selector'
 import { POND_KIND } from './pond/schema'
 import { RIVER_KIND } from './river/schema'

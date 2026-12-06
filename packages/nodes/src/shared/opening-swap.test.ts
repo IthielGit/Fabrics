@@ -6,7 +6,7 @@ import {
   useInteractive,
   useScene,
   WindowNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { doorMechanism } from '../door/mechanism'
 import { swapDoorSwingPatch } from '../door/swing'
 import { windowMechanism } from '../window/mechanism'

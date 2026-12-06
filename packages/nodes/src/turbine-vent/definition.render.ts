@@ -1,4 +1,4 @@
-import { TurbineVentNode as TurbineVentNodeSchema, turbineVentSlots } from '@pascal-app/core'
+import { TurbineVentNode as TurbineVentNodeSchema, turbineVentSlots } from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { buildTurbineVentFloorplan } from './floorplan'
 import { TurbineVentNode } from './schema'

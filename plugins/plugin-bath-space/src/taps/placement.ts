@@ -1,6 +1,6 @@
 import { tapHost } from './fixture-host'
 import { bathTapTarget } from '../bathtub/targets'
-import type { AnyNode, AnyNodeId } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId } from '@fabrics/core'
 import type { Matrix4, Object3D, Ray } from 'three'
 import { basinPlacement } from '../countertop-basin/placement'
 import { basinTapSnap, tapOccupancySlot } from '../countertop-basin/tap-attachment'

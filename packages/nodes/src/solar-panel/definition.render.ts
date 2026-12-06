@@ -1,4 +1,4 @@
-import { SolarPanelNode as SolarPanelNodeSchema } from '@pascal-app/core'
+import { SolarPanelNode as SolarPanelNodeSchema } from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { buildSolarPanelFloorplan } from './floorplan'
 import { SolarPanelNode } from './schema'

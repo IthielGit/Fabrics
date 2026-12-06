@@ -1,12 +1,12 @@
 'use client'
 
-import type { QuickMeasurementMetric, QuickMeasurementReport } from '@pascal-app/core'
+import type { QuickMeasurementMetric, QuickMeasurementReport } from '@fabrics/core'
 import {
   formatAreaLabel,
   formatLinearMeasurement,
   formatVolumeLabel,
   usePascalI18n,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Crosshair, MapPin } from 'lucide-react'
 import { memo } from 'react'
 

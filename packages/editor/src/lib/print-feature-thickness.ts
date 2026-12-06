@@ -3,7 +3,7 @@ import {
   getRoofGlazing,
   getWallThickness,
   isGlazedRoofSegment,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   mergePrintExportDiagnostics,
   type PrintExportDiagnostic,

@@ -19,7 +19,7 @@ import {
   type WallMiterData,
   type WallNode,
   wallClosesRoom,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   addWallPolygonDraftCorner,
   CursorSphere,
@@ -84,8 +84,8 @@ import {
   wallDraftIsRun,
   wallPolygonDraftWalls,
   wallRunDirection,
-} from '@pascal-app/editor'
-import { getSceneTheme, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { getSceneTheme, useViewer } from '@fabrics/viewer'
 import { useThree } from '@react-three/fiber'
 import { useEffect, useRef, useState } from 'react'
 import { DoubleSide, type Group, type Mesh, Vector3 } from 'three'

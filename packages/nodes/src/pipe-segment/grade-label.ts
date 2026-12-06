@@ -1,4 +1,4 @@
-import { formatFixed, type PascalI18n } from '@pascal-app/core'
+import { formatFixed, type PascalI18n } from '@fabrics/core'
 import { pipeGrade } from './slope'
 
 type Point = readonly [number, number, number]

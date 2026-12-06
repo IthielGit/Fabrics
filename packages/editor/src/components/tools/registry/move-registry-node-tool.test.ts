@@ -5,7 +5,7 @@ import type {
   AnyNodeId,
   BuildingNode,
   LevelNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { Catalogue } from '@react-three/fiber'
 import { resolveMoveRotationStep } from './move-registry-node-tool'
 
@@ -22,8 +22,8 @@ test('rejects rotation steps while the move is wall-attached', () => {
 // R3F reconciles real Three objects with a rendererless context. No drawing,
 // native typing, canvas hit-testing or GPU evidence is claimed by this test.
 test('focus completion: mounted registry mover owns only outside R T and Alt', async () => {
-  const core = await import('@pascal-app/core')
-  const { useViewer } = await import('@pascal-app/viewer')
+  const core = await import('@fabrics/core')
+  const { useViewer } = await import('@fabrics/viewer')
   const { createRoot, extend } = await import('@react-three/fiber')
   const { act, createElement } = await import('react')
   const three = await import('three')
@@ -264,11 +264,11 @@ test('focus completion: mounted registry mover owns only outside R T and Alt', a
       core.emitter.emit('grid:move', {
         nativeEvent: {
           target: { closest: () => null },
-        } as unknown as import('@pascal-app/core').GridEvent['nativeEvent'],
+        } as unknown as import('@fabrics/core').GridEvent['nativeEvent'],
         position: [7, 0, 3],
         localPosition: [7, 0, 3],
         stopPropagation() {},
-      } as import('@pascal-app/core').GridEvent)
+      } as import('@fabrics/core').GridEvent)
       flushFrames()
     })
     expect(mesh.position.y).toBeCloseTo(0.75)
@@ -282,11 +282,11 @@ test('focus completion: mounted registry mover owns only outside R T and Alt', a
       core.emitter.emit('grid:click', {
         nativeEvent: {
           target: { closest: () => null },
-        } as unknown as import('@pascal-app/core').GridEvent['nativeEvent'],
+        } as unknown as import('@fabrics/core').GridEvent['nativeEvent'],
         position: [7, 0, 3],
         localPosition: [7, 0, 3],
         stopPropagation() {},
-      } as import('@pascal-app/core').GridEvent)
+      } as import('@fabrics/core').GridEvent)
       flushFrames()
     })
     expect(

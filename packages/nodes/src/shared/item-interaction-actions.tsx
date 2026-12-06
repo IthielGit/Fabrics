@@ -5,9 +5,9 @@ import {
   useInteractive,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
-import { ActionMenuButton } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { ActionMenuButton } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { Lightbulb, LightbulbOff } from 'lucide-react'
 import { itemHasLights, itemLightsOn, toggleItemLights } from './item-interactions'
 

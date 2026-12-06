@@ -7,11 +7,11 @@ import {
   type SiteNode,
   type TerrainVerb,
   useScene, usePascalI18n,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Mountain, Pipette } from 'lucide-react'
 import { brushRadiusRange, flattenSite, resetSiteTerrain } from '../../../lib/terrain-sculpt'
 import useEditor from '../../../store/use-editor'
-import { Button } from '@pascal-app/viewer/ui'
+import { Button } from '@fabrics/viewer/ui'
 import { SegmentedControl } from './segmented-control'
 import { SliderControl } from './slider-control'
 

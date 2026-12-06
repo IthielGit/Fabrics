@@ -7,9 +7,9 @@ import {
   usePascalI18n,
   useScene,
   type WindowNode,
-} from '@pascal-app/core'
-import { PanelSection, SliderControl, ToggleControl } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { PanelSection, SliderControl, ToggleControl } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useMemo } from 'react'
 import { openingCasingFaceLabels } from './opening-casing'
 

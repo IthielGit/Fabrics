@@ -1,4 +1,4 @@
-import type { HandleDescriptor, NodeDefinition } from '@pascal-app/core'
+import type { HandleDescriptor, NodeDefinition } from '@fabrics/core'
 import { buildCobraHeadLightFloorplan } from './cobra-head-light-floorplan'
 import { resolveCobraHeadLightLayout } from './cobra-head-light-geometry'
 import { cobraHeadLightParametrics } from './cobra-head-light-parametrics'

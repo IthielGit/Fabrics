@@ -8,8 +8,8 @@ import {
   type SceneApi,
   ShelfNode,
   type SurfaceProvider,
-} from '@pascal-app/core'
-import { ProceduralItemNode, shelfRecipe } from '@pascal-app/core/procedural-items'
+} from '@fabrics/core'
+import { ProceduralItemNode, shelfRecipe } from '@fabrics/core/procedural-items'
 import { Box3, type Mesh } from 'three'
 import { cabinetDefinition } from '../../cabinet/definition'
 import { CabinetModuleNode, CabinetNode } from '../../cabinet/schema'

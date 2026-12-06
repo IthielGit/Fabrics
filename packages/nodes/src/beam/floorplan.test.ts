@@ -12,7 +12,7 @@ import {
   readFloorplanGeometryMetadata,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { buildBeamFloorplan } from './floorplan'
 import { beamEndpointAffordance } from './floorplan-affordances'
 import { beamFloorplanMoveTarget, movedBeamEnds } from './floorplan-move'

@@ -2,7 +2,7 @@ import {
   type AnyNode,
   type AnyNodeId,
   type NodeDefinition,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { ShowerArmNode, SHOWER_ARM } from './schema'
 import { buildShowerArmGeometry, showerArmGeometryKey } from './geometry'
 import { showerArmFloorplan, showerArmFloorplanMove } from './floorplan'

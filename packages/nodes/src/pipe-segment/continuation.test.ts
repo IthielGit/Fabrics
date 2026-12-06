@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { type AnyNode, nodeRegistry, PipeFittingNode, registerNode } from '@pascal-app/core'
+import { type AnyNode, nodeRegistry, PipeFittingNode, registerNode } from '@fabrics/core'
 import { pipeFittingDefinition } from '../pipe-fitting/definition'
 import { getPipeFittingPorts } from '../pipe-fitting/ports'
 import { createPipeRunEndCap } from '../shared/automatic-run-end-cap'
@@ -181,7 +181,7 @@ describe('pipe continuation', () => {
 })
 
 test('continuing from either endpoint inherits the signed grade', async () => {
-  const { useEditor } = await import('@pascal-app/editor')
+  const { useEditor } = await import('@fabrics/editor')
   const { activatePipeContinuation } = await import('./continuation')
   const previous = useEditor.getState()
   const pipe = PipeSegmentNode.parse({
@@ -206,8 +206,8 @@ test('continuing from either endpoint inherits the signed grade', async () => {
 })
 
 test('an open trap collar seeds the exact elevation, direction and material', async () => {
-  const { PipeTrapNode } = await import('@pascal-app/core')
-  const { pipeTrapDefinition } = await import('@pascal-app/nodes')
+  const { PipeTrapNode } = await import('@fabrics/core')
+  const { pipeTrapDefinition } = await import('@fabrics/nodes')
   const restore = nodeRegistry._snapshot()
   try {
     registerNode(pipeTrapDefinition)

@@ -35,8 +35,8 @@ import {
   useScene,
   type WallNode,
   type WallPushArrowPayload,
-} from '@pascal-app/core'
-import { isTypingTarget, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { isTypingTarget, useViewer } from '@fabrics/viewer'
 import type { Ray } from 'three'
 import { create } from 'zustand'
 import { ARROW_COLOR } from '../components/editor/handles/handle-arrow'

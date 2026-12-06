@@ -4,7 +4,7 @@ import {
   createSurfaceRoleMaterial,
   type RenderShading,
   resolveSlotDefaultMaterial,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import * as THREE from 'three'
 
 // Production materials — match the rest of the scene (white walls, light-gray slabs).

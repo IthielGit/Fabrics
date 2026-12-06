@@ -9,7 +9,7 @@ import {
   type SkylightNode,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   consumePlacementDragRelease,
   isGridSnapActive,
@@ -18,7 +18,7 @@ import {
   stripPlacementMetadataFlags,
   triggerSFX,
   useEditor,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import {

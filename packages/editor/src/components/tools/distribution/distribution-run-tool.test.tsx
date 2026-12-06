@@ -8,8 +8,8 @@ import {
   registerNode,
   useScene,
   WallNode,
-} from '@pascal-app/core'
-import { type EditorGridEvent, useEditor, useInteractionScope } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { type EditorGridEvent, useEditor, useInteractionScope } from '@fabrics/editor'
 import { useThree } from '@react-three/fiber'
 import { act, create } from '@react-three/test-renderer'
 import { type RunConnection, type RunPoint, useDistributionRunTool } from './distribution-run-tool'

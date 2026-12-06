@@ -1,5 +1,5 @@
 import type { McpServer } from '@modelcontextprotocol/server'
-import { describeDesignSchema } from '@pascal-app/core/procedural-items'
+import { describeDesignSchema } from '@fabrics/core/procedural-items'
 import type { SceneOperations } from '../operations'
 
 /**

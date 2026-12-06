@@ -20,7 +20,7 @@ import {
   type MeasurementPoint,
   nodeRegistry,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   clearSurfacePlanSnapFeedback,
   FloorplanGeometryRenderer,
@@ -33,7 +33,7 @@ import {
   useDrawingView,
   useFloorplanRender,
   useInteractionScope,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   alignConstructionDimensionDirectionToSharedWall,

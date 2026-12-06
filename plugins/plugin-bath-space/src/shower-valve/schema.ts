@@ -1,4 +1,4 @@
-import { BaseNode, nodeType, objectId } from '@pascal-app/core'
+import { BaseNode, nodeType, objectId } from '@fabrics/core'
 import { z } from 'zod'
 export const SHOWER_VALVE = 'bath-space:shower-valve'
 export const ShowerValveNode = BaseNode.extend({

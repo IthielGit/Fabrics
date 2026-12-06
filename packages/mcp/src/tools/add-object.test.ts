@@ -4,14 +4,14 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Client } from '@modelcontextprotocol/client'
 import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server'
-import { PASCAL_TYPES } from '@pascal-app/core/agent-operations'
+import { PASCAL_TYPES } from '@fabrics/core/agent-operations'
 import {
   type AnyNodeId,
   type CompiledGeometryScript,
   LevelNode,
   WallFaceScript,
   WallNode,
-} from '@pascal-app/core/schema'
+} from '@fabrics/core/schema'
 import { ADD_OBJECT_CASES } from '../../../core/src/agent-operations/__fixtures__/add-object-cases'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { createSceneOperations } from '../operations'

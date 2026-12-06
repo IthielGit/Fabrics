@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId, NodeDefinition } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId, NodeDefinition } from '@fabrics/core'
 import { tapPresetIds } from './presets'
 import { TAP, TapNode } from './schema'
 import { buildTapGeometry, tapGeometryKey } from './geometry'

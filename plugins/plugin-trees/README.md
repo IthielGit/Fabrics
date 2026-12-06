@@ -15,7 +15,7 @@ bun run check-types
 ```
 
 It is structurally identical to a third-party plugin: it peer-depends on
-`@pascal-app/{core,viewer,editor}` (plus `react`/`three`/`@react-three/fiber`/
+`@fabrics/{core,viewer,editor}` (plus `react`/`three`/`@react-three/fiber`/
 `zustand`) and bundles `@dgreenheck/ez-tree` for the geometry. It imports
 nothing private.
 
@@ -78,7 +78,7 @@ instancing pay off; a unique inspector seed just renders as its own variant.
 ## Manifest
 
 ```ts
-import { treesPlugin } from '@pascal-app/plugin-trees'
+import { treesPlugin } from '@fabrics/plugin-trees'
 // host:
 setPluginDiscovery(async () => [treesPlugin])
 ```
@@ -101,8 +101,8 @@ enabled for new and legacy scenes unless a project explicitly uninstalls it.
   `as TreeNode`). The registry derives `AnyNode` post-migration.
 - The placement tool re-derives level-local conversion from the public
   `sceneRegistry` because the built-in `floor-placement` helpers aren't part of
-  the public `@pascal-app/*` surface yet — a candidate for a future
-  `@pascal-app/plugin-api` re-export package.
+  the public `@fabrics/*` surface yet — a candidate for a future
+  `@fabrics/plugin-api` re-export package.
 - The instance matrices fold in the parent level's world transform; a building
   move while plants are static won't refresh until a node of that kind next
   changes.

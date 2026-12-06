@@ -1,6 +1,6 @@
 'use client'
 
-import { ActionButton } from '@pascal-app/editor'
+import { ActionButton } from '@fabrics/editor'
 import { pathwayFinishes, type PathwayNode } from '../domain/schema'
 import { finishOptions } from '../rendering/finishes'
 

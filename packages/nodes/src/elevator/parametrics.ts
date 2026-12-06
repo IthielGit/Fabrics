@@ -2,7 +2,7 @@ import {
   type ElevatorNode,
   normalizeElevatorDimensions,
   type ParametricDescriptor,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 export const elevatorParametrics: ParametricDescriptor<ElevatorNode> = {
   groups: [

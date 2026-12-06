@@ -12,7 +12,7 @@ import {
   useScene,
   WallNode,
   ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { describe, expect, it } from 'vitest'
 import { computeBuildingMeasurements } from '../measurements/measurements'
 import type { CanvasElement, FabricsDocument } from '../../types/document'

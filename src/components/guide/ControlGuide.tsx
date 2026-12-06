@@ -1,4 +1,4 @@
-import { showSidebarPanel } from '@pascal-app/editor'
+import { showSidebarPanel } from '@fabrics/editor'
 import { CheckCircle2, Circle } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'

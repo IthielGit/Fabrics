@@ -1,5 +1,5 @@
 import { describe, expect, jest, test } from 'bun:test'
-import type { AnyNodeId, GridEvent, SlabNode } from '@pascal-app/core'
+import type { AnyNodeId, GridEvent, SlabNode } from '@fabrics/core'
 import { type SlabCompletionTrigger, shouldRegistryCommitSlab } from './placement-ownership'
 
 function slabCreatorCount(viewMode: '2d' | '3d' | 'split', trigger: SlabCompletionTrigger): number {
@@ -23,9 +23,9 @@ describe('slab placement ownership', () => {
 // Core grid emitter and scene history. Synthetic CPU events are NOT native DOM
 // editing or GPU evidence; the owned native acceptance supplies that boundary.
 test('focus completion: ready SlabTool ignores fields and commits outside Enter', async () => {
-  const core = await import('@pascal-app/core')
-  const editor = await import('@pascal-app/editor')
-  const viewer = await import('@pascal-app/viewer')
+  const core = await import('@fabrics/core')
+  const editor = await import('@fabrics/editor')
+  const viewer = await import('@fabrics/viewer')
   const { createRoot, extend } = await import('@react-three/fiber')
   const { act, createElement } = await import('react')
   const three = await import('three')

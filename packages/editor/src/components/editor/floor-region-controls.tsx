@@ -9,13 +9,13 @@ import {
   roomFloorElevation,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   getSceneTheme,
   isTypingTarget,
   setSurfaceRaycastLayers,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Pentagon, Square } from 'lucide-react'
 import { useEffect, useMemo, useRef } from 'react'

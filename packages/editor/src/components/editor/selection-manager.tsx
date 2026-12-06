@@ -27,19 +27,19 @@ import {
   useRegistryVersion,
   useScene,
   wallFaceScriptPaintRefusal,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   markHighlight,
   ROOF_HEEL_MATERIAL_INDEX,
   registerMaterialCacheCleanup,
   tintEmissive,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import {
   type SelectionModifierKeys,
   sameRoom,
   selectionModifiersFromEvent,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import { useThree } from '@react-three/fiber'
 import { useCallback, useEffect, useRef } from 'react'
 import { type BufferGeometry, Color, type Material, type Mesh, type Object3D, Vector3 } from 'three'

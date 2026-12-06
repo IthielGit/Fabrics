@@ -1,5 +1,5 @@
-import { useScene, type GridEvent } from '@pascal-app/core'
-import { resolvePointerSupportSurface } from '@pascal-app/editor'
+import { useScene, type GridEvent } from '@fabrics/core'
+import { resolvePointerSupportSurface } from '@fabrics/editor'
 import type { Camera } from 'three'
 
 export function floorPointerEvent(camera: Camera, event: GridEvent) {

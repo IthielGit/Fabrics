@@ -1,5 +1,5 @@
-import type { MessageDescriptor } from '@pascal-app/core'
-import { type DescriptorTranslator, displayRoomName } from '@pascal-app/viewer/ui'
+import type { MessageDescriptor } from '@fabrics/core'
+import { type DescriptorTranslator, displayRoomName } from '@fabrics/viewer/ui'
 import type { RoomNameSection } from './room-name-catalog'
 
 export const ROOM_NAME_SECTION_TITLES: Record<string, MessageDescriptor> = {

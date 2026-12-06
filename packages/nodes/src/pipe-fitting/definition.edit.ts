@@ -1,4 +1,4 @@
-import { useScene } from '@pascal-app/core'
+import { useScene } from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import { getRotationAxis, rotateEulerWorld } from '../shared/fitting-rotation'
 import { pipeFittingToolOptions } from '../shared/fitting-tool-options'

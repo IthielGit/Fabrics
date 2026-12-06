@@ -6,15 +6,15 @@ import {
   beamTopElevation,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   CursorSphere,
   MeasurementPill,
   triggerSFX,
   useDragAction,
   useInteractionScope,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { Html } from '@react-three/drei'
 import { createPortal } from '@react-three/fiber'
 import { moveBeamEndpointDragAction } from './actions/move-endpoint'

@@ -1,4 +1,4 @@
-import { type AnyNode, type AnyNodeId, useScene, type WindowNode } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, useScene, type WindowNode } from '@fabrics/core'
 
 /**
  * Write what Wrap the corner, Merge windows or a placement at a corner planned: one batch, so one

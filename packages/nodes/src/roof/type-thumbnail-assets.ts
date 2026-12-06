@@ -1,4 +1,4 @@
-import type { RoofType } from '@pascal-app/core'
+import type { RoofType } from '@fabrics/core'
 
 // WebP payloads are bundled so node inspectors work in every consuming host.
 export const roofTypeThumbnails: Record<RoofType, string> = {

@@ -12,7 +12,7 @@ import {
   polygonInteriorPoint,
   type SeparatorNode,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Euler, Matrix4, Quaternion, Vector3 } from 'three'
 
 type Nodes = Readonly<Record<string, AnyNode>>

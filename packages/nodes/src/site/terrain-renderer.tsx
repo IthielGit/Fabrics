@@ -1,7 +1,7 @@
 'use client'
 
-import { type Ring, type SiteNode, terrainFieldOf, useLiveTerrain } from '@pascal-app/core'
-import { SITE_GROUND } from '@pascal-app/viewer'
+import { type Ring, type SiteNode, terrainFieldOf, useLiveTerrain } from '@fabrics/core'
+import { SITE_GROUND } from '@fabrics/viewer'
 import { useEffect, useMemo, useRef } from 'react'
 import type { Material } from 'three'
 import { GroundVeil } from './ground-veil'

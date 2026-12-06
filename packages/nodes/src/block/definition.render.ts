@@ -2,7 +2,7 @@ import {
   type BlockNode as BlockNodeType,
   blockSlots,
   createBoxBlockTopology,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { perNodeGeometryBatchable } from '../shared/node-batch/batchable'
 import { blockFaceHost } from './face-host'

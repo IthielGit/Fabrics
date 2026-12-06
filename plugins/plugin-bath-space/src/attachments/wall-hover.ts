@@ -1,4 +1,4 @@
-import type { WallEvent } from '@pascal-app/core'
+import type { WallEvent } from '@fabrics/core'
 
 export function createWallHoverHandlers<T extends { wallId: string }>(
   resolve: (event: WallEvent) => T | null,

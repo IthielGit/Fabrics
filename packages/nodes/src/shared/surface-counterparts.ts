@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId } from '@fabrics/core'
 
 const POINT_EPSILON = 1e-6
 

@@ -4,8 +4,8 @@ import {
   PipeFittingNode,
   PipeSegmentNode,
   type PortConnection,
-} from '@pascal-app/core'
-import type { ScenePort } from '@pascal-app/editor/distribution'
+} from '@fabrics/core'
+import type { ScenePort } from '@fabrics/editor/distribution'
 import { getPipeFittingPorts } from '../pipe-fitting/ports'
 import { planPipeElbowAtPort } from './auto-fitting'
 import { planPipeRunTranslationOffsets } from './pipe-run-translation-offset'

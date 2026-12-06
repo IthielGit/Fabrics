@@ -1,4 +1,4 @@
-import { type AnyNode, type AnyNodeId, findLevelAncestorId, nodeRegistry } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, findLevelAncestorId, nodeRegistry } from '@fabrics/core'
 
 type Nodes = Readonly<Record<string, AnyNode>>
 

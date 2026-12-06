@@ -1,5 +1,5 @@
-import { PipeFittingNode, PipeSegmentNode } from '@pascal-app/core'
-import type { RunBodyHit } from '@pascal-app/editor/distribution'
+import { PipeFittingNode, PipeSegmentNode } from '@fabrics/core'
+import type { RunBodyHit } from '@fabrics/editor/distribution'
 import { Euler, Quaternion, Vector3 } from 'three'
 import { pipeFittingLegLength } from './ports'
 

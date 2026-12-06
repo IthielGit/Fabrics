@@ -1,4 +1,4 @@
-import type { NodePort, PipeFittingNode } from '@pascal-app/core'
+import type { NodePort, PipeFittingNode } from '@fabrics/core'
 import { Euler, Quaternion, Vector3 } from 'three'
 import type { serializePoolPipeInput } from '../editor/pool-pipe-plan'
 import { searchPoolPipeLayout } from './pool-pipe-search'

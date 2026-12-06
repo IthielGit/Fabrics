@@ -1,5 +1,5 @@
 import { showerFlangeFloorplan } from './floorplan'
-import type { NodeDefinition, AnyNodeId } from '@pascal-app/core'
+import type { NodeDefinition, AnyNodeId } from '@fabrics/core'
 import { createSlotPaint } from '../freestanding-vanity/paint'
 import { SHOWER_FLANGE, ShowerFlangeNode } from './schema'
 import { buildShowerFlangeGeometry } from './geometry'

@@ -1,8 +1,8 @@
 'use client'
 
-import { emitter, type SnapshotSavedEvent, usePascalI18n } from '@pascal-app/core'
-import { isTypingTarget, SNAPSHOT_MAX_EDGE } from '@pascal-app/viewer'
-import { useFirstPersonHud, useIsMobile, WalkthroughCrosshair } from '@pascal-app/viewer/ui'
+import { emitter, type SnapshotSavedEvent, usePascalI18n } from '@fabrics/core'
+import { isTypingTarget, SNAPSHOT_MAX_EDGE } from '@fabrics/viewer'
+import { useFirstPersonHud, useIsMobile, WalkthroughCrosshair } from '@fabrics/viewer/ui'
 import {
   Check,
   Crop,

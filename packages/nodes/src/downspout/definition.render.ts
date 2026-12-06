@@ -1,4 +1,4 @@
-import { DownspoutNode as DownspoutNodeSchema, downspoutSlots } from '@pascal-app/core'
+import { DownspoutNode as DownspoutNodeSchema, downspoutSlots } from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { DownspoutNode } from './schema'
 

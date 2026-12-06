@@ -1,4 +1,4 @@
-import { PipeFittingNode, PipeSegmentNode, type NodePort } from '@pascal-app/core'
+import { PipeFittingNode, PipeSegmentNode, type NodePort } from '@fabrics/core'
 import { Box3, Euler, Matrix4, Vector3 } from 'three'
 import { rotateVectorXYZ } from '../core/connection-ports'
 import { getPumpPortsLocal } from '../pump/core/ports'

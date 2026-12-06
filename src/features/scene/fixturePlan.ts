@@ -1,4 +1,4 @@
-import { ColumnNode, ItemNode, RoofNode, RoofSegmentNode, SeparatorNode } from '@pascal-app/core'
+import { ColumnNode, ItemNode, RoofNode, RoofSegmentNode, SeparatorNode } from '@fabrics/core'
 import type { CanvasElement, FabricsDocument, Level, WallMaterial } from '../../types/document'
 import { fabricsToScene } from './migrate/fromFabrics'
 import type { PlanScene, SceneNodeData } from './sceneTypes'

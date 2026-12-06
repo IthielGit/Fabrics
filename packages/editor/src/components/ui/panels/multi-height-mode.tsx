@@ -12,11 +12,11 @@ import {
   terrainSupportLift,
   useScene,
   type WallNode, usePascalI18n,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { useCallback } from 'react'
 import { useShallow } from 'zustand/react/shallow'
-import { formatLinearMeasurement } from '@pascal-app/core'
+import { formatLinearMeasurement } from '@fabrics/core'
 import { SegmentedControl } from '../controls/segmented-control'
 import { SliderControl } from '../controls/slider-control'
 import {

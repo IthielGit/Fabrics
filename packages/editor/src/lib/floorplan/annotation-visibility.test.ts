@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
-import type { FloorplanGeometry } from '@pascal-app/core'
-import { floorplanGeometryMetadata, withFloorplanGeometryMetadata } from '@pascal-app/core'
+import type { FloorplanGeometry } from '@fabrics/core'
+import { floorplanGeometryMetadata, withFloorplanGeometryMetadata } from '@fabrics/core'
 import {
   DEFAULT_FLOORPLAN_ANNOTATION_VISIBILITY,
   filterFloorplanAnnotationGeometry,

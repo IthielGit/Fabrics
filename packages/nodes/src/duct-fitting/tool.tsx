@@ -1,6 +1,6 @@
 'use client'
 
-import { DuctFittingNode, emitter, type GridEvent, usePascalI18n, useScene } from '@pascal-app/core'
+import { DuctFittingNode, emitter, type GridEvent, usePascalI18n, useScene } from '@fabrics/core'
 import {
   CursorSphere,
   EDITOR_LAYER,
@@ -10,14 +10,14 @@ import {
   triggerSFX,
   useEditor,
   useInteractionScope,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import {
   alignDrawPoint,
   clearDrawAlignment,
   collectScenePorts,
   type ScenePort,
-} from '@pascal-app/editor/distribution'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor/distribution'
+import { useViewer } from '@fabrics/viewer'
 import { Html } from '@react-three/drei'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Euler, type Material, Mesh, Quaternion, Vector3 } from 'three'

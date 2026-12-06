@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { LevelNode, WallNode, type AnyNode } from '@pascal-app/core'
+import { LevelNode, WallNode, type AnyNode } from '@fabrics/core'
 import { BathtubNode } from './schema'
 import { bathWallSnap } from './wall-snap'
 import { bathMovePose } from './floorplan-move'

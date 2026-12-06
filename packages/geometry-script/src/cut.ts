@@ -1,4 +1,4 @@
-import { difference, type MultiPolygon, type Ring, union } from '@pascal-app/core/polygon-boolean'
+import { difference, type MultiPolygon, type Ring, union } from '@fabrics/core/polygon-boolean'
 import * as THREE from 'three'
 import { Brush, Evaluator, HOLLOW_INTERSECTION, INTERSECTION } from 'three-bvh-csg'
 

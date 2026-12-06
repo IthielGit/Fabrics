@@ -1,6 +1,6 @@
 'use client'
 
-import { SliderControl } from '@pascal-app/editor'
+import { SliderControl } from '@fabrics/editor'
 import { STONE_LAYOUT_DEFAULTS, type PathwayNode } from '../domain/schema'
 
 export function StoneLayoutControl({ node, onUpdate }: {

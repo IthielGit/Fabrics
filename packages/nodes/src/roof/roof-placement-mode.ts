@@ -1,4 +1,4 @@
-import { useEditor } from '@pascal-app/editor'
+import { useEditor } from '@fabrics/editor'
 import { create } from 'zustand'
 
 export type RoofPlacementMode = 'auto' | 'ground' | 'roof'

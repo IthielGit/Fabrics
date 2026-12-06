@@ -4,7 +4,7 @@ import {
   beamTopElevation,
   type HandleDescriptor,
   type SceneApi,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 import {
   clearStructuralElevationGuide,
@@ -13,9 +13,9 @@ import {
   PANEL_MODEL_EXTENSION,
   publishStructuralElevationGuide,
   resolveStructuralElevationSnap,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import type { NodeEditContribution } from '../definition-contributions'
 import { beamToolOptions } from './draft-settings'
 import { beamEndpointAffordance } from './floorplan-affordances'

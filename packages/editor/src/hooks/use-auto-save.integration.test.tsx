@@ -9,7 +9,7 @@ import {
   LevelNode,
   SiteNode,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { create } from '@react-three/test-renderer'
 import { type SaveStatus, useAutoSave } from './use-auto-save'
 

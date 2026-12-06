@@ -7,7 +7,7 @@ import {
   NEW_COLUMN_SLOTS,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { installMountedScene } from '../__tests__/harness'
 import { columnPresetUpdates, columnSectionReset } from './presets'
 import { createColumnPropertyPreview } from './property-preview'

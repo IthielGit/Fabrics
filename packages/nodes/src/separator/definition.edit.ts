@@ -1,4 +1,4 @@
-import type { SeparatorNode } from '@pascal-app/core'
+import type { SeparatorNode } from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import { separatorMoveEndpointAffordance } from './floorplan-affordances'
 

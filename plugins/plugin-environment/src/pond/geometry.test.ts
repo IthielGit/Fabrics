@@ -6,7 +6,7 @@ import {
   type GeometryContext,
   SiteNode,
   type SiteNode as SiteNodeValue,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { describe, expect, test } from 'bun:test'
 import { Mesh } from 'three'
 import { buildPondGeometry } from './geometry'

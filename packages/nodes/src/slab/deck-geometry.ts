@@ -27,13 +27,13 @@ import {
   surfaceHeightAt,
   terrainFieldOf,
   type ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type ColorPreset,
   createSurfaceRoleMaterial,
   type RenderShading,
   resolveSlotDefaultMaterial,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import {
   BufferGeometry,
   Float32BufferAttribute,

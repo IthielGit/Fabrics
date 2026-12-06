@@ -1,5 +1,5 @@
-import type { FloorplanGeometry } from '@pascal-app/core'
-import { type FloorplanAnnotationRole, readFloorplanGeometryMetadata } from '@pascal-app/core'
+import type { FloorplanGeometry } from '@fabrics/core'
+import { type FloorplanAnnotationRole, readFloorplanGeometryMetadata } from '@fabrics/core'
 
 export type FloorplanAnnotationCategory =
   | 'automaticDimensions'

@@ -1,4 +1,4 @@
-import type { AnyNode, GeometryContext } from '@pascal-app/core'
+import type { AnyNode, GeometryContext } from '@fabrics/core'
 import { PondNode } from '../pond/schema'
 import { pondCapacity } from '../pond/terrain'
 import { poolCutoutsFor, subtractPoolCutouts, type PoolCutoutSurface } from '../shared/pool-cutouts'

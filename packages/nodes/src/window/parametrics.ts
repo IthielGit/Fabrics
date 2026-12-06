@@ -1,5 +1,5 @@
-import type { AnyNode, AnyNodeId, ParametricDescriptor } from '@pascal-app/core'
-import { unwrapCorner } from '@pascal-app/core/building'
+import type { AnyNode, AnyNodeId, ParametricDescriptor } from '@fabrics/core'
+import { unwrapCorner } from '@fabrics/core/building'
 import type { WindowNode } from './schema'
 
 /**

@@ -5,7 +5,7 @@ import {
   nodeRegistry,
   registerNode,
   StairNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { z } from 'zod'
 import { surfaceTransitionProfile } from './surface-transition'
 

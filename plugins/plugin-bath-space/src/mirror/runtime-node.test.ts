@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { useLiveNodeOverrides } from "@pascal-app/core";
+import { useLiveNodeOverrides } from "@fabrics/core";
 import { MirrorNode } from "./schema";
 import { readMirrorNode } from "./runtime-node";
 test("runtime node cache reuses static parsing and refreshes live dimensions", () => {

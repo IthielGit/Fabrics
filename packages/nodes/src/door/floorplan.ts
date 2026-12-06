@@ -4,7 +4,7 @@ import type {
   FloorplanPoint,
   GeometryContext,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   getDoorOpeningSize,
   getWallBodyCenterOffset,
@@ -12,7 +12,7 @@ import {
   readFloorplanContext,
   readFloorplanGeometryMetadata,
   withFloorplanGeometryMetadata,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { buildOpeningCasingPlan } from '../shared/opening-casing'
 import {
   buildOpeningMarkAnnotation,

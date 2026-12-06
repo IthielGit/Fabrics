@@ -49,7 +49,7 @@ type LooseNode = Record<string, unknown>
 type LooseNodes = Readonly<Record<string, LooseNode>>
 
 /** Plugin-local mirror of the host's MovableParentFrame contract (the pinned
- * @pascal-app/core types predate it — cast at the attach point, like the
+ * @fabrics/core types predate it — cast at the attach point, like the
  * service definition does). `onCommit` is part of the host contract but is
  * OPTIONAL — and intentionally absent here (see the module doc). */
 export type DeviceParentFrame = {

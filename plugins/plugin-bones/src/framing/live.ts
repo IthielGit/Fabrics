@@ -1,4 +1,4 @@
-import type { LiveNodeOverrides } from '@pascal-app/core'
+import type { LiveNodeOverrides } from '@fabrics/core'
 
 /**
  * Live-drag reactivity (night-6, user report): the host's move/placement

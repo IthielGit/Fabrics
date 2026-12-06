@@ -1,5 +1,5 @@
 import {expect,test} from 'bun:test'
-import {LevelNode,WallNode} from '@pascal-app/core'
+import {LevelNode,WallNode} from '@fabrics/core'
 import {MirrorNode} from './schema'
 import {mirrorEdit,mirrorHandles} from './handles'
 import {mirrorSection} from './section'

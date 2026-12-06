@@ -38,7 +38,7 @@ import {
   terrainFieldOf,
   useScene,
   withHostedCutterHoles,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   applyMaterialPresetToMaterials,
   buildTerrainPerimeterFillGeometry,
@@ -51,7 +51,7 @@ import {
   registerMaterialCacheCleanup,
   resolveMaterialRef,
   resolveSlotDefaultMaterial,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { type BufferGeometry, FrontSide, Group, type Material, Mesh, type Texture } from 'three'
 import { generateFenceSlotGeometries } from '../fence/geometry-parts'
 import { creaseCrossings } from '../site/terrain-drape'

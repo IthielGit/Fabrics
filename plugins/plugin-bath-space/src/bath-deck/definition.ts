@@ -1,5 +1,5 @@
 import { clearBasinServiceLinks } from '../attachments/lifecycle'
-import type { NodeDefinition } from '@pascal-app/core'
+import type { NodeDefinition } from '@fabrics/core'
 import { createSlotPaint } from '../freestanding-vanity/paint'
 import { BATH_DECK, BathDeckNode } from './schema'
 import { buildBathDeckGeometry } from './geometry'

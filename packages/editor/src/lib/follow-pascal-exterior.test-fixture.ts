@@ -1,8 +1,8 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 
 // What the nodes package declares as `capabilities.exterior` for its wall, door and window, written
 // out for the tests that register their own throw-away kinds (`packages/editor` does not import
-// `@pascal-app/nodes`).
+// `@fabrics/nodes`).
 
 /** A wall with an outdoor face. */
 export const wallExterior = (node: AnyNode) =>

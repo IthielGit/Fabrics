@@ -1,9 +1,9 @@
 'use client'
 
-import type { AnyNode, AnyNodeId } from '@pascal-app/core'
-import { useLocale, usePascalI18n, useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
-import { FloorplanDimensionHitsProvider } from '@pascal-app/viewer/ui'
+import type { AnyNode, AnyNodeId } from '@fabrics/core'
+import { useLocale, usePascalI18n, useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
+import { FloorplanDimensionHitsProvider } from '@fabrics/viewer/ui'
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {

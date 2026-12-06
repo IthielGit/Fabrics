@@ -1,4 +1,4 @@
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { InlineCommentComposer } from '../components/editor/CommentComposerOverlay'
 import CommentsPanel from '../components/editor/CommentsPanel'
 import { commentDraftTarget } from '../features/scene/commentDraft'

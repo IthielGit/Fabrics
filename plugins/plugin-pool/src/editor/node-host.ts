@@ -1,7 +1,7 @@
 'use client'
 
-import { useRegistry, type AnyNode } from '@pascal-app/core'
-import { useNodeEvents } from '@pascal-app/viewer'
+import { useRegistry, type AnyNode } from '@fabrics/core'
+import { useNodeEvents } from '@fabrics/viewer'
 import { useLayoutEffect, type RefObject } from 'react'
 import { applyPoolColors, poolColors } from '../core/paint'
 import type { Group } from 'three'

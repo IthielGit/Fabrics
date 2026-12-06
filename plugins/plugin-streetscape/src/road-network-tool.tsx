@@ -11,10 +11,10 @@ import {
 	resolveAlignment,
 	snapPointToGrid,
 	useScene,
-} from "@pascal-app/core";
-import * as PascalEditor from '@pascal-app/editor';
-import { CursorSphere, EDITOR_LAYER, triggerSFX, useEditor } from "@pascal-app/editor";
-import { useViewer } from "@pascal-app/viewer";
+} from "@fabrics/core";
+import * as PascalEditor from '@fabrics/editor';
+import { CursorSphere, EDITOR_LAYER, triggerSFX, useEditor } from "@fabrics/editor";
+import { useViewer } from "@fabrics/viewer";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Group } from "three";
 import { buildRoadCrossSection } from "./road-cross-section";

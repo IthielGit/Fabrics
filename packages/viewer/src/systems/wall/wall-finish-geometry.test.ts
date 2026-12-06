@@ -16,7 +16,7 @@ import {
   WindowNode,
   wallFinishMaterialIndex,
   ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import * as THREE from 'three'
 import { getWallFinishRefs } from './wall-finish-data'
 import plainGolden from './wall-finish-plain-golden.json'

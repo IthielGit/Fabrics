@@ -1,9 +1,9 @@
 import { afterEach, expect, test } from 'bun:test'
-import { SeparatorNode, sceneRegistry, useScene, ZoneNode } from '@pascal-app/core'
-import { useEditor } from '@pascal-app/editor'
-import { builtinPlugin } from '@pascal-app/nodes'
-import { renderPlugin } from '@pascal-app/nodes/render'
-import { useViewer } from '@pascal-app/viewer'
+import { SeparatorNode, sceneRegistry, useScene, ZoneNode } from '@fabrics/core'
+import { useEditor } from '@fabrics/editor'
+import { builtinPlugin } from '@fabrics/nodes'
+import { renderPlugin } from '@fabrics/nodes/render'
+import { useViewer } from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 
 const originalScene = useScene.getState()

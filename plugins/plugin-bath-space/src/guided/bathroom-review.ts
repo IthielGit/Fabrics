@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { vanityLevelId } from '../freestanding-vanity/wall-placement'
 import { isBasinKind } from '../countertop-basin/schema'
 import { tapOccupancySlot } from '../countertop-basin/tap-attachment'

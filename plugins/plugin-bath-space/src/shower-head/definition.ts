@@ -1,4 +1,4 @@
-import type { NodeDefinition,AnyNodeId } from '@pascal-app/core'
+import type { NodeDefinition,AnyNodeId } from '@fabrics/core'
 import { createSlotPaint } from '../freestanding-vanity/paint'
 import { ShowerHeadNode,SHOWER_HEAD } from './schema'
 import { buildShowerHeadGeometry,showerHeadGeometryKey } from './geometry'

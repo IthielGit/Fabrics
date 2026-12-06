@@ -1,5 +1,5 @@
-import { type AnyNodeId, useScene } from '@pascal-app/core'
-import { isTypingTarget, useViewer } from '@pascal-app/viewer'
+import { type AnyNodeId, useScene } from '@fabrics/core'
+import { isTypingTarget, useViewer } from '@fabrics/viewer'
 import { create } from 'zustand'
 import { hasLiveGestures } from '../lib/gesture-lifecycle'
 import { removeWallRegion } from '../lib/paint-regions'

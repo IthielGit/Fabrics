@@ -6,7 +6,7 @@ import {
   sceneRegistry,
   type SceneApi,
   useLiveTerrain,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useEffect } from 'react'
 import type { Object3D } from 'three'
 import { updateSurfaceMaterialTerrain } from './geometry'

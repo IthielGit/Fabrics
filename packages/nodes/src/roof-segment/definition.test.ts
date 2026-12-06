@@ -15,9 +15,9 @@ import {
   type SceneApi,
   useScene,
   WallNode,
-} from '@pascal-app/core'
-import { useEditor, useInteractionScope } from '@pascal-app/editor'
-import { renderPlugin } from '@pascal-app/nodes/render'
+} from '@fabrics/core'
+import { useEditor, useInteractionScope } from '@fabrics/editor'
+import { renderPlugin } from '@fabrics/nodes/render'
 import { roofSegmentDefinition } from './definition'
 
 function segment(overrides: Partial<RoofSegmentNode> = {}): RoofSegmentNode {

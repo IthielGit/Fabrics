@@ -7,7 +7,7 @@ import {
   liftedManualSlab,
   nodeRegistry,
   type SlabNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { FenceNode } from './schema'
 
 /**

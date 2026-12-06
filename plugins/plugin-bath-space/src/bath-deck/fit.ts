@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { BathtubNode, bathUsesDeck } from '../bathtub/schema'
 import { BathDeckNode } from './schema'
 import { deckBaths } from './geometry'

@@ -9,7 +9,7 @@ import {
   useScene,
   type WallNode,
   type WallPlanPoint,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { runRoomHandleDrag } from './room-handle-drag'
 import { applyRoomPlan } from './room-structure-commands'
 import { levelSeparatorLines } from './separator-lines'

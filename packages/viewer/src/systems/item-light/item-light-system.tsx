@@ -1,5 +1,5 @@
-import type { AnyNodeId, LevelNode } from '@pascal-app/core'
-import { findLevelAncestorId, sceneRegistry, useScene } from '@pascal-app/core'
+import type { AnyNodeId, LevelNode } from '@fabrics/core'
+import { findLevelAncestorId, sceneRegistry, useScene } from '@fabrics/core'
 import { useThree } from '@react-three/fiber'
 import { SCENE_LAYER } from '../../lib/layers'
 import { type LightSource, useItemLightPool } from '../../store/use-item-light-pool'

@@ -1,4 +1,4 @@
-import { EyebrowVentNode as EyebrowVentNodeSchema, eyebrowVentSlots } from '@pascal-app/core'
+import { EyebrowVentNode as EyebrowVentNodeSchema, eyebrowVentSlots } from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { buildEyebrowVentFloorplan } from './floorplan'
 import { EyebrowVentNode } from './schema'

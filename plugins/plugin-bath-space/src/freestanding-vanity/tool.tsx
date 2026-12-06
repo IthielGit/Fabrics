@@ -8,18 +8,18 @@ import {
   type AnyNodeId,
   type GridEvent,
   type GroupMoveSnapResult,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   isGridSnapActive,
   isMagneticSnapActive,
   triggerSFX,
   useEditor,
   usePlacementPreview,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { floorPlacementPose, type FloorPlacementPose } from '../floor-support/placement'
 import { floorPointerEvent } from '../floor-support/pointer'
 import { useThree } from '@react-three/fiber'
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useMemo, useState } from 'react'
 import { Vector2, Vector3, type Material, type Mesh } from 'three'
 import { WallPlacementGhost } from '../attachments/wall-placement-ghost'

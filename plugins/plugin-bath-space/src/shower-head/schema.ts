@@ -1,4 +1,4 @@
-import { BaseNode, nodeType, objectId } from '@pascal-app/core'
+import { BaseNode, nodeType, objectId } from '@fabrics/core'
 import { z } from 'zod'
 export const SHOWER_HEAD = 'bath-space:shower-head'
 const styles = ['round-rain', 'square-rain', 'soft-square', 'rectangular', 'compact', 'bell'] as const

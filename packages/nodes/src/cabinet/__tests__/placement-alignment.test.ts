@@ -6,8 +6,8 @@ import {
   nodeRegistry,
   registerNode,
   resolveAlignment,
-} from '@pascal-app/core'
-import { cabinetDefinition } from '@pascal-app/nodes'
+} from '@fabrics/core'
+import { cabinetDefinition } from '@fabrics/nodes'
 
 let restoreRegistry: () => void
 beforeEach(() => {

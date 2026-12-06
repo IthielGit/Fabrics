@@ -1,5 +1,5 @@
 import { hardscapeSchedule } from '../editor/schedules'
-import type { NodeDefinition } from '@pascal-app/core'
+import type { NodeDefinition } from '@fabrics/core'
 import { GROUND_AREA_KIND, GroundAreaNode } from './domain/schema'
 import { buildGroundAreaFloorplan, buildGroundAreaLiveGeometry } from './rendering/geometry'
 import { groundAreaFloorplanAffordances } from './editor/floorplan-affordances'

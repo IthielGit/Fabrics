@@ -7,7 +7,7 @@ import {
   type NodeCategory,
   nodeRegistry,
   registerNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { z } from 'zod'
 import { splitFloorplanOverlay } from '../../components/editor-2d/renderers/floorplan-registry-layer'
 import {

@@ -1,5 +1,5 @@
-import { formatAreaLabel, formatLinearMeasurement } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { formatAreaLabel, formatLinearMeasurement } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { describe, expect, it } from 'vitest'
 import { centimetrePatch, pinCentimetres } from './lengthUnits'
 

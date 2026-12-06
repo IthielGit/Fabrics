@@ -1,5 +1,5 @@
-import { type AnyNodeId, type ImportedMeshNode, useScene } from '@pascal-app/core'
-import { registerMaterialCacheCleanup } from '@pascal-app/viewer'
+import { type AnyNodeId, type ImportedMeshNode, useScene } from '@fabrics/core'
+import { registerMaterialCacheCleanup } from '@fabrics/viewer'
 import {
   BufferGeometry,
   Float32BufferAttribute,

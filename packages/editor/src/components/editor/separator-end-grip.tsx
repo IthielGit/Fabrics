@@ -1,6 +1,6 @@
 'use client'
 
-import { type SeparatorNode, sceneRegistry } from '@pascal-app/core'
+import { type SeparatorNode, sceneRegistry } from '@fabrics/core'
 import { type ThreeEvent, useThree } from '@react-three/fiber'
 import { useState } from 'react'
 import { OrthographicCamera, Plane, Vector2, Vector3 } from 'three'

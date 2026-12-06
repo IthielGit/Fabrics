@@ -1,6 +1,6 @@
 'use client'
-import { type AnyNode, type AnyNodeId, sceneRegistry, useScene, useLiveNodeOverrides } from '@pascal-app/core'
-import { ARROW_SCALE, HandleArrow, isGridSnapActive, useEditor, swallowNextClick, useViewer } from '@pascal-app/editor'
+import { type AnyNode, type AnyNodeId, sceneRegistry, useScene, useLiveNodeOverrides } from '@fabrics/core'
+import { ARROW_SCALE, HandleArrow, isGridSnapActive, useEditor, swallowNextClick, useViewer } from '@fabrics/editor'
 import { useThree, type ThreeEvent, createPortal } from '@react-three/fiber'
 import { useEffect, useRef, useState } from 'react'
 import { type Object3D, OrthographicCamera, Plane, Vector2, Vector3 } from 'three'

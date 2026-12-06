@@ -1,5 +1,5 @@
 import type { McpServer } from '@modelcontextprotocol/server'
-import { isAssetCatalogSource } from '@pascal-app/core/agent-operations'
+import { isAssetCatalogSource } from '@fabrics/core/agent-operations'
 import type { SceneOperations } from '../operations'
 import { type AssetCatalog, builtInCatalog } from '../tools/asset-catalog'
 

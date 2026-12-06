@@ -1,5 +1,5 @@
 import { test, expect } from 'bun:test'
-import { WallNode, type GeometryContext, type AnyNode } from '@pascal-app/core'
+import { WallNode, type GeometryContext, type AnyNode } from '@fabrics/core'
 import { Box3, Mesh } from 'three'
 import { BodyJetNode, bodyJetPresets, bodyJetPresetNode, bodyJetPresetParameters } from './schema'
 import { buildBodyJetGeometry } from './geometry'

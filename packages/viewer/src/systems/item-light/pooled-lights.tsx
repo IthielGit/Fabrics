@@ -1,6 +1,6 @@
 'use client'
 
-import type { LightSpot } from '@pascal-app/core'
+import type { LightSpot } from '@fabrics/core'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {

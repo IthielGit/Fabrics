@@ -17,11 +17,11 @@ import {
   measurementPrismVolume,
   readFloorplanContext,
   withFloorplanGeometryMetadata,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   measurementFloorplanPresentationColor,
   measurementPolygonLabelAnchor,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { measurementResolvedEditPoints } from './edit'
 import { resolveMeasurementNode } from './resolve'
 

@@ -46,8 +46,8 @@ function pascalPublicFiles() {
 
 // Paquets de Pascal (workspaces npm, M24 bis U2a) : Vite lit directement leurs sources TypeScript, sans
 // `build:pascal` ni pré-regroupement. Chaque entrée `exports` d'un paquet (`./dist/x/index.js`) devient un
-// alias vers sa source (`./src/x/index.ts`), sous-chemins compris (`@pascal-app/core/schema`,
-// `@pascal-app/viewer/ui`…) : une seule copie de chaque module, en source. Une modification du code de
+// alias vers sa source (`./src/x/index.ts`), sous-chemins compris (`@fabrics/core/schema`,
+// `@fabrics/viewer/ui`…) : une seule copie de chaque module, en source. Une modification du code de
 // Pascal est prise en compte au rechargement de la page, sans `--force`.
 const PASCAL_PACKAGES = fileURLToPath(new URL('./packages/', import.meta.url))
 const PASCAL_SOURCE_PACKAGES = ['core', 'viewer', 'nodes', 'editor', 'ifc-converter', 'geometry-script', 'mcp']
@@ -67,7 +67,7 @@ function pascalSourceAliases(): Alias[] {
       const specifier = pkg.name + subpath.slice(1)
       const source = join(root, file.replace(/^\.\/dist\//, './src/'))
       if (specifier.includes('*')) {
-        // `@pascal-app/mcp/tools/*` : Vite complète l'extension (.ts).
+        // `@fabrics/mcp/tools/*` : Vite complète l'extension (.ts).
         const [before, after] = specifier.split('*')
         aliases.push({
           find: new RegExp(`^${escapeRegExp(before)}(.+)${escapeRegExp(after)}$`),
@@ -84,7 +84,7 @@ function pascalSourceAliases(): Alias[] {
   return aliases
 }
 
-// `@pascal-app/geometry-script/sandbox` : le programme de compilation des scripts de géométrie, regroupé
+// `@fabrics/geometry-script/sandbox` : le programme de compilation des scripts de géométrie, regroupé
 // en un seul fichier et fourni sous forme de texte (il est lancé dans un cadre isolé). Pascal le
 // fabriquait avec Bun à son build (`scripts/build-sandbox.ts`) ; ici Vite le regroupe au premier import.
 const GEOMETRY_SANDBOX = '\0fabrics-geometry-sandbox'
@@ -92,7 +92,7 @@ function geometrySandbox(): Plugin {
   return {
     name: 'fabrics-geometry-sandbox',
     resolveId(id) {
-      return id === '@pascal-app/geometry-script/sandbox' ? GEOMETRY_SANDBOX : null
+      return id === '@fabrics/geometry-script/sandbox' ? GEOMETRY_SANDBOX : null
     },
     async load(id) {
       if (id !== GEOMETRY_SANDBOX) return null
@@ -134,7 +134,7 @@ export default defineConfig({
         find: /^next\/dist\/shared\/lib\/(image-config|image-config-context\.shared-runtime|match-remote-pattern)$/,
         replacement: fileURLToPath(new URL('./src/pascal/NextInternalsShim.ts', import.meta.url)),
       },
-      // Sources des paquets de Pascal (`@pascal-app/core`, `/i18n`, `/schema`, viewer, nodes, editor…).
+      // Sources des paquets de Pascal (`@fabrics/core`, `/i18n`, `/schema`, viewer, nodes, editor…).
       ...pascalSourceAliases(),
       // Fichiers WebAssembly de web-ifc (M22, import IFC), dépendance de Pascal.
       {
@@ -144,26 +144,21 @@ export default defineConfig({
       // Composants de l'application Pascal repris tels quels (barre de vue, M19 A5) ; leurs imports
       // `@/…` désignent cette application (Fabrics n'utilise pas `@/`).
       {
-        find: /^@pascal-app-host\/(.*)$/,
+        find: /^@fabrics-host\/(.*)$/,
         replacement: `${fileURLToPath(new URL('./apps/editor/components/', import.meta.url))}$1`,
       },
       {
         find: /^@\/(.*)$/,
         replacement: `${fileURLToPath(new URL('./apps/editor/', import.meta.url))}$1`,
       },
-      // Modules d'extension de Pascal (arbres, environnement, piscine…, M19 A5) : fournis en source.
+      // Modules d'extension (arbres, environnement, piscine, réalité virtuelle…, M19 A5, U2b) : plugins/.
       {
-        find: /^@pascal-app\/plugin-([a-z-]+)$/,
+        find: /^@fabrics\/plugin-webxr\/editor$/,
+        replacement: fileURLToPath(new URL('./plugins/plugin-webxr/src/integrations/editor/index.ts', import.meta.url)),
+      },
+      {
+        find: /^@fabrics\/plugin-([a-z-]+)$/,
         replacement: `${fileURLToPath(new URL('./plugins/', import.meta.url))}plugin-$1/src/index.ts`,
-      },
-      // Module WebXR (réalité virtuelle, M19 A6) : fourni en source, chargé seulement s'il est installé.
-      {
-        find: /^@webxr\/plugin$/,
-        replacement: fileURLToPath(new URL('./node_modules/@webxr/plugin/src/index.ts', import.meta.url)),
-      },
-      {
-        find: /^@webxr\/plugin\/pascal-editor$/,
-        replacement: fileURLToPath(new URL('./node_modules/@webxr/plugin/src/integrations/pascal-editor/index.ts', import.meta.url)),
       },
     ],
     // Une seule copie de React et de three, comme l'impose Pascal (next.config.ts de son application).

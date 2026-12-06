@@ -1,4 +1,4 @@
-import type { FloorplanNodeExtension, FloorplanSchedule } from '@pascal-app/editor'
+import type { FloorplanNodeExtension, FloorplanSchedule } from '@fabrics/editor'
 import { fixtureInventory } from './inventory'
 
 export const bathroomDrawingSchedule: NonNullable<FloorplanNodeExtension['schedule']> = ({ siblings, nodes, unit }) => {

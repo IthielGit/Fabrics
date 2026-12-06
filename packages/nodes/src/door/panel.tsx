@@ -14,8 +14,8 @@ import {
   useInteractive,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
-import { DOOR_STYLES, doorStyleLook, doorStylesOf, doorTypeChange } from '@pascal-app/core/building'
+} from '@fabrics/core'
+import { DOOR_STYLES, doorStyleLook, doorStylesOf, doorTypeChange } from '@fabrics/core/building'
 import {
   ActionButton,
   ActionGroup,
@@ -29,8 +29,8 @@ import {
   ToggleControl,
   triggerSFX,
   useEditor,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { Copy, DoorOpen, FlipHorizontal2, Move, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useMemo } from 'react'
 import { AuthoredParams } from '../item/authored-params'

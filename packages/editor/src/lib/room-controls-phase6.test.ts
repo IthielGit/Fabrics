@@ -14,8 +14,8 @@ import {
   useLiveNodeOverrides,
   useScene,
   WallNode,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { createElement } from 'react'
 import { roomTransformSource } from '../components/editor/room-controls'
 import { commitDimensionValue } from '../components/editor-2d/renderers/floorplan-dimension-edit-overlay'

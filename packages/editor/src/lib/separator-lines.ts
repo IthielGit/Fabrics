@@ -1,4 +1,4 @@
-import type { AnyNode, SeparatorNode, WallNode } from '@pascal-app/core'
+import type { AnyNode, SeparatorNode, WallNode } from '@fabrics/core'
 
 /**
  * Invisible walls (room separators) as the wall snapping reads walls: a line

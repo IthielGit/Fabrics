@@ -1,4 +1,4 @@
-import type { BuildingPose } from '@pascal-app/core'
+import type { BuildingPose } from '@fabrics/core'
 import { type Object3D, Quaternion, Vector3 } from 'three'
 
 // Placement surfaces are world-space; the grid lives under the scalable XR

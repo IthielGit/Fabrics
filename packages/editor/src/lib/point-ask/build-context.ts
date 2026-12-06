@@ -4,8 +4,8 @@ import type {
   PointCamera,
   PointContext,
   PointTarget as PointContextTarget,
-} from '@pascal-app/core'
-import { sceneViewBounds } from '@pascal-app/core/agent-operations'
+} from '@fabrics/core'
+import { sceneViewBounds } from '@fabrics/core/agent-operations'
 import { describeTarget } from './describe-target'
 
 // What the agent receives when the person points (point-and-ask-spec.md section 5): ids first, in

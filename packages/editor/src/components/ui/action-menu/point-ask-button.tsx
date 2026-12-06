@@ -1,12 +1,12 @@
 'use client'
 
-import { useHasPointAskHandler, usePascalI18n } from '@pascal-app/core'
+import { useHasPointAskHandler, usePascalI18n } from '@fabrics/core'
 import { canPoint, enterPointMode, leavePointMode } from '../../../lib/point-ask/session'
 import { cn } from '../../../lib/utils'
 import useEditor from '../../../store/use-editor'
 import { usePointAsk } from '../../../store/use-point-ask'
 import { isViewVisible, VIEW_3D } from '../../../store/view-layout'
-import { ActionButton } from '@pascal-app/viewer/ui'
+import { ActionButton } from '@fabrics/viewer/ui'
 
 /**
  * Point and ask (key C): the toolbar's way into the mode where hovering names what Pascal would

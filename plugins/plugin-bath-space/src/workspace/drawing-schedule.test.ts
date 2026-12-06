@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { bathroomDrawingSchedule } from './drawing-schedule'
 
 const graph = (values: object[]) => Object.fromEntries(values.map(value => [(value as { id: string }).id, value])) as Record<string, AnyNode>

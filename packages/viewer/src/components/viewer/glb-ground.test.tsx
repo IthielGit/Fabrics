@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { nodeRegistry, SiteNode, WallNode } from '@pascal-app/core'
+import { nodeRegistry, SiteNode, WallNode } from '@fabrics/core'
 import { act, create } from '@react-three/test-renderer'
 import { Suspense } from 'react'
 import type { Mesh } from 'three'

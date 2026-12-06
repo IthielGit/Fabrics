@@ -1,6 +1,6 @@
 'use client'
 import { PanelSection, SliderControl, PanelButton } from '../inspector-controls'
-import { useScene } from '@pascal-app/core'
+import { useScene } from '@fabrics/core'
 
 import { basinTapHoleSpacing, basinTapLayoutChanges, type TapMountingLayout } from './tap-layout'
 import { basinTapMaximumHoleSpacing, type BasinNode } from './schema'

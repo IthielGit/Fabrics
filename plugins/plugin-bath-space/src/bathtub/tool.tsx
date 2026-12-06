@@ -10,15 +10,15 @@ import {
   type AnyNodeId,
   type GridEvent,
   type GroupMoveSnapResult,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   isGridSnapActive,
   isMagneticSnapActive,
   triggerSFX,
   useEditor,
   usePlacementPreview,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { floorPlacementPose, type FloorPlacementPose } from '../floor-support/placement'
 import { floorPointerEvent } from '../floor-support/pointer'
 import { createPortal, useThree } from '@react-three/fiber'

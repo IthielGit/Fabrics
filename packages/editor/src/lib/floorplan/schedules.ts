@@ -1,10 +1,10 @@
-import type { AnyNode, AnyNodeId, DoorNode, WallNode, WindowNode, ZoneNode } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId, DoorNode, WallNode, WindowNode, ZoneNode } from '@fabrics/core'
 import {
   deriveZoneQuantityReport,
   type FloorplanSchedule,
   resolveHostedOpeningFrameDepth,
   resolveMarkDetail,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { collectFloorplanSchedules } from './floorplan-export'
 
 /**

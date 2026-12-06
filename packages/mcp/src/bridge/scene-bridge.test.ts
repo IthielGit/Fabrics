@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
-import { AGENT_OPERATIONS } from '@pascal-app/core/agent-operations'
+import { AGENT_OPERATIONS } from '@fabrics/core/agent-operations'
 import {
   BuildingNode,
   DoorNode,
@@ -8,7 +8,7 @@ import {
   SiteNode,
   WallNode,
   ZoneNode,
-} from '@pascal-app/core/schema'
+} from '@fabrics/core/schema'
 import { SceneBridge } from './scene-bridge'
 
 function tick() {

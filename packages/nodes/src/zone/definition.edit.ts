@@ -1,4 +1,4 @@
-import type { FloorplanNodeExtension } from '@pascal-app/editor'
+import type { FloorplanNodeExtension } from '@fabrics/editor'
 import type { NodeEditContribution } from '../definition-contributions'
 import { buildZoneContextualDimensions } from './contextual-dimensions'
 import {

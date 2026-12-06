@@ -1,6 +1,6 @@
 # Pascal Environment
 
-`@pascal-app/plugin-environment` is a standalone Pascal plugin for terrain-dependent environment creation.
+`@fabrics/plugin-environment` is a standalone Pascal plugin for terrain-dependent environment creation.
 
 ## Current state
 
@@ -179,7 +179,7 @@ affected path in the host as well. Dated validation results belong in the
 With Environment already installed in the sibling `editor` checkout:
 
 - `bun run sync:pascal` refreshes the installed package manifest and replaces its
-  source under `editor/apps/editor/node_modules/@pascal-app/plugin-environment`.
+  source under `editor/apps/editor/node_modules/@fabrics/plugin-environment`.
 - `bun run dev:pascal` performs the same synchronization and keeps watching for
   source changes. `PASCAL_EDITOR_ROOT` can select another host checkout.
 - `bun run check-types:pascal` and `bun run test:pascal [paths...]` synchronize first,
@@ -505,8 +505,8 @@ import {
   EnvironmentLabControls,
   createEnvironmentLabFixture,
   initializeEnvironmentLabFixture,
-} from '@pascal-app/plugin-environment/lab'
-import { ENVIRONMENT_LAB_CASES } from '@pascal-app/plugin-environment/lab/catalog'
+} from '@fabrics/plugin-environment/lab'
+import { ENVIRONMENT_LAB_CASES } from '@fabrics/plugin-environment/lab/catalog'
 
 const fixture = createEnvironmentLabFixture('living-landscape', 'daylight')
 initializeEnvironmentLabFixture('living-landscape', fixture)

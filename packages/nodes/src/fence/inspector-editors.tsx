@@ -21,8 +21,8 @@ import {
   sampleFenceSpline,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
-import { SliderControl } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { SliderControl } from '@fabrics/editor'
 
 export function FencePatternInfo({ node }: { node: FenceNode }) {
   const i18n = usePascalI18n()

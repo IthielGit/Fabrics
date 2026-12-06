@@ -9,9 +9,9 @@ import {
   RoofSegmentNode,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
-import { getActiveSnapContext, useEditor } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { getActiveSnapContext, useEditor } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { act } from '@react-three/test-renderer'
 import type { ComponentType } from 'react'
 import { Group } from 'three'

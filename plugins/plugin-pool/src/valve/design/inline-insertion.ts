@@ -1,4 +1,4 @@
-import { PipeSegmentNode } from '@pascal-app/core'
+import { PipeSegmentNode } from '@fabrics/core'
 import { Euler, Quaternion, Vector3 } from 'three'
 import { getValvePortsLocal } from '../core/ports'
 import { PoolValveNode } from '../core/schema'

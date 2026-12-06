@@ -1,4 +1,4 @@
-import type { HandleDescriptor, NodeDefinition } from '@pascal-app/core'
+import type { HandleDescriptor, NodeDefinition } from '@fabrics/core'
 import { buildTrussRoadwayLightFloorplan } from './truss-roadway-light-floorplan'
 import { resolveTrussRoadwayLightLayout } from './truss-roadway-light-geometry'
 import { trussRoadwayLightParametrics } from './truss-roadway-light-parametrics'

@@ -1,5 +1,5 @@
-import { useViewer } from '@pascal-app/viewer'
-import { useBelowGrade, useGroundWindowBox } from '@pascal-app/viewer/ui'
+import { useViewer } from '@fabrics/viewer'
+import { useBelowGrade, useGroundWindowBox } from '@fabrics/viewer/ui'
 import { useEffect } from 'react'
 import useEditor, { type CaptureMode } from '../store/use-editor'
 

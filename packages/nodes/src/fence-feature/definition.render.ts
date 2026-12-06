@@ -1,4 +1,4 @@
-import { FenceGateNode, FenceOpeningNode } from '@pascal-app/core'
+import { FenceGateNode, FenceOpeningNode } from '@fabrics/core'
 
 import { AnimationClip, type Object3D, QuaternionKeyframeTrack } from 'three'
 import type { NodeRenderDefinition } from '../definition-contributions'

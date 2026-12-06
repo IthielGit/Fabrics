@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
-import type { FloorplanGeometry } from '@pascal-app/core'
-import { floorplanGeometryMetadata } from '@pascal-app/core'
+import type { FloorplanGeometry } from '@fabrics/core'
+import { floorplanGeometryMetadata } from '@fabrics/core'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { FloorplanGeometryRenderer } from './floorplan-geometry-renderer'
 

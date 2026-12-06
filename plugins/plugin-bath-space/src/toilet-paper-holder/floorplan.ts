@@ -1,5 +1,5 @@
-import {useScene,useLiveNodeOverrides,type FloorplanMoveTarget,type GeometryContext,type AnyNode,type AnyNodeId} from '@pascal-app/core'
-import {isGridSnapActive,useEditor} from '@pascal-app/editor'
+import {useScene,useLiveNodeOverrides,type FloorplanMoveTarget,type GeometryContext,type AnyNode,type AnyNodeId} from '@fabrics/core'
+import {isGridSnapActive,useEditor} from '@fabrics/editor'
 import {vanityLevelId} from '../freestanding-vanity/wall-placement'
 import {holderPlacementInPlan,holderPlanPose,type HolderPlacement} from './placement'
 import type {ToiletPaperHolderNode} from './schema'

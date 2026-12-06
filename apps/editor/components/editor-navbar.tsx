@@ -1,7 +1,7 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
-import { useEditor } from '@pascal-app/editor'
+import { usePascalI18n } from '@fabrics/core'
+import { useEditor } from '@fabrics/editor'
 import { Eye, Pencil, Share2 } from 'lucide-react'
 import Link from 'next/link'
 import { type KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react'

@@ -1,5 +1,5 @@
 import { beforeEach, expect, test } from 'bun:test'
-import { emitter } from '@pascal-app/core'
+import { emitter } from '@fabrics/core'
 import { cancelActiveTool, useKeyboard } from '../../hooks/use-keyboard'
 import useEditor from '../../store/use-editor'
 import {

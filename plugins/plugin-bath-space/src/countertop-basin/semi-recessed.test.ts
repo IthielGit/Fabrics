@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { LevelNode, type AnyNode } from '@pascal-app/core'
+import { LevelNode, type AnyNode } from '@fabrics/core'
 import { Box3, Mesh, Raycaster, Vector3 } from 'three'
 import { FreestandingVanityNode } from '../freestanding-vanity/schema'
 import { buildFreestandingVanityGeometry } from '../freestanding-vanity/geometry'

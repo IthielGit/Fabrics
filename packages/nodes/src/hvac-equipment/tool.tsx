@@ -7,16 +7,16 @@ import {
   resolveSupportSlabPatch,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   isGridSnapActive,
   isMagneticSnapActive,
   isTypingTarget,
   triggerSFX,
   useEditor,
-} from '@pascal-app/editor'
-import { alignDrawPoint, clearDrawAlignment } from '@pascal-app/editor/distribution'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { alignDrawPoint, clearDrawAlignment } from '@fabrics/editor/distribution'
+import { useViewer } from '@fabrics/viewer'
 import { Html } from '@react-three/drei'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { subscribeAccessorySnapping } from '../shared/accessory-snapping'

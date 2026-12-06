@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test } from 'bun:test'
-import { BuildingNode, LevelNode, snapWorldXZToBuildingLocal, useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { BuildingNode, LevelNode, snapWorldXZToBuildingLocal, useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import useEditor from '../store/use-editor'
 import useInteractionScope from '../store/use-interaction-scope'
 import {

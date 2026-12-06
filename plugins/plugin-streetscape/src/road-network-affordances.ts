@@ -1,4 +1,4 @@
-import { type AnyNodeId, useLiveNodeOverrides, useScene } from '@pascal-app/core'
+import { type AnyNodeId, useLiveNodeOverrides, useScene } from '@fabrics/core'
 import { roadCurbCornerRadiusAtPlanPoint } from './road-network-corner-editing'
 import { moveRoadGraphNode } from './road-network-graph-editing'
 import { insertRoadSplinePoint } from './road-network-spline-handles'

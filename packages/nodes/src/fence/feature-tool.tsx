@@ -13,13 +13,13 @@ import {
   fenceWithFeatures,
   type GridEvent,
   useLiveNodeOverrides,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   markToolCancelConsumed,
   triggerSFX,
   useEditor,
   useRegistryToolContext,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { useEffect } from 'react'
 import { pickFenceTarget } from '../fence-feature/pick-target'
 

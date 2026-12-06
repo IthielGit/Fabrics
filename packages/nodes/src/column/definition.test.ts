@@ -8,7 +8,7 @@ import {
   nodeRegistry,
   registerNode,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { columnDefinition } from './definition'
 import { columnEditPatch } from './edit-policy'
 

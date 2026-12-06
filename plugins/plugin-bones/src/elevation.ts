@@ -1,4 +1,4 @@
-import { type AnyNode, getFloorStackedPosition, useScene } from '@pascal-app/core'
+import { type AnyNode, getFloorStackedPosition, useScene } from '@fabrics/core'
 
 /**
  * Where a member actually rests: its stored base plus whatever the host elects

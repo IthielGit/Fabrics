@@ -1,5 +1,5 @@
-import type { NodeDeletionPlan, NodeDeletionScene } from '@pascal-app/core'
-import type { SceneGraph } from '@pascal-app/core/clone-scene-graph'
+import type { NodeDeletionPlan, NodeDeletionScene } from '@fabrics/core'
+import type { SceneGraph } from '@fabrics/core/clone-scene-graph'
 import type {
   AnyNode,
   AnyNodeId,
@@ -8,7 +8,7 @@ import type {
   CollectionId,
   SceneMaterial,
   SceneMaterialId,
-} from '@pascal-app/core/schema'
+} from '@fabrics/core/schema'
 import type { ZodType } from 'zod'
 import type { AgentSession } from '../bridge/agent-session'
 import type { ActiveSceneMeta, Patch, SceneBridge, ValidationResult } from '../bridge/scene-bridge'

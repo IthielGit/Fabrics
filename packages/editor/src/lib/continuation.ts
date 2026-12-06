@@ -1,4 +1,4 @@
-import type { MessageDescriptor } from '@pascal-app/core'
+import type { MessageDescriptor } from '@fabrics/core'
 export type ContinuationContext = 'wall' | 'fence' | 'point' | 'cabinet' | 'canopy'
 export type ContinuationMode = string
 

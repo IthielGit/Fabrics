@@ -1,4 +1,4 @@
-import { surfaceHeightAt, type TerrainField } from '@pascal-app/core'
+import { surfaceHeightAt, type TerrainField } from '@fabrics/core'
 import { ShapeUtils, Vector2 } from 'three'
 import { POND_LEVEL_STEP } from './schema'
 

@@ -6,7 +6,7 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Client } from '@modelcontextprotocol/client'
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio'
-import type { SceneGraph } from '@pascal-app/core/clone-scene-graph'
+import type { SceneGraph } from '@fabrics/core/clone-scene-graph'
 import {
   type AnyNode,
   type AnyNodeId,
@@ -15,7 +15,7 @@ import {
   LevelNode,
   SiteNode,
   ZoneNode,
-} from '@pascal-app/core/schema'
+} from '@fabrics/core/schema'
 
 type Vec3 = [number, number, number]
 

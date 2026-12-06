@@ -8,7 +8,7 @@ import {
   sceneRegistry,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import ReactThreeTestRenderer from '@react-three/test-renderer'
 import { BufferGeometry, Group, Mesh } from 'three'
 import { StairSystem } from './stair-system'

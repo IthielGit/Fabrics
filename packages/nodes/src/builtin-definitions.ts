@@ -1,4 +1,4 @@
-import type { AnyNodeDefinition } from '@pascal-app/core'
+import type { AnyNodeDefinition } from '@fabrics/core'
 import { beamRenderDefinition } from './beam/definition.render'
 import { blockRenderDefinition } from './block/definition.render'
 import { boxVentRenderDefinition } from './box-vent/definition.render'

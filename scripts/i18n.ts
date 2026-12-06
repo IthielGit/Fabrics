@@ -1110,7 +1110,7 @@ function hasCatalogs(revision: string): boolean {
 }
 
 /**
- * What a release is compared with: the latest `@pascal-app/editor@*` tag
+ * What a release is compared with: the latest `@fabrics/editor@*` tag
  * whose tree has the catalogs; else `origin/main` when it is another commit
  * with catalogs; else the commit that introduced the catalogs, whose reviewed
  * entries must survive. Never the working tree, and never a base without

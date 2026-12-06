@@ -1,4 +1,4 @@
-import { type AnyNode, nodeRegistry, type StairNode } from '@pascal-app/core'
+import { type AnyNode, nodeRegistry, type StairNode } from '@fabrics/core'
 
 type Point = [number, number]
 export type TransitionProfile = { frontZ: number; samples: Point[] }

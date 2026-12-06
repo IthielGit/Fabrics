@@ -31,7 +31,7 @@ import {
   type WallPushArrowPayload,
   wallLayerBoundaryOffsets,
   wallPullSeed,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { constructionDimensionStandard } from '../shared/construction-dimension-standards'
 import {
   buildCurvedWallConstructionDimensions,

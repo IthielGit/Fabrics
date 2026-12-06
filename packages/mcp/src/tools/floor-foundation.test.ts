@@ -5,7 +5,7 @@ import {
   getLevelElevations,
   LevelNode,
   SlabNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { createPascalMcpServer } from '../server'
 

@@ -1,10 +1,10 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
+import { usePascalI18n } from '@fabrics/core'
 import { Eye, EyeOff } from 'lucide-react'
 import { useState } from 'react'
-import { Button } from '@pascal-app/viewer/ui'
-import { Popover, PopoverContent, PopoverTrigger } from '@pascal-app/viewer/ui'
+import { Button } from '@fabrics/viewer/ui'
+import { Popover, PopoverContent, PopoverTrigger } from '@fabrics/viewer/ui'
 import { Slider } from '../../../components/ui/primitives/slider'
 import { cn } from '../../../lib/utils'
 

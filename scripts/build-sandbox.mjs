@@ -1,4 +1,4 @@
-// Construit `@pascal-app/geometry-script/sandbox` (dist/sandbox.js et .d.ts) : le worker de compilation des
+// Construit `@fabrics/geometry-script/sandbox` (dist/sandbox.js et .d.ts) : le worker de compilation des
 // scripts de géométrie, regroupé en un seul fichier et publié comme une chaîne. Remplace l'étape Bun
 // `scripts/build-sandbox.ts` du module (M24 bis, U2a, ADR 0008), avec esbuild (déjà installé par Vite).
 // Lancé après `npm install` et avant `npm run build`. Le bac à sable disparaît au lot U9 (C12).

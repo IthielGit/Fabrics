@@ -1,7 +1,7 @@
 'use client'
 
-import { type AnyNodeId, type DoorNode, useScene, usePascalI18n } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { type AnyNodeId, type DoorNode, useScene, usePascalI18n } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import Image from 'next/image'
 import { memo, useCallback, useState } from 'react'
 import { resolveNodeSnapTarget, SnapTargetIcon } from '../../../snap-target-badge'

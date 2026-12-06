@@ -1,5 +1,5 @@
-import type { AnyNode, GeometryContext } from '@pascal-app/core'
-import type { FloorplanSchedule } from '@pascal-app/editor'
+import type { AnyNode, GeometryContext } from '@fabrics/core'
+import type { FloorplanSchedule } from '@fabrics/editor'
 import { PLANT_PRESET_BY_KEY } from '../plant/domain/catalog'
 import { TREE_SPECIES_BY_KEY } from '../tree/domain/species'
 import { landscapeQuantity, mulchOrder, orderingArea } from './quantities'

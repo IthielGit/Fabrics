@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
-import { DuctSegmentNode, LevelNode, nodeRegistry, registerNode } from '@pascal-app/core'
+import { DuctSegmentNode, LevelNode, nodeRegistry, registerNode } from '@fabrics/core'
 import { ductFittingDefinition } from '../duct-fitting/definition'
 import * as autoFitting from '../shared/auto-fitting'
 import { ductSegmentDefinition } from './definition'

@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId, HandleDescriptor, NodeDefinition } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId, HandleDescriptor, NodeDefinition } from '@fabrics/core'
 import type { DrivewayNode, SpeedHumpNode } from './schema'
 import type { StreetInfrastructureNode } from './street-infrastructure-config'
 import {

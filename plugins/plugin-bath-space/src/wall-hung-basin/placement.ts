@@ -6,7 +6,7 @@ import {
   isCurvedWall,
   nearestWallSegment,
   WALL_SNAP_DISTANCE_M,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { wallBasinMinimumMountHeight } from './profile'
 import {
   HALF_PEDESTAL_BASIN,

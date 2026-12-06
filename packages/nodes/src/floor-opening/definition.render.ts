@@ -1,4 +1,4 @@
-import { FloorOpeningNode } from '@pascal-app/core'
+import { FloorOpeningNode } from '@fabrics/core'
 
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { buildFloorOpeningFloorplan } from './floorplan'

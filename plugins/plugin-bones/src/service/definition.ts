@@ -7,7 +7,7 @@ import {
   type ParametricDescriptor,
   type SceneApi,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { CONDENSER_PAD_THICKNESS, CONDENSER_UNIT_DIMS } from '../engines/hvac'
 import { serviceParentFrame } from './frame'
 import { resolveHeatPumpAssemblyYaw } from './proxy'
@@ -39,7 +39,7 @@ const isHeatPumpNode = (node: unknown): boolean =>
   (node as { serviceType?: unknown } | null)?.serviceType === 'heat-pump'
 
 /** Host R/T semantics, mirrored from private-editor placement-math.ts
- * `steppedRotation` (not exported by the pinned @pascal-app/editor index —
+ * `steppedRotation` (not exported by the pinned @fabrics/editor index —
  * mirrored like parentFrame): round the CURRENT angle to the nearest 45°,
  * then step ONE increment, so any starting yaw lands on a clean multiple. */
 const ROTATION_QUANTUM = Math.PI / 4
@@ -144,7 +144,7 @@ export const serviceDefinition: ServiceDefinition = {
 
   capabilities: {
     // `cursorAttached` + `parentFrame` are newer host contract fields than
-    // the pinned @pascal-app/core 0.9.1 types — mirrored in frame.ts and
+    // the pinned @fabrics/core 0.9.1 types — mirrored in frame.ts and
     // cast here (the host reads them structurally at runtime).
     // cursorAttached: service boxes are small connector-like nodes; pinning
     // to the cursor also makes the drag origin independent of the stored

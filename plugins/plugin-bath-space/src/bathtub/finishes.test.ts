@@ -23,7 +23,7 @@ test('a two-tone clawfoot bath exposes white well surfaces and independently pai
 })
 
 test('painting one bath surface preserves other finishes after rebuilding',async()=>{
- const {useScene,MaterialSchema}=await import('@pascal-app/core')
+ const {useScene,MaterialSchema}=await import('@fabrics/core')
  const {bathPaint}=await import('./finishes')
  const original=useScene.getState(),node=BathtubNode.parse({shape:'clawfoot',showPlumbing:true}),id=node.id as never
  useScene.setState({nodes:{[node.id]:node as never},materials:{},readOnly:false})

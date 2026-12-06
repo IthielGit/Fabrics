@@ -6,7 +6,7 @@ import {
   groundWindowMaskNode,
   type UndergroundEdge,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { useEffect, useState } from 'react'
 import {
   ClampToEdgeWrapping,

@@ -4,7 +4,7 @@ import type {
   GeometryContext,
   StairNode,
   StairSegmentNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   buildSvgAnnularSectorPath,
   buildSvgArcPath,
@@ -18,7 +18,7 @@ import {
   resolveStairRailPaths,
   resolveStairWalkingPaths,
   rotateXZ,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 // Offset from the stair's footprint edge to the rotation chevron's
 // origin. Same magnitude as `STAIR_ROTATE_CORNER_OFFSET` in

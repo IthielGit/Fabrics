@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
-import type { AnyNodeId, Interactive, InteractiveState } from '@pascal-app/core'
-import type { ProceduralItemNode } from '@pascal-app/core/procedural-items'
+import type { AnyNodeId, Interactive, InteractiveState } from '@fabrics/core'
+import type { ProceduralItemNode } from '@fabrics/core/procedural-items'
 import { calloutSubtitle, interactiveActions, proceduralActions } from './callout-actions'
 
 const state = (procedural: InteractiveState['procedural'] = {}) =>

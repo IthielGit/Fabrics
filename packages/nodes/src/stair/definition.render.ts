@@ -5,7 +5,7 @@ import {
   type StairNode as StairNodeType,
   stairFootprintAABB,
   stairSlots,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { buildStairFloorplan } from './floorplan'
 import { StairNode } from './schema'

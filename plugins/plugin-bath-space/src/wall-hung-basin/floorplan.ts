@@ -3,8 +3,8 @@ import { basinModelRotation } from '../countertop-basin/orientation'
 import {
   type AnyNode, type AnyNodeId, type FloorplanGeometry, type FloorplanMoveTarget,
   type GeometryContext, getEffectiveNode, useLiveNodeOverrides, useScene,
-} from '@pascal-app/core'
-import { isGridSnapActive, useEditor } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { isGridSnapActive, useEditor } from '@fabrics/editor'
 import { wallBasinOutline } from './profile'
 import type { WallSupportedBasinNode } from '../countertop-basin/schema'
 import { vanityLevelId } from '../freestanding-vanity/wall-placement'

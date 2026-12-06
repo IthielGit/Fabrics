@@ -215,7 +215,7 @@ test('mezzanine MCP enforces immutable support and structured bounds, preserves 
 
 test('M10 headless bridge updates mezzanine railing on stair and segment writes and deletion', async () => {
   const { mezzanineFixture } = await import('../../../core/src/lib/__fixtures__/mezzanine')
-  const { StairNode, StairSegmentNode } = await import('@pascal-app/core/schema')
+  const { StairNode, StairSegmentNode } = await import('@fabrics/core/schema')
   const f = mezzanineFixture()
   const bridge = new SceneBridge()
   bridge.setScene(f.nodes, [f.level.id])

@@ -6,13 +6,13 @@ import {
   type SceneMaterial,
   type SceneMaterialId,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type RenderShading,
   resolveMaterialRef,
   resolveSlotDefaultMaterial,
   type WallMaterialOverride,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 
 /** A railing's slots in its mesh's palette order (`railing-wall-geometry.ts`). */
 export const RAILING_WALL_SLOTS: readonly RailingWallSlotId[] = ['railing-frame', 'railing-infill']

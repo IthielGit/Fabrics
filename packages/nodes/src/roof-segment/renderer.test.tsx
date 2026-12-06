@@ -7,8 +7,8 @@ import {
   RoofSegmentNode,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
-import { RoofSystem } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { RoofSystem } from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import type { Mesh } from 'three'
 import RoofSegmentRenderer from './renderer'
@@ -74,8 +74,8 @@ test('a painted segment whose renderer mounts after the scene-load pass still bu
 })
 
 test('a failed roof rebuild keeps the last valid mesh and recovers after retry', async () => {
-  const { nodeRegistry, registerNode, SkylightNode } = await import('@pascal-app/core')
-  const { useGeometryStatus } = await import('@pascal-app/viewer')
+  const { nodeRegistry, registerNode, SkylightNode } = await import('@fabrics/core')
+  const { useGeometryStatus } = await import('@fabrics/viewer')
   const previous = useScene.getState()
   const restoreRegistry = nodeRegistry._snapshot()
   let fail = false

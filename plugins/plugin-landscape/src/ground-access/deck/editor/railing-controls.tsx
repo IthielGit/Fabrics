@@ -1,8 +1,8 @@
 'use client'
 
-import { type AnyNode, type AnyNodeId, useScene } from '@pascal-app/core'
-import { MetricControl, useEditor } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { type AnyNode, type AnyNodeId, useScene } from '@fabrics/core'
+import { MetricControl, useEditor } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import type { DeckNode } from '../domain/schema'
 import { surfaceOutline } from '../../shared/outline'
 

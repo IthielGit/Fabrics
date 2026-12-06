@@ -8,7 +8,7 @@ import {
   type LevelNode,
   rotatePlanVector,
   useLiveTransforms,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { getRotatedRectanglePolygon } from './geometry'
 import type { FloorplanItemEntry, FloorplanNodeTransform, LevelDescendantMap } from './types'
 

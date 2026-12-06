@@ -11,7 +11,7 @@ import {
   PROJECT_FILE_TOOL_CONTRACTS,
   surfaceDescription,
   viewSceneTool,
-} from '@pascal-app/core/agent-tools'
+} from '@fabrics/core/agent-tools'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { createPascalMcpServer } from '../server'
 import { SqliteSceneStore } from '../storage/sqlite-scene-store'

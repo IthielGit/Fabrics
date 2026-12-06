@@ -5,8 +5,8 @@ import {
   CEILING_BUILD_UP_PRESETS,
   CeilingNode,
   useScene,
-} from '@pascal-app/core'
-import { getNodePanelModel, type MultiPanelControl } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { getNodePanelModel, type MultiPanelControl } from '@fabrics/editor'
 import { ceilingDefinition } from './definition'
 
 globalThis.requestAnimationFrame ??= () => 0

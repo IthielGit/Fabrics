@@ -1,4 +1,4 @@
-import type { ColumnNode } from '@pascal-app/core'
+import type { ColumnNode } from '@fabrics/core'
 import { BufferGeometry, Curve, Float32BufferAttribute, Shape, TubeGeometry, Vector3 } from 'three'
 import { mergeGeometries, toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { getSegments, getShaftScaleAt, getShaftSegmentCount, getShaftTwistRadians } from './shape'

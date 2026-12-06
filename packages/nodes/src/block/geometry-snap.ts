@@ -1,4 +1,4 @@
-import type { BlockTopology } from '@pascal-app/core'
+import type { BlockTopology } from '@fabrics/core'
 import {
   type Camera,
   MathUtils,

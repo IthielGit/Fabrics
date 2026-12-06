@@ -13,7 +13,7 @@ import {
   resumeSceneHistory,
   staleFinishScripts,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { compileGeometryScriptInWorker } from './client'
 
 /**

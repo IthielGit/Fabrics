@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { castYardDimensionsOriented } from '@pascal-app/core'
+import { castYardDimensionsOriented } from '@fabrics/core'
 import { castYardDimensions, type Pt } from './geometry'
 
 // 20 m × 30 m lot centred on the origin, y south

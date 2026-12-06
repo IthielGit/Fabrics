@@ -1,6 +1,6 @@
 'use client'
 
-import { type CameraPose, emitter } from '@pascal-app/core'
+import { type CameraPose, emitter } from '@fabrics/core'
 import { useEffect, useRef } from 'react'
 import { subscribeCameraPose } from '../store/camera-pose-store'
 import {

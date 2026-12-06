@@ -1,7 +1,7 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@pascal-app/viewer/ui'
+import { usePascalI18n } from '@fabrics/core'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@fabrics/viewer/ui'
 import type { MouseEventHandler, ReactNode } from 'react'
 import { toolHintKey } from '../../i18n/node-messages'
 import { cn } from '../../lib/utils'

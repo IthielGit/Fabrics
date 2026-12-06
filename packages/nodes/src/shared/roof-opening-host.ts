@@ -4,7 +4,7 @@ import type {
   RoofNode,
   RoofSegmentNode,
   RoofWallFaceId,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type DoorNode,
   getDoorOpeningSize,
@@ -13,7 +13,7 @@ import {
   getRoofSegmentWallFace,
   openingHostFacing,
   roofFacePointToSegment,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 /**
  * Host-side helpers for openings (door / window) hosted on a roof-segment

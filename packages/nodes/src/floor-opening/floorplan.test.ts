@@ -6,7 +6,7 @@ import {
   type GeometryContext,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   buildFloorOpeningFloorplan,
   moveRectangleEdge,

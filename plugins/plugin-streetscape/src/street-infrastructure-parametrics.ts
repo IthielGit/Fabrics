@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId, ParametricDescriptor } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId, ParametricDescriptor } from '@fabrics/core'
 import type { StreetInfrastructureNode } from './street-infrastructure-config'
 import type { RoadNetworkNode } from './schema'
 import ParcelBoxOpenControl from './parcel-box-open-control'

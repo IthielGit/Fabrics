@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { FloorplanGeometry } from '@pascal-app/core'
+import type { FloorplanGeometry } from '@fabrics/core'
 import { flattenSvgPath, floorplanToDrawing } from './planSymbols'
 
 const close = (a: number, b: number) => Math.abs(a - b) < 1e-6

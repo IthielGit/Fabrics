@@ -7,8 +7,8 @@ import {
   PipeFittingNode,
   registerNode,
   useScene,
-} from '@pascal-app/core'
-import { collectScenePorts } from '@pascal-app/editor/distribution'
+} from '@fabrics/core'
+import { collectScenePorts } from '@fabrics/editor/distribution'
 import { pipeFittingDefinition } from '../pipe-fitting/definition'
 import { DWV_PORT_SYSTEMS } from '../shared/port-systems'
 import { pipeSegmentDefinition } from './definition'

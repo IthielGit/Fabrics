@@ -8,9 +8,9 @@ import {
 } from '../inspector-controls'
 import { bathBackrestPresets, bathBackrestAngleLimit, bathWellFloor } from './backrest'
 import { bathDrainPosition, bathDrainDistanceLimit, bathDrainCrossLimits } from './drain'
-import { useScene, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { useScene, type AnyNode, type AnyNodeId } from '@fabrics/core'
 
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { SectionAccordion } from '../section/section-card'
 import {
   BathtubNode,

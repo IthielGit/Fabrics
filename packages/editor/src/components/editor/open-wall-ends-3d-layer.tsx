@@ -1,8 +1,8 @@
 'use client'
 
-import { type OpenWallEnd, sceneRegistry, usePascalI18n } from '@pascal-app/core'
-import { MEASUREMENT_DANGLING_COLOR, useViewer } from '@pascal-app/viewer'
-import { LocalizedHtml as Html } from '@pascal-app/viewer/ui'
+import { type OpenWallEnd, sceneRegistry, usePascalI18n } from '@fabrics/core'
+import { MEASUREMENT_DANGLING_COLOR, useViewer } from '@fabrics/viewer'
+import { LocalizedHtml as Html } from '@fabrics/viewer/ui'
 import { useFrame } from '@react-three/fiber'
 import { memo, useEffect, useMemo, useRef } from 'react'
 import { BoxGeometry, CircleGeometry, type Group, RingGeometry } from 'three'

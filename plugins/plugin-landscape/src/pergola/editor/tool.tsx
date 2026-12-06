@@ -9,7 +9,7 @@ import {
   sceneRegistry,
   snapPointToGrid,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   getFloorStackPreviewPosition,
   isGridSnapActive,
@@ -17,7 +17,7 @@ import {
   useEditor,
   usePlacementPreview,
   useRegistryToolContext,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { type Group, Vector3 } from 'three'

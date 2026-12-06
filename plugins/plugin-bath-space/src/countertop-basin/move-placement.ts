@@ -1,5 +1,5 @@
 import { floorPlacementPose } from '../floor-support/placement'
-import { getEffectiveNode, type AnyNode } from '@pascal-app/core'
+import { getEffectiveNode, type AnyNode } from '@fabrics/core'
 import { Matrix4, Plane, Ray, Vector3, type Object3D } from 'three'
 import { VanityNode, isVanityKind } from '../freestanding-vanity/schema'
 import { basinLevelPose, basinRemainsOnVanity, vanityLevelToLocal } from './attachment'

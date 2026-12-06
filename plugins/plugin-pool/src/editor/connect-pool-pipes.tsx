@@ -1,7 +1,7 @@
 'use client'
 
-import { useScene } from '@pascal-app/core'
-import { ActionButton, ActionGroup } from '@pascal-app/editor'
+import { useScene } from '@fabrics/core'
+import { ActionButton, ActionGroup } from '@fabrics/editor'
 import { useEffect, useMemo, useState } from 'react'
 import { DEFAULT_POOL_PIPE_OPTIONS, type PoolPipeLayout, type PoolPipeOptions, type PoolPipeCircuit } from '../design/pool-pipe-layout'
 import { commitPoolPipes, type preparePoolPipes } from './pool-pipe-plan'

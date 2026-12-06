@@ -4,7 +4,7 @@ import {
   openingHostFacing,
   resolveWallExteriorSide,
   type WindowNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 type MovedOpening = Pick<
   DoorNode | WindowNode,

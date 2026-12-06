@@ -4,7 +4,7 @@ import {
 	PanelSection as EditorPanelSection,
 	PanelWrapper as EditorPanelWrapper,
 	SliderControl as EditorSliderControl,
-} from "@pascal-app/editor";
+} from "@fabrics/editor";
 import type {
 	ButtonHTMLAttributes,
 	ComponentProps,

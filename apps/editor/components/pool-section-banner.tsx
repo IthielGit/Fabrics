@@ -3,7 +3,7 @@
 import { lazy, Suspense } from 'react'
 
 const PoolSectionBar = lazy(async () => {
-  const pool = await import('@pascal-app/plugin-pool')
+  const pool = await import('@fabrics/plugin-pool')
   return { default: pool.PoolSectionBar }
 })
 

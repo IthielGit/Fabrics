@@ -10,7 +10,7 @@ import {
 } from './road-network-model'
 import { buildRoadNetworkFloorplan } from './road-network-floorplan'
 import { moveRoadTerminal } from './road-network-extension-handles'
-import type { GeometryContext } from '@pascal-app/core'
+import type { GeometryContext } from '@fabrics/core'
 import { createEmptyRoadGraph, insertRoadSegment } from './road-network-topology'
 import { DrivewayNode, RoadNetworkNode } from './schema'
 import { sampleRoadAlignmentPoints } from './road-network-geometry'

@@ -8,7 +8,7 @@ import {
   openingCasingWidth,
   openingHostFacing,
   type WindowNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import * as THREE from 'three'
 import { applyWorldScaleBoxUVs } from '../../lib/box-uv'
 import { buildOpeningCutoutShape, getRoundedOpeningRadii } from './opening-cutout-geometry'

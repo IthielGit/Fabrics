@@ -10,7 +10,7 @@ import {
   type MaterialSource,
   subscribeLibraryMaterials,
   toLibraryMaterialRef,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 
 export type MaterialSourceFilter = MaterialSource

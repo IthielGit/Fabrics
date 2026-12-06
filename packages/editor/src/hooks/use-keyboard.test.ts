@@ -13,7 +13,7 @@ import {
   registerNode,
   useInteractive,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useSidebarStore } from '../components/ui/primitives/sidebar'
 import { runRedo, runUndo } from '../lib/history'
 import { meshEditScope } from '../lib/interaction/scope'

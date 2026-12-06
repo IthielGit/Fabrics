@@ -1,4 +1,4 @@
-import type { SceneSnapshot } from '@pascal-app/core'
+import type { SceneSnapshot } from '@fabrics/core'
 
 // Hold a control on a pin or its card to see the scene as it was before that turn (the owner,
 // 8 October: "I hold and I see the previous state in 3D"). The core's scene preview does the

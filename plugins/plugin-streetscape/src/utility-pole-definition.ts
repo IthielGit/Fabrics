@@ -1,4 +1,4 @@
-import type { HandleDescriptor, NodeDefinition } from '@pascal-app/core'
+import type { HandleDescriptor, NodeDefinition } from '@fabrics/core'
 import { UtilityPoleNode } from './schema'
 import { buildUtilityPoleFloorplan } from './utility-pole-floorplan'
 import { utilityPoleParametrics } from './utility-pole-parametrics'

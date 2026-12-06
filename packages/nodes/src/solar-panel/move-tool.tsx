@@ -9,7 +9,7 @@ import {
   type SolarPanelNode,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   consumePlacementDragRelease,
   EDITOR_LAYER,
@@ -19,7 +19,7 @@ import {
   stripPlacementMetadataFlags,
   triggerSFX,
   useEditor,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import {

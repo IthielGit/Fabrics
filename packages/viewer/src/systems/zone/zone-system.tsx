@@ -1,4 +1,4 @@
-import { sceneRegistry, useScene } from '@pascal-app/core'
+import { sceneRegistry, useScene } from '@fabrics/core'
 import { useFrame } from '@react-three/fiber'
 import { useMemo, useRef } from 'react'
 import { type Group, MathUtils, type Mesh } from 'three'

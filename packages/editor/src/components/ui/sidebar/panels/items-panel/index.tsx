@@ -1,7 +1,7 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
-import type { AssetInput } from '@pascal-app/core'
+import { usePascalI18n } from '@fabrics/core'
+import type { AssetInput } from '@fabrics/core'
 import NextImage from 'next/image'
 import { useEffect, useState } from 'react'
 import { triggerSFX } from '../../../../../lib/sfx-bus'

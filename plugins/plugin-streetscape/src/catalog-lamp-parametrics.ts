@@ -1,4 +1,4 @@
-import type { ParametricDescriptor } from '@pascal-app/core'
+import type { ParametricDescriptor } from '@fabrics/core'
 import type { CatalogLampNode } from './catalog-lamp-config'
 
 export const catalogLampParametrics: ParametricDescriptor<CatalogLampNode> = {

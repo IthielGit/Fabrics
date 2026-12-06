@@ -1,4 +1,4 @@
-import { emitter, useScene } from '@pascal-app/core'
+import { emitter, useScene } from '@fabrics/core'
 import { useCallback, useEffect } from 'react'
 import { setCapturedThumbnail } from '../components/editor/thumbnail'
 import { useEditorStore } from '../stores/editorStore'

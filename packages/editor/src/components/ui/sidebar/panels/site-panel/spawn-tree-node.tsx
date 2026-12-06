@@ -1,7 +1,7 @@
 'use client'
 
-import { type SpawnNode, useScene, usePascalI18n } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { type SpawnNode, useScene, usePascalI18n } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import Image from 'next/image'
 import { memo, useCallback, useState } from 'react'
 import { InlineRenameInput } from './inline-rename-input'

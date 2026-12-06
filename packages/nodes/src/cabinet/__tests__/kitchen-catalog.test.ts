@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
-import { CabinetModuleNode, CabinetNode } from '@pascal-app/core'
-import { findKitchenItems } from '@pascal-app/nodes'
+import { CabinetModuleNode, CabinetNode } from '@fabrics/core'
+import { findKitchenItems } from '@fabrics/nodes'
 
 test('finding placed kitchen items lists modules, not the fillers of their run', () => {
   const run = CabinetNode.parse({})

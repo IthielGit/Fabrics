@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import type { MessageDescriptor } from '@pascal-app/core'
+import type { MessageDescriptor } from '@fabrics/core'
 import {
   type ContextualShortcutHint,
   resolveRotateHandleHelpHints as rotateHints,

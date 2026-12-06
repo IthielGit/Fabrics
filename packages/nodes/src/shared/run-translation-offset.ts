@@ -3,8 +3,8 @@ import {
   type AnyNodeId,
   DuctSegmentNode,
   type PortConnection,
-} from '@pascal-app/core'
-import type { ScenePort } from '@pascal-app/editor/distribution'
+} from '@fabrics/core'
+import type { ScenePort } from '@fabrics/editor/distribution'
 import { fittingLegLength } from '../duct-fitting/ports'
 import type { DuctFittingNode } from '../duct-fitting/schema'
 import {

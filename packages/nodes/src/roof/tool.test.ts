@@ -15,9 +15,9 @@ import {
   useScene,
   WallNode,
   ZoneNode,
-} from '@pascal-app/core'
-import { RegistryToolProvider, sceneLayout, useEditor } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { RegistryToolProvider, sceneLayout, useEditor } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import { createElement } from 'react'
 import { commitRoofFootprint, commitRoofPlacement, RoofTool } from './tool'
@@ -135,7 +135,7 @@ test('a porch drawn against the house over posts stays on its storey', () => {
 })
 
 test('drawing ghosts follow every selected roof form instead of a gable fallback', async () => {
-  const { RoofSegmentNode, getActiveRoofHeight, RoofType } = await import('@pascal-app/core')
+  const { RoofSegmentNode, getActiveRoofHeight, RoofType } = await import('@fabrics/core')
   const { buildRoofGhostGeometry } = await import('./tool')
   const { DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } = await import('three')
   const material = new MeshBasicMaterial({ side: DoubleSide })
@@ -177,7 +177,7 @@ test('drawing ghosts follow every selected roof form instead of a gable fallback
 test('remounting the roof tool retains the menu-selected shape', async () => {
   const { createElement, StrictMode } = await import('react')
   const { create } = await import('@react-three/test-renderer')
-  const { RegistryToolProvider } = await import('@pascal-app/editor')
+  const { RegistryToolProvider } = await import('@fabrics/editor')
   const { RoofTool } = await import('./tool')
   const previousWindow = Object.getOwnPropertyDescriptor(globalThis, 'window')
   const animationGlobals = [
@@ -193,7 +193,7 @@ test('remounting the roof tool retains the menu-selected shape', async () => {
     cancelAnimationFrame: { configurable: true, value: () => {} },
     IS_REACT_ACT_ENVIRONMENT: { configurable: true, value: true },
   })
-  const previousScope = (await import('@pascal-app/editor')).useInteractionScope.getState().scope
+  const previousScope = (await import('@fabrics/editor')).useInteractionScope.getState().scope
   Object.defineProperty(globalThis, 'window', {
     configurable: true,
     value: Object.assign(new EventTarget(), {
@@ -226,7 +226,7 @@ test('remounting the roof tool retains the menu-selected shape', async () => {
     expect(useEditor.getState().toolDefaults.roof?.roofType).toBe('hip')
   } finally {
     await renderer?.unmount()
-    ;(await import('@pascal-app/editor')).useInteractionScope.setState({ scope: previousScope })
+    ;(await import('@fabrics/editor')).useInteractionScope.setState({ scope: previousScope })
     for (const [key, descriptor] of previousGlobals) {
       if (descriptor) Object.defineProperty(globalThis, key, descriptor)
       else Reflect.deleteProperty(globalThis, key)

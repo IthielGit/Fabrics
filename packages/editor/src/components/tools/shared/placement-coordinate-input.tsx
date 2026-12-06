@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
+import { usePascalI18n } from '@fabrics/core'
 import { type PlacementTypingField, usePlacementTyping } from '../../../store/use-placement-typing'
 
 export type PlacementCoordinateInputProps = {

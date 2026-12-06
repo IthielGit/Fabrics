@@ -1,4 +1,4 @@
-import type { GeometryContext } from '@pascal-app/core'
+import type { GeometryContext } from '@fabrics/core'
 import { Group, Mesh, MeshStandardMaterial, SphereGeometry, Vector3 } from 'three'
 import { buildSection } from '../duct-segment/geometry'
 import { INCHES_TO_METERS } from '../duct-segment/profile'

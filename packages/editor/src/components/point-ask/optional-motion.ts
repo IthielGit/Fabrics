@@ -1,4 +1,4 @@
-import { prefersReducedMotion } from '@pascal-app/core'
+import { prefersReducedMotion } from '@fabrics/core'
 import { useReducedMotion } from '../../hooks/use-reduced-motion'
 import { usePointAsk } from '../../store/use-point-ask'
 

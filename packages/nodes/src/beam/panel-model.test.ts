@@ -9,7 +9,7 @@ import {
   LevelNode,
   SlabNode,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { beamPliesPatch } from './panel'
 import { beamPanelModel, beamSizeOptions, beamSizeValue } from './panel-model'
 

@@ -14,7 +14,7 @@ import {
   isCurvedWall,
   type WallNode,
   type WallPlanPoint,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import useAlignmentGuides from '../store/use-alignment-guides'
 
 /** How near (metres) a moving wall comes to lining up before it snaps there. */

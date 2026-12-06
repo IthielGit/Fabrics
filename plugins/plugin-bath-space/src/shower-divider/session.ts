@@ -9,7 +9,7 @@ import {
   type AnyNodeId,
   type GridEvent,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   chainEndJoinsExistingWall,
   clearPlacementSurface,
@@ -25,8 +25,8 @@ import {
   useEditor,
   useWallSnapIndicator,
   WALL_CONNECT_SNAP_RADIUS,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Camera, Vector3 } from 'three'
 import { floorPointerEvent } from '../floor-support/pointer'

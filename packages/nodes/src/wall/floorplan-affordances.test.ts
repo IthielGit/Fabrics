@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test'
-import { type AnyNodeId, useLiveNodeOverrides, useScene, WallNode } from '@pascal-app/core'
+import { type AnyNodeId, useLiveNodeOverrides, useScene, WallNode } from '@fabrics/core'
 import {
   wallCurveAffordance,
   wallMoveEndpointAffordance,

@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { DuctSegmentNode, HvacEquipmentNode, useScene } from '@pascal-app/core'
+import { DuctSegmentNode, HvacEquipmentNode, useScene } from '@fabrics/core'
 import { getHvacEquipmentPorts } from '../hvac-equipment/ports'
 import { ductSurfaceClearanceM, planDuctDraw } from './tool'
 

@@ -1,4 +1,4 @@
-import { StairSegmentNode as StairSegmentNodeSchema, stairSegmentSlots } from '@pascal-app/core'
+import { StairSegmentNode as StairSegmentNodeSchema, stairSegmentSlots } from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { StairSegmentNode } from './schema'
 

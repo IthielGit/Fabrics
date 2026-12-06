@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test } from 'bun:test'
-import { type AnyNode, sceneRegistry, useScene } from '@pascal-app/core'
-import { verifyScene } from '@pascal-app/core/agent-operations'
-import { ItemNode, LevelNode, WallNode, WindowNode } from '@pascal-app/core/schema'
+import { type AnyNode, sceneRegistry, useScene } from '@fabrics/core'
+import { verifyScene } from '@fabrics/core/agent-operations'
+import { ItemNode, LevelNode, WallNode, WindowNode } from '@fabrics/core/schema'
 import {
   BoxGeometry,
   BufferGeometry,

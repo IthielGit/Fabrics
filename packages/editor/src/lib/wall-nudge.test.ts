@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { WallNode } from '@pascal-app/core'
+import { WallNode } from '@fabrics/core'
 import { isWallNudgeKey, WALL_NUDGE_IMPERIAL, wallNudgeDistance } from './wall-nudge'
 
 const outside = { frontSide: 'exterior', backSide: 'interior' } as const

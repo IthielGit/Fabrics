@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from 'bun:test'
-import { WindowNode } from '@pascal-app/core'
-import { windowTakesStyle } from '@pascal-app/core/building'
+import { WindowNode } from '@fabrics/core'
+import { windowTakesStyle } from '@fabrics/core/building'
 import { placedWindowFields, useWindowPlacement, WINDOW_PLACEMENT_HINTS } from './placement'
 
 const initial = useWindowPlacement.getState()

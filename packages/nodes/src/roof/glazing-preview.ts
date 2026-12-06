@@ -6,7 +6,7 @@ import {
   type RoofSegmentNode,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 /** A roof panel edits several segments as one gesture without writing the scene per tick. */
 export function createRoofGlazingPreview(ids: readonly AnyNodeId[]) {

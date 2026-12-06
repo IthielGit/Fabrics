@@ -3,8 +3,8 @@
  * Exporter de Fabrics ou réglages de Pascal) reçoit les ajouts de Fabrics (`features/ifc/exportIfc.ts`)
  * et ses remarques en français. Une erreur fait échouer l'export : jamais de fichier incomplet en silence.
  */
-import type { AnyNode } from '@pascal-app/core'
-import { setIfcExportHost } from '@pascal-app/editor'
+import type { AnyNode } from '@fabrics/core'
+import { setIfcExportHost } from '@fabrics/editor'
 import { fabricsIfcAdditions, ifcExportNotes } from '../features/ifc/exportIfc'
 import type { SceneNodeData } from '../features/scene/sceneTypes'
 import { fr } from '../i18n/fr'

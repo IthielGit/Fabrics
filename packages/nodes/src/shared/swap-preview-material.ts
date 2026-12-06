@@ -1,4 +1,4 @@
-import { hasMaterialsForGroups } from '@pascal-app/viewer'
+import { hasMaterialsForGroups } from '@fabrics/viewer'
 import type { BufferGeometry, Material, Mesh } from 'three'
 
 /**

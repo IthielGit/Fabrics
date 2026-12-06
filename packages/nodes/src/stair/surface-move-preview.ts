@@ -3,7 +3,7 @@ import {
   type StairSurfaceSnap,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 export function publishStairMovePreview(
   stairId: AnyNodeId,

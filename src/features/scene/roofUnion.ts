@@ -13,7 +13,7 @@
  * - Faîtages et arêtiers : inchangés ; à vérifier quand le pan est recouvert (point signalé).
  * Fonction pure, en mm.
  */
-import { area, difference, union } from '@pascal-app/core'
+import { area, difference, union } from '@fabrics/core'
 
 export type Pt = [number, number]
 

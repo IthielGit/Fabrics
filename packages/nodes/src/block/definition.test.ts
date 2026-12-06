@@ -9,7 +9,7 @@ import {
   registerNode,
   spatialGridManager,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { blockDefinition } from './definition'
 
 describe('block placement bounds', () => {

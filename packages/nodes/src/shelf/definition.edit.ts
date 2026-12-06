@@ -1,4 +1,4 @@
-import type { HandleDescriptor, ShelfNode as ShelfNodeType } from '@pascal-app/core'
+import type { HandleDescriptor, ShelfNode as ShelfNodeType } from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import { restingFloorplanAffectedIds } from '../shared/resting-surface-plan'
 import { sanitizeShelfDimensions } from './dimensions'

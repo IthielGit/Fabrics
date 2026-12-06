@@ -1,7 +1,7 @@
 'use client'
 
-import { type AnyNodeId, useLiveNodeOverrides, useLiveTransforms, useRegistry } from '@pascal-app/core'
-import { useNodeEvents } from '@pascal-app/viewer'
+import { type AnyNodeId, useLiveNodeOverrides, useLiveTransforms, useRegistry } from '@fabrics/core'
+import { useNodeEvents } from '@fabrics/viewer'
 import { useRef } from 'react'
 import type { Group } from 'three'
 import { CatalogLampModel } from './catalog-lamp-model'

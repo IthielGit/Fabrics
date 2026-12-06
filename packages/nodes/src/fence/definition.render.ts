@@ -6,12 +6,12 @@ import {
   floorConstructionLift,
   levelBaseElevationAt,
   type SceneApi,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 import {
   createNodeTopSurfaceHeightSampler,
   createSceneSupportHeightSampler,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { buildFenceFloorplan } from './floorplan'
 import { buildFenceGeometry } from './geometry'

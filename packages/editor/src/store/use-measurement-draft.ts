@@ -9,8 +9,8 @@ import {
   type MeasurementSnapKind,
   measurementNormal,
   useScene,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { create } from 'zustand'
 
 export type MeasurementKind = 'distance' | 'angle' | 'area' | 'perimeter' | 'volume'

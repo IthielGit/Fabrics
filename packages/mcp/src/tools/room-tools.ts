@@ -1,5 +1,5 @@
 import type { McpServer } from '@modelcontextprotocol/server'
-import { isScriptedNode, scriptedObjectMeta } from '@pascal-app/core'
+import { isScriptedNode, scriptedObjectMeta } from '@fabrics/core'
 import {
   achievedChanges,
   addWallOpening,
@@ -8,7 +8,7 @@ import {
   rebuiltOpeningResult,
   rescriptOpening,
   type SceneNodes,
-} from '@pascal-app/core/agent-operations'
+} from '@fabrics/core/agent-operations'
 import {
   addDoorOutput as addDoorResult,
   addDoorTool,
@@ -16,14 +16,14 @@ import {
   addWindowTool,
   isAgentRefusal,
   surfaceDescription,
-} from '@pascal-app/core/agent-tools'
+} from '@fabrics/core/agent-tools'
 import type {
   AnyNode,
   CompiledGeometryScript,
   GeometryScriptLanguage,
   GeometryScriptParamValue,
-} from '@pascal-app/core/schema'
-import { GeometryReuseFields } from '@pascal-app/core/schema'
+} from '@fabrics/core/schema'
+import { GeometryReuseFields } from '@fabrics/core/schema'
 import { z } from 'zod'
 import type { SceneOperations } from '../operations'
 import { compileAndStore, type GeometryScriptHost, readScript } from './add-object'

@@ -1,5 +1,5 @@
 'use client'
-import { useEditor } from '@pascal-app/editor'
+import { useEditor } from '@fabrics/editor'
 import PresetCatalog from '../shower-common/preset-catalog'
 import { TOWEL_RAIL, towelRailPresets } from './schema'
 import { useTowelRailPlacementShape, setTowelRailPlacementShape } from './placement-settings'

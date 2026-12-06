@@ -1,4 +1,4 @@
-import { Editor, type SceneGraph } from '@pascal-app/editor'
+import { Editor, type SceneGraph } from '@fabrics/editor'
 import { Calculator, History, MessageSquare } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, type ComponentType, type ReactNode } from 'react'
 import HistoryPanel from '../components/editor/HistoryPanel'

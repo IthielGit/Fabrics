@@ -1,6 +1,6 @@
 'use client'
 
-import { type AnyNode, type AnyNodeId, useScene } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, useScene } from '@fabrics/core'
 import { useMemo, useRef, useState } from 'react'
 import { activateXray, type SceneLike, type ViewerLike } from '../activation'
 import { paintWallExterior } from '../framing/cladding-paint'
@@ -29,7 +29,7 @@ const FRAMING_KIND: string = 'bones:framing'
 
 /**
  * Local mirror of the host editor's SegmentedControl (same classes) — the
- * `@pascal-app/editor` barrel drags viewer-side modules that can't load
+ * `@fabrics/editor` barrel drags viewer-side modules that can't load
  * headless, and this lazy chunk shouldn't depend on it for three buttons.
  */
 function SegmentedControl<T extends string>({
@@ -238,7 +238,7 @@ export default function WallEngineering({ node }: { node: SelectedNodeLike }) {
           // once. The viewer store resolves lazily (browser-only deps —
           // this chunk must stay importable headless); if it can't load,
           // activation still happens, just without the wall-mode switch.
-          import('@pascal-app/viewer').then(
+          import('@fabrics/viewer').then(
             ({ useViewer }) =>
               activateXray(
                 useScene as unknown as SceneLike,

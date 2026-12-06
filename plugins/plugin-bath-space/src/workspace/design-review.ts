@@ -1,4 +1,4 @@
-import { getCatalogMaterialById, parseMaterialRef, type AnyNode, type SceneMaterial } from '@pascal-app/core'
+import { getCatalogMaterialById, parseMaterialRef, type AnyNode, type SceneMaterial } from '@fabrics/core'
 import { MirrorNode } from '../mirror/schema'
 import { mirrorPlacement } from '../mirror/placement'
 import { TowelRailNode } from '../towel-rail/schema'

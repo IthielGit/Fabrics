@@ -1,4 +1,4 @@
-import type { HandleDescriptor, NodeDefinition } from '@pascal-app/core'
+import type { HandleDescriptor, NodeDefinition } from '@fabrics/core'
 import { StreetLightNode } from './schema'
 import { buildStreetLightFloorplan } from './street-light-floorplan'
 import { streetLightParametrics } from './street-light-parametrics'

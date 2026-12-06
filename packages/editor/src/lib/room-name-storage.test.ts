@@ -12,10 +12,10 @@ import {
   setLocale,
   useScene,
   ZoneNode,
-} from '@pascal-app/core'
-import { AGENT_OPERATIONS, applyAgentOutcome } from '@pascal-app/core/agent-operations'
-import { createAgentHost, liveSceneRuntime } from '@pascal-app/core/runtime'
-import { displayRoomName } from '@pascal-app/viewer/ui'
+} from '@fabrics/core'
+import { AGENT_OPERATIONS, applyAgentOutcome } from '@fabrics/core/agent-operations'
+import { createAgentHost, liveSceneRuntime } from '@fabrics/core/runtime'
+import { displayRoomName } from '@fabrics/viewer/ui'
 import {
   commitRoomNameEdit,
   commitRoomNamePick,

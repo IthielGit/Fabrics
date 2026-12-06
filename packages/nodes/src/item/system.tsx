@@ -1,6 +1,6 @@
 'use client'
 
-import { ItemLightSystem, ItemSystem } from '@pascal-app/viewer'
+import { ItemLightSystem, ItemSystem } from '@fabrics/viewer'
 import { useEffect } from 'react'
 import { NodeBatchSystem } from '../shared/node-batch/system'
 import { registerWallObjectSceneCheck } from './wall-object-observations'

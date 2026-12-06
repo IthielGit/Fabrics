@@ -1,4 +1,4 @@
-import type { MessageDescriptor, RoofType } from '@pascal-app/core'
+import type { MessageDescriptor, RoofType } from '@fabrics/core'
 
 export type RoofFeatureIdentity = {
   id: string

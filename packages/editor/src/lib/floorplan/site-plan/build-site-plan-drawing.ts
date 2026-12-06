@@ -24,7 +24,7 @@ import {
   terrainFieldOf,
   type YardDimension,
   yawOf,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { sitePlanContributions } from './contributors'
 import {
   computeSiteCoverage,

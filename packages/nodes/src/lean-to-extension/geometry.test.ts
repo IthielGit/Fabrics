@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
-import { LeanToExtensionNode, leanToSlots } from '@pascal-app/core'
-import { generateRoofSegmentGeometry, resolveSurfaceColor } from '@pascal-app/viewer'
+import { LeanToExtensionNode, leanToSlots } from '@fabrics/core'
+import { generateRoofSegmentGeometry, resolveSurfaceColor } from '@fabrics/viewer'
 import {
   Box3,
   type BoxGeometry,

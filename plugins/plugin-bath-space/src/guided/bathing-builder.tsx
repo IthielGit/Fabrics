@@ -9,9 +9,9 @@ import {
 	type AnyNode,
 	type AnyNodeId,
 	type LevelNode,
-} from "@pascal-app/core";
-import { useEditor } from "@pascal-app/editor";
-import { useViewer } from "@pascal-app/viewer";
+} from "@fabrics/core";
+import { useEditor } from "@fabrics/editor";
+import { useViewer } from "@fabrics/viewer";
 import TapCatalog from "../taps/catalog";
 import BathCatalog from "../bathtub/catalog";
 import ShowerKitCatalog from "../shower-kit/catalog";

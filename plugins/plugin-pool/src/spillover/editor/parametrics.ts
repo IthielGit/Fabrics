@@ -1,4 +1,4 @@
-import type { ParametricDescriptor } from '@pascal-app/core'
+import type { ParametricDescriptor } from '@fabrics/core'
 import type { PoolSpilloverNode } from '../core/schema'
 
 export const poolSpilloverParametrics: ParametricDescriptor<PoolSpilloverNode> = {

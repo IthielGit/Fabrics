@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test'
-import { type SitePresentation, sceneRegistry } from '@pascal-app/core'
+import { type SitePresentation, sceneRegistry } from '@fabrics/core'
 import { act, create } from '@react-three/test-renderer'
 import { BoxGeometry, Color, type DirectionalLight, Mesh, Vector3 } from 'three'
 import { vec3 } from 'three/tsl'

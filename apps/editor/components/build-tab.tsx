@@ -7,7 +7,7 @@ import {
   usePascalI18n,
   useRegistryVersion,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   BuildPanelAdvancedSection,
   BuildPanelRoomsSection,
@@ -24,13 +24,13 @@ import {
   useTerraceDraft,
   useWallDrawVariant,
   withToolShortcut,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import {
   framingPostToolChoices,
   RoofTypeThumbnail,
   useLiquidLineToolOptions,
-} from '@pascal-app/nodes'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/nodes'
+import { useViewer } from '@fabrics/viewer'
 import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import {

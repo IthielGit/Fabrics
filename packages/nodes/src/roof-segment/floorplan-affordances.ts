@@ -9,13 +9,13 @@ import {
   snapScalar,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   getSegmentGridStep,
   isAngleSnapActive,
   isGridSnapActive,
   isMagneticSnapActive,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { commitSeatedRoofEdit } from '../roof/roof-level-target'
 import {
   bearingWallThickness,

@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId } from '@fabrics/core'
 import { assertZoneMethod, portMethod } from './method'
 import { DriplineNode } from './dripline'
 import { irrigationPorts, portIsOccupied, type IrrigationPort, type Point } from './ports'

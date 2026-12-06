@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId } from '@fabrics/core'
 import { IrrigationFittingNode } from './fitting'
 import { IrrigationRunNode, irrigationRunIssues } from './run'
 import { distance, unit, type Point } from './ports'

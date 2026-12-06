@@ -1,4 +1,4 @@
-import type { useNodeEvents } from '@pascal-app/viewer'
+import type { useNodeEvents } from '@fabrics/viewer'
 import type { Scene } from 'three'
 import { belongsToScene, restorePlantPlacement, type PlantPlacement } from './instance-batches'
 

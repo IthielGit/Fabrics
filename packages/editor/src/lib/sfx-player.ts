@@ -8,7 +8,7 @@ import {
   startSoundLoop,
   stopSoundLoop,
   updateSoundVolumes,
-} from '@pascal-app/viewer/sfx'
+} from '@fabrics/viewer/sfx'
 
 export const SFX = {
   ...SOUNDS,

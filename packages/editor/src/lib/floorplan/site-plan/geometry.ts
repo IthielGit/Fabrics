@@ -1,4 +1,4 @@
-import { rayToPolygon, type YardDimension, type YardSide } from '@pascal-app/core'
+import { rayToPolygon, type YardDimension, type YardSide } from '@fabrics/core'
 /**
  * Site-plan geometry — pure functions, no store, no React.
  *

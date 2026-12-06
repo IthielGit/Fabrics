@@ -1,5 +1,5 @@
 import type { McpServer } from '@modelcontextprotocol/server'
-import { type AnyNode, type DerivedNodeChanges, filterDerivedNodeWrites } from '@pascal-app/core'
+import { type AnyNode, type DerivedNodeChanges, filterDerivedNodeWrites } from '@fabrics/core'
 import {
   type AgentContext,
   type AuthorSceneDefect,
@@ -10,7 +10,7 @@ import {
   type ProjectFileReader,
   type SceneNodes,
   verifySceneSteps,
-} from '@pascal-app/core/agent-operations'
+} from '@fabrics/core/agent-operations'
 import {
   type AuthorScenePayload,
   authorScenePayload,
@@ -18,9 +18,9 @@ import {
   isAgentRefusal,
   refuse,
   surfaceDescription,
-} from '@pascal-app/core/agent-tools'
-import { GEOMETRY_SCRIPT_MIME_TYPES } from '@pascal-app/core/schema'
-import { compileAuthorScene } from '@pascal-app/geometry-script/author-scene'
+} from '@fabrics/core/agent-tools'
+import { GEOMETRY_SCRIPT_MIME_TYPES } from '@fabrics/core/schema'
+import { compileAuthorScene } from '@fabrics/geometry-script/author-scene'
 import { z } from 'zod'
 import type { SceneOperations } from '../operations'
 import { compileAndStore, type GeometryScriptHost, type ObjectMakerHost } from './add-object'

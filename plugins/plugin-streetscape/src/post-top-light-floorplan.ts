@@ -1,4 +1,4 @@
-import type { FloorplanGeometry, GeometryContext } from '@pascal-app/core'
+import type { FloorplanGeometry, GeometryContext } from '@fabrics/core'
 import { resolvePostTopLightLayout } from './post-top-light-geometry'
 import type { PedestrianPostLightNode } from './schema'
 

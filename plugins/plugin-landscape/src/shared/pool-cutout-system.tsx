@@ -1,6 +1,6 @@
 'use client'
 
-import { type AnyNodeId, useScene } from '@pascal-app/core'
+import { type AnyNodeId, useScene } from '@fabrics/core'
 import { useEffect } from 'react'
 import { affectedPoolCutoutSurfaceIds } from './pool-cutout-invalidation'
 

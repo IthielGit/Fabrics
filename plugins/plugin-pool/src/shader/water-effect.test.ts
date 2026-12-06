@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { Color, Vector3 } from 'three/webgpu'
 import { vec3 } from 'three/tsl'
-import type { SceneAtmosphereSource } from '@pascal-app/viewer'
+import type { SceneAtmosphereSource } from '@fabrics/viewer'
 import { PoolWaterEffect, createImmersiveXRPoolWaterMaterial } from './water-effect'
 import { WaterfallWaterEffect } from './waterfall-effect'
 

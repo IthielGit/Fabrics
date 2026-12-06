@@ -8,7 +8,7 @@ import {
   readFloorplanContext,
   type SlabNode,
   type ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type ConstructionLengthProfile,
   formatConstructionLength,

@@ -1,12 +1,12 @@
-import type { GeometryContext } from '@pascal-app/core'
-import { DUCT_BODY_SLOT_DEFAULT, DUCT_BODY_SLOT_ID } from '@pascal-app/core'
+import type { GeometryContext } from '@fabrics/core'
+import { DUCT_BODY_SLOT_DEFAULT, DUCT_BODY_SLOT_ID } from '@fabrics/core'
 import {
   type ColorPreset,
   createSurfaceRoleMaterial,
   type RenderShading,
   resolveMaterialRef,
   resolveSlotDefaultMaterial,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import {
   BoxGeometry,
   CatmullRomCurve3,

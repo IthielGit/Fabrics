@@ -5,7 +5,7 @@ import {
   ItemNode,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { boxAsset, installMountedScene } from '../__tests__/harness'
 import { createColumnPropertyPreview } from './property-preview'
 import { columnTopSurfaces } from './surface'

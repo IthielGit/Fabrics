@@ -62,7 +62,7 @@ type Manifest = {
 }
 
 /**
- * A tsconfig whose `paths` send every `@pascal-app/<pkg>[/<subpath>]` export to
+ * A tsconfig whose `paths` send every `@fabrics/<pkg>[/<subpath>]` export to
  * its TypeScript source instead of `dist/`, so the definitions load before any
  * build: i18n:check runs ahead of the build in CI.
  */
@@ -72,7 +72,7 @@ function workspaceSourcesTsconfig(): string {
     const manifestPath = join(ROOT, 'packages', pkg, 'package.json')
     if (!existsSync(manifestPath)) continue
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as Manifest
-    if (!manifest.name?.startsWith('@pascal-app/')) continue
+    if (!manifest.name?.startsWith('@fabrics/')) continue
     for (const [subpath, target] of Object.entries(manifest.exports ?? {})) {
       const file = typeof target === 'string' ? target : (target?.import ?? target?.default)
       if (!file) continue

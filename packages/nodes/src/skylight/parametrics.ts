@@ -1,4 +1,4 @@
-import type { ParametricDescriptor } from '@pascal-app/core'
+import type { ParametricDescriptor } from '@fabrics/core'
 import type { SkylightNode } from './schema'
 
 export const skylightParametrics: ParametricDescriptor<SkylightNode> = {

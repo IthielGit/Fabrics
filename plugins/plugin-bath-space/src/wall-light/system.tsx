@@ -1,6 +1,6 @@
 'use client'
-import { getEffectiveNode, sceneRegistry, useScene, type AnyNodeId, type SceneApi } from '@pascal-app/core'
-import { useItemLightPool } from '@pascal-app/viewer'
+import { getEffectiveNode, sceneRegistry, useScene, type AnyNodeId, type SceneApi } from '@fabrics/core'
+import { useItemLightPool } from '@fabrics/viewer'
 import { useFrame } from '@react-three/fiber'
 import { useEffect } from 'react'
 import { WALL_LIGHT, WallLightNode, lightColors } from './schema'

@@ -8,9 +8,9 @@ import {
   sceneRegistry,
   useInteractive,
   useScene,
-} from '@pascal-app/core'
-import { ProceduralItemNode, parseRecipe, type Recipe } from '@pascal-app/core/procedural-items'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { ProceduralItemNode, parseRecipe, type Recipe } from '@fabrics/core/procedural-items'
+import { useViewer } from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import { Mesh, type Object3D, Raycaster, Vector3 } from 'three'
 import jointJson from '../../../core/src/procedural-items/__fixtures__/joint_cabinet.json'

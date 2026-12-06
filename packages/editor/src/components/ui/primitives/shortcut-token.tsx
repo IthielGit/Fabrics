@@ -1,5 +1,5 @@
 import { Icon } from '@iconify/react'
-import { usePascalI18n } from '@pascal-app/core'
+import { usePascalI18n } from '@fabrics/core'
 import type * as React from 'react'
 
 import { toolHintKey } from '../../../i18n/node-messages'

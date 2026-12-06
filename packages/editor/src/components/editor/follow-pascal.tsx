@@ -10,15 +10,15 @@ import {
   resolveBuildingForLevel,
   useScene,
   type ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   groundVeiled,
   type RevealEvent,
   revealChangedNodeIds,
   subscribeRevealEvents,
   useViewer,
-} from '@pascal-app/viewer'
-import { useFollowPascal } from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer'
+import { useFollowPascal } from '@fabrics/viewer/ui'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import { Vector3 } from 'three'

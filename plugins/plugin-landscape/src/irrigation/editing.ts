@@ -1,5 +1,5 @@
-import { type AnyNode, type AnyNodeId, type FloorplanAffordance, type FloorplanMoveTarget, type FloorplanMoveTargetSession, createSceneApi, useScene, useLiveNodeOverrides } from '@pascal-app/core'
-import { isGridSnapActive, useEditor } from '@pascal-app/editor'
+import { type AnyNode, type AnyNodeId, type FloorplanAffordance, type FloorplanMoveTarget, type FloorplanMoveTargetSession, createSceneApi, useScene, useLiveNodeOverrides } from '@fabrics/core'
+import { isGridSnapActive, useEditor } from '@fabrics/editor'
 import { planDriplineDrop, planFeedEquipmentDrop } from './dripline-connection'
 import { applyIrrigationPlan, movedEquipmentPlan } from './network'
 import { IrrigationRunNode, irrigationRunIssues } from './run'

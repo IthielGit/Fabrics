@@ -1,6 +1,6 @@
 'use client'
 
-import { nodeRegistry, WALL_PULL_GRIP_TITLE, type WallNode, wallPullSeed } from '@pascal-app/core'
+import { nodeRegistry, WALL_PULL_GRIP_TITLE, type WallNode, wallPullSeed } from '@fabrics/core'
 import { type ThreeEvent, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useState } from 'react'
 import { Color, DoubleSide, ExtrudeGeometry, OrthographicCamera, Shape } from 'three'

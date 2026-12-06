@@ -1,4 +1,4 @@
-import type { HandleDescriptor, NodeDefinition } from '@pascal-app/core'
+import type { HandleDescriptor, NodeDefinition } from '@fabrics/core'
 import { buildHeritageCrookLightFloorplan } from './heritage-crook-light-floorplan'
 import { resolveHeritageCrookLightLayout } from './heritage-crook-light-geometry'
 import { heritageCrookLightParametrics } from './heritage-crook-light-parametrics'

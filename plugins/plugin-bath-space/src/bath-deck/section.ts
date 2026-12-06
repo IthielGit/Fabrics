@@ -1,4 +1,4 @@
-import type { GeometryContext } from '@pascal-app/core'
+import type { GeometryContext } from '@fabrics/core'
 import { BathDeckNode } from './schema'
 import { buildBathDeckGeometry } from './geometry'
 import { deckMaximumThickness, deckMinimumDimensions } from './fit'

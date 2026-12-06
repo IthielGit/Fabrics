@@ -1,4 +1,4 @@
-import type { DormerNode as DormerNodeType, HandleDescriptor } from '@pascal-app/core'
+import type { DormerNode as DormerNodeType, HandleDescriptor } from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import { dormerPaint } from './paint'
 import { dormerParametrics } from './parametrics'

@@ -1,7 +1,7 @@
 import { Mesh } from 'three'
 import { buildKitPreview } from './geometry'
 import { expect, test } from 'bun:test'
-import { LevelNode, WallNode, type AnyNode } from '@pascal-app/core'
+import { LevelNode, WallNode, type AnyNode } from '@fabrics/core'
 import { showerKitPresets, kitAnchor, fitKitPlacement, createKitChanges } from './bundle'
 import { showerArmPlacement } from '../shower-arm/placement'
 import { ShowerHoseNode } from '../shower-hose/schema'

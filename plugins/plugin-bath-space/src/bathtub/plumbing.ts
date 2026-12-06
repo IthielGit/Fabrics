@@ -1,6 +1,6 @@
 import {BufferGeometry,Float32BufferAttribute,Group,Mesh,Vector3,Raycaster,CylinderGeometry,CatmullRomCurve3,LineCurve3} from 'three'
-import {createDefaultMaterial,resolveMaterialRef} from '@pascal-app/viewer'
-import type {GeometryContext} from '@pascal-app/core'
+import {createDefaultMaterial,resolveMaterialRef} from '@fabrics/viewer'
+import type {GeometryContext} from '@fabrics/core'
 import {type BathtubNode,bathBowlDepth,bathBaseHeight} from './schema'
 import {bathDrainPosition} from './drain'
 

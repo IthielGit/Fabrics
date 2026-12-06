@@ -10,8 +10,8 @@ import {
   type SiteNode,
   terrainFieldOf,
   type TerrainField,
-} from '@pascal-app/core'
-import { markToolCancelConsumed, useRegistryToolContext } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { markToolCancelConsumed, useRegistryToolContext } from '@fabrics/editor'
 import { useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import { Plane, Raycaster, Vector2, Vector3 } from 'three'

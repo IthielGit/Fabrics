@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { Client } from '@modelcontextprotocol/client'
 import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server'
-import type { HostedServiceRequest } from '@pascal-app/core/agent-operations'
+import type { HostedServiceRequest } from '@fabrics/core/agent-operations'
 import { registerHostedServiceTools } from './hosted-services'
 
 type Content = { type: string; text?: string; data?: string; mimeType?: string }

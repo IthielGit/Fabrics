@@ -8,9 +8,9 @@ import {
   type AnyNode,
   type AnyNodeId,
   type GridEvent,
-} from '@pascal-app/core'
-import { useEditor, usePlacementPreview, triggerSFX } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useEditor, usePlacementPreview, triggerSFX } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useThree, createPortal } from '@react-three/fiber'
 import { useEffect, useMemo, useState } from 'react'
 import { Mesh, Ray, Raycaster, Vector2, Vector3, type Material } from 'three'

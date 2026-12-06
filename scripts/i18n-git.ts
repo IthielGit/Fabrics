@@ -42,7 +42,7 @@ export function readAtRevision(revision: string, path: string): string | undefin
 
 /**
  * The newest release tag of `pkg` reachable from HEAD. The release workflow
- * tags every package `@pascal-app/<pkg>@<version>`.
+ * tags every package `@fabrics/<pkg>@<version>`.
  */
 export function lastReleaseTag(pkg: string): { tag: string; revision: string } | undefined {
   const tag = git([
@@ -50,7 +50,7 @@ export function lastReleaseTag(pkg: string): { tag: string; revision: string } |
     '--tags',
     '--abbrev=0',
     '--match',
-    `@pascal-app/${pkg}@*`,
+    `@fabrics/${pkg}@*`,
     'HEAD',
   ])?.trim()
   const revision = tag

@@ -10,7 +10,7 @@ import {
   StairNode,
   StairSegmentNode,
   spatialGridManager,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { stairDefinition } from './definition'
 
 /**

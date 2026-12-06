@@ -1,4 +1,4 @@
-import type { MechanismCapability } from '@pascal-app/core'
+import type { MechanismCapability } from '@fabrics/core'
 import {
   closeWindowOpenState,
   getDisplayedWindowShutterValue,
@@ -6,7 +6,7 @@ import {
   isOperableWindowType,
   openWindowOpenState,
   setWindowShuttersOpenState,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { scriptedOpening } from '../shared/scripted-opening'
 
 /** A window's sash: Open and Close preview it without touching the saved open state. */

@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { Client } from '@modelcontextprotocol/client'
 import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server'
-import { ZoneNode } from '@pascal-app/core/schema'
+import { ZoneNode } from '@fabrics/core/schema'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { registerSharedTools } from './shared-tools'
 

@@ -1,4 +1,4 @@
-import type { HandleDescriptor, SpawnNode as SpawnNodeType } from '@pascal-app/core'
+import type { HandleDescriptor, SpawnNode as SpawnNodeType } from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import { spawnRotateAffordance } from './floorplan-affordances'
 import { spawnFloorplanMoveTarget } from './floorplan-move'

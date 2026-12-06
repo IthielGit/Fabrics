@@ -15,10 +15,10 @@ import {
   subscribeSceneCommits,
   subscribeScenePreview,
   useScene,
-} from '@pascal-app/core'
-import { sceneViewBounds, sceneViewPose } from '@pascal-app/core/agent-operations'
-import { retractNodes, useViewer } from '@pascal-app/viewer'
-import { cameraPoseStore, useFollowPascal } from '@pascal-app/viewer/ui'
+} from '@fabrics/core'
+import { sceneViewBounds, sceneViewPose } from '@fabrics/core/agent-operations'
+import { retractNodes, useViewer } from '@fabrics/viewer'
+import { cameraPoseStore, useFollowPascal } from '@fabrics/viewer/ui'
 import { type Object3D, Vector2, Vector3 } from 'three'
 import {
   resolveRoofSegmentSelectionTarget,

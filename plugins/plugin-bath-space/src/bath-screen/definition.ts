@@ -1,4 +1,4 @@
-import {useScene,type AnyNodeId,type NodeDefinition} from '@pascal-app/core'
+import {useScene,type AnyNodeId,type NodeDefinition} from '@fabrics/core'
 import {createSlotPaint} from '../freestanding-vanity/paint'
 import {BathScreenNode,BATH_SCREEN} from './schema'
 import {buildBathScreenGeometry} from './geometry'

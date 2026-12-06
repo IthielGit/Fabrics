@@ -8,8 +8,8 @@ import {
   useScene,
   WallNode,
   type WindowNode,
-} from '@pascal-app/core'
-import { planCornerWindow } from '@pascal-app/core/building'
+} from '@fabrics/core'
+import { planCornerWindow } from '@fabrics/core/building'
 import * as THREE from 'three'
 import { generateExtrudedWall } from '../wall/wall-system'
 import { cornerFrameStale, FUSED_CORNER_SIDE } from './corner-frame'

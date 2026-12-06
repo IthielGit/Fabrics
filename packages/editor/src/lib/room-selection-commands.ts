@@ -1,7 +1,7 @@
-import { type AnyNodeId, type BuildingNode, type LevelNode, useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
-import type { SelectionModifierKeys } from '@pascal-app/viewer/ui'
-import { type RoomKey, shouldSelectRoom } from '@pascal-app/viewer/ui'
+import { type AnyNodeId, type BuildingNode, type LevelNode, useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
+import type { SelectionModifierKeys } from '@fabrics/viewer/ui'
+import { type RoomKey, shouldSelectRoom } from '@fabrics/viewer/ui'
 import useEditor from '../store/use-editor'
 import useSessionGroups from '../store/use-session-groups'
 

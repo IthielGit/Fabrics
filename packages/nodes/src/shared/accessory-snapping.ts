@@ -1,9 +1,9 @@
-import { useEditor } from '@pascal-app/editor'
+import { useEditor } from '@fabrics/editor'
 import {
   findNearestPort3D,
   findNearestPortXZ,
   type ScenePort,
-} from '@pascal-app/editor/distribution'
+} from '@fabrics/editor/distribution'
 
 export function subscribeAccessorySnapping(refresh: () => void): () => void {
   return useEditor.subscribe((state, previous) => {

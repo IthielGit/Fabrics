@@ -1,4 +1,4 @@
-import { MaterialPaintPanel, useEditor } from '@pascal-app/editor'
+import { MaterialPaintPanel, useEditor } from '@fabrics/editor'
 import { useEffect } from 'react'
 
 /**

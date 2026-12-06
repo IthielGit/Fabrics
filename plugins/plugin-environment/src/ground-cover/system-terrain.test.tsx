@@ -13,7 +13,7 @@ import {
   type TerrainField,
   useLiveTerrain,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { act, create } from '@react-three/test-renderer'
 import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
 import { createElement } from 'react'

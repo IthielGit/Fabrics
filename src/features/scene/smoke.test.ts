@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { WallNode } from '@pascal-app/core'
+import { WallNode } from '@fabrics/core'
 
-describe('branchement de @pascal-app/core', () => {
+describe('branchement de @fabrics/core', () => {
   it('valide un mur Pascal (en mètres)', () => {
     const wall = WallNode.parse({ start: [0, 0], end: [3.5, 0] })
     expect(wall.type).toBe('wall')

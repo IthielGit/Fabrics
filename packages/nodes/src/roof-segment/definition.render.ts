@@ -1,7 +1,7 @@
 import {
   RoofSegmentNode as RoofSegmentNodeSchema,
   type RoofSegmentNode as RoofSegmentNodeType,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { buildRoofSegmentFloorplan } from './floorplan'
 import { matchRoofSegmentMeasurementFeature, roofSegmentMeasurementFeatures } from './measurement'

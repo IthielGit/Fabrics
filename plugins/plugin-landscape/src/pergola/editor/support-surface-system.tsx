@@ -1,5 +1,5 @@
 'use client'
-import { type AnyNode, useScene } from '@pascal-app/core'
+import { type AnyNode, useScene } from '@fabrics/core'
 import { useEffect } from 'react'
 import { PERGOLA_KIND } from '../domain/schema'
 import { resolvePergolaSupportPatch } from '../domain/support-state'

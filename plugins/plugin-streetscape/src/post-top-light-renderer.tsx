@@ -5,8 +5,8 @@ import {
   useLiveNodeOverrides,
   useLiveTransforms,
   useRegistry,
-} from '@pascal-app/core'
-import { useNodeEvents } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useNodeEvents } from '@fabrics/viewer'
 import { useRef } from 'react'
 import type { Group } from 'three'
 import { PostTopLightModel } from './post-top-light-model'

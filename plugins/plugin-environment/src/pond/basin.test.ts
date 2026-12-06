@@ -1,4 +1,4 @@
-import { createTerrainField, type TerrainField } from '@pascal-app/core'
+import { createTerrainField, type TerrainField } from '@fabrics/core'
 import { describe, expect, test } from 'bun:test'
 import {
   analyzePondBasin,

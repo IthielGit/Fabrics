@@ -1,6 +1,6 @@
 'use client'
 import {createContext,useContext,useState,type ReactNode,type ComponentProps} from 'react'
-import {useScene} from '@pascal-app/core'
+import {useScene} from '@fabrics/core'
 import {SliderControl,PanelButton} from '../inspector-controls'
 import {basinDimensionSnapValues} from './size-options'
 import type {BasinNode} from './schema'

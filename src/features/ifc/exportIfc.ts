@@ -17,7 +17,7 @@ import {
   type IfcExtraQuantity,
   type IfcExtraQuantitySet,
   type IfcMeshPart,
-} from '@pascal-app/ifc-converter/export'
+} from '@fabrics/ifc-converter/export'
 import type { FabricsDocument, OpeningElement, RoomElement } from '../../types/document'
 import { computeQuantities } from '../measurements/quantities/quantitySet'
 import { GEOMETRY_VERSION } from '../measurements/quantities/rules'

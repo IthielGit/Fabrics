@@ -1,4 +1,4 @@
-import { COLUMN_PRESETS, ColumnNode, type ColumnPresetId, NEW_COLUMN_SLOTS } from '@pascal-app/core'
+import { COLUMN_PRESETS, ColumnNode, type ColumnPresetId, NEW_COLUMN_SLOTS } from '@fabrics/core'
 
 export function columnPresetUpdates(id: ColumnPresetId): Partial<ColumnNode> {
   const { label: _label, ...preset } = COLUMN_PRESETS[id]

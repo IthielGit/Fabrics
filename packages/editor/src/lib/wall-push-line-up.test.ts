@@ -1,6 +1,6 @@
 import { afterAll, afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
-import { clearSceneHistory, nodeRegistry, useScene, WallNode } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { clearSceneHistory, nodeRegistry, useScene, WallNode } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import useAlignmentGuides from '../store/use-alignment-guides'
 import useEditor from '../store/use-editor'
 import useInteractionScope from '../store/use-interaction-scope'

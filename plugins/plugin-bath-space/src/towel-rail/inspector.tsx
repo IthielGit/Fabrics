@@ -1,6 +1,6 @@
 'use client'
-import { getWallEffectiveHeightForNodes, useScene, type AnyNode, type AnyNodeId } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { getWallEffectiveHeightForNodes, useScene, type AnyNode, type AnyNodeId } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { PanelSection, PanelWrapper, PanelSelect, PanelButton, SliderControl } from '../inspector-controls'
 import { TowelRailNode, towelRailPresets } from './schema'
 import { towelRailPlacement } from './placement'

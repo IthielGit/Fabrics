@@ -1,5 +1,5 @@
 import { expect, spyOn, test } from 'bun:test'
-import { sceneRegistry } from '@pascal-app/core'
+import { sceneRegistry } from '@fabrics/core'
 import { BoxGeometry, BoxHelper, Group, InstancedMesh, Matrix4, Mesh } from 'three'
 import { sectionBounds } from '../index'
 import { OVERLAY_LAYER } from './layers'

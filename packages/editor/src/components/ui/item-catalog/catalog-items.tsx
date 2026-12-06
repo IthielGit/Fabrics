@@ -1,4 +1,4 @@
-import type { AssetInput } from '@pascal-app/core'
+import type { AssetInput } from '@fabrics/core'
 
 /**
  * A catalog tile: the asset plus optional editor placement metadata.

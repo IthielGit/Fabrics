@@ -16,8 +16,8 @@ import {
   sceneRegistry,
   useScene,
   WindowNode,
-} from '@pascal-app/core'
-import { evaluateRecipe, ProceduralItemNode, parseRecipe } from '@pascal-app/core/procedural-items'
+} from '@fabrics/core'
+import { evaluateRecipe, ProceduralItemNode, parseRecipe } from '@fabrics/core/procedural-items'
 import {
   buildDoorPreviewMesh,
   buildWindowPreviewMesh,
@@ -25,7 +25,7 @@ import {
   poseWindowMovingParts,
   type ViewerPresentationContribution,
   viewerPresentationRegistry,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import * as THREE from 'three'
 import type { GLTFWriter } from 'three/examples/jsm/exporters/GLTFExporter.js'
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js'

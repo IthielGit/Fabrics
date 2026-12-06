@@ -6,7 +6,7 @@ import {
   type GeometryContext,
   SiteNode,
   surfaceHeightAt,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { describe, expect, test } from 'bun:test'
 import { Box3, InstancedMesh, Mesh, MeshStandardMaterial, Object3D, Vector3 } from 'three'
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js'

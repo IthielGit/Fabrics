@@ -11,9 +11,9 @@ import {
   type StructurePlan,
   structureChangeBatch,
   useScene,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
-import { resolveRoomAssemblyHeights } from '@pascal-app/viewer/ui'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
+import { resolveRoomAssemblyHeights } from '@fabrics/viewer/ui'
 import { create } from 'zustand'
 import { getRoomSelectionIndex } from '../hooks/use-selected-room'
 import useEditor from '../store/use-editor'

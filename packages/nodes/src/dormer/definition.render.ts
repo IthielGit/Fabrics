@@ -2,7 +2,7 @@ import {
   type AnyNode,
   DormerNode as DormerNodeSchema,
   type DormerNode as DormerNodeType,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { buildDormerRoofCut } from './csg-geometry'
 import { buildDormerFloorplan } from './floorplan'

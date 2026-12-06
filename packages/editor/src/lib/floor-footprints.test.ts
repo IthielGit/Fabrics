@@ -18,9 +18,9 @@ import {
   subscribeSceneCommits,
   useScene,
   ZoneNode,
-} from '@pascal-app/core'
-import type { RoomSelectionRecord } from '@pascal-app/viewer/ui'
-import { resolveRoomAssemblyHeights } from '@pascal-app/viewer/ui'
+} from '@fabrics/core'
+import type { RoomSelectionRecord } from '@fabrics/viewer/ui'
+import { resolveRoomAssemblyHeights } from '@fabrics/viewer/ui'
 import { moveTogetherLabel } from '../components/ui/panels/floor-foundation-panel'
 import {
   applyFloorFoundation,

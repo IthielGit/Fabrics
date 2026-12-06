@@ -17,9 +17,9 @@ import {
   type SurfaceRejectReason,
   seatRoofs,
   useScene,
-} from '@pascal-app/core'
-import { remapNodeReferences } from '@pascal-app/core/clone-scene-graph'
-import { evaluateRecipe, isProceduralItem } from '@pascal-app/core/procedural-items'
+} from '@fabrics/core'
+import { remapNodeReferences } from '@fabrics/core/clone-scene-graph'
+import { evaluateRecipe, isProceduralItem } from '@fabrics/core/procedural-items'
 import useInteractionScope from '../store/use-interaction-scope'
 import usePlacementPreview from '../store/use-placement-preview'
 import { getPlacementMetadataRecord, stripPlacementMetadataFlags } from './placement-metadata'

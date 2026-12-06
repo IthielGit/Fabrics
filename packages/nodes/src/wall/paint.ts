@@ -31,14 +31,14 @@ import {
   wallRoomFaceRole,
   wallRoomFinishRole,
   type ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   getWallFaceBaseAt,
   getWallFinishData,
   getWallFinishRefs,
   hasMaterialsForGroups,
   setSurfaceRaycastLayers,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import {
   type BufferGeometry,
   type Material,

@@ -134,7 +134,7 @@ test.each([
     const { LayerPassIndex, LayerPassNode } = await import('../../lib/layer-pass')
     const { ZONE_LAYER, OVERLAY_LAYER } = await import('../../lib/layers')
     const { RoomAssemblyMesh, describeZoneOutline } = await import('../../ui')
-    const { ZoneNode } = await import('@pascal-app/core')
+    const { ZoneNode } = await import('@fabrics/core')
     const { Object3D } = await import('three')
     const layer = kind === 'zone' ? ZONE_LAYER : OVERLAY_LAYER
     const room = describeZoneOutline(
@@ -231,7 +231,7 @@ test.each(['x', 'y', 'z'] as const)(
   async (axis) => {
     const { BakedSiteSurfaces, bakedSiteSurfaceScopes } = await import('./site-surface-scope')
     const { BoxGeometry, Group, Mesh } = await import('three')
-    const { sceneRegistry } = await import('@pascal-app/core')
+    const { sceneRegistry } = await import('@fabrics/core')
     const { SITE_GROUND, siteGround, siteSurfaces, sectionBounds } = await import('../../index')
     const { isSectionObject } = await import('./section-group')
     const root = new Group()
@@ -363,7 +363,7 @@ test('room labels update with the section and a moving level, then return to the
   const { useSectionRoomLabel, RoomLabelSection } = await import(
     '../../ui/components/rooms/room-labels'
   )
-  const { DEFAULT_LEVEL_HEIGHT } = await import('@pascal-app/core')
+  const { DEFAULT_LEVEL_HEIGHT } = await import('@fabrics/core')
   const { Object3D } = await import('three')
   const level = new Object3D()
   level.position.y = 4
@@ -429,7 +429,7 @@ test.each([false, true])(
     const { BakedSiteSurfaces, bakedSiteSurfaceScopes } = await import('./site-surface-scope')
     const { isSectionObject } = await import('./section-group')
     const { Group, Mesh, BoxGeometry } = await import('three')
-    const { sceneRegistry } = await import('@pascal-app/core')
+    const { sceneRegistry } = await import('@fabrics/core')
     const {
       SITE_GROUND,
       siteGround,

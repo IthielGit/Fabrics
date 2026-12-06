@@ -74,7 +74,7 @@ actual dressed sizes) for hand-framing and debugging.
   jurisdiction auto-suggestion reads the browser's timezone/locale locally.
 - Persisted project data: only the plugin's own config/lumber nodes. All derived
   members live in memory.
-- Lazy renderer/panel entry points; peer-deps on `@pascal-app/*`, React, Three.js.
+- Lazy renderer/panel entry points; peer-deps on `@fabrics/*`, React, Three.js.
 
 ## Develop
 
@@ -91,13 +91,13 @@ Roadmap and LOD ladder: [SPEC.md](SPEC.md). Domain research with sources:
 ## Load in a host
 
 ```ts
-import { extendPluginDiscovery } from '@pascal-app/core'
-import { registerEditorHostPanel } from '@pascal-app/editor'
+import { extendPluginDiscovery } from '@fabrics/core'
+import { registerEditorHostPanel } from '@fabrics/editor'
 
 extendPluginDiscovery(async () => {
-  const { bonesPlugin } = await import('@pascal-app/plugin-bones')
+  const { bonesPlugin } = await import('@fabrics/plugin-bones')
   return [bonesPlugin]
 })
-const { bonesHostPanel } = await import('@pascal-app/plugin-bones')
+const { bonesHostPanel } = await import('@fabrics/plugin-bones')
 registerEditorHostPanel(bonesHostPanel)
 ```

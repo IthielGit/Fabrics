@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { FreestandingVanityNode } from '../freestanding-vanity/schema'
 import { CountertopBasinNode } from '../countertop-basin/schema'
 import { TapNode } from '../taps/schema'

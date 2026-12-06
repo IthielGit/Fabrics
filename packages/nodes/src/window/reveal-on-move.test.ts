@@ -13,8 +13,8 @@ import {
   useScene,
   WallNode,
   WindowNode,
-} from '@pascal-app/core'
-import { commitEditCandidates } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { commitEditCandidates } from '@fabrics/viewer'
 import { builtinPlugin } from '../index'
 
 /*

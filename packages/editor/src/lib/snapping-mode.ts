@@ -1,4 +1,4 @@
-import type { SnapProfile } from '@pascal-app/core'
+import type { SnapProfile } from '@fabrics/core'
 import {
   GROUP_MOVE_DRAG_LABEL,
   GROUP_ROTATE_DRAG_LABEL,

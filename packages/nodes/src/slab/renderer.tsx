@@ -6,8 +6,8 @@ import {
   slabScriptSurface,
   useScene,
   type ZoneFloorScript,
-} from '@pascal-app/core'
-import { ParametricNodeRenderer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { ParametricNodeRenderer } from '@fabrics/viewer'
 import { FinishScriptModel } from '../shared/finish-script-model'
 
 /**

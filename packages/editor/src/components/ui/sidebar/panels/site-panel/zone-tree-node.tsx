@@ -1,8 +1,8 @@
-import { useScene, type ZoneNode, usePascalI18n} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { useScene, type ZoneNode, usePascalI18n} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { memo, useCallback, useState } from 'react'
 import { ColorDot } from './../../../../../components/ui/primitives/color-dot'
-import { formatAreaLabel } from '@pascal-app/core'
+import { formatAreaLabel } from '@fabrics/core'
 import {
   selectZoneOrRoom,
   useZoneSelected,

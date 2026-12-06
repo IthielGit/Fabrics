@@ -8,7 +8,7 @@ import {
   levelGradeStanding,
   RoofNode,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { addStoreyBelow, addStoreyOnTop, setGroundFloor } from './add-storey'
 
 // The editor's "add a floor" on a roofed house: the new storey goes under the roof, not over it.

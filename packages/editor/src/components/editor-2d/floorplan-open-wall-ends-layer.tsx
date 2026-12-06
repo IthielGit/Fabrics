@@ -1,9 +1,9 @@
 'use client'
 
-import type { AnyNodeId, OpenWallEnd } from '@pascal-app/core'
-import { usePascalI18n } from '@pascal-app/core'
-import { MEASUREMENT_DANGLING_COLOR, useViewer } from '@pascal-app/viewer'
-import { resolveFloorplanLabelAngle } from '@pascal-app/viewer/ui'
+import type { AnyNodeId, OpenWallEnd } from '@fabrics/core'
+import { usePascalI18n } from '@fabrics/core'
+import { MEASUREMENT_DANGLING_COLOR, useViewer } from '@fabrics/viewer'
+import { resolveFloorplanLabelAngle } from '@fabrics/viewer/ui'
 import { memo, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {

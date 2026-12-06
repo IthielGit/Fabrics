@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { PipeFittingNode, PipeSegmentNode } from '@pascal-app/core'
+import { PipeFittingNode, PipeSegmentNode } from '@fabrics/core'
 import { Vector3 } from 'three'
 import { nativeFittingPorts } from '../../tests/pipe-fitting-ports'
 import { pipeVolumes, pipeVolumesOverlap, segmentDistance } from './pool-pipe-clearance'

@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 
 /** A wall with an outdoor face: the cutaway treats it as a wall seen from outside or inside. */
 export function wallSeenFromOutside(node: AnyNode): boolean {

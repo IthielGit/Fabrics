@@ -7,7 +7,7 @@ import {
   type GeometryContext,
   type StructuralGridNode,
   scriptImages,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   collectStructuralGridAxes,
   resolveStructuralGridReference,

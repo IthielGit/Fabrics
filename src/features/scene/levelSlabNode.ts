@@ -3,7 +3,7 @@
  * sous forme de dalle de Pascal, dessus au plancher du niveau, épaisseur vers le bas. Jamais écrit dans
  * la scène : seulement dans la copie donnée à l'exportateur. Points en m (plan Pascal).
  */
-import { calculateLevelMiters, difference, getWallPlanFootprint, type MultiPolygon, SlabNode, union, type WallNode } from '@pascal-app/core'
+import { calculateLevelMiters, difference, getWallPlanFootprint, type MultiPolygon, SlabNode, union, type WallNode } from '@fabrics/core'
 import type { SceneNodeData } from './sceneTypes'
 
 export function levelSlabNode(input: {

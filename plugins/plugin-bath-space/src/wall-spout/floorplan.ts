@@ -8,8 +8,8 @@ import {
   getEffectiveNode,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
-import { isGridSnapActive, useEditor } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { isGridSnapActive, useEditor } from '@fabrics/editor'
 import { WallSpoutNode, waterfallSpout } from './schema'
 import { vanityLevelId } from '../freestanding-vanity/wall-placement'
 import {

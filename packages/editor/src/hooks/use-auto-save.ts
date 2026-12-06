@@ -5,7 +5,7 @@ import {
   isScenePreviewing,
   subscribeScenePreview,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useCallback, useEffect, useRef } from 'react'
 import { getSavedSceneDocument, type SceneGraph, saveSceneToLocalStorage } from '../lib/scene'
 

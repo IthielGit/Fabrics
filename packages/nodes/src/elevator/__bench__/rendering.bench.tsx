@@ -1,6 +1,6 @@
 // Run: bun test ./packages/nodes/src/elevator/__bench__/rendering.bench.tsx
 import { test } from 'bun:test'
-import { BuildingNode, ElevatorNode, LevelNode, useScene } from '@pascal-app/core'
+import { BuildingNode, ElevatorNode, LevelNode, useScene } from '@fabrics/core'
 import { InstancedMesh, Mesh } from 'three'
 import { installMountedScene, mount } from '../../__tests__/harness'
 import { ElevatorRenderer } from '../renderer'

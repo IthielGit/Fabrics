@@ -21,7 +21,7 @@ import {
   type SceneCommit,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { act, create } from '@react-three/test-renderer'
 import { BoxGeometry, Group, Matrix4, Mesh, MeshBasicMaterial, Object3D } from 'three'
 import { z } from 'zod'

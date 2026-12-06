@@ -6,7 +6,7 @@ import {
   type SceneSnapshot,
   SlabNode,
   ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { buildSitePlanDrawing, setbacksWarning } from './build-site-plan-drawing'
 import { registerSitePlanContributor } from './contributors'
 import { computeSiteCoverage } from './coverage'

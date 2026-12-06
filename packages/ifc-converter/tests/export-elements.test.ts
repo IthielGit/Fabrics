@@ -11,7 +11,7 @@ import {
   StairSegmentNode,
   type WallNode,
   WallNode as WallSchema,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import * as WebIFC from 'web-ifc'
 import { convertIfcToPascal } from '../src'
 import { buildIfcExport, ifcGuidFromSeed, isIfcGuid } from '../src/export'

@@ -1,7 +1,7 @@
 
 import { basinModelRotation } from '../countertop-basin/orientation'
-import { getEffectiveNode, type AnyNode } from '@pascal-app/core'
-import { Brush, Evaluator, SUBTRACTION, ensureRenderableGeometryAttributes, applyWorldScaleBoxUVs } from '@pascal-app/viewer'
+import { getEffectiveNode, type AnyNode } from '@fabrics/core'
+import { Brush, Evaluator, SUBTRACTION, ensureRenderableGeometryAttributes, applyWorldScaleBoxUVs } from '@fabrics/viewer'
 import { Box3, BoxGeometry, BufferGeometry, Group, Matrix4, Mesh, MeshBasicMaterial, Vector3, type Object3D } from 'three'
 import { semiRecessedOutline } from '../countertop-basin/semi-recessed-geometry'
 import { basinOutline } from '../countertop-basin/geometry'

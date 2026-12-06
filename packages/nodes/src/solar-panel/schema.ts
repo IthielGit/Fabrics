@@ -1,1 +1,1 @@
-export { SolarPanelNode } from '@pascal-app/core'
+export { SolarPanelNode } from '@fabrics/core'

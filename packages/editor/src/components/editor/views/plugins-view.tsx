@@ -1,7 +1,7 @@
 'use client'
 
-import { usePascalI18n, useScene } from '@pascal-app/core'
-import { Button } from '@pascal-app/viewer/ui'
+import { usePascalI18n, useScene } from '@fabrics/core'
+import { Button } from '@fabrics/viewer/ui'
 import {
   Check,
   ChevronRight,

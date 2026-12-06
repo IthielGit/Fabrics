@@ -6,8 +6,8 @@ import {
   snapScalar,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
-import { getSegmentGridStep, isGridSnapActive } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { getSegmentGridStep, isGridSnapActive } from '@fabrics/editor'
 
 export const spawnFloorplanMoveTarget: FloorplanMoveTarget<SpawnNode> = ({ node }) => {
   const spawnId = node.id as AnyNodeId

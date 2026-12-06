@@ -29,7 +29,7 @@ import {
   SiteNode,
   siteBrief,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   answered,
   type CodeBasisData,

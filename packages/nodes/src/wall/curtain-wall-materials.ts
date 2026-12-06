@@ -4,14 +4,14 @@ import {
   type SceneMaterial,
   type SceneMaterialId,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   getMaterialsForWall,
   type RenderShading,
   resolveMaterialRef,
   type WallMaterialOverride,
   type WallMaterials,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import type { Material } from 'three'
 import { MeshLambertNodeMaterial, MeshStandardNodeMaterial } from 'three/webgpu'
 import { createRailingWallMaterials } from './railing-wall-materials'

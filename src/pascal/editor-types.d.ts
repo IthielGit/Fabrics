@@ -1,4 +1,4 @@
-// Types minimaux de `@pascal-app/editor` (M19 A2). Le paquet est fourni en source TypeScript,
+// Types minimaux de `@fabrics/editor` (M19 A2). Le paquet est fourni en source TypeScript,
 // compilée par Vite ; `paths` (tsconfig.app.json) envoie ici tout import de ce nom, pour que `tsc`
 // ne parcoure pas son code avec les réglages stricts de Fabrics (ADR 0002 § 5).
 import type { ComponentType, ReactNode } from 'react'
@@ -41,13 +41,13 @@ export declare const useEditor: {
 }
 
 /** Ajouts de l'application hôte à tout export IFC de l'éditeur (M22). */
-export type IfcExportHost = (nodes: Record<string, import('@pascal-app/core').AnyNode>) => {
-  nodes: Record<string, import('@pascal-app/core').AnyNode>
-  extensions?: import('@pascal-app/ifc-converter/export').IfcExportExtensions
+export type IfcExportHost = (nodes: Record<string, import('@fabrics/core').AnyNode>) => {
+  nodes: Record<string, import('@fabrics/core').AnyNode>
+  extensions?: import('@fabrics/ifc-converter/export').IfcExportExtensions
   excludedNodeTypes?: readonly string[]
   warnings?: (
-    summary: import('@pascal-app/ifc-converter/export').IfcExportSummary,
-    missing: import('@pascal-app/ifc-converter/export').IfcExportSkip[],
+    summary: import('@fabrics/ifc-converter/export').IfcExportSummary,
+    missing: import('@fabrics/ifc-converter/export').IfcExportSkip[],
   ) => string[]
 }
 export declare function setIfcExportHost(host: IfcExportHost | null): void
@@ -56,15 +56,15 @@ export declare function setIfcExportHost(host: IfcExportHost | null): void
 export interface SheetGeometryEntry {
   id: string
   type: string
-  model: import('@pascal-app/core').FloorplanGeometry | null
-  annotations: import('@pascal-app/core').FloorplanGeometry | null
+  model: import('@fabrics/core').FloorplanGeometry | null
+  annotations: import('@fabrics/core').FloorplanGeometry | null
 }
 export declare function collectSheetGeometry(options: {
-  nodes: Record<string, import('@pascal-app/core').AnyNode>
-  levelId: import('@pascal-app/core').AnyNodeId
+  nodes: Record<string, import('@fabrics/core').AnyNode>
+  levelId: import('@fabrics/core').AnyNodeId
   drawingType: 'floor-plan' | 'site-plan' | 'foundation-plan' | 'reflected-ceiling-plan' | 'roof-plan'
   annotationVisibility: Record<string, boolean>
-  accept?: (node: import('@pascal-app/core').AnyNode, category: string | undefined) => boolean
+  accept?: (node: import('@fabrics/core').AnyNode, category: string | undefined) => boolean
   unit?: 'metric' | 'imperial'
   metricNotation?: 'meters' | 'centimeters' | 'millimeters'
 }): SheetGeometryEntry[]

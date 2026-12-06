@@ -1,9 +1,9 @@
 'use client'
 
-import type { AnyNode, AnyNodeId } from '@pascal-app/core'
-import { useScene } from '@pascal-app/core'
-import { PanelWrapper, SliderControl } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import type { AnyNode, AnyNodeId } from '@fabrics/core'
+import { useScene } from '@fabrics/core'
+import { PanelWrapper, SliderControl } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { PatioNode } from '../domain/schema'
 import { finishColor } from '../rendering/geometry'
 import { circleSizePatch } from '../../shared/outline'

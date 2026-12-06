@@ -1,4 +1,4 @@
-import type { AssetInput, ItemNode } from '@pascal-app/core'
+import type { AssetInput, ItemNode } from '@fabrics/core'
 import {
   type AlignmentAnchor,
   type AnyNode,
@@ -29,9 +29,9 @@ import {
   useScene,
   useSpatialQuery,
   type WallEvent,
-} from '@pascal-app/core'
-import { isTypingTarget, useViewer } from '@pascal-app/viewer'
-import { LocalizedHtml as Html } from '@pascal-app/viewer/ui'
+} from '@fabrics/core'
+import { isTypingTarget, useViewer } from '@fabrics/viewer'
+import { LocalizedHtml as Html } from '@fabrics/viewer/ui'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -186,7 +186,7 @@ function expandBoundsToGrid(
 }
 
 function getFallbackPreviewBounds(
-  item: import('@pascal-app/core').ItemNode | null,
+  item: import('@fabrics/core').ItemNode | null,
   asset: AssetInput | null | undefined,
   attachTo: AssetInput['attachTo'] | null | undefined,
 ): PreviewBounds {

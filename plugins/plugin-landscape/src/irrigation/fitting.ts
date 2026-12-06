@@ -4,7 +4,7 @@ import { createIrrigationHandleAffordance } from './editing'
 import { irrigationMoveArrows } from './movement'
 import { irrigationPlanSchedule } from '../editor/schedules'
 import { zoneColor } from './zone-model'
-import { BaseNode, nodeType, objectId, type NodeDefinition, type NodePort } from '@pascal-app/core'
+import { BaseNode, nodeType, objectId, type NodeDefinition, type NodePort } from '@fabrics/core'
 import { CylinderGeometry, Group, Mesh, MeshStandardMaterial, Quaternion, Vector3 } from 'three'
 import { z } from 'zod'
 const point = z.tuple([z.number().finite(), z.number().finite(), z.number().finite()])

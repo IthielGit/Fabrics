@@ -7,16 +7,16 @@ import {
   LevelNode as LevelSchema,
   SlabNode,
   useScene,
-} from '@pascal-app/core'
-import { buildGroundLevelChanges } from '@pascal-app/core/building'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { buildGroundLevelChanges } from '@fabrics/core/building'
+import { useViewer } from '@fabrics/viewer'
 import {
   belowGradeShown,
   followBelowGrade,
   followGroundWindowBox,
   gradeStandingShown,
   groundWindowBoxShown,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import { act, create } from '@react-three/test-renderer'
 import useEditor from '../store/use-editor'
 import villaAurelia from './__fixtures__/owner-villa-aurelia-basement.json'

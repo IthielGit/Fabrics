@@ -6,9 +6,9 @@ import {
   nodeRegistry,
   resolveSelectionProxyId,
   useScene,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
-import type { SelectionModifierKeys } from '@pascal-app/viewer/ui'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
+import type { SelectionModifierKeys } from '@fabrics/viewer/ui'
 import useEditor from '../store/use-editor'
 import { emitDeleteSFX } from './sfx-bus'
 

@@ -13,7 +13,7 @@
  *   une ligne de marche d'un plan à la française ;
  * - autres fonds sombres sans contour et textes (étiquettes anglaises `WC`, `LAV`…) : non repris.
  */
-import type { FloorplanGeometry } from '@pascal-app/core'
+import type { FloorplanGeometry } from '@fabrics/core'
 import type { DrawLine, DrawPolygon, PlanOverlay } from '../../building/views/drawing'
 
 type Pt = [number, number]

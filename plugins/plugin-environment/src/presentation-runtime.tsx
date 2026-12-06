@@ -1,4 +1,4 @@
-import { isIsolationActive, SceneAtmosphere, SceneGroundReplacement } from '@pascal-app/viewer'
+import { isIsolationActive, SceneAtmosphere, SceneGroundReplacement } from '@fabrics/viewer'
 import { useFrame } from '@react-three/fiber'
 import { useState } from 'react'
 import AtmosphereLayer from './atmosphere/layer'

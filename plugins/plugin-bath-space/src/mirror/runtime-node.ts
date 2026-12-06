@@ -1,4 +1,4 @@
-import { useLiveNodeOverrides } from "@pascal-app/core";
+import { useLiveNodeOverrides } from "@fabrics/core";
 import { MirrorNode } from "./schema";
 
 /** Saved nodes and live override records are immutable; parse once per revision. */

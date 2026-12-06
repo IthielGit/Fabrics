@@ -4,8 +4,8 @@ import {
   PipeSegmentNode,
   type PortConnectivity,
   resolveConnectivityUpdates,
-} from '@pascal-app/core'
-import type { ScenePort } from '@pascal-app/editor/distribution'
+} from '@fabrics/core'
+import type { ScenePort } from '@fabrics/editor/distribution'
 import type { PipeFittingNode } from '../pipe-fitting/schema'
 import { planPipeRunTranslationOffsets } from '../shared/pipe-run-translation-offset'
 import { planVerticalOffsets } from '../shared/pipe-vertical-offset'

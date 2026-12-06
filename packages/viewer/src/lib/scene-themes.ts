@@ -1,4 +1,4 @@
-import type { SitePresentation, SurfaceRole } from '@pascal-app/core'
+import type { SitePresentation, SurfaceRole } from '@fabrics/core'
 
 export type SceneTheme = {
   id: string

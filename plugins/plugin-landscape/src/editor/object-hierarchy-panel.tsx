@@ -1,7 +1,7 @@
 'use client'
-import { type AnyNode, getLevelDisplayName, useScene } from '@pascal-app/core'
-import { ActionButton, PanelSection } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { type AnyNode, getLevelDisplayName, useScene } from '@fabrics/core'
+import { ActionButton, PanelSection } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { objectHierarchy, type ObjectBranch } from './object-hierarchy'
 
 export function ObjectHierarchyPanel({ matches, onSelect }: { matches: AnyNode[]; onSelect: (nodes: AnyNode[]) => void }) {

@@ -5,7 +5,7 @@ import {
   type GroupMoveSnapArgs,
   type GroupMoveSnapResult,
   NEW_COLUMN_SLOTS,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { columnBatchable } from '../shared/node-batch/batchable'
 import {

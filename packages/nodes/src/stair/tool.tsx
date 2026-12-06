@@ -38,7 +38,7 @@ import {
   type StairSurfaceSnap,
   syncAutoStairOpenings,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   CursorSphere,
   EDITOR_LAYER,
@@ -56,8 +56,8 @@ import {
   useEditor,
   useFacingPose,
   useStairBuildPreview,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'

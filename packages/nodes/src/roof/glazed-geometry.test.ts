@@ -11,18 +11,18 @@ import {
   useLiveNodeOverrides,
   useScene,
   WindowNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   builtinPlugin,
   createGlazedRoofMaterials,
   createRoofGlazingPreview,
   glazedRoofGeometryAdapter,
-} from '@pascal-app/nodes'
+} from '@fabrics/nodes'
 import {
   createSurfaceRoleMaterial,
   generateRoofSegmentGeometry,
   getRoofOuterSurfaceFrameAtPoint,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three'
 
 globalThis.requestAnimationFrame ??= () => 0

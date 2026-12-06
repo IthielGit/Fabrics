@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test'
-import { CeilingNode, sceneRegistry } from '@pascal-app/core'
+import { CeilingNode, sceneRegistry } from '@fabrics/core'
 import { Object3D } from 'three'
 import { findCeilingPlacementTarget } from './ceiling-placement'
 

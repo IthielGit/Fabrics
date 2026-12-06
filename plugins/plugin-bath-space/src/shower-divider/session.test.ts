@@ -4,8 +4,8 @@ import {
   useScene,
   type AnyNodeId,
   type GridEvent,
-} from '@pascal-app/core'
-import { cancelActiveTool, useEditor } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { cancelActiveTool, useEditor } from '@fabrics/editor'
 import { acquireDividerSession } from './session'
 import { SHOWER_DIVIDER } from './schema'
 

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { DOOR_TYPE_SIZES } from '@pascal-app/core/building'
+import { DOOR_TYPE_SIZES } from '@fabrics/core/building'
 import { z } from 'zod'
 import { addDoorOutput, addWindowOutput, addWindowTool } from '../agent-tools'
 import { createRoomTool } from '../agent-tools/create-room'

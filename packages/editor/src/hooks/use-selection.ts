@@ -1,8 +1,8 @@
 'use client'
 
-import type { AnyNode, AnyNodeId } from '@pascal-app/core'
-import { useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import type { AnyNode, AnyNodeId } from '@fabrics/core'
+import { useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 
 /**
  * Resolved current selection — selected node IDs plus a convenience

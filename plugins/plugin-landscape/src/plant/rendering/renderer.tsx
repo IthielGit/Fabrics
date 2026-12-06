@@ -1,6 +1,6 @@
 'use client'
-import { type AnyNodeId, useLiveNodeOverrides, useLiveTransforms, useRegistry } from '@pascal-app/core'
-import { useNodeEvents } from '@pascal-app/viewer'
+import { type AnyNodeId, useLiveNodeOverrides, useLiveTransforms, useRegistry } from '@fabrics/core'
+import { useNodeEvents } from '@fabrics/viewer'
 import { useEffect, useMemo, useRef } from 'react'
 import type { Group } from 'three'
 import { PLANT_KIND, type PlantNode } from '../domain/schema'

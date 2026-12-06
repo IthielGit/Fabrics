@@ -6,7 +6,7 @@ import {
   type PlacementNotice,
   useLiveTransforms,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useMemo } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import usePlacementPreview from '../store/use-placement-preview'

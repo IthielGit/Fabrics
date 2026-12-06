@@ -1,7 +1,7 @@
 'use client'
 
-import { usePascalI18n, useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { usePascalI18n, useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   BUBBLE_CLOSE_MS,

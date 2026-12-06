@@ -21,8 +21,8 @@ import {
   useLiveNodeOverrides,
   useScene,
   type WallNode,
-} from '@pascal-app/core'
-import { doorStyleLook, doorStylesOf, isLegacyDefaultDoorLook } from '@pascal-app/core/building'
+} from '@fabrics/core'
+import { doorStyleLook, doorStylesOf, isLegacyDefaultDoorLook } from '@fabrics/core/building'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'

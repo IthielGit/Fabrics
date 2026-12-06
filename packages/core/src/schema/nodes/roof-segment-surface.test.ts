@@ -4,7 +4,7 @@ import {
   getRoofSegmentSurfaceY,
   ROOF_SHAPE_DEFAULTS,
   RoofSegmentNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 describe('getRoofSegmentSurfaceY', () => {
   test('falls linearly from a conical apex in every radial direction', () => {

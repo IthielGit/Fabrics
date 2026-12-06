@@ -1,5 +1,5 @@
-import type {GeometryContext} from '@pascal-app/core'
-import {createDefaultMaterial,resolveMaterialRef} from '@pascal-app/viewer'
+import type {GeometryContext} from '@fabrics/core'
+import {createDefaultMaterial,resolveMaterialRef} from '@fabrics/viewer'
 import {BoxGeometry,CurvePath,LineCurve3,Vector3,TubeGeometry,DoubleSide,ExtrudeGeometry,Group,Mesh,MeshPhysicalMaterial,Shape,type BufferGeometry} from 'three'
 import {BathScreenNode} from './schema'
 export function bathScreenPanelGeometry(node:BathScreenNode) {

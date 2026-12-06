@@ -1,4 +1,4 @@
-import type { HandleDescriptor, NodeDefinition } from '@pascal-app/core'
+import type { HandleDescriptor, NodeDefinition } from '@fabrics/core'
 import { buildRoadSignFloorplan } from './road-sign-floorplan'
 import { resolveRoadSignLayout } from './road-sign-geometry'
 import { roadSignParametrics } from './road-sign-parametrics'

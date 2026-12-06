@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { WallNode, LevelNode, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { WallNode, LevelNode, type AnyNode, type AnyNodeId } from '@fabrics/core'
 import { Box3, Mesh, Raycaster, Vector3, type Group, type Material } from 'three'
 import { WallHungBasinNode, wallHungBasinPresets } from '../countertop-basin/schema'
 import { basinLevelPose } from '../countertop-basin/attachment'

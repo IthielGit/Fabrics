@@ -1,21 +1,21 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { Client } from '@modelcontextprotocol/client'
 import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server'
-import { scriptSource } from '@pascal-app/core'
+import { scriptSource } from '@fabrics/core'
 import {
   type AgentOperations,
   type AssetCatalogSource,
   assetCatalogSource,
-} from '@pascal-app/core/agent-operations'
-import { type PluginAgentTools, refuse } from '@pascal-app/core/agent-tools'
+} from '@fabrics/core/agent-operations'
+import { type PluginAgentTools, refuse } from '@fabrics/core/agent-tools'
 import {
   type AnyNodeId,
   BuildingNode,
   type Collection,
   GeometryArtifactManifest,
   LevelNode,
-} from '@pascal-app/core/schema'
-import { createPascalMcpServer } from '@pascal-app/mcp/server'
+} from '@fabrics/core/schema'
+import { createPascalMcpServer } from '@fabrics/mcp/server'
 import { z } from 'zod'
 import {
   AGENT_TOOL_CASES,

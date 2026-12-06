@@ -6,14 +6,14 @@ import {
   type HandleDescriptor,
   isSplineFence,
   type SceneApi,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   clearStructuralElevationGuide,
   PANEL_MODEL_EXTENSION,
   publishStructuralElevationGuide,
   REGISTERED_DRAFT_SNAP_EXTENSION,
   resolveStructuralElevationSnap,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import type { NodeEditContribution } from '../definition-contributions'
 import { fenceBaseElevation } from './definition.render'
 import { snapFenceDraftPoint } from './drafting'
@@ -317,7 +317,7 @@ export const fenceEditContribution: NodeEditContribution<typeof FenceNode> = {
   // Stage D — all four fence drag-affordances live in this folder.
   // curve / move-endpoint / move are 1:1 ports of the legacy tools
   // (same snap pipeline, same history dance, same cursor render),
-  // relocated under `@pascal-app/nodes` and dispatched via
+  // relocated under `@fabrics/nodes` and dispatched via
   // `def.affordanceTools`. Placement lives in `def.tool` (see below).
   affordanceTools: {
     curve: () => import('./curve-tool'),

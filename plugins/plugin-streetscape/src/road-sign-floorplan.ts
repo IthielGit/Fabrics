@@ -1,4 +1,4 @@
-import type { FloorplanGeometry, GeometryContext } from '@pascal-app/core'
+import type { FloorplanGeometry, GeometryContext } from '@fabrics/core'
 import { getRoadSignConfig } from './road-sign-config'
 import { resolveRoadSignLayout, resolveRoadSignPostPositions } from './road-sign-geometry'
 import type { RoadSignNode } from './schema'

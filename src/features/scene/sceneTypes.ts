@@ -1,7 +1,7 @@
 /**
  * Forme d'une scène Pascal telle que Fabrics l'enregistre et la convertit (ADR 0001, 0004).
  *
- * Les nœuds sont ceux de `@pascal-app/core` (validés par ses schémas) ; leur type exact n'est pas
+ * Les nœuds sont ceux de `@fabrics/core` (validés par ses schémas) ; leur type exact n'est pas
  * repris ici pour que la conversion reste un simple travail de données. Les propriétés propres à
  * Fabrics (ordre d'affichage, verrou, couleurs…) sont rangées dans `metadata.fabrics`, le sac libre
  * que Pascal garde au chargement et à l'enregistrement.

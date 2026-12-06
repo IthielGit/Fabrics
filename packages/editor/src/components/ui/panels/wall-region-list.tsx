@@ -5,8 +5,8 @@ import {
   useLiveNodeOverrides,
   useScene,
   type WallFaceRegion, usePascalI18n,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { Trash2 } from 'lucide-react'
 import { useMemo } from 'react'
 import { removeWallRegion } from '../../../lib/paint-regions'

@@ -1,5 +1,5 @@
 'use client'
-import { type AnyNodeId, type PipeSegmentNode, usePascalI18n, useScene } from '@pascal-app/core'
+import { type AnyNodeId, type PipeSegmentNode, usePascalI18n, useScene } from '@fabrics/core'
 import { useMemo, useState } from 'react'
 import { offsetPipe, type PipeOffsetInput } from './offset-operation'
 

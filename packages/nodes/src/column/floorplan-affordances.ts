@@ -4,8 +4,8 @@ import {
   type FloorplanAffordance,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
-import { isAngleSnapActive } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { isAngleSnapActive } from '@fabrics/editor'
 import { rotateAffordanceDelta } from '../shared/rotate-affordance'
 import { rebuildScriptedSize } from '../shared/scripted-opening-handles'
 import { columnEditPatch } from './edit-policy'

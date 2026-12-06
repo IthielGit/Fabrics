@@ -13,7 +13,7 @@ import {
   type WallFace,
   type WallFaceRegion,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 // Rows for the wall panel's "Paint regions" list: finish swatch + name, the
 // face in room terms when the wall has a room on exactly one side, and the

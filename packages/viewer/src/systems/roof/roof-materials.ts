@@ -12,7 +12,7 @@ import {
   type SceneMaterialId,
   type WallNode,
   wallAssemblyFinishRef,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type * as THREE from 'three'
 import {
   type ColorPreset,

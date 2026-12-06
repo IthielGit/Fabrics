@@ -1,4 +1,4 @@
-import type { HeightPatch, TerrainField } from '@pascal-app/core'
+import type { HeightPatch, TerrainField } from '@fabrics/core'
 import type { BufferAttribute } from 'three'
 
 export type TerrainPatchBounds = {

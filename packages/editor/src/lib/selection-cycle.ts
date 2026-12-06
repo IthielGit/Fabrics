@@ -5,8 +5,8 @@
  * takes the top one and Tab the ones below it in turn. Shift+Tab steps back.
  */
 
-import type { AnyNodeId } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import type { AnyNodeId } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 
 let pointer: { x: number; y: number } | null = null
 let tracking = false

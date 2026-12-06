@@ -1,5 +1,5 @@
 'use client'
-import { PanelSection } from '@pascal-app/editor'
+import { PanelSection } from '@fabrics/editor'
 import { useState } from 'react'
 import { PanelSelect } from '../../editor/panel-select'
 import type { PathwayNode } from '../domain/schema'

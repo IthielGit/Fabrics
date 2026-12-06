@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test'
-import { resetSceneHistoryPauseDepth, useScene } from '@pascal-app/core'
+import { resetSceneHistoryPauseDepth, useScene } from '@fabrics/core'
 import { create } from '@react-three/test-renderer'
 import useViewer from '../../store/use-viewer'
 import { PerfMonitor } from './perf-monitor'

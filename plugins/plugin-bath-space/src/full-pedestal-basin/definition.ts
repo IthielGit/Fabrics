@@ -4,7 +4,7 @@ import {
   type AnyNodeId,
   type HandleDescriptor,
   type NodeDefinition,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { wallHungBasinDefinition } from '../wall-hung-basin/definition'
 import { FULL_PEDESTAL_BASIN, FullPedestalBasinNode } from '../countertop-basin/schema'
 import { buildFullPedestalBasinGeometry, fullPedestalBasinGeometryKey } from './geometry'

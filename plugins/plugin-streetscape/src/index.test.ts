@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { CATALOG_LAMP_VARIANTS, getCatalogLampStyleOptions, isCatalogLampKind, LAMP_VISUAL_FAMILIES } from './catalog-lamp-config'
 import { cobraHeadLightDefinition } from './cobra-head-light-definition'
 import { resolveCobraHeadLightLayout } from './cobra-head-light-geometry'

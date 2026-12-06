@@ -23,8 +23,8 @@ import {
   WindowNode,
   ZoneNode,
   zoneColorForSeed,
-} from '@pascal-app/core'
-import { NEW_DOOR_FRAME_THICKNESS } from '@pascal-app/core/building'
+} from '@fabrics/core'
+import { NEW_DOOR_FRAME_THICKNESS } from '@fabrics/core/building'
 import * as WebIFC from 'web-ifc'
 import { extractBeamGeometry } from './beam-geometry'
 import { type IfcConversionSimplificationOptions, simplifyConvertedSceneGraph } from './cleanup'
@@ -1854,7 +1854,7 @@ export async function convertIfcToPascalWithReport(
           // Vertical centering is now handled: door center Y = height/2 so the
           // opening sits at the correct position. Remaining caveat: door bottom
           // is assumed at floor y=0 (i.e. the door starts at the wall's base).
-          // Defaults match @pascal-app/core door schema fallbacks.
+          // Defaults match @fabrics/core door schema fallbacks.
           const doorPosition: [number, number, number] = [position ?? 0, (height ?? 2.1) / 2, 0]
           const doorNode = tryParse(DoorNode, 'door', {
             object: 'node',

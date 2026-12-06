@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { nodeRegistry, sceneRegistry, useScene } from '@pascal-app/core'
+import { nodeRegistry, sceneRegistry, useScene } from '@fabrics/core'
 import { useFrame } from '@react-three/fiber'
 import { act, create } from '@react-three/test-renderer'
 import { BoxGeometry, Group, Mesh, MeshBasicMaterial } from 'three'

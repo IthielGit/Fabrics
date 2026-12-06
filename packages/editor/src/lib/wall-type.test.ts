@@ -8,7 +8,7 @@ import {
   useScene,
   WallTypeDefinition,
   wallTypeAssembly,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   deleteProjectWallType,
   newWallTypeBlockedReason,

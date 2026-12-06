@@ -1,13 +1,13 @@
 'use client'
 
-import { type AnyNode, type DuctFittingNode, DuctSegmentNode, nodeRegistry } from '@pascal-app/core'
+import { type AnyNode, type DuctFittingNode, DuctSegmentNode, nodeRegistry } from '@fabrics/core'
 import {
   EDITOR_LAYER,
   triggerSFX,
   useEditor,
   usePathDraftPreview,
   useRegistryToolContext,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import {
   collectScenePorts,
   createRunWallAttachment,
@@ -20,7 +20,7 @@ import {
   type ScenePort,
   stepNominalRunSize,
   useDistributionRunTool,
-} from '@pascal-app/editor/distribution'
+} from '@fabrics/editor/distribution'
 import { useEffect, useMemo, useRef } from 'react'
 import { Euler, type Group, Vector3 } from 'three'
 import { getDuctFittingPorts } from '../duct-fitting/ports'

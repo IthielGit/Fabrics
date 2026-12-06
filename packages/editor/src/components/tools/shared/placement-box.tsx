@@ -2,8 +2,8 @@
 
 import '../../../three-types'
 
-import { formatLinearMeasurement, type LinearUnit, type MetricNotation } from '@pascal-app/core'
-import { LocalizedHtml as Html } from '@pascal-app/viewer/ui'
+import { formatLinearMeasurement, type LinearUnit, type MetricNotation } from '@fabrics/core'
+import { LocalizedHtml as Html } from '@fabrics/viewer/ui'
 import { useEffect, useMemo } from 'react'
 import { PlaneGeometry } from 'three'
 import { distance, smoothstep, uv, vec2 } from 'three/tsl'

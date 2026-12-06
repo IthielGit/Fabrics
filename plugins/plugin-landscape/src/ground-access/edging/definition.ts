@@ -1,9 +1,9 @@
-import type { NodeDefinition } from '@pascal-app/core'
+import type { NodeDefinition } from '@fabrics/core'
 import { EdgingNode, EDGING_KIND } from './domain/schema'
 import { buildEdgingGeometry, buildEdgingFloorplan } from './rendering/geometry'
 import { edgingPaint } from './editor/paint'
 import { edgingFloorplanAffordances } from './editor/floorplan-affordances'
-import { useEditor } from '@pascal-app/editor'
+import { useEditor } from '@fabrics/editor'
 
 const drawingModes = ['straight', 'curve', 'freehand'] as const
 function cycleEdgingMode() {

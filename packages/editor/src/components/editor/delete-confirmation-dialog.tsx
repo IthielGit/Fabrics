@@ -10,8 +10,8 @@ import {
   type StructureNodes,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
-import { displayRoomName } from '@pascal-app/viewer/ui'
+} from '@fabrics/core'
+import { displayRoomName } from '@fabrics/viewer/ui'
 import { useEffect, useMemo, useRef } from 'react'
 import { cn } from '../../lib/utils'
 import useDeleteConfirmation, {

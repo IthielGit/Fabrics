@@ -1,4 +1,4 @@
-import type { FloorplanGeometry, GeometryContext } from '@pascal-app/core'
+import type { FloorplanGeometry, GeometryContext } from '@fabrics/core'
 import { buildPaintFieldFloorplan } from '../paint-field-floorplan'
 import { resolveGroundCoverFields } from './field-context'
 import { sampleGrassObstacle } from './obstacle-field'

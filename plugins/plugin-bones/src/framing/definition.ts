@@ -1,4 +1,4 @@
-import type { NodeDefinition, ParametricDescriptor } from '@pascal-app/core'
+import type { NodeDefinition, ParametricDescriptor } from '@fabrics/core'
 import { jurisdictionOptions } from '../jurisdiction/profiles'
 import { FramingNode } from './schema'
 

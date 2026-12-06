@@ -1,12 +1,12 @@
-import { type AnyNodeId, emitter, useScene, usePascalI18n } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { type AnyNodeId, emitter, useScene, usePascalI18n } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { Camera, Eye, EyeOff, Trash2 } from 'lucide-react'
 import { memo, useState } from 'react'
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 
 interface TreeNodeActionsProps {
   nodeId: AnyNodeId

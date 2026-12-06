@@ -1,5 +1,5 @@
 import {SHOWER_HOSE,ShowerHoseNode} from '../shower-hose/schema'
-import {type AnyNode,type AnyNodeId} from '@pascal-app/core'
+import {type AnyNode,type AnyNodeId} from '@fabrics/core'
 import {type BathtubNode} from '../bathtub/schema'
 import {BathScreenNode,BATH_SCREEN} from '../bath-screen/schema'
 import {bathScreenWallMount} from '../bath-screen/attachment'

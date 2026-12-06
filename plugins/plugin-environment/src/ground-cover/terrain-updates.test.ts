@@ -5,7 +5,7 @@ import {
   SiteNode,
   type HeightPatch,
   type TerrainField,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { describe, expect, test } from 'bun:test'
 import {
   type BufferAttribute,

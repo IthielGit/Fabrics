@@ -8,7 +8,7 @@ test('Review snapshots stay stable for repeated reads and update after fitting c
   const script = `
     import { mock } from 'bun:test'
     import * as React from 'react'
-    import * as Core from '@pascal-app/core'
+    import * as Core from '@fabrics/core'
     import { PoolNode } from ${JSON.stringify(schemaPath)}
     import { createDefaultPoolAttachments } from ${JSON.stringify(attachmentsPath)}
     const pool = PoolNode.parse({})
@@ -18,12 +18,12 @@ test('Review snapshots stay stable for repeated reads and update after fitting c
     React.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE.H = {
       useRef: value => ({ current: value }), useMemo: callback => callback(),
     }
-    mock.module('@pascal-app/core', () => ({ ...Core, useScene: selector => {
+    mock.module('@fabrics/core', () => ({ ...Core, useScene: selector => {
       const first = selector(state), second = selector(state)
       if (!Object.is(first, second)) throw new Error('Review getSnapshot is unstable: identical scene reads trigger a render loop')
       return second
     } }))
-    mock.module('@pascal-app/viewer', () => ({ useViewer: selector => selector({ selection: { selectedIds } }) }))
+    mock.module('@fabrics/viewer', () => ({ useViewer: selector => selector({ selection: { selectedIds } }) }))
     const { PoolReviewPanel } = await import(${JSON.stringify(panelPath)})
     const render = () => PoolReviewPanel({ onOpenShell() {}, onOpenSystems() {} })
     function text(element) {

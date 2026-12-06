@@ -9,13 +9,13 @@ import {
   LevelNode,
   nodeRegistry,
   registerNode,
-} from '@pascal-app/core'
-import { SceneBridge } from '@pascal-app/mcp/bridge'
-import { createSceneOperations } from '@pascal-app/mcp/operations'
-import { registerOperationTool } from '@pascal-app/mcp/tools/shared-tools'
-import { ductFittingDefinition, ductSegmentDefinition } from '@pascal-app/nodes'
-import { builtinAgentOperations } from '@pascal-app/nodes/agent-operations'
-import { builtinAgentTools } from '@pascal-app/nodes/agent-tools'
+} from '@fabrics/core'
+import { SceneBridge } from '@fabrics/mcp/bridge'
+import { createSceneOperations } from '@fabrics/mcp/operations'
+import { registerOperationTool } from '@fabrics/mcp/tools/shared-tools'
+import { ductFittingDefinition, ductSegmentDefinition } from '@fabrics/nodes'
+import { builtinAgentOperations } from '@fabrics/nodes/agent-operations'
+import { builtinAgentTools } from '@fabrics/nodes/agent-tools'
 
 let restore: ReturnType<typeof nodeRegistry._snapshot>
 beforeEach(() => {
@@ -327,16 +327,16 @@ test('an obstacle offset transfers the far automatic cap to the tail section', (
 
 test('agent operations bundle for a headless host without editor or viewer dependencies', async () => {
   const result = await Bun.build({
-    entrypoints: [fileURLToPath(import.meta.resolve('@pascal-app/nodes/agent-operations'))],
+    entrypoints: [fileURLToPath(import.meta.resolve('@fabrics/nodes/agent-operations'))],
     target: 'bun',
     write: false,
-    external: ['@pascal-app/core', '@pascal-app/core/*', 'three', 'zod'],
+    external: ['@fabrics/core', '@fabrics/core/*', 'three', 'zod'],
     plugins: [
       {
         name: 'headless-operation-boundary',
         setup(build) {
           build.onResolve(
-            { filter: /^(@pascal-app\/(viewer|editor)(\/|$)|react(-dom)?($|\/)|@react-three\/)/ },
+            { filter: /^(@fabrics\/(viewer|editor)(\/|$)|react(-dom)?($|\/)|@react-three\/)/ },
             (args) => {
               throw new Error(`Headless operations cannot load ${args.path} from ${args.importer}`)
             },

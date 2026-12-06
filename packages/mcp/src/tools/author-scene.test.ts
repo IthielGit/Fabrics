@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
-import { compileGeometryScript } from '@pascal-app/geometry-script'
+import { compileGeometryScript } from '@fabrics/geometry-script'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { createSceneOperations } from '../operations'
 import { createPascalMcpServer } from '../server'

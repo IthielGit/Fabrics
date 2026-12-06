@@ -12,7 +12,7 @@ import {
   type RoofNode,
   type RoofSegmentNode,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { getRoofTopSurfaceY } from '../shared/roof-surface'
 import { leanToLowEdgeHeight } from './layout'
 

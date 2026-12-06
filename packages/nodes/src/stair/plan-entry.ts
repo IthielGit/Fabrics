@@ -1,4 +1,4 @@
-import type { Point2D, StairNode, StairSegmentNode } from '@pascal-app/core'
+import type { Point2D, StairNode, StairSegmentNode } from '@fabrics/core'
 import {
   clampPlanValue,
   computeSegmentTransforms,
@@ -14,7 +14,7 @@ import {
   resolveStairWinderFootprint,
   rotatePlanVector,
   stairSegmentDetailError,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 type FloorplanLineSegment = { start: Point2D; end: Point2D }
 export type FloorplanStairSegmentEntry = {

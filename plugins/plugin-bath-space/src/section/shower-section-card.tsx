@@ -6,7 +6,7 @@ import {
   type AnyNode,
   type AnyNodeId,
   type GeometryContext,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { SectionAccordion } from './section-card'
 import type { SectionModel } from './fields'
 

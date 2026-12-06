@@ -1,8 +1,8 @@
 'use client'
 
 import { useFrame } from '@react-three/fiber'
-import { sceneRegistry, useLiveNodeOverrides } from '@pascal-app/core'
-import { useSceneAtmosphere } from '@pascal-app/viewer'
+import { sceneRegistry, useLiveNodeOverrides } from '@fabrics/core'
+import { useSceneAtmosphere } from '@fabrics/viewer'
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { Box3, Frustum, Matrix4, Sphere, Vector3, type Group, type Mesh } from 'three'
 import { usePoolAnimationActivity } from '../../../editor/animation-activity'

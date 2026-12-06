@@ -5,14 +5,14 @@ import {
   runAsSingleSceneHistoryStep,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   ActionMenuButton,
   captureElementActionOrigin,
   completeElementAction,
   triggerSFX,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { FoldHorizontal, Scissors } from 'lucide-react'
 import { useMemo } from 'react'
 import { openWallSplit } from './split-session'

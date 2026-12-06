@@ -1,4 +1,4 @@
-import { type GeometryContext, type NodeDefinition } from '@pascal-app/core'
+import { type GeometryContext, type NodeDefinition } from '@fabrics/core'
 import { freestandingVanityDefinition } from './definition'
 import { CORNER_VANITY, CornerVanityNode } from './schema'
 import { buildCornerVanityGeometry, cornerVanityOutline } from './corner-geometry'

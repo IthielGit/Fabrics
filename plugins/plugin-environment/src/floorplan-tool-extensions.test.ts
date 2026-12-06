@@ -1,4 +1,4 @@
-import type { FloorplanNodeExtension } from '@pascal-app/editor'
+import type { FloorplanNodeExtension } from '@fabrics/editor'
 import { expect, test } from 'bun:test'
 import { grassFieldDefinition } from './ground-cover/definition'
 import { pondDefinition } from './pond/definition'

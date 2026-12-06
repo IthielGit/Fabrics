@@ -1,5 +1,5 @@
-import { type AnyNode, type MessageDescriptor, type PascalI18n, scriptImages } from '@pascal-app/core'
-import { displayRoomName } from '@pascal-app/viewer/ui'
+import { type AnyNode, type MessageDescriptor, type PascalI18n, scriptImages } from '@fabrics/core'
+import { displayRoomName } from '@fabrics/viewer/ui'
 
 export type NodeDisplay = {
   icon: string

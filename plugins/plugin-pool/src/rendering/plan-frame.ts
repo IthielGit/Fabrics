@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId, GeometryContext, MovableConfig } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId, GeometryContext, MovableConfig } from '@fabrics/core'
 import { Euler, Matrix4, Quaternion, Vector3 } from 'three'
 import type { PoolPoint } from '../core/schema'
 

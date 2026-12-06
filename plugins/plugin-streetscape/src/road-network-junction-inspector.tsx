@@ -5,7 +5,7 @@ import {
 	ActionGroup,
 	MetricControl,
 	SliderControl,
-} from "@pascal-app/editor";
+} from "@fabrics/editor";
 import {
 	ROAD_PANEL_SELECT_CLASS,
 	RoadPanelEmpty,

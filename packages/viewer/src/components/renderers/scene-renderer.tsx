@@ -1,6 +1,6 @@
 'use client'
 
-import { useScene } from '@pascal-app/core'
+import { useScene } from '@fabrics/core'
 import { LiveFamilyVisibility } from '../viewer/family-visibility'
 import { SectionGroup } from '../viewer/section-group'
 import { NodeRenderer } from './node-renderer'

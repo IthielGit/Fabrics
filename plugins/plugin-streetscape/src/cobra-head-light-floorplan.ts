@@ -1,4 +1,4 @@
-import type { FloorplanGeometry, GeometryContext } from '@pascal-app/core'
+import type { FloorplanGeometry, GeometryContext } from '@fabrics/core'
 import { resolveCobraHeadLightLayout } from './cobra-head-light-geometry'
 import type { CobraHeadLightNode } from './schema'
 

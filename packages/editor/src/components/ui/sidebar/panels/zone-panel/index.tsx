@@ -3,23 +3,23 @@ import {
   emitter,
   useScene,
   type ZoneNode, usePascalI18n,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { Camera, Hexagon, Save, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { sfxEmitter } from './../../../../../lib/sfx-bus'
-import { collectZoneContentIds } from '@pascal-app/viewer/ui'
+import { collectZoneContentIds } from '@fabrics/viewer/ui'
 import { ColorDot } from './../../../../../components/ui/primitives/color-dot'
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import { cn } from './../../../../../lib/utils'
 import useEditor from './../../../../../store/use-editor'
 import { ActionButton } from '../../../controls/action-button'
 import { PanelSection } from '../../../controls/panel-section'
-import { displayRoomName } from '@pascal-app/viewer/ui'
+import { displayRoomName } from '@fabrics/viewer/ui'
 
 function ZoneItem({ zone }: { zone: ZoneNode }) {
   const i18n = usePascalI18n()

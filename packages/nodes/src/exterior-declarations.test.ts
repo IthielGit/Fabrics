@@ -8,7 +8,7 @@ import {
   WallNode,
   WindowNode,
   ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { builtinPlugin } from './index'
 
 // What the built-in kinds declare for hosts that follow a change from outside (`capabilities.exterior`)

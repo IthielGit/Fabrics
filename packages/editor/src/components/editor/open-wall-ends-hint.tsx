@@ -1,7 +1,7 @@
 'use client'
 
-import { type AnyNodeId, emitter, type OpenWallEnd, usePascalI18n } from '@pascal-app/core'
-import { MEASUREMENT_DANGLING_COLOR } from '@pascal-app/viewer'
+import { type AnyNodeId, emitter, type OpenWallEnd, usePascalI18n } from '@fabrics/core'
+import { MEASUREMENT_DANGLING_COLOR } from '@fabrics/viewer'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { openWallEndsSummary } from '../../lib/floorplan/open-wall-ends'

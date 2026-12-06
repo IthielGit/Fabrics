@@ -8,7 +8,7 @@ import {
   beamSizePreset,
   DEFAULT_BEAM_SIZE_PRESET_ID,
   type ToolOption,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { create } from 'zustand'
 
 /** What the beam tool draws with: its size, material and where its top goes. */

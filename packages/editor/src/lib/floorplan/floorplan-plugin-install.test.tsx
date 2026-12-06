@@ -5,8 +5,8 @@ import {
   LevelNode,
   loadPlugin,
   nodeRegistry,
-} from '@pascal-app/core'
-import { FloorplanPreview } from '@pascal-app/viewer/ui'
+} from '@fabrics/core'
+import { FloorplanPreview } from '@fabrics/viewer/ui'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { z } from 'zod'
 

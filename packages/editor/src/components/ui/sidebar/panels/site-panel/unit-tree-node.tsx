@@ -6,8 +6,8 @@ import {
   useScene,
   type ZoneNode, usePascalI18n,
   useLocale,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { AlertTriangle, Trash2, X } from 'lucide-react'
 import { memo, useCallback, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
@@ -16,8 +16,8 @@ import { assignZoneToUnit, enterUnitFocus } from './../../../../../lib/units'
 import { InlineRenameInput } from './inline-rename-input'
 import { TreeNodeWrapper } from './tree-node'
 import { nodeLabelDescriptor } from '../../../../../i18n/node-messages'
-import { localizedLevelName } from '@pascal-app/viewer/ui'
-import { displayRoomName } from '@pascal-app/viewer/ui'
+import { localizedLevelName } from '@fabrics/viewer/ui'
+import { displayRoomName } from '@fabrics/viewer/ui'
 
 type UnitWarningCode = ReturnType<typeof unitWarnings>[number]['code']
 

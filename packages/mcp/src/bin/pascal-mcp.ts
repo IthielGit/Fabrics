@@ -4,7 +4,7 @@ import '../bridge/node-shims'
 
 import { readFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
-import { sdfChecksFromEnv, setSdfChecks } from '@pascal-app/core/usage-field'
+import { sdfChecksFromEnv, setSdfChecks } from '@fabrics/core/usage-field'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { version } from '../index'
 import { createPascalMcpServer } from '../server'

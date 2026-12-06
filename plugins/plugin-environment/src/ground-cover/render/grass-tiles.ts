@@ -1,4 +1,4 @@
-import { surfaceHeightAt, type HeightPatch, type TerrainField } from '@pascal-app/core'
+import { surfaceHeightAt, type HeightPatch, type TerrainField } from '@fabrics/core'
 import {
   Box3,
   BufferGeometry,

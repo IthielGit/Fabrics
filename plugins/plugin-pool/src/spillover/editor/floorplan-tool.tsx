@@ -1,7 +1,7 @@
 'use client'
 
-import { useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { PoolNode } from '../../core/schema'
 import { resolvePoolSpilloverCandidate } from '../design/interaction'

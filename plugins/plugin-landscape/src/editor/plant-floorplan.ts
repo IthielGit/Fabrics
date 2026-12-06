@@ -1,5 +1,5 @@
 import { landscapeToolColors } from '../shared/tool-colors'
-import type { FloorplanGeometry, GeometryContext } from '@pascal-app/core'
+import type { FloorplanGeometry, GeometryContext } from '@fabrics/core'
 import type { PlantNode } from '../plant/domain/schema'
 import { PLANT_PRESET_BY_KEY } from '../plant/domain/catalog'
 import type { TreeNode } from '../tree/domain/schema'

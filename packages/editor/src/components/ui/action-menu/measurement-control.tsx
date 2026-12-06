@@ -1,12 +1,12 @@
 'use client'
 
-import type { MessageDescriptor } from '@pascal-app/core'
+import type { MessageDescriptor } from '@fabrics/core'
 
-import { usePascalI18n } from '@pascal-app/core'
+import { usePascalI18n } from '@fabrics/core'
 import type {
   ConstructionDimensionChainMode,
   ConstructionDimensionMode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   Box,
   Check,
@@ -27,9 +27,9 @@ import { cn } from '../../../lib/utils'
 import useEditor from '../../../store/use-editor'
 import { VIEW_2D } from '../../../store/view-layout'
 import useFloorplanMode from '../../../store/use-floorplan-mode'
-import { Popover, PopoverContent, PopoverTrigger } from '@pascal-app/viewer/ui'
-import { ActionButton } from '@pascal-app/viewer/ui'
-import { useActionMenuPopupSide } from '@pascal-app/viewer/ui'
+import { Popover, PopoverContent, PopoverTrigger } from '@fabrics/viewer/ui'
+import { ActionButton } from '@fabrics/viewer/ui'
+import { useActionMenuPopupSide } from '@fabrics/viewer/ui'
 
 const measurementOptions = [
   { kind: 'distance', label: /* i18n */ { id: 'editor.actionMenu.measurementControl.distance', message: 'Distance' }, icon: Ruler },

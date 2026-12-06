@@ -1,7 +1,7 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
-import { ANIMATION_SPEEDS, type AnimationSpeed, normalizeAnimationSpeed } from '@pascal-app/viewer'
+import { usePascalI18n } from '@fabrics/core'
+import { ANIMATION_SPEEDS, type AnimationSpeed, normalizeAnimationSpeed } from '@fabrics/viewer'
 import useConstructionReveal from '../../../../../store/use-construction-reveal'
 import { SegmentedControl } from '../../../controls/segmented-control'
 

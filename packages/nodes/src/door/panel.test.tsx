@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
-import { type AnyNode, type AnyNodeId, DoorNode, useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { type AnyNode, type AnyNodeId, DoorNode, useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { control, renderPanelControls, sections } from '../__tests__/panel-controls'
 import DoorPanel from './panel'
 

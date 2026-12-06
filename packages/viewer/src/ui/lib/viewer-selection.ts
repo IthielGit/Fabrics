@@ -15,7 +15,7 @@ import {
   sceneRegistry,
   type UnitNode,
   type ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { CameraControlsImpl } from '@react-three/drei'
 import { useEffect } from 'react'
 import {

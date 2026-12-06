@@ -1,5 +1,5 @@
-import type { GeometryContext } from '@pascal-app/core'
-import { createDefaultMaterial, resolveMaterialRef } from '@pascal-app/viewer'
+import type { GeometryContext } from '@fabrics/core'
+import { createDefaultMaterial, resolveMaterialRef } from '@fabrics/viewer'
 import { BoxGeometry, CylinderGeometry, Group, Mesh, Shape, Path, ExtrudeGeometry, TorusGeometry, SphereGeometry, LatheGeometry, Vector2, type BufferGeometry } from 'three'
 import type { ToiletPaperHolderNode } from './schema'
 export function buildHolderGeometry(n: ToiletPaperHolderNode, ctx?: GeometryContext) {

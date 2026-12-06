@@ -15,9 +15,9 @@ import {
   type StairTreadStock,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
-import { MetricControl, SelectControl } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { MetricControl, SelectControl } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useShallow } from 'zustand/react/shallow'
 
 const IN = 0.0254

@@ -7,7 +7,7 @@ import {
   useLocale,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { ArrowLeft, ChevronRight, Layers } from 'lucide-react'
 import { type ComponentType, type ReactNode, useMemo } from 'react'
 import { markPerfAction } from '../../lib/perf-actions'

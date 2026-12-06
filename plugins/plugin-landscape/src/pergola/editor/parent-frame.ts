@@ -1,4 +1,4 @@
-import type { AnyNode, MovableParentFrame } from '@pascal-app/core'
+import type { AnyNode, MovableParentFrame } from '@fabrics/core'
 import { pergolaPointFromSupport, pergolaPointOnSupport, pergolaSupportPose } from '../domain/support-surface'
 
 export const pergolaParentFrame: MovableParentFrame & { independent: boolean } = {

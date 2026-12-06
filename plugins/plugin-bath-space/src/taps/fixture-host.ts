@@ -1,4 +1,4 @@
-import { getEffectiveNode, type AnyNode } from '@pascal-app/core'
+import { getEffectiveNode, type AnyNode } from '@fabrics/core'
 import { BasinNode, isBasinKind } from '../countertop-basin/schema'
 import {
   basinTapLocalToLevel,

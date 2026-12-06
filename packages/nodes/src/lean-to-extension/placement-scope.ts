@@ -1,4 +1,4 @@
-import { type AnyNode, type AnyNodeId, findLevelAncestorId } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, findLevelAncestorId } from '@fabrics/core'
 
 export function isLeanToHostOnLevel(
   host: AnyNode,

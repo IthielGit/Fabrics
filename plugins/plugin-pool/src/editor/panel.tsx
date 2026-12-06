@@ -1,9 +1,9 @@
 'use client'
 
-import { type AnyNodeId, useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { type AnyNodeId, useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useState } from 'react'
-import { useEditor } from '@pascal-app/editor'
+import { useEditor } from '@fabrics/editor'
 import { PoolShellSettings } from './shell-settings'
 import { PoolSystemsPanel } from './systems-panel'
 import { PoolReviewPanel } from './review-panel'

@@ -6,13 +6,13 @@ import {
   resolveCeilingHeight,
   scriptInteractive,
   scriptSource,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   addObject,
   applySceneChanges,
   editedScriptParams,
   verifyScene,
-} from '@pascal-app/core/agent-operations'
+} from '@fabrics/core/agent-operations'
 import {
   BuildingNode,
   CeilingNode,
@@ -21,7 +21,7 @@ import {
   LevelNode,
   SlabNode,
   WallNode,
-} from '@pascal-app/core/schema'
+} from '@fabrics/core/schema'
 import {
   AnimationMixer,
   Box3,

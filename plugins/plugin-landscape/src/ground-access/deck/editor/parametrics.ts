@@ -1,4 +1,4 @@
-import type { ParametricDescriptor } from '@pascal-app/core'
+import type { ParametricDescriptor } from '@fabrics/core'
 import { deckMinimumHeight } from '../domain/settings'
 import type { DeckNode } from '../domain/schema'
 import { circleDerivedSize } from '../../shared/outline'

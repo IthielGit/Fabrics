@@ -5,7 +5,7 @@ import type { AddressInfo } from 'node:net'
 import { Readable } from 'node:stream'
 import { finished } from 'node:stream/promises'
 import { ProtocolError } from '@modelcontextprotocol/server'
-import { __resetAllowedOriginsCacheForTests } from '@pascal-app/core/schema'
+import { __resetAllowedOriginsCacheForTests } from '@fabrics/core/schema'
 import {
   isBlockedAddress,
   type PinnedRequestInit,

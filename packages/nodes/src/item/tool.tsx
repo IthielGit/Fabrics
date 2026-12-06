@@ -1,13 +1,13 @@
 'use client'
 
-import type { AssetInput } from '@pascal-app/core'
+import type { AssetInput } from '@fabrics/core'
 import {
   cameraFacingYaw,
   triggerSFX,
   useDraftNode,
   useEditor,
   usePlacementCoordinator,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 
 /**
  * Registry-driven item placement tool. Mounted by `ToolManager` when

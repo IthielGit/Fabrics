@@ -1,6 +1,6 @@
 'use client'
-import { type AnyNode, createSceneApi, nodeRegistry, emitter, type GridEvent, type NodeEvent, sceneRegistry, useScene } from '@pascal-app/core'
-import { type FloorplanToolContext, useEditor, usePlacementPreview, useRegistryToolContext, useInteractionScope } from '@pascal-app/editor'
+import { type AnyNode, createSceneApi, nodeRegistry, emitter, type GridEvent, type NodeEvent, sceneRegistry, useScene } from '@fabrics/core'
+import { type FloorplanToolContext, useEditor, usePlacementPreview, useRegistryToolContext, useInteractionScope } from '@fabrics/editor'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Html } from '@react-three/drei'

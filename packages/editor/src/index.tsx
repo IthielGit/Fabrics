@@ -1,13 +1,13 @@
 // Re-exports of the scene / viewer hooks so consumers composing their
-// own shells on top of `@pascal-app/editor` (community-app, embedders)
+// own shells on top of `@fabrics/editor` (community-app, embedders)
 // don't have to learn three separate package imports. The canonical
-// definitions still live in `@pascal-app/core` / `@pascal-app/viewer`.
-import { registerCompiledMessages as registerEditorMessages } from '@pascal-app/core'
+// definitions still live in `@fabrics/core` / `@fabrics/viewer`.
+import { registerCompiledMessages as registerEditorMessages } from '@fabrics/core'
 import { messages as editorEnglishMessages } from './i18n/locales/en/messages'
 
 // Published-package consumers need compiled English too: Lingui cannot
 // interpolate a raw fallback literal in production. Other bundled locales
-// remain explicitly host-registered through `@pascal-app/editor/locales`.
+// remain explicitly host-registered through `@fabrics/editor/locales`.
 registerEditorMessages('en', '', editorEnglishMessages)
 
 export {
@@ -124,7 +124,7 @@ export {
   type WindowShutterField,
   wallPullSeed,
   withFloorplanGeometryMetadata,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 export {
   isTypingTarget,
   MEASUREMENT_ACTIVE_COLOR,
@@ -136,9 +136,9 @@ export {
   measurementPresentationColor,
   triangulateMeasurementPolygon,
   useViewer,
-} from '@pascal-app/viewer'
-export { useAudioSettings as useAudio, useViewerUiSounds } from '@pascal-app/viewer/sfx'
-export type { ActionMenuPlacement, RoomKey, RoomSelectionRecord } from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer'
+export { useAudioSettings as useAudio, useViewerUiSounds } from '@fabrics/viewer/sfx'
+export type { ActionMenuPlacement, RoomKey, RoomSelectionRecord } from '@fabrics/viewer/ui'
 export {
   applyViewerClick,
   applyViewerHover,
@@ -206,7 +206,7 @@ export {
   WalkthroughHud,
   type WalkthroughHudProps,
   type WalkthroughInteract,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 export type { EditorProps } from './components/editor'
 export { default as Editor } from './components/editor'
 export { ActionMenuButton } from './components/editor/action-menu-button'
@@ -251,7 +251,7 @@ export {
 export { NodeActionMenu } from './components/editor/node-action-menu'
 // In-world arrow handle primitives (chevron geometry, invisible hit area,
 // shared material, palette + scale constants). Re-exported so kind-owned
-// 3D selection affordances in `@pascal-app/nodes` (duct side-move / height /
+// 3D selection affordances in `@fabrics/nodes` (duct side-move / height /
 // extend arrows) reuse the same UI family as the wall / fence side handles.
 export {
   ARROW_COLOR,
@@ -302,7 +302,7 @@ export type {
 export { StairEditSystem } from './components/systems/stair/stair-edit-system'
 export { MoveTool } from './components/tools/item/move-tool'
 // Placement-math helpers — shared by kind-owned placement tools in
-// `@pascal-app/nodes` (wall curve sagitta snap, door / window placement,
+// `@fabrics/nodes` (wall curve sagitta snap, door / window placement,
 // item drop) so kinds don't reach into editor internals.
 export {
   calculateItemRotation,
@@ -315,7 +315,7 @@ export {
 } from './components/tools/item/placement-math'
 export type { PlacementState } from './components/tools/item/placement-types'
 // Item placement / move primitives. Re-exported here so the registry-driven
-// item move-tool in `@pascal-app/nodes` can compose them — same hooks the
+// item move-tool in `@fabrics/nodes` can compose them — same hooks the
 // legacy `MoveItemContent` + `ItemTool` use. Once item placement is fully
 // owned by `nodes`, these can be inlined there and dropped from editor.
 export { type DraftNodeHandle, useDraftNode } from './components/tools/item/use-draft-node'
@@ -881,7 +881,7 @@ export {
 } from './lib/registered-draft-snap'
 export { clearRoofDuplicateMetadata, duplicateRoofSubtree } from './lib/roof-duplication'
 // Roof wall-face hit resolution + overlap guard — shared by the
-// kind-owned door / window tools in `@pascal-app/nodes` and the item
+// kind-owned door / window tools in `@fabrics/nodes` and the item
 // placement coordinator's roof-wall strategy.
 export { hasRoofFaceChildOverlap, type RoofWallHit, resolveRoofWallHit } from './lib/roof-wall-hit'
 export { selectedWallDimensions, separatorPushHandles } from './lib/room-handle-drag'
@@ -967,7 +967,7 @@ export { withToolShortcut } from './lib/tool-shortcuts'
 export { enterUnitFocus } from './lib/units'
 export { exportSceneToUsdz, type UsdzExportOptions } from './lib/usdz-export'
 export { useLinearDisplay } from './lib/use-linear-display'
-// `cn` (twMerge + clsx) — used by kind-owned panels in `@pascal-app/
+// `cn` (twMerge + clsx) — used by kind-owned panels in `@fabrics/
 // nodes` so they don't need their own copy / their own tailwind-merge
 // dependency.
 export { cn } from './lib/utils'

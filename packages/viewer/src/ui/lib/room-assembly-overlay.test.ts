@@ -10,8 +10,8 @@ import {
   SlabNode,
   sceneRegistry,
   WallNode,
-} from '@pascal-app/core'
-import { migrateCeilingRoomLinks, migrateRoomZones } from '@pascal-app/core/scene-migrations'
+} from '@fabrics/core'
+import { migrateCeilingRoomLinks, migrateRoomZones } from '@fabrics/core/scene-migrations'
 import { BoxGeometry, Mesh, MeshBasicMaterial } from 'three'
 import {
   buildRoomAssembly,

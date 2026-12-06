@@ -6,7 +6,7 @@ import type {
   CabinetModuleNode as CabinetModuleNodeType,
   CabinetNode as CabinetNodeType,
   SceneApi,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   cascadeDirty,
   createSceneApi,
@@ -16,7 +16,7 @@ import {
   runAsSingleSceneHistoryStep,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   ActionButton,
   PanelSection,
@@ -25,8 +25,8 @@ import {
   SliderControl,
   ToggleControl,
   usePlacementNotice,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { Copy, Equal as EqualIcon, Plus, Trash } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'

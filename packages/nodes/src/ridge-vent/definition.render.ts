@@ -1,4 +1,4 @@
-import { RidgeVentNode as RidgeVentNodeSchema } from '@pascal-app/core'
+import { RidgeVentNode as RidgeVentNodeSchema } from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { buildRidgeVentFloorplan } from './floorplan'
 import { RidgeVentNode } from './schema'

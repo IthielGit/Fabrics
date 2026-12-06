@@ -1,4 +1,4 @@
-import { type AnyNode, useScene } from '@pascal-app/core'
+import { type AnyNode, useScene } from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import { ductBodyPaint } from '../shared/duct-body-paint'
 import { createPathPointMoveAffordance } from '../shared/path-point-affordance'

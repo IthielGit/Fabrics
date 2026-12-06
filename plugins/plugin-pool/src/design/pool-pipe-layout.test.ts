@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from 'bun:test'
-import { useScene, type AnyNode } from '@pascal-app/core'
+import { useScene, type AnyNode } from '@fabrics/core'
 import { Vector3 } from 'three'
 import { poolOutlineDistance } from './pool-pipe-outline'
 import { nativeFittingPorts } from '../../tests/pipe-fitting-ports'

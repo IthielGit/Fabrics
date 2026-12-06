@@ -1,5 +1,5 @@
-import type { NodeDefinition } from '@pascal-app/core'
-import type { FloorplanNodeExtension } from '@pascal-app/editor'
+import type { NodeDefinition } from '@fabrics/core'
+import type { FloorplanNodeExtension } from '@fabrics/editor'
 import { buildPondFloorplan } from './floorplan'
 import { buildPondBakeGeometry, buildPondBakeGeometryAsync, buildPondGeometry } from './geometry'
 import { POND_KIND, PondNode } from './schema'

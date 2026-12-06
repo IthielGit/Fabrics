@@ -1,11 +1,11 @@
 "use client";
 
-import { getLevelDisplayName, useScene } from "@pascal-app/core";
+import { getLevelDisplayName, useScene } from "@fabrics/core";
 import {
 	formatLinearMeasurement,
 	useEditor,
-} from "@pascal-app/editor";
-import { useViewer } from "@pascal-app/viewer";
+} from "@fabrics/editor";
+import { useViewer } from "@fabrics/viewer";
 import { useState } from "react";
 import { PanelButton, PanelSelect, ToggleControl } from "../inspector-controls";
 import CoordinatedFinishesPanel from "./coordinated-finishes-panel";

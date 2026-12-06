@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { CurtainGrid, CurtainWallConfig, curtainGridPositions, WallNode } from '@pascal-app/core'
+import { CurtainGrid, CurtainWallConfig, curtainGridPositions, WallNode } from '@fabrics/core'
 import { buildCurtainWallLayout, curtainPanelType } from './curtain-wall-layout'
 
 describe('curtain walls', () => {

@@ -1,6 +1,6 @@
 import { landscapeToolColors } from '../../../shared/tool-colors'
 import { freehandFloorplanHandles } from '../../../ground-areas/domain/curve-edit'
-import type { FloorplanGeometry, GeometryContext } from '@pascal-app/core'
+import type { FloorplanGeometry, GeometryContext } from '@fabrics/core'
 import { BoxGeometry, Euler, Group, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial,
   Quaternion, Vector3 } from 'three'
 import type { MultiPolygon } from 'polygon-clipping'

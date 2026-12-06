@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId } from '@fabrics/core'
 import { vanityLevelId } from '../freestanding-vanity/wall-placement'
 import { VanityNode } from '../freestanding-vanity/schema'
 import { vanityPresets } from '../freestanding-vanity/presets'

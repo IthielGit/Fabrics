@@ -9,8 +9,8 @@ import {
   usePascalI18n,
   useScene,
   type ZoneNode,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import {
   RoomLabelAnchor3D,
   type RoomLabelEntry,
@@ -24,7 +24,7 @@ import {
   selectionModifiersFromEvent,
   useFadePresence,
   zoneLabel,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { Vector3 } from 'three'
 import { useShallow } from 'zustand/react/shallow'

@@ -7,16 +7,16 @@ import {
   registerNode,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   ProceduralItemNode,
   parseRecipe,
   type Recipe,
   shelfRecipe,
-} from '@pascal-app/core/procedural-items'
-import { usePlacementPreview } from '@pascal-app/editor'
-import { builtinPlugin } from '@pascal-app/nodes'
-import { renderPlugin } from '@pascal-app/nodes/render'
+} from '@fabrics/core/procedural-items'
+import { usePlacementPreview } from '@fabrics/editor'
+import { builtinPlugin } from '@fabrics/nodes'
+import { renderPlugin } from '@fabrics/nodes/render'
 import { create } from '@react-three/test-renderer'
 import { createElement } from 'react'
 import { proceduralItemDefinition } from './definition'

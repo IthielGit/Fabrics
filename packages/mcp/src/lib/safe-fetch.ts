@@ -4,7 +4,7 @@ import { request as httpRequest, type IncomingMessage, STATUS_CODES } from 'node
 import { request as httpsRequest } from 'node:https'
 import { isIP, type LookupFunction } from 'node:net'
 import { ProtocolError, ProtocolErrorCode } from '@modelcontextprotocol/server'
-import { ALLOWED_ORIGINS_ENV, allowedOriginsFrom } from '@pascal-app/core/schema'
+import { ALLOWED_ORIGINS_ENV, allowedOriginsFrom } from '@fabrics/core/schema'
 
 /**
  * SSRF-safe fetch for user-supplied URLs (image URLs in vision tools).

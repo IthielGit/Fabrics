@@ -13,13 +13,13 @@ import {
   PipeTrapNode,
   registerNode,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type EditorGridEvent,
   RegistryToolProvider,
   useEditor,
   useInteractionScope,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { Html } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
 import { act, create } from '@react-three/test-renderer'

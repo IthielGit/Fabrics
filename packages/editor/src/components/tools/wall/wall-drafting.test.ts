@@ -25,13 +25,13 @@ import {
   useScene,
   type WallNode,
   WallNode as WallSchema,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   migrateCeilingRoomLinks,
   migrateFloorPlates,
   migrateRoomZones,
-} from '@pascal-app/core/scene-migrations'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core/scene-migrations'
+import { useViewer } from '@fabrics/viewer'
 import type { SnappingMode } from '../../../lib/snapping-mode'
 import { snapBuildingLocalToWorldGrid } from '../../../lib/world-grid-snap'
 import useEditor, { isAngleSnapActive, isMagneticSnapActive } from '../../../store/use-editor'

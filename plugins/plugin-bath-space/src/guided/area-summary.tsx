@@ -5,9 +5,9 @@ import {
 	type AnyNode,
 	type AnyNodeId,
 	type LevelNode,
-} from "@pascal-app/core";
-import { useViewer } from "@pascal-app/viewer";
-import { formatLinearMeasurement, useEditor } from "@pascal-app/editor";
+} from "@fabrics/core";
+import { useViewer } from "@fabrics/viewer";
+import { formatLinearMeasurement, useEditor } from "@fabrics/editor";
 import { PlacedPreview } from "../catalog-panel";
 import {
 	fixtureReplacementChanges,

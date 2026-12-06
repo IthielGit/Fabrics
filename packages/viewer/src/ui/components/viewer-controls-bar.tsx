@@ -1,6 +1,6 @@
 'use client'
 
-import { emitter, type PascalI18n, usePascalI18n } from '@pascal-app/core'
+import { emitter, type PascalI18n, usePascalI18n } from '@fabrics/core'
 import {
   Camera,
   Check,

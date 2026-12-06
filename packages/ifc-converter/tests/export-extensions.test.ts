@@ -1,7 +1,7 @@
 // Fabrics (M22): host property sets, quantity sets, classification and the
 // per-node product summary.
 import { describe, expect, test } from 'bun:test'
-import { LevelNode, WallNode } from '@pascal-app/core'
+import { LevelNode, WallNode } from '@fabrics/core'
 import { buildIfcExport, ifcGuidFromSeed } from '../src/export'
 import { expectWellFormedStep } from './export-step-check'
 

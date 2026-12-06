@@ -1,4 +1,4 @@
-import type { MovableConfig, NodeDefinition, ParametricDescriptor } from '@pascal-app/core'
+import type { MovableConfig, NodeDefinition, ParametricDescriptor } from '@fabrics/core'
 import { deviceParentFrame } from './frame'
 import { DEVICE_KINDS, DeviceNode } from './schema'
 
@@ -54,7 +54,7 @@ export const deviceDefinition: DeviceDefinition = {
 
   capabilities: {
     // `cursorAttached` + `parentFrame` are newer host contract fields than
-    // the pinned @pascal-app/core types — mirrored in frame.ts and cast here
+    // the pinned @fabrics/core types — mirrored in frame.ts and cast here
     // (the host reads them structurally at runtime), exactly like
     // service/definition.ts.
     movable: {
@@ -82,7 +82,7 @@ export const deviceDefinition: DeviceDefinition = {
   // `capabilities.movable` above stays: it keeps the context-toolbar Move
   // cross + Ctrl-drag gates (isRegistryMovable / hasRegistry3DMoveTool) and
   // the 2D fallback exactly as before. `affordanceTools` is a newer host
-  // contract field than the pinned @pascal-app/core types — it rides the
+  // contract field than the pinned @fabrics/core types — it rides the
   // definition's Record<string, unknown> like the parentFrame cast.
   affordanceTools: { move: () => import('../wall-mount/move-tool') },
 

@@ -1,4 +1,4 @@
-import type { FloorplanGeometry, GeometryContext } from '@pascal-app/core'
+import type { FloorplanGeometry, GeometryContext } from '@fabrics/core'
 import { paintAt, siteBounds } from '../ground-cover/paint-field'
 import { buildPaintFieldFloorplan } from '../paint-field-floorplan'
 import { resolveSurfaceMaterial } from './field-context'

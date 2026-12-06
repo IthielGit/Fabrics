@@ -16,8 +16,8 @@ import {
   usePascalI18n,
   useScene,
   worldToFloorplanLocalPoint,
-} from '@pascal-app/core'
-import { AnyNode as AnyNodeSchema } from '@pascal-app/core/schema'
+} from '@fabrics/core'
+import { AnyNode as AnyNodeSchema } from '@fabrics/core/schema'
 import { Maximize2, Minus, Plus } from 'lucide-react'
 import {
   type KeyboardEvent as ReactKeyboardEvent,

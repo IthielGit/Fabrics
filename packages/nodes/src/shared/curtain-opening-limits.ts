@@ -7,8 +7,8 @@ import {
   getWallCurveLength,
   openingHostFacing,
   type WindowNode,
-} from '@pascal-app/core'
-import { clampDoorToWall, wallOpeningCeilingOver } from '@pascal-app/core/building'
+} from '@fabrics/core'
+import { clampDoorToWall, wallOpeningCeilingOver } from '@fabrics/core/building'
 
 type Opening = DoorNode | WindowNode
 

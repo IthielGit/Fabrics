@@ -1,6 +1,6 @@
 'use client'
 
-import { useScene, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { useScene, type AnyNode, type AnyNodeId } from '@fabrics/core'
 import { wallFloorPosition } from '../floor-support/wall-position'
 import { createPortal, useFrame, useThree } from '@react-three/fiber'
 import { useLayoutEffect, useRef } from 'react'

@@ -11,7 +11,7 @@ import {
   type WallFace,
   type WallNode,
   type WindowNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 type CasingPlanStyle = {
   fill: string

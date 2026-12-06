@@ -6,12 +6,12 @@ import {
   previewDefaultGutterRefresh,
   validateNodeRelations,
   wouldCreateHierarchyCycle,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   scriptedFieldRefusal,
   unknownMaterialPresetRefusal,
-} from '@pascal-app/core/agent-operations'
-import { AnyNode, type AnyNodeId, nodeKindOf, parseNode } from '@pascal-app/core/schema'
+} from '@fabrics/core/agent-operations'
+import { AnyNode, type AnyNodeId, nodeKindOf, parseNode } from '@fabrics/core/schema'
 import type { Patch } from '../bridge/scene-bridge'
 
 export type PatchRefusalCode =

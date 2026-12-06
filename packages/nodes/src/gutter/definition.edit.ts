@@ -1,4 +1,4 @@
-import type { GutterNode as GutterNodeType, HandleDescriptor } from '@pascal-app/core'
+import type { GutterNode as GutterNodeType, HandleDescriptor } from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import { snapLengthToCorner } from './length-snap'
 import { gutterPaint } from './paint'

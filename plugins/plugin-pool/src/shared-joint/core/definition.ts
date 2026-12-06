@@ -1,6 +1,6 @@
 import { poolComponentFloorplan } from '../../rendering/component-floorplan'
 import { poolPlanMovableFrame } from '../../rendering/plan-frame'
-import type { AnyNodeId, NodeDefinition } from '@pascal-app/core'
+import type { AnyNodeId, NodeDefinition } from '@fabrics/core'
 import { PoolSharedJointNode } from './schema'
 import { poolSharedJointParametrics } from '../editor/parametrics'
 import { bakePoolConnectionAnimations } from '../../core/export-animation'

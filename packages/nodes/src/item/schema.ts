@@ -1,1 +1,1 @@
-export { ItemNode } from '@pascal-app/core'
+export { ItemNode } from '@fabrics/core'

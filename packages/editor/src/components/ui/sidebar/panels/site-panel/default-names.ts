@@ -1,4 +1,4 @@
-import type { PascalI18n, RoofType, StairSegmentNode, ZoneNode } from '@pascal-app/core'
+import type { PascalI18n, RoofType, StairSegmentNode, ZoneNode } from '@fabrics/core'
 
 /** Names a layer row shows (and its drag preview) until the user renames it. */
 

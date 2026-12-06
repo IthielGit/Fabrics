@@ -8,7 +8,7 @@ import {
   sceneRegistry,
   useRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   NodeRenderer,
   SCENE_LAYER,
@@ -19,7 +19,7 @@ import {
   temporarilyHideSiteSurfaces,
   temporarilyVeilGround,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import { useRef } from 'react'
 import type { Mesh, Object3D } from 'three'

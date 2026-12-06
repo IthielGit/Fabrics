@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
-import { DEFAULT_LEVEL_HEIGHT, LevelNode, type Polygon, roomCounts } from '@pascal-app/core'
-import { ZoneNode } from '@pascal-app/core/schema'
+import { DEFAULT_LEVEL_HEIGHT, LevelNode, type Polygon, roomCounts } from '@fabrics/core'
+import { ZoneNode } from '@fabrics/core/schema'
 import { Matrix4, Object3D, PerspectiveCamera, Vector3 } from 'three'
 import type { RoomSelectionRecord } from '../../lib/room-selection'
 import {
@@ -914,7 +914,7 @@ test.each([
 ])(
   'detected room with %s stored vertices keeps the original list entry and core count',
   async (vertices, labelArea) => {
-    const { WallNode } = await import('@pascal-app/core')
+    const { WallNode } = await import('@fabrics/core')
     const { RoomSelectionIndex } = await import('../../lib/room-selection')
     const polygon: [number, number][] = [
       [0, 0],

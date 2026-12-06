@@ -8,8 +8,8 @@ import {
   roofBuildUpDepths,
   roofBuildUpPatch,
   useScene,
-} from '@pascal-app/core'
-import { getNodePanelModel, type MultiPanelControl } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { getNodePanelModel, type MultiPanelControl } from '@fabrics/editor'
 import { roofSegmentDefinition } from './definition'
 import { keptName, namedLayer, roofBuildUpOfDeck, roofBuildUpPresetValue } from './panel-model'
 

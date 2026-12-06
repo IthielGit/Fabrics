@@ -1,4 +1,4 @@
-import type { ColumnNode } from '@pascal-app/core'
+import type { ColumnNode } from '@fabrics/core'
 
 export function isManagedColumn(node: ColumnNode): boolean {
   return node.metadata?.managedByLeanTo !== undefined && node.metadata?.leanToRole === 'post'

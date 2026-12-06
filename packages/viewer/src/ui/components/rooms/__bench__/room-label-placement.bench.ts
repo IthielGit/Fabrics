@@ -1,4 +1,4 @@
-import type { Polygon } from '@pascal-app/core'
+import type { Polygon } from '@fabrics/core'
 import {
   type PillCandidate,
   placePills,

@@ -1,6 +1,6 @@
 'use client'
 
-import { sceneRegistry, useScene, type AnyNodeId } from '@pascal-app/core'
+import { sceneRegistry, useScene, type AnyNodeId } from '@fabrics/core'
 import { useFrame } from '@react-three/fiber'
 import { useEffect } from 'react'
 import GroundAreaBoundarySystem from '../editor/boundary-system'

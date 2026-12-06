@@ -16,8 +16,8 @@ import {
   type WallConstructionOptions,
   type WallNode,
   wallsRunAlong,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { sfxEmitter } from '../../../lib/sfx-bus'
 import { resolveSnapFlags } from '../../../lib/snapping-mode'
 import { getWallLineKind } from '../../../lib/wall-draw-variant'

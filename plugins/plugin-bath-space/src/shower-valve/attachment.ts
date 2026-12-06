@@ -1,4 +1,4 @@
-import { getEffectiveNode, type AnyNode } from '@pascal-app/core'
+import { getEffectiveNode, type AnyNode } from '@fabrics/core'
 import { attachmentChanges } from '../attachments/slots'
 import { ShowerControlNode, SHOWER_CONTROL, exposedControl } from '../shower-control/schema'
 import { ShowerValveNode, SHOWER_VALVE } from './schema'

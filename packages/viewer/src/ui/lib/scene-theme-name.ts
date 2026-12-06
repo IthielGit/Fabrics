@@ -1,4 +1,4 @@
-import type { PascalI18n } from '@pascal-app/core'
+import type { PascalI18n } from '@fabrics/core'
 
 /** Display name of a built-in scene theme; unknown (plugin) themes keep their own name. */
 export function sceneThemeName(id: string, fallback: string, i18n: PascalI18n): string {

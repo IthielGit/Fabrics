@@ -1,6 +1,6 @@
 'use client'
-import { type AnyNodeId, useScene, useLiveNodeOverrides, useLiveTransforms, useRegistry } from '@pascal-app/core'
-import { useNodeEvents } from '@pascal-app/viewer'
+import { type AnyNodeId, useScene, useLiveNodeOverrides, useLiveTransforms, useRegistry } from '@fabrics/core'
+import { useNodeEvents } from '@fabrics/viewer'
 import { useEffect, useMemo, useRef } from 'react'
 import { type Group, type Mesh } from 'three'
 import { IrrigationControllerNode, IRRIGATION_CONTROLLER_KIND } from './controller'

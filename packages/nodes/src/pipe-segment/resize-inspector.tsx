@@ -5,7 +5,7 @@ import {
   type PipeSegmentNode,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useState } from 'react'
 import { resizePipe } from './resize-operation'
 

@@ -2,7 +2,7 @@ import {
   terrainFieldOf,
   type GeometryContext,
   type TerrainField,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { resolveGrassHeightField } from './height-field'
 import { buildGrassObstacleField, collectSiteNodes } from './obstacle-adapter'
 import {

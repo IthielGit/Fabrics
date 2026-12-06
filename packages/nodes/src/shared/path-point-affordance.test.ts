@@ -9,8 +9,8 @@ import {
   nodeRegistry,
   registerNode,
   useScene,
-} from '@pascal-app/core'
-import { useEditor } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { useEditor } from '@fabrics/editor'
 import { ductFittingDefinition } from '../duct-fitting/definition'
 import { getDuctFittingPorts } from '../duct-fitting/ports'
 import { ductSegmentDefinition } from '../duct-segment/definition'

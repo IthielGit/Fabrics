@@ -8,7 +8,7 @@ import {
   RoofSegmentNode,
   SeparatorNode,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   bearingWallThickness,
   catchRoofOnWalls,

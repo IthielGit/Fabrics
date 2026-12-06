@@ -17,7 +17,7 @@ import {
   WallNode,
   WindowNode,
   ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Group } from 'three'
 import addVolumeCommit from './__fixtures__/add-volume-commit.json'
 import { commitDeleteCandidates, commitRevealCandidates } from './reveal-candidates'

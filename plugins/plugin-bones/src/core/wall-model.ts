@@ -17,7 +17,7 @@ import type {
 } from './types'
 
 // Minimal structural views of the host nodes we read — kept local so the
-// extractor compiles against any @pascal-app/core >=0.9 without depending on
+// extractor compiles against any @fabrics/core >=0.9 without depending on
 // exact exported TS types.
 type AnyRecord = Record<string, unknown>
 type NodesRecord = Record<string, AnyRecord>

@@ -1,4 +1,4 @@
-import type { DoorNode } from '@pascal-app/core'
+import type { DoorNode } from '@fabrics/core'
 
 type SwingDoor = Pick<DoorNode, 'doorType' | 'hingesSide' | 'handleSide' | 'swingDirection'> &
   Partial<Pick<DoorNode, 'openingKind' | 'source'>>

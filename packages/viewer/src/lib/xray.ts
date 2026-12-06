@@ -1,4 +1,4 @@
-import { type AnyNode, sceneRegistry } from '@pascal-app/core'
+import { type AnyNode, sceneRegistry } from '@fabrics/core'
 import type { BufferGeometry, Object3D } from 'three'
 import { familyForNode } from './scene-families'
 import { heldReasons, hideFromScene, showInScene } from './scene-visibility'

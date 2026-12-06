@@ -7,7 +7,7 @@ import {
   nodeRegistry,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { pipeCollarOccupied } from '../pipe-segment/collar-connection'
 import { activatePipeCollarContinuation } from '../pipe-segment/continuation'
 

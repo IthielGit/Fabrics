@@ -1,7 +1,7 @@
-import { DEFAULT_LEVEL_HEIGHT } from '@pascal-app/core'
-import { NEW_DOOR_FRAME_THICKNESS } from '@pascal-app/core/building'
-import type { SceneGraph } from '@pascal-app/core/clone-scene-graph'
-import type { AnyNode, AnyNodeId } from '@pascal-app/core/schema'
+import { DEFAULT_LEVEL_HEIGHT } from '@fabrics/core'
+import { NEW_DOOR_FRAME_THICKNESS } from '@fabrics/core/building'
+import type { SceneGraph } from '@fabrics/core/clone-scene-graph'
+import type { AnyNode, AnyNodeId } from '@fabrics/core/schema'
 
 /**
  * 40 m² studio apartment — a single open room with one window, one front door

@@ -14,7 +14,7 @@ import {
   SlabNode,
   spatialGridManager,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { elevatorDefinition } from './definition'
 import { buildElevatorFloorplan } from './floorplan'
 import { ELEVATOR_PRESETS, elevatorPresetPatch, elevatorSectionReset } from './presets'

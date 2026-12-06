@@ -12,7 +12,7 @@ import {
 } from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { MeshStandardNodeMaterial } from 'three/webgpu'
-import type { SceneAtmosphereSource } from '@pascal-app/viewer'
+import type { SceneAtmosphereSource } from '@fabrics/viewer'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {
   WaterfallBubbleCloudEffect,

@@ -9,7 +9,7 @@ import {
   sceneRegistry,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   CursorSphere,
   consumePlacementDragRelease,
@@ -19,8 +19,8 @@ import {
   triggerSFX,
   useEditor,
   type WallPlanPoint,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { createPortal } from '@react-three/fiber'
 import { useEffect, useRef, useState } from 'react'
 import { snapBeamPoint } from './drafting'

@@ -16,8 +16,8 @@ import {
   useScene,
   validateBuildJson, usePascalI18n,
   type MessageDescriptor,
-} from '@pascal-app/core'
-import { useViewer, viewerPresentationRegistry } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer, viewerPresentationRegistry } from '@fabrics/viewer'
 import { TreeView, VisualJson } from '@visual-json/react'
 import {
   ArrowDown,
@@ -50,7 +50,7 @@ import {
 } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { SegmentedControl } from './../../../../../components/ui/controls/segmented-control'
-import { Button } from '@pascal-app/viewer/ui'
+import { Button } from '@fabrics/viewer/ui'
 import {
   Dialog,
   DialogContent,
@@ -58,7 +58,7 @@ import {
   DialogTrigger,
 } from './../../../../../components/ui/primitives/dialog'
 import { Input } from './../../../../../components/ui/primitives/input'
-import { Switch } from '@pascal-app/viewer/ui'
+import { Switch } from '@fabrics/viewer/ui'
 import { cn } from './../../../../../lib/utils'
 import { refusedObjectsNotice } from './../../../../../components/editor/group-actions'
 import { addStoreyBelow, addStoreyOnTop } from './../../../../../lib/add-storey'

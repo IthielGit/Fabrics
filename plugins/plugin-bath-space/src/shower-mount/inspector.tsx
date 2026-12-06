@@ -8,9 +8,9 @@ import {
 } from '../inspector-controls'
 import { ShowerSectionAccordion } from '../section/shower-section-card'
 import { showerMountSection } from './section'
-import { useScene, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { useScene, type AnyNode, type AnyNodeId } from '@fabrics/core'
 
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { showerArmPlacement } from '../shower-arm/placement'
 import {
   ShowerMountNode,

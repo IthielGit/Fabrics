@@ -4,7 +4,7 @@
  * jurisdictions).
  *
  * Host geometry (verified against `roof-segment.ts` / `getSegmentSlopeFrame`
- * in @pascal-app/core):
+ * in @fabrics/core):
  *  - a segment is a footprint `width` (local X) × `depth` (local Z) centered
  *    on its `position`, rotated by `rotation` (Y radians); segments nest
  *    under a `roof` group node (own position + Y rotation) which parents to
@@ -50,7 +50,7 @@ export type RoofSegmentSlice = {
   overhang: number
   wallHeight: number
   // Shape ratios for the multi-face types — host schema fields with the
-  // ROOF_SHAPE_DEFAULTS values (roof-segment.ts in @pascal-app/core).
+  // ROOF_SHAPE_DEFAULTS values (roof-segment.ts in @fabrics/core).
   gambrelLowerWidthRatio?: number
   gambrelLowerHeightRatio?: number
   mansardSteepWidthRatio?: number
@@ -60,7 +60,7 @@ export type RoofSegmentSlice = {
   dutchWaistLengthRatio?: number
 }
 
-/** Host defaults for the shape ratios (ROOF_SHAPE_DEFAULTS in @pascal-app/core). */
+/** Host defaults for the shape ratios (ROOF_SHAPE_DEFAULTS in @fabrics/core). */
 export const SHAPE_DEFAULTS = {
   gambrelLowerWidthRatio: 0.5,
   gambrelLowerHeightRatio: 0.6,
@@ -1771,7 +1771,7 @@ function frameFlat(roof: RoofSegmentSlice, spec: FramingSpec, members: Member[])
  * `(depth/2)·gambrelLowerWidthRatio` horizontally, rising
  * `gambrelLowerHeightRatio` of the way to the peak; the shallow upper face
  * finishes the run to the ridge (getPrimarySlopeRun/-RiseFraction in
- * @pascal-app/core).
+ * @fabrics/core).
  */
 function frameGambrel(roof: RoofSegmentSlice, spec: FramingSpec, members: Member[]) {
   const emit = emitter(roof, members)
@@ -2438,7 +2438,7 @@ function frameMansard(roof: RoofSegmentSlice, spec: FramingSpec, members: Member
 /**
  * Dutch gable — a hip skirt rising dutchHipHeightRatio of the peak height
  * (inset = min(width,depth)·dutchHipWidthRatio), topped by a gablet over the
- * waist rectangle (getDutchRoofMetrics in @pascal-app/core; the gablet barge
+ * waist rectangle (getDutchRoofMetrics in @fabrics/core; the gablet barge
  * rake is treated as 0 — the waist end-walls carry the gablet).
  */
 function frameDutch(roof: RoofSegmentSlice, spec: FramingSpec, members: Member[]) {

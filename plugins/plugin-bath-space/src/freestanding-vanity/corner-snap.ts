@@ -1,4 +1,4 @@
-import { collectLevelWallSegments, WALL_SNAP_DISTANCE_M, type AnyNode, type AnyNodeId, type GroupMoveSnapArgs, type GroupMoveSnapResult } from '@pascal-app/core'
+import { collectLevelWallSegments, WALL_SNAP_DISTANCE_M, type AnyNode, type AnyNodeId, type GroupMoveSnapArgs, type GroupMoveSnapResult } from '@fabrics/core'
 import { CORNER_VANITY, CornerVanityNode } from './schema'
 
 export function cornerVanitySnap({ node: raw, candidatePosition, nodes, levelId, movingIds }: GroupMoveSnapArgs): GroupMoveSnapResult | null {

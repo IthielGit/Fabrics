@@ -3,7 +3,7 @@
  * Fabrics (M19 B6). Toitures : `roofQuantities` (formules exactes) ; escaliers : règles de Pascal
  * (giron = longueur ÷ marches, hauteur de marche = hauteur ÷ marches). Fonction pure ; résultats en mm.
  */
-import { getRoofSegmentDeckReach, ROOF_SHAPE_DEFAULTS } from '@pascal-app/core'
+import { getRoofSegmentDeckReach, ROOF_SHAPE_DEFAULTS } from '@fabrics/core'
 import type { NativeRoofQuantity, NativeStairQuantity, PascalQuantities } from '../../../types/document'
 import { roofFromPascal, stairFromPascal } from '../migrate/roofStairNodes'
 import { type PascalRoofKind, roofQuantities } from '../roofQuantities'

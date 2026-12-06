@@ -5,8 +5,8 @@ import {
   type CeilingNode,
   runAsSingleSceneHistoryStep,
   useScene,
-} from '@pascal-app/core'
-import type { NodePanelModel } from '@pascal-app/editor'
+} from '@fabrics/core'
+import type { NodePanelModel } from '@fabrics/editor'
 
 const NONE = 'none'
 const CUSTOM = 'custom'

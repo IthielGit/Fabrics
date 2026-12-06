@@ -1,5 +1,5 @@
 import {expect,test} from 'bun:test'
-import {LevelNode,WallNode,type AnyNode} from '@pascal-app/core'
+import {LevelNode,WallNode,type AnyNode} from '@fabrics/core'
 import {BathtubNode} from '../bathtub/schema'
 import {BathScreenNode} from '../bath-screen/schema'
 import {attachBathScreen,bathScreenBasePose,bathScreenWallMount} from '../bath-screen/attachment'

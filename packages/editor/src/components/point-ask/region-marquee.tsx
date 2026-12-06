@@ -1,6 +1,6 @@
 'use client'
 
-import { prefersReducedMotion } from '@pascal-app/core'
+import { prefersReducedMotion } from '@fabrics/core'
 import { useEffect, useRef } from 'react'
 import { EASE_OUT, REGION_FLASH_MS } from '../../lib/point-ask/choreography'
 import type { Rect } from '../../lib/point-ask/types'

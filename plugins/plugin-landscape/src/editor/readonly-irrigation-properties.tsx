@@ -1,6 +1,6 @@
 'use client'
-import { type AnyNode, type AnyNodeId, useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { type AnyNode, type AnyNodeId, useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { lazy, Suspense, type ComponentType } from 'react'
 
 const inspectors: Record<string, ComponentType<{ node?: AnyNode }>> = {

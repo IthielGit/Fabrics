@@ -1,4 +1,4 @@
-import { type AnyNode, createTerrainField, encodeTerrainField, SiteNode } from '@pascal-app/core'
+import { type AnyNode, createTerrainField, encodeTerrainField, SiteNode } from '@fabrics/core'
 import { describe, expect, test } from 'bun:test'
 import { PondNode } from '../pond/schema'
 import { RiverNode } from '../river/schema'

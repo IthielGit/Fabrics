@@ -1,4 +1,4 @@
-import type { NodeDefinition } from '@pascal-app/core'
+import type { NodeDefinition } from '@fabrics/core'
 import { countertopBasinDefinition } from './definition'
 import { UndermountBasinNode, UNDERMOUNT_BASIN } from './schema'
 

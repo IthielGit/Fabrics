@@ -1,5 +1,5 @@
 'use client'
-import { useScene } from '@pascal-app/core'
+import { useScene } from '@fabrics/core'
 import { zoneCatalog } from './zone-model'
 export function ZonePicker({ value, onChange, disabled, method, parentId, label = 'Watering zone' }: { value: string; onChange: (value: string) => void; disabled?: boolean; method?: 'sprinkler' | 'drip'; parentId?: string | null; label?: string }) {
   const nodes = useScene(s => s.nodes)

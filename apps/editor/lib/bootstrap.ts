@@ -6,19 +6,19 @@ import {
   loadPlugin,
   nodeRegistry,
   registerNode,
-} from '@pascal-app/core'
-import { sdfChecksFromEnv, setSdfChecks } from '@pascal-app/core/usage-field'
-import { registerEditorHostPanel } from '@pascal-app/editor'
-import { builtinPlugin } from '@pascal-app/nodes'
-import { bonesHostPanel, bonesPlugin } from '@pascal-app/plugin-bones'
+} from '@fabrics/core'
+import { sdfChecksFromEnv, setSdfChecks } from '@fabrics/core/usage-field'
+import { registerEditorHostPanel } from '@fabrics/editor'
+import { builtinPlugin } from '@fabrics/nodes'
+import { bonesHostPanel, bonesPlugin } from '@fabrics/plugin-bones'
 import {
   environmentHostPanel,
   environmentPlugin,
   environmentPresentation,
-} from '@pascal-app/plugin-environment'
-import { treesHostPanel, treesPlugin } from '@pascal-app/plugin-trees'
-import { configureViewer, registerViewerPresentation } from '@pascal-app/viewer'
-import { webXRHostPanel, webXRPlugin } from '@webxr/plugin'
+} from '@fabrics/plugin-environment'
+import { treesHostPanel, treesPlugin } from '@fabrics/plugin-trees'
+import { configureViewer, registerViewerPresentation } from '@fabrics/viewer'
+import { webXRHostPanel, webXRPlugin } from '@fabrics/plugin-webxr'
 
 configureViewer({
   sfxBaseUrl: '/audios/sfx',
@@ -60,7 +60,7 @@ function loadBuiltinsSync(): void {
   builtinsLoaded = true
   for (const def of builtinPlugin.nodes ?? []) {
     // Skip kinds the registry already has. The module-closure flag
-    // above resets on HMR, but the registry singleton (in @pascal-app/core)
+    // above resets on HMR, but the registry singleton (in @fabrics/core)
     // persists — without this guard we'd throw on the first duplicate.
     if (nodeRegistry.has((def as AnyNodeDefinition).kind)) continue
     registerNode(def as AnyNodeDefinition)
@@ -74,7 +74,7 @@ function loadBuiltinsSync(): void {
       )
     }
     // Expose the registry on globalThis for ad-hoc dev inspection. In
-    // prod the registry is reachable through @pascal-app/core's
+    // prod the registry is reachable through @fabrics/core's
     // exports only.
     if (typeof globalThis !== 'undefined') {
       ;(globalThis as { __pascalNodeRegistry?: typeof nodeRegistry }).__pascalNodeRegistry =
@@ -116,22 +116,22 @@ registerEditorHostPanel({ ...bonesHostPanel, defaultInstalled: false })
 extendPluginDiscovery(async () => [mintPlugin])
 registerEditorHostPanel(mintHostPanel)
 extendPluginDiscovery(async () => {
-  const { poolHostPanel, poolPlugin } = await import('@pascal-app/plugin-pool')
+  const { poolHostPanel, poolPlugin } = await import('@fabrics/plugin-pool')
   registerEditorHostPanel(poolHostPanel)
   return [poolPlugin]
 })
 extendPluginDiscovery(async () => {
-  const { landscapeHostPanel, landscapePlugin } = await import('@pascal-app/plugin-landscape')
+  const { landscapeHostPanel, landscapePlugin } = await import('@fabrics/plugin-landscape')
   registerEditorHostPanel(landscapeHostPanel)
   return [landscapePlugin]
 })
 extendPluginDiscovery(async () => {
-  const { bathSpaceHostPanel, bathSpacePlugin } = await import('@pascal-app/plugin-bath-space')
+  const { bathSpaceHostPanel, bathSpacePlugin } = await import('@fabrics/plugin-bath-space')
   registerEditorHostPanel(bathSpaceHostPanel)
   return [bathSpacePlugin]
 })
 extendPluginDiscovery(async () => {
-  const { streetscapeHostPanel, streetscapePlugin } = await import('@pascal-app/plugin-streetscape')
+  const { streetscapeHostPanel, streetscapePlugin } = await import('@fabrics/plugin-streetscape')
   registerEditorHostPanel({
     ...streetscapeHostPanel,
     creator: { name: 'Sudhir Yadav', url: 'https://github.com/sudhir9297' },

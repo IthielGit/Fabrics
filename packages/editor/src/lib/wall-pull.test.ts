@@ -13,8 +13,8 @@ import {
   wallAssemblyPatch,
   wallClosesRoom,
   wallPullSeed,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { createWallOnCurrentLevel } from '../components/tools/wall/wall-drafting'
 import type { WallPlanPoint } from '../components/tools/wall/wall-snap-geometry'
 import useEditor, { fabricsDefaultWallToolDefaults } from '../store/use-editor'

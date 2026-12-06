@@ -22,7 +22,7 @@
  * Coordinates are the site plan frame (metres, x east, y south), the frame
  * the lot polygon and the OSM roads share.
  */
-import { edgeLength, outwardNormal } from '@pascal-app/core'
+import { edgeLength, outwardNormal } from '@fabrics/core'
 import type { Pt } from './geometry'
 import { parseStreetName, sameStreet } from './street-name'
 

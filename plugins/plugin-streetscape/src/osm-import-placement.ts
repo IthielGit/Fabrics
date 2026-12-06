@@ -1,4 +1,4 @@
-import { type AnyNode, type AnyNodeId, useScene } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, useScene } from '@fabrics/core'
 import {
 	createMapImportMetadata,
 	createOsmFeatureMetadata,

@@ -1,4 +1,4 @@
-import type { CornerBlockReason } from '@pascal-app/core'
+import type { CornerBlockReason } from '@fabrics/core'
 import { create } from 'zustand'
 
 /**

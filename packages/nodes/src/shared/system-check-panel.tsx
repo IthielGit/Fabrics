@@ -8,8 +8,8 @@ import {
   getLevelElevations,
   summarizeSystemFor,
   usePascalI18n,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import {
   AlertTriangle,
   CheckCircle2,

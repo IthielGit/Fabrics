@@ -8,7 +8,7 @@ import {
   type AnyNode,
   type AnyNodeDefinition,
   type AnyNodeId,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Box3, Mesh } from 'three'
 import { WallHungToiletNode, toiletPresets } from '../wall-hung-toilet/schema'
 import { buildWallHungToiletGeometry } from '../wall-hung-toilet/geometry'

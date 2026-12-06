@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { type AnyNode, LevelNode, PipeSegmentNode, useScene } from '@pascal-app/core'
+import { type AnyNode, LevelNode, PipeSegmentNode, useScene } from '@fabrics/core'
 import { connectionPorts } from '../../core/connection-ports'
 import { getValvePortsLocal } from '../core/ports'
 import { PoolValveNode } from '../core/schema'

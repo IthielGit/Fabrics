@@ -1,6 +1,6 @@
 'use client'
 
-import { type CameraPose, emitter } from '@pascal-app/core'
+import { type CameraPose, emitter } from '@fabrics/core'
 import type { CameraControlsImpl } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
 import { type RefObject, useCallback, useEffect, useRef } from 'react'

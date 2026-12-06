@@ -4,7 +4,7 @@ import {
   type AnyNodeId,
   type SceneApi,
   type SiteNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { PondShoreline, WaterQuality } from '../pond/schema'
 import { rebuildRiverTerrain } from './terrain'
 import {

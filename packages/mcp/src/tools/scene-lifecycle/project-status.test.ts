@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { Client } from '@modelcontextprotocol/client'
 import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server'
-import { type AnyNodeId, WallNode } from '@pascal-app/core'
+import { type AnyNodeId, WallNode } from '@fabrics/core'
 import type { SceneOperations } from '../../operations'
 import { registerCreateProject } from './create-project'
 import { registerGetProjectStatus } from './get-project-status'

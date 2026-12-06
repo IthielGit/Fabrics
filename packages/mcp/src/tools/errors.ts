@@ -1,5 +1,5 @@
 import { ProtocolError, ProtocolErrorCode } from '@modelcontextprotocol/server'
-import { isAgentRefusal } from '@pascal-app/core/agent-tools'
+import { isAgentRefusal } from '@fabrics/core/agent-tools'
 
 /**
  * Throw a structured MCP error. The SDK translates `ProtocolError` into a

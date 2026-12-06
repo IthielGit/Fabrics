@@ -2,8 +2,8 @@ import {
   useLiveNodeOverrides,
   type AnyNodeId,
   type SceneApi,
-} from '@pascal-app/core'
-import { useInteractionScope } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { useInteractionScope } from '@fabrics/editor'
 import type { RiverNode } from './schema'
 import { RIVER_KIND } from './schema'
 

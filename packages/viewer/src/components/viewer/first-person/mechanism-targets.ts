@@ -7,7 +7,7 @@ import {
   sceneRegistry,
   useInteractive,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { WalkthroughInteract } from '../../../store/use-first-person-hud'
 
 /**

@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { getProjectFileSink, setProjectFileSink } from '@pascal-app/core'
+import { getProjectFileSink, setProjectFileSink } from '@fabrics/core'
 
 test('an export keeps its original project destination across navigation', async () => {
   const destinations: string[] = []

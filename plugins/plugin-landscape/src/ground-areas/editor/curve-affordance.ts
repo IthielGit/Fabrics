@@ -1,4 +1,4 @@
-import { type AnyNode, type AnyNodeId, type FloorplanAffordance, useLiveNodeOverrides, useScene } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, type FloorplanAffordance, useLiveNodeOverrides, useScene } from '@fabrics/core'
 import { CURVE_ARM_SCALE, curveEditPatch, curveInLevel, type CurveNode } from '../domain/curve-edit'
 import { curveAt, editCurve, type CurveAction } from '../domain/freehand-curve'
 import type { Point } from '../domain/schema'

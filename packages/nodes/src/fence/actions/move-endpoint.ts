@@ -9,14 +9,14 @@ import {
   resolveFenceSupportSlabPatch,
   useScene,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   isAlignmentGuideActive,
   isAngleSnapActive,
   isMagneticSnapActive,
   isSegmentLongEnough,
   useAlignmentGuides,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { type FencePlanPoint, snapFenceDraftPoint } from '../drafting'
 
 /**

@@ -1,6 +1,6 @@
 'use client'
 
-import type { AnyNode, AnyNodeId, SceneApi } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId, SceneApi } from '@fabrics/core'
 import { useCallback, useSyncExternalStore } from 'react'
 
 const subscribeToNothing = () => () => {}

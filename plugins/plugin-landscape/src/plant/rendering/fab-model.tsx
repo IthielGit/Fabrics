@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { useNodeEvents } from '@pascal-app/viewer'
+import { useNodeEvents } from '@fabrics/viewer'
 import { Group, Mesh } from 'three'
 import { PLANT_KIND, type PlantNode } from '../domain/schema'
 import { FAB_MODEL_URLS } from '../domain/models'

@@ -1,5 +1,5 @@
 'use client'
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import BasinTool from './tool'
 import { BasinNode, UNDERMOUNT_BASIN, DROP_IN_BASIN, SEMI_RECESSED_BASIN } from './schema'
 export default function BasinMoveTool({ node }: { node: AnyNode }) {

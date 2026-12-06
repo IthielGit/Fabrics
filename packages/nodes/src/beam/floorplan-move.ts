@@ -4,9 +4,9 @@ import {
   type FloorplanMoveTarget,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
-import { triggerSFX, type WallPlanPoint } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { triggerSFX, type WallPlanPoint } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { snapBeamPoint } from './drafting'
 
 /** A beam translated by `delta`, both ends together. */

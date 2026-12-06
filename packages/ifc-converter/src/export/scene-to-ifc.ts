@@ -41,7 +41,7 @@ import {
   type WindowNode,
   wallSupportForNodes,
   type ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { doorGlazingFraction, doorOperationForIfc } from './door-operation'
 import { type IfcExportExtensions, writeExtensions } from './extensions'
 import {

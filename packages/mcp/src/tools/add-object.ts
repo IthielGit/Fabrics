@@ -1,5 +1,5 @@
 import type { McpServer } from '@modelcontextprotocol/server'
-import { isScriptedNode, scriptedObjectMeta } from '@pascal-app/core'
+import { isScriptedNode, scriptedObjectMeta } from '@fabrics/core'
 import {
   type AddObjectInput,
   achievedChanges,
@@ -15,7 +15,7 @@ import {
   requireAddObjectReason,
   type SceneNodes,
   type ScriptReadable,
-} from '@pascal-app/core/agent-operations'
+} from '@fabrics/core/agent-operations'
 import {
   addObjectTool,
   CATALOG_SOURCE,
@@ -24,8 +24,8 @@ import {
   type ObjectPiece,
   refuse,
   surfaceDescription,
-} from '@pascal-app/core/agent-tools'
-import { untracked } from '@pascal-app/core/runtime'
+} from '@fabrics/core/agent-tools'
+import { untracked } from '@fabrics/core/runtime'
 import {
   type AnyNode,
   type CompiledGeometryScript,
@@ -35,7 +35,7 @@ import {
   type GeometryScriptLanguage,
   type GeometryScriptParamValue,
   generateId,
-} from '@pascal-app/core/schema'
+} from '@fabrics/core/schema'
 import { z } from 'zod'
 import type { SceneOperations } from '../operations'
 import { DESTRUCTIVE_TOOL_ANNOTATIONS, READ_ONLY_TOOL_ANNOTATIONS } from './annotations'

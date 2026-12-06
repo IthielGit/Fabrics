@@ -1,4 +1,4 @@
-import { type DoorNode, resolveOpeningFrameDepth, type WindowNode } from '@pascal-app/core'
+import { type DoorNode, resolveOpeningFrameDepth, type WindowNode } from '@fabrics/core'
 
 type PlanarOpening = Pick<DoorNode | WindowNode, 'position' | 'wallId' | 'parentId'>
 

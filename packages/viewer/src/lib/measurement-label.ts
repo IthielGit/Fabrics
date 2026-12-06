@@ -1,4 +1,4 @@
-import { type MeasurementPoint, measurementCentroid, measurementNormal } from '@pascal-app/core'
+import { type MeasurementPoint, measurementCentroid, measurementNormal } from '@fabrics/core'
 import { ShapeUtils, Vector2, Vector3 } from 'three'
 
 type MeasurementPolygonProjection = {

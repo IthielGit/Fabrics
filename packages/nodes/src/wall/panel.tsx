@@ -42,8 +42,8 @@ import {
   wallAssemblyToLegacy,
   wallAssemblyUnverifiedNote,
   wallTrimPatch,
-} from '@pascal-app/core'
-import { setWallFaceScript } from '@pascal-app/core/agent-operations'
+} from '@fabrics/core'
+import { setWallFaceScript } from '@fabrics/core/agent-operations'
 import {
   ActionButton,
   ActionGroup,
@@ -59,8 +59,8 @@ import {
   WallPaintRegionList,
   WallTypeMenu,
   wallPresetLabel,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { Spline } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'

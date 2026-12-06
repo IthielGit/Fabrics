@@ -1,4 +1,4 @@
-import type { FloorplanGeometry, GeometryContext, NodeDefinition } from '@pascal-app/core'
+import type { FloorplanGeometry, GeometryContext, NodeDefinition } from '@fabrics/core'
 import { poolSpilloverParametrics } from '../editor/parametrics'
 import { firstPoolHintVisibility, secondPoolHintVisibility } from '../design/stage'
 import { DEFAULT_POOL_SPILLOVER, PoolSpilloverNode } from './schema'

@@ -1,4 +1,4 @@
-import { useScene } from '@pascal-app/core'
+import { useScene } from '@fabrics/core'
 
 const leases = new Set<symbol>()
 

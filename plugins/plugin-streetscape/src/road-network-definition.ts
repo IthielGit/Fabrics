@@ -2,7 +2,7 @@ import {
 	type AnyNode,
 	type AnyNodeId,
 	type NodeDefinition,
-} from "@pascal-app/core";
+} from "@fabrics/core";
 import {
 	roadControlPointAffordance,
 	roadCurbCornerAffordance,

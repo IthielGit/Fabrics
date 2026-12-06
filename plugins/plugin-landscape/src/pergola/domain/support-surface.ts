@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { surfaceOutline } from '../../ground-access/shared/outline'
 import type { PergolaNode } from './schema'
 

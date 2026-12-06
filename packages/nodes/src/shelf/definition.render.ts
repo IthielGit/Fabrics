@@ -1,4 +1,4 @@
-import { shelfSlots } from '@pascal-app/core'
+import { shelfSlots } from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { staticBatchable } from '../shared/node-batch/batchable'
 import { sanitizeShelfDimensions } from './dimensions'

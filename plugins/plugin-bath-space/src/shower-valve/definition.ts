@@ -1,5 +1,5 @@
 import { showerValveFloorplan } from './floorplan'
-import type { NodeDefinition } from '@pascal-app/core'
+import type { NodeDefinition } from '@fabrics/core'
 import { createSlotPaint } from '../freestanding-vanity/paint'
 import { SHOWER_VALVE, ShowerValveNode } from './schema'
 import { buildShowerValveGeometry, showerValveGeometryKey } from './geometry'
@@ -24,11 +24,11 @@ export const showerValveDefinition: NodeDefinition<typeof ShowerValveNode> = {
   floorplan: showerValveFloorplan,
   floorplanDependsOnSiblings: true,
   floorplanDependencies: (n, nodes) => {
-    const ids: import('@pascal-app/core').AnyNodeId[] = []
+    const ids: import('@fabrics/core').AnyNodeId[] = []
     let id = n.parentId
-    while (id && !ids.includes(id as import('@pascal-app/core').AnyNodeId)) {
-      ids.push(id as import('@pascal-app/core').AnyNodeId)
-      id = nodes[id as import('@pascal-app/core').AnyNodeId]?.parentId ?? null
+    while (id && !ids.includes(id as import('@fabrics/core').AnyNodeId)) {
+      ids.push(id as import('@fabrics/core').AnyNodeId)
+      id = nodes[id as import('@fabrics/core').AnyNodeId]?.parentId ?? null
     }
     return ids
   },

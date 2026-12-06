@@ -15,8 +15,8 @@ import {
   metersToLinearUnit,
   usePascalI18n,
   type WallNode,
-} from '@pascal-app/core'
-import { PanelSection, SegmentedControl, SliderControl, ToggleControl } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { PanelSection, SegmentedControl, SliderControl, ToggleControl } from '@fabrics/editor'
 import { useState } from 'react'
 import { useCurtainPanelHighlight } from './curtain-panel-highlight'
 import { curtainPanelType } from './curtain-wall-layout'

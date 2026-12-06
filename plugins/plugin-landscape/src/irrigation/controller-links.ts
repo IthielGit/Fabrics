@@ -1,7 +1,7 @@
 import { BufferGeometry, Group, Line, LineDashedMaterial, Vector3 } from 'three'
 import type { IrrigationControllerNode } from './controller'
 import { IrrigationValveNode } from './valve'
-import type { FloorplanGeometry } from '@pascal-app/core'
+import type { FloorplanGeometry } from '@fabrics/core'
 import type { Point } from './ports'
 
 export function controllerLinks(node: IrrigationControllerNode, resolve: (id: string) => unknown) {

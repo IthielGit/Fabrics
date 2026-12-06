@@ -1,6 +1,6 @@
 import { mkdir, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { resolveDefaultDatabasePath } from '@pascal-app/mcp/storage'
+import { resolveDefaultDatabasePath } from '@fabrics/mcp/storage'
 import { getSceneOperations } from './scene-store-server'
 
 const SCENE_ID = /^[A-Za-z0-9_-]{1,64}$/

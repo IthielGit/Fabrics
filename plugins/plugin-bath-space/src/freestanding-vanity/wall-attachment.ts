@@ -1,4 +1,4 @@
-import { type AnyNodeId, getEffectiveNode, useScene } from '@pascal-app/core'
+import { type AnyNodeId, getEffectiveNode, useScene } from '@fabrics/core'
 import type { Object3D } from 'three'
 import type { WallMountedVanityNode } from './schema'
 import { wallVanityPlacement } from './wall-placement'

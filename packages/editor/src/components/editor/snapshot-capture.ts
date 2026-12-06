@@ -4,7 +4,7 @@ import {
   type SnapshotCapturePose,
   type SnapshotSavedEvent,
   type ThumbnailGenerateEvent,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { MathUtils, type PerspectiveCamera } from 'three'
 
 export function isOverlaySnapshotSave(event: SnapshotSavedEvent | undefined, projectId: string) {

@@ -5,7 +5,7 @@ import {
   LevelNode,
   WallNode,
   WindowNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { buildWindowFloorplan } from './floorplan'
 
 const wall = WallNode.parse({ id: 'wall_window-plan', start: [0, 0], end: [4, 0], thickness: 0.2 })

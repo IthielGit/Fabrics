@@ -10,7 +10,7 @@ import {
   type AnyNode,
   type FloorplanGeometry,
   type GeometryContext,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { ShowerArmNode, SHOWER_ARM } from '../shower-arm/schema'
 import { showerArmPlacement, showerArmPlanPose } from '../shower-arm/placement'
 import { showerHeadTarget } from '../shower-arm/attachment'

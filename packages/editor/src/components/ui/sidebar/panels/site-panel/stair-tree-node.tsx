@@ -1,5 +1,5 @@
-import { type AnyNodeId, type StairNode, type StairSegmentNode, useScene, usePascalI18n} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { type AnyNodeId, type StairNode, type StairSegmentNode, useScene, usePascalI18n} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { AnimatePresence } from 'motion/react'
 import Image from 'next/image'
 import { memo, useCallback, useEffect, useState } from 'react'

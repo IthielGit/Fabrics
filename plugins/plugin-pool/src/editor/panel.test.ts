@@ -23,10 +23,10 @@ test('pool design steps navigate without changing the active editor tool', async
       useMemo: callback => callback(),
       useState: () => [step, next => { step = next }],
     }))
-    mock.module('@pascal-app/core', () => ({ useScene: selector => selector({ nodes: {} }) }))
+    mock.module('@fabrics/core', () => ({ useScene: selector => selector({ nodes: {} }) }))
     const viewer = { selection: { selectedIds: [], levelId: null }, setSelection: () => { pool = null } }
-    mock.module('@pascal-app/viewer', () => ({ useViewer: Object.assign(selector => selector(viewer), { getState: () => viewer }) }))
-    mock.module('@pascal-app/editor', () => ({ useEditor }))
+    mock.module('@fabrics/viewer', () => ({ useViewer: Object.assign(selector => selector(viewer), { getState: () => viewer }) }))
+    mock.module('@fabrics/editor', () => ({ useEditor }))
     mock.module(${JSON.stringify(outlinePath)}, () => ({ usePoolOutlineControls: () => ({ nodeId: null, showAll: false }) }))
     mock.module(${JSON.stringify(shellPath)}, () => ({ PoolShellSettings() {} }))
     mock.module(${JSON.stringify(systemsPath)}, () => ({ PoolSystemsPanel() {} }))

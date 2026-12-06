@@ -1,4 +1,4 @@
-import type { GeometryContext } from '@pascal-app/core'
+import type { GeometryContext } from '@fabrics/core'
 import { ShowerControlNode } from './schema'
 import { buildShowerControlGeometry } from './geometry'
 import { exposedControl } from './schema'

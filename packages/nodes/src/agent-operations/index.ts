@@ -1,4 +1,4 @@
-import type { AgentOperations } from '@pascal-app/core/agent-operations'
+import type { AgentOperations } from '@fabrics/core/agent-operations'
 import { checkKitchenClearance, finishKitchenRun } from '../cabinet/finish-operation'
 import { editDuct } from '../duct-segment/edit-operation'
 import { connectPipe } from '../pipe-segment/connect-operation'

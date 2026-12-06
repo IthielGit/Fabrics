@@ -14,7 +14,7 @@ import {
   useLiveNodeOverrides,
   useRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   createMaterial,
   getRoofMaterialArray,
@@ -24,7 +24,7 @@ import {
   SHADOW_ONLY_LAYER,
   useNodeEvents,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 import { syncGlazedRoofShadow } from '../roof/glazed-geometry'

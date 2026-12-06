@@ -1,4 +1,4 @@
-import { showSidebarPanel } from '@pascal-app/editor'
+import { showSidebarPanel } from '@fabrics/editor'
 import clsx from 'clsx'
 import { ArrowLeft, Download, PanelsTopLeft, Share2 } from 'lucide-react'
 import { lazy, Suspense, useState, type KeyboardEvent } from 'react'

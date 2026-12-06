@@ -6,7 +6,7 @@ import {
   sceneRegistry,
   useInteractive,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   createWalkthroughInput,
   GlbScene,
@@ -15,8 +15,8 @@ import {
   type LiveWalkthroughControllerProps,
   useFirstPersonHud,
   useViewer,
-} from '@pascal-app/viewer'
-import { useFirstPersonHud as uiHud, WalkthroughTouchControls } from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer'
+import { useFirstPersonHud as uiHud, WalkthroughTouchControls } from '@fabrics/viewer/ui'
 import { useGLTF } from '@react-three/drei'
 import { act, create } from '@react-three/test-renderer'
 import {

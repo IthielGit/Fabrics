@@ -7,9 +7,9 @@ import {
   getLevelBelow,
   getLevelDisplayName,
   useScene, usePascalI18n,
-} from '@pascal-app/core'
-import { buildExteriorWallCopy, levelExteriorWalls } from '@pascal-app/core/building'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { buildExteriorWallCopy, levelExteriorWalls } from '@fabrics/core/building'
+import { useViewer } from '@fabrics/viewer'
 import { create } from 'zustand'
 
 type Offer = { levelId: string; sourceLevelId: string; direction: 'below' | 'above' }

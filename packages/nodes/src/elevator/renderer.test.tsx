@@ -6,8 +6,8 @@ import {
   LevelNode,
   useInteractive,
   useScene,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { Box3, type Material, Mesh, Raycaster, Vector3 } from 'three'
 import { installMountedScene, mount } from '../__tests__/harness'
 import { useElevatorInspection } from './inspection'

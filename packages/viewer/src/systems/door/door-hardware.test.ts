@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { DoorNode, sceneRegistry, useScene } from '@pascal-app/core'
+import { DoorNode, sceneRegistry, useScene } from '@fabrics/core'
 import { act, create } from '@react-three/test-renderer'
 import { createElement } from 'react'
 import * as THREE from 'three'

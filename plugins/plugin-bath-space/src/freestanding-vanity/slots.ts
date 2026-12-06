@@ -1,4 +1,4 @@
-import type { SlotDeclaration } from '@pascal-app/core'
+import type { SlotDeclaration } from '@fabrics/core'
 
 export const vanitySlotLabels = {
   front: 'Fronts', carcass: 'Carcass', interior: 'Drawer boxes and shelves',

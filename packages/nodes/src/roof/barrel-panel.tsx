@@ -9,9 +9,9 @@ import {
   type RoofSegmentNode,
   useLiveNodeOverrides,
   usePascalI18n,
-} from '@pascal-app/core'
-import { PanelSection, SliderControl } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { PanelSection, SliderControl } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useMemo } from 'react'
 import { createRoofGlazingPreview } from './glazing-preview'
 

@@ -5,14 +5,14 @@
 @source "../packages/viewer/src";
 @source "../packages/nodes/src";
 @source "../apps/editor/components";
-@source "../node_modules/@pascal-app/plugin-trees/src";
-@source "../node_modules/@pascal-app/plugin-environment/src";
-@source "../node_modules/@pascal-app/plugin-pool/src";
-@source "../node_modules/@pascal-app/plugin-landscape/src";
-@source "../node_modules/@pascal-app/plugin-bath-space/src";
-@source "../node_modules/@pascal-app/plugin-streetscape/src";
-@source "../node_modules/@pascal-app/plugin-bones/src";
-@source "../node_modules/@webxr/plugin/src";
+@source "../node_modules/@fabrics/plugin-trees/src";
+@source "../node_modules/@fabrics/plugin-environment/src";
+@source "../node_modules/@fabrics/plugin-pool/src";
+@source "../node_modules/@fabrics/plugin-landscape/src";
+@source "../node_modules/@fabrics/plugin-bath-space/src";
+@source "../node_modules/@fabrics/plugin-streetscape/src";
+@source "../node_modules/@fabrics/plugin-bones/src";
+@source "../plugins/plugin-webxr/src";
 @import "./pascal-theme.css";
 
 @theme {

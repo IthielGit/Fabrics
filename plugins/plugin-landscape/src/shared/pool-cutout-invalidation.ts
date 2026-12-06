@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { boundsIntersect, worldBounds, type Bounds2D } from './spatial-bounds'
 import { isWaterOpening, poolCutoutSignature, poolCutoutWorldBounds } from './pool-cutouts'
 

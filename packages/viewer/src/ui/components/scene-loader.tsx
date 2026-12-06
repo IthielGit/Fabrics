@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
+import { usePascalI18n } from '@fabrics/core'
 import { useEffect, useState } from 'react'
 import { cn } from '../lib/cn'
 import { Button } from '../primitives/button'

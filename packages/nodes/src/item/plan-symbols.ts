@@ -1,5 +1,5 @@
-import type { FloorplanGeometry, FloorplanPoint } from '@pascal-app/core'
-import { floorplanGeometryMetadata } from '@pascal-app/core'
+import type { FloorplanGeometry, FloorplanPoint } from '@fabrics/core'
+import { floorplanGeometryMetadata } from '@fabrics/core'
 
 /**
  * PERMIT-SET PLAN SYMBOLS for items — what a sheet draws instead of the

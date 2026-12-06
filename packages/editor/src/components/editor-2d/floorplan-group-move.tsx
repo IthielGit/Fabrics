@@ -16,9 +16,9 @@ import {
   useLiveNodeOverrides,
   useLiveTransforms,
   useScene,
-} from '@pascal-app/core'
-import { isTypingTarget, useViewer } from '@pascal-app/viewer'
-import { FloorplanDimensionRenderer } from '@pascal-app/viewer/ui'
+} from '@fabrics/core'
+import { isTypingTarget, useViewer } from '@fabrics/viewer'
+import { FloorplanDimensionRenderer } from '@fabrics/viewer/ui'
 import { memo, type PointerEvent as ReactPointerEvent, useEffect, useMemo, useState } from 'react'
 import { create } from 'zustand'
 import { GROUP_MOVE_DRAG_LABEL, GROUP_ROTATE_DRAG_LABEL } from '../../lib/contextual-help'

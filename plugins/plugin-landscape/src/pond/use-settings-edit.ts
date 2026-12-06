@@ -1,7 +1,7 @@
 'use client'
 
-import { useLiveNodeOverrides, useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { useLiveNodeOverrides, useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { PondNode } from './schema'
 import { createPondEditSession } from './edit-session'

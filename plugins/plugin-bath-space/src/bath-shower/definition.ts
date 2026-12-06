@@ -1,5 +1,5 @@
 import {ShowerAssemblyNode,SHOWER_ASSEMBLY} from '../shower-assembly/schema'
-import {type NodeDefinition,type AnyNode,type AnyNodeId} from '@pascal-app/core'
+import {type NodeDefinition,type AnyNode,type AnyNodeId} from '@fabrics/core'
 import {BathShowerNode,BATH_SHOWER,bathShowerAssembly} from './schema'
 import {bathShowerMount,bathShowerBath} from './mounting'
 import {showerAssemblyDefinition} from '../shower-assembly/definition'

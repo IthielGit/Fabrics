@@ -1,7 +1,7 @@
 import { beforeEach, expect, test } from 'bun:test'
 import { Client } from '@modelcontextprotocol/client'
 import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server'
-import { type AnyNodeId, DoorNode, SlabNode, WallNode } from '@pascal-app/core/schema'
+import { type AnyNodeId, DoorNode, SlabNode, WallNode } from '@fabrics/core/schema'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { registerApplyPatch } from './apply-patch'
 import { registerSharedTools } from './shared-tools'

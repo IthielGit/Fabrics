@@ -1,15 +1,15 @@
 'use client'
 
-import type { CurtainGrid, RoofGlazing } from '@pascal-app/core'
+import type { CurtainGrid, RoofGlazing } from '@fabrics/core'
 import {
   getLinearUnitLabel,
   linearControlValueToMeters,
   type MessageDescriptor,
   metersToLinearUnit,
   usePascalI18n,
-} from '@pascal-app/core'
-import { PanelSection, SegmentedControl, SelectControl, SliderControl } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { PanelSection, SegmentedControl, SelectControl, SliderControl } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useCallback } from 'react'
 import type { createRoofGlazingPreview } from './glazing-preview'
 

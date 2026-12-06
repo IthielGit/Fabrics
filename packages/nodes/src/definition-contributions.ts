@@ -1,4 +1,4 @@
-import type { AnyNodeDefinition, NodeDefinition } from '@pascal-app/core'
+import type { AnyNodeDefinition, NodeDefinition } from '@fabrics/core'
 
 type NodeSchema = AnyNodeDefinition['schema']
 

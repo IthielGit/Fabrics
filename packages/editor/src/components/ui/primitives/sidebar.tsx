@@ -1,13 +1,13 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
+import { usePascalI18n } from '@fabrics/core'
 import { Slot } from '@radix-ui/react-slot'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { PanelLeftIcon } from 'lucide-react'
 import * as React from 'react'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { Button } from '@pascal-app/viewer/ui'
+import { Button } from '@fabrics/viewer/ui'
 import { Input } from './../../../components/ui/primitives/input'
 import { Separator } from './../../../components/ui/primitives/separator'
 import {
@@ -23,8 +23,8 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from '@pascal-app/viewer/ui'
-import { useIsMobile } from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
+import { useIsMobile } from '@fabrics/viewer/ui'
 import { hydrationGatedStorage } from './../../../lib/hydration-gated-storage'
 import { cn } from './../../../lib/utils'
 

@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId } from '@fabrics/core'
 import { BathtubNode } from '../bathtub/schema'
 import { BathDeckNode } from './schema'
 export function dropInAssembly(node: BathtubNode, levelId: AnyNodeId) {

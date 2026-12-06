@@ -1,4 +1,4 @@
-import type { FloorplanGeometry, GeometryContext } from '@pascal-app/core'
+import type { FloorplanGeometry, GeometryContext } from '@fabrics/core'
 import { BOLLARD_LIGHT_DIMENSIONS } from './bollard-light-geometry'
 import {
   CATENARY_HOUSING_PLAN_PROFILE,

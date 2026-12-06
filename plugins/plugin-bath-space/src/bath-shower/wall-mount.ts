@@ -6,7 +6,7 @@ import {
   isCurvedWall,
   type AnyNode,
   type AnyNodeId,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { bathLevelNode } from '../bath-deck/attachment'
 import { type BathtubNode } from '../bathtub/schema'
 export type BathEndWallMount = {

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { classifyEdges, setbackEnvelope } from '@pascal-app/core'
+import { classifyEdges, setbackEnvelope } from '@fabrics/core'
 import type { Pt } from '../floorplan/site-plan/geometry'
 import { polygonArea } from '../floorplan/site-plan/geometry'
 import {

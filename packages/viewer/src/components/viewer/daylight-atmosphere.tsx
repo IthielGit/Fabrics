@@ -1,6 +1,6 @@
 'use client'
 
-import { useInteractive } from '@pascal-app/core'
+import { useInteractive } from '@fabrics/core'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { BackSide, Color, MathUtils, Mesh, Scene, SphereGeometry, Vector3 } from 'three'

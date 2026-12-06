@@ -6,7 +6,7 @@ import {
   sceneRegistry,
   separatorFloorElevation,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type SelectionAffordanceProps,
   SeparatorEndGrip,
@@ -14,7 +14,7 @@ import {
   useEditor,
   useInteractionScope,
   WallPushArrow,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { createPortal } from '@react-three/fiber'
 import { useEffect, useState } from 'react'
 import type { Object3D } from 'three'

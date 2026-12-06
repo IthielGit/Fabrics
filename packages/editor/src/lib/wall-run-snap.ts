@@ -14,7 +14,7 @@
  * same point; the view that owns the input publishes the guides and marker.
  */
 
-import type { WallNode, WallPlanPoint } from '@pascal-app/core'
+import type { WallNode, WallPlanPoint } from '@fabrics/core'
 import { getSegmentGridStep } from '../components/tools/wall/wall-drafting'
 import { snapWallPullPoint, type WallPullSnapResult } from '../components/tools/wall/wall-pull-snap'
 import useAlignmentGuides from '../store/use-alignment-guides'

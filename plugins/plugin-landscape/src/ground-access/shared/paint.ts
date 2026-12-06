@@ -1,5 +1,5 @@
-import { type PaintCapability, useScene } from '@pascal-app/core'
-import { createMaterial, resolveMaterialRef, useViewer } from '@pascal-app/viewer'
+import { type PaintCapability, useScene } from '@fabrics/core'
+import { createMaterial, resolveMaterialRef, useViewer } from '@fabrics/viewer'
 import { Mesh, type Group, type Material } from 'three'
 
 type PaintedMaterial = { material?: Parameters<typeof createMaterial>[0]; materialPreset?: string }

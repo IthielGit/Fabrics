@@ -8,8 +8,8 @@ import {
   RoofNode,
   useScene,
   WallNode,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { selectPlacedNode } from './level-selection'
 
 // A roof drawn over the ground floor's walls lands on the Roof level, which the editor hides while

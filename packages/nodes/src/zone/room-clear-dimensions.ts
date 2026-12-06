@@ -8,7 +8,7 @@ import {
   type SpaceBoundaryFace,
   type WallNode,
   type ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type ConstructionLengthProfile,
   type ConstructionMetricNotation,

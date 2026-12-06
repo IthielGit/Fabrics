@@ -1,5 +1,5 @@
-import { type AnyNodeId, useScene, usePascalI18n, type WallNode } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { type AnyNodeId, useScene, usePascalI18n, type WallNode } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import Image from 'next/image'
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'

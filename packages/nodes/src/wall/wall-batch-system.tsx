@@ -7,7 +7,7 @@ import {
   sceneRegistry,
   useScene,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   drainRebuiltWalls,
   getPendingWallRebuildCount,
@@ -17,7 +17,7 @@ import {
   useViewer,
   type WallMode,
   xrayActive,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import { type Material, Matrix4, Mesh, type Object3D } from 'three'

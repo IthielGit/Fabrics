@@ -1,5 +1,5 @@
-import type { AnyNode, AnyNodeId, DuctFittingNode, PipeFittingNode } from '@pascal-app/core'
-import type { ScenePort } from '@pascal-app/editor/distribution'
+import type { AnyNode, AnyNodeId, DuctFittingNode, PipeFittingNode } from '@fabrics/core'
+import type { ScenePort } from '@fabrics/editor/distribution'
 import { Euler, Matrix4, Quaternion, Vector3 } from 'three'
 import { adapterShape } from '../duct-fitting/ports'
 import { rectSectionAxes } from '../duct-segment/profile'

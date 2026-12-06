@@ -1,4 +1,4 @@
-import type { ParametricDescriptor, ScanNode } from '@pascal-app/core'
+import type { ParametricDescriptor, ScanNode } from '@fabrics/core'
 
 export const scanParametrics: ParametricDescriptor<ScanNode> = {
   groups: [

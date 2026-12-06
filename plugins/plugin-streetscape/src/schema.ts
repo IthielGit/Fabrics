@@ -1,4 +1,4 @@
-import { BaseNode, generateId, nodeType, objectId } from '@pascal-app/core'
+import { BaseNode, generateId, nodeType, objectId } from '@fabrics/core'
 import { z } from 'zod'
 import { BOLLARD_LIGHT_DIMENSIONS } from './bollard-light-geometry'
 import {

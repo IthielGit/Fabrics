@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import type { WallNode } from '@pascal-app/core'
+import type { WallNode } from '@fabrics/core'
 import { lockWallPullDirection, snapWallPullPoint, type WallPullSnapInput } from './wall-pull-snap'
 import type { WallPlanPoint } from './wall-snap-geometry'
 

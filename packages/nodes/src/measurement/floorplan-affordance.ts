@@ -8,8 +8,8 @@ import {
   resolveLevelId,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
-import { resolveSurfacePlanPointSnap } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { resolveSurfacePlanPointSnap } from '@fabrics/editor'
 import {
   constrainMeasurementPlanEditPoint,
   measurementEditAnchor,

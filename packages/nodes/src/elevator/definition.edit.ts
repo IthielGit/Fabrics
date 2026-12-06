@@ -11,7 +11,7 @@ import {
   normalizeElevatorDimensions,
   resolveElevatorDimensions,
   resolveElevatorLevels,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import { elevatorOuterHalfExtents } from './definition.render'
 import { elevatorResizeAffordance, elevatorRotateAffordance } from './floorplan-affordances'

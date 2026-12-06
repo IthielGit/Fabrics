@@ -14,7 +14,7 @@ import {
   sceneRegistry,
   type WallEvent,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   CursorSphere,
   EDITOR_LAYER,
@@ -26,7 +26,7 @@ import {
   useInteractionScope,
   useRegistryToolContext,
   visibleScene,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { useEffect, useState } from 'react'
 import { Euler, Quaternion, Vector3 } from 'three'
 import { stopPlacementCommitPropagation } from '../shared/floor-placement'

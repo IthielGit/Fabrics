@@ -3,8 +3,8 @@ import {
   floorFootprintNaming,
   type PascalI18n,
   type SlabNode,
-} from '@pascal-app/core'
-import { displayRoomName } from '@pascal-app/viewer/ui'
+} from '@fabrics/core'
+import { displayRoomName } from '@fabrics/viewer/ui'
 
 /** `floorFootprintName` in the UI language; MCP and agents keep core's English. */
 export function localizedFloorFootprintName(

@@ -5,7 +5,7 @@ import {
   type AnyNode,
   type AnyNodeId,
   type GeometryContext,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useEffect, useMemo } from 'react'
 import type { Material, Object3D } from 'three'
 import { buildSurfaceMaterialGeometry } from './geometry'

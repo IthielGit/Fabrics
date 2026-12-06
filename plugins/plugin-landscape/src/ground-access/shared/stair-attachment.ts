@@ -1,4 +1,4 @@
-import { type AnyNode, getFloorStackedPosition, nodeRegistry, resolveFrozenFloorPlacementPatch } from '@pascal-app/core'
+import { type AnyNode, getFloorStackedPosition, nodeRegistry, resolveFrozenFloorPlacementPatch } from '@fabrics/core'
 import { surfaceOutline, type DrawnSurface } from './outline'
 
 const SURFACE_KINDS = new Set([

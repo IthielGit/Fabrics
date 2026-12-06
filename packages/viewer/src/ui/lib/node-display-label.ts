@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 
 /**
  * A node's human label, the same in the baked artifact (`extras.label`) and the

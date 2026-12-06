@@ -4,7 +4,7 @@
  * Seulement pour les toitures que `roofFromPascal` ne sait pas reprendre (plusieurs pans, pente sous
  * 1°…). Jamais enregistrées ni comptées dans les métrés.
  */
-import { getRoofSegmentDeckReach } from '@pascal-app/core'
+import { getRoofSegmentDeckReach } from '@fabrics/core'
 import type { RoofElement } from '../../../types/document'
 import { roofFromPascal } from '../migrate/roofStairNodes'
 import type { SceneNodeData } from '../sceneTypes'

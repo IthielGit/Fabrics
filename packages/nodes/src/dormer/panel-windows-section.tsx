@@ -1,8 +1,8 @@
 'use client'
 
-import type { WindowNode } from '@pascal-app/core'
-import { formatFixed, usePascalI18n } from '@pascal-app/core'
-import { ActionButton, PanelSection } from '@pascal-app/editor'
+import type { WindowNode } from '@fabrics/core'
+import { formatFixed, usePascalI18n } from '@fabrics/core'
+import { ActionButton, PanelSection } from '@fabrics/editor'
 import { Move, Pencil, Plus } from 'lucide-react'
 
 export function DormerWindowsSection({

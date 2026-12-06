@@ -4,7 +4,7 @@ import {
   resolveCeilingHeight,
   type SceneApi,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 import {
   clearStructuralElevationGuide,
@@ -14,7 +14,7 @@ import {
   PANEL_MODEL_EXTENSION,
   publishStructuralElevationGuide,
   resolveStructuralElevationSnap,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import type { NodeEditContribution } from '../definition-contributions'
 import { sameOutlineSurfaceCounterparts } from '../shared/surface-counterparts'
 import {

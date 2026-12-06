@@ -10,9 +10,9 @@ import {
   useLiveNodeOverrides,
   useLiveTransforms,
   useScene,
-} from '@pascal-app/core'
-import * as viewerExports from '@pascal-app/viewer'
-import { SCENE_LAYER, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import * as viewerExports from '@fabrics/viewer'
+import { SCENE_LAYER, useViewer } from '@fabrics/viewer'
 import {
   BackSide,
   type BatchedMesh,

@@ -17,7 +17,7 @@ import {
   spatialGridManager,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type HoverStyles,
   InteractiveSystem,
@@ -29,8 +29,8 @@ import {
   type ViewerBreadcrumbHandler,
   type ViewerImmersiveSession,
   ViewerPresentations,
-} from '@pascal-app/viewer'
-import { useViewerUiSounds } from '@pascal-app/viewer/sfx'
+} from '@fabrics/viewer'
+import { useViewerUiSounds } from '@fabrics/viewer/sfx'
 import {
   type ActionMenuPlacement,
   ParametricViewerRooms,
@@ -47,7 +47,7 @@ import {
   ViewerSelectionManager,
   ViewerStage,
   type ViewerStageMode,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import {
   type CSSProperties,
   memo,

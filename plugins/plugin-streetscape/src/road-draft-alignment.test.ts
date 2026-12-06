@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { resolveAlignment } from "@pascal-app/core";
+import { resolveAlignment } from "@fabrics/core";
 import {
 	movingRoadDraftAnchor,
 	roadEndpointAlignmentAnchors,

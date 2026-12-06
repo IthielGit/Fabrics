@@ -15,7 +15,7 @@ import {
   useScene,
   type WallNode,
   type WindowNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { formatConstructionLength } from './construction-length'
 import { resolveWallOpeningCeiling } from './wall-opening-ceiling'
 

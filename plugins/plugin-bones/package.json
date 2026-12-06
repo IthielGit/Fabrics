@@ -1,5 +1,5 @@
 {
-  "name": "@pascal-app/plugin-bones",
+  "name": "@fabrics/plugin-bones",
   "version": "0.1.0",
   "private": true,
   "description": "Bones — structural framing for Pascal. Dimensional lumber members today; full wall/floor/roof framing inference (studs, plates, headers, joists, rafters) from any Pascal house next.",

@@ -8,7 +8,7 @@ import {
   type StairNode,
   servesAsRoofLevel,
   storeyInsertIndex,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 function sortLevelsByHeight(levels: LevelNodeType[]) {
   return [...levels].sort((left, right) => left.level - right.level)

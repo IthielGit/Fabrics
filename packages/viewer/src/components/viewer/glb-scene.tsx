@@ -16,12 +16,12 @@ import {
   sceneRegistry,
   useInteractive,
   usePascalI18n,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type EvaluatedMotion,
   operableParts,
   ProceduralMotionController,
-} from '@pascal-app/core/procedural-items'
+} from '@fabrics/core/procedural-items'
 import { Html } from '@react-three/drei'
 import { type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
 import {

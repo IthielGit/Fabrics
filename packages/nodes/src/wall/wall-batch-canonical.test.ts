@@ -12,7 +12,7 @@ import {
   unregisterLibraryMaterials,
   useScene,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   getVisibleWallMaterials,
   isNodeRevealing,
@@ -22,7 +22,7 @@ import {
   WallCutout,
   WallCutoutCache,
   WallSystem,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import { createElement, Fragment } from 'react'
 import {

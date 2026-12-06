@@ -21,15 +21,15 @@ import {
   useScene,
   WallNode,
   ZoneNode,
-} from '@pascal-app/core'
-import { migrateCeilingRoomLinks, migrateRoomZones } from '@pascal-app/core/scene-migrations'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { migrateCeilingRoomLinks, migrateRoomZones } from '@fabrics/core/scene-migrations'
+import { useViewer } from '@fabrics/viewer'
 import {
   type RoomKey,
   RoomSelectionIndex,
   resolveRoomHit,
   shouldSelectRoom,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import { _roots, act } from '@react-three/fiber'
 import { createElement } from 'react'
 import { Group, type LineSegments } from 'three'

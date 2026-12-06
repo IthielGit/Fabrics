@@ -1,5 +1,5 @@
 'use client'
-import {useEditor} from '@pascal-app/editor'
+import {useEditor} from '@fabrics/editor'
 import ShowerPresetCatalog from '../shower-common/preset-catalog'
 import {TOILET_PAPER_HOLDER,holderPresets} from './schema'
 import {useHolderPlacementShape,setHolderPlacementShape} from './placement-settings'

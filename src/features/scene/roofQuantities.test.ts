@@ -2,7 +2,7 @@
  * M19 B6 — Quantités des toitures de Pascal : mêmes valeurs que Fabrics pour ses quatre formes, même
  * forme que Pascal pour toutes (hauteurs comparées point par point), calcul à la main du comble brisé.
  */
-import { getActiveRoofHeight, getRoofSegmentSurfaceY, RoofSegmentNode } from '@pascal-app/core'
+import { getActiveRoofHeight, getRoofSegmentSurfaceY, RoofSegmentNode } from '@fabrics/core'
 import { describe, expect, it } from 'vitest'
 import { computeRoof } from '../building/roof'
 import { type PascalRoofKind, type RoofSegmentSpec, roofQuantities, roofSurfaceHeight } from './roofQuantities'

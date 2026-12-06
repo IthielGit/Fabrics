@@ -9,9 +9,9 @@ import {
   type RoofSegmentNode,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
-import { ActionButton, ActionGroup, PanelSection, triggerSFX } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { ActionButton, ActionGroup, PanelSection, triggerSFX } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useShallow } from 'zustand/react/shallow'
 import { computeEaveY } from './eave-snap'
 import { resolveGutterOutletById } from './outlet-lookup'

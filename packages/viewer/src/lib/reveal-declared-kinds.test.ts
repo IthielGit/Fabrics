@@ -11,7 +11,7 @@ import {
   SlabNode,
   WallNode,
   ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Group } from 'three'
 import { commitDeleteCandidates, commitRevealCandidates } from './reveal-candidates'
 

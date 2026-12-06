@@ -1,5 +1,5 @@
 import {expect,test} from 'bun:test'
-import {WallNode} from '@pascal-app/core'
+import {WallNode} from '@fabrics/core'
 import {Box3} from 'three'
 import {ToiletPaperHolderNode,holderPresets} from './schema'
 import {buildHolderGeometry} from './geometry'

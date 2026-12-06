@@ -10,8 +10,8 @@ import {
   sceneRegistry,
   useScene,
   withSceneHistoryDraftSuspended,
-} from '@pascal-app/core'
-import { beginPerfAction, commitPerfAction, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { beginPerfAction, commitPerfAction, useViewer } from '@fabrics/viewer'
 import { useCallback, useMemo, useRef } from 'react'
 import type { Vector3 } from 'three'
 import { commitFreshPlacementSubtree } from '../../../lib/fresh-planar-placement'

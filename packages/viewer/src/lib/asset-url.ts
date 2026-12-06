@@ -1,4 +1,4 @@
-import { loadAssetUrl, resolveArtifactUrl } from '@pascal-app/core'
+import { loadAssetUrl, resolveArtifactUrl } from '@fabrics/core'
 
 import { getViewerConfig } from './viewer-config'
 

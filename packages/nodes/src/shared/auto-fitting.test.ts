@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import type { ScenePort } from '@pascal-app/editor/distribution'
+import type { ScenePort } from '@fabrics/editor/distribution'
 import { getDuctFittingPorts } from '../duct-fitting/ports'
 import { type DuctProfile, planElbowAtPort, planElbowRealign } from './auto-fitting'
 
@@ -125,8 +125,8 @@ describe('planElbowAtPort', () => {
   })
 })
 
-import { DuctFittingNode, DuctSegmentNode } from '@pascal-app/core'
-import type { RunBodyHit } from '@pascal-app/editor/distribution'
+import { DuctFittingNode, DuctSegmentNode } from '@fabrics/core'
+import type { RunBodyHit } from '@fabrics/editor/distribution'
 import { planCrossAtRunBody, planTeeAtRunBody } from './auto-fitting'
 
 function trunk(path: Point[]): DuctSegmentNode {
@@ -540,7 +540,7 @@ describe('planElbowRealign', () => {
   })
 })
 
-import { PipeFittingNode, PipeSegmentNode } from '@pascal-app/core'
+import { PipeFittingNode, PipeSegmentNode } from '@fabrics/core'
 import { getPipeFittingPorts } from '../pipe-fitting/ports'
 import { planPipeBranchTap, planPipeCrossAtRunBody } from './auto-fitting'
 

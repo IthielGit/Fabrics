@@ -1,6 +1,6 @@
-import { type MessageDescriptor, usePascalI18n } from '@pascal-app/core'
+import { type MessageDescriptor, usePascalI18n } from '@fabrics/core'
 import { Keyboard } from 'lucide-react'
-import { Button } from '@pascal-app/viewer/ui'
+import { Button } from '@fabrics/viewer/ui'
 import {
   Dialog,
   DialogContent,

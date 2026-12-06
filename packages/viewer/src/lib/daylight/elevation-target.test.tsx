@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, setSystemTime, spyOn, test } from 'bun:test'
-import { SiteNode, useInteractive, useScene } from '@pascal-app/core'
+import { SiteNode, useInteractive, useScene } from '@fabrics/core'
 import { act, create } from '@react-three/test-renderer'
 import { DaylightAtmosphere } from '../../components/viewer/daylight-atmosphere'
 import {

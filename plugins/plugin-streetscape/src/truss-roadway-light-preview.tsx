@@ -1,6 +1,6 @@
 'use client'
 
-import { EDITOR_LAYER } from '@pascal-app/editor'
+import { EDITOR_LAYER } from '@fabrics/editor'
 import { TrussRoadwayLightModel } from './truss-roadway-light-model'
 import type { TrussRoadwayLightNode } from './schema'
 

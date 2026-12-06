@@ -1,4 +1,4 @@
-import type { HandleDescriptor, NodeDefinition } from '@pascal-app/core'
+import type { HandleDescriptor, NodeDefinition } from '@fabrics/core'
 import { buildPostTopLightFloorplan } from './post-top-light-floorplan'
 import { resolvePostTopLightLayout } from './post-top-light-geometry'
 import { postTopLightParametrics } from './post-top-light-parametrics'

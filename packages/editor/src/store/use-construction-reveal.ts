@@ -1,12 +1,12 @@
 'use client'
 
-import { isNodeKindEnabled, nodeRegistry, useRegistryVersion, useScene } from '@pascal-app/core'
+import { isNodeKindEnabled, nodeRegistry, useRegistryVersion, useScene } from '@fabrics/core'
 import {
   type AnimationSpeed,
   type ConstructionRevealLevel,
   DEFAULT_ANIMATION_SPEED,
   normalizeAnimationSpeed,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 

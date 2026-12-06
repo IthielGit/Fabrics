@@ -5,7 +5,7 @@ import {
   type BakeReplaceRenderer,
   type GeometryContext,
   nodeRegistry,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { createPortal } from '@react-three/fiber'
 import { type ComponentType, Fragment, lazy, memo, type ReactNode, Suspense, useMemo } from 'react'
 import type { Object3D } from 'three'

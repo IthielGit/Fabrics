@@ -1,5 +1,5 @@
-import { type BuildingNode, useScene, usePascalI18n } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { type BuildingNode, useScene, usePascalI18n } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { Building2, Plus } from 'lucide-react'
 import { memo, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
@@ -8,7 +8,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import { focusTreeNode, TreeNode, TreeNodeWrapper } from './tree-node'
 import { TreeNodeActions } from './tree-node-actions'
 

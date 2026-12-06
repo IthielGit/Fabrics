@@ -32,7 +32,7 @@ import {
   isDevelopmentOutsideTests,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   events as createWebEvents,
   type DomEvent,

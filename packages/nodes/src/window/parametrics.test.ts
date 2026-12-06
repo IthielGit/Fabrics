@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { WindowNode } from '@pascal-app/core'
+import { WindowNode } from '@fabrics/core'
 import { windowParametrics } from './parametrics'
 
 // One side of a corner window deleted left the other naming it: no jamb at the corner, and

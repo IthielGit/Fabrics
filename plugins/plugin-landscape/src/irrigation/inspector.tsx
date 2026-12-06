@@ -1,9 +1,9 @@
 'use client'
 import { ZonePicker, zoneAssignment } from './zone-picker'
 import { SceneMetricControl, SceneToggleControl } from '../editor/scene-property-controls'
-import { type AnyNode, type AnyNodeId, useScene } from '@pascal-app/core'
-import { ActionButton, PanelSection } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { type AnyNode, type AnyNodeId, useScene } from '@fabrics/core'
+import { ActionButton, PanelSection } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { IrrigationHeadNode } from './schema'
 
 export default function IrrigationInspector({ node: raw }: { node?: AnyNode } = {}) {

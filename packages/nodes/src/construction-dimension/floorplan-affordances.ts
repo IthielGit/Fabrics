@@ -8,13 +8,13 @@ import {
   resolveLevelId,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   isGridSnapActive,
   isMagneticSnapActive,
   resolveSurfacePlanPointSnap,
   useEditor,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { matchMeasurementFeatureForNode, resolveMeasurementAnchor } from '../measurement/resolve'
 
 const SEMANTIC_FEATURE_SNAP_DISTANCE = 0.2

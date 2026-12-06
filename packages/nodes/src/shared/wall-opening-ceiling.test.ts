@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { type AnyNodeId, getWallCurveLength, WallNode } from '@pascal-app/core'
+import { type AnyNodeId, getWallCurveLength, WallNode } from '@fabrics/core'
 import { readHostWallCeiling, readHostWallCeilingMaxWidth } from './wall-opening-ceiling'
 
 describe('readHostWallCeiling', () => {

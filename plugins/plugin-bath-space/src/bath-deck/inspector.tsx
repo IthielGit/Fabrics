@@ -2,9 +2,9 @@
 import { ShowerSectionAccordion } from '../section/shower-section-card'
 import { bathDeckSection } from './section'
 import { PanelSection, PanelWrapper, SliderControl, ToggleControl } from '../inspector-controls'
-import { useScene, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { useScene, type AnyNode, type AnyNodeId } from '@fabrics/core'
 
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { deckMinimumDimensions, deckMaximumThickness } from './fit'
 import { BathDeckNode } from './schema'
 export default function BathDeckInspector({ node }: { node: BathDeckNode }) {

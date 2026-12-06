@@ -1,4 +1,4 @@
-import type { ParametricDescriptor } from '@pascal-app/core'
+import type { ParametricDescriptor } from '@fabrics/core'
 import { WATER_PRESETS, getWaterPresetSettings } from '../../../shader/water-presets'
 import type { PoolWaterfallNode } from '../core/schema'
 

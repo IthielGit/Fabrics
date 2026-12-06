@@ -1,4 +1,4 @@
-import { BaseNode, MaterialSchema, nodeType, objectId } from '@pascal-app/core'
+import { BaseNode, MaterialSchema, nodeType, objectId } from '@fabrics/core'
 import { z } from 'zod'
 
 export const PERGOLA_KIND = 'landscape:pergola'

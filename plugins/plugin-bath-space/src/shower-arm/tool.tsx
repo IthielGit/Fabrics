@@ -1,6 +1,6 @@
 'use client'
 import { useMemo } from 'react'
-import { useScene } from '@pascal-app/core'
+import { useScene } from '@fabrics/core'
 import WallFixtureTool from '../shower-common/wall-tool'
 import { ShowerArmNode, showerArmPresets } from './schema'
 import { buildShowerArmGeometry } from './geometry'

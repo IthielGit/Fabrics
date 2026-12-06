@@ -1,5 +1,5 @@
-import { type GeometryContext, type AnyNodeId } from '@pascal-app/core'
-import { createDefaultMaterial, resolveMaterialRef } from '@pascal-app/viewer'
+import { type GeometryContext, type AnyNodeId } from '@fabrics/core'
+import { createDefaultMaterial, resolveMaterialRef } from '@fabrics/viewer'
 import {
   Group,
   Mesh,

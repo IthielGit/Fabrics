@@ -1,5 +1,5 @@
 import { test, expect } from 'bun:test'
-import { type AnyNode } from '@pascal-app/core'
+import { type AnyNode } from '@fabrics/core'
 import { Group, Mesh, Vector3 } from 'three'
 import { ShowerHeadNode, showerHeadPresets } from './schema'
 import { buildShowerHeadGeometry, nozzlePositions } from './geometry'

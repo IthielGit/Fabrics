@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { createTerrainField } from '@pascal-app/core'
+import { createTerrainField } from '@fabrics/core'
 import { Group, MeshBasicMaterial, OrthographicCamera, PerspectiveCamera } from 'three'
 import { GrassFieldNode } from '../schema'
 import { createGrassTiles, getGrassTilesRuntime, updateGrassTileLod, updateGrassTileTerrain, type GrassTilesRuntime } from './grass-tiles'

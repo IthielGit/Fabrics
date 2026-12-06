@@ -10,14 +10,14 @@ import {
   PipeSegmentNode,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   cancelActiveTool,
   getActiveSnapContext,
   useEditor,
   useInteractionScope,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useThree } from '@react-three/fiber'
 import { act } from '@react-three/test-renderer'
 import { type ComponentType, useMemo } from 'react'

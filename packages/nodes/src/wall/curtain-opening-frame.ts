@@ -7,8 +7,8 @@ import {
   openingHostFacing,
   type WallNode,
   type WindowNode,
-} from '@pascal-app/core'
-import { buildOpeningCutoutShape, ensureRenderableGeometryAttributes } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { buildOpeningCutoutShape, ensureRenderableGeometryAttributes } from '@fabrics/viewer'
 import { type BufferGeometry, ExtrudeGeometry, Path, Shape, Vector2 } from 'three'
 
 export function mapCurtainOpeningGeometryToWall(geometry: BufferGeometry, wall: WallNode) {

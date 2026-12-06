@@ -1,6 +1,6 @@
 'use client'
 
-import { getMaterialSwatch, type MaterialTarget, toLibraryMaterialRef, usePascalI18n } from '@pascal-app/core'
+import { getMaterialSwatch, type MaterialTarget, toLibraryMaterialRef, usePascalI18n } from '@fabrics/core'
 import { Plus } from 'lucide-react'
 import { useMaterialCatalogModel } from '../../../lib/material-catalog-model'
 import { materialSwatchStyle } from '../../../lib/material-swatch-style'

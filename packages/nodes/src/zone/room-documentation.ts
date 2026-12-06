@@ -3,7 +3,7 @@ import {
   deriveZoneQuantityReport,
   type FloorplanSchedule,
   type ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type ConstructionLengthProfile,
   type ConstructionLinearUnit,

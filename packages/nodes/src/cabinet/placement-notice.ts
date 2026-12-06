@@ -5,8 +5,8 @@ import {
   type LiveTransformLike,
   type PlacementNotice,
   resolveLevelId,
-} from '@pascal-app/core'
-import { type Frame, nodeLevelFrame } from '@pascal-app/core/procedural-items'
+} from '@fabrics/core'
+import { type Frame, nodeLevelFrame } from '@fabrics/core/procedural-items'
 import {
   type ClearanceObstacle,
   cabinetOpeningConflicts,

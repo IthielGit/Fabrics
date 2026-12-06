@@ -1,4 +1,4 @@
-import {nodeType,objectId} from '@pascal-app/core'
+import {nodeType,objectId} from '@fabrics/core'
 import {z} from 'zod'
 import {ShowerAssemblyNode} from '../shower-assembly/schema'
 export const BATH_SHOWER='bath-space:bath-shower'

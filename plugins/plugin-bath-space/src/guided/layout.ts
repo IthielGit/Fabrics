@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { isBasinKind } from '../countertop-basin/schema'
 import { includedBathroomAreas } from './setup'
 import { levelFixtures } from './bathroom-review'

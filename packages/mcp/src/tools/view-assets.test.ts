@@ -7,9 +7,9 @@ import {
   assetCatalogSource,
   createAssetViewLoader,
   createFetchAssetViewIO,
-} from '@pascal-app/core/agent-operations'
-import { viewAssetsTool } from '@pascal-app/core/agent-tools'
-import { type AssetInput, ItemNode } from '@pascal-app/core/schema'
+} from '@fabrics/core/agent-operations'
+import { viewAssetsTool } from '@fabrics/core/agent-tools'
+import { type AssetInput, ItemNode } from '@fabrics/core/schema'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { createSceneOperations } from '../operations'
 import { type PlanReadingHosts, registerSharedTools } from './shared-tools'

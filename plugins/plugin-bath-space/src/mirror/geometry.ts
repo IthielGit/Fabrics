@@ -1,5 +1,5 @@
-import type { GeometryContext } from "@pascal-app/core";
-import { createDefaultMaterial, resolveMaterialRef } from "@pascal-app/viewer";
+import type { GeometryContext } from "@fabrics/core";
+import { createDefaultMaterial, resolveMaterialRef } from "@fabrics/viewer";
 import {
 	ExtrudeGeometry,
 	ShapeGeometry,

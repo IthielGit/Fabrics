@@ -20,7 +20,7 @@ import {
   WallNode,
   WindowNode,
   wallSupportForNodes,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import * as THREE from 'three'
 import structure from '../../../../core/src/utils/__fixtures__/project_hrY3qVVq16yo5Out.json'
 import { startConstructionReveal } from '../construction-reveal/construction-reveal'

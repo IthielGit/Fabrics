@@ -21,7 +21,7 @@ is a tiny self-contained cube with a `slot_body` material. There is no baked sce
 
 The readiness probe requires the viewer's scene-ready callback, no pending build work, real node
 geometry and actual draw calls. It also rejects model failures, browser errors and a process
-polyfill. The page styles `@pascal-app/viewer/ui` with Tailwind and the shipped `theme.css`, as
+polyfill. The page styles `@fabrics/viewer/ui` with Tailwind and the shipped `theme.css`, as
 that entry's README describes, and mounts the viewer inside `ViewerStage` with the controls bar and
 loader; the check requires their icons to load from `iconsBaseUrl` and a sound from `sfxBaseUrl`.
 It then mounts `ParametricViewerRooms` with only the level selected, requires the zone's room pill,

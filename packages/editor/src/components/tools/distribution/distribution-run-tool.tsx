@@ -8,7 +8,7 @@ import {
   sceneRegistry,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   CursorSphere,
   clearPlacementSurface,
@@ -25,8 +25,8 @@ import {
   triggerSFX,
   useEditor,
   useInteractionScope,
-} from '@pascal-app/editor'
-import { LocalizedHtml as Html } from '@pascal-app/viewer/ui'
+} from '@fabrics/editor'
+import { LocalizedHtml as Html } from '@fabrics/viewer/ui'
 import { useThree } from '@react-three/fiber'
 import { type RefObject, useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'

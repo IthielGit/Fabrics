@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
-import { DESIGN_EXAMPLE, validateDesign } from '@pascal-app/core/procedural-items'
+import { DESIGN_EXAMPLE, validateDesign } from '@fabrics/core/procedural-items'
 import jointCabinetJson from '../../../core/src/procedural-items/__fixtures__/joint_cabinet.json'
 import airHandlerJson from '../../../core/src/procedural-items/__fixtures__/trial-e2-air-handler.json'
 import louverJson from '../../../core/src/procedural-items/__fixtures__/trial-e5-louver.json'

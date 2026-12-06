@@ -7,7 +7,7 @@ import {
   type AnyNode,
   type AnyNodeId,
   type SceneApi,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useEffect } from 'react'
 import { RIVER_KIND, RiverNode } from './schema'
 import { rebuildRiverTerrain } from './terrain'

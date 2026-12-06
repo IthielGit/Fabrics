@@ -11,13 +11,13 @@ import {
   type StairSurfaceSnap,
   snapScalar,
   useLiveNodeOverrides,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   applyFloorplanAlignment,
   getSegmentGridStep,
   isGridSnapActive,
   isMagneticSnapActive,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { createFloorplanCursorResolver } from '../shared/floorplan-cursor'
 
 /**

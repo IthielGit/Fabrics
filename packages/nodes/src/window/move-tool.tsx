@@ -28,7 +28,7 @@ import {
   type WallEvent,
   type WindowEvent,
   WindowNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   calculateItemRotation,
   clearPlacementSurface,
@@ -47,7 +47,7 @@ import {
   useEditor,
   useFacingPose,
   useRegistryToolContext,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BoxGeometry, EdgesGeometry, type Group, Vector3 } from 'three'
 import { LineBasicNodeMaterial } from 'three/webgpu'

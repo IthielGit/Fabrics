@@ -5,7 +5,7 @@ import {
   type GeometryContext,
   type SiteNode,
   type TerrainField,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { DoubleSide, Group, Mesh, type Object3D } from 'three'
 import { positionGeometry } from 'three/tsl'
 import { MeshStandardNodeMaterial } from 'three/webgpu'

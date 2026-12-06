@@ -1,5 +1,5 @@
 import { landscapeToolColors } from '../../shared/tool-colors'
-import type { FloorplanGeometry, GeometryContext } from '@pascal-app/core'
+import type { FloorplanGeometry, GeometryContext } from '@fabrics/core'
 import {
   pergolaDimensions,
   pergolaLayout,

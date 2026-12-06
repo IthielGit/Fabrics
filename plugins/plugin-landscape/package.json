@@ -1,5 +1,5 @@
 {
-  "name": "@pascal-app/plugin-landscape",
+  "name": "@fabrics/plugin-landscape",
   "version": "0.1.0",
   "private": true,
   "description": "Landscape design plugin for the Pascal editor.",

@@ -1,5 +1,5 @@
 'use client'
-import { ActionButton } from '@pascal-app/editor'
+import { ActionButton } from '@fabrics/editor'
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 
 export function ReviewDialog({ children, onClose }: { children: ReactNode; onClose: () => void }) {

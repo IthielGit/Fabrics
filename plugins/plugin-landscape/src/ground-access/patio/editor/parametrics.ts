@@ -1,4 +1,4 @@
-import type { ParametricDescriptor } from '@pascal-app/core'
+import type { ParametricDescriptor } from '@fabrics/core'
 import type { PatioNode } from '../domain/schema'
 import { finishColor } from '../rendering/geometry'
 import { circleDerivedSize } from '../../shared/outline'

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test'
-import { type AnyNode, type AnyNodeId, nodeRegistry, type SceneGraph } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, nodeRegistry, type SceneGraph } from '@fabrics/core'
 import { familyForNode, sceneFamilies } from '../index'
 import { resolveFamilyVisibility } from './scene-families'
 

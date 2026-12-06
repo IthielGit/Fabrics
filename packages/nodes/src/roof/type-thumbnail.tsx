@@ -1,4 +1,4 @@
-import type { RoofType } from '@pascal-app/core'
+import type { RoofType } from '@fabrics/core'
 import { roofTypeThumbnails } from './type-thumbnail-assets'
 
 export function RoofTypeThumbnail({ type }: { type: RoofType }) {

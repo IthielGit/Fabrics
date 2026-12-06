@@ -1,6 +1,6 @@
 'use client'
 
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { memo } from 'react'
 import useAlignmentGuides, { type DraftGuideLine } from '../../store/use-alignment-guides'
 import { formatMeasurement } from '../editor/measurement-pill'

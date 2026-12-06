@@ -1,4 +1,4 @@
-import { type AnyNode, getScaledDimensions, type ItemNode as ItemNodeType } from '@pascal-app/core'
+import { type AnyNode, getScaledDimensions, type ItemNode as ItemNodeType } from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { itemMechanism } from '../shared/item-interactions'
 import { itemBatchable } from '../shared/node-batch/batchable'

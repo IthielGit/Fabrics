@@ -1,4 +1,4 @@
-import type { AnyNode, WallNode } from '@pascal-app/core'
+import type { AnyNode, WallNode } from '@fabrics/core'
 import { BufferGeometry, Float32BufferAttribute } from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { guardBoxGeometry } from '../stair/baluster-geometry'

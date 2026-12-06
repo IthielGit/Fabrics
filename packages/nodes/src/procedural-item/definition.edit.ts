@@ -1,4 +1,4 @@
-import type { HandleDescriptor } from '@pascal-app/core'
+import type { HandleDescriptor } from '@fabrics/core'
 
 import {
   type AnyNodeId,
@@ -6,7 +6,7 @@ import {
   toggleMechanism,
   useInteractive,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 import {
   boundsOf,
@@ -22,11 +22,11 @@ import {
   snapParameters,
   transformPoint,
   validateProceduralRelations,
-} from '@pascal-app/core/procedural-items'
+} from '@fabrics/core/procedural-items'
 
-import { usePlacementPreview } from '@pascal-app/editor'
+import { usePlacementPreview } from '@fabrics/editor'
 
-import { decorateProceduralEmission } from '@pascal-app/viewer'
+import { decorateProceduralEmission } from '@fabrics/viewer'
 import type { NodeEditContribution } from '../definition-contributions'
 import { itemPaint } from '../item/paint'
 import { proceduralMechanism, toggleItemLights } from '../shared/item-interactions'
@@ -156,7 +156,7 @@ export const proceduralItemEditContribution: NodeEditContribution<typeof Procedu
       },
     },
   },
-  parametrics: { groups: [], customPanel: () => import('@pascal-app/editor/procedural-items') },
+  parametrics: { groups: [], customPanel: () => import('@fabrics/editor/procedural-items') },
   affordanceTools: { move: () => import('./move-tool') },
   floorplanMoveTarget: proceduralFloorplanMoveTarget,
   floorplanAffectedIds: restingFloorplanAffectedIds,

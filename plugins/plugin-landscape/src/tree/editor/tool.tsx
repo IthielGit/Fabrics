@@ -1,5 +1,5 @@
 'use client'
-import { type FloorplanToolContext, useEditor, useRegistryToolContext } from '@pascal-app/editor'
+import { type FloorplanToolContext, useEditor, useRegistryToolContext } from '@fabrics/editor'
 import { PlantPlacement } from '../../plant/editor/tool'
 
 export default function TreeTool() {

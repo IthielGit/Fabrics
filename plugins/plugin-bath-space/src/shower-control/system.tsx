@@ -1,5 +1,5 @@
 'use client'
-import { getEffectiveNode, sceneRegistry, type AnyNodeId, type SceneApi } from '@pascal-app/core'
+import { getEffectiveNode, sceneRegistry, type AnyNodeId, type SceneApi } from '@fabrics/core'
 import { useFrame } from '@react-three/fiber'
 import { SHOWER_CONTROL, ShowerControlNode } from './schema'
 import { showerControlSockets } from './targets'

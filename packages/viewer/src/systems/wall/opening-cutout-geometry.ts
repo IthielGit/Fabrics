@@ -1,5 +1,5 @@
-import type { DoorNode, WindowNode } from '@pascal-app/core'
-import { getDoorOpeningSize } from '@pascal-app/core'
+import type { DoorNode, WindowNode } from '@fabrics/core'
+import { getDoorOpeningSize } from '@fabrics/core'
 import * as THREE from 'three'
 
 export type OpeningCutoutNode = DoorNode | WindowNode

@@ -8,9 +8,9 @@ import {
   type GeometryContext,
   nodeRegistry,
   useScene,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
-import { FloorplanDimensionRenderer, FloorplanGeometryRenderer } from '@pascal-app/viewer/ui'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
+import { FloorplanDimensionRenderer, FloorplanGeometryRenderer } from '@fabrics/viewer/ui'
 import { memo, useMemo } from 'react'
 import usePlacementPreview from '../../../store/use-placement-preview'
 import { usePlacementTyping } from '../../../store/use-placement-typing'

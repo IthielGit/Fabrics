@@ -1,4 +1,4 @@
-import { getProjectFileSink, type ProjectFileSink } from '@pascal-app/core'
+import { getProjectFileSink, type ProjectFileSink } from '@fabrics/core'
 
 /** Persist before reporting a successful download; a failed save is shown by the export UI. */
 export async function downloadProjectFile(

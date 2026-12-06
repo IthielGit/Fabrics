@@ -1,5 +1,5 @@
 import { test, expect } from 'bun:test'
-import { LevelNode, WallNode, type AnyNode } from '@pascal-app/core'
+import { LevelNode, WallNode, type AnyNode } from '@fabrics/core'
 import { Vector3, Mesh } from 'three'
 import { ShowerHoseNode } from './schema'
 import { hoseCurve, buildHoseAt } from './geometry'

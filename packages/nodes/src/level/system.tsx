@@ -1,5 +1,5 @@
 'use client'
 
-import { LevelSystem } from '@pascal-app/viewer'
+import { LevelSystem } from '@fabrics/viewer'
 
 export default LevelSystem

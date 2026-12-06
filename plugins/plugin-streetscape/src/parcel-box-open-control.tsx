@@ -1,7 +1,7 @@
 'use client'
 
-import { type AnyNodeId, useLiveNodeOverrides } from '@pascal-app/core'
-import { SliderControl } from '@pascal-app/editor'
+import { type AnyNodeId, useLiveNodeOverrides } from '@fabrics/core'
+import { SliderControl } from '@fabrics/editor'
 import type { ParcelBoxNode } from './schema'
 import { stopParcelBoxAnimation } from './parcel-box-interaction'
 

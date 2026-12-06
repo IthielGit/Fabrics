@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Client } from '@modelcontextprotocol/client'
 import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server'
-import { type SceneCommit, subscribeSceneCommits } from '@pascal-app/core'
+import { type SceneCommit, subscribeSceneCommits } from '@fabrics/core'
 import {
   applyPatchWithDependencies,
   captureRegistryVersions,
@@ -12,7 +12,7 @@ import {
   openDetachedScene,
   SceneEnvironmentDisposedError,
   type SceneSnapshot,
-} from '@pascal-app/core/runtime'
+} from '@fabrics/core/runtime'
 import {
   type AnyNode,
   type AnyNodeId,
@@ -22,7 +22,7 @@ import {
   LevelNode,
   RoofNode,
   WallNode,
-} from '@pascal-app/core/schema'
+} from '@fabrics/core/schema'
 import { createSceneOperations, type SceneOperations } from '../operations'
 import { createPascalMcpServer } from '../server'
 import { SqliteSceneStore } from '../storage/sqlite-scene-store'

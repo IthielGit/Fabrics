@@ -4,7 +4,7 @@ import {
   resolveTerrainWallConstructionOptions,
   useScene,
   type WallPlanPoint,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type FloorplanToolContext,
   markToolCancelConsumed,
@@ -14,7 +14,7 @@ import {
   useFloorplanRender,
   useInteractionScope,
   useWallDrawVariant,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { useEffect, useRef, useState } from 'react'
 import { createWallRectangle } from './rectangle-command'
 

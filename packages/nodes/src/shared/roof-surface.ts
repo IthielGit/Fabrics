@@ -12,7 +12,7 @@ import {
   isGlazedRoofSegment,
   ROOF_SHAPE_DEFAULTS,
   type RoofSegmentNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import * as THREE from 'three'
 
 // ─── Roof-surface helpers ────────────────────────────────────────────

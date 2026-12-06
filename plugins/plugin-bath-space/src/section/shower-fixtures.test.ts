@@ -30,7 +30,7 @@ import {
   type AnyNode,
   type AnyNodeId,
   type GeometryContext,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { HandShowerNode } from '../hand-shower/schema'
 import { ShowerHeadNode } from '../shower-head/schema'
 import { showerHeadSection } from './shower-head-section'

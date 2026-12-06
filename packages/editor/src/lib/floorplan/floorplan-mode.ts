@@ -1,4 +1,4 @@
-import type { FloorplanAnnotationRole } from '@pascal-app/core'
+import type { FloorplanAnnotationRole } from '@fabrics/core'
 import {
   type FloorplanAnnotationVisibility,
   revealFloorplanAnnotationRole,

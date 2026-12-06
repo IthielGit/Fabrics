@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { ShapeUtils, Vector2 } from 'three'
 import { PoolNode, type PoolPoint, resolvePoolPolygon } from '../core/schema'
 import { PoolSharedJointNode } from '../shared-joint/core/schema'

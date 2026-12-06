@@ -5,7 +5,7 @@ import {
   WallFaceScript,
   type WallNode,
   type WallTrimConfig,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   buildWallTreatmentLevelData,
   createWallTreatmentSelector,

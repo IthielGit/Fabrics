@@ -20,9 +20,9 @@ import {
   seatRoofs,
   storeyOf,
   useScene,
-} from '@pascal-app/core'
-import { clampDoorToWall, clampWindowToWall } from '@pascal-app/core/building'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { clampDoorToWall, clampWindowToWall } from '@fabrics/core/building'
+import { useViewer } from '@fabrics/viewer'
 import { referencedSceneMaterialIds, remapSceneMaterialRefs } from './scene-material-refs'
 
 type ClipboardPayload = {

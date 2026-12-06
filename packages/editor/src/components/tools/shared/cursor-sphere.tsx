@@ -1,5 +1,5 @@
-import { type MessageDescriptor, usePascalI18n } from '@pascal-app/core'
-import { LocalizedHtml as Html } from '@pascal-app/viewer/ui'
+import { type MessageDescriptor, usePascalI18n } from '@fabrics/core'
+import { LocalizedHtml as Html } from '@fabrics/viewer/ui'
 import type { ThreeElements } from '@react-three/fiber'
 import { forwardRef } from 'react'
 import { CircleGeometry, CylinderGeometry, type Group, SphereGeometry } from 'three'

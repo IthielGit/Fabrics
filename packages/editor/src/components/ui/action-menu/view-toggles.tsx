@@ -10,8 +10,8 @@ import {
   type MessageDescriptor,
   useScene,
   usePascalI18n,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import {
   Check,
   ChevronDown,
@@ -35,11 +35,11 @@ import {
   useWallsBelowSetting,
 } from '../../editor-2d/floorplan-adjacent-walls-layer'
 import { SliderControl } from '../controls/slider-control'
-import { Popover, PopoverContent, PopoverTrigger } from '@pascal-app/viewer/ui'
-import { Switch } from '@pascal-app/viewer/ui'
-import { ActionButton } from '@pascal-app/viewer/ui'
-import { useActionMenuPopupSide } from '@pascal-app/viewer/ui'
-import { localizedLevelName } from '@pascal-app/viewer/ui'
+import { Popover, PopoverContent, PopoverTrigger } from '@fabrics/viewer/ui'
+import { Switch } from '@fabrics/viewer/ui'
+import { ActionButton } from '@fabrics/viewer/ui'
+import { useActionMenuPopupSide } from '@fabrics/viewer/ui'
+import { localizedLevelName } from '@fabrics/viewer/ui'
 
 const MAX_FILE_SIZE = 200 * 1024 * 1024 // 200MB
 const ACCEPTED_FILE_TYPES = '.glb,.gltf,image/jpeg,image/png,image/webp,image/gif'

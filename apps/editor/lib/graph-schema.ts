@@ -1,5 +1,5 @@
-import { migrateLegacyWallAssemblies } from '@pascal-app/core/scene-migrations'
-import { AnyNode, AssetUrl, BaseNode, nodeKindOf, SceneMaterial } from '@pascal-app/core/schema'
+import { migrateLegacyWallAssemblies } from '@fabrics/core/scene-migrations'
+import { AnyNode, AssetUrl, BaseNode, nodeKindOf, SceneMaterial } from '@fabrics/core/schema'
 import { z } from 'zod'
 
 /**

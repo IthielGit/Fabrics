@@ -1,7 +1,7 @@
 'use client'
 
-import { area, useScene, usePascalI18n } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { area, useScene, usePascalI18n } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { useMemo } from 'react'
 import {
   endFloorEdit,
@@ -11,7 +11,7 @@ import {
   useFloorEditSession,
 } from '../../../lib/floor-edit-session'
 import { type OpeningSurface, startOpeningDraft } from '../../../lib/floor-opening-draft'
-import { formatAreaLabel } from '@pascal-app/core'
+import { formatAreaLabel } from '@fabrics/core'
 import { pill } from './room-construction-rows'
 import { ShapeChoice } from './shape-choice'
 

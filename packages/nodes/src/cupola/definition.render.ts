@@ -2,7 +2,7 @@ import {
   CUPOLA_LOUVERS_DEFAULT,
   CupolaNode as CupolaNodeSchema,
   cupolaSlots,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { buildCupolaFloorplan } from './floorplan'
 import { CupolaNode } from './schema'

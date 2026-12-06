@@ -7,7 +7,7 @@ import {
   onRegistryChange,
   type RendererSource,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { type ComponentType, lazy, Suspense, useCallback, useSyncExternalStore } from 'react'
 import { useRevealPending } from '../../systems/construction-reveal/construction-reveal'
 import { ParametricNodeRenderer } from './parametric-node-renderer'

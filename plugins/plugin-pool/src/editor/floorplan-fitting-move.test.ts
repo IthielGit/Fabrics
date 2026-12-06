@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { createSceneApi, type AnyNode, type AnyNodeId, useLiveNodeOverrides } from '@pascal-app/core'
+import { createSceneApi, type AnyNode, type AnyNodeId, useLiveNodeOverrides } from '@fabrics/core'
 import { PoolNode } from '../core/schema'
 import { PoolDrainNode } from '../drain/core/schema'
 import { PoolInletNode } from '../inlet/core/schema'

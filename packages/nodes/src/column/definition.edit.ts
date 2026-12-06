@@ -1,4 +1,4 @@
-import type { ColumnNode as ColumnNodeType, HandleDescriptor } from '@pascal-app/core'
+import type { ColumnNode as ColumnNodeType, HandleDescriptor } from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import { withHostedChildren } from '../shared/hosted-resize'
 import { rebuildScriptedSize } from '../shared/scripted-opening-handles'

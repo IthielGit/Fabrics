@@ -3,7 +3,7 @@ import {
   formatLinearMeasurement,
   useFloorplanRender,
   type FloorplanToolContext,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { useDividerDraft } from './session'
 
 export default function DividerFloorplanTool({

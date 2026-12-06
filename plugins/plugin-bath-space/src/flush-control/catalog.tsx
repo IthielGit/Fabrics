@@ -5,7 +5,7 @@ import {
 	CatalogSection,
 	CatalogItemCard,
 } from "../catalog-ui";
-import { useEditor } from "@pascal-app/editor";
+import { useEditor } from "@fabrics/editor";
 import { flushPlatePresets, WALL_FLUSH_PLATE } from "./schema";
 import {
 	setFlushPlatePlacementShape,

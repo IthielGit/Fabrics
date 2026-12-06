@@ -1,5 +1,5 @@
-import { type GroupMoveSnapResult } from '@pascal-app/core'
-import { setSurfaceRaycastLayers } from '@pascal-app/viewer'
+import { type GroupMoveSnapResult } from '@fabrics/core'
+import { setSurfaceRaycastLayers } from '@fabrics/viewer'
 import { Matrix4, Mesh, Object3D, Plane, Ray, Raycaster, Vector3 } from 'three'
 
 export type BasinSurfacePlacement = GroupMoveSnapResult & { surface?: Object3D }

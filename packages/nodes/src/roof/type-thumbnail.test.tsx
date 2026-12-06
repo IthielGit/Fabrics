@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
-import type { RoofType } from '@pascal-app/core'
-import { RoofTypeThumbnail } from '@pascal-app/nodes'
+import type { RoofType } from '@fabrics/core'
+import { RoofTypeThumbnail } from '@fabrics/nodes'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 

@@ -3,12 +3,12 @@
 Run the open-source [Pascal 3D building editor](https://editor.pascal.app) locally
 from your terminal—without cloning or building the Pascal repository.
 
-[![npm version](https://img.shields.io/npm/v/@pascal-app/cli?label=npm)](https://www.npmjs.com/package/@pascal-app/cli)
+[![npm version](https://img.shields.io/npm/v/@fabrics/cli?label=npm)](https://www.npmjs.com/package/@fabrics/cli)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](../../LICENSE)
 [![Pascal documentation](https://img.shields.io/badge/docs-editor.pascal.app-111111)](https://editor.pascal.app/docs/developers/local-editor)
 
 ```bash
-npx @pascal-app/cli editor
+npx @fabrics/cli editor
 ```
 
 On an interactive first run through `npx`, Pascal installs the same CLI version globally
@@ -51,19 +51,19 @@ Use your preferred package runner:
 
 ```bash
 # npm
-npx @pascal-app/cli editor
+npx @fabrics/cli editor
 
 # pnpm
-pnpm dlx @pascal-app/cli editor
+pnpm dlx @fabrics/cli editor
 
 # Bun
-bunx @pascal-app/cli editor
+bunx @fabrics/cli editor
 ```
 
 To install the `pascal` command before starting the editor:
 
 ```bash
-npm install --global @pascal-app/cli
+npm install --global @fabrics/cli
 pascal editor
 ```
 
@@ -78,8 +78,8 @@ not compete with other local development servers. Pass `--port <n>` to request a
 specific port; if it is occupied, Pascal reports that and safely selects another one.
 
 ```bash
-npx @pascal-app/cli editor --no-open
-npx @pascal-app/cli editor --foreground --no-open
+npx @fabrics/cli editor --no-open
+npx @fabrics/cli editor --foreground --no-open
 ```
 
 ## The web editor runtime
@@ -121,7 +121,7 @@ An offline or air-gapped machine can take the archive from the release page:
 ```bash
 # On a connected machine
 curl --fail --location --remote-name \
-  "https://github.com/pascalorg/editor/releases/download/@pascal-app/cli@<version>/pascal-web-runtime-<version>.tar.gz"
+  "https://github.com/pascalorg/editor/releases/download/@fabrics/cli@<version>/pascal-web-runtime-<version>.tar.gz"
 
 # On the target machine
 pascal editor --runtime ./pascal-web-runtime-<version>.tar.gz
@@ -171,7 +171,7 @@ downloaded the web runtime.
 | `pascal plugin list [--json]`                                   | Inspect the reserved managed-plugin lock.                                                       |
 
 When you do not install globally, prefix commands with a runner—for example,
-`npx @pascal-app/cli doctor`.
+`npx @fabrics/cli doctor`.
 
 ## Local data and security
 
@@ -240,7 +240,7 @@ separate hosted project action explicitly moves data.
 
 ## Deploy a hosted viewer
 
-The `pascal viewer deploy` command ships in the next `@pascal-app/cli` release after 1.1.1;
+The `pascal viewer deploy` command ships in the next `@fabrics/cli` release after 1.1.1;
 1.1.1 and earlier do not include it.
 
 Register your viewer under Settings → Viewers → **Host on Pascal** first, then deploy the
@@ -262,7 +262,7 @@ Exit code 2 means invalid usage; 75 means a temporary failure worth retrying.
 
 ## Hosted architect runs
 
-The `pascal architect` commands ship in the next `@pascal-app/cli` release after 1.0.5;
+The `pascal architect` commands ship in the next `@fabrics/cli` release after 1.0.5;
 1.0.5 and earlier do not include them.
 
 You hand Pascal's hosted architect a brief, and it designs the building on Pascal while you
@@ -324,7 +324,7 @@ building an extension today.
 
 Pascal also exposes a hosted Model Context Protocol endpoint for projects in a Pascal
 account. See [Connect an AI agent](https://editor.pascal.app/docs/developers/mcp) for
-the local and hosted workflows and the standalone `@pascal-app/mcp` package.
+the local and hosted workflows and the standalone `@fabrics/mcp` package.
 
 ## Documentation and support
 

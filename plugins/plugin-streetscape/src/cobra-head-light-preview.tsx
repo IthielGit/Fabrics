@@ -1,6 +1,6 @@
 'use client'
 
-import { EDITOR_LAYER } from '@pascal-app/editor'
+import { EDITOR_LAYER } from '@fabrics/editor'
 import { CobraHeadLightModel } from './cobra-head-light-model'
 import type { CobraHeadLightNode } from './schema'
 

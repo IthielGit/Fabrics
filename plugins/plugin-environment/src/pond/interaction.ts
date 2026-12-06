@@ -1,4 +1,4 @@
-import { useInteractionScope } from '@pascal-app/editor'
+import { useInteractionScope } from '@fabrics/editor'
 
 let mountedToolBodies = 0
 let ownedPaintingScope: { readonly kind: 'painting' } | null = null

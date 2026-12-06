@@ -1,7 +1,7 @@
 "use client";
 
-import { type AnyNode, useScene } from "@pascal-app/core";
-import { ActionButton, ActionGroup } from "@pascal-app/editor";
+import { type AnyNode, useScene } from "@fabrics/core";
+import { ActionButton, ActionGroup } from "@fabrics/editor";
 import { useState } from "react";
 import { RoadPanelStatus } from "./road-panel-controls";
 import {

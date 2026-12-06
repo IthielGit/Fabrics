@@ -1,6 +1,6 @@
 "use client";
 import { useCatalogPreferences } from "../shower-common/catalog-preferences";
-import { useEditor } from "@pascal-app/editor";
+import { useEditor } from "@fabrics/editor";
 import {
 	CatalogEmptyState,
 	CatalogGrid,

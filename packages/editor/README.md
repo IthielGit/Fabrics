@@ -1,11 +1,11 @@
-# @pascal-app/editor
+# @fabrics/editor
 
-The Pascal building editor as a React component: tools, panels, the floor plan, views and the agent chat surfaces, composed over `@pascal-app/viewer`.
+The Pascal building editor as a React component: tools, panels, the floor plan, views and the agent chat surfaces, composed over `@fabrics/viewer`.
 
 ## Installation
 
 ```bash
-npm install @pascal-app/core @pascal-app/viewer @pascal-app/editor @pascal-app/nodes
+npm install @fabrics/core @fabrics/viewer @fabrics/editor @fabrics/nodes
 ```
 
 Load the built-in plugin once before mounting, as for the viewer (see the [viewer quick start](../viewer/README.md#usage)).
@@ -13,7 +13,7 @@ Load the built-in plugin once before mounting, as for the viewer (see the [viewe
 ## Usage
 
 ```tsx
-import { Editor } from '@pascal-app/editor'
+import { Editor } from '@fabrics/editor'
 
 export function ProjectPage({ projectId }: { projectId: string }) {
   return (
@@ -52,7 +52,7 @@ export function ProjectPage({ projectId }: { projectId: string }) {
 The editor sets no theme of its own: its chrome follows the nearest `.dark` ancestor, so leave the class off for a light editor. Menus and tooltips portal to `<body>`, so put `dark` there too (or on `<html>`) for a dark one. Hand the person a theme switch with `InterfaceThemeRow` in the settings panel's `preferences` slot:
 
 ```tsx
-import { InterfaceThemeRow, SettingsPanel, type InterfaceTheme } from '@pascal-app/editor'
+import { InterfaceThemeRow, SettingsPanel, type InterfaceTheme } from '@fabrics/editor'
 
 <SettingsPanel
   preferences={<InterfaceThemeRow value={theme} onChange={(next: InterfaceTheme) => setTheme(next)} />}
@@ -66,7 +66,7 @@ import { InterfaceThemeRow, SettingsPanel, type InterfaceTheme } from '@pascal-a
 The stage is one or two panes, each showing a view: 3D, 2D, or one a plugin registers.
 
 ```tsx
-import { openEditorView, PLUGINS_VIEW_ID, registerEditorHostView } from '@pascal-app/editor'
+import { openEditorView, PLUGINS_VIEW_ID, registerEditorHostView } from '@fabrics/editor'
 
 registerEditorHostView({
   id: 'acme:signage:schedule',
@@ -87,7 +87,7 @@ Each workspace keeps its own layout, and swapping panes never remounts the 3D ca
 The helpers the editor's own lists use:
 
 ```ts
-import { enterUnitFocus, frameViewerNode, selectZoneOrRoom } from '@pascal-app/editor'
+import { enterUnitFocus, frameViewerNode, selectZoneOrRoom } from '@fabrics/editor'
 
 selectZoneOrRoom(zoneId) // 'room' for an enclosed room, else 'zone'
 frameViewerNode(nodeId, source) // the node's saved view, else its box; the plan frames it when no 3D view is on screen
@@ -101,7 +101,7 @@ What a host's chat points at (`useViewer.pointedIds`) lights in the plan and as 
 A plugin's `PluginChatExtension` can give a host's chat a start screen (`start`), shown while the thread is empty and acting through `ChatStartProps` (`send`, `attach`, `requirePro`). `IconRefGlyph` and `IconRefImage` render registry icons the way the editor does:
 
 ```tsx
-import { IconRefGlyph } from '@pascal-app/editor'
+import { IconRefGlyph } from '@fabrics/editor'
 
 <IconRefGlyph icon={view.icon} />
 ```

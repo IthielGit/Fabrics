@@ -1,6 +1,6 @@
 import type { McpServer } from '@modelcontextprotocol/server'
-import { isAgentRefusal } from '@pascal-app/core/agent-tools'
-import type { AnyNode, AnyNodeId } from '@pascal-app/core/schema'
+import { isAgentRefusal } from '@fabrics/core/agent-tools'
+import type { AnyNode, AnyNodeId } from '@fabrics/core/schema'
 import { z } from 'zod'
 import type { Patch as BridgePatch } from '../bridge/scene-bridge'
 import type { SceneOperations } from '../operations'

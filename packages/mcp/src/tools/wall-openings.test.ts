@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { Client } from '@modelcontextprotocol/client'
 import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server'
-import type { AnyNodeId } from '@pascal-app/core/schema'
+import type { AnyNodeId } from '@fabrics/core/schema'
 import {
   openingScene,
   WALL_OPENING_CASES,

@@ -8,8 +8,8 @@ import {
   type RiserMarker,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { X } from 'lucide-react'
 import { useMemo } from 'react'
 import { inspectorOptionDescriptor } from '../../i18n/node-messages'

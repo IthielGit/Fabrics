@@ -1,4 +1,4 @@
-import type { MultiPolygon, Ring } from '@pascal-app/core/polygon-boolean'
+import type { MultiPolygon, Ring } from '@fabrics/core/polygon-boolean'
 import * as THREE from 'three'
 import type { HostRegion } from './cut'
 

@@ -7,7 +7,7 @@ import {
   isMoveLocked,
   nodeRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { copyCreateOps } from './fresh-planar-placement'
 
 export function registryMoveDisabled(node: AnyNode): boolean {

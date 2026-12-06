@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { ColumnNode } from '@pascal-app/core'
+import { ColumnNode } from '@fabrics/core'
 import { createColumnShaftGeometry, createColumnSpiralGeometry } from './geometry'
 
 test('curved fluted shafts and dense spiral decorations stay within triangle budgets', () => {

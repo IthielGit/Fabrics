@@ -1,5 +1,5 @@
-import type { AnyNode, GeometryContext } from '@pascal-app/core'
-import { createDefaultMaterial, resolveMaterialRef } from '@pascal-app/viewer'
+import type { AnyNode, GeometryContext } from '@fabrics/core'
+import { createDefaultMaterial, resolveMaterialRef } from '@fabrics/viewer'
 import { BoxGeometry, ExtrudeGeometry, Group, Mesh, Path, Shape } from 'three'
 import { BathtubNode, BATHTUB, bathUsesDeck, bathRimWidth } from '../bathtub/schema'
 import { bathtubOutline } from '../bathtub/geometry'

@@ -5,7 +5,7 @@ import {
   SiteNode,
   surfaceHeightAt,
   type TerrainField,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { buildRiverSurface, RIVER_MAX_WATER_TRIANGLES } from './geometry'
 import { RiverNode, type RiverNode as RiverNodeType } from './schema'
 import { rebuildRiverTerrain } from './terrain'

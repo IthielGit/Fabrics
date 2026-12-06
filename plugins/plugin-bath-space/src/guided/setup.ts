@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { areaAnchors, areas, levelFixtures, type Area } from './bathroom-review'
 import { bathingMetadataKey, readBathingArea } from './bathing-area'
 import type { BathroomStage } from './workflow'

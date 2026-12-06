@@ -1,4 +1,4 @@
-import { type AnyNodeId, useScene } from '@pascal-app/core'
+import { type AnyNodeId, useScene } from '@fabrics/core'
 import { create } from 'zustand'
 
 export type GeometryFailure = 'build-failed' | 'invalid-geometry'

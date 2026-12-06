@@ -9,7 +9,7 @@ import {
   normalizeWallCurveOffset,
   type WallNode,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   ActionButton,
   ActionGroup,
@@ -17,8 +17,8 @@ import {
   SegmentedControl,
   SliderControl,
   ToggleControl,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { RetainingWallNode, RETAININGWALL_KIND, type RetainingWallNode as Finish } from '../domain/schema'
 
 export default function RetainingWallFinishPanel({ node }: { node?: AnyNode }) {

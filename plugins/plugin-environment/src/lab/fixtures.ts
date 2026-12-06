@@ -8,9 +8,9 @@ import {
   quantize,
   SiteNode,
   SlabNode,
-} from '@pascal-app/core'
-import type { SiteNode as SiteNodeValue, TerrainField } from '@pascal-app/core'
-import type { SceneGraph } from '@pascal-app/editor'
+} from '@fabrics/core'
+import type { SiteNode as SiteNodeValue, TerrainField } from '@fabrics/core'
+import type { SceneGraph } from '@fabrics/editor'
 import { DEFAULT_SKY_SETTINGS, SKY_PRESETS } from '../atmosphere/settings'
 import type { SkySettings } from '../atmosphere/settings'
 import { resetThunderAudioSession } from '../atmosphere/weather-audio'

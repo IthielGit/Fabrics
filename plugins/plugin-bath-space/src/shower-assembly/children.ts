@@ -1,4 +1,4 @@
-import { type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId } from '@fabrics/core'
 import { ShowerHeadNode, showerHeadPresets } from '../shower-head/schema'
 import { HandShowerNode } from '../hand-shower/schema'
 import { ShowerHoseNode } from '../shower-hose/schema'

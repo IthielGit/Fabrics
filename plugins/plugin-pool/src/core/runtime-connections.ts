@@ -1,4 +1,4 @@
-import type { NodePort } from '@pascal-app/core'
+import type { NodePort } from '@fabrics/core'
 
 export type ConnectionNode = { id: string; type: string; levelId: string | null; ports: readonly NodePort[] }
 const tolerance = 0.001

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
-import { type AnyNode, nodeRegistry } from '@pascal-app/core'
+import { type AnyNode, nodeRegistry } from '@fabrics/core'
 import { BoxGeometry, Group, Mesh, MeshBasicMaterial, Vector3 } from 'three'
 import { resolveGlbPick, xrayActive } from '../index'
 import { mergeBakedStatic } from './glb-merge'

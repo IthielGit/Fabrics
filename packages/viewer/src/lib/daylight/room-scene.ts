@@ -8,7 +8,7 @@ import {
   useInteractive,
   useScene,
   type ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Box3, Color, type Material, MathUtils, type Mesh, type Object3D, Vector3 } from 'three'
 import { materialEmissive, smoothstep, uniform, vec3 } from 'three/tsl'
 import { MeshStandardNodeMaterial } from 'three/webgpu'

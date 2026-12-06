@@ -6,7 +6,7 @@ import {
   resolveAssetUrl,
   resolveCdnUrl,
   stampPascalTextureRef,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { Texture } from 'three'
 
 afterEach(() => configureViewer({}))

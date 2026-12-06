@@ -1,4 +1,4 @@
-import type { MessageDescriptor } from '@pascal-app/core'
+import type { MessageDescriptor } from '@fabrics/core'
 
 export type ContextualShortcutHint = {
   // A combo of keys pressed together (rendered joined by "+"). An entry may

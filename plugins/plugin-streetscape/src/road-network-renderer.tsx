@@ -6,9 +6,9 @@ import {
   useLiveNodeOverrides,
   useRegistry,
   useScene,
-} from '@pascal-app/core'
-import { triggerSFX, useEditor } from '@pascal-app/editor'
-import { useNodeEvents, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { triggerSFX, useEditor } from '@fabrics/editor'
+import { useNodeEvents, useViewer } from '@fabrics/viewer'
 import { useCallback, useEffect, useMemo, useRef } from 'react'
 import type { Group } from 'three'
 import { RoadNetworkExtensionControls } from './road-network-extension-controls'

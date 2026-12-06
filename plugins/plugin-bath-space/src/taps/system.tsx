@@ -1,5 +1,5 @@
 'use client'
-import { getEffectiveNode, useScene, sceneRegistry, type AnyNodeId, type SceneApi } from '@pascal-app/core'
+import { getEffectiveNode, useScene, sceneRegistry, type AnyNodeId, type SceneApi } from '@fabrics/core'
 import { useEffect } from 'react'
 import { legacyTapBindingPatch } from './binding'
 import { useFrame } from '@react-three/fiber'

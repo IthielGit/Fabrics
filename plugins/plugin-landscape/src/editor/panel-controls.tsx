@@ -1,5 +1,5 @@
 'use client'
-import { ActionButton as SharedActionButton, ActionGroup as SharedActionGroup, PanelSection as SharedPanelSection } from '@pascal-app/editor'
+import { ActionButton as SharedActionButton, ActionGroup as SharedActionGroup, PanelSection as SharedPanelSection } from '@fabrics/editor'
 import type { ComponentProps } from 'react'
 
 /** Sidebar actions keep their padding when labels wrap or panels narrow. */

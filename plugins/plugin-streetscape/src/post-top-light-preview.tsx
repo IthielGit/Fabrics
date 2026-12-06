@@ -1,6 +1,6 @@
 'use client'
 
-import { EDITOR_LAYER } from '@pascal-app/editor'
+import { EDITOR_LAYER } from '@fabrics/editor'
 import { PostTopLightModel } from './post-top-light-model'
 import type { PedestrianPostLightNode } from './schema'
 

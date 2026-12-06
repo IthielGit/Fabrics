@@ -1,8 +1,8 @@
 'use client'
 
-import { nodeRegistry, sceneRegistry, useScene, type AnyNodeId } from '@pascal-app/core'
+import { nodeRegistry, sceneRegistry, useScene, type AnyNodeId } from '@fabrics/core'
 import { useFrame, useThree } from '@react-three/fiber'
-import { BATCHED_LAYER, SCENE_LAYER, useViewer } from '@pascal-app/viewer'
+import { BATCHED_LAYER, SCENE_LAYER, useViewer } from '@fabrics/viewer'
 import { useEffect, useLayoutEffect, useMemo } from 'react'
 import {
   FrontSide,

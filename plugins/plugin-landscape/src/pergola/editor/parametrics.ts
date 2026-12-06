@@ -1,4 +1,4 @@
-import type { ParametricDescriptor, ParamField } from '@pascal-app/core'
+import type { ParametricDescriptor, ParamField } from '@fabrics/core'
 import type { PergolaNode } from '../domain/schema'
 import { DEFAULT_ARCH_DROP, DEFAULT_ARCH_RISE, DEFAULT_ROOF_RISE } from '../domain/schema'
 import { PostDetailControl } from './post-detail-control'

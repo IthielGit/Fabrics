@@ -6,7 +6,7 @@ import {
   type SiteNode,
   terrainFieldOf,
   type TerrainField,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   analyzePondBasin,
   buildPondSurface,

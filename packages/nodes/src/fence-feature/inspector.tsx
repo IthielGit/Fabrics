@@ -10,8 +10,8 @@ import {
   getFenceCenterlineLength,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
-import { ActionButton, SliderControl, ToggleControl } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { ActionButton, SliderControl, ToggleControl } from '@fabrics/editor'
 import { useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { getFenceFeatureDimensions } from '../fence/geometry-parts'

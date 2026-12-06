@@ -1,4 +1,4 @@
-import type { ParametricDescriptor } from '@pascal-app/core'
+import type { ParametricDescriptor } from '@fabrics/core'
 import type { BlockNode } from './schema'
 
 export const blockParametrics: ParametricDescriptor<BlockNode> = {

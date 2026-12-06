@@ -1,4 +1,4 @@
-import type { GeometryContext } from '@pascal-app/core'
+import type { GeometryContext } from '@fabrics/core'
 import { ShowerAssemblyNode } from './schema'
 import { buildAssemblyPreview } from './geometry'
 import { geometrySection } from '../section/geometry-section'

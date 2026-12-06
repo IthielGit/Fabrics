@@ -1,5 +1,5 @@
-import { type AnyNode, type AnyNodeId, type FloorplanAffordance, useLiveNodeOverrides, useScene } from '@pascal-app/core'
-import { clearSlabSnapFeedback, useWallSnapIndicator } from '@pascal-app/editor'
+import { type AnyNode, type AnyNodeId, type FloorplanAffordance, useLiveNodeOverrides, useScene } from '@fabrics/core'
+import { clearSlabSnapFeedback, useWallSnapIndicator } from '@fabrics/editor'
 import { buildOutline } from '../rendering/outline'
 import { alignPathTerminalToEdge, movePathJunction, movePathTerminal, pathTerminalEnds } from '../domain/terminals'
 import type { PathwayNode, Point } from '../domain/schema'

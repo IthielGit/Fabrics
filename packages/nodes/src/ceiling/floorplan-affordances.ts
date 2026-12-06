@@ -1,5 +1,5 @@
-import { type AnyNode, type CeilingNode, resolveLevelId } from '@pascal-app/core'
-import { resolveCeilingPlanPointSnap } from '@pascal-app/editor'
+import { type AnyNode, type CeilingNode, resolveLevelId } from '@fabrics/core'
+import { resolveCeilingPlanPointSnap } from '@fabrics/editor'
 import {
   createPolygonAddVertexAffordance,
   createPolygonDeleteVertexAffordance,

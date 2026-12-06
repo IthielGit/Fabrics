@@ -14,8 +14,8 @@ import {
   matchBeamSizePreset,
   runAsSingleSceneHistoryStep,
   useScene,
-} from '@pascal-app/core'
-import type { NodePanelModel } from '@pascal-app/editor'
+} from '@fabrics/core'
+import type { NodePanelModel } from '@fabrics/editor'
 
 type Nodes = Record<AnyNodeId, AnyNode>
 

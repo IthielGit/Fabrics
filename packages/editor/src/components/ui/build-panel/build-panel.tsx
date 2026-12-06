@@ -1,6 +1,6 @@
 'use client'
 
-import { type PascalI18n, usePascalI18n } from '@pascal-app/core'
+import { type PascalI18n, usePascalI18n } from '@fabrics/core'
 import { ChevronRight } from 'lucide-react'
 import { type ComponentPropsWithoutRef, type ReactNode, useEffect, useState } from 'react'
 import { cn } from '../../../lib/utils'

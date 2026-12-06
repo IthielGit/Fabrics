@@ -1,4 +1,4 @@
-import { type BeamNode, beamPlan } from '@pascal-app/core'
+import { type BeamNode, beamPlan } from '@fabrics/core'
 import { BoxGeometry, type BufferGeometry } from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { applyPlanarWorldUvs, copyUvToSecondaryChannel } from '../shared/primitive-uv'

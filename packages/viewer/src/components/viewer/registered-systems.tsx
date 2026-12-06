@@ -9,7 +9,7 @@ import {
   nodeRegistry,
   useRegistryVersion,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Component, type ComponentType, lazy, type ReactNode, Suspense, useMemo, useRef } from 'react'
 
 const DEFAULT_PRIORITY = 5

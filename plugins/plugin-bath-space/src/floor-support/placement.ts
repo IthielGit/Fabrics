@@ -5,7 +5,7 @@ import {
   type AnyNode,
   type GroupMoveSnapResult,
   type SupportSlabPatch,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 export type FloorSurface = {
   elevation: number

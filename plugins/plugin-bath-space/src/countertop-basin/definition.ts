@@ -1,5 +1,5 @@
 import { clearBasinServiceLinks } from '../attachments/lifecycle'
-import type { AnyNode, AnyNodeId, NodeDefinition, ParamField, ParamGroup } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId, NodeDefinition, ParamField, ParamGroup } from '@fabrics/core'
 import { CountertopBasinNode, type BasinNode, COUNTERTOP_BASIN } from './schema'
 import { basinGeometryKey, buildCountertopBasinGeometry } from './geometry'
 import { basinParentFrame } from './attachment'

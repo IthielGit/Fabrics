@@ -40,12 +40,12 @@ import {
   toggleWindowOpenState,
   useInteractive,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   operablePartFor,
   operableParts,
   type ProceduralItemNode,
-} from '@pascal-app/core/procedural-items'
+} from '@fabrics/core/procedural-items'
 import { KeyboardControls } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'

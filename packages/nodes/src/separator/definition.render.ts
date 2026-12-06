@@ -1,4 +1,4 @@
-import { SeparatorNode } from '@pascal-app/core'
+import { SeparatorNode } from '@fabrics/core'
 
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { buildSeparatorFloorplan } from './floorplan'

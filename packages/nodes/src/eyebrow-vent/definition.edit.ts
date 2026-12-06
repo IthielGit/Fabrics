@@ -1,4 +1,4 @@
-import type { EyebrowVentNode as EyebrowVentNodeType, HandleDescriptor } from '@pascal-app/core'
+import type { EyebrowVentNode as EyebrowVentNodeType, HandleDescriptor } from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import { eyebrowVentPaint } from './paint'
 import { eyebrowVentParametrics } from './parametrics'

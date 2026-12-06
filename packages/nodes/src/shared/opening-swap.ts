@@ -5,8 +5,8 @@ import {
   useInteractive,
   useScene,
   type WindowNode,
-} from '@pascal-app/core'
-import { triggerSFX } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { triggerSFX } from '@fabrics/editor'
 
 /**
  * Commits a hinge or swing swap of a door or window as one undo step, then opens it through its

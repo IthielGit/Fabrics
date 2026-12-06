@@ -4,7 +4,7 @@ import {
   type AnyNodeId,
   type GeometryContext,
   type FloorplanGeometry,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Vector3, Euler } from 'three'
 import { type BodyJetNode } from './schema'
 import { bodyJetCentre, roundBodyJet, bodyJetPivot } from './targets'

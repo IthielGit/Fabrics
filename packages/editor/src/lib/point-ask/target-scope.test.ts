@@ -21,8 +21,8 @@ import {
   SlabNode,
   WallNode,
   ZoneNode,
-} from '@pascal-app/core'
-import { nodeLevelFrame } from '@pascal-app/core/procedural-items'
+} from '@fabrics/core'
+import { nodeLevelFrame } from '@fabrics/core/procedural-items'
 import { z } from 'zod'
 import { pointTargetScope } from './target-scope'
 

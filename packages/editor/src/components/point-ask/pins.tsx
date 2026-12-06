@@ -1,7 +1,7 @@
 'use client'
 
-import { emitter, sceneRegistry, usePascalI18n } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { emitter, sceneRegistry, usePascalI18n } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { type PointerEvent, useEffect, useRef, useState } from 'react'
 import { Vector3 } from 'three'
 import {

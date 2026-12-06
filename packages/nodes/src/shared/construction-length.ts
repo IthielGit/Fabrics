@@ -1,4 +1,4 @@
-import { formatNumber, getMeasurementDisplayDefaults } from '@pascal-app/core'
+import { formatNumber, getMeasurementDisplayDefaults } from '@fabrics/core'
 
 const INCHES_PER_METER = 1 / 0.0254
 const IMPERIAL_FRACTION_DENOMINATOR = 16

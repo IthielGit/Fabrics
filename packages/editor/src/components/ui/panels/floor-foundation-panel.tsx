@@ -16,10 +16,10 @@ import {
   useLocale,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { localizedFloorFootprintName } from '../../../i18n/floor-footprint-name'
-import { localizedLevelName } from '@pascal-app/viewer/ui'
+import { localizedLevelName } from '@fabrics/viewer/ui'
 import { useRef, useState } from 'react'
 import {
   applyFloorFoundation,
@@ -36,11 +36,11 @@ import {
   THICK_FLOOR_HINT,
   thickFloorAdvice,
 } from '../../../lib/floor-footprints'
-import { formatLinearMeasurement } from '@pascal-app/core'
+import { formatLinearMeasurement } from '@fabrics/core'
 import { FinishSwatch } from '../controls/finish-swatch'
 import { MetricControl } from '../controls/metric-control'
 import { SegmentedControl } from '../controls/segmented-control'
-import { Button } from '@pascal-app/viewer/ui'
+import { Button } from '@fabrics/viewer/ui'
 import { PanelWrapper } from './panel-wrapper'
 
 /** Unpainted finishes, as the plate renders them (nodes' slab slot defaults). */

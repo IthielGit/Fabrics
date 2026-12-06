@@ -1,14 +1,14 @@
 'use client'
 
-import type { SiteNode } from '@pascal-app/core'
+import type { SiteNode } from '@fabrics/core'
 import {
   formatLinearMeasurement,
   sceneRegistry,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
-import { getSceneTheme, useViewer } from '@pascal-app/viewer'
-import { LocalizedHtml as Html } from '@pascal-app/viewer/ui'
+} from '@fabrics/core'
+import { getSceneTheme, useViewer } from '@fabrics/viewer'
+import { LocalizedHtml as Html } from '@fabrics/viewer/ui'
 import { createPortal, useFrame, useThree } from '@react-three/fiber'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { type Camera, type Object3D, Vector3 } from 'three'

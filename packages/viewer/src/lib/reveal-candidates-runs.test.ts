@@ -7,7 +7,7 @@ import {
   loadPlugin,
   nodeRegistry,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Group } from 'three'
 import { layoutRevealCandidates, type StagedCandidate } from './reveal-candidates'
 

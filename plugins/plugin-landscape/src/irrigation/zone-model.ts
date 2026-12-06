@@ -1,4 +1,4 @@
-import { BaseNode, nodeType, objectId, type AnyNode, type AnyNodeId, type NodeDefinition, type FloorplanGeometry } from '@pascal-app/core'
+import { BaseNode, nodeType, objectId, type AnyNode, type AnyNodeId, type NodeDefinition, type FloorplanGeometry } from '@fabrics/core'
 import { GroundAreaNode } from '../ground-areas/domain/schema'
 import { z } from 'zod'
 export const IrrigationZoneNode = BaseNode.extend({

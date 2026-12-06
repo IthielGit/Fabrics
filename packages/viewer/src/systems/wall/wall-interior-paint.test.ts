@@ -4,7 +4,7 @@ import {
   DEFAULT_INTERIOR_WALL_PAINT,
   getWallAssemblyPreset,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { createMaterialFromPresetRef } from '../../lib/materials'
 import { getMaterialsForWall } from './wall-materials'
 

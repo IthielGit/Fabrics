@@ -5,12 +5,12 @@ import {
   pointInPolygon2D,
   type BuildingNode,
   type SiteNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type FloorplanToolContext,
   markToolCancelConsumed,
   useFloorplanRender,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { useEffect, useRef, useState } from 'react'
 import {
   advancePaintStroke,

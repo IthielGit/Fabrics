@@ -1,7 +1,7 @@
 'use client'
 
-import type { ElevatorNode } from '@pascal-app/core'
-import { useEditor } from '@pascal-app/editor'
+import type { ElevatorNode } from '@fabrics/core'
+import { useEditor } from '@fabrics/editor'
 import ElevatorRenderer from './renderer'
 
 export default function EditorElevatorRenderer({ node }: { node: ElevatorNode }) {

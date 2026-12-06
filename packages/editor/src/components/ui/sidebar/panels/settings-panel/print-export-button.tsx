@@ -1,8 +1,8 @@
-import { getProjectFileSink, usePascalI18n } from '@pascal-app/core'
+import { getProjectFileSink, usePascalI18n } from '@fabrics/core'
 import { downloadProjectFile } from '../../../../../lib/download-project-file'
 import { AlertTriangle, Printer } from 'lucide-react'
 import { useState } from 'react'
-import { Button } from '@pascal-app/viewer/ui'
+import { Button } from '@fabrics/viewer/ui'
 import {
   isPrintLevelBundleReport,
   type PrintLevelBundleReport,

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { useScene, type AnyNode } from '@pascal-app/core'
+import { useScene, type AnyNode } from '@fabrics/core'
 import { Euler, Vector3 } from 'three'
 import { PoolNode } from '../core/schema'
 import { PoolDrainNode } from '../drain/core/schema'

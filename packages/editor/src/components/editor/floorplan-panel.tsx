@@ -72,9 +72,9 @@ import {
   wallClosesRoom,
   wallRectangleCorners,
   worldToFloorplanLocalPoint,
-} from '@pascal-app/core'
-import { useSegmentDraftChain, useWallSnapIndicator } from '@pascal-app/editor'
-import { getSceneTheme, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useSegmentDraftChain, useWallSnapIndicator } from '@fabrics/editor'
+import { getSceneTheme, useViewer } from '@fabrics/viewer'
 import {
   createFloorplanNavigationSyncScheduler,
   FloorplanCompassButton,
@@ -88,7 +88,7 @@ import {
   subscribeFloorplanCameraNavigation,
   subscribeNavigationSyncPose,
   useFloorplanCameraSyncBridge,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import { Command, Ruler } from 'lucide-react'
 import {
   type ComponentProps,
@@ -7157,7 +7157,7 @@ export function FloorplanPanel({
   )
   const wallSelectionHatchId = useMemo(() => `floorplan-wall-selection-hatch-${isDark}`, [isDark])
   // Subset of the legacy palette surfaced to registry-driven kinds via
-  // <FloorplanRenderProvider>. Mirrors `FloorplanPalette` in `@pascal-app/
+  // <FloorplanRenderProvider>. Mirrors `FloorplanPalette` in `@fabrics/
   // core` — keep slot names + meanings in sync.
   const floorplanRegistryPalette = useMemo<FloorplanRenderContextValue['palette']>(
     () => ({

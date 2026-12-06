@@ -1,4 +1,4 @@
-import type { FloorplanGeometry, GeometryContext } from '@pascal-app/core'
+import type { FloorplanGeometry, GeometryContext } from '@fabrics/core'
 import { classifyRoadJunction } from './road-network-topology'
 import { buildRoadCurbCornerHandles } from './road-network-corner-editing'
 import { buildRoadNetworkMarkings } from './road-network-markings'

@@ -10,7 +10,7 @@ import type {
   SitePresentation,
   UnitNode,
   ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { Object3D } from 'three'
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'

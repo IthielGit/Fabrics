@@ -1,9 +1,9 @@
-import { type PaintCapability, useScene } from '@pascal-app/core'
+import { type PaintCapability, useScene } from '@fabrics/core'
 import {
   createMaterial,
   resolveMaterialRef,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { Mesh } from 'three'
 import type { PergolaNode } from '../domain/schema'
 

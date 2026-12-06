@@ -6,7 +6,7 @@ import {
   type HandleDescriptor,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import { surfacePaintCapability } from '../shared/surface-paint'
 import { downspoutParametrics } from './parametrics'

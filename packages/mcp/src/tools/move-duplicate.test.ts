@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { Client } from '@modelcontextprotocol/client'
 import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server'
-import { duplicateNodeTool, moveNodeTool } from '@pascal-app/core/agent-tools'
-import { DoorNode, LevelNode, WallNode, WindowNode } from '@pascal-app/core/schema'
+import { duplicateNodeTool, moveNodeTool } from '@fabrics/core/agent-tools'
+import { DoorNode, LevelNode, WallNode, WindowNode } from '@fabrics/core/schema'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { registerSharedTools } from './shared-tools'
 

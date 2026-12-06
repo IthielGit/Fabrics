@@ -14,8 +14,8 @@ import {
   parseMaterialRef,
   type SceneMaterialId,
   useScene,
-} from '@pascal-app/core'
-import { CEILING_REGION_MESH, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { CEILING_REGION_MESH, useViewer } from '@fabrics/viewer'
 import type { Material, Mesh, Object3D } from 'three'
 import { createSlotPaintCapability, resolveSlotPaintMaterialRef } from '../shared/slot-paint'
 import { swapPreviewMaterial } from '../shared/swap-preview-material'

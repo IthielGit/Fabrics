@@ -95,7 +95,7 @@ function ifcConverterArgsWithoutSamples(path) {
   const files = readdirSync(testsDir).filter((f) => /\.test\.tsx?$/.test(f))
   const needSamples = files.filter((f) => readFileSync(join(testsDir, f), 'utf8').includes('ifc-samples'))
   console.log(
-    `@pascal-app/ifc-converter : fichiers IFC d'exemple absents (tests locaux seulement) ; ` +
+    `@fabrics/ifc-converter : fichiers IFC d'exemple absents (tests locaux seulement) ; ` +
       `${needSamples.length} fichiers de tests sautés : ${needSamples.join(', ')}`,
   )
   // `./` devant chaque chemin : bun le traite comme un fichier et non comme un filtre de nom.
@@ -105,7 +105,7 @@ function ifcConverterArgsWithoutSamples(path) {
 for (const w of workspaces()) {
   if (only && w.name !== only) continue
   const bunArgs =
-    w.name === '@pascal-app/ifc-converter' && !IFC_SAMPLES_PRESENT
+    w.name === '@fabrics/ifc-converter' && !IFC_SAMPLES_PRESENT
       ? ifcConverterArgsWithoutSamples(w.path)
       : ['run', 'test']
   results.push(run(w.name, w.path, bunArgs))

@@ -8,7 +8,7 @@ import {
   useLiveTransforms,
   useRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type EvaluatedMotion,
   motionAxis,
@@ -16,7 +16,7 @@ import {
   type ProceduralItemNode,
   ProceduralMotionController,
   proceduralLocalPose,
-} from '@pascal-app/core/procedural-items'
+} from '@fabrics/core/procedural-items'
 import {
   cloneWithProceduralEmission,
   createSurfaceRoleMaterial,
@@ -30,7 +30,7 @@ import {
   useLibraryMaterialsVersion,
   useNodeEvents,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { useFrame, useThree } from '@react-three/fiber'
 import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { type Group, Mesh, Vector3 } from 'three'

@@ -19,7 +19,7 @@ import {
   type Steps,
   startOfSession,
   writeCollections,
-} from '@pascal-app/core/agent-operations'
+} from '@fabrics/core/agent-operations'
 import {
   type AgentToolAnnotations,
   type AgentToolContract,
@@ -73,9 +73,9 @@ import {
   verifySceneModelResult,
   verifySceneTool,
   viewAssetsTool,
-} from '@pascal-app/core/agent-tools'
-import { DesignValidationSchema } from '@pascal-app/core/procedural-items'
-import { untracked } from '@pascal-app/core/runtime'
+} from '@fabrics/core/agent-tools'
+import { DesignValidationSchema } from '@fabrics/core/procedural-items'
+import { untracked } from '@fabrics/core/runtime'
 import {
   type AnyNode,
   type AnyNodeId,
@@ -83,7 +83,7 @@ import {
   MaterialSchema,
   SceneMaterial,
   UnitNode,
-} from '@pascal-app/core/schema'
+} from '@fabrics/core/schema'
 import { z } from 'zod'
 import type { Patch } from '../bridge/scene-bridge'
 import type { SceneOperations } from '../operations'

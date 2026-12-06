@@ -5,7 +5,7 @@ import {
   getWallAssemblyPreset,
   usePascalI18n,
   type WallTypeDefinition,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Copy, Pencil, Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { cn } from '../../../lib/utils'
@@ -23,7 +23,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import { wallPresetLabel } from './wall-preset-labels'
 import { type WallTypeEditorRequest, WallTypeEditorDialog } from './wall-type-editor-dialog'
 

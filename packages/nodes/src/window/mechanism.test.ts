@@ -4,7 +4,7 @@ import {
   useInteractive,
   useScene,
   WindowNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { windowMechanism } from './mechanism'
 
 const originalScene = useScene.getState()

@@ -7,7 +7,7 @@ import {
   levelGradeStanding,
   levelGroundBox,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useEffect } from 'react'
 import useViewer from '../../store/use-viewer'
 

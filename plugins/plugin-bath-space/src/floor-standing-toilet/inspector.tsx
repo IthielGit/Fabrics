@@ -7,9 +7,9 @@ import {
   PanelButton,
   PanelSelect,
 } from '../inspector-controls'
-import { useScene, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { useScene, type AnyNode, type AnyNodeId } from '@fabrics/core'
 
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import ToiletControlsPanel from '../flush-control/toilet-panel'
 import { defaultToiletControl, toiletFlushControls } from '../flush-control/attachment'
 import { WALL_FLUSH_PLATE, CISTERN_FLUSH_CONTROL } from '../flush-control/schema'

@@ -1,4 +1,4 @@
-import { collectLevelWallSegments, isCurvedWall, WALL_SNAP_DISTANCE_M, type AnyNode, type AnyNodeId, type GroupMoveSnapArgs, type GroupMoveSnapResult } from '@pascal-app/core'
+import { collectLevelWallSegments, isCurvedWall, WALL_SNAP_DISTANCE_M, type AnyNode, type AnyNodeId, type GroupMoveSnapArgs, type GroupMoveSnapResult } from '@fabrics/core'
 import { BATHTUB, BathtubNode } from './schema'
 
 export function bathCornerSnap({ node: raw, candidatePosition, nodes, levelId, movingIds }: GroupMoveSnapArgs): GroupMoveSnapResult | null {

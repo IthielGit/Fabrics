@@ -1,4 +1,4 @@
-import { type AnyNodeId, type FloorplanGeometry, type GeometryContext } from '@pascal-app/core'
+import { type AnyNodeId, type FloorplanGeometry, type GeometryContext } from '@fabrics/core'
 import type { UtilityPoleNode, UtilityWireSpanNode } from './schema'
 import { buildUtilityConductorCurves } from './utility-wire-geometry'
 

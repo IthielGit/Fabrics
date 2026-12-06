@@ -1,4 +1,4 @@
-import { BaseNode, nodeType, objectId } from '@pascal-app/core'
+import { BaseNode, nodeType, objectId } from '@fabrics/core'
 import { z } from 'zod'
 import { WATER_PRESETS, WATER_PRESET_SETTINGS } from '../../../core/water-presets'
 import { Point2Schema, Point3Schema } from '../../../core/schema-primitives'

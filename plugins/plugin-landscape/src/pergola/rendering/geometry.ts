@@ -1,6 +1,6 @@
-import type { AnyNode, GeometryContext } from '@pascal-app/core'
-import { useScene } from '@pascal-app/core'
-import { createMaterial, resolveMaterialRef } from '@pascal-app/viewer'
+import type { AnyNode, GeometryContext } from '@fabrics/core'
+import { useScene } from '@fabrics/core'
+import { createMaterial, resolveMaterialRef } from '@fabrics/viewer'
 import {
   BoxGeometry,
   type BufferGeometry,

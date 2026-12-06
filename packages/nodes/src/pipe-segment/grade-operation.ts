@@ -5,9 +5,9 @@ import {
   nodeRegistry,
   type PipeSegmentNode,
   resolveConnectivityUpdates,
-} from '@pascal-app/core'
-import type { AgentOperation } from '@pascal-app/core/agent-operations'
-import { refuse } from '@pascal-app/core/agent-tools'
+} from '@fabrics/core'
+import type { AgentOperation } from '@fabrics/core/agent-operations'
+import { refuse } from '@fabrics/core/agent-tools'
 import { planRunEndCapFollowUpdates } from '../shared/automatic-run-end-cap'
 import { applyPipeGrade, pipeGradesMatch, preservePipeGrades } from './slope'
 

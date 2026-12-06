@@ -1,7 +1,7 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
-import { ActionButton } from '@pascal-app/editor'
+import { usePascalI18n } from '@fabrics/core'
+import { ActionButton } from '@fabrics/editor'
 import { ArrowLeftRight } from 'lucide-react'
 import type { DuctFittingNode } from './schema'
 

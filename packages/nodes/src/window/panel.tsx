@@ -17,8 +17,8 @@ import {
   useScene,
   type WindowNode,
   type WindowType,
-} from '@pascal-app/core'
-import { isAgentRefusal } from '@pascal-app/core/agent-tools'
+} from '@fabrics/core'
+import { isAgentRefusal } from '@fabrics/core/agent-tools'
 import {
   cornerPartnerUpdates,
   cornerSideWidth,
@@ -31,7 +31,7 @@ import {
   windowTakesStyle,
   windowTypeChange,
   wrapCorner,
-} from '@pascal-app/core/building'
+} from '@fabrics/core/building'
 import {
   ActionButton,
   ActionGroup,
@@ -46,8 +46,8 @@ import {
   triggerSFX,
   useEditor,
   writeWindowChanges,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { Copy, FlipHorizontal2, Move, Trash2 } from 'lucide-react'
 import { type ReactNode, useCallback, useEffect, useMemo } from 'react'
 import { AuthoredParams } from '../item/authored-params'

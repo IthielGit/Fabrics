@@ -1,4 +1,4 @@
-import type { HandleDescriptor, NodeDefinition } from '@pascal-app/core'
+import type { HandleDescriptor, NodeDefinition } from '@fabrics/core'
 import { POND_KIND, PondNode } from './schema'
 import { pondTerrainBounds } from './terrain'
 import { pondSiteDesign } from './site-terrain'

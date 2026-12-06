@@ -1,7 +1,7 @@
 import { PLANT_PRESET_BY_KEY } from './domain/catalog'
 import { plantingSchedule } from '../editor/schedules'
 import { buildPlantFloorplan } from '../editor/plant-floorplan'
-import type { NodeDefinition } from '@pascal-app/core'
+import type { NodeDefinition } from '@fabrics/core'
 import { PLANT_KIND, PlantNode } from './domain/schema'
 import { plantPaintHints } from './editor/paint-hints'
 

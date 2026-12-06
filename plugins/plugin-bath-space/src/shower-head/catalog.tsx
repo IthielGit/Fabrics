@@ -1,5 +1,5 @@
 'use client'
-import { useEditor } from '@pascal-app/editor'
+import { useEditor } from '@fabrics/editor'
 import ShowerPresetCatalog from '../shower-common/preset-catalog'
 import { ShowerHeadNode, SHOWER_HEAD, showerHeadPresets } from './schema'
 import { setShowerHeadStyle, useShowerHeadStyle } from './placement-settings'

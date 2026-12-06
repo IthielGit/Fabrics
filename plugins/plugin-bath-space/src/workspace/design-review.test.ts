@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { LevelNode, WallNode, type AnyNode } from '@pascal-app/core'
+import { LevelNode, WallNode, type AnyNode } from '@fabrics/core'
 import { MirrorNode } from '../mirror/schema'
 import { TowelRailNode } from '../towel-rail/schema'
 import { WallLightNode } from '../wall-light/schema'

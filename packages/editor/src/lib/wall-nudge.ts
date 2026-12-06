@@ -14,8 +14,8 @@ import {
   useScene,
   type WallNode,
   type WallPlanPoint,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { alignedWallGroup } from './aligned-wall-group'
 import { commitAlignedWallsPush, commitRoomPush } from './room-handle-drag'
 import { levelSeparatorLines, separatorWallLine } from './separator-lines'

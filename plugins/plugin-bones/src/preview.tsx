@@ -1,6 +1,6 @@
 'use client'
 
-import { EDITOR_LAYER } from '@pascal-app/editor'
+import { EDITOR_LAYER } from '@fabrics/editor'
 import { LUMBER_COLOR, lumberBoxDims } from './lumber'
 import type { LumberNode } from './schema'
 

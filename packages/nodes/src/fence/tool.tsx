@@ -21,7 +21,7 @@ import {
   useScene,
   type WallMiterData,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   CursorSphere,
   clearPlacementSurface,
@@ -47,14 +47,14 @@ import {
   usePlacementPreview,
   useRegistryToolContext,
   useSegmentDraftChain,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 
 import {
   createSceneSupportHeightSampler,
   getLevelPresentationY,
   getSceneTheme,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {

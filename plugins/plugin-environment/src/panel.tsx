@@ -1,8 +1,8 @@
 'use client'
 
-import { type AnyNode, type AnyNodeId, type SiteNode, useScene } from '@pascal-app/core'
-import { ActionButton, subscribeCameraPose, useEditor } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { type AnyNode, type AnyNodeId, type SiteNode, useScene } from '@fabrics/core'
+import { ActionButton, subscribeCameraPose, useEditor } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import {
   ArrowDownToLine,
   ArrowLeft,

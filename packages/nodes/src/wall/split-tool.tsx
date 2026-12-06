@@ -5,14 +5,14 @@ import {
   getWallThickness,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   DRAFT_LABEL_Y_OFFSET,
   DraftMeasurementLabel,
   EDITOR_LAYER,
   NO_RAYCAST,
-} from '@pascal-app/editor'
-import { BATCHED_LAYER, getSceneTheme, SCENE_LAYER, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { BATCHED_LAYER, getSceneTheme, SCENE_LAYER, useViewer } from '@fabrics/viewer'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import { type Group, type Mesh, Raycaster, Vector2 } from 'three'

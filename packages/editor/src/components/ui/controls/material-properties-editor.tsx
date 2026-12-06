@@ -1,7 +1,7 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
-import type { MaterialProperties, MaterialSchema } from '@pascal-app/core'
+import { usePascalI18n } from '@fabrics/core'
+import type { MaterialProperties, MaterialSchema } from '@fabrics/core'
 import { Input } from '../primitives/input'
 import { SliderControl } from './slider-control'
 

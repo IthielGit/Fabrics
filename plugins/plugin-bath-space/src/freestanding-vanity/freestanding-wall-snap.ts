@@ -1,7 +1,7 @@
 import {
   type AnyNodeId, type AnyNode, type GroupMoveSnapArgs, type GroupMoveSnapResult,
   collectLevelWallSegments, closestOnSegment, WALL_SNAP_DISTANCE_M,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { FREESTANDING_VANITY, FreestandingVanityNode } from './schema'
 
 export function freestandingVanityWallSnap({ node: raw, candidatePosition, candidateRotation, nodes, levelId, movingIds }: GroupMoveSnapArgs): GroupMoveSnapResult | null {

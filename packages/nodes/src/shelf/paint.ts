@@ -10,8 +10,8 @@ import {
   slotPaintMaterial,
   toSceneMaterialRef,
   useScene,
-} from '@pascal-app/core'
-import { createMaterial, createMaterialFromPresetRef, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { createMaterial, createMaterialFromPresetRef, useViewer } from '@fabrics/viewer'
 import type { Material, Mesh } from 'three'
 
 type ShelfSlotUserData = {

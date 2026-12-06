@@ -1,4 +1,4 @@
-import { createTerrainField, surfaceHeightAt } from '@pascal-app/core'
+import { createTerrainField, surfaceHeightAt } from '@fabrics/core'
 import { describe, expect, test } from 'bun:test'
 import { InstancedMesh, Material } from 'three'
 import { uniform } from 'three/tsl'

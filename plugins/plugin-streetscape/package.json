@@ -1,5 +1,5 @@
 {
-  "name": "@pascal-app/plugin-streetscape",
+  "name": "@fabrics/plugin-streetscape",
   "version": "0.1.0",
   "private": true,
   "description": "First-party Pascal plugin for building complete streetscapes with procedural roads, lighting, signs, utilities, and roadside infrastructure.",

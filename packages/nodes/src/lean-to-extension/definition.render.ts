@@ -1,4 +1,4 @@
-import { leanToSlots } from '@pascal-app/core'
+import { leanToSlots } from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { buildLeanToExtensionFloorplan } from './floorplan'
 import { buildLeanToExtensionGeometry, leanToExtensionGeometryKey } from './geometry'

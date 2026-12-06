@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { LevelNode, WallNode, useScene, useLiveNodeOverrides, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { LevelNode, WallNode, useScene, useLiveNodeOverrides, type AnyNode, type AnyNodeId } from '@fabrics/core'
 import { MirrorNode } from './schema'
 import { createMirrorPlanMove } from './move-session'
 test('mirror plan mover retains its wall and height and clears invalid previews',()=>{

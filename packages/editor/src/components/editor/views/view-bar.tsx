@@ -1,7 +1,7 @@
 'use client'
 
-import { type MessageDescriptor, type PascalI18n, usePascalI18n } from '@pascal-app/core'
-import { type GroundMode, useViewer } from '@pascal-app/viewer'
+import { type MessageDescriptor, type PascalI18n, usePascalI18n } from '@fabrics/core'
+import { type GroundMode, useViewer } from '@fabrics/viewer'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,7 +10,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   useIsMobile,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import { ArrowLeftRight, Check, Columns2, MoreHorizontal, Pin, PinOff, X } from 'lucide-react'
 import { type ReactNode, useEffect, useRef } from 'react'
 import { type EditorViewDescriptor, isSceneView, isViewPinned } from '../../../lib/editor-views'

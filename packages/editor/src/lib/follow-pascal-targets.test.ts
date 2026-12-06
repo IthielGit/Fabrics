@@ -11,8 +11,8 @@ import {
   RoofNode,
   RoofSegmentNode,
   WallNode,
-} from '@pascal-app/core'
-import type { RevealEvent } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import type { RevealEvent } from '@fabrics/viewer'
 import { openingExterior, wallExterior } from './follow-pascal-exterior.test-fixture'
 import { stayOnLevel, wantFromEvent } from './follow-pascal-targets'
 

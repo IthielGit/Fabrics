@@ -16,7 +16,7 @@ import {
   isGlazedRoofSegment,
   RoofSegmentNode,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 test('old roof segments stay standard and glazing survives a JSON round trip', () => {
   expect(isGlazedRoofSegment(RoofSegmentNode.parse({ roofType: 'gable' }))).toBe(false)

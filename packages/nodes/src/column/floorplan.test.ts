@@ -4,7 +4,7 @@ import {
   type GeometryContext,
   readFloorplanGeometryMetadata,
   StructuralGridNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { columnFootprintHalf } from './bounds'
 import { columnDefinition } from './definition'
 import {

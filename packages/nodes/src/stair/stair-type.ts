@@ -6,7 +6,7 @@ import {
   type StairNode,
   type StairSegmentNode,
   type StairType,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 export type StairTypeChange = {
   updates: Partial<StairNode>

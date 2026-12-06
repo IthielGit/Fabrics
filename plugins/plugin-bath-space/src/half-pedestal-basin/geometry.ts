@@ -1,4 +1,4 @@
-import type { GeometryContext } from '@pascal-app/core'
+import type { GeometryContext } from '@fabrics/core'
 import { Mesh } from 'three'
 import { FullPedestalBasinNode, HalfPedestalBasinNode, FULL_PEDESTAL_BASIN } from '../countertop-basin/schema'
 import { createBasinTapTarget } from '../countertop-basin/tap-attachment'

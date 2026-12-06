@@ -4,7 +4,7 @@ import {
   StairNode,
   StairSegmentNode,
   useLiveNodeOverrides,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { clearStairMovePreview, publishStairMovePreview } from './surface-move-preview'
 
 const flight = StairSegmentNode.parse({

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { resolveStairStringerLayout, resolveStairStructure, StairNode } from '@pascal-app/core'
+import { resolveStairStringerLayout, resolveStairStructure, StairNode } from '@fabrics/core'
 import {
   newStairStructure,
   pickedStairRailingMode,

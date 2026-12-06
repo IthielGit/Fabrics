@@ -7,8 +7,8 @@ import {
   getWallBodyLine,
   nodeRegistry,
   resolveLevelId,
-} from '@pascal-app/core'
-import { type Frame, nodeLevelFrame, transformPoint } from '@pascal-app/core/procedural-items'
+} from '@fabrics/core'
+import { type Frame, nodeLevelFrame, transformPoint } from '@fabrics/core/procedural-items'
 import { compartmentDoorType, normalizeCabinetStack } from './stack'
 
 /** Conservative opening envelopes: warnings, not a collision veto. */

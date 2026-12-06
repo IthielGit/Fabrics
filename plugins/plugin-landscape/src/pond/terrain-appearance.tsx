@@ -1,5 +1,5 @@
 'use client'
-import { sceneRegistry, useScene, persistedTerrainFieldOf } from '@pascal-app/core'
+import { sceneRegistry, useScene, persistedTerrainFieldOf } from '@fabrics/core'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import { Float32BufferAttribute, Mesh, Vector3, type Material, type Texture, type Color } from 'three'

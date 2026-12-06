@@ -1,5 +1,5 @@
-import { type AnyNode, type AssetInput, type MessageDescriptor, usePascalI18n } from '@pascal-app/core'
-import { isProceduralItem } from '@pascal-app/core/procedural-items'
+import { type AnyNode, type AssetInput, type MessageDescriptor, usePascalI18n } from '@fabrics/core'
+import { isProceduralItem } from '@fabrics/core/procedural-items'
 import type { ReactNode } from 'react'
 import { cn } from '../../lib/utils'
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { SegmentedControl } from '@pascal-app/editor'
+import { SegmentedControl } from '@fabrics/editor'
 import type { PathwayBorderStyle, PathwayNode } from '../domain/schema'
 
 const options: { value: PathwayBorderStyle; label: string; description: string }[] = [

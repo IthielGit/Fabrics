@@ -1,4 +1,4 @@
-import { useScene, nodeRegistry, type AnyNode } from '@pascal-app/core'
+import { useScene, nodeRegistry, type AnyNode } from '@fabrics/core'
 import type { PoolPipeCircuit } from '../design/pool-pipe-layout'
 import { connectionIndex } from './connection-index'
 

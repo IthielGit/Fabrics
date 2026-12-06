@@ -1,7 +1,7 @@
-import { type AnyNode, nodeRegistry, PipeFittingNode } from '@pascal-app/core'
-import { refuse } from '@pascal-app/core/agent-tools'
-import { queryNodes } from '@pascal-app/core/runtime'
-import type { ScenePort } from '@pascal-app/editor/distribution'
+import { type AnyNode, nodeRegistry, PipeFittingNode } from '@fabrics/core'
+import { refuse } from '@fabrics/core/agent-tools'
+import { queryNodes } from '@fabrics/core/runtime'
+import type { ScenePort } from '@fabrics/editor/distribution'
 import { Euler, Quaternion, Vector3 } from 'three'
 import { pipeFittingLegLength } from '../pipe-fitting/ports'
 

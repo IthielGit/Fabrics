@@ -1,4 +1,4 @@
-import { BaseNode, nodeType, objectId } from '@pascal-app/core'
+import { BaseNode, nodeType, objectId } from '@fabrics/core'
 import { z } from 'zod'
 export const FLOOR_STANDING_TOILET = 'bath-space:floor-standing-toilet'
 const metres = (min: number, max: number, value: number) =>

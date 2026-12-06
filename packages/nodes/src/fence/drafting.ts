@@ -14,7 +14,7 @@ import {
   snapPointAlongAngleRay,
   useScene,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   findWallSnapTarget,
   getSegmentGridStep,
@@ -23,8 +23,8 @@ import {
   triggerSFX,
   useEditor,
   type WallPlanPoint,
-} from '@pascal-app/editor'
-import { getLevelPresentationY, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { getLevelPresentationY, useViewer } from '@fabrics/viewer'
 
 export type FencePlanPoint = WallPlanPoint
 

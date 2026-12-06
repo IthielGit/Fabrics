@@ -11,8 +11,8 @@ import {
   type ProjectFileToolExecutor,
   recordMade,
   type SceneNodes,
-} from '@pascal-app/core/agent-operations'
-import { untracked } from '@pascal-app/core/runtime'
+} from '@fabrics/core/agent-operations'
+import { untracked } from '@fabrics/core/runtime'
 import type { SceneBridge } from './bridge/scene-bridge'
 import { createSceneOperations, type SceneOperations } from './operations'
 import { registerPrompts } from './prompts'

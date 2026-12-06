@@ -1,4 +1,4 @@
-import { ColumnNode } from '@pascal-app/core'
+import { ColumnNode } from '@fabrics/core'
 import { createColumnShaftGeometry, createColumnSpiralGeometry } from '../geometry'
 import { columnShaftLayout } from '../shape'
 

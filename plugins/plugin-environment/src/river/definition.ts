@@ -4,8 +4,8 @@ import {
   type AnyNodeId,
   type NodeDefinition,
   type ParametricDescriptor,
-} from '@pascal-app/core'
-import type { FloorplanNodeExtension } from '@pascal-app/editor'
+} from '@fabrics/core'
+import type { FloorplanNodeExtension } from '@fabrics/editor'
 import { buildRiverFloorplan } from './floorplan'
 import { buildRiverBakeGeometry, buildRiverBakeGeometryAsync, buildRiverGeometry } from './geometry'
 import { RIVER_KIND, RiverNode, type RiverNode as RiverNodeType } from './schema'

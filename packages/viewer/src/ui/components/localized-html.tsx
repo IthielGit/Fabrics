@@ -1,6 +1,6 @@
 'use client'
 
-import { PascalI18nProvider, usePascalI18n } from '@pascal-app/core'
+import { PascalI18nProvider, usePascalI18n } from '@fabrics/core'
 import { Html as DreiHtml } from '@react-three/drei'
 import { type ComponentProps, forwardRef } from 'react'
 

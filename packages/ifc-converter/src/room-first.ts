@@ -14,8 +14,8 @@ import {
   union,
   type WallNode,
   type ZoneNode,
-} from '@pascal-app/core'
-import { migrateRoomZones } from '@pascal-app/core/scene-migrations'
+} from '@fabrics/core'
+import { migrateRoomZones } from '@fabrics/core/scene-migrations'
 import { nextId } from './ids'
 
 /**

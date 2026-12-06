@@ -1,6 +1,6 @@
 import { ConnectInlets, ConnectSkimmers, ConnectDrains } from './connect-pool-pipes'
 import { planPoolFittings } from '../design/pool-fitting-layout'
-import { useScene, type ParamGroup, type ParametricDescriptor } from '@pascal-app/core'
+import { useScene, type ParamGroup, type ParametricDescriptor } from '@fabrics/core'
 import { POOL_ENTRY_FEATURES } from '../design/entry-features'
 import { POOL_FLOOR_PROFILES } from '../design/depth-profile'
 import { POOL_SHAPES, createPoolShapePolygon, isDrawnPoolShape } from '../design/shapes'

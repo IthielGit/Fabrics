@@ -1,7 +1,7 @@
 'use client'
 
-import { isDeckSlab, useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { isDeckSlab, useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect } from 'react'
 import { createSlabDependencyTracker } from './dependency-tracker'
 

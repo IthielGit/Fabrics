@@ -13,7 +13,7 @@ import {
   sceneRegistry,
   subscribeSceneCommits,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useFrame } from '@react-three/fiber'
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { Box3, type Object3D, Vector3 } from 'three'

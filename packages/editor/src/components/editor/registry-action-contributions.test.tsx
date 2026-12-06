@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test'
-import { type AnyNode, type MechanismPart, registerNode, useInteractive } from '@pascal-app/core'
+import { type AnyNode, type MechanismPart, registerNode, useInteractive } from '@fabrics/core'
 import type { MouseEvent, ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import {

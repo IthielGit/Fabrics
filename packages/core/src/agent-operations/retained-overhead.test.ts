@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { sceneViewInterior, verifyScene } from '@pascal-app/core/agent-operations'
+import { sceneViewInterior, verifyScene } from '@fabrics/core/agent-operations'
 import {
   type AnyNode,
   BuildingNode,
@@ -7,7 +7,7 @@ import {
   ItemNode,
   LevelNode,
   WallNode,
-} from '@pascal-app/core/schema'
+} from '@fabrics/core/schema'
 
 const asset = {
   id: 'retained',

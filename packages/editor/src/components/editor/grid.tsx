@@ -1,12 +1,12 @@
 'use client'
 
-import { type AnyNodeId, emitter, type GridEvent, sceneRegistry } from '@pascal-app/core'
+import { type AnyNodeId, emitter, type GridEvent, sceneRegistry } from '@fabrics/core'
 import {
   GRID_LAYER,
   getSceneTheme,
   useImmersiveXRPresentation,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DoubleSide, type Mesh, PlaneGeometry, Quaternion, Vector2, Vector3 } from 'three'

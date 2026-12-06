@@ -2,7 +2,7 @@ import {
   normalAt,
   surfaceHeightAt,
   type TerrainField,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import {
   Color,

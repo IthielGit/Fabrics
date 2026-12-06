@@ -19,8 +19,8 @@ import {
   useLocale,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { Check, ChevronDown, ChevronRight } from 'lucide-react'
 import Image from 'next/image'
 import { type ReactNode, useMemo, useState } from 'react'
@@ -34,9 +34,9 @@ import {
   roomFloorOwner,
   roomFootprint,
 } from '../../../lib/floor-footprints'
-import { formatLinearMeasurement } from '@pascal-app/core'
+import { formatLinearMeasurement } from '@fabrics/core'
 import { startMezzanineDraft } from '../../../lib/mezzanine-draft'
-import { resolveRoomAssemblyHeights } from '@pascal-app/viewer/ui'
+import { resolveRoomAssemblyHeights } from '@fabrics/viewer/ui'
 import { type FloorChoice, roomBuiltOn, separateFloorSummary } from '../../../lib/room-built-on'
 import type { RoomConstructionState } from '../../../lib/room-construction'
 import { roomConstructionState } from '../../../lib/room-construction'
@@ -58,7 +58,7 @@ import {
   unlockRoomOutsideFaces,
 } from '../../../lib/room-construction-commands'
 import { ownFloorElevationBounds } from '../../../lib/room-handle-drag'
-import type { RoomSelectionRecord } from '@pascal-app/viewer/ui'
+import type { RoomSelectionRecord } from '@fabrics/viewer/ui'
 import { cn } from '../../../lib/utils'
 import { roomPorchFramingCounts } from '../../../lib/room-construction'
 import { applyRoomPlan } from '../../../lib/room-structure-commands'
@@ -70,16 +70,16 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@pascal-app/viewer/ui'
-import { Switch } from '@pascal-app/viewer/ui'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
+import { Switch } from '@fabrics/viewer/ui'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@fabrics/viewer/ui'
 import { localizedFloorFootprintName } from '../../../i18n/floor-footprint-name'
 import { messageWithSlot } from '../../../i18n/message-slot'
 import { nodeLabel } from '../../../i18n/node-messages'
 import { DeckBoardsFields } from './deck-boards-fields'
 import { RoomOpeningsField } from './room-openings-field'
 import { ShapeChoice } from './shape-choice'
-import { displayRoomName } from '@pascal-app/viewer/ui'
+import { displayRoomName } from '@fabrics/viewer/ui'
 
 /** The buttons a row offers — derived together with its presence. */
 export function constructionActions(state: RoomConstructionState, part: RoomConstructionPart) {
@@ -381,7 +381,7 @@ export function BuiltOnField({ zoneId }: { zoneId: string }) {
  */
 export function roomInsideHeight(
   room: RoomSelectionRecord,
-  nodes: Record<string, import('@pascal-app/core').AnyNode>,
+  nodes: Record<string, import('@fabrics/core').AnyNode>,
 ): { floor: number; ceiling: number | null; height: number | null } {
   const { floorY, wallTops, ceiling } = resolveRoomAssemblyHeights(room, nodes)
   const top = ceiling?.y ?? (wallTops.size ? Math.max(...wallTops.values()) : null)
@@ -790,8 +790,8 @@ export function RoomFloorConstructionField({ zoneId }: { zoneId: string }) {
  * or on the ground); upstairs, its lift above resting on the walls below.
  */
 function footprintStanding(
-  nodes: Record<string, import('@pascal-app/core').AnyNode>,
-  plate: import('@pascal-app/core').SlabNode,
+  nodes: Record<string, import('@fabrics/core').AnyNode>,
+  plate: import('@fabrics/core').SlabNode,
 ) {
   const supported = floorFootprintSupportClass(nodes, plate) === 'supported'
   return {
@@ -802,7 +802,7 @@ function footprintStanding(
 
 /** Rooms sharing any of `wallIds` with `zoneId`, by name. */
 function sharingRoomNames(
-  nodes: Record<string, import('@pascal-app/core').AnyNode>,
+  nodes: Record<string, import('@fabrics/core').AnyNode>,
   zoneId: string,
   wallIds: readonly string[],
 ) {

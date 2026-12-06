@@ -1,7 +1,7 @@
-import { terrainFieldOf, type AnyNode, type SiteNode } from '@pascal-app/core'
-import { CATALOG_ITEMS } from '@pascal-app/editor'
-import { resolveAssetUrl } from '@pascal-app/viewer'
-import type { ViewerPresentationExportContext } from '@pascal-app/viewer'
+import { terrainFieldOf, type AnyNode, type SiteNode } from '@fabrics/core'
+import { CATALOG_ITEMS } from '@fabrics/editor'
+import { resolveAssetUrl } from '@fabrics/viewer'
+import type { ViewerPresentationExportContext } from '@fabrics/viewer'
 import {
   BufferAttribute,
   BufferGeometry,
@@ -931,7 +931,7 @@ async function buildTrees(
 ): Promise<Group> {
   const root = new Group()
   root.name = CATEGORY_NAMES.trees
-  // @pascal-app/tree performs browser-only image work, so keep it out of the server module graph.
+  // @fabrics/tree performs browser-only image work, so keep it out of the server module graph.
   const treeModule = await import('./neighborhood-trees')
   if (naturalPlan) {
     const naturalTrees = deriveNaturalTreeRenderPlan(naturalPlan, boundary)

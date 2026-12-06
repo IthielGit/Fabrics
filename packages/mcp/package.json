@@ -1,5 +1,5 @@
 {
-  "name": "@pascal-app/mcp",
+  "name": "@fabrics/mcp",
   "version": "1.1.5",
   "description": "Model Context Protocol server for Pascal 3D editor",
   "mcpName": "app.pascal/editor",
@@ -62,20 +62,20 @@
     "prepublishOnly": "bun run build && bun test && bun run smoke:node"
   },
   "peerDependencies": {
-    "@pascal-app/core": "^1.1.5"
+    "@fabrics/core": "^1.1.5"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.6",
     "@modelcontextprotocol/node": "^2.1.2",
     "@modelcontextprotocol/server": "^2.4.0",
-    "@pascal-app/geometry-script": "^1.1.5",
+    "@fabrics/geometry-script": "^1.1.5",
     "@pascal-app/lingo": "^0.5.0",
     "zod": ">=4.6.7 <4.7"
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "^2.4.0",
-    "@pascal-app/core": "^1.1.5",
-    "@pascal/typescript-config": "*",
+    "@fabrics/core": "^1.1.5",
+    "@fabrics/typescript-config": "*",
     "@types/node": "^26.6.6",
     "typescript": "7.0.2"
   },

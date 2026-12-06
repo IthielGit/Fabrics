@@ -3,8 +3,8 @@ import {
   DuctSegmentNode,
   PipeFittingNode,
   PipeSegmentNode,
-} from '@pascal-app/core'
-import type { RunBodyHit, ScenePort } from '@pascal-app/editor/distribution'
+} from '@fabrics/core'
+import type { RunBodyHit, ScenePort } from '@fabrics/editor/distribution'
 import { Euler, Matrix4, Quaternion, Vector3 } from 'three'
 import { fittingLegLength } from '../duct-fitting/ports'
 import {

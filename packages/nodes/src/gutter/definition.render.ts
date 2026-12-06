@@ -1,4 +1,4 @@
-import { GutterNode as GutterNodeSchema, gutterSlots } from '@pascal-app/core'
+import { GutterNode as GutterNodeSchema, gutterSlots } from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { buildGutterFloorplan } from './floorplan'
 import { GutterNode } from './schema'

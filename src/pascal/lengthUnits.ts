@@ -2,8 +2,8 @@
 // en m² à 2 décimales, partout (étiquettes, cotes, panneaux, saisie au clavier). Choix de
 // l'utilisateur du 2026-12-05 (avant : mm entiers, M19 B1). Pascal stocke en mètres (D79) ; seule
 // sa notation d'affichage est réglée ici.
-import { configureMeasurementDisplay } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { configureMeasurementDisplay } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 
 interface UnitState {
   unit: 'metric' | 'imperial'

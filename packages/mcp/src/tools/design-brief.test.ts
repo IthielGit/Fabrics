@@ -3,14 +3,14 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
-import { assetCatalogSource } from '@pascal-app/core/agent-operations'
-import { DESIGN_EXAMPLE } from '@pascal-app/core/procedural-items'
+import { assetCatalogSource } from '@fabrics/core/agent-operations'
+import { DESIGN_EXAMPLE } from '@fabrics/core/procedural-items'
 import {
   type AnyNode,
   type AssetInput,
   type CompiledGeometryScript,
   GeometryArtifactManifest,
-} from '@pascal-app/core/schema'
+} from '@fabrics/core/schema'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { createPascalMcpServer } from '../server'
 import { SqliteSceneStore } from '../storage/sqlite-scene-store'

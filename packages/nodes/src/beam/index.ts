@@ -1,2 +1,2 @@
-export { BeamNode } from '@pascal-app/core'
+export { BeamNode } from '@fabrics/core'
 export { beamDefinition } from './definition'

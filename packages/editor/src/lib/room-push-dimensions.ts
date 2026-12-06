@@ -6,7 +6,7 @@ import {
   type Point,
   type SeparatorNode,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 /**
  * A live room dimension shown while a wall (or mezzanine edge) is pushed: from

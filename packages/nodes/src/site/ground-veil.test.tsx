@@ -11,7 +11,7 @@ import {
   SlabNode,
   useScene,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   groundHoleOpenNode,
   groundWindowBoxNow,
@@ -19,7 +19,7 @@ import {
   SITE_GROUND,
   setSurfaceRaycastLayers,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import { type Line, type Mesh, type Object3D, Raycaster, Vector3 } from 'three'
 import type { MeshBasicNodeMaterial } from 'three/webgpu'
@@ -565,7 +565,7 @@ test('a scene with no level below grade has no hole and no pit', async () => {
 })
 
 test('capture ownership includes both lot and portaled horizon, and restores their veil state', async () => {
-  const { siteGround, siteSurfaces, temporarilyVeilGround } = await import('@pascal-app/viewer')
+  const { siteGround, siteSurfaces, temporarilyVeilGround } = await import('@fabrics/viewer')
   const site = lot(false)
   setNodes([site])
   useViewer.setState({ groundMode: 'auto', groundWindowVeiled: false, walkthroughMode: false })

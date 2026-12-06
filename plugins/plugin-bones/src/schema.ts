@@ -1,11 +1,11 @@
-import { BaseNode, nodeType, objectId } from '@pascal-app/core'
+import { BaseNode, nodeType, objectId } from '@fabrics/core'
 import { z } from 'zod'
 import { DEFAULT_LENGTH, LUMBER_ORIENTATIONS, LUMBER_SIZES } from './lumber'
 
 /**
  * A single piece of dimensional lumber placed loose in the scene — the atom of
  * the Bones plugin. Composed from the public `BaseNode` exactly like built-in
- * kinds; `objectId`/`nodeType` come from `@pascal-app/core`, so this persists
+ * kinds; `objectId`/`nodeType` come from `@fabrics/core`, so this persists
  * in scene JSON with no host internals.
  *
  * Inferred framing (studs/plates/headers generated from walls) will use its own

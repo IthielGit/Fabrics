@@ -1,4 +1,4 @@
-import { registerCompiledMessages } from '@pascal-app/core'
+import { registerCompiledMessages } from '@fabrics/core'
 import { messages } from './locales/en-XA/messages'
 
 export const PSEUDO_LOCALE = 'en-XA'

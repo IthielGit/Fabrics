@@ -4,15 +4,15 @@ import {
   nodeRegistry,
   type RoofNode,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   duplicateNodeAndPickUp,
   type NodePanelModel,
   type PanelRow,
   triggerSFX,
   useEditor,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 
 export const roofPanelModel: NodePanelModel<RoofNode> = {
   rows({ node, nodes, update }) {

@@ -1,4 +1,4 @@
-import { type AnyNodeId, type ColumnNode, useLiveNodeOverrides, useScene } from '@pascal-app/core'
+import { type AnyNodeId, type ColumnNode, useLiveNodeOverrides, useScene } from '@fabrics/core'
 import { planColumnEdit } from './hosted-resize'
 
 /** A property gesture owns only the fields it previews, including hosted-child positions. */

@@ -13,7 +13,7 @@ import {
   usePascalI18n,
   useScene,
   WindowNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   cn,
   duplicateNodeAndPickUp,
@@ -22,8 +22,8 @@ import {
   SliderControl,
   triggerSFX,
   useEditor,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useCallback, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { DormerActionsSection } from './panel-actions-section'

@@ -10,8 +10,8 @@ import {
   type WallConstructionOptions,
   type WallNode,
   wallClosesRoom,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import {
   chainEndJoinsExistingWall,
   WALL_CONNECT_SNAP_RADIUS,

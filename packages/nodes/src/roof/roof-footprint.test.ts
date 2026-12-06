@@ -8,7 +8,7 @@ import {
   type WallEvent,
   WallNode,
   ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   isStandardRoofWallEligible,
   parseRoofFootprintSource,

@@ -1,13 +1,13 @@
 'use client'
 
-import { type MessageDescriptor, usePascalI18n } from '@pascal-app/core'
+import { type MessageDescriptor, usePascalI18n } from '@fabrics/core'
 import { Plus } from 'lucide-react'
 import type { ComponentType, ReactNode } from 'react'
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import { cn } from './../../../lib/utils'
 
 export type PanelId = string

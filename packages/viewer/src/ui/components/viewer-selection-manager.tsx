@@ -1,6 +1,6 @@
 'use client'
 
-import { type AnyNodeId, emitter, type NodeEvent, sceneRegistry, useScene } from '@pascal-app/core'
+import { type AnyNodeId, emitter, type NodeEvent, sceneRegistry, useScene } from '@fabrics/core'
 import { useThree } from '@react-three/fiber'
 import { useEffect } from 'react'
 import { selectionClickAllowed } from '../../lib/pointer-gesture'

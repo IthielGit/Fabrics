@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { type AnyNode, DuctFittingNode, nodeRegistry, registerNode } from '@pascal-app/core'
+import { type AnyNode, DuctFittingNode, nodeRegistry, registerNode } from '@fabrics/core'
 import { ductFittingDefinition } from '../duct-fitting/definition'
 import { getDuctFittingPorts } from '../duct-fitting/ports'
 import { createDuctRunEndCap } from '../shared/automatic-run-end-cap'
@@ -230,8 +230,8 @@ describe('duct continuation', () => {
 })
 
 test('drafting from an equipment collar inherits its section and system', async () => {
-  const { hvacEquipmentDefinition } = await import('@pascal-app/nodes')
-  const { HvacEquipmentNode } = await import('@pascal-app/core')
+  const { hvacEquipmentDefinition } = await import('@fabrics/nodes')
+  const { HvacEquipmentNode } = await import('@fabrics/core')
   const restore = nodeRegistry._snapshot()
   try {
     registerNode(hvacEquipmentDefinition)

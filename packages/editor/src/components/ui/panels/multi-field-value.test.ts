@@ -11,7 +11,7 @@ import {
   useLiveNodeOverrides,
   useScene,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   buildMultiNodePatches,
   commitMultiNodeFields,

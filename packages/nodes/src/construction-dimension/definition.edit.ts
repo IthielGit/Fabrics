@@ -1,6 +1,6 @@
-import { measurementAnchorReferenceNodeIds } from '@pascal-app/core'
+import { measurementAnchorReferenceNodeIds } from '@fabrics/core'
 
-import type { FloorplanNodeExtension } from '@pascal-app/editor'
+import type { FloorplanNodeExtension } from '@fabrics/editor'
 import type { NodeEditContribution } from '../definition-contributions'
 import { resolveConstructionDimensionForDrawing } from './drawing-coordination'
 import {

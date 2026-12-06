@@ -14,7 +14,7 @@ import {
   type WallNode,
   type WindowNode,
   type ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { convertIfcToPascal, type PascalSceneGraph } from '../src'
 import { loadScene } from './load-scene'
 

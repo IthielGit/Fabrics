@@ -1,6 +1,6 @@
 'use client'
 
-import { initSpatialGridSync, useScene } from '@pascal-app/core'
+import { initSpatialGridSync, useScene } from '@fabrics/core'
 import {
   applySceneGraphToEditor,
   FirstPersonControls,
@@ -16,8 +16,8 @@ import {
   ViewerStage,
   type ViewerStageMode,
   WalkthroughHud,
-} from '@pascal-app/editor'
-import { InteractiveSystem, SceneEnvironment, useViewer, Viewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { InteractiveSystem, SceneEnvironment, useViewer, Viewer } from '@fabrics/viewer'
 import Image from 'next/image'
 import { Component, type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'

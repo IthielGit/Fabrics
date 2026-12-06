@@ -1,4 +1,4 @@
-import { preserveGltfUnlit } from '@pascal-app/viewer'
+import { preserveGltfUnlit } from '@fabrics/viewer'
 import { DefaultLoadingManager, Group, LoadingManager } from 'three'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { type GLTF, GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'

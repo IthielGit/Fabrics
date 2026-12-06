@@ -11,7 +11,7 @@ import {
   getWallThickness,
   type Point,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 /** Walls count as parallel within about 0.6°. */
 const PARALLEL_SIN = 0.01

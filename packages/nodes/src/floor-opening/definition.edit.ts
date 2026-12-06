@@ -1,4 +1,4 @@
-import type { FloorOpeningNode } from '@pascal-app/core'
+import type { FloorOpeningNode } from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import {
   floorOpeningAddVertexAffordance,

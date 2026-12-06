@@ -1,4 +1,4 @@
-import type { ParametricDescriptor } from '@pascal-app/core'
+import type { ParametricDescriptor } from '@fabrics/core'
 import type { PoolDrainNode } from '../core/schema'
 
 export const poolDrainParametrics: ParametricDescriptor<PoolDrainNode> = {

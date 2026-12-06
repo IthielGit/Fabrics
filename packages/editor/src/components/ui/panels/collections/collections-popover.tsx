@@ -1,7 +1,7 @@
 'use client'
 
-import type { AnyNodeId, CollectionId } from '@pascal-app/core'
-import { useScene, usePascalI18n } from '@pascal-app/core'
+import type { AnyNodeId, CollectionId } from '@fabrics/core'
+import { useScene, usePascalI18n } from '@fabrics/core'
 import {
   Check,
   ChevronDown,
@@ -21,12 +21,12 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import { cn } from '../../../../lib/utils'
 
 interface CollectionsPopoverProps {

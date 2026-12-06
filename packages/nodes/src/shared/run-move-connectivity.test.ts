@@ -8,7 +8,7 @@ import {
   registerNode,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { pipeFittingDefinition } from '../pipe-fitting/definition'
 import { pipeSegmentDefinition } from '../pipe-segment/definition'
 import { startRunMoveConnectivity } from './run-move-connectivity'

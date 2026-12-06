@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import {
   bathroomIssues,
   levelFixtures,

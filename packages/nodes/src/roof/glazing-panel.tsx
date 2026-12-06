@@ -10,8 +10,8 @@ import {
   supportsRoofGlazing,
   useLiveNodeOverrides,
   usePascalI18n,
-} from '@pascal-app/core'
-import { PanelSection, SegmentedControl, ToggleControl } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { PanelSection, SegmentedControl, ToggleControl } from '@fabrics/editor'
 import { useEffect, useMemo } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import {

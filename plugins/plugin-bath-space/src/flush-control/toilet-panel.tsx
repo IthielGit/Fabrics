@@ -1,8 +1,8 @@
 'use client'
 import { PanelSection, PanelButton } from '../inspector-controls'
-import { useScene, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { useScene, type AnyNode, type AnyNodeId } from '@fabrics/core'
 
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { WALL_FLUSH_PLATE, CISTERN_FLUSH_CONTROL } from './schema'
 import type { ToiletNode } from './attachment'
 import { defaultToiletControl, toiletFlushControls } from './attachment'

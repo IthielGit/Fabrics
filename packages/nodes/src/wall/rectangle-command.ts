@@ -8,7 +8,7 @@ import {
   type WallConstructionOptions,
   type WallNode,
   type WallPlanPoint,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 export function createWallRectangle(
   levelId: AnyNodeId,

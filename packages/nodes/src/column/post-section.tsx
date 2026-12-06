@@ -16,9 +16,9 @@ import {
   framingPostTopAt,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
-import { MetricControl, PanelSection, SegmentedControl } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { MetricControl, PanelSection, SegmentedControl } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { electedPostFoot } from './post-placement'
 
 /** Sawn lumber for a post kept dry inside; a post's default is treated (`FRAMING_POST_MATERIAL_REF`). */

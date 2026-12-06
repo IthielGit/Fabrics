@@ -25,7 +25,7 @@ import {
   WallNode,
   WindowNode,
   ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type {
   AxisElement,
   CanvasElement,

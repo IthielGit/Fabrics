@@ -1,7 +1,7 @@
 'use client'
 
-import type { FloorplanGeometry } from '@pascal-app/core'
-import { getRevealPlanState, type RevealPlanState, subscribeRevealTicks } from '@pascal-app/viewer'
+import type { FloorplanGeometry } from '@fabrics/core'
+import { getRevealPlanState, type RevealPlanState, subscribeRevealTicks } from '@fabrics/viewer'
 import { type RefObject, useEffect } from 'react'
 
 /** A node's plan centreline, from its start: what a growing reveal follows. */

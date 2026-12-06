@@ -5,7 +5,7 @@ import {
   DormerNode,
   type WindowEvent,
   WindowNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Object3D } from 'three'
 import {
   dormerEventFromHostedWindow,

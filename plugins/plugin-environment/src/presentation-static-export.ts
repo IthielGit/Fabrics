@@ -1,4 +1,4 @@
-import type { ViewerPresentationExportContext } from '@pascal-app/viewer'
+import type { ViewerPresentationExportContext } from '@fabrics/viewer'
 import { EnvironmentConfigurationSchema } from './presentation-configuration'
 import type { EnvironmentConfiguration } from './presentation-configuration'
 import { useEnvironmentStore } from './store'

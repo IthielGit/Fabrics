@@ -1,4 +1,4 @@
-import type { AnyNode, WallNode } from '@pascal-app/core'
+import type { AnyNode, WallNode } from '@fabrics/core'
 import { isPascalAuthored } from './cleanup'
 import { nextId } from './ids'
 

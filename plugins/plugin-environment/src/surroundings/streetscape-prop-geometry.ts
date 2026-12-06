@@ -1,5 +1,5 @@
 /*
- * Presentation geometry derived from @pascal-app/plugin-streetscape at
+ * Presentation geometry derived from @fabrics/plugin-streetscape at
  * commit 1c04ec9ccb3fa8124ec56dfc1026567cbbc51aef:
  * - src/street-light-geometry.ts and src/street-light-model.tsx
  * - src/street-infrastructure-geometry.ts and src/street-infrastructure-model.tsx

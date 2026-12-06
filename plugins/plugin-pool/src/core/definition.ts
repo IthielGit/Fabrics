@@ -1,7 +1,7 @@
 import { poolBasinFloorplan } from '../rendering/basin-floorplan'
 import { planPath, poolPlanPoint } from '../rendering/plan-frame'
 import { buildPoolOutlines } from '../design/outlines'
-import type { FloorplanGeometry, GeometryContext, HandleDescriptor, MovableConfig, NodeDefinition } from '@pascal-app/core'
+import type { FloorplanGeometry, GeometryContext, HandleDescriptor, MovableConfig, NodeDefinition } from '@fabrics/core'
 import { Euler, Vector3 } from 'three'
 import { getPoolDepthRange } from '../design/depth-profile'
 import { poolParametrics } from '../editor/parametrics'

@@ -16,15 +16,15 @@ import {
   spatialGridManager,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   preloadRegistryToolModules,
   StairEditSystem,
   ToolManager,
   useAlignmentGuides,
   useEditor,
-} from '@pascal-app/editor'
-import { OVERLAY_LAYER, StairSystem, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { OVERLAY_LAYER, StairSystem, useViewer } from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import { createElement } from 'react'
 import {

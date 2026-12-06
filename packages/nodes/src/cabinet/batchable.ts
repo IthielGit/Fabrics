@@ -1,4 +1,4 @@
-import type { AnyNode, BatchableConfig } from '@pascal-app/core'
+import type { AnyNode, BatchableConfig } from '@fabrics/core'
 import type { CabinetModuleNode, CabinetNode } from './schema'
 import { compartmentCooktopBurnersOn, stackForCabinet } from './stack'
 

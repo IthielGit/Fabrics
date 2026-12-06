@@ -5,7 +5,7 @@ import {
   RoofSegmentNode,
   roofBuildUpPatch,
   roofSegmentEaveProfile,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import * as THREE from 'three'
 import { generateRoofSegmentGeometry, getRoofSegmentBrushes } from './roof-system'
 

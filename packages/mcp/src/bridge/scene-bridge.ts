@@ -14,16 +14,16 @@ import {
   resumeSceneHistory,
   resumeSpaceDetection,
   structureChangeBatch,
-} from '@pascal-app/core'
-import type { SceneGraph } from '@pascal-app/core/clone-scene-graph'
+} from '@fabrics/core'
+import type { SceneGraph } from '@fabrics/core/clone-scene-graph'
 import {
   declareActionDependencies,
   liveSceneRuntime,
   materialize,
   runAsSettledSceneStep,
   type SceneRuntime,
-} from '@pascal-app/core/runtime'
-import type { AnyNode, Collection, CollectionId, SceneMaterialId } from '@pascal-app/core/schema'
+} from '@fabrics/core/runtime'
+import type { AnyNode, Collection, CollectionId, SceneMaterialId } from '@fabrics/core/schema'
 import {
   type AnyNodeId,
   AnyNode as AnyNodeSchema,
@@ -31,7 +31,7 @@ import {
   generateId,
   parseNode,
   SceneMaterial,
-} from '@pascal-app/core/schema'
+} from '@fabrics/core/schema'
 import type { SceneMeta } from '../storage/types'
 import { InMemoryAgentSession } from './agent-session'
 
@@ -58,8 +58,8 @@ export type ActiveSceneMeta = Pick<
 type SetSceneExtra = Parameters<ReturnType<SceneRuntime['store']['getState']>['setScene']>[2]
 
 /**
- * Headless bridge to a `@pascal-app/core` scene store: the editor's own (the default), or a
- * detached scene's (`@pascal-app/core/runtime`), whose host passes it as `runtime`.
+ * Headless bridge to a `@fabrics/core` scene store: the editor's own (the default), or a
+ * detached scene's (`@fabrics/core/runtime`), whose host passes it as `runtime`.
  *
  * All mutation flows through the real core store so undo/redo works via Zundo. Reads go through
  * the runtime's reader (recorded on a detached scene), and writes run in its scope: its history

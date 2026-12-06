@@ -1,6 +1,6 @@
 // The window tool's placement choices: the chips [O] Type and [L] Style.
 
-import type { CornerBlockReason, ToolHint, WindowNode } from '@pascal-app/core'
+import type { CornerBlockReason, ToolHint, WindowNode } from '@fabrics/core'
 import {
   getWindowStyleOverrides,
   NEW_WINDOW_FRAME_THICKNESS,
@@ -10,13 +10,13 @@ import {
   type WindowStyle,
   windowTakesStyle,
   windowTypeFields,
-} from '@pascal-app/core/building'
+} from '@fabrics/core/building'
 import {
   CORNER_BLOCK_NOTES,
   type CornerSnapHint,
   cornerHintRows,
   useCornerSnapHint,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { create } from 'zustand'
 
 /** The window panel's Window Type row and the tool's Type chip. */

@@ -1,5 +1,5 @@
-import { applySceneGraphToEditor, Editor, showSidebarPanel, type SceneGraph } from '@pascal-app/editor'
-import { EditorViewerToolbarLeft, EditorViewerToolbarRight } from '@pascal-app-host/viewer-toolbar'
+import { applySceneGraphToEditor, Editor, showSidebarPanel, type SceneGraph } from '@fabrics/editor'
+import { EditorViewerToolbarLeft, EditorViewerToolbarRight } from '@fabrics-host/viewer-toolbar'
 import { Calculator, Coins, History, ListChecks, MessageSquare, ScrollText } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react'
 import { Link, useParams } from 'react-router'

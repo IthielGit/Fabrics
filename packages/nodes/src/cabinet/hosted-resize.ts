@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId, HandleDescriptor, SceneApi } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId, HandleDescriptor, SceneApi } from '@fabrics/core'
 import { hostedChildUpdates, planHostedEdit, withHostedChildren } from '../shared/hosted-resize'
 
 import { cabinetSurfaceProvider } from './surfaces'

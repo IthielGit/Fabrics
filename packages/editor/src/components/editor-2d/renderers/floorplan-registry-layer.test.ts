@@ -6,14 +6,14 @@ import type {
   FloorplanGeometry,
   FloorplanPalette,
   LiveNodeOverrides,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type AnyNodeDefinition,
   emitter,
   floorplanGeometryMetadata,
   nodeRegistry,
   registerNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { z } from 'zod'

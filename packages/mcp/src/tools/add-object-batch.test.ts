@@ -10,7 +10,7 @@ import {
   GeometryArtifactManifest,
   ItemNode,
   LevelNode,
-} from '@pascal-app/core/schema'
+} from '@fabrics/core/schema'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { createPascalMcpServer } from '../server'
 import { SqliteSceneStore } from '../storage/sqlite-scene-store'

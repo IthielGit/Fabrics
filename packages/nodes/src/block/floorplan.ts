@@ -8,7 +8,7 @@ import {
   pointInPolygon2D,
   readFloorplanContext,
   unionPolygons,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 /**
  * The plan cut: a floor plan is the storey sliced 4 ft above the floor and

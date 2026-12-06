@@ -1,13 +1,13 @@
 'use client'
-import { sceneRegistry } from '@pascal-app/core'
+import { sceneRegistry } from '@fabrics/core'
 import { createPortal } from '@react-three/fiber'
 import {
   CursorSphere,
   DraftMeasurementLabel,
   EDITOR_LAYER,
   formatLinearMeasurement,
-} from '@pascal-app/editor'
-import { getSceneTheme, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { getSceneTheme, useViewer } from '@fabrics/viewer'
 import { useDividerDraft } from './session'
 
 /** Unit boxes stay mounted while pointer motion changes only their transforms. */

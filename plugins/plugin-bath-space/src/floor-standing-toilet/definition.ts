@@ -1,6 +1,6 @@
 import { toiletLayout } from './schema'
 import { clearToiletControlLinks } from '../flush-control/attachment'
-import { type AnyNode, type AnyNodeId, type NodeDefinition } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, type NodeDefinition } from '@fabrics/core'
 import { FloorStandingToiletNode, FLOOR_STANDING_TOILET } from './schema'
 import { buildFloorStandingToiletGeometry, toiletGeometryKey } from './geometry'
 import { toiletFloorplan, toiletFloorplanMove } from './floorplan'

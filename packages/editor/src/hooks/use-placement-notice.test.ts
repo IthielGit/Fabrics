@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { type AnyNode, registerNode } from '@pascal-app/core'
+import { type AnyNode, registerNode } from '@fabrics/core'
 import {
   placementNoticeOf,
   previewPlacementNoticeOf,

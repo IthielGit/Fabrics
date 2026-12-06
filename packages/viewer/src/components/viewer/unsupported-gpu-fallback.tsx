@@ -1,4 +1,4 @@
-import { usePascalI18n } from '@pascal-app/core'
+import { usePascalI18n } from '@fabrics/core'
 export function UnsupportedGpuViewerFallback() {
   const i18n = usePascalI18n()
   return (

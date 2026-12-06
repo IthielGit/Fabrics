@@ -1,4 +1,4 @@
-import { BaseNode, MaterialSchema, nodeType, objectId } from '@pascal-app/core'
+import { BaseNode, MaterialSchema, nodeType, objectId } from '@fabrics/core'
 import { z } from 'zod'
 import { curvePointsSchema } from './freehand-curve'
 

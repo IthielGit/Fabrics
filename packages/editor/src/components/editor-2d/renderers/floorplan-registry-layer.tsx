@@ -41,7 +41,7 @@ import {
   WALL_PUSH_AFFORDANCE,
   type WallPullGripPayload,
   withFloorplanGeometryMetadata,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   beginPerfAction,
   cancelPerfAction,
@@ -49,7 +49,7 @@ import {
   useRevealPlanActive,
   useRevealWaiting,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import {
   FloorplanDimensionRenderer,
   FloorplanGeometryRenderer,
@@ -57,7 +57,7 @@ import {
   resolveFloorplanLabelAngle,
   selectionModifiersFromEvent,
   updateSvgFloorplanLabelOrientations,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import {
   type ComponentProps,
   memo,

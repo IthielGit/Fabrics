@@ -20,8 +20,8 @@ import {
   useScene,
   type WindowNode,
   type ZoneNode,
-} from '@pascal-app/core'
-import { evaluateRecipe } from '@pascal-app/core/procedural-items'
+} from '@fabrics/core'
+import { evaluateRecipe } from '@fabrics/core/procedural-items'
 import {
   decorateProceduralEmission,
   getPascalTextureRef,
@@ -33,8 +33,8 @@ import {
   snapLevelsToTruePositions,
   type ViewerPresentationContribution,
   viewerPresentationRegistry,
-} from '@pascal-app/viewer'
-import { nodeDisplayLabel } from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer'
+import { nodeDisplayLabel } from '@fabrics/viewer/ui'
 import type { Object3D } from 'three'
 import * as THREE from 'three'
 import {

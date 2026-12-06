@@ -1,4 +1,4 @@
-import { type AnyNode, type AnyNodeId, useScene } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, useScene } from '@fabrics/core'
 import { z } from 'zod'
 import { PlantNode } from '../plant/domain/schema'
 import { PLANT_PRESET_BY_KEY } from '../plant/domain/catalog'

@@ -1,4 +1,4 @@
-import type { HandleDescriptor, NodeDefinition } from '@pascal-app/core'
+import type { HandleDescriptor, NodeDefinition } from '@fabrics/core'
 import { buildTwinArmMedianLightFloorplan } from './twin-arm-median-light-floorplan'
 import { resolveTwinArmMedianLightLayout } from './twin-arm-median-light-geometry'
 import { twinArmMedianLightParametrics } from './twin-arm-median-light-parametrics'

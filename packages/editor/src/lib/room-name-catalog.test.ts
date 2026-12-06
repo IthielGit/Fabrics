@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
-import { type AnyNode, ZoneNode } from '@pascal-app/core'
-import { ROOM_NAME_MESSAGES } from '@pascal-app/viewer/ui'
+import { type AnyNode, ZoneNode } from '@fabrics/core'
+import { ROOM_NAME_MESSAGES } from '@fabrics/viewer/ui'
 import {
   MEZZANINE_NAME_SECTION,
   numberedRoomName,

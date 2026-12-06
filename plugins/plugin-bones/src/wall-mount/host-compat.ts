@@ -1,9 +1,9 @@
-import * as core from '@pascal-app/core'
-import { pauseSceneHistory, resumeSceneHistory, sceneRegistry, useScene } from '@pascal-app/core'
+import * as core from '@fabrics/core'
+import { pauseSceneHistory, resumeSceneHistory, sceneRegistry, useScene } from '@fabrics/core'
 
 /**
  * Feature-detected bridges to host machinery newer than the pinned
- * @pascal-app/core types (0.9.2). The host app resolves the WORKSPACE core at
+ * @fabrics/core types (0.9.2). The host app resolves the WORKSPACE core at
  * runtime (1.0.0-beta.x), which ships both APIs; standalone plugin tests run
  * against the pinned npm build, which ships only the refcounted pause pair.
  * Same pattern as the `parentFrame` capability casts in device/service

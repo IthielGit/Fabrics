@@ -1,8 +1,8 @@
 'use client'
 
-import { acquireSceneHistoryPause, type AnyNode, type AnyNodeId, useLiveNodeOverrides, useScene } from '@pascal-app/core'
-import { EDITOR_LAYER } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { acquireSceneHistoryPause, type AnyNode, type AnyNodeId, useLiveNodeOverrides, useScene } from '@fabrics/core'
+import { EDITOR_LAYER } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { type ThreeEvent, useThree } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { BufferGeometry, Group, OrthographicCamera, Plane, Vector2, Vector3 } from 'three'

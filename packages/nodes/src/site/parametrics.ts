@@ -1,4 +1,4 @@
-import type { ParametricDescriptor, SiteNode } from '@pascal-app/core'
+import type { ParametricDescriptor, SiteNode } from '@fabrics/core'
 
 /**
  * Inspector descriptor for site.

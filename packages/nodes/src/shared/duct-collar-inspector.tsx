@@ -1,6 +1,6 @@
 'use client'
 
-import { type AnyNode, formatNumber, nodeRegistry, usePascalI18n, useScene } from '@pascal-app/core'
+import { type AnyNode, formatNumber, nodeRegistry, usePascalI18n, useScene } from '@fabrics/core'
 import { Vector3 } from 'three'
 import { activateDuctCollarContinuation } from '../duct-segment/continuation'
 

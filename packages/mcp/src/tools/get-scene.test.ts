@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
 import { Client } from '@modelcontextprotocol/client'
 import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server'
-import { SceneBridge } from '@pascal-app/mcp/bridge'
-import { registerGetScene } from '@pascal-app/mcp/tools/get-scene'
+import { SceneBridge } from '@fabrics/mcp/bridge'
+import { registerGetScene } from '@fabrics/mcp/tools/get-scene'
 
 describe('get_scene', () => {
   let client: Client

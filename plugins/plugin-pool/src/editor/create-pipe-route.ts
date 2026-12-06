@@ -1,4 +1,4 @@
-import { findLevelAncestorId, nodeRegistry, PipeFittingNode, PipeSegmentNode, sceneRegistry, useScene, type AnyNode, type NodePort } from '@pascal-app/core'
+import { findLevelAncestorId, nodeRegistry, PipeFittingNode, PipeSegmentNode, sceneRegistry, useScene, type AnyNode, type NodePort } from '@fabrics/core'
 import { Box3, Euler, Matrix4, Vector3 } from 'three'
 import { planDwvConnection } from '../core/dwv-connection'
 import { routePipe, type RouteObstacle, type RoutePoint } from '../design/pipe-route'

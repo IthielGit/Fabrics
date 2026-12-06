@@ -10,7 +10,7 @@ import {
   WALL_PUSH_AFFORDANCE,
   WallNode,
   wallAssemblyFromLegacy,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { buildWallFloorplan } from './floorplan'
 
 const palette: FloorplanPalette = {

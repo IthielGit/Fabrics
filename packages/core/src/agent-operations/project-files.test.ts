@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import {
   executeProjectFileTool,
   type ProjectFileToolExecutor,
-} from '@pascal-app/core/agent-operations'
+} from '@fabrics/core/agent-operations'
 
 test('file tools validate their upload phases before invoking the authenticated host', async () => {
   const calls: unknown[] = []

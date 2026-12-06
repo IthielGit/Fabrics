@@ -1,7 +1,7 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
-import { PanelSection, SegmentedControl } from '@pascal-app/editor'
+import { usePascalI18n } from '@fabrics/core'
+import { PanelSection, SegmentedControl } from '@fabrics/editor'
 import {
   type CabinetCompartment,
   type CabinetCooktopCompartmentType,

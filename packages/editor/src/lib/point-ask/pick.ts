@@ -1,4 +1,4 @@
-import { type AnyNode, type NodeEvent, resolveLevelId, type ZoneNode } from '@pascal-app/core'
+import { type AnyNode, type NodeEvent, resolveLevelId, type ZoneNode } from '@fabrics/core'
 
 // What a pointer event picks in point mode (the owner, 8 October), by the editor's own predicate
 // (selection-manager.tsx: "hover, press and click share this predicate"), so the hover shows exactly

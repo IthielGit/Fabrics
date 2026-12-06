@@ -3,11 +3,11 @@ import {
   applySceneWrites,
   type NodeWrite,
   seatWrittenRoofs,
-} from '@pascal-app/core/agent-operations'
-import { isAgentRefusal } from '@pascal-app/core/agent-tools'
-import type { SceneGraph } from '@pascal-app/core/clone-scene-graph'
-import { migrateLegacyWallAssemblies } from '@pascal-app/core/scene-migrations'
-import { AnyNode } from '@pascal-app/core/schema'
+} from '@fabrics/core/agent-operations'
+import { isAgentRefusal } from '@fabrics/core/agent-tools'
+import type { SceneGraph } from '@fabrics/core/clone-scene-graph'
+import { migrateLegacyWallAssemblies } from '@fabrics/core/scene-migrations'
+import { AnyNode } from '@fabrics/core/schema'
 import { z } from 'zod'
 import type { SceneOperations } from '../../operations'
 import { SceneVersionConflictError } from '../../storage/types'

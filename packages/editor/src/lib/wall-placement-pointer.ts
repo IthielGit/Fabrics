@@ -1,4 +1,4 @@
-import { getWallBodyCenterOffset, type WallNode } from '@pascal-app/core'
+import { getWallBodyCenterOffset, type WallNode } from '@fabrics/core'
 import { type Object3D, Vector3 } from 'three'
 
 type WallSide = 'front' | 'back'

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test'
-import { type AnyNode, type AnyNodeId, useScene, WallNode, WindowNode } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { type AnyNode, type AnyNodeId, useScene, WallNode, WindowNode } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { control, renderPanelControls, sections } from '../__tests__/panel-controls'
 import WindowPanel from './panel'
 

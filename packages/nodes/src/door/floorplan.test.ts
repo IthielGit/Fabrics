@@ -12,8 +12,8 @@ import {
   useLiveTransforms,
   useScene,
   WallNode,
-} from '@pascal-app/core'
-import { getActiveSnappingMode, useEditor } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { getActiveSnappingMode, useEditor } from '@fabrics/editor'
 import { doorDefinition } from './definition'
 import { buildDoorFloorplan } from './floorplan'
 import { doorFloorplanMoveTarget } from './floorplan-move'

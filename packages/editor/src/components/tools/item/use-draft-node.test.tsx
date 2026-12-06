@@ -14,8 +14,8 @@ import {
   resumeSceneHistory,
   useScene,
   WallNode,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { renderToString } from 'react-dom/server'
 import { BufferGeometry, Mesh, MeshBasicMaterial, Vector3 } from 'three'
 import { commitFaceHostClick } from './face-host-commit'

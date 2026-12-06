@@ -162,12 +162,12 @@
               "level": "error",
               "options": {
                 "paths": {
-                  "@pascal-app/nodes": "Framework packages must not import from @pascal-app/nodes — consult nodeRegistry.get(kind) instead. See DECISIONS.md E-002."
+                  "@fabrics/nodes": "Framework packages must not import from @fabrics/nodes — consult nodeRegistry.get(kind) instead. See DECISIONS.md E-002."
                 },
                 "patterns": [
                   {
-                    "group": ["@pascal-app/nodes/**", "**/nodes/src", "**/nodes/src/**"],
-                    "message": "Framework packages must not import from @pascal-app/nodes — consult nodeRegistry.get(kind) instead. See DECISIONS.md E-002."
+                    "group": ["@fabrics/nodes/**", "**/nodes/src", "**/nodes/src/**"],
+                    "message": "Framework packages must not import from @fabrics/nodes — consult nodeRegistry.get(kind) instead. See DECISIONS.md E-002."
                   }
                 ]
               }
@@ -187,14 +187,14 @@
               "level": "error",
               "options": {
                 "paths": {
-                  "@pascal-app/nodes": "core must not import @pascal-app/nodes — consult nodeRegistry.get(kind) instead. See DECISIONS.md E-002.",
-                  "@pascal-app/viewer": "core sits below viewer and editor and runs headless. See DECISIONS.md E-001.",
-                  "@pascal-app/editor": "core sits below viewer and editor and runs headless. See DECISIONS.md E-001."
+                  "@fabrics/nodes": "core must not import @fabrics/nodes — consult nodeRegistry.get(kind) instead. See DECISIONS.md E-002.",
+                  "@fabrics/viewer": "core sits below viewer and editor and runs headless. See DECISIONS.md E-001.",
+                  "@fabrics/editor": "core sits below viewer and editor and runs headless. See DECISIONS.md E-001."
                 },
                 "patterns": [
                   {
                     "group": [
-                      "@pascal-app/{nodes,viewer,editor}/**",
+                      "@fabrics/{nodes,viewer,editor}/**",
                       "**/nodes/src",
                       "**/nodes/src/**",
                       "**/viewer/src",
@@ -232,15 +232,15 @@
               "level": "error",
               "options": {
                 "paths": {
-                  "@pascal-app/nodes": "core must not import @pascal-app/nodes — consult nodeRegistry.get(kind) instead. See DECISIONS.md E-002.",
-                  "@pascal-app/viewer": "core sits below viewer and editor and runs headless. See DECISIONS.md E-001.",
-                  "@pascal-app/editor": "core sits below viewer and editor and runs headless. See DECISIONS.md E-001.",
+                  "@fabrics/nodes": "core must not import @fabrics/nodes — consult nodeRegistry.get(kind) instead. See DECISIONS.md E-002.",
+                  "@fabrics/viewer": "core sits below viewer and editor and runs headless. See DECISIONS.md E-001.",
+                  "@fabrics/editor": "core sits below viewer and editor and runs headless. See DECISIONS.md E-001.",
                   "three": "core runs headless (MCP, CLI, workers): no three import; three types stay in the four files biome.jsonc exempts. See DECISIONS.md E-001."
                 },
                 "patterns": [
                   {
                     "group": [
-                      "@pascal-app/{nodes,viewer,editor}/**",
+                      "@fabrics/{nodes,viewer,editor}/**",
                       "**/nodes/src",
                       "**/nodes/src/**",
                       "**/viewer/src",
@@ -270,14 +270,14 @@
               "level": "error",
               "options": {
                 "paths": {
-                  "@pascal-app/nodes": "The viewer must not import @pascal-app/nodes — consult nodeRegistry.get(kind) instead. See DECISIONS.md E-002.",
-                  "@pascal-app/editor": "The viewer ships standalone and knows no editor state; pass what it needs through viewer props or the registry. See DECISIONS.md E-001.",
+                  "@fabrics/nodes": "The viewer must not import @fabrics/nodes — consult nodeRegistry.get(kind) instead. See DECISIONS.md E-002.",
+                  "@fabrics/editor": "The viewer ships standalone and knows no editor state; pass what it needs through viewer props or the registry. See DECISIONS.md E-001.",
                   "next": "The viewer, its UI included, runs in any React host; take router pieces (links) as props. See DECISIONS.md E-001."
                 },
                 "patterns": [
                   {
                     "group": [
-                      "@pascal-app/{nodes,editor}/**",
+                      "@fabrics/{nodes,editor}/**",
                       "**/nodes/src",
                       "**/nodes/src/**",
                       "**/editor/src",

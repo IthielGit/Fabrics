@@ -1,6 +1,6 @@
 import { landscapeToolColors } from '../shared/tool-colors'
-import type { SceneAtmosphereSource } from '@pascal-app/viewer'
-import type { FloorplanGeometry, GeometryContext } from '@pascal-app/core'
+import type { SceneAtmosphereSource } from '@fabrics/viewer'
+import type { FloorplanGeometry, GeometryContext } from '@fabrics/core'
 import { Group, InstancedMesh, Mesh, Vector3, type Material } from 'three'
 import { pavingPolygons } from '../pathways/rendering/paving-polygons'
 import { freehandFloorplanHandles } from '../ground-areas/domain/curve-edit'

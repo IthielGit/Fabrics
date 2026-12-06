@@ -5,7 +5,7 @@ import {
   type AnyNodeId,
   type InspectorExtension,
   useScene, usePascalI18n,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { ChevronDown, ChevronLeft, GripHorizontal, RotateCcw, X } from 'lucide-react'
 import {
   type ComponentType,
@@ -19,7 +19,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import { displayRoomName, useIsMobile } from '@pascal-app/viewer/ui'
+import { displayRoomName, useIsMobile } from '@fabrics/viewer/ui'
 import { NodeIconImage } from '../node-icon-image'
 import { resolveActiveExtension, toggleCard } from '../../../lib/inspector-card-mode'
 import { cn } from '../../../lib/utils'

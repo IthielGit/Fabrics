@@ -12,7 +12,7 @@ import {
   type PipeSegmentNode,
   pointInPolygon,
   resolveCeilingHeight,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   BoxGeometry,
   CylinderGeometry,

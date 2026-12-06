@@ -1,5 +1,5 @@
 import { afterEach, expect, test } from 'bun:test'
-import { sceneRegistry, useInteractive, useScene, WindowNode } from '@pascal-app/core'
+import { sceneRegistry, useInteractive, useScene, WindowNode } from '@fabrics/core'
 import { advanceWindowAnimations, buildWindowPreviewMesh, poseWindowMovingParts } from '../../index'
 import { pendingWindowAnimationRebuilds } from './window-system'
 

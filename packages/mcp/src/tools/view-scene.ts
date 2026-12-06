@@ -8,9 +8,9 @@ import {
   type SceneViewPresentation,
   sceneViewNote,
   sceneViewPlan,
-} from '@pascal-app/core/agent-operations'
-import { refuse, surfaceDescription, viewSceneTool } from '@pascal-app/core/agent-tools'
-import type { AnyNode } from '@pascal-app/core/schema'
+} from '@fabrics/core/agent-operations'
+import { refuse, surfaceDescription, viewSceneTool } from '@fabrics/core/agent-tools'
+import type { AnyNode } from '@fabrics/core/schema'
 import { z } from 'zod'
 import type { SceneOperations } from '../operations'
 import { READ_ONLY_TOOL_ANNOTATIONS } from './annotations'

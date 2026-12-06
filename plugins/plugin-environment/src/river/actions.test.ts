@@ -9,7 +9,7 @@ import {
   type AnyNodeId,
   type SceneStoreLike,
   type SiteNode as SiteNodeValue,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { describe, expect, test } from 'bun:test'
 import {
   createRiver,

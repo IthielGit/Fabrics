@@ -8,9 +8,9 @@ import {
   RoofSegmentNode,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
-import { builtinPlugin, glazedRoofGeometryAdapter } from '@pascal-app/nodes'
-import { getPendingRoofMergeCount, RoofSystem } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { builtinPlugin, glazedRoofGeometryAdapter } from '@fabrics/nodes'
+import { getPendingRoofMergeCount, RoofSystem } from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import type { Mesh } from 'three'
 

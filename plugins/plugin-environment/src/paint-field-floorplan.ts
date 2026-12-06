@@ -1,4 +1,4 @@
-import { pointInPolygon2D, type FloorplanGeometry } from '@pascal-app/core'
+import { pointInPolygon2D, type FloorplanGeometry } from '@fabrics/core'
 import { buildSmoothMaskPath, prepareSmoothMask } from './ground-cover/mask-contour'
 import { rgbaPngDataUrl } from './ground-cover/png'
 

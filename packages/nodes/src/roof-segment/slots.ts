@@ -1,1 +1,1 @@
-export { roofSegmentSlots } from '@pascal-app/core'
+export { roofSegmentSlots } from '@fabrics/core'

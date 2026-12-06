@@ -11,12 +11,12 @@ import {
   scriptedInteractive,
   scriptedSize,
   useInteractive,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type EvaluatedLight,
   evaluateRecipe,
   type ProceduralItemNode,
-} from '@pascal-app/core/procedural-items'
+} from '@fabrics/core/procedural-items'
 import { useThree } from '@react-three/fiber'
 import { useEffect, useLayoutEffect, useMemo } from 'react'
 import {

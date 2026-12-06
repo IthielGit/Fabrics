@@ -1,7 +1,7 @@
 'use client'
 
-import { emitter, type GridEvent, sceneRegistry, snapPointToGrid } from '@pascal-app/core'
-import { useEditor } from '@pascal-app/editor'
+import { emitter, type GridEvent, sceneRegistry, snapPointToGrid } from '@fabrics/core'
+import { useEditor } from '@fabrics/editor'
 import { useEffect, useRef, useState } from 'react'
 import { type Group, Vector3 } from 'three'
 import { draftElevation } from './elevation'

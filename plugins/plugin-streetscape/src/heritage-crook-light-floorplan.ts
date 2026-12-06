@@ -1,4 +1,4 @@
-import type { FloorplanGeometry, GeometryContext } from '@pascal-app/core'
+import type { FloorplanGeometry, GeometryContext } from '@fabrics/core'
 import { resolveHeritageCrookLightLayout } from './heritage-crook-light-geometry'
 import type { HeritageCrookLightNode } from './schema'
 

@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import type { AnyNode, GeometryContext, FloorplanGeometry } from '@pascal-app/core'
+import type { AnyNode, GeometryContext, FloorplanGeometry } from '@fabrics/core'
 import { Euler, Vector3 } from 'three'
 import { poolPlugin } from '../index'
 import { PoolNode } from '../core/schema'

@@ -1,8 +1,8 @@
 import {
   generateSceneMaterialId, parseMaterialRef, toSceneMaterialRef, useScene,
   type AnyNode, type AnyNodeId, type PaintCapability, type SceneMaterialId,
-} from '@pascal-app/core'
-import { createDefaultMaterial, createMaterial, resolveMaterialRef, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { createDefaultMaterial, createMaterial, resolveMaterialRef, useViewer } from '@fabrics/viewer'
 import type { Material, Mesh, Object3D } from 'three'
 import { isVanitySlot } from './slots'
 

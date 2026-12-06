@@ -12,9 +12,9 @@ import {
   useScene,
   WallNode,
   WindowNode,
-} from '@pascal-app/core'
-import { DOOR_STYLES } from '@pascal-app/core/building'
-import { buildDoorPreviewMesh, buildWindowPreviewMesh } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { DOOR_STYLES } from '@fabrics/core/building'
+import { buildDoorPreviewMesh, buildWindowPreviewMesh } from '@fabrics/viewer'
 import { type Material, type Mesh, Ray, Vector3 } from 'three'
 import { doorDefinition } from '../door/definition'
 import { buildDoorFloorplan } from '../door/floorplan'

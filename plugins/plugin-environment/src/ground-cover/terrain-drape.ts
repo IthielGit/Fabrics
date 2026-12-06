@@ -1,4 +1,4 @@
-import { normalAt, surfaceHeightAt, type TerrainField } from "@pascal-app/core";
+import { normalAt, surfaceHeightAt, type TerrainField } from "@fabrics/core";
 import {
 	BufferGeometry,
 	Float32BufferAttribute,

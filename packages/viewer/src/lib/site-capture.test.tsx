@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { sceneRegistry, useRegistry } from '@pascal-app/core'
+import { sceneRegistry, useRegistry } from '@fabrics/core'
 import { act, create } from '@react-three/test-renderer'
 import { type ReactNode, useRef } from 'react'
 import type { Group, Mesh, Object3D } from 'three'

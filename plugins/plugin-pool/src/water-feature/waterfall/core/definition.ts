@@ -1,6 +1,6 @@
 import { poolComponentFloorplan } from '../../../rendering/component-floorplan'
 import { poolPlanDependencies } from '../../../rendering/plan-frame'
-import type { NodeDefinition } from '@pascal-app/core'
+import type { NodeDefinition } from '@fabrics/core'
 import { poolWaterfallParametrics } from '../editor/parametrics'
 import { DEFAULT_POOL_WATERFALL, PoolWaterfallNode } from './schema'
 import { bakePoolWaterfallAnimations } from '../../../core/export-animation'

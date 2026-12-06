@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId } from '@fabrics/core'
 import type { GroundAreaNode } from '../ground-areas/domain/schema'
 import { IrrigationZoneNode } from './zone-model'
 import { IrrigationValveNode } from './valve'

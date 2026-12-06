@@ -9,7 +9,7 @@ import type {
   MeasurementAnchor,
   MeasurementPoint,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   constructionDimensionRequiredAnchorCount,
   getWallArcData,
@@ -18,7 +18,7 @@ import {
   readFloorplanContext,
   readFloorplanMetricNotationOverride,
   withFloorplanGeometryMetadata,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { resolveMeasurementAnchor } from '../measurement/resolve'
 import {
   type ConstructionLengthFormatOptions,

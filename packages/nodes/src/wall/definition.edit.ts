@@ -1,4 +1,4 @@
-import type { AnyNodeId, WallNode as WallNodeType } from '@pascal-app/core'
+import type { AnyNodeId, WallNode as WallNodeType } from '@fabrics/core'
 
 import {
   DRAFTING_SURFACE_EXTENSION_KEY,
@@ -10,7 +10,7 @@ import {
   selectedWallDimensions,
   useEditor,
   type WallDrawVariant,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import type { NodeEditContribution } from '../definition-contributions'
 import { buildWallContextualDimensions } from './contextual-dimensions'
 import { hasWallCurveBlockingChildren } from './curve-eligibility'

@@ -1,4 +1,4 @@
-import type { FloorplanGeometry, FloorplanPoint, GeometryContext } from '@pascal-app/core'
+import type { FloorplanGeometry, FloorplanPoint, GeometryContext } from '@fabrics/core'
 import { INCHES_TO_METERS } from '../duct-segment/profile'
 import type { LinesetNode } from './schema'
 

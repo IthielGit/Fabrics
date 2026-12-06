@@ -1,5 +1,5 @@
 import { useFrame, useThree } from '@react-three/fiber'
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useMemo } from 'react'
 import { AdditiveBlending, CylinderGeometry, DoubleSide, Group, Mesh, Object3D, SphereGeometry, SpotLight } from 'three'
 import { normalView, positionView, smoothstep, uv } from 'three/tsl'

@@ -12,7 +12,7 @@ import {
   type TopologyRoom,
   type WallNode,
   type ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { SelectionModifierKeys } from './selection-modifiers'
 import { polygonMatchesZoneFootprint } from './zone-content'
 

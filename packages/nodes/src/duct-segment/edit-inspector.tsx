@@ -1,6 +1,6 @@
 'use client'
 
-import { type AnyNodeId, type DuctSegmentNode, usePascalI18n, useScene } from '@pascal-app/core'
+import { type AnyNodeId, type DuctSegmentNode, usePascalI18n, useScene } from '@fabrics/core'
 import { useMemo, useState } from 'react'
 import RunHangerInspector from '../shared/run-hanger-inspector'
 import { type DuctEditInput, editDuct } from './edit-operation'

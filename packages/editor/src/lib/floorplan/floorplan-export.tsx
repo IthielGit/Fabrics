@@ -11,7 +11,7 @@ import {
   type NodeCategory,
   nodeRegistry,
   readFloorplanGeometryMetadata,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { getFloorplanNodeExtension } from './floorplan-extension'
 
 /**

@@ -7,14 +7,14 @@ import {
   type PipeSegmentNode,
   PipeTrapNode,
   registerNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   PipeCollarInspector,
   pipeFittingDefinition,
   pipeSegmentDefinition,
   pipeTrapDefinition,
-} from '@pascal-app/nodes'
-import { builtinAgentOperations } from '@pascal-app/nodes/agent-operations'
+} from '@fabrics/nodes'
+import { builtinAgentOperations } from '@fabrics/nodes/agent-operations'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 
@@ -122,10 +122,10 @@ test('the inspector names each collar and exposes its size and elevation', () =>
 test('collar connection works through MCP and undoes as one edit', async () => {
   const { Client } = await import('@modelcontextprotocol/client')
   const { InMemoryTransport, McpServer } = await import('@modelcontextprotocol/server')
-  const { SceneBridge } = await import('@pascal-app/mcp/bridge')
-  const { createSceneOperations } = await import('@pascal-app/mcp/operations')
-  const { registerOperationTool } = await import('@pascal-app/mcp/tools/shared-tools')
-  const { builtinAgentTools } = await import('@pascal-app/nodes/agent-tools')
+  const { SceneBridge } = await import('@fabrics/mcp/bridge')
+  const { createSceneOperations } = await import('@fabrics/mcp/operations')
+  const { registerOperationTool } = await import('@fabrics/mcp/tools/shared-tools')
+  const { builtinAgentTools } = await import('@fabrics/nodes/agent-tools')
   const run = trap()
   const bridge = new SceneBridge()
   bridge.setScene(scene({ ...level, children: [run.id] }, run), [level.id])

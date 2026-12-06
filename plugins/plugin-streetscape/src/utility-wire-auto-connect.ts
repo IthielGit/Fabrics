@@ -1,4 +1,4 @@
-import { type AnyNode, type AnyNodeId, useScene } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, useScene } from '@fabrics/core'
 import type { UtilityPoleNode, UtilityWireSpanNode as UtilityWireSpan } from './schema'
 import { UtilityWireSpanNode } from './schema'
 

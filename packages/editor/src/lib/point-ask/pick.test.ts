@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import type { AnyNode, NodeEvent } from '@pascal-app/core'
+import type { AnyNode, NodeEvent } from '@fabrics/core'
 import { type PointPickInput, resolvePointPick } from './pick'
 
 // Point and ask (the owner, 8 October): the hover shows exactly what the click sends, by the

@@ -1,13 +1,13 @@
 'use client'
 
-import { type AnyNodeId, usePascalI18n } from '@pascal-app/core'
+import { type AnyNodeId, usePascalI18n } from '@fabrics/core'
 import {
   EDITOR_LAYER,
   isAngleSnapActive,
   isGridSnapActive,
   isMagneticSnapActive,
   useEditor,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import {
   type ConnectionProfile,
   collectScenePorts,
@@ -15,7 +15,7 @@ import {
   findNearestPort3D,
   type PortScreenPoint,
   type ScenePort,
-} from '@pascal-app/editor/distribution'
+} from '@fabrics/editor/distribution'
 import { Html } from '@react-three/drei'
 import { createPortal } from 'react-dom'
 

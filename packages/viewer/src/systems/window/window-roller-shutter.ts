@@ -1,4 +1,4 @@
-import type { WindowNode } from '@pascal-app/core'
+import type { WindowNode } from '@fabrics/core'
 import { BoxGeometry, Group, type Material, Matrix4, Mesh, type Object3D, Vector3 } from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { applyWorldScaleBoxUVs } from '../../lib/box-uv'

@@ -1,4 +1,4 @@
-import { floorScriptInputs, slabSurfaceScriptInputs, wallFaceScriptInputs } from '@pascal-app/core'
+import { floorScriptInputs, slabSurfaceScriptInputs, wallFaceScriptInputs } from '@fabrics/core'
 import {
   type AgentContext,
   applySceneChanges,
@@ -13,9 +13,9 @@ import {
   setRoomFloorScript,
   setSlabSurfaceScript,
   setWallFaceScript,
-} from '@pascal-app/core/agent-operations'
-import type { AuthorScenePayload } from '@pascal-app/core/agent-tools'
-import type { CompiledGeometryScript } from '@pascal-app/core/schema'
+} from '@fabrics/core/agent-operations'
+import type { AuthorScenePayload } from '@fabrics/core/agent-tools'
+import type { CompiledGeometryScript } from '@fabrics/core/schema'
 
 export type AuthorSceneCompile = (input: {
   code: string

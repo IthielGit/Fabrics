@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { GROUND_AREA_KIND } from '../domain/schema'
 import { boundsIntersect, worldBounds, type Bounds2D } from '../../shared/spatial-bounds'
 

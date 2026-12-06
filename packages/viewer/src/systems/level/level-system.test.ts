@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
-import type { AnyNode, AnyNodeId } from '@pascal-app/core'
-import { sceneRegistry, useScene } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId } from '@fabrics/core'
+import { sceneRegistry, useScene } from '@fabrics/core'
 import {
   BATCHED_LAYER,
   hideFromScene,
   presentLevelsForCapture,
   SCENE_LAYER,
   SHADOW_ONLY_LAYER,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { create } from '@react-three/test-renderer'
 import { createElement } from 'react'
 import { Object3D } from 'three'

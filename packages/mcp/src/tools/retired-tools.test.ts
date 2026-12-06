@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { Client, InMemoryTransport, ProtocolErrorCode } from '@modelcontextprotocol/client'
-import { RETIRED_MCP_TOOLS } from '@pascal-app/core/agent-tools'
+import { RETIRED_MCP_TOOLS } from '@fabrics/core/agent-tools'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { createPascalMcpServer } from '../server'
 

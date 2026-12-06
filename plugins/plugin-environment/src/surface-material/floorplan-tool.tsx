@@ -1,7 +1,7 @@
 'use client'
 
-import type { AnyNode, AnyNodeId, BuildingNode, SiteNode } from '@pascal-app/core'
-import type { FloorplanToolContext } from '@pascal-app/editor'
+import type { AnyNode, AnyNodeId, BuildingNode, SiteNode } from '@fabrics/core'
+import type { FloorplanToolContext } from '@fabrics/editor'
 import { useMemo } from 'react'
 import {
   FloorplanPaintToolLayer,

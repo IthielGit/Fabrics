@@ -24,9 +24,9 @@ import {
   useLiveNodeOverrides,
   useLiveTransforms,
   useScene,
-} from '@pascal-app/core'
-import { nodeLevelFrame } from '@pascal-app/core/procedural-items'
-import { isTypingTarget, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { nodeLevelFrame } from '@fabrics/core/procedural-items'
+import { isTypingTarget, useViewer } from '@fabrics/viewer'
 import { useEffect, useMemo } from 'react'
 import { commitFreshPlacementSubtree } from '../../lib/fresh-planar-placement'
 import { isHistoryShortcut } from '../../lib/history'

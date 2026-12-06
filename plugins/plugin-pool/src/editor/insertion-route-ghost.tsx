@@ -1,6 +1,6 @@
 'use client'
 
-import { nodeRegistry, sceneRegistry, useScene } from '@pascal-app/core'
+import { nodeRegistry, sceneRegistry, useScene } from '@fabrics/core'
 import { useEffect, useMemo } from 'react'
 import { CylinderGeometry, Group, Mesh, MeshBasicMaterial, SphereGeometry, Vector3 } from 'three'
 import type { EquipmentInsertionPlan } from '../design/equipment-insertion'

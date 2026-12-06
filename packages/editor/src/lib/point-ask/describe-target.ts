@@ -17,8 +17,8 @@ import {
   type WallNode,
   type WindowNode,
   type ZoneNode,
-} from '@pascal-app/core'
-import { fineMetricUnit } from '@pascal-app/core'
+} from '@fabrics/core'
+import { fineMetricUnit } from '@fabrics/core'
 import type { PointKind, PointTarget } from './types'
 
 // Point and ask names what the finger is on (the owner, 8 October): the label chip and the

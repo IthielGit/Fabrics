@@ -3,11 +3,11 @@ import type {
   DoorNode as DoorNodeType,
   HandleDescriptor,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
-import { getDoorOpeningSize } from '@pascal-app/core'
+import { getDoorOpeningSize } from '@fabrics/core'
 
-import type { FloorplanNodeExtension } from '@pascal-app/editor'
+import type { FloorplanNodeExtension } from '@fabrics/editor'
 import type { NodeEditContribution } from '../definition-contributions'
 import { curtainOpeningResizeMax } from '../shared/curtain-opening-limits'
 import { buildDoorFloorplanSchedule } from '../shared/opening-documentation'

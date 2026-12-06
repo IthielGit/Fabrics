@@ -11,8 +11,8 @@ import {
   roofWallBandFields,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
-import { buildRoofSegmentSurfaceMaterialPatch } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { buildRoofSegmentSurfaceMaterialPatch } from '@fabrics/editor'
 import type { Mesh } from 'three'
 import { GLAZED_ROOF_SLOTS } from '../roof/glazed-materials'
 import { buildSlotPreviewMaterial, createSlotPaintCapability } from '../shared/slot-paint'

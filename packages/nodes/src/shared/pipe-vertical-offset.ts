@@ -3,8 +3,8 @@ import {
   type AnyNodeId,
   PipeSegmentNode,
   type PortConnection,
-} from '@pascal-app/core'
-import type { ScenePort } from '@pascal-app/editor/distribution'
+} from '@fabrics/core'
+import type { ScenePort } from '@fabrics/editor/distribution'
 import { getPipeFittingPorts, pipeFittingLegLength } from '../pipe-fitting/ports'
 import type { PipeFittingNode } from '../pipe-fitting/schema'
 import { type PipeElbowPlan, planPipeElbowAtPort, planPipeElbowRealign } from './auto-fitting'

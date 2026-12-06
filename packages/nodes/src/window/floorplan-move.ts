@@ -11,7 +11,7 @@ import {
   type WallNode,
   WallNode as WallNodeSchema,
   type WindowNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   isGridSnapActive,
   isMagneticSnapActive,
@@ -19,7 +19,7 @@ import {
   triggerSFX,
   useEditor,
   usePlacementPreview,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { createFloorplanCursorResolver } from '../shared/floorplan-cursor'
 import { movedOpeningCasingFaces } from '../shared/opening-casing-move'
 import { openingPlaneOffsetOnWall } from '../shared/opening-plane-offset'

@@ -1,6 +1,6 @@
-import type { CornerBlock, CornerSnap } from '@pascal-app/core'
-import { getActiveSnapContext, getActiveSnappingMode, useCornerSnapHint } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import type { CornerBlock, CornerSnap } from '@fabrics/core'
+import { getActiveSnapContext, getActiveSnappingMode, useCornerSnapHint } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 
 // What a window placed or dragged near a corner shows: the HUD hint says what a click will do, and
 // the window already waiting on the other wall is outlined in the editor's hover colour, so the

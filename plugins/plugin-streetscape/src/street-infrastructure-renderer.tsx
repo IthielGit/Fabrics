@@ -1,7 +1,7 @@
 'use client'
 
-import { type AnyNodeId, useLiveNodeOverrides, useLiveTransforms, useRegistry, useScene } from '@pascal-app/core'
-import { useNodeEvents } from '@pascal-app/viewer'
+import { type AnyNodeId, useLiveNodeOverrides, useLiveTransforms, useRegistry, useScene } from '@fabrics/core'
+import { useNodeEvents } from '@fabrics/viewer'
 import { useMemo, useRef } from 'react'
 import type { Group } from 'three'
 import type { StreetInfrastructureNode } from './street-infrastructure-config'

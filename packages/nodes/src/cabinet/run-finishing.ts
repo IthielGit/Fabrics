@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId, CabinetModuleNode, CabinetNode, SceneApi } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId, CabinetModuleNode, CabinetNode, SceneApi } from '@fabrics/core'
 import { applyCabinetModuleInsertion } from './insertion'
 import { moduleMaxX, moduleMinX, runWallConstraints, sortRunModules } from './run-layout'
 import {

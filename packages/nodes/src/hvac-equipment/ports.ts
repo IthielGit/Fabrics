@@ -1,4 +1,4 @@
-import type { NodePort } from '@pascal-app/core'
+import type { NodePort } from '@fabrics/core'
 import { Vector3 } from 'three'
 import { equivalentDiameterIn, ovalEquivalentDiameterIn } from '../duct-segment/profile'
 import type { HvacEquipmentNode } from './schema'

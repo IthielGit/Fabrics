@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useScene, type LevelNode } from "@pascal-app/core";
-import { useEditor } from "@pascal-app/editor";
+import { useScene, type LevelNode } from "@fabrics/core";
+import { useEditor } from "@fabrics/editor";
 import BathSpaceCatalog from "../catalog-panel";
 import { CatalogPlacementProvider } from "../catalog-placement";
 import { CatalogScrollArea } from "../catalog-ui";

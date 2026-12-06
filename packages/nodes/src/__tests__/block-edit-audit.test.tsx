@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
-import * as core from '@pascal-app/core'
+import * as core from '@fabrics/core'
 import {
   type AnyNodeId,
   BlockNode,
@@ -17,10 +17,10 @@ import {
   sceneRegistry,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
-import { nodeLevelFrame, ProceduralItemNode } from '@pascal-app/core/procedural-items'
-import { meshEditScope, useEditor, useInteractionScope } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { nodeLevelFrame, ProceduralItemNode } from '@fabrics/core/procedural-items'
+import { meshEditScope, useEditor, useInteractionScope } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useThree } from '@react-three/fiber'
 import { act, type create } from '@react-three/test-renderer'
 import React, { type ReactNode, useMemo } from 'react'

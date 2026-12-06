@@ -1,4 +1,4 @@
-import type { Plugin } from '@pascal-app/core'
+import type { Plugin } from '@fabrics/core'
 import { renderDefinitions } from './builtin-definitions'
 import { builtinPluginMetadata } from './builtin-plugin-metadata'
 

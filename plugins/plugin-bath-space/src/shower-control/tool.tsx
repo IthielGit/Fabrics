@@ -1,5 +1,5 @@
 'use client'
-import { useScene } from '@pascal-app/core'
+import { useScene } from '@fabrics/core'
 import { guidedShowerControlWallAllowed } from '../guided/placement-context'
 import { useMemo } from 'react'
 import WallFixtureTool from '../shower-common/wall-tool'

@@ -6,9 +6,9 @@ import {
   ToggleControl,
   PanelButton,
 } from '../inspector-controls'
-import { useScene, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { useScene, type AnyNode, type AnyNodeId } from '@fabrics/core'
 
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { HandShowerPreview } from './catalog'
 import { SectionAccordion } from '../section/section-card'
 import { handShowerSection } from '../section/hand-shower-section'

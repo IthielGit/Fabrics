@@ -14,7 +14,7 @@ import {
   roomClearPolygon,
   type MultiPolygon,
   type TopologyRoom,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { SceneNodeData } from '../sceneTypes'
 
 type Vec2 = [number, number]

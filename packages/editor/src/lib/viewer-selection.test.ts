@@ -17,9 +17,9 @@ import {
   useScene,
   WallNode,
   ZoneNode,
-} from '@pascal-app/core'
-import { migrateRoomZones } from '@pascal-app/core/scene-migrations'
-import { resolveGlbPick, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { migrateRoomZones } from '@fabrics/core/scene-migrations'
+import { resolveGlbPick, useViewer } from '@fabrics/viewer'
 import {
   frameViewerCamera,
   publishCameraPose,
@@ -32,7 +32,7 @@ import {
   viewerHoverLabel,
   viewerPickFromNodeEvent,
   viewerSidebarSections,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import { CameraControlsImpl } from '@react-three/drei'
 import { createElement } from 'react'
 import * as THREE from 'three'

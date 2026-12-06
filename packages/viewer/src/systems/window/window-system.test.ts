@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { useScene, WallNode, WindowNode, WindowType } from '@pascal-app/core'
+import { useScene, WallNode, WindowNode, WindowType } from '@fabrics/core'
 import * as THREE from 'three'
 import { poseWindowMovingParts } from './window-animation-system'
 import { buildWindowPreviewMesh } from './window-system'

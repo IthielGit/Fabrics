@@ -13,7 +13,7 @@ import {
   StairSegmentNode,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { buildFloorplanStairEntry, stairDefinition } from '../index'
 
 const definition = stairDefinition

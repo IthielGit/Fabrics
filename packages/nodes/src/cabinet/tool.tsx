@@ -23,7 +23,7 @@ import {
   useScene,
   type WallEvent,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   clearPlacementSurface,
   EDITOR_LAYER,
@@ -54,8 +54,8 @@ import {
   useFacingPose,
   usePlacementPreview,
   usePlacementTyping,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { Html } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'

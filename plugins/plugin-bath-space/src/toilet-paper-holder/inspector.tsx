@@ -7,9 +7,9 @@ import {
   PanelButton,
   ToggleControl,
 } from '../inspector-controls'
-import { useScene, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { useScene, type AnyNode, type AnyNodeId } from '@fabrics/core'
 
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { SectionAccordion } from '../section/section-card'
 import { ToiletPaperHolderNode, holderPresets } from './schema'
 import { holderPlacement } from './placement'

@@ -1,4 +1,4 @@
-import type { GeometryContext } from '@pascal-app/core'
+import type { GeometryContext } from '@fabrics/core'
 import { ShowerMountNode } from './schema'
 import { buildShowerMountGeometry } from './geometry'
 import { hasHolder, hasSupply, isRail } from './schema'

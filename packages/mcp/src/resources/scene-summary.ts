@@ -1,5 +1,5 @@
 import type { McpServer } from '@modelcontextprotocol/server'
-import type { AnyNode, AnyNodeType } from '@pascal-app/core/schema'
+import type { AnyNode, AnyNodeType } from '@fabrics/core/schema'
 import type { SceneOperations } from '../operations'
 
 type Poly2D = ReadonlyArray<readonly [number, number]>

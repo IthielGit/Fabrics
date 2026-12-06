@@ -1,4 +1,4 @@
-import { isTypingTarget } from '@pascal-app/viewer'
+import { isTypingTarget } from '@fabrics/viewer'
 import { markToolCancelConsumed } from '../../hooks/use-keyboard'
 import type { ParseMeasurementOptions } from '../../lib/measurement-parser'
 import useEditor from '../../store/use-editor'

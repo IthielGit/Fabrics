@@ -4,7 +4,7 @@
  * même plan, ou après avoir modifié un autre élément, donne les mêmes GlobalId. Un élément importé
  * d'un IFC garde le sien (`metadata.globalId` du nœud). Fonction pure.
  */
-import type { IfcExportSummary } from '@pascal-app/ifc-converter/export'
+import type { IfcExportSummary } from '@fabrics/ifc-converter/export'
 import type { FabricsIfcAdditions } from './exportIfc'
 
 export interface GlobalIdRow {

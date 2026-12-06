@@ -1,7 +1,7 @@
 import {createBathScreenTarget} from '../bath-screen/attachment'
 import { bathLevelNode } from '../bath-deck/attachment'
 import { Group } from 'three'
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { BATHTUB, BathtubNode, bathHasRimTarget } from './schema'
 
 export const BATH_TAP_TARGET_NAME = 'bath-tap-target'

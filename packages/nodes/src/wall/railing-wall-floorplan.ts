@@ -3,7 +3,7 @@ import {
   type FloorplanGeometry,
   getRailingWallConfig,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { buildRailingWallGuard } from './railing-wall-guard'
 
 /**

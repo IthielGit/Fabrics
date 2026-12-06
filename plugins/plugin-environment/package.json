@@ -1,5 +1,5 @@
 {
-  "name": "@pascal-app/plugin-environment",
+  "name": "@fabrics/plugin-environment",
   "version": "0.1.0",
   "private": true,
   "description": "Pascal plugin for terrain-dependent ground cover and future environment systems.",

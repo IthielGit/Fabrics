@@ -1,4 +1,4 @@
-import {LevelNode,WallNode,type AnyNode,type AnyNodeId} from '@pascal-app/core'
+import {LevelNode,WallNode,type AnyNode,type AnyNodeId} from '@fabrics/core'
 import {BathtubNode} from '../bathtub/schema'
 import {createBathShower} from './creation'
 export function comboFixture(end:'left'|'right'='left',rotation=0){

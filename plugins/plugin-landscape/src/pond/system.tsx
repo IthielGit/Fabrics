@@ -1,6 +1,6 @@
 'use client'
 import SurfaceBoundarySystem from '../ground-access/shared/boundary-system'
-import { useScene } from '@pascal-app/core'
+import { useScene } from '@fabrics/core'
 import { useEffect } from 'react'
 import { syncPondTerrain } from './terrain-sync'
 import { pondTerrainInputKey } from './terrain-input'

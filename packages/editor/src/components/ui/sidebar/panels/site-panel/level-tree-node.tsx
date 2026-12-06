@@ -1,12 +1,12 @@
-import { type LevelNode, useLocale, usePascalI18n, useScene } from '@pascal-app/core'
-import { markPerfAction, useViewer } from '@pascal-app/viewer'
+import { type LevelNode, useLocale, usePascalI18n, useScene } from '@fabrics/core'
+import { markPerfAction, useViewer } from '@fabrics/viewer'
 import { Layers } from 'lucide-react'
 import { memo, useCallback, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { InlineRenameInput } from './inline-rename-input'
 import { focusTreeNode, TreeNode, TreeNodeWrapper } from './tree-node'
 import { TreeNodeActions } from './tree-node-actions'
-import { authoredLevelName, localizedLevelName } from '@pascal-app/viewer/ui'
+import { authoredLevelName, localizedLevelName } from '@fabrics/viewer/ui'
 
 interface LevelTreeNodeProps {
   nodeId: LevelNode['id']

@@ -5,7 +5,7 @@ import type {
   LevelNode,
   WallNode,
   WindowNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   doorHandleStyle,
   type FloorplanSchedule,
@@ -16,7 +16,7 @@ import {
   resolveMarkDetail,
   wallSupportForNodes,
   withFloorplanGeometryMetadata,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type ConstructionLengthProfile,
   type ConstructionLinearUnit,

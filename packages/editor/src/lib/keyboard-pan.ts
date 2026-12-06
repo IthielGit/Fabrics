@@ -2,7 +2,7 @@
 // move the same way. Fabrics (D82): the arrow keys pan, with nothing selected (a
 // selected wall keeps them for its nudge); W/A/S/D are the Fabrics tool letters.
 
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { claimsKeyboardPan } from './tool-shortcuts'
 
 export type KeyboardPanState = {

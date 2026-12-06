@@ -1,5 +1,5 @@
 {
-  "name": "@pascal-app/plugin-bath-space",
+  "name": "@fabrics/plugin-bath-space",
   "version": "0.1.0",
   "private": true,
   "description": "Bathroom design plugin for the Pascal editor.",

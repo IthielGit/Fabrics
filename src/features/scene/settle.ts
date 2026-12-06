@@ -3,7 +3,7 @@
  * pièces reprises par Pascal (contour à l'axe des murs, murs de bord). C'est la scène telle que
  * Pascal la garde ; toute scène enregistrée ou affichée par Fabrics passe par là (M18).
  */
-import { getSceneDocument, useScene } from '@pascal-app/core'
+import { getSceneDocument, useScene } from '@fabrics/core'
 import { upgradeLegacyRoofsAndStairs } from './migrate/roofStairNodes'
 import { registerFabricsNodes } from './nodes/fabricsNodes'
 import type { PlanScene } from './sceneTypes'

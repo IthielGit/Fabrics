@@ -9,14 +9,14 @@ import {
   type RoofGlazing,
   type RoofSegmentNode,
   usePascalI18n,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   ActionButton,
   PanelSection,
   SegmentedControl,
   SelectControl,
   SliderControl,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { RotateCcw } from 'lucide-react'
 import { useState } from 'react'
 import { GLAZING_INFILL_OPTIONS } from './glazing-controls'

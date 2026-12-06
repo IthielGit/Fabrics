@@ -10,7 +10,7 @@ import {
   resolveStairWinder,
   type StairNode,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type ConstructionLengthProfile,
   type ConstructionMetricNotation,

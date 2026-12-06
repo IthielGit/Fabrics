@@ -4,7 +4,7 @@
  * descente. Tout en mm, dans le repère du plan. La pente n'est jamais saisie : elle vient du `pitch`
  * des pans.
  */
-import { getRoofSegmentDeckReach, union } from '@pascal-app/core'
+import { getRoofSegmentDeckReach, union } from '@fabrics/core'
 import type { SceneNodeData } from '../sceneTypes'
 import { levelNodeIdOf } from './levelPlanSymbols'
 

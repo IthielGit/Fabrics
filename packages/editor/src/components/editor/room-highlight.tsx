@@ -1,13 +1,13 @@
 'use client'
 
-import { type AnyNodeId, sceneRegistry, useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { type AnyNodeId, sceneRegistry, useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import {
   describeZoneOutline,
   RoomAssemblyMesh,
   type RoomSelectionRecord,
   resolveRoomAssemblyHeights,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import { useMemo } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { useHighlightedRoom } from '../../hooks/use-selected-room'

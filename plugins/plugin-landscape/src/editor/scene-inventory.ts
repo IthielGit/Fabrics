@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 
 export function levelDescendants(nodes: Readonly<Record<string, AnyNode>>, levelId: string | null): AnyNode[] {
   if (!levelId) return []

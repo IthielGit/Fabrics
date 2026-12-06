@@ -7,8 +7,8 @@ import {
   NEW_COLUMN_SLOTS,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { Mesh, MeshBasicMaterial, type MeshStandardMaterial } from 'three'
 import { installMountedScene, mount } from '../__tests__/harness'
 import { columnPaint } from './paint'

@@ -1,4 +1,4 @@
-import { DEFAULT_WALL_THICKNESS, type ParametricDescriptor } from '@pascal-app/core'
+import { DEFAULT_WALL_THICKNESS, type ParametricDescriptor } from '@fabrics/core'
 import type { WallNode } from './schema'
 
 /**

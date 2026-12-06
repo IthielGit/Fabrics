@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { resolvePoolPolygon, type PoolNode } from '../core/schema'
 import { getPoolDepthRange } from '../design/depth-profile'
 import { Euler, Quaternion, Vector3 } from 'three'

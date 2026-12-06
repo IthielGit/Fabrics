@@ -7,7 +7,7 @@ import {
   RoofNode,
   WallNode,
   type ZoneNode,
-} from '@pascal-app/core/schema'
+} from '@fabrics/core/schema'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { registerSetZone } from './set-zone'
 

@@ -1,4 +1,4 @@
-import type { NodeDefinition } from '@pascal-app/core'
+import type { NodeDefinition } from '@fabrics/core'
 import { RetainingWallNode, RETAININGWALL_KIND } from './domain/schema'
 import { buildRetainingWallGeometry, buildRetainingWallFloorplan } from './rendering/geometry'
 import { retainingWallPaint } from './editor/paint'

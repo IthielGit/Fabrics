@@ -1,5 +1,5 @@
 import { spyOn } from 'bun:test'
-import * as editor from '@pascal-app/editor'
+import * as editor from '@fabrics/editor'
 import React, { type ReactElement, type ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 

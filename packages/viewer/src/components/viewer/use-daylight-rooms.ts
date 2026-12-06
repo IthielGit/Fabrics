@@ -1,6 +1,6 @@
 'use client'
 
-import { sceneRegistry, useInteractive, useScene } from '@pascal-app/core'
+import { sceneRegistry, useInteractive, useScene } from '@fabrics/core'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import { Box3, type Mesh, type Object3D, Vector3 } from 'three'

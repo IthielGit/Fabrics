@@ -1,9 +1,9 @@
 'use client'
 
-import type { AnyNode, AnyNodeId } from '@pascal-app/core'
-import { useScene } from '@pascal-app/core'
-import { PanelWrapper, SliderControl, ToggleControl } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import type { AnyNode, AnyNodeId } from '@fabrics/core'
+import { useScene } from '@fabrics/core'
+import { PanelWrapper, SliderControl, ToggleControl } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { DeckNode } from '../domain/schema'
 import { DeckRailingControls } from './railing-controls'
 import { deckParametrics } from './parametrics'

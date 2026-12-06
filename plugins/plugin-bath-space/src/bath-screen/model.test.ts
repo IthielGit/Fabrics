@@ -1,6 +1,6 @@
 import {expect,test} from 'bun:test'
 import {Box3,Mesh,MeshPhysicalMaterial,Vector3,Raycaster} from 'three'
-import {type AnyNode} from '@pascal-app/core'
+import {type AnyNode} from '@fabrics/core'
 import {BathtubNode} from '../bathtub/schema'
 import {BathDeckNode} from '../bath-deck/schema'
 import {BathScreenNode} from './schema'

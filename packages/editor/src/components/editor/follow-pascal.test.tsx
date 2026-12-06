@@ -16,9 +16,9 @@ import {
   useScene,
   WallNode,
   WindowNode,
-} from '@pascal-app/core'
-import { isNodeRevealing, startConstructionReveal, useViewer } from '@pascal-app/viewer'
-import { followBelowGrade, useFollowPascal } from '@pascal-app/viewer/ui'
+} from '@fabrics/core'
+import { isNodeRevealing, startConstructionReveal, useViewer } from '@fabrics/viewer'
+import { followBelowGrade, useFollowPascal } from '@fabrics/viewer/ui'
 import { act, create } from '@react-three/test-renderer'
 import { BoxGeometry, DoubleSide, Group, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three'
 import { openingExterior, wallExterior } from '../../lib/follow-pascal-exterior.test-fixture'

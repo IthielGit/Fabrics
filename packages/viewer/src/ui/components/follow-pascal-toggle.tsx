@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
+import { usePascalI18n } from '@fabrics/core'
 import { Video } from 'lucide-react'
 import { cn } from '../lib/cn'
 import { useFollowPascal } from '../store/use-follow-pascal'

@@ -5,7 +5,7 @@ import {
   type GeometryScriptSource,
   type ItemNode,
   scriptedSize,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useMemo } from 'react'
 import { ScriptedModel } from '../item/renderer'
 

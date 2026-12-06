@@ -8,13 +8,13 @@ import {
   runAsSingleSceneHistoryStep,
   useScene, usePascalI18n,
   type PascalI18n,
-} from '@pascal-app/core'
-import { unwrapCorner, windowMergeOffer } from '@pascal-app/core/building'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { unwrapCorner, windowMergeOffer } from '@fabrics/core/building'
+import { useViewer } from '@fabrics/viewer'
 import { Building2, Copy, Group, Merge, Split, Trash2, Ungroup } from 'lucide-react'
 import { useMemo } from 'react'
 import { deleteSelection, duplicateSelectionAndPickUp } from '../../editor/group-actions'
-import { formatLinearMeasurement } from '@pascal-app/core'
+import { formatLinearMeasurement } from '@fabrics/core'
 import { triggerSFX } from '../../../lib/sfx-bus'
 import { writeWindowChanges } from '../../../lib/window-changes'
 import { collectSelectableCandidateIds } from '../../tools/select/select-candidates'

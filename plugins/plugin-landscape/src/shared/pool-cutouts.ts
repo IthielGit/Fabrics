@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId, GeometryContext } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId, GeometryContext } from '@fabrics/core'
 import polygonClipping, { type MultiPolygon } from 'polygon-clipping'
 import { pavingPolygons } from '../pathways/rendering/paving-polygons'
 import { worldBounds } from './spatial-bounds'

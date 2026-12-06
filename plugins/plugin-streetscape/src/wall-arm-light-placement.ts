@@ -2,7 +2,7 @@ import {
   type AnyNode,
   type AnyNodeId,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { WALL_ARM_LIGHT_DIMENSIONS } from './wall-arm-light-geometry'
 
 export type WallArmAttachment = {

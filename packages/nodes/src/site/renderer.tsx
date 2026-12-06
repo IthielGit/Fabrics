@@ -23,7 +23,7 @@ import {
   useLiveTerrain,
   useRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   backdropColors,
   backdropGradient,
@@ -42,7 +42,7 @@ import {
   useSceneAtmosphere,
   useSceneGroundReplacement,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { useEffect, useMemo, useRef } from 'react'
 import {
   BufferAttribute,

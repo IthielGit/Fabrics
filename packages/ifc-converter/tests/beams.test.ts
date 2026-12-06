@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, spyOn } from 'bun:test'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { AnyNode, type BlockNode, BlockTopology } from '@pascal-app/core'
+import { AnyNode, type BlockNode, BlockTopology } from '@fabrics/core'
 import * as WebIFC from 'web-ifc'
 import { convertIfcToPascal, type PascalSceneGraph } from '../src'
 

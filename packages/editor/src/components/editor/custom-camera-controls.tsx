@@ -13,14 +13,14 @@ import {
   lowestGroundY,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   GRID_LAYER,
   getLevelPresentationY,
   useSceneGroundReplacement,
   useViewer,
   ZONE_LAYER,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import {
   type CameraPoseApplicationPlan,
   frameViewerCamera,
@@ -31,7 +31,7 @@ import {
   releaseCameraPoseEventSuppression,
   stepCameraPoseInterpolation,
   withCameraPoseDistance,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import { CameraControls, CameraControlsImpl } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react'

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { WallNode, LevelNode, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { WallNode, LevelNode, type AnyNode, type AnyNodeId } from '@fabrics/core'
 import { Mesh, Vector3, Raycaster } from 'three'
 import { ShowerArmNode, showerArmPresets } from './schema'
 import { armPath, buildShowerArmGeometry } from './geometry'

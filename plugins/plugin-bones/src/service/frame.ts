@@ -33,7 +33,7 @@ import {
  * That is what made a night-4 PANEL drag drop the device count 77 → 74 and an
  * outlet drag mint three undo entries. No `onCommit` ⇒ that branch never runs.
  *
- * The pinned @pascal-app/core (0.9.1) predates `MovableParentFrame` /
+ * The pinned @fabrics/core (0.9.1) predates `MovableParentFrame` /
  * `cursorAttached` in its published types, so the contract is mirrored here
  * (host source: core registry/types.ts) and cast at the attach point in
  * definition.ts — same runtime shape, plugin-local type safety.

@@ -1,6 +1,6 @@
 'use client'
 
-import { type ViewerPresentationContribution, viewerPresentationRegistry } from '@pascal-app/viewer'
+import { type ViewerPresentationContribution, viewerPresentationRegistry } from '@fabrics/viewer'
 import { z } from 'zod'
 
 export const LOCAL_PROJECT_PRESENTATION_STORAGE_KEY_PREFIX = 'pascal:project-presentation:v1:'

@@ -14,8 +14,8 @@ import {
   PLASTER_THICKNESS,
   usePascalI18n,
   WOOD_PLANK_THICKNESS,
-} from '@pascal-app/core'
-import { SelectControl } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { SelectControl } from '@fabrics/editor'
 import { useState } from 'react'
 import { formatLayerThickness, parseLayerThickness } from './layer-thickness'
 

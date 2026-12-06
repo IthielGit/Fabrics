@@ -1,4 +1,4 @@
-import { terrainFieldOf, type SiteNode } from '@pascal-app/core'
+import { terrainFieldOf, type SiteNode } from '@fabrics/core'
 import { ShapeUtils, Vector2 } from 'three'
 import { POND_WATER_APPEARANCE } from '../pond/appearance'
 import type { WaterQuality } from '../pond/schema'

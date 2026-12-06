@@ -6,14 +6,14 @@ import {
   resolveFenceSupportSlabPatch,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   getSegmentGridStep,
   isGridSnapActive,
   isSegmentLongEnough,
   snapPointToGrid,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 
 type PlanPoint = [number, number]
 

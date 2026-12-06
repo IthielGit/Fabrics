@@ -11,7 +11,7 @@ import {
   WallNode,
   WindowNode,
   ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import * as WebIFC from 'web-ifc'
 import { buildIfcExport, exportSceneToIfc, type IfcMeshPart } from '../src/export'
 import { box, node } from './export-scenes'

@@ -6,7 +6,7 @@ import {
   type FloorplanWallDimensionFaces,
   WallNode,
   type WallNode as WallNodeType,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { constructionDimensionStandard } from '../shared/construction-dimension-standards'
 import {
   buildLevelWallConstructionDimensionPlan,

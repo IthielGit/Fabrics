@@ -1,5 +1,5 @@
 import { afterEach, expect, spyOn, test } from 'bun:test'
-import { LevelNode, nodeRegistry, useScene, type AnyNode, PipeSegmentNode } from '@pascal-app/core'
+import { LevelNode, nodeRegistry, useScene, type AnyNode, PipeSegmentNode } from '@fabrics/core'
 import { Vector3 } from 'three'
 import { nativeFittingPorts } from '../../tests/pipe-fitting-ports'
 import { PoolNode } from '../core/schema'

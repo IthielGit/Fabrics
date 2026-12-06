@@ -6,7 +6,7 @@ import {
   type GridEvent,
   type LevelNode,
   RoofType as RoofTypeSchema,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   clearSurfacePlanSnapFeedback,
   type FloorplanToolContext,
@@ -15,8 +15,8 @@ import {
   useEditor,
   useFloorplanDraftPreview,
   visibleScene,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect } from 'react'
 import { createConicalRoofSectorAboveWall } from './conical-roof'
 import {

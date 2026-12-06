@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
-import { pointInPolygon2D, SlabNode } from '@pascal-app/core'
-import { generateSlabGeometry } from '@pascal-app/viewer'
+import { pointInPolygon2D, SlabNode } from '@fabrics/core'
+import { generateSlabGeometry } from '@fabrics/viewer'
 import { Euler, Group, Mesh, Vector3 } from 'three'
 import { buildPoolGeometry } from '../core/geometry'
 import { poolDefinition, poolFloorplan } from '../core/definition'

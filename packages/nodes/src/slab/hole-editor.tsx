@@ -1,8 +1,8 @@
 'use client'
 
-import { resolveLevelId, type SlabNode, useLiveNodeOverrides, useScene } from '@pascal-app/core'
-import { PolygonEditor } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { resolveLevelId, type SlabNode, useLiveNodeOverrides, useScene } from '@fabrics/core'
+import { PolygonEditor } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useCallback, useEffect } from 'react'
 
 /**

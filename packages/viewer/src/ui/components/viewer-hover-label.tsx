@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n, useScene } from '@pascal-app/core'
+import { usePascalI18n, useScene } from '@fabrics/core'
 import useViewer from '../../store/use-viewer'
 import { nodeDisplayLabel } from '../lib/node-display-label'
 import type { DescriptorTranslator } from '../lib/room-name-messages'

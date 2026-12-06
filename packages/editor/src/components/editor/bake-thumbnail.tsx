@@ -1,7 +1,7 @@
 'use client'
 
-import { type AnyNodeId, sceneRegistry, useInteractive, useScene } from '@pascal-app/core'
-import { evaluateRecipe } from '@pascal-app/core/procedural-items'
+import { type AnyNodeId, sceneRegistry, useInteractive, useScene } from '@fabrics/core'
+import { evaluateRecipe } from '@fabrics/core/procedural-items'
 import {
   computeHeroFraming,
   createSnapshotPipeline,
@@ -17,7 +17,7 @@ import {
   temporarilyWithoutAmbiance,
   useSceneAtmosphere,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { useThree } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import {
@@ -390,7 +390,7 @@ export function BakeThumbnail({
         for (const [id, on] of priorLights)
           useInteractive
             .getState()
-            .setProceduralLights(id as import('@pascal-app/core').AnyNodeId, on)
+            .setProceduralLights(id as import('@fabrics/core').AnyNodeId, on)
         restoreNodeVisibility()
         restoreAmbiance()
       }

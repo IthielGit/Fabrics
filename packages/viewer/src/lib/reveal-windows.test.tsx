@@ -17,7 +17,7 @@ import {
   sceneRegistry,
   subscribeSceneCommits,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { act, create } from '@react-three/test-renderer'
 import { BoxGeometry, Group, Mesh } from 'three'
 import { NodeRenderer } from '../components/renderers/node-renderer'

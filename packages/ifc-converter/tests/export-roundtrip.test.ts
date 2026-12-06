@@ -13,7 +13,7 @@ import {
   type WallNode,
   type WindowNode,
   type ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import * as WebIFC from 'web-ifc'
 import { convertIfcToPascal, type PascalSceneGraph } from '../src'
 import { buildIfcExport, exportSceneToIfc, type IfcMeshPart } from '../src/export'

@@ -8,7 +8,7 @@ import {
   type RoofSegmentNode,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import * as THREE from 'three'
 
 const worldPoint = new THREE.Vector3()

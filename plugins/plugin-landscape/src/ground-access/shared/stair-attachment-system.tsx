@@ -1,6 +1,6 @@
 'use client'
-import { type AnyNode, type AnyNodeId, useLiveNodeOverrides, useScene } from '@pascal-app/core'
-import { getMovingNode, useInteractionScope } from '@pascal-app/editor'
+import { type AnyNode, type AnyNodeId, useLiveNodeOverrides, useScene } from '@fabrics/core'
+import { getMovingNode, useInteractionScope } from '@fabrics/editor'
 import { useEffect } from 'react'
 import { stairAttachmentUpdates } from './stair-attachment'
 

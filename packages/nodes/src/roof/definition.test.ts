@@ -8,8 +8,8 @@ import {
   type RoofSegmentNode,
   RoofSegmentNode as RoofSegmentSchema,
   useScene,
-} from '@pascal-app/core'
-import { useEditor } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { useEditor } from '@fabrics/editor'
 import { roofDefinition } from './definition'
 
 function roof(overrides: Partial<RoofNode> = {}): RoofNode {

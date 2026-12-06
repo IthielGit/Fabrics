@@ -1,4 +1,4 @@
-import type { AnyNodeDefinition, Plugin } from '@pascal-app/core'
+import type { AnyNodeDefinition, Plugin } from '@fabrics/core'
 import { POOL_ICON } from './pool-icon'
 import { poolPaint } from './core/paint'
 import { poolDefinition } from './core/definition'

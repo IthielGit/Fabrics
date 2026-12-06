@@ -1,7 +1,7 @@
 'use client'
 
-import { useLiveNodeOverrides, useLiveTransforms, useRegistry, useScene } from '@pascal-app/core'
-import { useNodeEvents } from '@pascal-app/viewer'
+import { useLiveNodeOverrides, useLiveTransforms, useRegistry, useScene } from '@fabrics/core'
+import { useNodeEvents } from '@fabrics/viewer'
 import { useEffect, useMemo, useRef } from 'react'
 import { CanvasTexture, DoubleSide, type Group } from 'three'
 import { resolveServicePlacement, SERVICE_BODY, servicePresentation } from './placement'

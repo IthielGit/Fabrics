@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
-import { BuildingNode, CeilingNode, LevelNode, useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { BuildingNode, CeilingNode, LevelNode, useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { act, createRoot } from '@react-three/fiber'
 import { createElement, Fragment } from 'react'
 import { OrthographicCamera, type WebGLRenderer } from 'three'

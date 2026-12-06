@@ -6,7 +6,7 @@ import {
   createBeam,
   getWallFaceLine,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   getSegmentGridStep,
   isAngleSnapActive,
@@ -15,7 +15,7 @@ import {
   snapWallDraftPointDetailed,
   type WallDraftSnapKind,
   type WallPlanPoint,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { type BeamDraftChoices, useBeamDraft } from './draft-settings'
 
 type Nodes = Readonly<Record<AnyNodeId, AnyNode>>

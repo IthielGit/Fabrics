@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
-import { LevelNode, sceneRegistry, useScene } from '@pascal-app/core'
-import { BATCHED_LAYER, OVERLAY_LAYER, SHADOW_ONLY_LAYER, useViewer } from '@pascal-app/viewer'
+import { LevelNode, sceneRegistry, useScene } from '@fabrics/core'
+import { BATCHED_LAYER, OVERLAY_LAYER, SHADOW_ONLY_LAYER, useViewer } from '@fabrics/viewer'
 import { BoxGeometry, DoubleSide, Group, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three'
 import {
   type Box,

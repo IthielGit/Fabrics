@@ -1,5 +1,5 @@
 'use client'
-import { useEditor } from '@pascal-app/editor'
+import { useEditor } from '@fabrics/editor'
 import { SHOWER_ARM } from '../shower-arm/schema'
 import ShowerPresetCatalog from '../shower-common/preset-catalog'
 import { showerKitPresets } from './bundle'

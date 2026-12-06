@@ -1,6 +1,6 @@
-import type { AnyNodeId, SceneActionCapability } from '@pascal-app/core'
+import type { AnyNodeId, SceneActionCapability } from '@fabrics/core'
 import { toggleVanityOpening } from './interaction'
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 
 export const vanitySceneAction: SceneActionCapability = {
   resolveTarget: (object) => {

@@ -14,7 +14,7 @@ import {
   runAsSingleSceneHistoryStep,
   scriptedObjectMeta,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   addColumn,
   addObject,
@@ -22,7 +22,7 @@ import {
   editedScriptLanguage,
   editedScriptParams,
   rescriptOpening,
-} from '@pascal-app/core/agent-operations'
+} from '@fabrics/core/agent-operations'
 import { compileGeometryScriptInWorker } from './client'
 
 /**

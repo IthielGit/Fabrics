@@ -1,7 +1,7 @@
 'use client'
 
-import { formatLinearMeasurement, type MetricNotation } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { formatLinearMeasurement, type MetricNotation } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { type ForwardedRef, Fragment, forwardRef } from 'react'
 
 // Canonical in-world dimension formatter — metric metres or imperial

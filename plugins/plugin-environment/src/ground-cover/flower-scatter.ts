@@ -1,4 +1,4 @@
-import { pointInPolygon2D, surfaceHeightAt } from '@pascal-app/core'
+import { pointInPolygon2D, surfaceHeightAt } from '@fabrics/core'
 import type { GroundCoverFields } from './field-context'
 import { localGrassHeightScaleAt } from './height-field'
 import { sampleGrassObstacle } from './obstacle-field'

@@ -4,8 +4,8 @@ import {
   getWallThickness,
   sceneRegistry,
   type WallNode,
-} from '@pascal-app/core'
-import { EDITOR_LAYER } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { EDITOR_LAYER } from '@fabrics/editor'
 import { useEffect } from 'react'
 import {
   BufferGeometry,

@@ -29,13 +29,13 @@ import {
   wallDoorStepRuns,
   wallFaceBaseOffset,
   wallFaceScriptSkirtingGap,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   baseMaterial,
   createMaterialFromPresetRef,
   type RenderShading,
   resolveMaterialRef,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { memo, useEffect, useMemo } from 'react'
 import * as THREE from 'three'
 import { mergeGeometries as mergeBufferGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'

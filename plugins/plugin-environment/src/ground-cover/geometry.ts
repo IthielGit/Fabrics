@@ -7,7 +7,7 @@ import {
   type HeightPatch,
   type SiteNode,
   type TerrainField,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   DoubleSide,
   type BufferAttribute,

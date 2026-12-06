@@ -4,11 +4,11 @@ import {
   type LevelNode,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type SceneViewPresentation,
   sceneViewPresentationLevel,
-} from '@pascal-app/core/agent-operations'
+} from '@fabrics/core/agent-operations'
 import type { Object3D } from 'three'
 import {
   temporarilyHideFromScene,
@@ -18,7 +18,7 @@ import {
 import { applyShadowOnly, clearShadowOnly } from '../../lib/shadow-only'
 import { shadowOnlyLevels } from './shadow-only-levels'
 
-export { EXPLODED_GAP } from '@pascal-app/core'
+export { EXPLODED_GAP } from '@fabrics/core'
 
 const bakedBaseY = new WeakMap<Object3D, number>()
 

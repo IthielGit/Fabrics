@@ -5,7 +5,7 @@ import {
   pauseSceneHistory,
   resumeSceneHistory,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { beginMoveHistorySession } from './host-compat'
 import { resolveWallMoveTarget, wallCommitPatch, DEVICE_BODY_DIMS } from './move-core'
 

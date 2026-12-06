@@ -4,7 +4,7 @@ import {
   type RoofNode as RoofNodeType,
   type RoofSegmentNode,
   roofFaceShapes,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { buildRoofFloorplan } from './floorplan'
 import { RoofNode } from './schema'

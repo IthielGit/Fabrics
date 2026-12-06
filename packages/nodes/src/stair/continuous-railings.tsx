@@ -7,8 +7,8 @@ import {
   type StairNode,
   type StairRailPath,
   useScene,
-} from '@pascal-app/core'
-import { getStairRailingMaterial, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { getStairRailingMaterial, useViewer } from '@fabrics/viewer'
 import { useEffect, useMemo } from 'react'
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'

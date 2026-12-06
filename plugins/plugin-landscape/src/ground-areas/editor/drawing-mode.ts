@@ -1,5 +1,5 @@
-import type { ToolHint } from '@pascal-app/core'
-import { useEditor } from '@pascal-app/editor'
+import type { ToolHint } from '@fabrics/core'
+import { useEditor } from '@fabrics/editor'
 import { GROUND_AREA_KIND } from '../domain/schema'
 import { sendGroundAreaCommand, type GroundAreaShape } from './session'
 

@@ -7,8 +7,8 @@ import {
   resolveElevatorDimensions,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
-import { isAngleSnapActive } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { isAngleSnapActive } from '@fabrics/editor'
 import { rotateAffordanceDelta } from '../shared/rotate-affordance'
 
 const MIN_ELEVATOR_DIM = ELEVATOR_MIN_CAB_DIMENSION

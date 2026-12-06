@@ -10,9 +10,9 @@ import {
   sceneRegistry,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
-import { MEASUREMENT_ACTIVE_COLOR, useViewer } from '@pascal-app/viewer'
-import { LocalizedHtml as Html, type RoomSelectionRecord } from '@pascal-app/viewer/ui'
+} from '@fabrics/core'
+import { MEASUREMENT_ACTIVE_COLOR, useViewer } from '@fabrics/viewer'
+import { LocalizedHtml as Html, type RoomSelectionRecord } from '@fabrics/viewer/ui'
 import { type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {

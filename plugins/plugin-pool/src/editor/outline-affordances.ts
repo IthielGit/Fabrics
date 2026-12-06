@@ -1,4 +1,4 @@
-import { type AnyNode, type AnyNodeId, type FloorplanAffordance, useLiveNodeOverrides, useScene } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, type FloorplanAffordance, useLiveNodeOverrides, useScene } from '@fabrics/core'
 import type { PoolNode, PoolPoint } from '../core/schema'
 import { editPoolOutline, type PoolOutlinePatch } from '../design/outline-edit'
 

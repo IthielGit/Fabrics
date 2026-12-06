@@ -7,11 +7,11 @@ import {
   nodeRegistry,
   type TerrainVerb,
   useScene, usePascalI18n,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { useShallow } from 'zustand/react/shallow'
-import { useIsMobile } from '@pascal-app/viewer/ui'
+import { useIsMobile } from '@fabrics/viewer/ui'
 import {
   AXIS_MOVE_DRAG_LABEL,
   type ContextualShortcutHint,

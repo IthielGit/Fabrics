@@ -7,8 +7,8 @@ import {
   type ParamField,
   type ParametricDescriptor,
   useScene, usePascalI18n,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { useCallback, useMemo } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { getNodePanelModel, type MultiPanelControl } from '../../../lib/panel-rows'

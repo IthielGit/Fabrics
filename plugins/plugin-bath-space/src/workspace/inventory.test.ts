@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import type { AnyNode, SceneMaterial } from '@pascal-app/core'
+import type { AnyNode, SceneMaterial } from '@fabrics/core'
 import { fixtureCsv, fixtureInventory } from './inventory'
 
 const graph = (values: object[]) => Object.fromEntries(values.map(value => [(value as { id: string }).id, value])) as Record<string, AnyNode>

@@ -8,8 +8,8 @@ import {
   getWallStationAtChordFraction,
   type WallNode,
   wallSupportForNodes,
-} from '@pascal-app/core'
-import { resolveWallOpeningCeiling, wallOpeningCeilingOver } from '@pascal-app/core/building'
+} from '@fabrics/core'
+import { resolveWallOpeningCeiling, wallOpeningCeilingOver } from '@fabrics/core/building'
 
 /**
  * Structural subset of `SceneApi` the opening-cap readers need — matches

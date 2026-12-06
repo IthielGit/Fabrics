@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import type { WallEvent } from '@pascal-app/core'
+import type { WallEvent } from '@fabrics/core'
 import { createWallHoverHandlers } from './wall-hover'
 
 test('direct wall entry replaces the host despite synchronous pointer leaves', () => {

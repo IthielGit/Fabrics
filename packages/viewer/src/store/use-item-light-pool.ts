@@ -5,7 +5,7 @@ import {
   type SliderControl,
   sceneRegistry,
   useInteractive,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { type Object3D, Quaternion } from 'three'
 import { create } from 'zustand'
 import type { PooledLight } from '../systems/item-light/pooled-lights'

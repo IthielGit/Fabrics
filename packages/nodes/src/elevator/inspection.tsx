@@ -1,5 +1,5 @@
-import type { AnyNodeId, ElevatorNode, ElevatorSlotId } from '@pascal-app/core'
-import { OVERLAY_LAYER } from '@pascal-app/viewer'
+import type { AnyNodeId, ElevatorNode, ElevatorSlotId } from '@fabrics/core'
+import { OVERLAY_LAYER } from '@fabrics/viewer'
 import { useFrame } from '@react-three/fiber'
 import { type ReactNode, type RefObject, useEffect, useRef } from 'react'
 import { type Group, Matrix4, Mesh } from 'three'

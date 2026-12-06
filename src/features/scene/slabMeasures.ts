@@ -6,7 +6,7 @@
  * fois un trou de la dalle). Limite : les trémies tracées au plafond (`drawnOn: 'ceiling'`) ne sont pas
  * encore déduites de la dalle du dessus. Longueurs en mm, surfaces en mm², volumes en mm³.
  */
-import { difference, intersection, type MultiPolygon, union } from '@pascal-app/core'
+import { difference, intersection, type MultiPolygon, union } from '@fabrics/core'
 import { roundMm } from './migrate/geometry'
 import type { PlanScene } from './sceneTypes'
 import { polygonAreaM2, polygonPerimeterM } from './siteMeasures'

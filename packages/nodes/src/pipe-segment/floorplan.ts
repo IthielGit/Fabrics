@@ -3,7 +3,7 @@ import {
   type FloorplanGeometry,
   type FloorplanPoint,
   type GeometryContext,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { INCHES_TO_METERS } from '../duct-segment/profile'
 import { runHangerFloorplan } from '../shared/run-hangers'
 import { pipeContinuationHandlePlan, pipeEndpointPort } from './continuation-handle'

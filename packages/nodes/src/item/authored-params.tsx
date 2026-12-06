@@ -4,8 +4,8 @@ import type {
   GeometryScriptParamSpec,
   GeometryScriptParamValue,
   ScriptedNode,
-} from '@pascal-app/core'
-import { usePascalI18n } from '@pascal-app/core'
+} from '@fabrics/core'
+import { usePascalI18n } from '@fabrics/core'
 import {
   PanelSection,
   rebuildAuthoredObject,
@@ -15,7 +15,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { RotateCcw } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { isScriptDefault, scriptDefault, scriptDefaultsPatch } from './script-param-defaults'

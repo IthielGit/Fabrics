@@ -4,7 +4,7 @@ import {
   isOperationDoorType,
   type MechanismCapability,
   openDoorOpenState,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { scriptedOpening } from '../shared/scripted-opening'
 
 /** A door's leaf: Play opens it and Stop closes it, without touching the saved open state. */

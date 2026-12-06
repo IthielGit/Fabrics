@@ -12,9 +12,9 @@ import {
   type SlabNode,
   spatialGridManager,
   useScene,
-} from '@pascal-app/core'
-import { useEditor } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useEditor } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { z } from 'zod'
 import { createFenceOnCurrentLevel, getFenceDrawingSurface, snapFenceDraftPoint } from './drafting'
 
@@ -120,9 +120,9 @@ describe('createFenceOnCurrentLevel', () => {
 // FenceTool's curved branch. No private handler extraction, business mocks or
 // cross-package source import. This does not prove native focus or editing.
 test('focus completion: ready spline fence ignores fields and commits outside Enter', async () => {
-  const core = await import('@pascal-app/core')
-  const editor = await import('@pascal-app/editor')
-  const viewer = await import('@pascal-app/viewer')
+  const core = await import('@fabrics/core')
+  const editor = await import('@fabrics/editor')
+  const viewer = await import('@fabrics/viewer')
   const { createRoot, extend } = await import('@react-three/fiber')
   const { act, createElement } = await import('react')
   const three = await import('three')

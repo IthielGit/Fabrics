@@ -1,4 +1,4 @@
-import type { LevelNode, ParametricDescriptor } from '@pascal-app/core'
+import type { LevelNode, ParametricDescriptor } from '@fabrics/core'
 
 export const levelParametrics: ParametricDescriptor<LevelNode> = {
   groups: [],

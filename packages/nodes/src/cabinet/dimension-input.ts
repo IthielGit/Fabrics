@@ -1,5 +1,5 @@
-import { fineMetricUnit } from '@pascal-app/core'
-import { parseMeasurement } from '@pascal-app/editor'
+import { fineMetricUnit } from '@fabrics/core'
+import { parseMeasurement } from '@fabrics/editor'
 
 export function parseCabinetDimensionInput(
   input: string,

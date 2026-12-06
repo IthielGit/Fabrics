@@ -1,7 +1,7 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
-import { BuildPanelSection, BuildToolGrid, BuildToolTile } from '@pascal-app/editor'
+import { usePascalI18n } from '@fabrics/core'
+import { BuildPanelSection, BuildToolGrid, BuildToolTile } from '@fabrics/editor'
 import { useId, useState } from 'react'
 import {
   KITCHEN_GROUP_TITLES,

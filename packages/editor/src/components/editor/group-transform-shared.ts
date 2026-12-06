@@ -9,7 +9,7 @@ import {
   sceneRegistry,
   useScene,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Box3, type BufferGeometry, Matrix4, type Object3D, Vector3 } from 'three'
 import { beginWallGroupPush, type WallGroupPush } from '../../lib/room-handle-drag'
 

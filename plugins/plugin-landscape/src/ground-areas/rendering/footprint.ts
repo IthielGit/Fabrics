@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId, GeometryContext } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId, GeometryContext } from '@fabrics/core'
 import polygonClipping, { type MultiPolygon, type Polygon } from 'polygon-clipping'
 import { GROUND_AREA_KIND, type GroundAreaNode, type Point } from '../domain/schema'
 

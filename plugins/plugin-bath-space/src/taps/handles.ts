@@ -1,4 +1,4 @@
-import type { AnyNode, HandleDescriptor } from '@pascal-app/core'
+import type { AnyNode, HandleDescriptor } from '@fabrics/core'
 import { tapDimensions } from './geometry'
 import type { TapNode } from './schema'
 

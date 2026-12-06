@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId, BuildingNode, LevelNode } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId, BuildingNode, LevelNode } from '@fabrics/core'
 
 export function resolveCurrentBuildingId({
   buildingId,

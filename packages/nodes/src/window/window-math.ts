@@ -3,7 +3,7 @@ import {
   getWallCurveFrameAt,
   getWallCurveLength,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 /**
  * Default sill height (metres from the floor to the BOTTOM of a window) for a
@@ -43,7 +43,7 @@ export function wallLocalToWorld(
 }
 
 /** Window centre on its wall and under its ceiling: the shared rule in core (`clampWindowToWall`). */
-export { clampWindowToWall as clampToWall } from '@pascal-app/core/building'
+export { clampWindowToWall as clampToWall } from '@fabrics/core/building'
 
 /**
  * Wall-child overlap is shared by door + window placement (one source of

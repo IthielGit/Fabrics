@@ -1,5 +1,5 @@
 'use client'
-import { useEditor } from '@pascal-app/editor'
+import { useEditor } from '@fabrics/editor'
 import ShowerPresetCatalog, { type ShowerCatalogFilterProps } from '../shower-common/preset-catalog'
 import { BODY_JET, bodyJetPresets, bodyJetPresetNode } from './schema'
 import { roundBodyJet } from './targets'

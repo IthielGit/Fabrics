@@ -1,12 +1,12 @@
 'use client'
-import { emitter, type FenceEvent, type FenceFeatureNode, type GridEvent } from '@pascal-app/core'
+import { emitter, type FenceEvent, type FenceFeatureNode, type GridEvent } from '@fabrics/core'
 import {
   consumePlacementDragRelease,
   markToolCancelConsumed,
   triggerSFX,
   useEditor,
   useRegistryToolContext,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { useEffect } from 'react'
 import { createFenceFeatureMoveSession } from './move-session'
 

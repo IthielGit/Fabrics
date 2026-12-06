@@ -9,7 +9,7 @@ import {
   readFloorplanContext,
   type SlabNode,
   slabPolygonContextFromGeometry,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 /**
  * Whether the plan offers the slab's outline and hole handles: only a slab the

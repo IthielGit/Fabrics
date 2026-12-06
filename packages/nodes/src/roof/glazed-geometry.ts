@@ -1,5 +1,5 @@
-import { isGlazedRoofSegment, type RoofSegmentNode } from '@pascal-app/core'
-import type { RoofGeometryAdapter } from '@pascal-app/viewer'
+import { isGlazedRoofSegment, type RoofSegmentNode } from '@fabrics/core'
+import type { RoofGeometryAdapter } from '@fabrics/viewer'
 import type { Mesh } from 'three'
 
 export const glazedRoofGeometryAdapter: RoofGeometryAdapter = {

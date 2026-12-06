@@ -1,4 +1,4 @@
-import type { NodeDefinition } from '@pascal-app/core'
+import type { NodeDefinition } from '@fabrics/core'
 import { createSlotPaint } from '../freestanding-vanity/paint'
 import { buildShowerDividerGeometry } from './geometry'
 import { SHOWER_DIVIDER, ShowerDividerNode } from './schema'

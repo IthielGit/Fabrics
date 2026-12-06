@@ -3,7 +3,7 @@
 import {
   getMaterialsForCategory, toLibraryMaterialRef, toSceneMaterialRef, useScene,
   type AnyNode, type MaterialCategory, type PaintCapability,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { PanelSelect } from '../inspector-controls'
 
 type Props = {

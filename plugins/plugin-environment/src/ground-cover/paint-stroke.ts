@@ -1,4 +1,4 @@
-import { type BrushSettings, pointInPolygon2D, weightAt } from '@pascal-app/core'
+import { type BrushSettings, pointInPolygon2D, weightAt } from '@fabrics/core'
 import {
   DEFAULT_GRASS_PAINT_COLOR,
   hexToRgb,

@@ -1,4 +1,4 @@
-import { ChimneyNode as ChimneyNodeSchema } from '@pascal-app/core'
+import { ChimneyNode as ChimneyNodeSchema } from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { buildChimneyFloorplan } from './floorplan'
 import { ChimneyNode } from './schema'

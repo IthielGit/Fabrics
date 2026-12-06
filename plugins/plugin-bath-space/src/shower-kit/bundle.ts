@@ -1,4 +1,4 @@
-import { getEffectiveNode, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { getEffectiveNode, type AnyNode, type AnyNodeId } from '@fabrics/core'
 import { ShowerArmNode, showerArmPresets } from '../shower-arm/schema'
 import {
   showerArmPlacement,

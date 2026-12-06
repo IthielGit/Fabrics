@@ -1,6 +1,6 @@
 'use client'
 
-import { resolveLevelId, type SlabNode, useLiveNodeOverrides, useScene } from '@pascal-app/core'
+import { resolveLevelId, type SlabNode, useLiveNodeOverrides, useScene } from '@fabrics/core'
 import {
   boundaryReshapeScope,
   clearSlabSnapFeedback,
@@ -11,8 +11,8 @@ import {
   resolveSlabPlanPointSnap,
   snapScalarToGrid,
   useInteractionScope,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useCallback, useEffect } from 'react'
 
 /**

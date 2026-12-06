@@ -40,7 +40,7 @@ import { useBonesStore } from './store'
  * MCP deletions of the framing node: content paths never touch wall mode.
  * Checklist row A5 carries this contract.
  *
- * Store handles are passed in (never imported): '@pascal-app/viewer' drags
+ * Store handles are passed in (never imported): '@fabrics/viewer' drags
  * browser-only deps that must not evaluate under bun test, and injected
  * fakes keep the whole contract headlessly testable.
  */

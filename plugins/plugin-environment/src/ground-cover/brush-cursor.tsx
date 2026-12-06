@@ -7,8 +7,8 @@ import {
   type SiteNode,
   surfaceHeightAt,
   terrainFieldOf,
-} from '@pascal-app/core'
-import { EDITOR_LAYER } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { EDITOR_LAYER } from '@fabrics/editor'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import {

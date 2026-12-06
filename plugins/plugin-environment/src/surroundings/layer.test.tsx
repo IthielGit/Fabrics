@@ -1,6 +1,6 @@
-import { createTerrainField, SiteNode, useLiveTerrain, useScene } from '@pascal-app/core'
-import type { AnyNode } from '@pascal-app/core'
-import * as PascalViewer from '@pascal-app/viewer'
+import { createTerrainField, SiteNode, useLiveTerrain, useScene } from '@fabrics/core'
+import type { AnyNode } from '@fabrics/core'
+import * as PascalViewer from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test'
 import { Fragment, StrictMode } from 'react'
@@ -31,7 +31,7 @@ else Object.defineProperty(globalThis, 'document', {
   writable: true,
 })
 
-mock.module('@pascal-app/viewer', () => ({
+mock.module('@fabrics/viewer', () => ({
   ...PascalViewer,
   useGLTFKTX2: () => ({ scene: new Group() }),
 }))

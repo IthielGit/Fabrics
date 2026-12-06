@@ -8,7 +8,7 @@ import {
   getWallPlaneTop,
   LevelNode,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { generateExtrudedWall } from './wall-system'
 
 describe('wall support extension', () => {

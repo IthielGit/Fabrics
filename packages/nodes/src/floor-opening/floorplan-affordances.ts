@@ -6,8 +6,8 @@ import {
   type FloorplanAffordanceSession,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
-import { getSegmentGridStep, snapPointToGrid, snapScalarToGrid } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { getSegmentGridStep, snapPointToGrid, snapScalarToGrid } from '@fabrics/editor'
 import {
   createPolygonAddVertexAffordance,
   createPolygonDeleteVertexAffordance,

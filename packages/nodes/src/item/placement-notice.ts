@@ -4,8 +4,8 @@ import {
   type ItemNode,
   type LiveTransformLike,
   type PlacementNotice,
-} from '@pascal-app/core'
-import { type FloorItemMisfit, floorItemFit } from '@pascal-app/core/building'
+} from '@fabrics/core'
+import { type FloorItemMisfit, floorItemFit } from '@fabrics/core/building'
 
 const round = (value: number) => Math.round(value * 100) / 100
 

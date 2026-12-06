@@ -1,7 +1,7 @@
 import { afterEach, expect, test } from 'bun:test'
-import { BuildingNode, LevelNode, useScene, WallNode } from '@pascal-app/core'
-import { snapWallDraftPointDetailed } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { BuildingNode, LevelNode, useScene, WallNode } from '@fabrics/core'
+import { snapWallDraftPointDetailed } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { getWallDraftSnapWalls } from './tool'
 
 const originalSelection = useViewer.getState().selection

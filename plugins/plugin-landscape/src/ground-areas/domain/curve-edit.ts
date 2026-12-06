@@ -1,4 +1,4 @@
-import type { FloorplanGeometry } from '@pascal-app/core'
+import type { FloorplanGeometry } from '@fabrics/core'
 import { curveAt, fitFreehandCurve, mapCurve, sampleCurve, type CurvePoint } from './freehand-curve'
 import { validateOutline } from './polygon'
 import type { Point } from './schema'

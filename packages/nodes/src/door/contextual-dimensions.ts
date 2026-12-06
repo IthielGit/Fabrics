@@ -1,5 +1,5 @@
-import type { DoorNode, FloorplanGeometry, GeometryContext } from '@pascal-app/core'
-import { getDoorOpeningSize, openingHostFacing } from '@pascal-app/core'
+import type { DoorNode, FloorplanGeometry, GeometryContext } from '@fabrics/core'
+import { getDoorOpeningSize, openingHostFacing } from '@fabrics/core'
 import { buildWallHostedOpeningContextualDimensions } from '../wall/contextual-dimensions'
 
 export function buildDoorContextualDimensions(

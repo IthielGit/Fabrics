@@ -7,7 +7,7 @@ import {
   sceneRegistry,
   useInteractive,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Object3D } from 'three'
 import {
   hasNativeLeaf,

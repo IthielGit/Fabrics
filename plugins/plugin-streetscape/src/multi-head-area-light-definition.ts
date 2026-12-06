@@ -1,4 +1,4 @@
-import type { HandleDescriptor, NodeDefinition } from '@pascal-app/core'
+import type { HandleDescriptor, NodeDefinition } from '@fabrics/core'
 import { buildMultiHeadAreaLightFloorplan } from './multi-head-area-light-floorplan'
 import { resolveMultiHeadAreaLightLayout } from './multi-head-area-light-geometry'
 import { multiHeadAreaLightParametrics } from './multi-head-area-light-parametrics'

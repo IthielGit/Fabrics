@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { PoolNode } from '../../core/schema'
 import { PoolSpilloverNode } from '../core/schema'
 import { resolvePoolSpillover, type PoolSpilloverPlacement } from './placement'

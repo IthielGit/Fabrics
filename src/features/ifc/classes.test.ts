@@ -3,7 +3,7 @@
  * Les formes 3D de la vue (toitures, escaliers, mobilier) sont remplacées ici par un triangle.
  */
 import { describe, expect, it } from 'vitest'
-import { buildIfcExport, type IfcMeshPart } from '@pascal-app/ifc-converter/export'
+import { buildIfcExport, type IfcMeshPart } from '@fabrics/ifc-converter/export'
 import type { FabricsDocument } from '../../types/document'
 import { createExamplePlanProject, createLargeHouseProject } from '../documents/createProject'
 import { house01, house02 } from '../scene/migrate/fixtureDocuments'

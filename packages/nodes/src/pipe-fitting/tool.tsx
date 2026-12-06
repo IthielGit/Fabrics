@@ -8,7 +8,7 @@ import {
   PipeFittingNode,
   PipeSegmentNode,
   usePascalI18n,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   CursorSphere,
   EDITOR_LAYER,
@@ -19,7 +19,7 @@ import {
   useEditor,
   useInteractionScope,
   useRegistryToolContext,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import {
   alignDrawPoint,
   clearDrawAlignment,
@@ -27,7 +27,7 @@ import {
   findNearestRunBody3D,
   findNearestRunBodyXZ,
   type ScenePort,
-} from '@pascal-app/editor/distribution'
+} from '@fabrics/editor/distribution'
 import { Html } from '@react-three/drei'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Euler, type Material, Mesh, MeshStandardMaterial, Quaternion, Vector3 } from 'three'

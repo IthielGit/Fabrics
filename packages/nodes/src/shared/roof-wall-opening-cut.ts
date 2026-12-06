@@ -1,11 +1,11 @@
-import type { DoorNode, RoofSegmentNode, WindowNode } from '@pascal-app/core'
+import type { DoorNode, RoofSegmentNode, WindowNode } from '@fabrics/core'
 import {
   getDoorOpeningSize,
   getRoofWallFaceFrame,
   openingHostFacing,
   roofFacePointToSegment,
-} from '@pascal-app/core'
-import { buildOpeningCutoutGeometry, getOpeningCutoutBottomPadding } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { buildOpeningCutoutGeometry, getOpeningCutoutBottomPadding } from '@fabrics/viewer'
 import * as THREE from 'three'
 
 /**

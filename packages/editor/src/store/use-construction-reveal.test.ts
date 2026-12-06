@@ -1,7 +1,7 @@
 import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test'
-import type { AnyNodeDefinition } from '@pascal-app/core'
-import { BaseNode, loadPlugin, nodeRegistry, nodeType, objectId, useScene } from '@pascal-app/core'
-import { ANIMATION_SPEEDS } from '@pascal-app/viewer'
+import type { AnyNodeDefinition } from '@fabrics/core'
+import { BaseNode, loadPlugin, nodeRegistry, nodeType, objectId, useScene } from '@fabrics/core'
+import { ANIMATION_SPEEDS } from '@fabrics/viewer'
 import { createJSONStorage } from 'zustand/middleware'
 import useConstructionReveal, {
   CONSTRUCTION_REVEAL_LEVELS,

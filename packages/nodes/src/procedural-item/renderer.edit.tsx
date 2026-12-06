@@ -1,7 +1,7 @@
 'use client'
-import { type AnyNodeId, useLiveNodeOverrides, useScene } from '@pascal-app/core'
-import type { ProceduralItemNode } from '@pascal-app/core/procedural-items'
-import { usePlacementPreview } from '@pascal-app/editor'
+import { type AnyNodeId, useLiveNodeOverrides, useScene } from '@fabrics/core'
+import type { ProceduralItemNode } from '@fabrics/core/procedural-items'
+import { usePlacementPreview } from '@fabrics/editor'
 import { useEffect } from 'react'
 import ProceduralRenderer from './renderer'
 

@@ -2,7 +2,7 @@ import { describe, expect, spyOn, test } from 'bun:test'
 import { readFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { AnyNode, ImportedMeshNode, WallNode, ZoneNode } from '@pascal-app/core'
+import type { AnyNode, ImportedMeshNode, WallNode, ZoneNode } from '@fabrics/core'
 import * as WebIFC from 'web-ifc'
 import {
   type ConversionOptions,

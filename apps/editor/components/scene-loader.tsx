@@ -3,15 +3,15 @@
 // Node registry bootstrap is loaded once at the root via
 // `<ClientBootstrap>` in `app/layout.tsx` — no per-page side-effect
 // import here.
-import { type MessageDescriptor, usePascalI18n } from '@pascal-app/core'
+import { type MessageDescriptor, usePascalI18n } from '@fabrics/core'
 import {
   applySceneGraphToEditor,
   Editor,
   ItemsPanel,
   type SceneGraph,
   type SidebarTab,
-} from '@pascal-app/editor'
-import { PascalWebXRButton } from '@webxr/plugin/pascal-editor'
+} from '@fabrics/editor'
+import { PascalWebXRButton } from '@fabrics/plugin-webxr/editor'
 import { Hammer, Layers, Package, Palette, Settings } from 'lucide-react'
 import Image from 'next/image'
 import { useRouter, useSearchParams } from 'next/navigation'

@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test'
 import { BoxGeometry, Group, Mesh, MeshStandardMaterial } from 'three'
 import { applyPoolColors, poolPaint, resolvePoolPaintColor } from './paint'
-import { generateSceneMaterialId, toSceneMaterialRef, useScene, resolveMaterial, type AnyNode } from '@pascal-app/core'
+import { generateSceneMaterialId, toSceneMaterialRef, useScene, resolveMaterial, type AnyNode } from '@fabrics/core'
 import { PoolNode } from './schema'
 
 test('editor scene-color references resolve for preview and commit', () => {

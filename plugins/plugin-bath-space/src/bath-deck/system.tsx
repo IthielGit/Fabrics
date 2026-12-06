@@ -1,5 +1,5 @@
 'use client'
-import { getEffectiveNode, sceneRegistry, type AnyNode, type AnyNodeId, type SceneApi } from '@pascal-app/core'
+import { getEffectiveNode, sceneRegistry, type AnyNode, type AnyNodeId, type SceneApi } from '@fabrics/core'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import { Mesh, type BufferGeometry } from 'three'

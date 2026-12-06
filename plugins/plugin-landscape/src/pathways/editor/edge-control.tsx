@@ -1,6 +1,6 @@
 'use client'
 
-import { SegmentedControl } from '@pascal-app/editor'
+import { SegmentedControl } from '@fabrics/editor'
 import { pathwayEdgeProfiles, type PathwayEdgeProfile, type PathwayNode } from '../domain/schema'
 
 export function PathwayEdgeControl({ node, onUpdate }: {

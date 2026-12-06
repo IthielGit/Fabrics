@@ -1,15 +1,15 @@
-# @pascal-app/nodes
+# @fabrics/nodes
 
 Built-in node definitions for the Pascal viewer and editor.
 
 ## Installation
 
 ```bash
-npm install @pascal-app/core @pascal-app/viewer @pascal-app/editor @pascal-app/nodes
+npm install @fabrics/core @fabrics/viewer @fabrics/editor @fabrics/nodes
 ```
 
 The full entry uses the editor and its Next.js and UI peers. Render-only hosts can omit
-`@pascal-app/editor` (an optional peer) and Next.js. Install the remaining React and Three.js peers
+`@fabrics/editor` (an optional peer) and Next.js. Install the remaining React and Three.js peers
 reported by your package manager.
 
 ## Usage
@@ -17,8 +17,8 @@ reported by your package manager.
 Editor hosts load `builtinPlugin` once before mounting:
 
 ```typescript
-import { loadPlugin } from '@pascal-app/core'
-import { builtinPlugin } from '@pascal-app/nodes'
+import { loadPlugin } from '@fabrics/core'
+import { builtinPlugin } from '@fabrics/nodes'
 
 await loadPlugin(builtinPlugin)
 ```
@@ -29,8 +29,8 @@ can load additional plugins through the same `loadPlugin` API.
 For a render-only host, use the same plugin contract with all built-in kinds:
 
 ```typescript
-import { loadPlugin } from '@pascal-app/core'
-import { renderPlugin } from '@pascal-app/nodes/render'
+import { loadPlugin } from '@fabrics/core'
+import { renderPlugin } from '@fabrics/nodes/render'
 
 await loadPlugin(renderPlugin)
 ```
@@ -41,7 +41,7 @@ read-only floor plan (`def.floorplan`), while `builtinPlugin` also supplies tool
 and floor-plan editing (handles, drags, snapping).
 
 See the
-[`@pascal-app/viewer` quick start](https://github.com/pascalorg/editor/tree/main/packages/viewer#usage)
+[`@fabrics/viewer` quick start](https://github.com/pascalorg/editor/tree/main/packages/viewer#usage)
 for bootstrap ordering in a React application.
 
 ## License
@@ -50,9 +50,9 @@ MIT
 
 ## Agent tools
 
-The built-in plugin exports `builtinAgentTools` from `@pascal-app/nodes/agent-tools`
+The built-in plugin exports `builtinAgentTools` from `@fabrics/nodes/agent-tools`
 (zod-only contracts) and `builtinAgentOperations` from
-`@pascal-app/nodes/agent-operations` (headless planners). The inspectors and
+`@fabrics/nodes/agent-operations` (headless planners). The inspectors and
 agents execute the same planners, and each edit applies in one undo step. A
 refused edit changes nothing; each contract's description lists its refusal codes.
 
@@ -90,9 +90,9 @@ the scene registry as usual: clearance queries read each installed kind's
 floor-placement capability.
 
 ```ts
-import { registerOperationTool } from '@pascal-app/mcp/tools/shared-tools'
-import { builtinAgentOperations } from '@pascal-app/nodes/agent-operations'
-import { builtinAgentTools } from '@pascal-app/nodes/agent-tools'
+import { registerOperationTool } from '@fabrics/mcp/tools/shared-tools'
+import { builtinAgentOperations } from '@fabrics/nodes/agent-operations'
+import { builtinAgentTools } from '@fabrics/nodes/agent-tools'
 
 for (const contract of builtinAgentTools.tools) {
   registerOperationTool(server, operations, {

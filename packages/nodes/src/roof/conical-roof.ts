@@ -11,7 +11,7 @@ import {
   resolveRoofWallTopElevation,
   type SceneApi,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { roofLevelTarget, writeRoofNodes } from './roof-level-target'
 
 const DEFAULT_CONICAL_ROOF_PITCH = 40

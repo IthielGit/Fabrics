@@ -1,6 +1,6 @@
-import { type AnyNodeId, usePascalI18n, useScene } from '@pascal-app/core'
-import { ActionButton } from '@pascal-app/editor'
-import { useGeometryStatus } from '@pascal-app/viewer'
+import { type AnyNodeId, usePascalI18n, useScene } from '@fabrics/core'
+import { ActionButton } from '@fabrics/editor'
+import { useGeometryStatus } from '@fabrics/viewer'
 
 export function RoofGeometryNotice({ ids }: { ids: readonly AnyNodeId[] }) {
   const i18n = usePascalI18n()

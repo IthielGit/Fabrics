@@ -1,7 +1,7 @@
-import { type CornerSnap, useScene } from '@pascal-app/core'
-import { isAgentRefusal } from '@pascal-app/core/agent-tools'
-import { mergeWindows, strayCornerClears, wrapCorner } from '@pascal-app/core/building'
-import { writeWindowChanges } from '@pascal-app/editor'
+import { type CornerSnap, useScene } from '@fabrics/core'
+import { isAgentRefusal } from '@fabrics/core/agent-tools'
+import { mergeWindows, strayCornerClears, wrapCorner } from '@fabrics/core/building'
+import { writeWindowChanges } from '@fabrics/editor'
 
 /**
  * The window just placed or dropped at a corner joins the corner window: with the window waiting

@@ -1,6 +1,6 @@
 'use client'
 import { landscapeToolColors } from '../shared/tool-colors'
-import { nodeRegistry } from '@pascal-app/core'
+import { nodeRegistry } from '@fabrics/core'
 import { useEffect, useMemo } from 'react'
 import { Group, Mesh, MeshBasicMaterial } from 'three'
 import type { IrrigationPlan } from './network'

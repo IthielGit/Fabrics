@@ -1,7 +1,7 @@
 import { type AnyNode, type AnyNodeId, type FloorplanAffordance, type FloorplanAffordanceSession,
-  useLiveNodeOverrides, useScene } from '@pascal-app/core'
+  useLiveNodeOverrides, useScene } from '@fabrics/core'
 import { getSegmentGridStep, resolveSlabEdgeBandSnap, resolveSlabPlanPointSnap, snapPointToGrid,
-  snapScalarToGrid } from '@pascal-app/editor'
+  snapScalarToGrid } from '@fabrics/editor'
 import type { Point } from '../../ground-areas/domain/schema'
 import { surfaceEditPatch, surfaceLevelOutline, type DrawnSurface } from './outline'
 import { drawnAccessItemFor, type DrawnAccessKind } from './items'

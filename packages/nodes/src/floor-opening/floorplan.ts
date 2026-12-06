@@ -1,4 +1,4 @@
-import type { FloorOpeningNode, FloorplanGeometry, GeometryContext } from '@pascal-app/core'
+import type { FloorOpeningNode, FloorplanGeometry, GeometryContext } from '@fabrics/core'
 
 const COLOR = '#f59e0b'
 /** A side of a stair opening never shrinks below this (metres). */

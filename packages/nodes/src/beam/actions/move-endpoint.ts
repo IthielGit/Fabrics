@@ -4,8 +4,8 @@ import {
   type BeamNode,
   type DragAction,
   useScene,
-} from '@pascal-app/core'
-import { isSegmentLongEnough, type WallPlanPoint } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { isSegmentLongEnough, type WallPlanPoint } from '@fabrics/editor'
 import { snapBeamPoint } from '../drafting'
 
 export type MoveBeamEndpointCtx = {

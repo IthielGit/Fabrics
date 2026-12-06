@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId } from '@fabrics/core'
 import { fixtureInventory, type FixtureRow } from './inventory'
 type FinishRole = {slot:string;label:string}
 const metalRoles = (slots:Record<string,string>):FinishRole[] => Object.entries(slots).map(([slot,label])=>({slot,label}))

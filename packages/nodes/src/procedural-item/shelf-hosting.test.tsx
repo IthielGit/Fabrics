@@ -19,16 +19,16 @@ import {
   useLiveNodeOverrides,
   useLiveTransforms,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   evaluateRecipe,
   ProceduralItemNode,
   queryProceduralItem,
   type Recipe,
   radiatorRecipe,
-} from '@pascal-app/core/procedural-items'
-import { useAlignmentGuides, usePlacementPreview } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core/procedural-items'
+import { useAlignmentGuides, usePlacementPreview } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { reconciler } from '@react-three/fiber'
 import { act, create } from '@react-three/test-renderer'
 import { StrictMode, useEffect } from 'react'

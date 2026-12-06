@@ -7,7 +7,7 @@ import {
   type FloorplanWallDimensionFaces,
   normalizeFloorplanDimensionDetail,
   normalizeFloorplanWallDimensionFaces,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import {

@@ -6,7 +6,7 @@ import {
   registerNode,
   SlabNode,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useFrame } from '@react-three/fiber'
 import { act, create } from '@react-three/test-renderer'
 import { useEffect } from 'react'

@@ -1,4 +1,4 @@
-import { findLevelAncestorId, nodeRegistry, useScene, PipeSegmentNode, PipeFittingNode, type AnyNode } from '@pascal-app/core'
+import { findLevelAncestorId, nodeRegistry, useScene, PipeSegmentNode, PipeFittingNode, type AnyNode } from '@fabrics/core'
 import { PoolNode } from '../core/schema'
 import { type PoolPipeOptions } from '../design/pool-pipe-layout'
 import { resolvePoolAttachment } from '../design/pool-attachments'

@@ -7,7 +7,7 @@ import {
   type SiteNode,
   useScene,
   WallTypeDefinition,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useMemo } from 'react'
 
 /**

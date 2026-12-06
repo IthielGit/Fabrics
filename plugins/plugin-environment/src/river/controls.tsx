@@ -1,8 +1,8 @@
 'use client'
 
-import { createSceneApi, type AnyNodeId, useScene } from '@pascal-app/core'
-import { useEditor } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { createSceneApi, type AnyNodeId, useScene } from '@fabrics/core'
+import { useEditor } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { ArrowLeftRight, Check, MousePointer2, Plus, RotateCcw, Trash2, X } from 'lucide-react'
 import { useMemo } from 'react'
 import { ParameterRange } from '../parameter-range'

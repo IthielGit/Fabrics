@@ -13,7 +13,7 @@ import {
   RoofSegmentNode,
   SiteNode,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { anyExterior, isExteriorNode } from './follow-pascal-exterior'
 import { openingExterior, wallExterior } from './follow-pascal-exterior.test-fixture'
 

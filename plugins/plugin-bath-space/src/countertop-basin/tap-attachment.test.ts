@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { BaseNode, LevelNode, nodeType, objectId, nodeRegistry, registerNode, useScene, type AnyNode, type AnyNodeId, type AnyNodeDefinition } from '@pascal-app/core'
+import { BaseNode, LevelNode, nodeType, objectId, nodeRegistry, registerNode, useScene, type AnyNode, type AnyNodeId, type AnyNodeDefinition } from '@fabrics/core'
 import { z } from 'zod'
 import { Group, Mesh, BoxGeometry, MeshBasicMaterial } from 'three'
 import { FreestandingVanityNode } from '../freestanding-vanity/schema'

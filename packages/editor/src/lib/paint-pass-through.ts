@@ -1,5 +1,5 @@
-import type { AnyNode } from '@pascal-app/core'
-import { hasMaterialsForGroups, setSurfaceRaycastLayers } from '@pascal-app/viewer'
+import type { AnyNode } from '@fabrics/core'
+import { hasMaterialsForGroups, setSurfaceRaycastLayers } from '@fabrics/viewer'
 import { type Intersection, Mesh, type Object3D, type Ray, Raycaster } from 'three'
 
 /**

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
-import { FenceNode, resolveFenceConstructionSupport } from '@pascal-app/core'
+import { FenceNode, resolveFenceConstructionSupport } from '@fabrics/core'
 import type { AnyNode, SlabNode } from '../../schema'
 import useScene from '../../store/use-scene'
 import { spatialGridManager } from './spatial-grid-manager'

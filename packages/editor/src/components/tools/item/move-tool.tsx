@@ -1,5 +1,5 @@
-import type { AnyNodeId, SpawnNode } from '@pascal-app/core'
-import { createSceneApi, nodeRegistry, useScene } from '@pascal-app/core'
+import type { AnyNodeId, SpawnNode } from '@fabrics/core'
+import { createSceneApi, nodeRegistry, useScene } from '@fabrics/core'
 import { Suspense, useMemo } from 'react'
 import { useMovingNode } from '../../../store/use-interaction-scope'
 import { MoveRegistryNodeTool } from '../registry/move-registry-node-tool'

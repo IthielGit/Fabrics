@@ -1,5 +1,5 @@
-import type { GeometryContext } from '@pascal-app/core'
-import { createDefaultMaterial, resolveMaterialRef } from '@pascal-app/viewer'
+import type { GeometryContext } from '@fabrics/core'
+import { createDefaultMaterial, resolveMaterialRef } from '@fabrics/viewer'
 import { ExtrudeGeometry, Mesh, Shape } from 'three'
 import { FullPedestalBasinNode, WALL_HUNG_BASIN, WallHungBasinNode } from '../countertop-basin/schema'
 import { createBasinTapTarget } from '../countertop-basin/tap-attachment'

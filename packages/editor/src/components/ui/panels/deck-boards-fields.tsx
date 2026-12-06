@@ -14,7 +14,7 @@ import {
   setZoneIntent,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { ReactNode } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { applyRoomPlan } from '../../../lib/room-structure-commands'

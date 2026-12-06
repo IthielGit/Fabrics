@@ -28,7 +28,7 @@ import {
   setZoneEdges,
   setZoneIntent,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import useDeleteConfirmation, {
   type DeleteConfirmationRequest,
 } from '../store/use-delete-confirmation'

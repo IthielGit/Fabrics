@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import type { Point } from '../../ground-areas/domain/schema'
 import { surfaceLevelOutline, type DrawnSurface } from './outline'
 

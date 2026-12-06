@@ -10,7 +10,7 @@ import {
   resolveElevatorDimensions,
   resolveElevatorLevels,
   resolveElevatorNodeSupportY,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { buildElevatorFloorplan } from './floorplan'
 import { ElevatorNode } from './schema'

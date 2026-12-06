@@ -1,8 +1,8 @@
 'use client'
 import { type AnyNode, type AnyNodeId, emitter, type GridEvent, type NodeEvent,
-  sceneRegistry, snapPointToGrid, useScene } from '@pascal-app/core'
+  sceneRegistry, snapPointToGrid, useScene } from '@fabrics/core'
 import { isGridSnapActive, useEditor, usePlacementPreview,
-  useRegistryToolContext } from '@pascal-app/editor'
+  useRegistryToolContext } from '@fabrics/editor'
 import { createElement, useEffect, useMemo, useRef, useState } from 'react'
 import { type Group, Vector3 } from 'three'
 import { accessItemFor } from './items'

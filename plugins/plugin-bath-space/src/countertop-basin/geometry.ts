@@ -1,5 +1,5 @@
-import type { GeometryContext } from '@pascal-app/core'
-import { createDefaultMaterial, resolveMaterialRef } from '@pascal-app/viewer'
+import type { GeometryContext } from '@fabrics/core'
+import { createDefaultMaterial, resolveMaterialRef } from '@fabrics/viewer'
 import { BufferGeometry, CylinderGeometry, Group, Mesh, type Material } from 'three'
 import { BasinParameters, BasinNode, basinDepth, DROP_IN_BASIN, SEMI_RECESSED_BASIN, isInsetBasinKind } from './schema'
 import { createBasinTapTarget } from './tap-attachment'

@@ -10,8 +10,8 @@ import {
   UnitNode,
   useScene,
   type ZoneNode,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect } from 'react'
 import useEditor from '../store/use-editor'
 import { getActiveBuildingPose } from './world-grid-snap'

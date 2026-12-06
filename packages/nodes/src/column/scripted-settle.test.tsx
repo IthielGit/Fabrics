@@ -5,7 +5,7 @@ import {
   GeometryArtifactManifest,
   LevelNode,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useLoader } from '@react-three/fiber'
 import { installMountedScene, LevelScene, mount, SceneSystems, settle } from '../__tests__/harness'
 import { ItemGLTFLoader } from '../item/model-loader'

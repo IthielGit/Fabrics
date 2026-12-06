@@ -8,8 +8,8 @@ import {
   stairSegmentDetailError,
   useRegistry,
   useScene,
-} from '@pascal-app/core'
-import { getStairBodyMaterials, useNodeEvents, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { getStairBodyMaterials, useNodeEvents, useViewer } from '@fabrics/viewer'
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import type * as THREE from 'three'
 import { createPlaceholderGeometry } from '../shared/placeholder-geometry'

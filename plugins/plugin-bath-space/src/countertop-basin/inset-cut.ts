@@ -1,7 +1,7 @@
 
 import { basinModelRotation } from './orientation'
-import { getEffectiveNode, type AnyNode } from '@pascal-app/core'
-import { Brush, Evaluator, SUBTRACTION, ensureRenderableGeometryAttributes } from '@pascal-app/viewer'
+import { getEffectiveNode, type AnyNode } from '@fabrics/core'
+import { Brush, Evaluator, SUBTRACTION, ensureRenderableGeometryAttributes } from '@fabrics/viewer'
 import { BufferGeometry, CylinderGeometry, ExtrudeGeometry, Mesh, MeshBasicMaterial, Shape, type Object3D } from 'three'
 import { VanityNode } from '../freestanding-vanity/schema'
 import { basinRemainsOnVanity } from './attachment'

@@ -1,4 +1,4 @@
-import { isTypingTarget } from '@pascal-app/viewer'
+import { isTypingTarget } from '@fabrics/viewer'
 import { create } from 'zustand'
 import type { ActivePaintMaterial } from './material-paint'
 

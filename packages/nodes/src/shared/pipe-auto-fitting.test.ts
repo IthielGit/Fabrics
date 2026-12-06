@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
-import { PipeSegmentNode } from '@pascal-app/core'
-import type { RunBodyHit, ScenePort } from '@pascal-app/editor/distribution'
+import { PipeSegmentNode } from '@fabrics/core'
+import type { RunBodyHit, ScenePort } from '@fabrics/editor/distribution'
 import { getPipeFittingPorts } from '../pipe-fitting/ports'
 import { planPipeBranchTap, planPipeElbowAtPort } from './auto-fitting'
 

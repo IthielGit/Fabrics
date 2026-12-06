@@ -1,5 +1,5 @@
 {
-  "name": "@pascal-app/cli",
+  "name": "@fabrics/cli",
   "version": "1.1.5",
   "description": "Run the open-source Pascal 3D editor, local projects, and MCP agent tools from your terminal",
   "type": "module",
@@ -30,7 +30,7 @@
     "prepublishOnly": "bun run check-types && bun run build && bun run test && bun run build-runtime && bun run stage-runtime && bun run smoke-runtime"
   },
   "devDependencies": {
-    "@pascal/typescript-config": "*",
+    "@fabrics/typescript-config": "*",
     "@types/node": "^26.6.6",
     "typescript": "7.0.2"
   },

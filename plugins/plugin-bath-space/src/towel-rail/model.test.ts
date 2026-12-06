@@ -1,6 +1,6 @@
 import {expect,test} from 'bun:test'
 import {Box3,Mesh} from 'three'
-import {WallNode} from '@pascal-app/core'
+import {WallNode} from '@fabrics/core'
 import {TowelRailNode,towelRailPresets} from './schema'
 import {buildTowelRailGeometry} from './geometry'
 import {towelRailPlacement} from './placement'

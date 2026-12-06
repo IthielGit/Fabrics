@@ -1,6 +1,6 @@
-import { measurementReferenceNodeIds } from '@pascal-app/core'
+import { measurementReferenceNodeIds } from '@fabrics/core'
 
-import type { FloorplanNodeExtension } from '@pascal-app/editor'
+import type { FloorplanNodeExtension } from '@fabrics/editor'
 import type { NodeEditContribution } from '../definition-contributions'
 import { measurementMoveVertexAffordance } from './floorplan-affordance'
 import type { MeasurementNode } from './schema'

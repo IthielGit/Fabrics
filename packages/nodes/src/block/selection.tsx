@@ -8,7 +8,7 @@ import {
   emitter,
   sceneRegistry,
   usePascalI18n,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   cn,
   EDITOR_LAYER,
@@ -24,7 +24,7 @@ import {
   triggerSFX,
   useEditor,
   useInteractionScope,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { Html } from '@react-three/drei'
 import { createPortal, type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
 import {

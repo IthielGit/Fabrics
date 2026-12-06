@@ -5,9 +5,9 @@ import {
   type RoofNode,
   type RoofSegmentNode,
   sceneRegistry,
-} from '@pascal-app/core'
-import { consumePlacementDragRelease, triggerSFX } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { consumePlacementDragRelease, triggerSFX } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { createRelativeRoofDrag } from '../shared/relative-roof-drag'

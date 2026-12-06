@@ -1,5 +1,5 @@
 {
-  "name": "@pascal-app/plugin-pool",
+  "name": "@fabrics/plugin-pool",
   "version": "0.1.0",
   "private": true,
   "description": "Pascal swimming-pool plugin with procedural pool geometry and animated water.",

@@ -1,4 +1,4 @@
-import type { MessageDescriptor } from '@pascal-app/core'
+import type { MessageDescriptor } from '@fabrics/core'
 import type { CatalogCategory } from './../../../store/use-editor'
 
 export type FurnishToolConfig = {

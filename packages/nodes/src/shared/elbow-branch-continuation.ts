@@ -4,8 +4,8 @@ import {
   DuctFittingNode,
   nodeRegistry,
   PipeFittingNode,
-} from '@pascal-app/core'
-import type { ScenePort } from '@pascal-app/editor/distribution'
+} from '@fabrics/core'
+import type { ScenePort } from '@fabrics/editor/distribution'
 import { Euler, Matrix4, Quaternion, Vector3 } from 'three'
 import { getDuctFittingPorts } from '../duct-fitting/ports'
 import { getPipeFittingPorts, WYE_BRANCH_RAD } from '../pipe-fitting/ports'

@@ -1,7 +1,7 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
-import type { MessageDescriptor } from '@pascal-app/core'
+import { usePascalI18n } from '@fabrics/core'
+import type { MessageDescriptor } from '@fabrics/core'
 
 import { Icon } from '@iconify/react'
 import { type LucideIcon, Trash2 } from 'lucide-react'
@@ -9,7 +9,7 @@ import Image from 'next/image'
 import { Fragment } from 'react'
 import { cn } from './../../../lib/utils'
 import useEditor from './../../../store/use-editor'
-import { ActionButton } from '@pascal-app/viewer/ui'
+import { ActionButton } from '@fabrics/viewer/ui'
 import { MeasurementControl } from './measurement-control'
 import { PointAskButton } from './point-ask-button'
 

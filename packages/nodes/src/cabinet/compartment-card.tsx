@@ -1,7 +1,7 @@
 'use client'
 
-import { type MessageDescriptor, usePascalI18n } from '@pascal-app/core'
-import { SegmentedControl, SliderControl, ToggleControl } from '@pascal-app/editor'
+import { type MessageDescriptor, usePascalI18n } from '@fabrics/core'
+import { SegmentedControl, SliderControl, ToggleControl } from '@fabrics/editor'
 import { ArrowDown, ArrowUp, FlipHorizontal2, Minus, Plus, Trash } from 'lucide-react'
 import {
   type CabinetCompartment,

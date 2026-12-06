@@ -7,8 +7,8 @@ import {
   getEffectiveNode,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
-import { isGridSnapActive, useEditor } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { isGridSnapActive, useEditor } from '@fabrics/editor'
 import { toiletOutline } from './profile'
 import { toiletLayout } from './schema'
 import type { WallHungToiletNode } from './schema'

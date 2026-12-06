@@ -6,8 +6,8 @@ import {
   CabinetModuleNode,
   CabinetNode,
   type SceneApi,
-} from '@pascal-app/core'
-import { kitchenItemMatches, kitchenPresetForModule } from '@pascal-app/nodes'
+} from '@fabrics/core'
+import { kitchenItemMatches, kitchenPresetForModule } from '@fabrics/nodes'
 import { cabinetDefinition, cabinetModuleDefinition } from '../definition'
 import { CABINET_PRESETS, cabinetPresetById } from '../presets'
 import { addWallChildAbove } from '../run-ops'

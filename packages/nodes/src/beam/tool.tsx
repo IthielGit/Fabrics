@@ -10,7 +10,7 @@ import {
   type GridEvent,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   CursorSphere,
   DRAFT_LABEL_Y_OFFSET,
@@ -24,8 +24,8 @@ import {
   useWallSnapIndicator,
   visibleScene,
   type WallPlanPoint,
-} from '@pascal-app/editor'
-import { getSceneTheme, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { getSceneTheme, useViewer } from '@fabrics/viewer'
 import { createPortal } from '@react-three/fiber'
 import { useEffect, useMemo, useState } from 'react'
 import { DoubleSide } from 'three'

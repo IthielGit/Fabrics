@@ -1,4 +1,4 @@
-import { STAIR_CODE, type StairNode, StairStructure } from '@pascal-app/core'
+import { STAIR_CODE, type StairNode, StairStructure } from '@fabrics/core'
 
 /** A railing mode picked for the stair tool, or null when none (or an unknown one) is. */
 export function pickedStairRailingMode(value: unknown): StairNode['railingMode'] | null {

@@ -1,4 +1,4 @@
-import type { MaterialSwatch } from '@pascal-app/core'
+import type { MaterialSwatch } from '@fabrics/core'
 import type { CSSProperties } from 'react'
 
 /**

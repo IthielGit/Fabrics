@@ -8,7 +8,7 @@
  *   métrés de Fabrics, au mm et au centième de m² près.
  * Valeurs attendues : `fixtures/T1/spec.json`, `fixtures/T2/spec.json` (calcul à la main).
  */
-import { useScene } from '@pascal-app/core'
+import { useScene } from '@fabrics/core'
 import { describe, expect, it } from 'vitest'
 import { computeBuildingMeasurements } from '../measurements/measurements'
 import { metresWarnings } from '../measurements/warnings'

@@ -7,7 +7,7 @@ import {
   useLiveTerrain,
   type SiteNode,
   type TerrainField,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useEffect, useMemo } from 'react'
 import {
   BufferGeometry,

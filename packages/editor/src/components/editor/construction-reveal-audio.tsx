@@ -1,7 +1,7 @@
 'use client'
 
-import type { RevealPhase } from '@pascal-app/core'
-import { type ConstructionRevealLevel, subscribeRevealEvents } from '@pascal-app/viewer'
+import type { RevealPhase } from '@fabrics/core'
+import { type ConstructionRevealLevel, subscribeRevealEvents } from '@fabrics/viewer'
 import { useEffect, useRef } from 'react'
 import { triggerSFX } from '../../lib/sfx-bus'
 

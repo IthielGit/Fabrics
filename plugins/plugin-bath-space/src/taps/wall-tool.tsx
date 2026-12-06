@@ -12,7 +12,7 @@ import {
   sceneRegistry,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { WallPlacementGhost } from '../attachments/wall-placement-ghost'
 import {
   createWallPointerTracker,
@@ -23,8 +23,8 @@ import {
   triggerSFX,
   useEditor,
   usePlacementPreview,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Vector3, type Material, type Mesh } from 'three'
 import { buildTapGeometry } from './geometry'

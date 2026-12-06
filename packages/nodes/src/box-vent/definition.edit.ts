@@ -1,4 +1,4 @@
-import type { BoxVentNode as BoxVentNodeType, HandleDescriptor } from '@pascal-app/core'
+import type { BoxVentNode as BoxVentNodeType, HandleDescriptor } from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import { boxVentPaint } from './paint'
 import { boxVentParametrics } from './parametrics'

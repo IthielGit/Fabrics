@@ -1,5 +1,5 @@
 import type { McpServer } from '@modelcontextprotocol/server'
-import { clearSceneTool, surfaceDescription } from '@pascal-app/core/agent-tools'
+import { clearSceneTool, surfaceDescription } from '@fabrics/core/agent-tools'
 import { z } from 'zod'
 import type { SceneOperations } from '../operations'
 import { DESTRUCTIVE_TOOL_ANNOTATIONS } from './annotations'

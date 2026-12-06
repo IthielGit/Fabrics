@@ -1,4 +1,4 @@
-import { useScene } from '@pascal-app/core'
+import { useScene } from '@fabrics/core'
 import { useCallback } from 'react'
 import type { PlanOverlay } from '../features/building/views/drawing'
 import type { SceneNodeData } from '../features/scene/sceneTypes'

@@ -1,5 +1,5 @@
 import { hardscapeSchedule } from '../../editor/schedules'
-import type { NodeDefinition } from '@pascal-app/core'
+import type { NodeDefinition } from '@fabrics/core'
 import { DeckNode, DECK_KIND } from './domain/schema'
 import { buildDeckGeometry, buildDeckFloorplan } from './rendering/geometry'
 import { deckRailingLevelOutline } from './domain/railing'

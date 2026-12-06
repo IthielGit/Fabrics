@@ -9,7 +9,7 @@ import {
   createSceneApi,
   LevelNode,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { moveBeamEndpointDragAction } from './move-endpoint'
 
 type RafFn = (cb: (time: number) => void) => number

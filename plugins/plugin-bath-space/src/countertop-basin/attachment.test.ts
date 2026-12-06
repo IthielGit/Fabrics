@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import {
   LevelNode, WallNode, createSceneApi, nodeRegistry, registerNode, useScene,
   type AnyNode, type AnyNodeId, type AnyNodeDefinition, type GeometryContext,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Group, Mesh, BoxGeometry, MeshBasicMaterial } from 'three'
 import { CountertopBasinNode } from './schema'
 import { basinAttachPose, basinDetachPatch, basinLevelPose, basinParentFrame, vanityFrame, vanityLocalToLevel, vanityOwnsSurface } from './attachment'

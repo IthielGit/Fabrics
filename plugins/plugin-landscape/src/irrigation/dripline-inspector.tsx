@@ -2,10 +2,10 @@
 import { DriplineConnectionsPanel } from './dripline-connections-panel'
 import { ZonePicker, zoneAssignment } from './zone-picker'
 import { SceneMetricControl } from '../editor/scene-property-controls'
-import { type AnyNode, type AnyNodeId, useScene } from '@pascal-app/core'
-import { PanelSection } from '@pascal-app/editor'
+import { type AnyNode, type AnyNodeId, useScene } from '@fabrics/core'
+import { PanelSection } from '@fabrics/editor'
 import { IrrigationPathControls } from './path-controls'
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { DriplineNode, driplineMetrics } from './dripline'
 export default function DriplineInspector({ node: raw }: { node?: AnyNode } = {}) {
   const id = useViewer(state => state.selection.selectedIds[0])

@@ -1,4 +1,4 @@
-import { getSceneTheme, useViewer } from "@pascal-app/viewer";
+import { getSceneTheme, useViewer } from "@fabrics/viewer";
 import { Color, Matrix4, Mesh, ShapeGeometry } from "three";
 import { MeshBasicNodeMaterial, NodeUpdateType } from "three/webgpu";
 import {

@@ -9,8 +9,8 @@ import {
 	type AnyNode,
 	type AnyNodeId,
 	type LevelNode,
-} from "@pascal-app/core";
-import { useEditor } from "@pascal-app/editor";
+} from "@fabrics/core";
+import { useEditor } from "@fabrics/editor";
 import MirrorCatalog from "../mirror/catalog";
 import LightCatalog from "../wall-light/catalog";
 import TowelCatalog from "../towel-rail/catalog";

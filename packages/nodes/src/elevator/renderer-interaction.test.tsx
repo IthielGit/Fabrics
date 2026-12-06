@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
-import { BuildingNode, ElevatorNode, LevelNode, useScene } from '@pascal-app/core'
-import { useEditor } from '@pascal-app/editor'
+import { BuildingNode, ElevatorNode, LevelNode, useScene } from '@fabrics/core'
+import { useEditor } from '@fabrics/editor'
 import { act } from '@react-three/test-renderer'
 import { installMountedScene, mount } from '../__tests__/harness'
 import { elevatorDefinition } from './definition'

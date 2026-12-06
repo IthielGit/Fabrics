@@ -8,7 +8,7 @@ import {
   type LevelNode,
   resolveAlignment,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   CursorSphere,
   isAlignmentGuideActive,
@@ -21,8 +21,8 @@ import {
   useEditor,
   usePlacementPreview,
   useRegistryToolContext,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
 

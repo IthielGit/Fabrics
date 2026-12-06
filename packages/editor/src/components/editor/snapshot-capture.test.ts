@@ -5,7 +5,7 @@ import {
   type SnapshotCaptureFailedEvent,
   type SnapshotCapturePose,
   type ThumbnailGenerateEvent,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Euler, PerspectiveCamera, Quaternion, Vector3 } from 'three'
 import {
   applySnapshotCapturePose,

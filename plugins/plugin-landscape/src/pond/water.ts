@@ -1,7 +1,7 @@
 import { Color, DataTexture, FloatType, MathUtils, LinearFilter, RGBAFormat, Vector3, type Group, type Mesh, type Material } from 'three'
 import { MeshBasicNodeMaterial } from 'three/webgpu'
 import { positionLocal, texture, uniform, vec2 } from 'three/tsl'
-import type { SceneAtmosphereSource } from '@pascal-app/viewer'
+import type { SceneAtmosphereSource } from '@fabrics/viewer'
 import type { PondNode } from './schema'
 import type { createPondTerrainField } from './terrain'
 import { createWaveField, type WaveField } from './wave-field.js'

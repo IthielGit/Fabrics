@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 
 export type ObjectBranch = { node: AnyNode; children: ObjectBranch[]; landscape: boolean }
 

@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { adjacentBathroomStage, bathroomSetupPatch, includedBathroomAreas } from './setup'
 import { bathroomWorkflow, nextBathroomStage } from './workflow'
 const node = (id: string, type: string, parentId: string | null = 'level', metadata = {}) => ({ id, type, parentId, metadata }) as unknown as AnyNode

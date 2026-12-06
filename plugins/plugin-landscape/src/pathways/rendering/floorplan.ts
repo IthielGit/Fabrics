@@ -1,5 +1,5 @@
 import { landscapeToolColors } from '../../shared/tool-colors'
-import type { FloorplanGeometry, GeometryContext } from '@pascal-app/core'
+import type { FloorplanGeometry, GeometryContext } from '@fabrics/core'
 import { currentPathway, isNaturalStoneFinish, type PathwayNode } from '../domain/schema'
 import { pathTerminalEnds } from '../domain/terminals'
 import { edgeCurve, evaluate } from '../domain/curves'

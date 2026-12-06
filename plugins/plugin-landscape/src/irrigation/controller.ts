@@ -1,7 +1,7 @@
 import { createIrrigationHandleAffordance } from './editing'
 import { irrigationMoveArrows } from './movement'
 import { irrigationPlanSchedule } from '../editor/schedules'
-import { BaseNode, nodeType, objectId, type AnyNode, type AnyNodeId, type FloorplanGeometry, type NodeDefinition } from '@pascal-app/core'
+import { BaseNode, nodeType, objectId, type AnyNode, type AnyNodeId, type FloorplanGeometry, type NodeDefinition } from '@fabrics/core'
 import { irrigationEquipmentMove } from './editing'
 import { controllerLinksFloorplan } from './controller-links'
 import { irrigationControllerGeometry } from './controller-model'

@@ -1,4 +1,4 @@
-import type { GeometryContext } from '@pascal-app/core'
+import type { GeometryContext } from '@fabrics/core'
 import { BoxGeometry, CylinderGeometry, ExtrudeGeometry, Group, Mesh, Shape, SphereGeometry, type BufferGeometry } from 'three'
 import { CornerVanityNode } from './schema'
 import { vanityMaterials } from './materials'

@@ -6,8 +6,8 @@ import {
   type LevelNode,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { useShallow } from 'zustand/react/shallow'
 import { cn } from '../../lib/utils'
 import useEditor from '../../store/use-editor'

@@ -10,7 +10,7 @@ import {
   roomFloorElevation,
   union,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { create } from 'zustand'
 import useEditor, { isGridSnapActive, isMagneticSnapActive } from '../store/use-editor'
 import {

@@ -10,7 +10,7 @@ import {
   SdkErrorCode,
 } from '@modelcontextprotocol/client'
 import { getDefaultEnvironment, StdioClientTransport } from '@modelcontextprotocol/client/stdio'
-import { type AnyNode, WallNode } from '@pascal-app/core/schema'
+import { type AnyNode, WallNode } from '@fabrics/core/schema'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { createPascalMcpServer } from '../server'
 import { connectStdio } from './stdio'

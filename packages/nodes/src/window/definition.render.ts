@@ -3,11 +3,11 @@ import type {
   RoofSegmentNode,
   SceneApi,
   WindowNode as WindowNodeType,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
-import { windowSlots } from '@pascal-app/core'
+import { windowSlots } from '@fabrics/core'
 
-import { NEW_WINDOW_FRAME_THICKNESS } from '@pascal-app/core/building'
+import { NEW_WINDOW_FRAME_THICKNESS } from '@fabrics/core/building'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { windowBatchable } from '../shared/node-batch/batchable'
 import { computeWindowFloorplanLevelData } from '../shared/opening-documentation'

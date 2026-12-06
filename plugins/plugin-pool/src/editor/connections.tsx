@@ -1,7 +1,7 @@
 'use client'
 
-import { findLevelAncestorId, nodeRegistry, useScene, type NodePort } from '@pascal-app/core'
-import { ActionButton, ActionGroup, PanelSection } from '@pascal-app/editor'
+import { findLevelAncestorId, nodeRegistry, useScene, type NodePort } from '@fabrics/core'
+import { ActionButton, ActionGroup, PanelSection } from '@fabrics/editor'
 import { useMemo, useState } from 'react'
 import { planDwvConnection } from '../core/dwv-connection'
 import { createPipeRoute } from './create-pipe-route'

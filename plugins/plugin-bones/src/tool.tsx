@@ -1,8 +1,8 @@
 'use client'
 
-import { type AnyNode, type AnyNodeId, useScene } from '@pascal-app/core'
-import { EDITOR_LAYER, triggerSFX } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { type AnyNode, type AnyNodeId, useScene } from '@fabrics/core'
+import { EDITOR_LAYER, triggerSFX } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useMemo } from 'react'
 import { usePlacement } from './placement'
 import LumberPreview from './preview'

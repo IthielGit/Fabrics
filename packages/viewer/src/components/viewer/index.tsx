@@ -10,7 +10,7 @@ import {
   sceneRegistry,
   useInteractive,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Canvas, extend, type ThreeElement, useFrame, useThree } from '@react-three/fiber'
 import {
   type ComponentType,
@@ -538,7 +538,7 @@ const Viewer = forwardRef<ViewerHandle, ViewerProps>(function Viewer(
   useEffect(() => {
     if (nodeRegistry.size === 0) {
       console.warn(
-        '[viewer] Node registry is empty. Install @pascal-app/nodes and call await loadPlugin(builtinPlugin) before mounting <Viewer>.',
+        '[viewer] Node registry is empty. Install @fabrics/nodes and call await loadPlugin(builtinPlugin) before mounting <Viewer>.',
       )
     }
   }, [])

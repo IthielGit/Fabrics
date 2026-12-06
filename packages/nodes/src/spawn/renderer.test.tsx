@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
-import { SiteNode, SpawnNode, sceneRegistry, useScene } from '@pascal-app/core'
-import { LiveWalkthroughController, useViewer } from '@pascal-app/viewer'
+import { SiteNode, SpawnNode, sceneRegistry, useScene } from '@fabrics/core'
+import { LiveWalkthroughController, useViewer } from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import { Group, PerspectiveCamera, Vector3 } from 'three'
 import SpawnRenderer from './renderer'

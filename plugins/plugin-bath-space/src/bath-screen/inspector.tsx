@@ -8,9 +8,9 @@ import {
   ToggleControl,
   PanelButton,
 } from '../inspector-controls'
-import { useScene, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { useScene, type AnyNode, type AnyNodeId } from '@fabrics/core'
 
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { screenBath, bathScreenWallMount } from './attachment'
 import { BathtubNode } from '../bathtub/schema'
 import { BathScreenNode } from './schema'

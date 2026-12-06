@@ -13,7 +13,7 @@ import {
   type SlabNode,
   type WallNode,
   type ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { resolvePond } from '../pond/geometry'
 import { POND_KIND, type PondNode } from '../pond/schema'
 import { resolveRiver } from '../river/geometry'

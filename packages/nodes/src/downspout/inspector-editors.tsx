@@ -8,8 +8,8 @@ import {
   useLiveNodeOverrides,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
-import { SliderControl } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { SliderControl } from '@fabrics/editor'
 
 /**
  * Position-along-the-eave editor for a downspout. The downspout's spot

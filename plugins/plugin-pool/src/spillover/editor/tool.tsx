@@ -1,8 +1,8 @@
 'use client'
 
-import { emitter, type GridEvent, type NodeEvent, sceneRegistry, useScene } from '@pascal-app/core'
-import { markToolCancelConsumed, triggerSFX, useEditor, useInteractionScope } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { emitter, type GridEvent, type NodeEvent, sceneRegistry, useScene } from '@fabrics/core'
+import { markToolCancelConsumed, triggerSFX, useEditor, useInteractionScope } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { PoolNode } from '../../core/schema'
 import { worldPointToPoolLevel } from '../../design/level-coordinates'

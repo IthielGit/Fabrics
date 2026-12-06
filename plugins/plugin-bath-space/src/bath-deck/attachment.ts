@@ -3,7 +3,7 @@ import {
   getEffectiveNode,
   type AnyNode,
   type MovableParentFrame,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { attachmentChanges } from '../attachments/slots'
 import { fitBathToDeck } from './fit'
 import { BathtubNode, BATHTUB } from '../bathtub/schema'

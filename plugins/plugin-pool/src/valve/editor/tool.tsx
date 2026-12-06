@@ -1,8 +1,8 @@
 'use client'
 
-import { emitter, type AnyNode, type GridEvent, type NodeEvent, type PipeSegmentNode, sceneRegistry, snapPointToGrid, useScene } from '@pascal-app/core'
-import { isGridSnapActive, markToolCancelConsumed, triggerSFX, useEditor } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { emitter, type AnyNode, type GridEvent, type NodeEvent, type PipeSegmentNode, sceneRegistry, snapPointToGrid, useScene } from '@fabrics/core'
+import { isGridSnapActive, markToolCancelConsumed, triggerSFX, useEditor } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useState } from 'react'
 import { EquipmentGhost } from '../../editor/equipment-ghost'
 import { PoolLevelPreviewGroup } from '../../editor/level-preview-group'

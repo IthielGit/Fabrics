@@ -13,7 +13,7 @@ import {
   metersToLinearUnit,
   parseLinearMeasurementInput,
   squareMetersToAreaUnit,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   MEASUREMENT_ACTIVE_COLOR,
   MEASUREMENT_DANGLING_COLOR,
@@ -21,7 +21,7 @@ import {
   MEASUREMENT_PERSISTENT_COLOR,
   measurementFloorplanPresentationColor,
   measurementPresentationColor,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { measurementHint, parseMeasurement } from '../index'
 
 describe('measurement presentation', () => {

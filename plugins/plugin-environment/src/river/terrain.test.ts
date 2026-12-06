@@ -9,7 +9,7 @@ import {
   type AnyNodeId,
   type SiteNode as SiteNodeType,
   type TerrainField,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { riverDeleteTerrainUpdates } from './definition'
 import { RiverNode, type RiverNode as RiverNodeType } from './schema'
 import {

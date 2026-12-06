@@ -9,8 +9,8 @@ import {
   subscribeSceneCommits,
   useScene,
   WallNode,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import useEditor from '../store/use-editor'
 import { useFloorplanDraftPreview } from '../store/use-floorplan-draft-preview'
 import { sceneLayout, visibleScene } from '../store/view-layout'

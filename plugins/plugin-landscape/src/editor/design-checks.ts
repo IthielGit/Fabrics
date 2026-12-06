@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { GroundAreaNode } from '../ground-areas/domain/schema'
 import { validateOutline } from '../ground-areas/domain/polygon'
 import { PathwayNode } from '../pathways/domain/schema'

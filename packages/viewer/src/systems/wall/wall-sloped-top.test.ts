@@ -6,7 +6,7 @@ import {
   MIN_WALL_END_HEIGHT,
   sceneRegistry,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import * as THREE from 'three'
 import { generateExtrudedWall, wallTopYAt } from './wall-system'
 

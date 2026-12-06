@@ -1,4 +1,4 @@
-import type { HandleDescriptor, RidgeVentNode as RidgeVentNodeType } from '@pascal-app/core'
+import type { HandleDescriptor, RidgeVentNode as RidgeVentNodeType } from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import { surfacePaintCapability } from '../shared/surface-paint'
 import { ridgeVentParametrics } from './parametrics'

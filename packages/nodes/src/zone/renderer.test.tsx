@@ -8,8 +8,8 @@ import {
   sceneRegistry,
   useScene,
   ZoneNode,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { Html } from '@react-three/drei'
 import { act, create } from '@react-three/test-renderer'
 import type { ReactNode } from 'react'

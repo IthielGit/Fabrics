@@ -9,8 +9,8 @@
  * spawn, the caller's types, objects tagged `userData.excludeFromCapture`)
  * for the length of the extraction.
  */
-import { emitter } from '@pascal-app/core'
-import { GRID_LAYER, holdLiveFrame, temporarilyHideNodeTypes } from '@pascal-app/viewer'
+import { emitter } from '@fabrics/core'
+import { GRID_LAYER, holdLiveFrame, temporarilyHideNodeTypes } from '@fabrics/viewer'
 import { useThree } from '@react-three/fiber'
 import { useEffect } from 'react'
 import * as THREE from 'three'

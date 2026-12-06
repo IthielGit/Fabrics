@@ -1,4 +1,4 @@
-import type { MessageDescriptor, PascalI18n } from '@pascal-app/core'
+import type { MessageDescriptor, PascalI18n } from '@fabrics/core'
 
 /**
  * Display names of the cited wall assembly presets (`WALL_ASSEMBLY_PRESETS`), by preset id.

@@ -1,18 +1,18 @@
 import type { McpServer } from '@modelcontextprotocol/server'
-import { isScriptedNode, scriptedObjectMeta } from '@pascal-app/core'
+import { isScriptedNode, scriptedObjectMeta } from '@fabrics/core'
 import {
   type AddColumnInput,
   addColumn,
   columnScriptParams,
   editedScriptLanguage,
-} from '@pascal-app/core/agent-operations'
+} from '@fabrics/core/agent-operations'
 import {
   addColumnTool,
   isAgentRefusal,
   refuse,
   surfaceDescription,
-} from '@pascal-app/core/agent-tools'
-import { type AnyNode, GeometryReuseFields, generateId } from '@pascal-app/core/schema'
+} from '@fabrics/core/agent-tools'
+import { type AnyNode, GeometryReuseFields, generateId } from '@fabrics/core/schema'
 import { z } from 'zod'
 import type { SceneOperations } from '../operations'
 import { compileAndStore, type GeometryScriptHost, readScript } from './add-object'

@@ -1,4 +1,4 @@
-import { formatAngleRadians } from '@pascal-app/core'
+import { formatAngleRadians } from '@fabrics/core'
 import {
   DraftMeasurementLabel,
   EDITOR_LAYER,
@@ -6,7 +6,7 @@ import {
   getAngleToSegmentReference,
   type SegmentAngleReference,
   type WallPlanPoint,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import { useMemo } from 'react'
 import { BufferGeometry, Vector3 } from 'three'
 

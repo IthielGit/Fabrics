@@ -1,9 +1,9 @@
 /*
- * @pascal-app/viewer/ui theme — the tokens and utilities its components use (Tailwind v4).
+ * @fabrics/viewer/ui theme — the tokens and utilities its components use (Tailwind v4).
  *
  *   @import "tailwindcss";
- *   @import "@pascal-app/viewer/ui/theme.css";
- *   @source "../node_modules/@pascal-app/viewer/dist/ui";
+ *   @import "@fabrics/viewer/ui/theme.css";
+ *   @source "../node_modules/@fabrics/viewer/dist/ui";
  *
  * Defaults match Pascal's hosted viewer. Override any token after the import, e.g.
  * `:root { --radius: 0.5rem; }`. The docks and menus scope themselves with a `dark`

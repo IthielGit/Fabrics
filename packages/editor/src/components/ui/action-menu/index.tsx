@@ -1,10 +1,10 @@
 'use client'
 
-import { useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { motion } from 'motion/react'
-import { TooltipProvider } from '@pascal-app/viewer/ui'
-import { useIsMobile } from '@pascal-app/viewer/ui'
+import { TooltipProvider } from '@fabrics/viewer/ui'
+import { useIsMobile } from '@fabrics/viewer/ui'
 import { useReducedMotion } from './../../../hooks/use-reduced-motion'
 import { shouldShowEditingControls } from './../../../lib/interaction/overlay-policy'
 import { cn } from './../../../lib/utils'
@@ -12,7 +12,7 @@ import useEditor from './../../../store/use-editor'
 import { CameraActions } from './camera-actions'
 import { ControlModes } from './control-modes'
 import { FollowPascalPill } from './follow-pascal-pill'
-import { type ActionMenuPlacement, ActionMenuPlacementProvider } from '@pascal-app/viewer/ui'
+import { type ActionMenuPlacement, ActionMenuPlacementProvider } from '@fabrics/viewer/ui'
 import { SecondaryToggles } from './view-toggles'
 
 // Mobile bottom offset matches the viewer's overlap behind the sheet's

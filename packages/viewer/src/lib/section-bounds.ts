@@ -1,4 +1,4 @@
-import { sceneRegistry } from '@pascal-app/core'
+import { sceneRegistry } from '@fabrics/core'
 import type { BatchedMesh } from 'three'
 import {
   Box3,

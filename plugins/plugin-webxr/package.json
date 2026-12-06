@@ -1,0 +1,30 @@
+{
+  "name": "@fabrics/plugin-webxr",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Réalité virtuelle (WebXR) pour l'éditeur Fabrics.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./editor": {
+      "types": "./src/integrations/editor/index.ts",
+      "default": "./src/integrations/editor/index.ts"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sudhir9297/webxr-pascal-plugin.git"
+  },
+  "dependencies": {
+    "@iwer/devui": "2.3.0",
+    "iwer": "2.3.0",
+    "lucide-react": "^1.7.0",
+    "@react-three/xr": "^6.6.32"
+  }
+}

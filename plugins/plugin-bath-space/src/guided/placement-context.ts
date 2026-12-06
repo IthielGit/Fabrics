@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 type GuidedPlacementContext = {
   vanityId: string | null
   basinId: string | null

@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import {
   executeHostedServiceTool,
   type HostedServiceRequest,
-} from '@pascal-app/core/agent-operations'
+} from '@fabrics/core/agent-operations'
 
 const scope = { pluginId: 'pascal:architect', projectId: 'project_site_test' }
 

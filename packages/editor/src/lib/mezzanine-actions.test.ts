@@ -12,8 +12,8 @@ import {
   type Point,
   useScene,
   type ZoneNode,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { roomTransformSource } from '../components/editor/room-controls'
 import { runHistoryShortcut } from '../hooks/use-keyboard'
 import { getRoomSelectionIndex } from '../hooks/use-selected-room'

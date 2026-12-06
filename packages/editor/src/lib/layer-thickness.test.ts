@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { ROOF_BUILD_UP_PRESETS, roofBuildUpDepths } from '@pascal-app/core'
+import { ROOF_BUILD_UP_PRESETS, roofBuildUpDepths } from '@fabrics/core'
 import { formatLayerDepth, formatLayerThickness } from './layer-thickness'
 
 const IN = 0.0254

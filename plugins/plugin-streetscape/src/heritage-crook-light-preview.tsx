@@ -1,6 +1,6 @@
 'use client'
 
-import { EDITOR_LAYER } from '@pascal-app/editor'
+import { EDITOR_LAYER } from '@fabrics/editor'
 import { HeritageCrookLightModel } from './heritage-crook-light-model'
 import type { HeritageCrookLightNode } from './schema'
 

@@ -1,7 +1,7 @@
 "use client";
-import { type AnyNode, useScene } from "@pascal-app/core";
-import { useEditor } from "@pascal-app/editor";
-import { useViewer } from "@pascal-app/viewer";
+import { type AnyNode, useScene } from "@fabrics/core";
+import { useEditor } from "@fabrics/editor";
+import { useViewer } from "@fabrics/viewer";
 import { type ReactNode, useEffect, useId, useState } from "react";
 import { BATH_DECK } from "./bath-deck/schema";
 import { BATH_SCREEN } from "./bath-screen/schema";

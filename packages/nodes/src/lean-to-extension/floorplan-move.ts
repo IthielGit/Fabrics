@@ -7,8 +7,8 @@ import {
   sampleWallCenterline,
   useLiveNodeOverrides,
   type WallNode,
-} from '@pascal-app/core'
-import { getSegmentGridStep, isGridSnapActive } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { getSegmentGridStep, isGridSnapActive } from '@fabrics/editor'
 import { resolveLeanToEdgeSnapTargets, resolveLeanToMoveProposal } from './layout'
 import { leanToManagedPreviewOverrides } from './managed-preview'
 import { moveLeanToAlongSlabEdge, resolveLeanToPlanPosition } from './placement'

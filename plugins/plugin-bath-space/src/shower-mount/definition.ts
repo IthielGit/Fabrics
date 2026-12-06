@@ -1,4 +1,4 @@
-import { type AnyNode, type AnyNodeId, type NodeDefinition } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, type NodeDefinition } from '@fabrics/core'
 import { ShowerMountNode, SHOWER_MOUNT } from './schema'
 import { buildShowerMountGeometry, showerMountGeometryKey } from './geometry'
 import { showerMountFloorplan, showerMountFloorplanMove } from './floorplan'

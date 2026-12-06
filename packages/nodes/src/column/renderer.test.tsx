@@ -6,8 +6,8 @@ import {
   type ColumnSlotId,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
-import { createMaterialFromPresetRef, OVERLAY_LAYER, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { createMaterialFromPresetRef, OVERLAY_LAYER, useViewer } from '@fabrics/viewer'
 import { act } from '@react-three/test-renderer'
 import { Box3, type Mesh, Raycaster, Vector3 } from 'three'
 import { installMountedScene, mount } from '../__tests__/harness'

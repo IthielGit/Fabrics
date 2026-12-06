@@ -1,6 +1,6 @@
 import type { McpServer } from '@modelcontextprotocol/server'
-import { forkSceneGraph, type SceneGraph } from '@pascal-app/core/clone-scene-graph'
-import { AnyNode as AnyNodeSchema } from '@pascal-app/core/schema'
+import { forkSceneGraph, type SceneGraph } from '@fabrics/core/clone-scene-graph'
+import { AnyNode as AnyNodeSchema } from '@fabrics/core/schema'
 import { z } from 'zod'
 import type { SceneOperations } from '../../operations'
 import { ADDITIVE_TOOL_ANNOTATIONS } from '../annotations'

@@ -1,4 +1,4 @@
-import { type AnyNode, type AnyNodeId, getWallCurveFrameAt, isCurvedWall } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, getWallCurveFrameAt, isCurvedWall } from '@fabrics/core'
 import { runLocalToPlan } from './run-layout'
 import {
   collectCabinetWallSnapNeighbors,

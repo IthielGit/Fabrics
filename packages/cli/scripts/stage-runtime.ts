@@ -62,7 +62,7 @@ const packageJson = JSON.parse(
 
 const archiveName = `pascal-web-runtime-${packageJson.version}.tar.gz`
 const archiveFile = path.join(buildDirectory, archiveName)
-const assetUrl = `${releaseAssetBaseUrl}/@pascal-app/cli@${packageJson.version}/${archiveName}`
+const assetUrl = `${releaseAssetBaseUrl}/@fabrics/cli@${packageJson.version}/${archiveName}`
 
 await chmod(path.join(packageDirectory, 'dist/bin/pascal.js'), 0o755)
 await bundleMcpServer(

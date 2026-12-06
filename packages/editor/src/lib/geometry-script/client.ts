@@ -1,6 +1,6 @@
-import type { GeometryScriptParamValue } from '@pascal-app/core'
-import { sdfChecksOn } from '@pascal-app/core/usage-field'
-import type { GeometryScriptCompileOutput } from '@pascal-app/geometry-script'
+import type { GeometryScriptParamValue } from '@fabrics/core'
+import { sdfChecksOn } from '@fabrics/core/usage-field'
+import type { GeometryScriptCompileOutput } from '@fabrics/geometry-script'
 import type { GeometryScriptWorkerRequest, GeometryScriptWorkerResponse } from './protocol'
 
 const COMPILE_TIMEOUT_MS = 20_000
@@ -98,7 +98,7 @@ function startSandbox(): Promise<Window> {
   if (started) return started
   started = (async () => {
     if (typeof document === 'undefined') throw new Error('Geometry scripts compile in a browser')
-    const { sandboxWorkerSource } = await import('@pascal-app/geometry-script/sandbox')
+    const { sandboxWorkerSource } = await import('@fabrics/geometry-script/sandbox')
     const iframe = document.createElement('iframe')
     iframe.sandbox.add('allow-scripts')
     iframe.setAttribute('aria-hidden', 'true')

@@ -1,5 +1,5 @@
 export type {
   DormerSurfaceMaterialRole,
   DormerSurfaceMaterialSpec,
-} from '@pascal-app/core'
-export { DormerNode, getEffectiveDormerSurfaceMaterial } from '@pascal-app/core'
+} from '@fabrics/core'
+export { DormerNode, getEffectiveDormerSurfaceMaterial } from '@fabrics/core'

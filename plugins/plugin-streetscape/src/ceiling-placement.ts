@@ -1,4 +1,4 @@
-import { type AnyNode, type AnyNodeId, sceneRegistry } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, sceneRegistry } from '@fabrics/core'
 
 export type CeilingPlacementTarget = {
   id: AnyNodeId

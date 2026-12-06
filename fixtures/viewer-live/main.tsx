@@ -5,8 +5,8 @@ import {
   loadPlugin,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
-import { renderPlugin } from '@pascal-app/nodes/render'
+} from '@fabrics/core'
+import { renderPlugin } from '@fabrics/nodes/render'
 import {
   configureViewer,
   LiveWalkthroughController,
@@ -15,15 +15,15 @@ import {
   useFirstPersonHud,
   useViewer,
   Viewer,
-} from '@pascal-app/viewer'
-import { initInteractionSounds } from '@pascal-app/viewer/sfx'
+} from '@fabrics/viewer'
+import { initInteractionSounds } from '@fabrics/viewer/sfx'
 import {
   ParametricViewerRooms,
   SceneLoader,
   ViewerControlsBar,
   ViewerStage,
   WalkthroughHud,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import { OrbitControls } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useState } from 'react'

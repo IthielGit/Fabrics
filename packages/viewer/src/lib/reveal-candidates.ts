@@ -8,7 +8,7 @@ import {
   type RevealPlanPoint,
   type RevealStyle,
   type SceneCommit,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { RevealCandidate } from './reveal-schedule'
 import type { PlayedStyle } from './reveal-wipe'
 

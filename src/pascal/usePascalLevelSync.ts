@@ -1,4 +1,4 @@
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect } from 'react'
 import { useEditorStore } from '../stores/editorStore'
 

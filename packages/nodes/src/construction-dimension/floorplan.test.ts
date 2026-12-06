@@ -9,7 +9,7 @@ import {
   nodeRegistry,
   registerNode,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { wallDefinition } from '../wall/definition'
 import { buildConstructionDimensionFloorplan } from './floorplan'
 

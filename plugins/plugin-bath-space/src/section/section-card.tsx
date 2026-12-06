@@ -20,9 +20,9 @@ import {
 	type AnyNodeId,
 	useScene,
 	useLiveNodeOverrides,
-} from "@pascal-app/core";
+} from "@fabrics/core";
 
-import { useViewer } from "@pascal-app/viewer";
+import { useViewer } from "@fabrics/viewer";
 import { useBasinSizeContext } from "../countertop-basin/size-controls";
 import { useSectionSizingMode } from "./sizing-mode";
 import { sectionFieldPatch } from "./fields";

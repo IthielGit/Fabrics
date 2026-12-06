@@ -16,7 +16,7 @@ import {
   formatLinearMeasurement,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   ActionButton,
   ActionGroup,
@@ -27,8 +27,8 @@ import {
   SelectControl,
   triggerSFX,
   useEditor,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { Columns2, Move, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { electedPostFoot, framingPostsUnderBeam } from '../column/post-placement'

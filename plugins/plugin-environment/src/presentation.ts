@@ -1,4 +1,4 @@
-import type { ViewerPresentationContribution } from '@pascal-app/viewer'
+import type { ViewerPresentationContribution } from '@fabrics/viewer'
 import { environmentPresentationConfiguration } from './presentation-configuration'
 
 export const environmentPresentation: ViewerPresentationContribution = {

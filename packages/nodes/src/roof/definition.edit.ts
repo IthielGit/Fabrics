@@ -4,14 +4,14 @@ import type {
   RoofNode as RoofNodeType,
   RoofSegmentNode,
   SceneApi,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   DRAFTING_SURFACE_EXTENSION_KEY,
   type DraftingSurfaceExtension,
   FLOORPLAN_NODE_EXTENSION_KEY,
   type FloorplanNodeExtension,
   PANEL_MODEL_EXTENSION,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import type { NodeEditContribution } from '../definition-contributions'
 import { MIN_ROOF_FOOTPRINT } from './definition.render'
 import { roofFloorplanAffectedIds, roofFloorplanSiblingOverrides } from './floorplan-overrides'

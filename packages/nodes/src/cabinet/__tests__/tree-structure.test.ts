@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import type { AnyNode, AnyNodeId } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId } from '@fabrics/core'
 import { CabinetModuleNode, CabinetNode } from '../schema'
 import { cabinetTreeChildIds, cabinetTreeHidden } from '../tree-structure'
 

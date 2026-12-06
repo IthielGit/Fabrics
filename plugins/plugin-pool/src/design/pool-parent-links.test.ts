@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { useScene, type AnyNode } from '@pascal-app/core'
+import { useScene, type AnyNode } from '@fabrics/core'
 import { PoolNode } from '../core/schema'
 import { poolParentLinkUpdates } from './pool-parent-links'
 import { initializePoolOpeningSync } from '../editor/opening-system'

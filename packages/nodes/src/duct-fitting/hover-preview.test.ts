@@ -6,9 +6,9 @@ import {
   nodeRegistry,
   registerNode,
   useScene,
-} from '@pascal-app/core'
-import { useEditor } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useEditor } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { Quaternion, Vector3 } from 'three'
 import { ductSegmentDefinition } from '../duct-segment/definition'
 import { ductFittingToolOptions } from '../shared/fitting-tool-options'

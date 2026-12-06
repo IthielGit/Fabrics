@@ -1,4 +1,4 @@
-import { WallNode, type AnyNode, type GeometryContext } from '@pascal-app/core'
+import { WallNode, type AnyNode, type GeometryContext } from '@fabrics/core'
 import { Group, Vector3 } from 'three'
 import { buildShowerArmGeometry } from '../shower-arm/geometry'
 import { ShowerArmNode } from '../shower-arm/schema'

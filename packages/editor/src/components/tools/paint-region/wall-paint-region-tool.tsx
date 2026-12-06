@@ -9,13 +9,13 @@ import {
   useScene,
   type WallFace,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   getSceneTheme,
   isTypingTarget,
   setSurfaceRaycastLayers,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import {

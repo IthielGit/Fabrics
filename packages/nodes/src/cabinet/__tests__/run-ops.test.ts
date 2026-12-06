@@ -6,7 +6,7 @@ import {
   type SceneApi,
   WallNode,
   ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { alignCabinetRun, cabinetWallFillerPlan, fitCabinetWallFillers } from '../run-finishing'
 import { runLocalToPlan } from '../run-layout'
 import {

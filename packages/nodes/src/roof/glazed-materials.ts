@@ -4,18 +4,18 @@ import {
   type RoofSegmentNode,
   type SceneMaterial,
   type SceneMaterialId,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   type ColorPreset,
   createSurfaceRoleMaterial,
   type RenderShading,
   resolveMaterialRef,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { FrontSide, type Material } from 'three'
 import { MeshLambertNodeMaterial, MeshStandardNodeMaterial } from 'three/webgpu'
 import { getRoofDebugMaterials } from './roof-materials'
 
-export { GLAZED_ROOF_SLOTS } from '@pascal-app/core'
+export { GLAZED_ROOF_SLOTS } from '@fabrics/core'
 
 export function createGlazedRoofMaterials(
   node: Pick<RoofSegmentNode, 'glazing' | 'slots'>,

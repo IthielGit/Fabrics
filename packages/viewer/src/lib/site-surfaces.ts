@@ -1,4 +1,4 @@
-import { sceneRegistry } from '@pascal-app/core'
+import { sceneRegistry } from '@fabrics/core'
 import { type RefObject, useLayoutEffect } from 'react'
 import type { Object3D } from 'three'
 import { temporarilySetGroundAside } from './scene-visibility'

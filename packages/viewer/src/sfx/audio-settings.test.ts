@@ -3,7 +3,7 @@ import {
   AUDIO_MUTED_STORAGE_KEY,
   AUDIO_SETTINGS_STORAGE_KEY,
   useAudioSettings as useAudio,
-} from '@pascal-app/viewer/sfx'
+} from '@fabrics/viewer/sfx'
 
 function memoryStorage() {
   const items = new Map<string, string>()

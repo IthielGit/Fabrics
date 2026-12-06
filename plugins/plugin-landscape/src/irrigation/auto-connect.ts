@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 import { IrrigationHeadNode } from './schema'
 import { IrrigationValveNode } from './valve'
 import { assertZoneMethod, portMethod } from './method'

@@ -8,15 +8,15 @@ import {
   LevelNode,
   SiteNode,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   AXIS_MOVE_DRAG_LABEL,
   isGridSnapActive,
   type SnappingMode,
   useEditor,
   useInteractionScope,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useThree } from '@react-three/fiber'
 import { act } from '@react-three/test-renderer'
 import { useMemo } from 'react'

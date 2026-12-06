@@ -6,11 +6,11 @@ import {
   type FloorplanMoveTarget,
   findLevelAncestorId,
   type ParametricDescriptor,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
-import type { FloorplanNodeExtension } from '@pascal-app/editor'
+import type { FloorplanNodeExtension } from '@fabrics/editor'
 
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import type { NodeEditContribution } from '../definition-contributions'
 import { fenceFeatureAffordance } from './floorplan-affordances'
 import { fenceFeatureHandles } from './handles'

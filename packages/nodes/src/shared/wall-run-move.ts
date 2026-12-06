@@ -1,5 +1,5 @@
-import type { AnyNode, GridEvent } from '@pascal-app/core'
-import type { RunWallAttachment } from '@pascal-app/editor/distribution'
+import type { AnyNode, GridEvent } from '@fabrics/core'
+import type { RunWallAttachment } from '@fabrics/editor/distribution'
 
 type Point = [number, number, number]
 

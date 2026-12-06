@@ -1,4 +1,4 @@
-import { getEffectiveNode, getWallBaseElevationForNodes, type AnyNode } from '@pascal-app/core'
+import { getEffectiveNode, getWallBaseElevationForNodes, type AnyNode } from '@fabrics/core'
 import { attachmentChanges } from '../attachments/slots'
 import { BasinNode } from '../countertop-basin/schema'
 import {
@@ -123,7 +123,7 @@ export function wallTapAttachmentChanges(
     changes.update = [
       ...('update' in changes ? (changes.update ?? []) : []),
       {
-        id: placed.servesBasinId as import('@pascal-app/core').AnyNodeId,
+        id: placed.servesBasinId as import('@fabrics/core').AnyNodeId,
         data: {
           tapMountingLayout: 'single-hole',
           tapSlotCount: 1,

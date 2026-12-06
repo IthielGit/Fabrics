@@ -3,9 +3,9 @@
  * (ADR 0007). La géométrie vient de Pascal (`collectSheetGeometry`, réglages d'un document, sans
  * annotations) ; la conversion est faite par `floorplanToDrawing`.
  */
-import { type AnyNode, type AnyNodeDefinition, type AnyNodeId, nodeRegistry, registerNode } from '@pascal-app/core'
-import { collectSheetGeometry } from '@pascal-app/editor'
-import { builtinPlugin } from '@pascal-app/nodes'
+import { type AnyNode, type AnyNodeDefinition, type AnyNodeId, nodeRegistry, registerNode } from '@fabrics/core'
+import { collectSheetGeometry } from '@fabrics/editor'
+import { builtinPlugin } from '@fabrics/nodes'
 import type { DrawCategory } from '../../building/views/drawing'
 import { tagOverlay } from '../../building/views/graphicStyles'
 import type { SceneNodeData } from '../sceneTypes'

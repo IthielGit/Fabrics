@@ -9,14 +9,14 @@ import {
   type GridEvent,
   LevelNode,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   getFloorplanNodeExtension,
   sceneLayout,
   useEditor,
   usePlacementPreview,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import { createElement } from 'react'
 import { beamDefinition } from './definition'

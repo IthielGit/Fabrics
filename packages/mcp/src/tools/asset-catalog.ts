@@ -1,9 +1,9 @@
-import type { AssetInput } from '@pascal-app/core/schema'
+import type { AssetInput } from '@fabrics/core/schema'
 
 /**
  * Small built-in catalog for standalone/headless MCP use.
  *
- * The editor has a much larger UI catalog, but depending on `@pascal-app/editor`
+ * The editor has a much larger UI catalog, but depending on `@fabrics/editor`
  * from the MCP package would pull browser/React code into the headless server.
  * These entries mirror the stable IDs and asset paths used by the editor for
  * common AI-generated residential layouts.
@@ -323,7 +323,7 @@ export const MCP_CATALOG_ITEMS: AssetInput[] = [
  * hosted app: a source over its published library, as the chat searches it); a standalone server
  * keeps the built-in list.
  */
-export type { AssetCatalog } from '@pascal-app/core/agent-operations'
+export type { AssetCatalog } from '@fabrics/core/agent-operations'
 
 export const builtInCatalog: readonly AssetInput[] = MCP_CATALOG_ITEMS
 

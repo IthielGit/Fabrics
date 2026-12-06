@@ -1,4 +1,4 @@
-import type { AnyNodeDefinition, Plugin } from '@pascal-app/core'
+import type { AnyNodeDefinition, Plugin } from '@fabrics/core'
 import type { BuiltinKind } from './builtin-definitions'
 import { renderDefinitions } from './builtin-definitions'
 import { builtinEditContributions } from './builtin-edit-contributions'

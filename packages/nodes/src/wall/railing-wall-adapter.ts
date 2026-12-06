@@ -4,8 +4,8 @@ import {
   isRailingWall,
   useScene,
   type WallNode,
-} from '@pascal-app/core'
-import type { WallGeometryAdapter } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import type { WallGeometryAdapter } from '@fabrics/viewer'
 import { buildRailingWallGeometry } from './railing-wall-geometry'
 
 /** The walls of a railing's level as they stand live: the walls its ends may die into. */

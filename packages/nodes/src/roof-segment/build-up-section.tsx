@@ -13,8 +13,8 @@ import {
   UNDERLAYMENT_THICKNESS,
   type UnderlaymentKind,
   usePascalI18n,
-} from '@pascal-app/core'
-import { ActionButton, PanelSection, SegmentedControl, SelectControl } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { ActionButton, PanelSection, SegmentedControl, SelectControl } from '@fabrics/editor'
 import { useState } from 'react'
 import {
   BuildUpReadout,

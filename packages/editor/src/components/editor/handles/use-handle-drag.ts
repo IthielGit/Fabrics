@@ -10,8 +10,8 @@ import {
   runAsSingleSceneHistoryStep,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
-import { isTypingTarget, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { isTypingTarget, useViewer } from '@fabrics/viewer'
 import { type ThreeEvent, useThree } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import {

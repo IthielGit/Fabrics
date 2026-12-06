@@ -1,7 +1,7 @@
 'use client'
 
-import type { AnyNodeId, ColumnNode, ColumnSlotId } from '@pascal-app/core'
-import { OVERLAY_LAYER, useViewer } from '@pascal-app/viewer'
+import type { AnyNodeId, ColumnNode, ColumnSlotId } from '@fabrics/core'
+import { OVERLAY_LAYER, useViewer } from '@fabrics/viewer'
 import { type ReactNode, type RefObject, useEffect, useMemo, useRef } from 'react'
 import { Box3, BufferGeometry, type Group, LineSegments, Matrix4, Mesh, Vector3 } from 'three'
 import { LineBasicNodeMaterial, MeshBasicNodeMaterial } from 'three/webgpu'

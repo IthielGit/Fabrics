@@ -1,4 +1,4 @@
-import type { EvaluatedLight } from '@pascal-app/core/procedural-items'
+import type { EvaluatedLight } from '@fabrics/core/procedural-items'
 import type { Color, Material, Mesh, Object3D } from 'three'
 
 type EmissiveMaterial = Material & {

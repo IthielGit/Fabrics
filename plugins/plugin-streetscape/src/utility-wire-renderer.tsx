@@ -6,8 +6,8 @@ import {
   useLiveTransforms,
   useRegistry,
   useScene,
-} from '@pascal-app/core'
-import { useNodeEvents } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useNodeEvents } from '@fabrics/viewer'
 import { useMemo, useRef } from 'react'
 import type { Group } from 'three'
 import type { UtilityPoleNode, UtilityWireSpanNode } from './schema'

@@ -2,9 +2,9 @@
 import { PanelWrapper, PanelSection, SliderControl } from '../inspector-controls'
 import { ShowerSectionAccordion } from '../section/shower-section-card'
 import { showerDividerSection } from './section'
-import { useScene, type AnyNodeId } from '@pascal-app/core'
+import { useScene, type AnyNodeId } from '@fabrics/core'
 
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { type ShowerDividerNode } from './schema'
 export default function DividerInspector({ node: n }: { node: ShowerDividerNode }) {
   const update = (patch: Partial<ShowerDividerNode>) =>

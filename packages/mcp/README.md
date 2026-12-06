@@ -1,9 +1,9 @@
-# @pascal-app/mcp
+# @fabrics/mcp
 
 Also listed on [Smithery](https://smithery.ai/servers/pascalapp/editor).
 
 Model Context Protocol server for the Pascal 3D editor. Drives the
-`@pascal-app/core` scene graph from any MCP-compatible AI host.
+`@fabrics/core` scene graph from any MCP-compatible AI host.
 
 For the hosted Pascal MCP endpoint and copy-ready setup for Claude Code, Codex,
 Cursor, and OpenClaw, read [Connect an AI agent](https://editor.pascal.app/docs/developers/mcp).
@@ -23,7 +23,7 @@ resources, and prompts.
 For a local editor and MCP that share projects automatically, install the Pascal CLI:
 
 ```bash
-npx @pascal-app/cli editor
+npx @fabrics/cli editor
 pascal mcp setup codex
 ```
 
@@ -37,10 +37,10 @@ running MCP without the Pascal editor.
 ## Install the package directly
 
 ```bash
-bun add @pascal-app/mcp
+bun add @fabrics/mcp
 ```
 
-`@pascal-app/core` is a peer dependency. The local store uses Bun SQLite under Bun and
+`@fabrics/core` is a peer dependency. The local store uses Bun SQLite under Bun and
 Node's built-in SQLite driver under Node.js.
 
 ## Quick start
@@ -48,28 +48,28 @@ Node's built-in SQLite driver under Node.js.
 Launch the server over stdio in one line:
 
 ```bash
-bunx @pascal-app/mcp
+bunx @fabrics/mcp
 # or
-npm exec --package=@pascal-app/mcp -- pascal-mcp
+npm exec --package=@fabrics/mcp -- pascal-mcp
 ```
 
 Load an initial scene from disk:
 
 ```bash
-bunx @pascal-app/mcp --stdio --scene ./my-scene.json
+bunx @fabrics/mcp --stdio --scene ./my-scene.json
 ```
 
 Expose it over loopback HTTP:
 
 ```bash
-bunx @pascal-app/mcp --http --port 8787
+bunx @fabrics/mcp --http --port 8787
 ```
 
 Binding a non-loopback host requires a bearer token:
 
 ```bash
 PASCAL_MCP_HTTP_TOKEN="$(openssl rand -hex 32)" \
-  bunx @pascal-app/mcp --http --host 0.0.0.0 --port 8787 --cors-origin https://editor.example
+  bunx @fabrics/mcp --http --host 0.0.0.0 --port 8787 --cors-origin https://editor.example
 ```
 
 ## Local scene storage
@@ -236,11 +236,11 @@ example below runs a full client/server pair inside a single script — useful
 for agent frameworks and tests.
 
 ```ts
-import { createPascalMcpServer, SceneBridge } from '@pascal-app/mcp'
+import { createPascalMcpServer, SceneBridge } from '@fabrics/mcp'
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
 
 const bridge = new SceneBridge()
-// Or over a detached scene a host opened (`@pascal-app/core/runtime`): every tool then reads and
+// Or over a detached scene a host opened (`@fabrics/core/runtime`): every tool then reads and
 // writes that scene, with its ids, and the host turns it into a patch.
 // const bridge = new SceneBridge({ runtime: openDetachedScene(snapshot, options) })
 bridge.loadDefault()
@@ -275,8 +275,8 @@ with `achieved` and the refusals. The annotations are the host's, never read
 from the plugin's contract.
 
 ```ts
-import { createSceneOperations } from '@pascal-app/mcp/operations'
-import { registerOperationTool } from '@pascal-app/mcp/tools/shared-tools'
+import { createSceneOperations } from '@fabrics/mcp/operations'
+import { registerOperationTool } from '@fabrics/mcp/tools/shared-tools'
 import { signageAgentTools } from 'acme-signage/agent-tools'
 import { signageAgentOperations } from 'acme-signage/agent-operations'
 
@@ -345,7 +345,7 @@ external-coordinate gotcha — lives in
 [`examples/coordinate-conventions-demo.md`](./examples/coordinate-conventions-demo.md)
 and [`examples/coordinate-conventions-demo.json`](./examples/coordinate-conventions-demo.json).
 Load the JSON with
-`bunx @pascal-app/mcp --stdio --scene examples/coordinate-conventions-demo.json`.
+`bunx @fabrics/mcp --stdio --scene examples/coordinate-conventions-demo.json`.
 
 **Example — a 6 × 4 m slab rotated 30° about its first corner** (coordinates
 rounded to 3 dp; sides ≈ 6 m / 4 m; not axis-aligned, so the mapping is
@@ -465,7 +465,7 @@ A retired tool is listed no more and still answered: a call to its name
 returns an error with the code `tool_retired`, the tool that replaced it
 (`replacement`) and how to use that one. `validate_scene` retired into
 `verify_scene`, `find_nodes` into `find_by_type` and `describe_node` into
-`get_node` (`RETIRED_MCP_TOOLS` in `@pascal-app/core/agent-tools`).
+`get_node` (`RETIRED_MCP_TOOLS` in `@fabrics/core/agent-tools`).
 
 ```jsonc
 // find_nodes { zoneId } → find_by_type, with or without a type
@@ -532,7 +532,7 @@ same field.
 - Systems (wall mitering, slab triangulation, CSG cutouts, roof / stair
   generation) run inside React hooks in the editor. Headless mode doesn't
   regenerate derived geometry — but all node data remains fully manipulable.
-  Consumers that need rendered geometry run `@pascal-app/viewer` in a browser
+  Consumers that need rendered geometry run `@fabrics/viewer` in a browser
   host.
 - Core's `loadAssetUrl` / `saveAsset` are browser-only; items that reference
   `asset://<id>` URLs aren't resolvable in Node. Supply absolute URLs or

@@ -1,6 +1,6 @@
 'use client'
-import { type AnyNode, type AnyNodeId, useScene } from '@pascal-app/core'
-import { ActionButton, ActionGroup } from '@pascal-app/editor'
+import { type AnyNode, type AnyNodeId, useScene } from '@fabrics/core'
+import { ActionButton, ActionGroup } from '@fabrics/editor'
 import { SceneMetricControl, SceneToggleControl } from '../editor/scene-property-controls'
 import { WateringSelect, WateringDetails } from './watering-controls'
 import { useState } from 'react'

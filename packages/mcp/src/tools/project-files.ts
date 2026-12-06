@@ -2,13 +2,13 @@ import type { McpServer } from '@modelcontextprotocol/server'
 import {
   executeProjectFileTool,
   type ProjectFileToolExecutor,
-} from '@pascal-app/core/agent-operations'
+} from '@fabrics/core/agent-operations'
 import {
   isAgentRefusal,
   PROJECT_FILE_TOOL_CONTRACTS,
   refusalPayload,
   surfaceDescription,
-} from '@pascal-app/core/agent-tools'
+} from '@fabrics/core/agent-tools'
 import { z } from 'zod'
 
 export function registerProjectFileTools(server: McpServer, execute: ProjectFileToolExecutor) {

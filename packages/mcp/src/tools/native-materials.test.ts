@@ -2,10 +2,10 @@ import '../bridge/node-shims'
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { Client } from '@modelcontextprotocol/client'
 import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server'
-import type { SceneMaterial } from '@pascal-app/core/schema'
-import { SceneBridge } from '@pascal-app/mcp/bridge'
-import { createSceneOperations } from '@pascal-app/mcp/operations'
-import { registerSharedTools } from '@pascal-app/mcp/tools/shared-tools'
+import type { SceneMaterial } from '@fabrics/core/schema'
+import { SceneBridge } from '@fabrics/mcp/bridge'
+import { createSceneOperations } from '@fabrics/mcp/operations'
+import { registerSharedTools } from '@fabrics/mcp/tools/shared-tools'
 import {
   EXPECTED_MOUNTAIN_MATERIAL,
   expectPreserved,

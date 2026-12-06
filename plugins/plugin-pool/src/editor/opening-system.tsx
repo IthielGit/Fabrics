@@ -5,7 +5,7 @@ import {
   pauseSceneHistory,
   resumeSceneHistory,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useEffect } from 'react'
 import {
   syncPoolGroundOpenings,

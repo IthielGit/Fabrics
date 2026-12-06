@@ -8,7 +8,7 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 
 interface SelectControlProps<T extends string> {
   label: string

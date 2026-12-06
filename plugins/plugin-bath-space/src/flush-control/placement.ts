@@ -6,7 +6,7 @@ import {
   isCurvedWall,
   nearestWallSegment,
   WALL_SNAP_DISTANCE_M,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { WallFlushPlateNode } from './schema'
 
 export type WallFlushPlatePlacement = {

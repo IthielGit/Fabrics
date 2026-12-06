@@ -4,7 +4,7 @@ test('shape choices configure a draft or edit the selected pool; placement requi
   const script = `
     import { mock } from 'bun:test'
     import * as React from 'react'
-    import * as Core from '@pascal-app/core'
+    import * as Core from '@fabrics/core'
     import { DEFAULT_POOL, PoolNode } from ${JSON.stringify(import.meta.resolve('../core/schema'))}
     let selectedIds = []
     const pool = PoolNode.parse({ id: 'pool_test', name: 'Swimming Pool 1' })
@@ -13,9 +13,9 @@ test('shape choices configure a draft or edit the selected pool; placement requi
     let draft = { ...DEFAULT_POOL }
     mock.module('react', () => ({ ...React, useState: () => [true, () => {}], useRef: value => ({ current: value }) }))
     mock.module('zustand/react/shallow', () => ({ useShallow: selector => selector }))
-    mock.module('@pascal-app/core', () => ({ ...Core, useScene: Object.assign(selector => selector(scene), { getState: () => scene }) }))
-    mock.module('@pascal-app/viewer', () => ({ useViewer: selector => selector({ selection: { selectedIds, levelId: 'level_test' } }) }))
-    mock.module('@pascal-app/editor', () => ({ ActionButton() {}, ActionGroup() {}, SliderControl() {}, ToggleControl() {}, useEditor: Object.assign(selector => selector(editor), { getState: () => editor }) }))
+    mock.module('@fabrics/core', () => ({ ...Core, useScene: Object.assign(selector => selector(scene), { getState: () => scene }) }))
+    mock.module('@fabrics/viewer', () => ({ useViewer: selector => selector({ selection: { selectedIds, levelId: 'level_test' } }) }))
+    mock.module('@fabrics/editor', () => ({ ActionButton() {}, ActionGroup() {}, SliderControl() {}, ToggleControl() {}, useEditor: Object.assign(selector => selector(editor), { getState: () => editor }) }))
     mock.module(${JSON.stringify(import.meta.resolve('./store'))}, () => ({ usePoolStore: Object.assign(selector => selector(draft), { getState: () => draft, setState: patch => { draft = { ...draft, ...patch } } }) }))
     mock.module(${JSON.stringify(import.meta.resolve('./use-settings-edit'))}, () => ({ usePoolSettingsEdit: () => ({ patch: {}, previewing: { current: false } }) }))
     mock.module(${JSON.stringify(import.meta.resolve('./finish-setting'))}, () => ({ FinishSetting() {}, PoolFinishInspectorControl() {} }))

@@ -1,4 +1,4 @@
-import { getEffectiveNode, type AnyNode } from '@pascal-app/core'
+import { getEffectiveNode, type AnyNode } from '@fabrics/core'
 import { BATHTUB, BathtubNode, bathRimWidth } from '../bathtub/schema'
 import { bathLevelNode, bathDeckParent, bathDeckLocalY } from '../bath-deck/attachment'
 import { bathEndWallMount } from './wall-mount'

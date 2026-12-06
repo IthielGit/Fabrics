@@ -1,9 +1,9 @@
 'use client'
 
-import { terrainFieldOf, useLiveTerrain, useScene } from '@pascal-app/core'
-import type { AnyNodeId, SiteNode } from '@pascal-app/core'
+import { terrainFieldOf, useLiveTerrain, useScene } from '@fabrics/core'
+import type { AnyNodeId, SiteNode } from '@fabrics/core'
 import { useThree } from '@react-three/fiber'
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import type { ComponentType } from 'react'
 import { Color, DoubleSide, FrontSide } from 'three'

@@ -11,7 +11,7 @@ import {
   type WallMiterBoundaryPoints,
   type WallNode,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { BufferGeometry, ExtrudeGeometry, Float32BufferAttribute, Group, Material, Mesh, MeshStandardMaterial, Shape, Vector2 } from 'three'
 import { RETAININGWALL_KIND, type RetainingWallNode } from '../domain/schema'
 import { buildAccessFloorplan, buildAccessGeometry } from '../../shared/geometry'

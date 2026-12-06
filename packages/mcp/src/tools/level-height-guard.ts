@@ -1,5 +1,5 @@
-import { fillLevelHeights, type NodeWrite } from '@pascal-app/core/agent-operations'
-import type { AnyNode } from '@pascal-app/core/schema'
+import { fillLevelHeights, type NodeWrite } from '@fabrics/core/agent-operations'
+import type { AnyNode } from '@fabrics/core/schema'
 import type { Patch } from '../bridge/scene-bridge'
 import { registerPatchGuard } from './patch-guards'
 

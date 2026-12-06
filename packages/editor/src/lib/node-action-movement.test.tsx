@@ -8,7 +8,7 @@ import {
   nodeRegistry,
   registerNode,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { z } from 'zod'
 import { duplicateNodeAndPickUp } from '../components/editor/duplicate-node'
 import { classifyParticipant } from '../components/editor/group-transform-shared'

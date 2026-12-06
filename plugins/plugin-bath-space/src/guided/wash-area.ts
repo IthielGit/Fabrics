@@ -1,4 +1,4 @@
-import type { AnyNode } from "@pascal-app/core";
+import type { AnyNode } from "@fabrics/core";
 import {
 	isBasinKind,
 	WALL_HUNG_BASIN,

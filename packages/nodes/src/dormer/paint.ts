@@ -3,9 +3,9 @@ import type {
   DormerSurfaceMaterialRole,
   MaterialSchema,
   PaintCapability,
-} from '@pascal-app/core'
-import { getEffectiveDormerSurfaceMaterial } from '@pascal-app/core'
-import { createMaterial, createMaterialFromPresetRef } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { getEffectiveDormerSurfaceMaterial } from '@fabrics/core'
+import { createMaterial, createMaterialFromPresetRef } from '@fabrics/viewer'
 import type { Material, Mesh } from 'three'
 import { swapPreviewMaterial } from '../shared/swap-preview-material'
 

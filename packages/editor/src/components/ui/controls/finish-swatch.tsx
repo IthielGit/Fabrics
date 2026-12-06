@@ -10,10 +10,10 @@ import {
   type PascalI18n,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useState } from 'react'
 import { materialSwatchStyle } from '../../../lib/material-swatch-style'
-import { Popover, PopoverContent, PopoverTrigger } from '@pascal-app/viewer/ui'
+import { Popover, PopoverContent, PopoverTrigger } from '@fabrics/viewer/ui'
 import { MaterialPicker } from './material-picker'
 
 type Swatch = { label: string; color: string | null; image: string | null; tinted?: boolean }

@@ -1,4 +1,4 @@
-import { type AnyNode, type AnyNodeId, type HandleDescriptor, type NodeDefinition } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, type HandleDescriptor, type NodeDefinition } from '@fabrics/core'
 import { wallHungBasinDefinition } from '../wall-hung-basin/definition'
 import { HALF_PEDESTAL_BASIN, HalfPedestalBasinNode } from '../countertop-basin/schema'
 import { buildHalfPedestalBasinGeometry, halfPedestalBasinGeometryKey } from './geometry'

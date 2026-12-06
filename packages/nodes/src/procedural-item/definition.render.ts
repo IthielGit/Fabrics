@@ -3,7 +3,7 @@ import {
   type FloorplanGeometry,
   getEffectiveNode,
   proceduralItemSlots,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 import {
   evaluateRecipe,
@@ -14,7 +14,7 @@ import {
   queryProceduralItem,
   shelfRecipe,
   transformPoint,
-} from '@pascal-app/core/procedural-items'
+} from '@fabrics/core/procedural-items'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { proceduralMechanism } from '../shared/item-interactions'
 import { bakeProceduralAnimationClips, isProceduralMotionPlaying } from './animation'

@@ -4,7 +4,7 @@ import {
   type GeometryContext,
   type SiteNode as SiteNodeValue,
   SiteNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { describe, expect, test } from 'bun:test'
 import { Box3, DoubleSide, Group, Mesh, MeshStandardMaterial, Vector3 } from 'three'
 import { planMaterialBakeSize } from '../export/material-baker'

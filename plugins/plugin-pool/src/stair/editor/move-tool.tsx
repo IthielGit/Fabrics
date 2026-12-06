@@ -1,14 +1,14 @@
 'use client'
 
-import { emitter, type GridEvent, sceneRegistry, snapPointToGrid, useScene } from '@pascal-app/core'
+import { emitter, type GridEvent, sceneRegistry, snapPointToGrid, useScene } from '@fabrics/core'
 import {
   consumePlacementDragRelease,
   isGridSnapActive,
   markToolCancelConsumed,
   triggerSFX,
   useEditor,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { worldPointToPoolLevel } from '../../design/level-coordinates'
 import { getPoolNode, getPoolNodes } from '../../editor/scene-nodes'

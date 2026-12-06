@@ -1,4 +1,4 @@
-import type { HandleDescriptor, NodeDefinition } from '@pascal-app/core'
+import type { HandleDescriptor, NodeDefinition } from '@fabrics/core'
 import { DEFAULT_ROOF_RISE, PergolaNode, PERGOLA_KIND } from './domain/schema'
 import { pergolaDimensions, pergolaPostPositions } from './domain/layout'
 import { pergolaParametrics } from './editor/parametrics'

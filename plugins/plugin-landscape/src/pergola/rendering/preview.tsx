@@ -1,5 +1,5 @@
 'use client'
-import { type AnyNodeId, useScene } from '@pascal-app/core'
+import { type AnyNodeId, useScene } from '@fabrics/core'
 import { useEffect, useMemo } from 'react'
 import { Mesh } from 'three'
 import type { PergolaNode } from '../domain/schema'

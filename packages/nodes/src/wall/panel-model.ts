@@ -34,15 +34,15 @@ import {
   wallAssemblyPatch,
   wallAssemblyToLegacy,
   wallTrimPatch,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   curveReshapeScope,
   type MultiPanelControl,
   type PanelRow,
   triggerSFX,
   useInteractionScope,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { resolveWallOpeningCeiling } from '../shared/wall-opening-ceiling'
 import { hasWallCurveBlockingChildren } from './curve-eligibility'
 import { buildWallLengthPatch } from './length-patch'

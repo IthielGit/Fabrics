@@ -1,5 +1,5 @@
-import type { AnyNodeDefinition, Plugin } from '@pascal-app/core'
-import type { EditorHostPanel } from '@pascal-app/editor'
+import type { AnyNodeDefinition, Plugin } from '@fabrics/core'
+import type { EditorHostPanel } from '@fabrics/editor'
 import { ENVIRONMENT_PLUGIN_LOGO } from './art'
 import { grassFieldDefinition } from './ground-cover/definition'
 import { pondDefinition } from './pond/definition'

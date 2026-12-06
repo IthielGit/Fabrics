@@ -13,8 +13,8 @@ import {
   type ZoneNode,
   useLocale,
   usePascalI18n,
-} from '@pascal-app/core'
-import { markPerfAction, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { markPerfAction, useViewer } from '@fabrics/viewer'
 import {
   Camera,
   ChevronDown,
@@ -35,7 +35,7 @@ import {
 } from 'lucide-react'
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
 import { type ComponentType, lazy, memo, Suspense, useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { nodeRegistry } from '@pascal-app/core'
+import { nodeRegistry } from '@fabrics/core'
 
 /** The site kind's inspector (`parametrics.customPanel`), mounted under the Site header. */
 const SiteKindPanel = lazy(async () => {
@@ -52,15 +52,15 @@ import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import {
   buildLevelDuplicateCreateOps,
   type LevelDuplicatePreset,
-} from '@pascal-app/core/building'
+} from '@fabrics/core/building'
 import { addStoreyOnTop } from './../../../../../lib/add-storey'
 import { offerExteriorWallCopy } from './../../../../../components/ui/level-wall-copy-prompt'
 import { deleteLevelWithFallbackSelection } from './../../../../../lib/level-selection'
-import { fineMetricUnit, formatAreaLabel, getAreaUnitLabel, getLinearUnitLabel, getMeasurementDisplayDefaults, linearUnitToMeters, metersToLinearUnit, squareMetersToAreaUnit } from '@pascal-app/core'
+import { fineMetricUnit, formatAreaLabel, getAreaUnitLabel, getLinearUnitLabel, getMeasurementDisplayDefaults, linearUnitToMeters, metersToLinearUnit, squareMetersToAreaUnit } from '@fabrics/core'
 import { createLocalGuideImage, createLocalScan } from './../../../../../lib/local-guide-image'
 import { editorHostTreeChildrenRegistry } from './../../../../../lib/host-tree-children'
 import { requestRoomDeletion } from './../../../../../lib/room-structure-commands'
@@ -81,7 +81,7 @@ import { focusTreeNode, TreeNode, TreeNodeWrapper } from './tree-node'
 import { TreeNodeDragProvider } from './tree-node-drag'
 import { zoneDefaultName } from './default-names'
 import { nodeLabelDescriptor } from '../../../../../i18n/node-messages'
-import { authoredLevelName, localizedLevelName } from '@pascal-app/viewer/ui'
+import { authoredLevelName, localizedLevelName } from '@fabrics/viewer/ui'
 
 // ============================================================================
 // PROPERTY LINE SECTION

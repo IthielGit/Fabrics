@@ -1,12 +1,12 @@
-import { type AnyNode, bakePolicyOf, type Collection, sceneRegistry } from '@pascal-app/core'
+import { type AnyNode, bakePolicyOf, type Collection, sceneRegistry } from '@fabrics/core'
 import {
   buildIfcExport,
   type IfcExportExtensions,
   type IfcExportSkip,
   type IfcExportSummary,
   type IfcMeshPart,
-} from '@pascal-app/ifc-converter/export'
-import { SCENE_LAYER } from '@pascal-app/viewer'
+} from '@fabrics/ifc-converter/export'
+import { SCENE_LAYER } from '@fabrics/viewer'
 import * as THREE from 'three'
 import { isIfcRolePart } from './ifc-parts'
 

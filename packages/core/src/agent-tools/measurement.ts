@@ -15,7 +15,7 @@ import { z } from 'zod'
  *
  * Tool-boundary safety: genuinely ambiguous separators (`"1,234"`, which could mean 1234 or
  * 1.234) are refused rather than absorbed, so a European decimal never becomes a 1000× value.
- * The MCP and the hosted chat import this module (`@pascal-app/core/agent-tools`).
+ * The MCP and the hosted chat import this module (`@fabrics/core/agent-tools`).
  */
 
 export interface MeasurementOptions {

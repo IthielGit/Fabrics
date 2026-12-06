@@ -6,7 +6,7 @@ import {
   type MessageDescriptor,
   type PascalI18n,
   usePascalI18n,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Html } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
 import {

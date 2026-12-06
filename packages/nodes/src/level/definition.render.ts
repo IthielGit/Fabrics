@@ -1,4 +1,4 @@
-import { DEFAULT_LEVEL_HEIGHT, LevelNode as LevelNodeSchema } from '@pascal-app/core'
+import { DEFAULT_LEVEL_HEIGHT, LevelNode as LevelNodeSchema } from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { LevelNode } from './schema'
 

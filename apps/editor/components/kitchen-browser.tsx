@@ -1,7 +1,7 @@
 'use client'
 
-import { type AnyNodeId, emitter, resolveLevelId, usePascalI18n, useScene } from '@pascal-app/core'
-import { useCommandPalette, useCommandRegistry, useEditor } from '@pascal-app/editor'
+import { type AnyNodeId, emitter, resolveLevelId, usePascalI18n, useScene } from '@fabrics/core'
+import { useCommandPalette, useCommandRegistry, useEditor } from '@fabrics/editor'
 import {
   beginKitchenPlacement,
   findKitchenItems,
@@ -9,8 +9,8 @@ import {
   KITCHEN_ITEMS,
   KitchenCollection,
   kitchenPresetForPlacedModule,
-} from '@pascal-app/nodes'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/nodes'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 

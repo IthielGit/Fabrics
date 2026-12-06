@@ -11,8 +11,8 @@ import {
   WallNode,
   wallAssemblyPatch,
   wallTypeAssembly,
-} from '@pascal-app/core'
-import { getNodePanelModel, type MultiPanelControl } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { getNodePanelModel, type MultiPanelControl } from '@fabrics/editor'
 import { wallDefinition } from './definition'
 
 globalThis.requestAnimationFrame ??= () => 0

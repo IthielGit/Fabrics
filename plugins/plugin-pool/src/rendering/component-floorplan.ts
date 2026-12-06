@@ -1,4 +1,4 @@
-import type { AnyNodeId, FloorplanGeometry, GeometryContext } from '@pascal-app/core'
+import type { AnyNodeId, FloorplanGeometry, GeometryContext } from '@fabrics/core'
 import { PoolNode, type PoolPoint } from '../core/schema'
 import { resolvePoolAttachment } from '../design/pool-attachments'
 import { findSharedPoolJoint } from '../design/shared-joint'

@@ -1,8 +1,8 @@
 'use client'
 
-import { useScene } from '@pascal-app/editor'
-import { WEBXR_PLUGIN_ID } from '@webxr/plugin'
-import { usePascalWebXR } from '@webxr/plugin/pascal-editor'
+import { useScene } from '@fabrics/editor'
+import { WEBXR_PLUGIN_ID } from '@fabrics/plugin-webxr'
+import { usePascalWebXR } from '@fabrics/plugin-webxr/editor'
 import {
   createContext,
   type ReactNode,

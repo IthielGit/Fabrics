@@ -4,8 +4,8 @@ import type {
   GutterNode,
   RoofSegmentNode,
   SceneApi,
-} from '@pascal-app/core'
-import { getRoofShapeEaveOverhang } from '@pascal-app/core'
+} from '@fabrics/core'
+import { getRoofShapeEaveOverhang } from '@fabrics/core'
 import { EAVE_TUCK_INWARD } from '../gutter/eave-snap'
 import { resolveGutterOutletById } from '../gutter/outlet-lookup'
 import {

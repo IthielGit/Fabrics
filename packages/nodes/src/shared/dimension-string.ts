@@ -3,7 +3,7 @@ import type {
   DimensionTextPosition,
   FloorplanGeometry,
   FloorplanPoint,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 export type DimensionStringSegment = {
   witnessStart: FloorplanPoint

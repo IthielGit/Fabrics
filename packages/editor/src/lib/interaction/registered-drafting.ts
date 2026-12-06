@@ -3,7 +3,7 @@ import {
   type AnyNodeDefinition,
   type GridEvent,
   nodeRegistry,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { InteractionScope } from './scope'
 
 type RegisteredDraftingConfig = NonNullable<AnyNodeDefinition['drafting']>

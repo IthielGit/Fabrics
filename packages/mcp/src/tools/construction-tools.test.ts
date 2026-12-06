@@ -1,15 +1,15 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { Client } from '@modelcontextprotocol/client'
 import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server'
-import { measureStair } from '@pascal-app/core'
-import { pointInPolygon, type Vec2 } from '@pascal-app/core/agent-operations'
+import { measureStair } from '@fabrics/core'
+import { pointInPolygon, type Vec2 } from '@fabrics/core/agent-operations'
 import {
   type AnyNodeId,
   LevelNode,
   RoofNode,
   RoofSegmentNode,
   SlabNode,
-} from '@pascal-app/core/schema'
+} from '@fabrics/core/schema'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { registerConstructionTools } from './construction-tools'
 import { registerSharedTools } from './shared-tools'

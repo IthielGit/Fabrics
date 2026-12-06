@@ -7,14 +7,14 @@ import {
   type SceneMaterialId,
   toSceneMaterialRef,
   useScene, usePascalI18n,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Copy, Paintbrush, Pencil, Trash2 } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { sceneMaterialUsageCounts } from '../../../lib/scene-material-refs'
 import useEditor from '../../../store/use-editor'
-import { Button } from '@pascal-app/viewer/ui'
+import { Button } from '@fabrics/viewer/ui'
 import { Input } from '../primitives/input'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@pascal-app/viewer/ui'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@fabrics/viewer/ui'
 import { MaterialPropertiesEditor } from './material-properties-editor'
 
 export function SceneMaterialList({ autoEditId }: { autoEditId?: SceneMaterialId | null }) {

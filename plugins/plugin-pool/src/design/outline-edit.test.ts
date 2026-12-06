@@ -4,7 +4,7 @@ import { editPoolOutline, poolOutlineAnchors, poolOutlineTangents } from './outl
 import { sampleClosedPoolSpline } from './shapes'
 import { usePoolOutlineControls } from '../editor/outline-control-state'
 import { poolFloorplan } from '../core/definition'
-import type { GeometryContext } from '@pascal-app/core'
+import type { GeometryContext } from '@fabrics/core'
 
 describe('drawn pool outline edits', () => {
   test('moves, inserts, and removes custom corners while keeping dimensions current', () => {

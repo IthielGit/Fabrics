@@ -1,6 +1,6 @@
-import type { BlockNode as BlockNodeType } from '@pascal-app/core'
+import type { BlockNode as BlockNodeType } from '@fabrics/core'
 
-import type { FloorplanNodeExtension } from '@pascal-app/editor'
+import type { FloorplanNodeExtension } from '@fabrics/editor'
 import type { NodeEditContribution } from '../definition-contributions'
 import { blockContextualHelp } from './contextual-help'
 import { blockPaint } from './paint'

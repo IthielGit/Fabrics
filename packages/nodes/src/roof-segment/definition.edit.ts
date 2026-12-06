@@ -10,14 +10,14 @@ import {
   type RoofSegmentNode as RoofSegmentNodeType,
   type SceneApi,
   snapScalar,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 import {
   getSegmentGridStep,
   isGridSnapActive,
   isMagneticSnapActive,
   PANEL_MODEL_EXTENSION,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import type { NodeEditContribution } from '../definition-contributions'
 import { roofFloorplanAffectedIds } from '../roof/floorplan-overrides'
 import {

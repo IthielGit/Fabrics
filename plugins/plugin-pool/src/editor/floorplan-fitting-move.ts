@@ -1,5 +1,5 @@
-import { type AnyNode, type AnyNodeId, type FloorplanMoveTarget, useLiveNodeOverrides } from '@pascal-app/core'
-import { isGridSnapActive, useEditor } from '@pascal-app/editor'
+import { type AnyNode, type AnyNodeId, type FloorplanMoveTarget, useLiveNodeOverrides } from '@fabrics/core'
+import { isGridSnapActive, useEditor } from '@fabrics/editor'
 import { PoolNode } from '../core/schema'
 import { resolvePoolAttachment } from '../design/pool-attachments'
 import { getPoolDrainPlacement } from '../drain/design/pool-placement'

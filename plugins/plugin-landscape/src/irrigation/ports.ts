@@ -1,5 +1,5 @@
 import { methodConnectionProblem } from './method'
-import type { NodePort } from '@pascal-app/core'
+import type { NodePort } from '@fabrics/core'
 import { IrrigationHeadNode } from './schema'
 import { IrrigationSourceNode, irrigationSourcePorts } from './source'
 import { IrrigationValveNode, irrigationValvePorts } from './valve'

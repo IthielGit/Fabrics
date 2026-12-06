@@ -1,7 +1,7 @@
 import { BATH_SHOWER, BathShowerNode, bathShowerAssembly } from '../bath-shower/schema'
 import { SHOWER_ASSEMBLY, ShowerAssemblyNode } from '../shower-assembly/schema'
 import { assemblySockets } from '../shower-assembly/targets'
-import { getEffectiveNode, type AnyNode } from '@pascal-app/core'
+import { getEffectiveNode, type AnyNode } from '@fabrics/core'
 import { Euler, Matrix4, Quaternion, Vector3, type Object3D } from 'three'
 import { attachmentChanges } from '../attachments/slots'
 import { SHOWER_ARM, ShowerArmNode } from '../shower-arm/schema'

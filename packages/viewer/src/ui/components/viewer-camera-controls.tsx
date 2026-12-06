@@ -1,6 +1,6 @@
 'use client'
 
-import { type CameraControlFrameEvent, emitter, useScene } from '@pascal-app/core'
+import { type CameraControlFrameEvent, emitter, useScene } from '@fabrics/core'
 import { CameraControls, type CameraControlsImpl } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
 import { useCallback, useEffect, useMemo, useRef } from 'react'

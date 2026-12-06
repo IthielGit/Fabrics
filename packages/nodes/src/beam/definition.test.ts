@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { type BeamNode, createBeam, createSceneApi, useScene } from '@pascal-app/core'
+import { type BeamNode, createBeam, createSceneApi, useScene } from '@fabrics/core'
 import { beamDefinition } from './definition'
 import { beamToolOptions, useBeamDraft } from './draft-settings'
 import { beamBox, buildBeamGeometry } from './geometry'

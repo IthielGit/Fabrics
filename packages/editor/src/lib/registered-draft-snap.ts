@@ -1,4 +1,4 @@
-import { nodeRegistry } from '@pascal-app/core'
+import { nodeRegistry } from '@fabrics/core'
 
 export const REGISTERED_DRAFT_SNAP_EXTENSION = 'pascal:editor/draft-snap'
 

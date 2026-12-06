@@ -1,6 +1,6 @@
 'use client'
 
-import { ActionButton } from '@pascal-app/editor'
+import { ActionButton } from '@fabrics/editor'
 import type { DrawingMode } from './drawing-mode'
 
 const options: { label: string; value: DrawingMode }[] = [

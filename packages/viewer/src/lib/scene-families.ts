@@ -4,7 +4,7 @@ import {
   hidesDescendants,
   nodeRegistry,
   type SceneGraph,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 export const VIEWER_FAMILIES = [
   'site',

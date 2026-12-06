@@ -7,8 +7,8 @@ import {
   type PortConnectivity,
   resolveConnectivityUpdates,
   useScene,
-} from '@pascal-app/core'
-import { isGridSnapActive, snapPointToGrid, type WallPlanPoint } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { isGridSnapActive, snapPointToGrid, type WallPlanPoint } from '@fabrics/editor'
 
 /**
  * Shared "side-move a path segment" floor-plan affordance for polyline

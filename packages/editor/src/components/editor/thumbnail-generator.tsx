@@ -8,8 +8,8 @@ import {
   subscribeCaptureSessions,
   type ThumbnailGenerateEvent,
   useScene,
-} from '@pascal-app/core'
-import { sceneViewInterior } from '@pascal-app/core/agent-operations'
+} from '@fabrics/core'
+import { sceneViewInterior } from '@fabrics/core/agent-operations'
 import {
   computeHeroFraming,
   createSnapshotPipeline,
@@ -35,7 +35,7 @@ import {
   temporarilyWithoutAmbiance,
   useSceneAtmosphere,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import type { CameraControls } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
 import { useCallback, useEffect, useRef } from 'react'

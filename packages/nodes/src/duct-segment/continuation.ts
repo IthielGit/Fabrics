@@ -7,10 +7,10 @@ import {
   type NodePort,
   nodeRegistry,
   useScene,
-} from '@pascal-app/core'
-import { useEditor } from '@pascal-app/editor'
-import type { RunBodyHit, ScenePort } from '@pascal-app/editor/distribution'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useEditor } from '@fabrics/editor'
+import type { RunBodyHit, ScenePort } from '@fabrics/editor/distribution'
+import { useViewer } from '@fabrics/viewer'
 import {
   findMatedScenePorts,
   planDuctElbowBranchPromotion,

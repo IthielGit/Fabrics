@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { type AnyNode, CEILING_DRAW_OFFSET, CeilingNode, ZoneNode } from '@pascal-app/core'
+import { type AnyNode, CEILING_DRAW_OFFSET, CeilingNode, ZoneNode } from '@fabrics/core'
 import { type BufferGeometry, type Material, Mesh, MeshBasicMaterial } from 'three'
 import {
   CEILING_CAP_MESH,

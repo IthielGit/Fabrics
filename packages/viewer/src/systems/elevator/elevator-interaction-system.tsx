@@ -5,7 +5,7 @@ import {
   resolveElevatorDispatchTarget,
   useInteractive,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useThree } from '@react-three/fiber'
 import { useEffect, useRef } from 'react'
 import { Mesh, type Object3D, Raycaster, Vector2 } from 'three'

@@ -1,4 +1,4 @@
-import type { FloorplanGeometry, GeometryContext } from '@pascal-app/core'
+import type { FloorplanGeometry, GeometryContext } from '@fabrics/core'
 import { POND_WATER_APPEARANCE } from './appearance'
 import { resolvePond } from './geometry'
 import type { PondNode, WaterQuality } from './schema'

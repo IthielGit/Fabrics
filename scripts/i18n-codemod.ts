@@ -221,7 +221,7 @@ function importEdit(source: ts.SourceFile): Edit | undefined {
     if (
       !ts.isImportDeclaration(statement) ||
       !ts.isStringLiteral(statement.moduleSpecifier) ||
-      statement.moduleSpecifier.text !== '@pascal-app/core'
+      statement.moduleSpecifier.text !== '@fabrics/core'
     ) {
       return []
     }
@@ -243,7 +243,7 @@ function importEdit(source: ts.SourceFile): Edit | undefined {
   const firstImport = source.statements.find(ts.isImportDeclaration)
   if (firstImport) {
     const at = firstImport.getStart(source)
-    return { start: at, end: at, text: `import { ${HOOK} } from '@pascal-app/core'\n` }
+    return { start: at, end: at, text: `import { ${HOOK} } from '@fabrics/core'\n` }
   }
   const directive = source.statements.find(
     (statement) =>
@@ -255,7 +255,7 @@ function importEdit(source: ts.SourceFile): Edit | undefined {
   return {
     start: at,
     end: at,
-    text: `${directive ? '\n\n' : ''}import { ${HOOK} } from '@pascal-app/core'\n`,
+    text: `${directive ? '\n\n' : ''}import { ${HOOK} } from '@fabrics/core'\n`,
   }
 }
 
@@ -289,7 +289,7 @@ function resolveModule(from: string, specifier: string): string | undefined {
 let editorEntryModules: Set<string> | undefined
 
 /**
- * Modules a host imports straight from `@pascal-app/editor` (the package
+ * Modules a host imports straight from `@fabrics/editor` (the package
  * `exports` and everything the entry barrel re-exports). A host may render
  * those from a server component, so a module without `'use client'` cannot
  * take a hook.

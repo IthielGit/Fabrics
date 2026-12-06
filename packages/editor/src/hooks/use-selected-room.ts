@@ -1,14 +1,14 @@
 'use client'
 
-import { type AnyNode, type AnyNodeId, nodeRegistry, useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
-import type { SelectionModifierKeys } from '@pascal-app/viewer/ui'
+import { type AnyNode, type AnyNodeId, nodeRegistry, useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
+import type { SelectionModifierKeys } from '@fabrics/viewer/ui'
 import {
   type RoomKey,
   RoomSelectionIndex,
   type RoomSelectionRecord,
   resolveRoomHit,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 import { useCallback, useSyncExternalStore } from 'react'
 import { getFloorplanNodeExtension } from '../lib/floorplan/floorplan-extension'
 import { selectionEnabled } from '../lib/interaction/scope'

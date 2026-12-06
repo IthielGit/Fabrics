@@ -1,4 +1,4 @@
-import type { NodePort } from '@pascal-app/core'
+import type { NodePort } from '@fabrics/core'
 
 export type DwvConnectionPlan = {
   start: [number, number, number]

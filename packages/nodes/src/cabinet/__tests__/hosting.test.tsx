@@ -19,16 +19,16 @@ import {
   useLiveNodeOverrides,
   useLiveTransforms,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   evaluateRecipe,
   nodeLevelFrame,
   ProceduralItemNode,
   queryProceduralItem,
   type Recipe,
-} from '@pascal-app/core/procedural-items'
-import { useAlignmentGuides, usePlacementPreview } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core/procedural-items'
+import { useAlignmentGuides, usePlacementPreview } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import { Group, PerspectiveCamera, Vector3 } from 'three'
 import {

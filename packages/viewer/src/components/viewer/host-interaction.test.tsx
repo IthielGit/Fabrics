@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test'
-import { DoorNode, nodeRegistry, sceneRegistry, useInteractive, useScene } from '@pascal-app/core'
+import { DoorNode, nodeRegistry, sceneRegistry, useInteractive, useScene } from '@fabrics/core'
 import { context, useStore } from '@react-three/fiber'
 import { act, create } from '@react-three/test-renderer'
 import { Suspense } from 'react'

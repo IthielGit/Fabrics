@@ -1,6 +1,6 @@
 'use client'
 
-import { groundHoleOpenNode, useViewer } from '@pascal-app/viewer'
+import { groundHoleOpenNode, useViewer } from '@fabrics/viewer'
 import { useEffect, useMemo } from 'react'
 import { BufferAttribute, BufferGeometry, FrontSide } from 'three'
 import {

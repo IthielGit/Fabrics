@@ -1,6 +1,6 @@
 'use client'
 
-import { EDITOR_LAYER } from '@pascal-app/editor'
+import { EDITOR_LAYER } from '@fabrics/editor'
 import { useEffect, useMemo } from 'react'
 import type { Material } from 'three'
 import { generateTree, treeSpecOf } from './geometry'

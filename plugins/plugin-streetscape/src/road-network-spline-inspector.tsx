@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionButton, ActionGroup, SliderControl } from "@pascal-app/editor";
+import { ActionButton, ActionGroup, SliderControl } from "@fabrics/editor";
 import {
 	deleteRoadSplinePoints,
 	flattenRoadSplinePoints,

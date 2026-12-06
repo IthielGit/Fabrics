@@ -16,7 +16,7 @@ import {
   sceneRegistry,
   useLiveNodeOverrides,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   Brush,
   csgEvaluator,
@@ -26,7 +26,7 @@ import {
   markPureRaycast,
   prepareBrushForCSG,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { createPortal, type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'

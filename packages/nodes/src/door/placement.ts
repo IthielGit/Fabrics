@@ -1,6 +1,6 @@
 // The door tool's placement choices: the chips [O] Type and [L] Style.
 
-import type { DoorNode, ToolHint } from '@pascal-app/core'
+import type { DoorNode, ToolHint } from '@fabrics/core'
 import {
   DOOR_STYLE_LABELS,
   DOOR_STYLES,
@@ -9,7 +9,7 @@ import {
   doorStyleLook,
   doorTypeFields,
   NEW_DOOR_FRAME_THICKNESS,
-} from '@pascal-app/core/building'
+} from '@fabrics/core/building'
 import { create } from 'zustand'
 
 /** The door panel's Type row and the tool's Type chip (garage types live under the panel's Garage). */

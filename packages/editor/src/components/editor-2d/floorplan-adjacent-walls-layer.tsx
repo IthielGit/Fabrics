@@ -12,7 +12,7 @@ import {
   servesAsRoofLevel,
   useScene,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { memo, useMemo } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import useEditor from '../../store/use-editor'

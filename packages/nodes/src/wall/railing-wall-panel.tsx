@@ -9,14 +9,14 @@ import {
   type RailingWallConfig,
   usePascalI18n,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   PanelSection,
   SegmentedControl,
   SelectControl,
   SliderControl,
   ToggleControl,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import {
   getRailingWallUpdate,
   RAILING_CAPPED_STYLES,

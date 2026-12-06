@@ -1,7 +1,7 @@
 import { landscapeToolColors } from '../shared/tool-colors'
 import { createSprinklerModel } from './sprinkler-model'
 import { zoneColor } from './zone-model'
-import type { FloorplanGeometry } from '@pascal-app/core'
+import type { FloorplanGeometry } from '@fabrics/core'
 import { BufferGeometry, DoubleSide, Group, Line, LineBasicMaterial, Mesh, MeshBasicMaterial, Shape, ShapeGeometry, Vector2, Vector3 } from 'three'
 import type { IrrigationHeadNode } from './schema'
 

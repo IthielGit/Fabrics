@@ -6,7 +6,7 @@ import {
   type GridEvent,
   LevelNode,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   cancelActiveTool,
   getWallDrawVariant,
@@ -17,8 +17,8 @@ import {
   useEditor,
   useFloorplanDraftPreview,
   usePlacementTyping,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { Html } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
 import { act, create } from '@react-three/test-renderer'

@@ -5,7 +5,7 @@
  * les métrés de Fabrics signalent ce qui est quand même dans la scène (murs importés, anciens plans,
  * nœuds modifiés à la main), sans jamais compter deux fois ni produire une valeur négative.
  */
-import { DoorNode, setWallGeometry, WallNode, WindowNode } from '@pascal-app/core'
+import { DoorNode, setWallGeometry, WallNode, WindowNode } from '@fabrics/core'
 import { describe, expect, it } from 'vitest'
 import { computeBuildingMeasurements } from '../measurements/measurements'
 import { metresWarnings } from '../measurements/warnings'

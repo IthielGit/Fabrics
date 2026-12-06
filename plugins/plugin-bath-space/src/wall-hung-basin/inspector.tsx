@@ -10,9 +10,9 @@ import {
 import { SectionAccordion } from '../section/section-card'
 import { basinSection } from '../section/model'
 import TapSlotsPanel from '../countertop-basin/tap-slots-panel'
-import { useScene, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { useScene, type AnyNode, type AnyNodeId } from '@fabrics/core'
 
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { WallHungBasinNode, wallHungBasinPresets } from '../countertop-basin/schema'
 import { wallBasinPlacement } from './placement'
 import { wallBasinMinimumMountHeight } from './profile'

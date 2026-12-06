@@ -1,4 +1,4 @@
-import { type AnyNode, type AnyNodeId, type HandleDescriptor, type NodeDefinition, useScene } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, type HandleDescriptor, type NodeDefinition, useScene } from '@fabrics/core'
 import { freestandingVanityDefinition } from './definition'
 import { WALL_MOUNTED_VANITY, WallMountedVanityNode } from './schema'
 import { wallVanityFloorplan, wallVanityFloorplanMove } from './wall-floorplan'

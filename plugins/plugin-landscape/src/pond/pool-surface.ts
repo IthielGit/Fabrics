@@ -30,7 +30,7 @@ import {
   vec3,
   vec4,
 } from 'three/tsl'
-import type { SceneAtmosphereSource } from '@pascal-app/viewer'
+import type { SceneAtmosphereSource } from '@fabrics/viewer'
 import type { PondNode } from './schema'
 import { WATER_PRESET_SETTINGS } from './pool-surface-presets'
 import type { retainPondWaterLayers } from './pool-water-layers'

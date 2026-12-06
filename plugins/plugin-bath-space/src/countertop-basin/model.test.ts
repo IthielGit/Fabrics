@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { Box3, BoxGeometry, Group, Matrix4, Mesh, MeshBasicMaterial, PlaneGeometry, Ray, Raycaster, Vector3, type Material } from 'three'
-import { type AnyNode } from '@pascal-app/core'
+import { type AnyNode } from '@fabrics/core'
 import { CountertopBasinNode, basinDepth, basinPresets } from './schema'
 import { basinGeometryKey, buildCountertopBasinGeometry } from './geometry'
 import { basinPlacement } from './placement'

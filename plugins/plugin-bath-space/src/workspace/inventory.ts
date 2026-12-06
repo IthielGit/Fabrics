@@ -1,4 +1,4 @@
-import { getCatalogMaterialById, getLevelDisplayName, parseMaterialRef, type AnyNode, type BuildingNode, type LevelNode, type SceneMaterial } from '@pascal-app/core'
+import { getCatalogMaterialById, getLevelDisplayName, parseMaterialRef, type AnyNode, type BuildingNode, type LevelNode, type SceneMaterial } from '@fabrics/core'
 
 export type FixtureRow = {
   id: string

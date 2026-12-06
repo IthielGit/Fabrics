@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { blockMaterialSlotIds, createBoxBlockTopology } from '@pascal-app/core'
+import { blockMaterialSlotIds, createBoxBlockTopology } from '@fabrics/core'
 import {
   assignBlockMaterial,
   blockMaterialSelection,

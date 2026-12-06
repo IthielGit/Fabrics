@@ -44,7 +44,7 @@ try {
 
   const installDirectory = path.join(smokeRoot, 'install')
   await run('npm', ['install', '--ignore-scripts', '--prefix', installDirectory, tarballPath])
-  const executable = path.join(installDirectory, 'node_modules/@pascal-app/cli/dist/bin/pascal.js')
+  const executable = path.join(installDirectory, 'node_modules/@fabrics/cli/dist/bin/pascal.js')
 
   mcpOnlyExecutable = executable
   await checkMcpWithoutWebRuntime(executable)
@@ -205,7 +205,7 @@ async function checkEditorFromLocalArchive(executable: string, archiveFile: stri
   )
   if (
     !humanStart.stdout.includes('pascal status') ||
-    humanStart.stdout.includes('npm install --global @pascal-app/cli')
+    humanStart.stdout.includes('npm install --global @fabrics/cli')
   ) {
     throw new Error('direct CLI start output did not use the persistent pascal command')
   }
@@ -300,7 +300,7 @@ async function verifyStagedWebRuntime(): Promise<{ file: string; size: number; u
     throw new Error(`dist/runtime-source.json targets ${source.version}, not ${packageVersion}`)
   }
   const archiveName = `pascal-web-runtime-${packageVersion}.tar.gz`
-  const expectedUrl = `https://github.com/pascalorg/editor/releases/download/@pascal-app/cli@${packageVersion}/${archiveName}`
+  const expectedUrl = `https://github.com/pascalorg/editor/releases/download/@fabrics/cli@${packageVersion}/${archiveName}`
   if (source.url !== expectedUrl) {
     throw new Error(`dist/runtime-source.json points at ${source.url}, not ${expectedUrl}`)
   }

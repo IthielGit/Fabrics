@@ -1,5 +1,5 @@
-import type { WallMode } from '@pascal-app/viewer'
-import type { RoomKey } from '@pascal-app/viewer/ui'
+import type { WallMode } from '@fabrics/viewer'
+import type { RoomKey } from '@fabrics/viewer/ui'
 
 /**
  * Follow Pascal changes how the building is shown so the build it follows is in view: the walls cut

@@ -22,7 +22,7 @@ import {
   type WallNode,
   wallSegmentAnchors,
   type ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { RoofRoomPick } from './roof-footprint-source'
 
 export type RoofFootprintSource = 'room' | 'walls' | 'draw'

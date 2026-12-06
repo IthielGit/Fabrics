@@ -1,4 +1,4 @@
-import { type AnyNode, type AnyNodeId, type NodeDefinition } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, type NodeDefinition } from '@fabrics/core'
 import { BodyJetNode, BODY_JET } from './schema'
 import { buildBodyJetGeometry, bodyJetGeometryKey } from './geometry'
 import { bodyJetFloorplan, bodyJetFloorplanMove } from './floorplan'

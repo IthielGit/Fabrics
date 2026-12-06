@@ -1,5 +1,5 @@
 "use client";
-import { useScene, type AnyNode, type LevelNode } from "@pascal-app/core";
+import { useScene, type AnyNode, type LevelNode } from "@fabrics/core";
 import { CatalogScrollArea } from "../catalog-ui";
 import {
 	bathroomWorkflow,

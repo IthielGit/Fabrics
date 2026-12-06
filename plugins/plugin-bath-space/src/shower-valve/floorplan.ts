@@ -3,7 +3,7 @@ import {
   type AnyNodeId,
   type GeometryContext,
   type FloorplanGeometry,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { ShowerControlNode } from '../shower-control/schema'
 import { showerArmPlacement, showerArmPlanPose } from '../shower-arm/placement'
 import { valveHost } from './attachment'

@@ -8,7 +8,7 @@ import {
   registerPointAskHandler,
   useScene,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { type BubbleTarget, type PinRecord, usePointAsk } from '../../store/use-point-ask'
 import { createPin } from './pin-machine'
 import { planRetry } from './retry'

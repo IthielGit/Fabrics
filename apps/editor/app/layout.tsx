@@ -1,4 +1,4 @@
-import { registerBundledLocales } from '@pascal-app/editor/locales'
+import { registerBundledLocales } from '@fabrics/editor/locales'
 import { Agentation } from 'agentation'
 import { GeistPixelSquare } from 'geist/font/pixel'
 import { Barlow } from 'next/font/google'

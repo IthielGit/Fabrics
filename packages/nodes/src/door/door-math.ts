@@ -3,7 +3,7 @@ import {
   getWallCurveFrameAt,
   getWallCurveLength,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 /**
  * Keep the door handle at the same relative height when the door is resized:
@@ -46,7 +46,7 @@ export function wallLocalToWorld(
 }
 
 /** Door centre on its wall: the shared rule in core (`clampDoorToWall`). */
-export { clampDoorToWall as clampToWall } from '@pascal-app/core/building'
+export { clampDoorToWall as clampToWall } from '@fabrics/core/building'
 
 // Wall-child overlap is shared by door + window placement (one source of
 // truth in `shared/wall-attach-target.ts`). Re-exported here so existing

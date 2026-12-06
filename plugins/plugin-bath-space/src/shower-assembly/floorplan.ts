@@ -5,7 +5,7 @@ import {
   type AnyNodeId,
   type GeometryContext,
   type FloorplanGeometry,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { type ShowerAssemblyNode } from './schema'
 import { assemblyFront, assemblyHolder } from './targets'
 import { showerArmPlacement, showerArmPlanPose } from '../shower-arm/placement'
@@ -44,6 +44,6 @@ export function showerAssemblyFloorplan(
     cursor: 'move',
   }
 }
-export const showerAssemblyFloorplanMove: import('@pascal-app/core').FloorplanMoveTarget<
+export const showerAssemblyFloorplanMove: import('@fabrics/core').FloorplanMoveTarget<
   ShowerAssemblyNode
 > = (context) => wallFixtureFloorplanMove(context, fitAssemblyPlacement)

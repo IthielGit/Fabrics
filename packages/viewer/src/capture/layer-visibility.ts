@@ -1,5 +1,5 @@
-import type { CaptureStreamDescriptor } from '@pascal-app/core/capture'
-import { captureLayerKey } from '@pascal-app/core/capture'
+import type { CaptureStreamDescriptor } from '@fabrics/core/capture'
+import { captureLayerKey } from '@fabrics/core/capture'
 
 const EMPTY_LAYER_VISIBILITY: Readonly<Record<string, boolean>> = {}
 

@@ -7,8 +7,8 @@ import {
   type IconRef,
   useRegistryVersion,
   useScene,
-} from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { lazy, Suspense, useMemo } from 'react'
 import { IconRefImage } from '../icon-ref'
 

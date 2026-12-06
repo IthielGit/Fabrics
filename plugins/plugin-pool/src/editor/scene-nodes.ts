@@ -1,4 +1,4 @@
-import { useScene, type AnyNode } from '@pascal-app/core'
+import { useScene, type AnyNode } from '@fabrics/core'
 import { PoolNode } from '../core/schema'
 import { createDefaultPoolAttachments } from '../design/default-pool-attachments'
 import { resolvePoolAttachment } from '../design/pool-attachments'

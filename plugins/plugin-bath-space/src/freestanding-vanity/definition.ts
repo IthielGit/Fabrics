@@ -1,4 +1,4 @@
-import type { AnyNodeId, NodeDefinition } from '@pascal-app/core'
+import type { AnyNodeId, NodeDefinition } from '@fabrics/core'
 import { buildFreestandingVanityGeometry, vanityGeometryKey } from './geometry'
 import { vanityParameterGroups } from './parametrics'
 import { FreestandingVanityNode, VanityNode, WALL_MOUNTED_VANITY, isVanityKind } from './schema'

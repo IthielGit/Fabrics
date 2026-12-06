@@ -1,7 +1,7 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
-import { ActionButton, ActionGroup, PanelSection } from '@pascal-app/editor'
+import { usePascalI18n } from '@fabrics/core'
+import { ActionButton, ActionGroup, PanelSection } from '@fabrics/editor'
 import { Copy, Move, Trash2 } from 'lucide-react'
 
 /**

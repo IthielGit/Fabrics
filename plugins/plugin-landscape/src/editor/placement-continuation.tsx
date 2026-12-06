@@ -1,5 +1,5 @@
 'use client'
-import { SegmentedControl, useEditor } from '@pascal-app/editor'
+import { SegmentedControl, useEditor } from '@fabrics/editor'
 
 export function PlacementContinuation() {
   const mode = useEditor((state) => state.getContinuation('point'))

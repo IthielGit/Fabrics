@@ -18,9 +18,9 @@ import {
   useScene,
   WallNode,
   WindowNode,
-} from '@pascal-app/core'
-import { getPlacementSurface, useEditor } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { getPlacementSurface, useEditor } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import { Group } from 'three'
 import { RegistryToolProvider } from '../../../editor/src/components/tools/registry-tool-context'

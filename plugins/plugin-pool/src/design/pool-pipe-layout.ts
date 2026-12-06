@@ -1,4 +1,4 @@
-import { PipeFittingNode, PipeSegmentNode, type NodePort } from '@pascal-app/core'
+import { PipeFittingNode, PipeSegmentNode, type NodePort } from '@fabrics/core'
 import { Euler, Matrix4, Quaternion, Vector3 } from 'three'
 import { resolvePoolPolygon, type PoolNode } from '../core/schema'
 import { getPoolDepthRange } from './depth-profile'

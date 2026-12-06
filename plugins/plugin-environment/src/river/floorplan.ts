@@ -3,7 +3,7 @@ import {
   type FloorplanGeometry,
   type FloorplanPoint,
   type GeometryContext,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { POND_WATER_APPEARANCE } from '../pond/appearance'
 import type { WaterQuality } from '../pond/schema'
 import type { RiverNode } from './schema'

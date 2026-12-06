@@ -7,7 +7,7 @@ import {
   useInteractive,
   useScene,
   WindowNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 const originalScene = useScene.getState()
 const originalInteractive = useInteractive.getState()

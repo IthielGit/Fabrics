@@ -1,7 +1,7 @@
 'use client'
 
-import type { FloorplanGeometry, FloorplanPoint } from '@pascal-app/core'
-import { usePascalI18n } from '@pascal-app/core'
+import type { FloorplanGeometry, FloorplanPoint } from '@fabrics/core'
+import { usePascalI18n } from '@fabrics/core'
 import { createContext, useContext } from 'react'
 import { resolveFloorplanLabelAngle } from './floorplan-label-angle'
 

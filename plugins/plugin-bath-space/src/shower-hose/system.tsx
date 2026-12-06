@@ -6,7 +6,7 @@ import {
   type AnyNodeId,
   type SceneApi,
   type GeometryContext,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Mesh, type Material } from 'three'

@@ -3,11 +3,11 @@ import { basinModelRotation } from './orientation'
 import {
   type AnyNode, type AnyNodeId, type FloorplanMoveTarget, type GeometryContext,
   useLiveNodeOverrides, useScene, sceneRegistry,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Ray, Vector3 } from 'three'
 import { vanityLevelId } from '../freestanding-vanity/wall-placement'
 import { basinMoveSurface, basinMoveCandidate } from './move-placement'
-import { isGridSnapActive, useEditor } from '@pascal-app/editor'
+import { isGridSnapActive, useEditor } from '@fabrics/editor'
 import { semiRecessedOutline } from './semi-recessed-geometry'
 import { basinOutline } from './geometry'
 import { basinDepth, BasinNode, SEMI_RECESSED_BASIN } from './schema'

@@ -1,5 +1,5 @@
-import type { AnyNode, AnyNodeId, DoorNode, WallNode, WindowNode } from '@pascal-app/core'
-import { getLinkedWallUpdates, normalizeDecimalInput } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId, DoorNode, WallNode, WindowNode } from '@fabrics/core'
+import { getLinkedWallUpdates, normalizeDecimalInput } from '@fabrics/core'
 
 /**
  * Driving dimensions — WS3.

@@ -10,9 +10,9 @@ import {
   useScene,
   WallNode,
   type ZoneNode,
-} from '@pascal-app/core'
-import { migrateCeilingRoomLinks, migrateRoomZones } from '@pascal-app/core/scene-migrations'
-import { getActiveSnappingMode, useAlignmentGuides, useInteractionScope } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { migrateCeilingRoomLinks, migrateRoomZones } from '@fabrics/core/scene-migrations'
+import { getActiveSnappingMode, useAlignmentGuides, useInteractionScope } from '@fabrics/editor'
 import { wallDefinition } from './definition'
 import { wallFloorplanMoveTarget } from './floorplan-move'
 

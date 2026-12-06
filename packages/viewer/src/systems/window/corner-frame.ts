@@ -1,4 +1,4 @@
-import { type AnyNode, cornerPair, fusesAtCorner, sceneRegistry } from '@pascal-app/core'
+import { type AnyNode, cornerPair, fusesAtCorner, sceneRegistry } from '@fabrics/core'
 
 /** Where a window mesh keeps the corner side its frame was built fused on (-1, 0 or 1). */
 export const FUSED_CORNER_SIDE = 'fusedCornerSide'

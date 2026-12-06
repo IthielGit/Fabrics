@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId } from '@fabrics/core'
 import { TapNode } from '../taps/schema'
 import { tapMountingLayout } from '../taps/presets'
 import { basinTapMaximumHoleSpacing, BasinNode, type BasinNode as Basin } from './schema'

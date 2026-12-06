@@ -1,4 +1,4 @@
-import type { FloorplanGeometry, GeometryContext } from '@pascal-app/core'
+import type { FloorplanGeometry, GeometryContext } from '@fabrics/core'
 import { resolveTwinArmMedianLightLayout } from './twin-arm-median-light-geometry'
 import type { TwinArmMedianLightNode } from './schema'
 

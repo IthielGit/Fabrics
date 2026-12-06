@@ -1,4 +1,4 @@
-import type { WindowNode } from '@pascal-app/core'
+import type { WindowNode } from '@fabrics/core'
 
 type HingedWindow = Pick<WindowNode, 'windowType' | 'casementStyle' | 'hingesSide'> &
   Partial<Pick<WindowNode, 'openingKind' | 'source'>>

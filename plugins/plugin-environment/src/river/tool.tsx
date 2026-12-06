@@ -13,15 +13,15 @@ import {
   type SceneApi,
   type SiteNode,
   type TerrainField,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   EDITOR_LAYER,
   markToolCancelConsumed,
   NO_RAYCAST,
   useInteractionScope,
   useRegistryToolContext,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { createPortal, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {

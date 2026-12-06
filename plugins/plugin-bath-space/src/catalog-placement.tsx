@@ -8,8 +8,8 @@ import {
 	useState,
 	type ReactNode,
 } from "react";
-import { useScene } from "@pascal-app/core";
-import { useEditor } from "@pascal-app/editor";
+import { useScene } from "@fabrics/core";
+import { useEditor } from "@fabrics/editor";
 
 type CatalogSelection = {
 	key: string;

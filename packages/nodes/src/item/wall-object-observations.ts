@@ -7,14 +7,14 @@ import {
   useLiveNodeOverrides,
   useLiveTransforms,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   registerSceneCheck,
   type WallObjectGeometry,
   type WallObjectObservation,
   wallObjectObservations,
-} from '@pascal-app/core/agent-operations'
-import { BATCHED_LAYER, SCENE_LAYER, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core/agent-operations'
+import { BATCHED_LAYER, SCENE_LAYER, useViewer } from '@fabrics/viewer'
 import {
   BackSide,
   DoubleSide,

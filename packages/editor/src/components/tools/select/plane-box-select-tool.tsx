@@ -1,8 +1,8 @@
 import '../../../three-types'
 
 import { Icon } from '@iconify/react'
-import { type AnyNodeId, emitter, type GridEvent, sceneRegistry, useScene } from '@pascal-app/core'
-import { useViewer } from '@pascal-app/viewer'
+import { type AnyNodeId, emitter, type GridEvent, sceneRegistry, useScene } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { useThree } from '@react-three/fiber'
 import { useCallback, useEffect, useRef } from 'react'
 import {

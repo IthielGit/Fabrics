@@ -4,7 +4,7 @@ import type {
   CabinetModuleNode,
   CabinetNode,
   MessageDescriptor,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { CABINET_PRESETS, type CabinetPresetId } from './presets'
 
 export const KITCHEN_ITEMS = CABINET_PRESETS.map((preset) => ({

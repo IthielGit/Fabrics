@@ -1,4 +1,4 @@
-import type { AnyNodeId, GeometryContext } from '@pascal-app/core'
+import type { AnyNodeId, GeometryContext } from '@fabrics/core'
 import { PlaneGeometry } from 'three'
 import { siteBounds } from '../ground-cover/paint-field'
 import { GrassFieldNode } from '../ground-cover/schema'

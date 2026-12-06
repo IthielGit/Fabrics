@@ -1,6 +1,6 @@
 'use client'
-import { type AnyNode, type AnyNodeId, useScene } from '@pascal-app/core'
-import { ActionButton, PanelSection, useEditor, useViewer } from '@pascal-app/editor'
+import { type AnyNode, type AnyNodeId, useScene } from '@fabrics/core'
+import { ActionButton, PanelSection, useEditor, useViewer } from '@fabrics/editor'
 import { IrrigationFittingNode } from './fitting'
 import { SceneMetricControl } from '../editor/scene-property-controls'
 import { selectLandscapeObjects } from '../editor/objects-panel'

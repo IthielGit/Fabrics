@@ -10,8 +10,8 @@ import {
   type WallNode,
   type WallPlanPoint,
   WallNode as WallSchema,
-} from '@pascal-app/core'
-import { isSegmentLongEnough } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { isSegmentLongEnough } from '@fabrics/editor'
 import { resolveWallOpeningCeiling } from '../shared/wall-opening-ceiling'
 
 /**

@@ -1,5 +1,5 @@
 'use client'
-import { useEditor } from '@pascal-app/editor'
+import { useEditor } from '@fabrics/editor'
 import { PathwayPlacement } from './tool'
 
 // Split uses the perspective listener for both canvases' shared grid events.

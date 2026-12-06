@@ -7,7 +7,7 @@ import {
   isCurvedWall,
   nearestWallSegment,
   WALL_SNAP_DISTANCE_M,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { basinLevelPose } from '../countertop-basin/attachment'
 import { BasinNode, isBasinKind } from '../countertop-basin/schema'
 import { vanityLevelId } from '../freestanding-vanity/wall-placement'

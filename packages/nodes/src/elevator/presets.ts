@@ -1,4 +1,4 @@
-import { ElevatorNode, type MessageDescriptor, normalizeElevatorDimensions } from '@pascal-app/core'
+import { ElevatorNode, type MessageDescriptor, normalizeElevatorDimensions } from '@fabrics/core'
 
 export const ELEVATOR_PRESETS: Record<
   'passenger' | 'service' | 'glass',

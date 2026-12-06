@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { LevelNode, nodeRegistry, registerNode, useScene, type AnyNode, type AnyNodeDefinition, type AnyNodeId } from '@pascal-app/core'
+import { LevelNode, nodeRegistry, registerNode, useScene, type AnyNode, type AnyNodeDefinition, type AnyNodeId } from '@fabrics/core'
 import { Mesh, Raycaster, Vector3 } from 'three'
 import { BasinNode, CountertopBasinNode, SemiRecessedBasinNode, WallHungBasinNode } from './schema'
 import { basinTapHoleSpacing, basinTapLayoutChanges, basinTapMountingPoints } from './tap-layout'

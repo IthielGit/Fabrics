@@ -1,4 +1,4 @@
-import { GuideNode as GuideNodeSchema } from '@pascal-app/core'
+import { GuideNode as GuideNodeSchema } from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { GuideNode } from './schema'
 

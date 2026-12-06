@@ -5,9 +5,9 @@ import {
   getMeasurementDisplayDefaults,
   type MessageDescriptor,
   usePascalI18n,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Icon } from '@iconify/react'
-import type { ToolHint } from '@pascal-app/core'
+import type { ToolHint } from '@fabrics/core'
 import { Fragment, useEffect, useId, useState, useSyncExternalStore } from 'react'
 import {
   CONTINUATION_PROFILES,
@@ -30,7 +30,7 @@ import useEditor, { type GridSnapStep } from '../../../store/use-editor'
 import useFenceCurveDraft from '../../../store/use-fence-curve-draft'
 import { IconRefGlyph } from '../icon-ref'
 import { ShortcutToken } from '../primitives/shortcut-token'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@pascal-app/viewer/ui'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@fabrics/viewer/ui'
 import { useInRightStack } from '../right-stack'
 
 // One muted container holds every row — passive key hints and interactive chips

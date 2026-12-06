@@ -11,8 +11,8 @@ import {
   SiteNode,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
-import { ConstructionReveal, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { ConstructionReveal, useViewer } from '@fabrics/viewer'
 import { act } from '@react-three/test-renderer'
 import { BatchedMesh, type Object3D } from 'three'
 import { NodeBatchSystem } from '../shared/node-batch/system'

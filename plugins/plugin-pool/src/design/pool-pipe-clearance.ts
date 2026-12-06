@@ -1,4 +1,4 @@
-import type { NodePort, PipeFittingNode, PipeSegmentNode } from '@pascal-app/core'
+import type { NodePort, PipeFittingNode, PipeSegmentNode } from '@fabrics/core'
 import { Vector3 } from 'three'
 
 type Volume = { id: string; a: Vector3; b: Vector3; radius: number; sockets: Vector3[] }

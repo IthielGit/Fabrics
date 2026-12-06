@@ -6,7 +6,7 @@ import {
   RoofNode,
   RoofSegmentNode,
   WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { roofFloorplanAffectedIds, roofFloorplanSiblingOverrides } from './floorplan-overrides'
 
 function scene() {

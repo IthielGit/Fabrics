@@ -1,4 +1,4 @@
-import type { GeometryContext } from '@pascal-app/core'
+import type { GeometryContext } from '@fabrics/core'
 import { isNaturalStoneFinish, type PathwayNode } from '../domain/schema'
 import { poolCutoutsFor, type PoolCutoutSurface } from '../../shared/pool-cutouts'
 import { laidPavingTiles, type PavingTile } from './laid-paving'

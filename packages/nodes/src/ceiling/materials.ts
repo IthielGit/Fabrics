@@ -7,8 +7,8 @@ import {
   resolveMaterial,
   type SceneMaterial,
   type SceneMaterialId,
-} from '@pascal-app/core'
-import { createMaterial, createMaterialFromPreset, type RenderShading } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { createMaterial, createMaterialFromPreset, type RenderShading } from '@fabrics/viewer'
 import type { Material } from 'three'
 import { float, mix, positionWorld, smoothstep } from 'three/tsl'
 import { BackSide, FrontSide, MeshBasicNodeMaterial } from 'three/webgpu'

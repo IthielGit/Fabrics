@@ -1,8 +1,8 @@
 'use client'
 
-import type { AnyNode } from '@pascal-app/core'
-import { PanelWrapper } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import type { AnyNode } from '@fabrics/core'
+import { PanelWrapper } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { LANDSCAPE_CATALOG_THUMBNAILS } from '../editor/catalog-thumbnails'
 import PondPanel from './panel'
 import type { PondNode } from './schema'

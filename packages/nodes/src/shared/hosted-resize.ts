@@ -9,7 +9,7 @@ import {
   type SceneApi,
   type SurfaceProvider,
   surfaceRegionContainsFootprint,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   boundsOf,
   boxCorners,
@@ -17,7 +17,7 @@ import {
   frame,
   isProceduralItem,
   transformPoint,
-} from '@pascal-app/core/procedural-items'
+} from '@fabrics/core/procedural-items'
 
 export type HostedEditPolicy = {
   host: (node: AnyNode) => boolean

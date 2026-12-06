@@ -8,7 +8,7 @@ import {
   type AnyNode,
   type AnyNodeId,
   type GeometryContext,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useEffect, useMemo } from 'react'
 import { InstancedMesh, type Material, type Object3D } from 'three'
 import { buildRiverGeometry } from './geometry'

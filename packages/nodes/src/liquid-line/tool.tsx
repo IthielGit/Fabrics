@@ -8,7 +8,7 @@ import {
   LiquidLineNode,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   CursorSphere,
   DimensionPill,
@@ -21,14 +21,14 @@ import {
   triggerSFX,
   useEditor,
   usePathDraftPreview,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 import {
   alignDrawPoint,
   clearDrawAlignment,
   collectScenePorts,
   findNearestPortXZ,
-} from '@pascal-app/editor/distribution'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor/distribution'
+import { useViewer } from '@fabrics/viewer'
 import { Html } from '@react-three/drei'
 import { useEffect, useRef, useState } from 'react'
 import { type Group, Vector3 } from 'three'

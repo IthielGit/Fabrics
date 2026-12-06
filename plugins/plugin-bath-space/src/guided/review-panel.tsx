@@ -1,6 +1,6 @@
 "use client";
-import { useScene, type AnyNode, type LevelNode } from "@pascal-app/core";
-import { useEditor } from "@pascal-app/editor";
+import { useScene, type AnyNode, type LevelNode } from "@fabrics/core";
+import { useEditor } from "@fabrics/editor";
 import { CatalogScrollArea } from "../catalog-ui";
 import AreaSummary from "./area-summary";
 import { bathroomReviewState, reviewFixLabel } from "./review-state";

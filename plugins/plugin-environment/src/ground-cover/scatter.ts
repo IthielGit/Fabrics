@@ -2,7 +2,7 @@ import {
   pointInPolygon2D,
   surfaceHeightAt,
   type TerrainField,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { mulberry32 } from '../variant-utils'
 import type { SiteBounds } from './paint-field'
 import type { GrassFieldNode } from './schema'

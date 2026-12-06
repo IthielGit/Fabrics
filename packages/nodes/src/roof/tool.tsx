@@ -26,7 +26,7 @@ import {
   type WallEvent,
   type WallNode,
   wallSegmentAnchors,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   CursorSphere,
   clearSurfacePlanSnapFeedback,
@@ -42,8 +42,8 @@ import {
   useInteractionScope,
   useRegistryToolContext,
   visibleScene,
-} from '@pascal-app/editor'
-import { generateRoofSegmentGeometry, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { generateRoofSegmentGeometry, useViewer } from '@fabrics/viewer'
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import * as THREE from 'three'
 import {

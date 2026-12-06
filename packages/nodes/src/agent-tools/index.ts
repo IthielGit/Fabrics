@@ -1,4 +1,4 @@
-import { measurement, type PluginAgentTools } from '@pascal-app/core/agent-tools'
+import { measurement, type PluginAgentTools } from '@fabrics/core/agent-tools'
 import { z } from 'zod'
 
 export const finishKitchenRunTool = {

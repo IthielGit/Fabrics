@@ -1,6 +1,6 @@
 import { landscapeToolColors } from '../../shared/tool-colors'
 import { freehandFloorplanHandles, type CurveNode } from '../../ground-areas/domain/curve-edit'
-import type { FloorplanGeometry, GeometryContext } from '@pascal-app/core'
+import type { FloorplanGeometry, GeometryContext } from '@fabrics/core'
 import { BoxGeometry, Group, Mesh, MeshStandardMaterial } from 'three'
 import type { MultiPolygon } from 'polygon-clipping'
 import { pavingPolygons } from '../../pathways/rendering/paving-polygons'

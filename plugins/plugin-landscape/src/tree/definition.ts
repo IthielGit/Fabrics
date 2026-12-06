@@ -2,7 +2,7 @@ import { treePaintHints } from '../plant/editor/paint-hints'
 import { treeControls } from './domain/species'
 import { plantingSchedule } from '../editor/schedules'
 import { buildTreeFloorplan } from '../editor/plant-floorplan'
-import type { NodeDefinition } from '@pascal-app/core'
+import type { NodeDefinition } from '@fabrics/core'
 import { TreeNode, TREE_KIND } from './domain/schema'
 
 export const treeDefinition: NodeDefinition<typeof TreeNode> = {

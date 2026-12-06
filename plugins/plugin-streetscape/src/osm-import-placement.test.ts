@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, test } from 'bun:test'
-import { clearSceneHistory, LevelNode, SlabNode, type AnyNodeId, useScene } from '@pascal-app/core'
+import { clearSceneHistory, LevelNode, SlabNode, type AnyNodeId, useScene } from '@fabrics/core'
 import { createEmptyRoadGraph, insertRoadSegment } from './road-network-topology'
 import { localToGeo, type OsmImportResult } from './osm-import'
 import { RoadNetworkNode } from './schema'

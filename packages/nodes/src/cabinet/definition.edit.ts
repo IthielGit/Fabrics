@@ -6,7 +6,7 @@ import type {
   HandleDescriptor,
   LinearResizeHandle,
   SceneApi,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import {
   type CabinetEditableNode,

@@ -21,7 +21,7 @@ import {
   useLiveTransforms,
   useScene,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   CursorSphere,
   commitFreshPlacementSubtree,
@@ -39,8 +39,8 @@ import {
   useEditor,
   useFreshPlacementVisibility,
   type WallPlanPoint,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { snapFenceDraftPoint } from '../fence/drafting'

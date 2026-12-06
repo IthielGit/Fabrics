@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { type AnyNode, type AnyNodeDefinition, itemClipRegistry } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeDefinition, itemClipRegistry } from '@fabrics/core'
 import { builtinPlugin } from '../../index'
 import {
   columnBatchable,

@@ -5,7 +5,7 @@ import {
   isRailingWall,
   type WallNode as WallNodeType,
   wallSlots,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { wallSeenFromOutside } from './exterior'
 import { buildWallFloorplan, computeWallFloorplanLevelData } from './floorplan'

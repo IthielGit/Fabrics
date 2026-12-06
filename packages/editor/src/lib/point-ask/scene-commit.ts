@@ -1,4 +1,4 @@
-import { type AnyNodeId, areSemanticValuesEqual, type SceneCommit } from '@pascal-app/core'
+import { type AnyNodeId, areSemanticValuesEqual, type SceneCommit } from '@fabrics/core'
 import type { PinEvent } from './pin-machine'
 import { pointTargetScope } from './target-scope'
 

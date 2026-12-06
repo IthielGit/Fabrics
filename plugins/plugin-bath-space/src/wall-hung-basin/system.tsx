@@ -2,7 +2,7 @@
 
 import { basinModelRotation } from '../countertop-basin/orientation'
 import { wallFloorPosition } from '../floor-support/wall-position'
-import { getEffectiveNode, sceneRegistry, type AnyNodeId, type SceneApi } from '@pascal-app/core'
+import { getEffectiveNode, sceneRegistry, type AnyNodeId, type SceneApi } from '@fabrics/core'
 import { useFrame } from '@react-three/fiber'
 import {
   HALF_PEDESTAL_BASIN,
@@ -49,7 +49,7 @@ export default function WallHungBasinSystem({
         root.position.set(
           ...(pedestal
             ? wallFloorPosition(
-                node as unknown as import('@pascal-app/core').AnyNode,
+                node as unknown as import('@fabrics/core').AnyNode,
                 getEffectiveNode(wall),
                 target.position,
                 target.rotation,

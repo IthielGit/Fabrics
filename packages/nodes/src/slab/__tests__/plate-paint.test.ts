@@ -8,7 +8,7 @@ import {
   ZoneFloorScript,
   type ZoneNode,
   ZoneNode as ZoneSchema,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Group, Mesh, MeshBasicMaterial, Object3D } from 'three'
 import { slabPaint } from '../paint'
 

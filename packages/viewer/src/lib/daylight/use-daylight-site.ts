@@ -1,4 +1,4 @@
-import { useScene } from '@pascal-app/core'
+import { useScene } from '@fabrics/core'
 import { useMemo } from 'react'
 import useViewer from '../../store/use-viewer'
 import { resolveDaylightSite } from './location'

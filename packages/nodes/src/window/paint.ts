@@ -1,4 +1,4 @@
-import { type PaintCapability, slotDefaultPaintMaterial, slotPaintMaterial } from '@pascal-app/core'
+import { type PaintCapability, slotDefaultPaintMaterial, slotPaintMaterial } from '@fabrics/core'
 import { openingCasingPaintLabel } from '../shared/opening-casing'
 import {
   createSlotPaintCapability,

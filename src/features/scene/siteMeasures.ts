@@ -5,7 +5,7 @@
  * surfaces en mm². Le terrain, la limite et la position se règlent dans Pascal (Scène → Site,
  * Construire → Terrain).
  */
-import { footprintOutline, levelFootprintLoops } from '@pascal-app/core'
+import { footprintOutline, levelFootprintLoops } from '@fabrics/core'
 import { BUILDING_ID, type PlanScene, type SceneNodeData } from './sceneTypes'
 import { roundMm } from './migrate/geometry'
 import { mToMm } from './units'

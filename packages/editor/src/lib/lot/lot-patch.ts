@@ -22,7 +22,7 @@
  * - `northRotation` is 0: the parcel frame is x east / z south, so plan up
  *   is true north.
  */
-import { edgeLength, type SiteNode, type SiteSetbacks } from '@pascal-app/core'
+import { edgeLength, type SiteNode, type SiteSetbacks } from '@fabrics/core'
 import {
   detectFrontEdgeFromRoads,
   type FrontEdgeMatch,

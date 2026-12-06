@@ -5,7 +5,7 @@ import {
   type SceneMaterial,
   toSceneMaterialRef,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { WallCladding } from './schema'
 
 /**

@@ -7,8 +7,8 @@ import {
   roofBuildUpPatch,
   runAsSingleSceneHistoryStep,
   useScene,
-} from '@pascal-app/core'
-import type { NodePanelModel } from '@pascal-app/editor'
+} from '@fabrics/core'
+import type { NodePanelModel } from '@fabrics/editor'
 
 const NONE = 'none'
 const CUSTOM = 'custom'
@@ -34,7 +34,7 @@ export function roofBuildUpPresetPatch(id: string): Partial<RoofSegmentNode> | n
 }
 
 // The layers a plane without any is drawn as live in core, where Bones frames such a plane by them.
-export { roofBuildUpOfDeck } from '@pascal-app/core'
+export { roofBuildUpOfDeck } from '@fabrics/core'
 
 /** A layer with `name`, trimmed; empty takes the name off, the kind's own name standing for it. */
 export function namedLayer<T extends { name?: string }>(layer: T, name: string): T {

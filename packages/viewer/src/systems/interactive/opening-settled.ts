@@ -1,4 +1,4 @@
-import { type AnyNodeId, emitter, useInteractive } from '@pascal-app/core'
+import { type AnyNodeId, emitter, useInteractive } from '@fabrics/core'
 
 /** Longer than any built-in leaf, sash or shutter run, so a missed event never strands a sound. */
 const FALLBACK_MS = 2000

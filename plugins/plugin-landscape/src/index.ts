@@ -3,7 +3,7 @@ import { pondDefinition } from './pond/definition'
 import { irrigationPreviewDefinition } from './irrigation/preview'
 import { irrigationZoneDefinition } from './irrigation/zone-model'
 import { irrigationFittingDefinition } from './irrigation/fitting'
-import type { AnyNode, AnyNodeDefinition, InspectorExtension, Plugin } from '@pascal-app/core'
+import type { AnyNode, AnyNodeDefinition, InspectorExtension, Plugin } from '@fabrics/core'
 
 import { pergolaDefinition } from './pergola/definition'
 import { pathwayDefinition } from './pathways/definition'

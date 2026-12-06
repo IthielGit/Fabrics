@@ -1,4 +1,4 @@
-import { ItemsPanel } from '@pascal-app/editor'
+import { ItemsPanel } from '@fabrics/editor'
 
 /** Le catalogue de Pascal sans filtres de source ni d'étiquettes, comme dans Pascal lancé seul. */
 export function EditorItemsPanel() {

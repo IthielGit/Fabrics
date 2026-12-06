@@ -1,8 +1,8 @@
 'use client'
 
-import { emitter, nodeRegistry, type AnyNode, type GridEvent, type NodeEvent, type PipeSegmentNode, sceneRegistry, snapPointToGrid, useScene } from '@pascal-app/core'
-import { CursorSphere, isGridSnapActive, markToolCancelConsumed, triggerSFX, useEditor } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { emitter, nodeRegistry, type AnyNode, type GridEvent, type NodeEvent, type PipeSegmentNode, sceneRegistry, snapPointToGrid, useScene } from '@fabrics/core'
+import { CursorSphere, isGridSnapActive, markToolCancelConsumed, triggerSFX, useEditor } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { useEffect, useMemo, useState } from 'react'
 import { Box3, type Object3D } from 'three'
 import { EquipmentGhost } from './equipment-ghost'

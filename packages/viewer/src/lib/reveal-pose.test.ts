@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import type { RevealStyle } from '@pascal-app/core'
+import type { RevealStyle } from '@fabrics/core'
 import { Matrix4, Object3D, Vector3 } from 'three'
 import {
   clearRevealPose,

@@ -1,4 +1,4 @@
-import type { AnyNodeDefinition, Plugin } from '@pascal-app/core'
+import type { AnyNodeDefinition, Plugin } from '@fabrics/core'
 // Side-effect: keeps the placement brush in sync with "find in catalog".
 import './find-sync'
 import './normalize-road-signs'

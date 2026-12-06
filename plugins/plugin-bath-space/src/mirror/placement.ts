@@ -7,7 +7,7 @@ import {
   isCurvedWall,
   nearestWallSegment,
   WALL_SNAP_DISTANCE_M,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { MirrorNode } from './schema'
 
 export type MirrorPlacement = {

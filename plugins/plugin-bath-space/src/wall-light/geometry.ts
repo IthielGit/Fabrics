@@ -1,5 +1,5 @@
-import type { GeometryContext } from '@pascal-app/core'
-import { createDefaultMaterial, resolveMaterialRef } from '@pascal-app/viewer'
+import type { GeometryContext } from '@fabrics/core'
+import { createDefaultMaterial, resolveMaterialRef } from '@fabrics/viewer'
 import { BoxGeometry, Group, Mesh, MeshStandardMaterial } from 'three'
 import { lightColors, type WallLightNode } from './schema'
 export function buildWallLightGeometry(n:WallLightNode,ctx?:GeometryContext) {

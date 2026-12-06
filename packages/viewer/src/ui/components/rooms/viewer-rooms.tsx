@@ -10,7 +10,7 @@ import {
   usePascalI18n,
   useScene,
   type ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useCallback, useEffect, useMemo } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { SelectionCallout } from '../../../components/viewer/selection-callout'

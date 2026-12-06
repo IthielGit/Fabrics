@@ -4,8 +4,8 @@ import {
   findLevelAncestorId,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
-import { BATCHED_LAYER, SCENE_LAYER, setSurfaceRaycastLayers, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { BATCHED_LAYER, SCENE_LAYER, setSurfaceRaycastLayers, useViewer } from '@fabrics/viewer'
 import { type Intersection, type Mesh, type Object3D, Raycaster, Vector3 } from 'three'
 import type { FollowWant } from './follow-pascal'
 

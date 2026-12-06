@@ -1,4 +1,4 @@
-import { ZoneNode as ZoneNodeSchema } from '@pascal-app/core'
+import { ZoneNode as ZoneNodeSchema } from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { polygonMeasurementFeatures } from '../shared/polygon-measurement'
 import { buildZoneFloorplan } from './floorplan'

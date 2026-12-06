@@ -10,14 +10,14 @@ import type {
   GroupMoveSnapArgs,
   GroupMoveSnapResult,
   SceneApi,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 import {
   CABINET_METRIC_DEFAULTS,
   cabinetSlots,
   findLevelAncestorId,
   selectionProxyIdFromMetadata,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { findWallOpeningConflicts } from '../shared/wall-opening-clearance'
 import { bakeCabinetAnimationClip } from './animation'

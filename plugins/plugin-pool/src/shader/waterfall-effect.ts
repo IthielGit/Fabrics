@@ -30,7 +30,7 @@ import {
   viewportDepthTexture,
   viewportTexture,
 } from 'three/tsl'
-import type { SceneAtmosphereSource } from '@pascal-app/viewer'
+import type { SceneAtmosphereSource } from '@fabrics/viewer'
 import {
   AdditiveBlending,
   Color,

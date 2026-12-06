@@ -1,7 +1,7 @@
 
 import { basinModelRotation } from './orientation'
 import { tapHost, fixtureTapSlots, fixtureTapLocalToLevel } from '../taps/fixture-host'
-import { getEffectiveNode, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { getEffectiveNode, type AnyNode, type AnyNodeId } from '@fabrics/core'
 import { attachmentChanges, sameSlot, type SlotRef } from '../attachments/slots'
 import { Group, type Object3D } from 'three'
 import { TAP } from '../taps/schema'

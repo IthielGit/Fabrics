@@ -1,11 +1,11 @@
 'use client'
 
-import { type MaterialSchema } from '@pascal-app/core'
-import { CATALOG_ITEMS } from '@pascal-app/editor'
+import { type MaterialSchema } from '@fabrics/core'
+import { CATALOG_ITEMS } from '@fabrics/editor'
 import {
   createMaterial,
   useGLTFKTX2,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { Suspense, useEffect, useLayoutEffect, useMemo } from 'react'
 import {
   BoxGeometry,

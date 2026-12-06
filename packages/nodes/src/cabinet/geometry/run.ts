@@ -1,5 +1,5 @@
-import type { CabinetModuleNode, CabinetNode, GeometryContext } from '@pascal-app/core'
-import type { ColorPreset, RenderShading } from '@pascal-app/viewer'
+import type { CabinetModuleNode, CabinetNode, GeometryContext } from '@fabrics/core'
+import type { ColorPreset, RenderShading } from '@fabrics/viewer'
 import { Group, Mesh } from 'three'
 import { getCabinetCountertopLayout } from '../countertop-layout'
 import { getRunSpans } from '../run-layout'

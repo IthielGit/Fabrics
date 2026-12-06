@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { getFloorplanNodeExtension } from '@pascal-app/editor'
+import { getFloorplanNodeExtension } from '@fabrics/editor'
 import { measurementDefinition } from './definition'
 
 describe('measurementDefinition', () => {

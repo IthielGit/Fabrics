@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from 'bun:test'
-import { DuctFittingNode, PipeFittingNode } from '@pascal-app/core'
-import { useEditor } from '@pascal-app/editor'
+import { DuctFittingNode, PipeFittingNode } from '@fabrics/core'
+import { useEditor } from '@fabrics/editor'
 import { Mesh } from 'three'
 import { ductFittingDefinition } from '../duct-fitting/definition'
 import { buildDuctFittingGeometry } from '../duct-fitting/geometry'

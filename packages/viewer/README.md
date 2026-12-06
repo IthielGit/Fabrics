@@ -1,11 +1,11 @@
-# @pascal-app/viewer
+# @fabrics/viewer
 
 3D viewer component for Pascal building editor.
 
 ## Installation
 
 ```bash
-npm install @pascal-app/core @pascal-app/viewer @pascal-app/nodes
+npm install @fabrics/core @fabrics/viewer @fabrics/nodes
 ```
 
 ## Peer Dependencies
@@ -17,7 +17,7 @@ npm install react react-dom three @react-three/fiber @react-three/drei lucide-re
 ## What's Included
 
 - **Viewer Component** - WebGPU-powered 3D viewer with camera controls
-- **Node Rendering Runtime** - Registry-driven dispatch for node renderers supplied by `@pascal-app/nodes`
+- **Node Rendering Runtime** - Registry-driven dispatch for node renderers supplied by `@fabrics/nodes`
 - **Post-Processing** - SSGI (ambient occlusion + global illumination), TRAA (anti-aliasing), outline effects
 - **Level System** - Level visibility and positioning (stacked/exploded/solo modes)
 - **Wall Cutout System** - Dynamic wall hiding based on camera position
@@ -26,12 +26,12 @@ npm install react react-dom three @react-three/fiber @react-three/drei lucide-re
 ## Usage
 
 The live render entry rebuilds geometry from a scene graph in ordinary React applications,
-including Vite. It requires neither Next.js, Tailwind, nor `@pascal-app/editor`.
+including Vite. It requires neither Next.js, Tailwind, nor `@fabrics/editor`.
 
 ```tsx
-import { acquireSceneReadOnlyLease, loadPlugin, useScene } from '@pascal-app/core'
-import { renderPlugin } from '@pascal-app/nodes/render'
-import { configureViewer, Viewer } from '@pascal-app/viewer'
+import { acquireSceneReadOnlyLease, loadPlugin, useScene } from '@fabrics/core'
+import { renderPlugin } from '@fabrics/nodes/render'
+import { configureViewer, Viewer } from '@fabrics/viewer'
 import { OrbitControls } from '@react-three/drei'
 import scene from './scene.json'
 
@@ -64,7 +64,7 @@ function App() {
 ```
 
 Load exactly one built-in plugin per runtime: `renderPlugin` for a viewer, or the full
-`builtinPlugin` from `@pascal-app/nodes` for an editor. Without registration, nodes cannot render.
+`builtinPlugin` from `@fabrics/nodes` for an editor. Without registration, nodes cannot render.
 The read-only lease suppresses document-writing systems while the live geometry systems rebuild
 from the supplied graph. Keep it until the viewer unmounts.
 
@@ -96,7 +96,7 @@ half-day, including polar days. The day and location follow the viewer's usual r
 including `daylightSite` for baked hosts.
 
 ```ts
-import { timeTargetMinutes, transitionTimeOfDay, type TimeTarget } from '@pascal-app/viewer'
+import { timeTargetMinutes, transitionTimeOfDay, type TimeTarget } from '@fabrics/viewer'
 
 const mood: TimeTarget = { elevation: -2.5, side: 'setting' }
 const minutes: number = timeTargetMinutes(mood) // Resolves without changing state or animating.
@@ -116,15 +116,15 @@ view and lighting stay fixed.
 
 ## Walkthrough for live scenes
 
-`LiveWalkthroughController` is a 3D controller from the main `@pascal-app/viewer` entry.
+`LiveWalkthroughController` is a 3D controller from the main `@fabrics/viewer` entry.
 Mount it inside `Viewer` alongside your live graph rendered with `renderPlugin`. It is dormant
 until `useViewer.walkthroughMode` is true. `walkthroughMovement` chooses `walk` (gravity,
 BVH collision, crouch, jump and door/window/item/elevator interaction) or `drone` (free flight).
 No editor state, editing plugin or baked asset is required.
 
 ```tsx
-import { LiveWalkthroughController, useFirstPersonHud, useViewer, Viewer } from '@pascal-app/viewer'
-import { WalkthroughHud } from '@pascal-app/viewer/ui'
+import { LiveWalkthroughController, useFirstPersonHud, useViewer, Viewer } from '@fabrics/viewer'
+import { WalkthroughHud } from '@fabrics/viewer/ui'
 import { OrbitControls } from '@react-three/drei'
 
 function LiveViewer() {
@@ -168,12 +168,12 @@ For baked scenes, continue using `GlbWalkthroughController`; `DroneController` a
 either scene source when only free flight is needed.
 
 For touch walking, choose `useViewer.getState().setWalkthroughInputMode('touch')` before entering
-and mount `WalkthroughTouchControls` from `@pascal-app/viewer/ui` outside the canvas. It provides
+and mount `WalkthroughTouchControls` from `@fabrics/viewer/ui` outside the canvas. It provides
 movement/look surfaces, Jump, held Crouch, Interact, Exit, and contextual Shutters (baked) and
 Close (live) buttons. Touch has no sprint or pointer lock; releasing the gestures stops input.
 `WalkthroughHud` hides keyboard prompts in touch mode.
 
-Custom touch HUDs use `createWalkthroughInput()` from `@pascal-app/viewer`: `setMove(x, y)`,
+Custom touch HUDs use `createWalkthroughInput()` from `@fabrics/viewer`: `setMove(x, y)`,
 `addLook(dx, dy)`, `setCrouch(held)`, `requestJump()`, `requestInteract()`, `requestShutters()`,
 `requestClose()` and `clear()`. Requests are delivered once per press; held crouch and movement
 must be released or cleared on cancellation. Read `useFirstPersonHud(s => s.shuttersInView)`
@@ -186,7 +186,7 @@ through selection callouts. The baked desktop F binding and prompt are unchanged
 ## Custom Camera Controls
 
 ```typescript
-import { Viewer } from '@pascal-app/viewer'
+import { Viewer } from '@fabrics/viewer'
 import { CameraControls } from '@react-three/drei'
 
 function App() {
@@ -200,8 +200,8 @@ function App() {
 
 ## 2D and Split-View Embeds
 
-`@pascal-app/viewer` owns the 3D canvas. The npm-facing multi-view shell lives in
-`@pascal-app/editor`, where it can compose that canvas with the read-only SVG floor plan without
+`@fabrics/viewer` owns the 3D canvas. The npm-facing multi-view shell lives in
+`@fabrics/editor`, where it can compose that canvas with the read-only SVG floor plan without
 coupling editor-only floor-plan state into the viewer runtime.
 
 Use `modes` to expose any combination of `3d`, `2d`, and `split`. A single enabled mode hides the
@@ -209,8 +209,8 @@ switcher automatically. `mode` and `onModeChange` can be supplied for controlled
 `defaultMode` is used.
 
 ```tsx
-import { ViewerStage, useViewerCameraNavigationSync } from '@pascal-app/editor'
-import { Viewer } from '@pascal-app/viewer'
+import { ViewerStage, useViewerCameraNavigationSync } from '@fabrics/editor'
+import { Viewer } from '@fabrics/viewer'
 import { CameraControls, type CameraControlsImpl } from '@react-three/drei'
 import { useRef } from 'react'
 
@@ -252,16 +252,16 @@ navigation does not require a React render per frame. Set `showCompass={false}` 
 
 ## Capture Sessions
 
-`@pascal-app/viewer/capture` holds the optional capture runtime and its reference layers. Mount
+`@fabrics/viewer/capture` holds the optional capture runtime and its reference layers. Mount
 `CaptureRuntime` as a child of `Viewer` and provide a source resolver. The host owns access control
 and transport; the runtime owns source lifecycle, scan-node placement, layer visibility, and
 reference renderers for RoomPlan models, device trajectories, and PLY/live point clouds. The
-session contracts it consumes live in `@pascal-app/core/capture`.
+session contracts it consumes live in `@fabrics/core/capture`.
 
 ```tsx
-import { createHttpCaptureSource } from '@pascal-app/core/capture'
-import { Viewer } from '@pascal-app/viewer'
-import { CaptureRuntime } from '@pascal-app/viewer/capture'
+import { createHttpCaptureSource } from '@fabrics/core/capture'
+import { Viewer } from '@fabrics/viewer'
+import { CaptureRuntime } from '@fabrics/viewer/capture'
 
 function CaptureViewer() {
   return (
@@ -292,10 +292,10 @@ raycasting, artifact work, animation, and live packet subscriptions while disabl
 
 ### Local surface previews
 
-`@pascal-app/viewer/capture/preview` exports `createSurfaceMeshGeometry` and `createClayMatcap`
+`@fabrics/viewer/capture/preview` exports `createSurfaceMeshGeometry` and `createClayMatcap`
 without importing the React viewer runtime, so a capture client can render a locally saved surface
 immediately, before its archive is uploaded. The geometry decoder uses the shared
-`@pascal-app/core/capture` validator, including the native 20,000-face budget, byte lengths, and
+`@fabrics/core/capture` validator, including the native 20,000-face budget, byte lengths, and
 index bounds. It returns `null` for invalid input. The host owns the returned geometry and matcap
 texture and must dispose them on teardown.
 
@@ -320,7 +320,7 @@ no longer needed.
 ## Viewer State
 
 ```typescript
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 
 function ViewerControls() {
   const levelMode = useViewer(s => s.levelMode)
@@ -339,7 +339,7 @@ function ViewerControls() {
 }
 ```
 
-## Sound effects (`@pascal-app/viewer/sfx`)
+## Sound effects (`@fabrics/viewer/sfx`)
 
 Opt in to building interactions and selection/hover cues from any viewer or custom UI.
 The default files come from `https://editor.pascal.app/audios/sfx`; hosts serving the files
@@ -349,8 +349,8 @@ selection/hover cues stay silent until user activation and during walkthrough.
 
 ```tsx
 import { useEffect } from 'react'
-import { configureViewer } from '@pascal-app/viewer'
-import { initInteractionSounds, playSound, useAudioSettings, useViewerUiSounds } from '@pascal-app/viewer/sfx'
+import { configureViewer } from '@fabrics/viewer'
+import { initInteractionSounds, playSound, useAudioSettings, useViewerUiSounds } from '@fabrics/viewer/sfx'
 configureViewer({ sfxBaseUrl: '/audios/sfx' })
 function SoundControls() {
   useEffect(() => initInteractionSounds(), [])
@@ -368,7 +368,7 @@ function SoundControls() {
 existing Pascal storage keys. Denied storage falls back to memory. Existing radio preferences
 remain in the same settings record so editor consumers continue to share one store.
 
-## Viewer UI (`@pascal-app/viewer/ui`)
+## Viewer UI (`@fabrics/viewer/ui`)
 
 Pascal's read-only viewer chrome as React components: the 3D / 2D / Split stage (`ViewerStage`)
 with its read-only floor plan (`FloorplanPreview`, kept in step with the 3D camera, with its compass
@@ -384,16 +384,16 @@ the theme (tokens, `shadow-elevation-*`, `corner-smooth`, the loader animations)
 
 ```css
 @import "tailwindcss";
-@import "@pascal-app/viewer/ui/theme.css";
-@source "../node_modules/@pascal-app/viewer/dist/ui";
+@import "@fabrics/viewer/ui/theme.css";
+@source "../node_modules/@fabrics/viewer/dist/ui";
 ```
 
 Override any token after the import (`:root { --radius: 0.5rem }`). The docks and menus scope
 themselves with a `dark` class. Control icons load from `configureViewer({ iconsBaseUrl })` (default
-`https://editor.pascal.app/icons`); button sounds play through `@pascal-app/viewer/sfx`.
+`https://editor.pascal.app/icons`); button sounds play through `@fabrics/viewer/sfx`.
 
 ```tsx
-import { LiveWalkthroughController, useViewer, Viewer } from '@pascal-app/viewer'
+import { LiveWalkthroughController, useViewer, Viewer } from '@fabrics/viewer'
 import {
   ParametricViewerRooms,
   SceneLoader,
@@ -403,7 +403,7 @@ import {
   ViewerSelectionManager,
   ViewerStage,
   WalkthroughHud,
-} from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer/ui'
 
 function ProjectViewer({ ready, name }: { ready: boolean; name: string }) {
   const walking = useViewer((s) => s.walkthroughMode)
@@ -465,12 +465,12 @@ For an explicit pose, pass `holdOpening={true}` to the controls and mount `Viewe
 is ready and controls exist, it applies the pose on the next animation frame without a transition,
 updates perspective FOV when supplied, then calls `onApplied`. It applies once per mount; keep
 the loader visible until the callback fires. Resolve `'saved'` through `savedSceneCamera` before
-passing a pose. These components and helpers all export from `@pascal-app/viewer/ui`.
+passing a pose. These components and helpers all export from `@fabrics/viewer/ui`.
 
 ## Asset CDN Helpers
 
 ```typescript
-import { resolveCdnUrl } from '@pascal-app/viewer'
+import { resolveCdnUrl } from '@fabrics/viewer'
 
 // Resolves relative paths to CDN URLs
 const url = resolveCdnUrl('/items/chair/model.glb')

@@ -1,4 +1,4 @@
-import type { AnyNode, HandleDescriptor, SkylightNode as SkylightNodeType } from '@pascal-app/core'
+import type { AnyNode, HandleDescriptor, SkylightNode as SkylightNodeType } from '@fabrics/core'
 import type { NodeEditContribution } from '../definition-contributions'
 import {
   closeSkylightOpenState,

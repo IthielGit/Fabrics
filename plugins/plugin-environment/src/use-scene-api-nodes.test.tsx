@@ -6,7 +6,7 @@ import {
   type AnyNodeId,
   type SceneApi,
   type SceneStoreLike,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { act, create, type ReactThreeTest } from '@react-three/test-renderer'
 import { expect, test } from 'bun:test'
 import { useEffect } from 'react'

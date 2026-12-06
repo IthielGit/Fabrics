@@ -11,8 +11,8 @@ import {
   squareMetersToAreaUnit,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
-import { setSlabSurfaceScript } from '@pascal-app/core/agent-operations'
+} from '@fabrics/core'
+import { setSlabSurfaceScript } from '@fabrics/core/agent-operations'
 import {
   ActionButton,
   ActionGroup,
@@ -29,8 +29,8 @@ import {
   useEditingHole,
   useEditor,
   useInteractionScope,
-} from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+} from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { Edit, Move, Plus, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useRef } from 'react'
 import {

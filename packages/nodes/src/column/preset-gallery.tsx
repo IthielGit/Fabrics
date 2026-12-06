@@ -4,7 +4,7 @@ import {
   type ColumnPresetId,
   type MessageDescriptor,
   usePascalI18n,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { ChevronDown } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { columnPresetUpdates } from './presets'

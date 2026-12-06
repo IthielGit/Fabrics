@@ -1,4 +1,4 @@
-import type { AlignmentAnchor } from "@pascal-app/core";
+import type { AlignmentAnchor } from "@fabrics/core";
 import type { RoadNetworkGraph, RoadPoint } from "./road-network-topology";
 
 export const ROAD_DRAFT_ALIGNMENT_ID = "__road_draft__";

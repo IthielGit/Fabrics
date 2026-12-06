@@ -1,6 +1,6 @@
 'use client'
-import { type AnyNode, type AnyNodeId, createSceneApi, emitter, type GridEvent, type NodeEvent, sceneRegistry, snapPointToGrid, useScene } from '@pascal-app/core'
-import { type FloorplanToolContext, getFloorStackPreviewPosition, isGridSnapActive, useEditor, usePlacementPreview, useRegistryToolContext } from '@pascal-app/editor'
+import { type AnyNode, type AnyNodeId, createSceneApi, emitter, type GridEvent, type NodeEvent, sceneRegistry, snapPointToGrid, useScene } from '@fabrics/core'
+import { type FloorplanToolContext, getFloorStackPreviewPosition, isGridSnapActive, useEditor, usePlacementPreview, useRegistryToolContext } from '@fabrics/editor'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { type Group, type Mesh, Vector3 } from 'three'
 import { IrrigationHeadNode, IRRIGATION_HEAD_KIND } from './schema'

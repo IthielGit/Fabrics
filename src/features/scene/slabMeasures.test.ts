@@ -1,5 +1,5 @@
 /** M19 B6 — Dalles de Pascal dans les métrés : surface moins trémies, épaisseur, volume. */
-import { FloorOpeningNode, SlabNode } from '@pascal-app/core'
+import { FloorOpeningNode, SlabNode } from '@fabrics/core'
 import { describe, expect, it } from 'vitest'
 import type { FabricsDocument } from '../../types/document'
 import { fabricsToScene } from './migrate/fromFabrics'

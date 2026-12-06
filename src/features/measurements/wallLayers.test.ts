@@ -2,7 +2,7 @@
  * M19 B3 — Quantités par couche de mur, sans double comptage (critère G2) : un mur de 200 mm composé
  * de 20 + 160 + 20 mm dans Pascal (enduit, maçonnerie, enduit), lu par la vue Fabrics.
  */
-import { WallNode } from '@pascal-app/core'
+import { WallNode } from '@fabrics/core'
 import { describe, expect, it } from 'vitest'
 import type { CanvasElement, FabricsDocument } from '../../types/document'
 import { fabricsToScene } from '../scene/migrate/fromFabrics'

@@ -1,4 +1,4 @@
-import { getMaterialPresetByRef, parseMaterialRef, resolveMaterial, useScene, type MaterialSchema, type SceneMaterialId, type PaintCapability } from '@pascal-app/core'
+import { getMaterialPresetByRef, parseMaterialRef, resolveMaterial, useScene, type MaterialSchema, type SceneMaterialId, type PaintCapability } from '@fabrics/core'
 import { Color, Mesh, type Material, type Object3D } from 'three'
 
 type PaintedNode = { metadata?: Record<string, unknown> }

@@ -1,4 +1,4 @@
-import { getDefaultLevelName, levelDisplayNumber, type PascalI18n } from '@pascal-app/core'
+import { getDefaultLevelName, levelDisplayNumber, type PascalI18n } from '@fabrics/core'
 
 type DisplayLevel = {
   level?: number

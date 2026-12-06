@@ -39,14 +39,14 @@ import { deployViewer, manifestFile, requireViewerId, scanViewerBuild } from '..
 const HELP = `Pascal — local 3D editor
 
 FIRST RUN:
-  npx @pascal-app/cli editor
+  npx @fabrics/cli editor
   Starts the editor and installs the shorter "pascal" command interactively.
 
 RUN A COMMAND THROUGH NPX:
-  npx @pascal-app/cli <command>
+  npx @fabrics/cli <command>
 
 ENABLE THE SHORT GLOBAL COMMAND:
-  npm install --global @pascal-app/cli
+  npm install --global @fabrics/cli
   pascal <command>
 
 USAGE:
@@ -282,7 +282,7 @@ async function runStart(args: string[], shouldOpen: boolean): Promise<void> {
     }
   }
   const useShortCommand = !npxInvocation || commandInstalled
-  const commandPrefix = useShortCommand ? 'pascal' : 'npx @pascal-app/cli'
+  const commandPrefix = useShortCommand ? 'pascal' : 'npx @fabrics/cli'
   output(
     values.json,
     { ...result.state, mcp: result.mcp, alreadyRunning: result.alreadyRunning },
@@ -307,7 +307,7 @@ async function runStart(args: string[], shouldOpen: boolean): Promise<void> {
         : [
             '',
             'To install the shorter "pascal" command:',
-            '  npm install --global @pascal-app/cli',
+            '  npm install --global @fabrics/cli',
           ]),
     ].join('\n'),
   )
@@ -551,7 +551,7 @@ async function runUpdate(args: string[]): Promise<void> {
     candidate = (await ensureWebRuntime({ paths, runtimeSource: values.runtime, activate: false }))
       .runtime
   } else {
-    const spec = `@pascal-app/cli@${target}`
+    const spec = `@fabrics/cli@${target}`
     const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm'
     if (!values.json) print(`Installing ${spec}...`)
     let result: Awaited<ReturnType<typeof spawnAndCapture>>
@@ -1121,7 +1121,7 @@ async function ensureShortCommandAvailable(): Promise<void> {
   } catch {}
   throw new CliError(
     'pascal_command_unavailable',
-    `The matching Pascal CLI ${version} is required in MCP client configuration. Run "npm install --global @pascal-app/cli@${version}" and try again.`,
+    `The matching Pascal CLI ${version} is required in MCP client configuration. Run "npm install --global @fabrics/cli@${version}" and try again.`,
   )
 }
 

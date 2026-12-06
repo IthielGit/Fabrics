@@ -1,6 +1,6 @@
 'use client'
 
-import { type AnyNode, type AnyNodeId, useInteractive } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, useInteractive } from '@fabrics/core'
 import { type ReactNode, useCallback } from 'react'
 import type { Object3D } from 'three'
 import { familyForNode } from '../../lib/scene-families'

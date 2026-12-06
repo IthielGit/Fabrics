@@ -11,7 +11,7 @@ import {
   type Ring,
   useLocale,
   type ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { useFrame, useThree } from '@react-three/fiber'
 import {
   createContext,

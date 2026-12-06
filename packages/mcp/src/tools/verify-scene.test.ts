@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { Client } from '@modelcontextprotocol/client'
 import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server'
-import { BuildingNode, LevelNode, type AnyNode as SceneNode } from '@pascal-app/core/schema'
+import { BuildingNode, LevelNode, type AnyNode as SceneNode } from '@fabrics/core/schema'
 import { z } from 'zod'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { createSceneOperations } from '../operations'

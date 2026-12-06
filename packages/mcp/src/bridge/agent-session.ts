@@ -3,7 +3,7 @@ import {
   keepInSession,
   type SessionKeep,
   type SessionRecord,
-} from '@pascal-app/core/agent-operations'
+} from '@fabrics/core/agent-operations'
 
 /**
  * Where a host keeps what the agent's session should remember: the moments it named and what it

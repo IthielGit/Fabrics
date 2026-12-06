@@ -1,6 +1,6 @@
 'use client'
 
-import { EDITOR_LAYER } from '@pascal-app/editor'
+import { EDITOR_LAYER } from '@fabrics/editor'
 import { RoadNetworkModel } from './road-network-model'
 import type { RoadNetworkNode } from './schema'
 

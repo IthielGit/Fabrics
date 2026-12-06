@@ -1,4 +1,4 @@
-import { createTerrainField, SiteNode, surfaceHeightAt, type TerrainField } from '@pascal-app/core'
+import { createTerrainField, SiteNode, surfaceHeightAt, type TerrainField } from '@fabrics/core'
 import { describe, expect, test } from 'bun:test'
 import type { GroundCoverFields } from './field-context'
 import { collectFlowerPlacements, FLOWER_KINDS } from './flower-scatter'

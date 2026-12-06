@@ -16,7 +16,7 @@ import {
   getFloorPlacedElevation,
   postStationsAlong,
   type WallNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   getMovingNode,
   isGridSnapActive,
@@ -25,7 +25,7 @@ import {
   useEditor,
   type WallDraftSnapKind,
   type WallPlanPoint,
-} from '@pascal-app/editor'
+} from '@fabrics/editor'
 
 type Nodes = Readonly<Record<AnyNodeId, AnyNode>>
 

@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId, ParametricDescriptor } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId, ParametricDescriptor } from '@fabrics/core'
 import { ROAD_SIGN_IDS } from './road-sign-config'
 import type { RoadNetworkNode, RoadSignNode } from './schema'
 import RoadSignTextEditor from './road-sign-text-editor'

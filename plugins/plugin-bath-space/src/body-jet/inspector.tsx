@@ -8,9 +8,9 @@ import {
 } from '../inspector-controls'
 import { ShowerSectionAccordion } from '../section/shower-section-card'
 import { bodyJetSection } from './section'
-import { useScene, type AnyNode, type AnyNodeId } from '@pascal-app/core'
+import { useScene, type AnyNode, type AnyNodeId } from '@fabrics/core'
 
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { BodyJetNode, bodyJetPresets, bodyJetPresetParameters } from './schema'
 import { bodyJetSockets, roundBodyJet } from './targets'
 import { showerArmPlacement } from '../shower-arm/placement'

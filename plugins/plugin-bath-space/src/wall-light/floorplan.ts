@@ -1,6 +1,6 @@
 import { createWallLightPlanMove } from './move-session'
-import {type FloorplanMoveTarget,type FloorplanGeometry,type GeometryContext,type AnyNodeId} from '@pascal-app/core'
-import {isGridSnapActive,useEditor} from '@pascal-app/editor'
+import {type FloorplanMoveTarget,type FloorplanGeometry,type GeometryContext,type AnyNodeId} from '@fabrics/core'
+import {isGridSnapActive,useEditor} from '@fabrics/editor'
 import {wallLightPlanPose} from './placement'
 import type {WallLightNode} from './schema'
 export function wallLightFloorplan(n: WallLightNode, ctx: GeometryContext): FloorplanGeometry | null {

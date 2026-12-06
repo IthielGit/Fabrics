@@ -1,6 +1,6 @@
 'use client'
 
-import { type PascalI18n, usePascalI18n, useScene } from '@pascal-app/core'
+import { type PascalI18n, usePascalI18n, useScene } from '@fabrics/core'
 import {
   ArrowDownLeft,
   Check,

@@ -1,5 +1,5 @@
-import { type AnyNodeId, emitter, useScene } from '@pascal-app/core'
-import { beginGesture, type GestureHandle, markToolCancelConsumed } from '@pascal-app/editor'
+import { type AnyNodeId, emitter, useScene } from '@fabrics/core'
+import { beginGesture, type GestureHandle, markToolCancelConsumed } from '@fabrics/editor'
 import { useEffect, useRef } from 'react'
 
 export type ClaimHandleDrag = (nodeId: string, handle: string, onCancel: () => void) => () => void

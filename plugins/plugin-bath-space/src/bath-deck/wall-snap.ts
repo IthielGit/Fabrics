@@ -1,4 +1,4 @@
-import type { GroupMoveSnapArgs, GroupMoveSnapResult } from '@pascal-app/core'
+import type { GroupMoveSnapArgs, GroupMoveSnapResult } from '@fabrics/core'
 import { bathRectangularWallSnap } from '../bathtub/wall-snap'
 import { BATH_DECK, BathDeckNode } from './schema'
 

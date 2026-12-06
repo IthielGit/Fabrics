@@ -4,7 +4,7 @@
 // the building's own frame, the frame both views draft in: the building's axes
 // are the plan's X and Z, so a turned house keeps its square.
 
-import { isCurvedWall, type WallNode } from '@pascal-app/core'
+import { isCurvedWall, type WallNode } from '@fabrics/core'
 import {
   distanceSquared,
   findWallBodySnapTarget,

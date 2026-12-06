@@ -1,6 +1,6 @@
 'use client'
 
-import { useScene } from '@pascal-app/core'
+import { useScene } from '@fabrics/core'
 import { useEffect, useMemo } from 'react'
 import type { Material, Mesh } from 'three'
 import { getPoolNode } from '../../editor/scene-nodes'

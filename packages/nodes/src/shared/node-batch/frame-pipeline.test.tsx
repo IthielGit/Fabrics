@@ -21,8 +21,8 @@ import {
   sceneRegistry,
   useLiveTransforms,
   useScene,
-} from '@pascal-app/core'
-import { SelectionManager } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { SelectionManager } from '@fabrics/editor'
 import {
   CeilingSystem,
   clearMaterialCache,
@@ -31,7 +31,7 @@ import {
   resolveSlotDefaultMaterial,
   SCENE_LAYER,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { flushGlobalEffects } from '@react-three/fiber'
 import { act, create } from '@react-three/test-renderer'
 import type { ReactElement } from 'react'

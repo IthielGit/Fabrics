@@ -1,4 +1,4 @@
-import { fineMetricUnit, type MessageDescriptor } from '@pascal-app/core'
+import { fineMetricUnit, type MessageDescriptor } from '@fabrics/core'
 import { create } from 'zustand'
 
 /**

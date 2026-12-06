@@ -1,8 +1,8 @@
 'use client'
 import { ActionButton, ActionGroup, PanelSection } from './panel-controls'
-import { useScene } from '@pascal-app/core'
-import { SegmentedControl } from '@pascal-app/editor'
-import { useViewer } from '@pascal-app/viewer'
+import { useScene } from '@fabrics/core'
+import { SegmentedControl } from '@fabrics/editor'
+import { useViewer } from '@fabrics/viewer'
 import { levelDescendants } from './scene-inventory'
 import { plantingSchedule } from './schedules'
 

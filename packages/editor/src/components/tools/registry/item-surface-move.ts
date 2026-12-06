@@ -12,8 +12,8 @@ import {
   useLiveTransforms,
   useScene,
   wouldCreateHostingCycle,
-} from '@pascal-app/core'
-import { boxCorners } from '@pascal-app/core/procedural-items'
+} from '@fabrics/core'
+import { boxCorners } from '@fabrics/core/procedural-items'
 import { type Camera, Euler, Quaternion, Vector3 } from 'three'
 import { isFreshPlacementMetadata } from '../../../lib/placement-metadata'
 import {

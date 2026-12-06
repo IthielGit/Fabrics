@@ -1,4 +1,4 @@
-import { type DoorNode, getDoorOpeningSize, openingHostFacing } from '@pascal-app/core'
+import { type DoorNode, getDoorOpeningSize, openingHostFacing } from '@fabrics/core'
 // Runtime glue between the pure `computeOpeningGuides` geometry (core) and the
 // editor's 3D guide store, used by the door/window move + placement tools. Lives
 // in `nodes` (not core) because it talks to the editor store; kept thin so each
@@ -17,9 +17,9 @@ import {
   useScene,
   type WallNode,
   wallSupportForNodes,
-} from '@pascal-app/core'
-import { wallOpeningCeilingOver } from '@pascal-app/core/building'
-import { type OpeningGuide3D, useOpeningGuides } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { wallOpeningCeilingOver } from '@fabrics/core/building'
+import { type OpeningGuide3D, useOpeningGuides } from '@fabrics/editor'
 
 // Parity with `snapLocalXToNeighbors`' along-wall threshold.
 const SILL_SNAP_THRESHOLD_M = 0.08

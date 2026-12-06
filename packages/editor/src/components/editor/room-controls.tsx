@@ -13,14 +13,14 @@ import {
   sceneRegistry,
   usePascalI18n,
   useScene,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   getSceneTheme,
   isTypingTarget,
   setSurfaceRaycastLayers,
   useViewer,
-} from '@pascal-app/viewer'
-import { LocalizedHtml as Html, type RoomSelectionRecord } from '@pascal-app/viewer/ui'
+} from '@fabrics/viewer'
+import { LocalizedHtml as Html, type RoomSelectionRecord } from '@fabrics/viewer/ui'
 import { useFrame, useThree } from '@react-three/fiber'
 import { SquareSplitHorizontal } from 'lucide-react'
 import Image from 'next/image'

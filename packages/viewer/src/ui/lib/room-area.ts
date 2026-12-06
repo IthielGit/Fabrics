@@ -4,7 +4,7 @@ import {
   getMeasurementDisplayDefaults,
   type LinearUnit,
   squareMetersToAreaUnit,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 
 export function formatRoomArea(squareMeters: number, unit: LinearUnit, locale?: string): string {
   // Host-pinned precision (Fabrics: 2 decimals); 1 decimal by default.

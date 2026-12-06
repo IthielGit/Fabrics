@@ -8,8 +8,8 @@ import {
   LUMBER_DEPTH,
   type MessageDescriptor,
   usePascalI18n,
-} from '@pascal-app/core'
-import { PanelSection, SelectControl } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { PanelSection, SelectControl } from '@fabrics/editor'
 import {
   BuildUpReadout,
   editedBuildUp,

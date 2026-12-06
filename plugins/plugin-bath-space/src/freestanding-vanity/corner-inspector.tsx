@@ -10,9 +10,9 @@ import { SectionSizingProvider } from '../section/sizing-mode'
 import { VanitySliderControl as SliderControl } from './size-controls'
 import { SectionAccordion } from '../section/section-card'
 import { vanitySection } from '../section/model'
-import { type AnyNode, type AnyNodeId, useScene } from '@pascal-app/core'
+import { type AnyNode, type AnyNodeId, useScene } from '@fabrics/core'
 
-import { useViewer } from '@pascal-app/viewer'
+import { useViewer } from '@fabrics/viewer'
 import { CornerVanityNode } from './schema'
 import { cancelVanityAnimation } from './interaction'
 

@@ -6,8 +6,8 @@ import {
   type Point,
   sceneRegistry,
   useScene,
-} from '@pascal-app/core'
-import { getSceneTheme, useViewer } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { getSceneTheme, useViewer } from '@fabrics/viewer'
 import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import {

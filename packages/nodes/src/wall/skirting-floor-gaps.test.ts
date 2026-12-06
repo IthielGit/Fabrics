@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test'
-import { type AnyNode, FloorOpeningNode, WallNode } from '@pascal-app/core'
+import { type AnyNode, FloorOpeningNode, WallNode } from '@fabrics/core'
 import { skirtingFloorOpeningRanges } from './skirting-floor-gaps'
 
 const wall = WallNode.parse({

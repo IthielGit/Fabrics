@@ -17,7 +17,7 @@ import {
   type WallSurfaceMaterialSpec,
   wallAssemblyExposedStructure,
   wallAssemblyFaceFinish,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { Color, type Material } from 'three'
 import { Fn, float, fract, length, mix, positionLocal, smoothstep, step, uv, vec2 } from 'three/tsl'
 import { MeshLambertNodeMaterial, MeshStandardNodeMaterial } from 'three/webgpu'

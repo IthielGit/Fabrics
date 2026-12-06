@@ -1,4 +1,4 @@
-import type { AnyNode, AnyNodeId, ParametricDescriptor } from '@pascal-app/core'
+import type { AnyNode, AnyNodeId, ParametricDescriptor } from '@fabrics/core'
 import type { RoadNetworkNode, StreetLightNode } from './schema'
 
 export const streetLightParametrics: ParametricDescriptor<StreetLightNode> = {

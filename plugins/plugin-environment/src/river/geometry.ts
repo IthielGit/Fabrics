@@ -4,7 +4,7 @@ import {
   type GeometryContext,
   type SiteNode,
   type TerrainField,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import {
   BufferGeometry,
   Color,

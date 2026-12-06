@@ -1,5 +1,5 @@
 import { bathFromNode, bathTapTarget, bathTapLocalToLevel } from '../bathtub/targets'
-import { getEffectiveNode, type AnyNode } from '@pascal-app/core'
+import { getEffectiveNode, type AnyNode } from '@fabrics/core'
 import { BasinNode, isBasinKind } from '../countertop-basin/schema'
 import { basinTapLocalToLevel, basinTapTarget } from '../countertop-basin/tap-attachment'
 import { wallTapPlanPose } from './wall-placement'

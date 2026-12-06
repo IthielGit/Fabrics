@@ -1,6 +1,6 @@
-import { type AnyNode, type AnyNodeId, findLevelAncestorId, nodeRegistry } from '@pascal-app/core'
-import { sceneViewBounds, sceneViewFacing } from '@pascal-app/core/agent-operations'
-import type { RevealEvent } from '@pascal-app/viewer'
+import { type AnyNode, type AnyNodeId, findLevelAncestorId, nodeRegistry } from '@fabrics/core'
+import { sceneViewBounds, sceneViewFacing } from '@fabrics/core/agent-operations'
+import type { RevealEvent } from '@fabrics/viewer'
 import type { Box, FollowWant } from './follow-pascal'
 import { anyExterior } from './follow-pascal-exterior'
 

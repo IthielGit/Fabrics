@@ -1,5 +1,5 @@
 import type { Page } from 'playwright-core'
-import type { SceneGraph } from '@pascal-app/core/clone-scene-graph'
+import type { SceneGraph } from '@fabrics/core/clone-scene-graph'
 import { template as twoBedroom } from '../packages/mcp/src/templates/two-bedroom'
 import { pseudoLocalize } from '../scripts/i18n'
 import { cabinetPresetById } from '../packages/nodes/src/cabinet/presets'
@@ -353,7 +353,7 @@ export const surfaces: PseudoSurface[] = [
       await page.waitForTimeout(600)
     },
     scope: '[data-surface="build-tab"]',
-    // A kind registered by the external @pascal-app/plugin-streetscape, which owns its copy.
+    // A kind registered by the external @fabrics/plugin-streetscape, which owns its copy.
     data: ['Road'],
   },
   {
@@ -426,7 +426,7 @@ export const surfaces: PseudoSurface[] = [
     path: furnishedPath,
     steps: (page) => openLayer(page, 'Wall'),
     scope: '[data-editor-inspector]',
-    // An inspector extension registered by the external @pascal-app/plugin-landscape.
+    // An inspector extension registered by the external @fabrics/plugin-landscape.
     data: [...furnishedData, 'Retaining wall'],
   },
   {

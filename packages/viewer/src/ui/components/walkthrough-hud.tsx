@@ -1,6 +1,6 @@
 'use client'
 
-import { type MessageDescriptor, usePascalI18n } from '@pascal-app/core'
+import { type MessageDescriptor, usePascalI18n } from '@fabrics/core'
 import { type ReactNode, useMemo } from 'react'
 import type { WalkthroughInteract, WalkthroughSeenInteract } from '../../store/use-first-person-hud'
 import useViewer from '../../store/use-viewer'

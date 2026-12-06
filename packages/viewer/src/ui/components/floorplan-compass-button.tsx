@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
+import { usePascalI18n } from '@fabrics/core'
 import type React from 'react'
 import { cn } from '../lib/cn'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../primitives/tooltip'

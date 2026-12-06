@@ -5,7 +5,7 @@ import {
   type GeometryContext,
   ItemNode,
   LevelNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { cabinetDefinition, cabinetModuleDefinition } from '../cabinet/definition'
 import { buildCabinetModuleFloorplan } from '../cabinet/floorplan'
 import { CabinetModuleNode, CabinetNode } from '../cabinet/schema'

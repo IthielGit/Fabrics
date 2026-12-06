@@ -3,7 +3,7 @@ import {
   type MessageDescriptor,
   nodeRegistry,
   type TerrainVerb,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { nodeLabelDescriptor } from '../i18n/node-messages'
 import type { ContinuationMode } from './continuation'
 import { getWallDrawVariantInfo, wallDrawVariantOf } from './wall-draw-variant'

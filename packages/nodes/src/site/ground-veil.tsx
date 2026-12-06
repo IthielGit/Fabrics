@@ -4,7 +4,7 @@ import {
   SITE_GROUND,
   SITE_HORIZON,
   useViewer,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import { type BufferGeometry, DoubleSide, type Material } from 'three'
 import { color, float, mrt, output, positionWorld, select, smoothstep, vec2, vec4 } from 'three/tsl'
 import { MeshBasicNodeMaterial, type Node } from 'three/webgpu'

@@ -1,11 +1,11 @@
-import type { SkylightNode } from '@pascal-app/core'
+import type { SkylightNode } from '@fabrics/core'
 import {
   Brush,
   csgEvaluator,
   csgGeometry,
   prepareBrushForCSG,
   SUBTRACTION,
-} from '@pascal-app/viewer'
+} from '@fabrics/viewer'
 import * as THREE from 'three'
 
 const visibleDummyMat = new THREE.MeshBasicMaterial()

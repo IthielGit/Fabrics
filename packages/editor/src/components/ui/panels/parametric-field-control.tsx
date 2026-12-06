@@ -1,7 +1,7 @@
 'use client'
 
-import { usePascalI18n } from '@pascal-app/core'
-import type { AnyNode, ParamField } from '@pascal-app/core'
+import { usePascalI18n } from '@fabrics/core'
+import type { AnyNode, ParamField } from '@fabrics/core'
 import { SegmentedControl } from '../controls/segmented-control'
 import { SliderControl } from '../controls/slider-control'
 import { ToggleControl } from '../controls/toggle-control'

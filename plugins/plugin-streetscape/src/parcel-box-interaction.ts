@@ -1,4 +1,4 @@
-import { type AnyNodeId, useLiveNodeOverrides, useScene } from '@pascal-app/core'
+import { type AnyNodeId, useLiveNodeOverrides, useScene } from '@fabrics/core'
 import type { ParcelBoxNode } from './schema'
 
 type ParcelBoxAnimation = { frame: number }

@@ -1,4 +1,4 @@
-import type { AnyNode } from '@pascal-app/core'
+import type { AnyNode } from '@fabrics/core'
 
 /** Cached ancestor visibility for one immutable scene snapshot. Cycles are hidden. */
 export function sceneVisibility(sceneNodes: Readonly<Record<string, AnyNode>>) {

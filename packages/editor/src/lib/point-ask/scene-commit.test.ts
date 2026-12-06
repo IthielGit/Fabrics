@@ -14,7 +14,7 @@ import {
   subscribeSceneCommits,
   useScene,
   ZoneNode,
-} from '@pascal-app/core'
+} from '@fabrics/core'
 import { markHistory, stepsSince } from './history-marks'
 import { createPin, type PinModel, reducePin } from './pin-machine'
 import { pointCommitEvent } from './scene-commit'

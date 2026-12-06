@@ -7,8 +7,8 @@ import {
   nodeType,
   objectId,
   useScene,
-} from '@pascal-app/core'
-import type { ConstructionRevealLevel } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import type { ConstructionRevealLevel } from '@fabrics/viewer'
 import { renderToStaticMarkup } from 'react-dom/server'
 import useConstructionReveal, {
   chooseConstructionLevel,

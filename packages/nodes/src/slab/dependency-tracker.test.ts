@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { SlabNode } from '@pascal-app/core'
+import { SlabNode } from '@fabrics/core'
 import { createSlabDependencyTracker } from './dependency-tracker'
 
 describe('createSlabDependencyTracker', () => {
@@ -31,7 +31,7 @@ for (const [field, value] of [
   ['decking', { direction: 'diagonal' }],
 ] as const)
   test(`${field} changes invalidate the room plate without changing floor intent`, async () => {
-    const { LevelNode, ZoneNode } = await import('@pascal-app/core')
+    const { LevelNode, ZoneNode } = await import('@fabrics/core')
     const zone = ZoneNode.parse({
       id: 'zone_paint',
       name: 'Room',

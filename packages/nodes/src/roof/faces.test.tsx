@@ -15,8 +15,8 @@ import {
   sceneRegistry,
   useRegistry,
   useScene,
-} from '@pascal-app/core'
-import { NodeRenderer, RoofSystem, useGeometryStatus } from '@pascal-app/viewer'
+} from '@fabrics/core'
+import { NodeRenderer, RoofSystem, useGeometryStatus } from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import { useRef } from 'react'
 import { type Group, type Mesh, type Object3D, Vector3 } from 'three'

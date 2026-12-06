@@ -1,9 +1,9 @@
-import { type AnyNodeId } from '@pascal-app/core'
-import type { RunConnection } from '@pascal-app/editor/distribution'
+import { type AnyNodeId } from '@fabrics/core'
+import type { RunConnection } from '@fabrics/editor/distribution'
 import { IrrigationRunNode } from './run'
 import { applyIrrigationPlan, planBranch, planConnection, type IrrigationPlan } from './network'
 import { irrigationPorts, unit, type IrrigationPort, type Point } from './ports'
-import type { SceneApi } from '@pascal-app/core'
+import type { SceneApi } from '@fabrics/core'
 export function planDrawing(start: Point, end: Point, startConnection: RunConnection, endConnection: RunConnection, depth: number, nodes: Readonly<Record<string, unknown>>): IrrigationPlan {
   let source: IrrigationPort | undefined
   let branch: IrrigationPlan | undefined

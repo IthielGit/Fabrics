@@ -10,8 +10,8 @@ import {
   registerNode,
   SlabNode,
   WallNode,
-} from '@pascal-app/core'
-import { type SnappingMode, useEditor } from '@pascal-app/editor'
+} from '@fabrics/core'
+import { type SnappingMode, useEditor } from '@fabrics/editor'
 import { beamDefinition } from './definition'
 import { useBeamDraft } from './draft-settings'
 import { beamSnapTargets, draftBeam, snapBeamPoint } from './drafting'

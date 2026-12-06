@@ -1,6 +1,6 @@
 'use client'
-import { type AnyNodeId, type StairNode, usePascalI18n, useScene } from '@pascal-app/core'
-import { MetricControl, SegmentedControl, ToggleControl } from '@pascal-app/editor'
+import { type AnyNodeId, type StairNode, usePascalI18n, useScene } from '@fabrics/core'
+import { MetricControl, SegmentedControl, ToggleControl } from '@fabrics/editor'
 
 const MODES = [
   { label: /* i18n */ { id: 'node.stair.railingControls.none', message: 'None' }, value: 'none' },
