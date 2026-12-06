@@ -5,10 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/build-sandbox.mjs && tsc -b && vite build",
+    "build": "tsc -b && node scripts/build-sandbox.mjs && vite build",
     "lint": "oxlint",
     "test": "vitest run",
-    "postinstall": "node scripts/apply-patches.mjs && node scripts/build-sandbox.mjs",
+    "postinstall": "node scripts/apply-patches.mjs",
     "check:duplicates": "jscpd",
     "check:unified": "node scripts/check-unified.mjs",
     "check:display": "node scripts/check-display-units.mjs",
