@@ -2,7 +2,7 @@
 
 Pour chaque écran et geste de Fabrics : l'écran de Pascal qui le remplace, ou le panneau à
 reconstruire dedans (M19 lot A). **Aucune fonction de Fabrics sans destination.** Relevé du
-2026-11-17 sur Pascal `7f30521` ; chemins Pascal relatifs à `packages/pascal/`, abrégés :
+2026-11-17 sur Pascal `7f30521` ; chemins relatifs à la racine depuis M24 bis U2 (à l’époque : `packages/pascal/`), abrégés :
 `app/` = `apps/editor/app/`, `ed/` = `packages/editor/src/components/`.
 
 Destination :

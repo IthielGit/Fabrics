@@ -1525,7 +1525,9 @@ du jalon, à verser dans `docs/capabilities.md` et l'ADR 0008 au lot U0).
 - [x] **U1** Doublons visibles : un seul export PDF (A1), altitudes de niveau du cœur (A4), barre d'échelle en cm
       (A5) — fait le 2026-12-05. Angles de murs (A2) et cotes (A3) changent les métrés et l'éditeur : traités
       avec le modèle en U5 et avec l'éditeur unique en U6
-- [ ] **U2** Déménagement : `packages/pascal/packages/*` → `packages/*`, `@pascal-app/*` → `@fabrics/*`, npm workspaces, `packages/pascal/` supprimé
+- [x] **U2** Déménagement : `packages/pascal/packages/*` → `packages/*`, `@pascal-app/*` → `@fabrics/*`, npm workspaces, `packages/pascal/` supprimé
+      — fait le 2026-12-06 (U2a : une seule installation npm ; U2b : déménagement, 8 extensions dans `plugins/`,
+      renommage, suppression). `apps/editor` reste en place : ses composants rejoignent `src/` au lot U9 (C11)
 - [ ] **U3** Outils : Vitest + oxlint pour tout le code (Biome et `bun test` retirés)
 - [ ] **U4** Unités : une seule fonction de mise en forme et de saisie ; garde unités et test d'affichage bloquants
 - [ ] **U5** Modèle : métrés, DQE, IFC, DXF, vues lus directement sur la scène ; `toFabricsView.ts` supprimé

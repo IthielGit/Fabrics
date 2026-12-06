@@ -31,7 +31,7 @@ Installe toujours la **dernière version stable** au moment de l'installation, s
 | Temps réel | `yjs`, `y-websocket` | M14 | Cloudflare Workers + Durable Objects (D68) ; `y-websocket` côté navigateur (lot D) |
 | Temps réel (serveur) | `yjs`, `y-protocols`, `lib0` ; dev : `wrangler`, `typescript`, `vitest` | M14 lot C | accord de l'utilisateur le 2026-11-13 ; **uniquement dans `collab-server/`** (son propre `package.json`), jamais dans l'application |
 
-| Paquets Pascal Editor | `@pascal-app/core`, `viewer`, `editor`, `nodes`, `ifc-converter`, `geometry-script`, `mcp`, `cli` et **toutes leurs dépendances** (zod, zundo, mitt, nanoid, polygon-clipping, three-bvh-csg, three-mesh-bvh, manifold-3d, web-ifc, pdfkit, Lingui, Radix, cmdk, dnd-kit, motion, howler, SDK MCP, hono…) | M17 | accord D78 du 2026-11-17 ; workspaces npm sous `packages/pascal/` ; doublons avec Fabrics tranchés en M17 (voir « Intégration de Pascal Editor ») |
+| Modules venus de Pascal Editor (`@fabrics/*`, ex-`@pascal-app/*`) | `core`, `viewer`, `editor`, `nodes`, `ifc-converter`, `geometry-script`, `mcp`, `cli` et **toutes leurs dépendances** (zod, zundo, mitt, nanoid, polygon-clipping, three-bvh-csg, three-mesh-bvh, manifold-3d, web-ifc, pdfkit, Lingui, Radix, cmdk, dnd-kit, motion, howler, SDK MCP, hono…) | M17 | accord D78 du 2026-11-17 ; workspaces npm `packages/*`, `plugins/*`, `apps/editor` (M24 bis U2) ; doublons avec Fabrics tranchés en M17 (voir « Intégration de Pascal Editor ») |
 | Outils Pascal | `bun` (tests Pascal, jusqu'au lot U3), Biome, Playwright (`turbo` et `patch-package` inutilisés depuis M24 bis U2a) | M17 | accord D78 ; outils de développement uniquement |
 | IfcOpenShell | Python 3.11+ (`ifcopenshell`) | M17, M22 | validation IFC hors application (script local et CI), LGPL ; service hébergé seulement par ADR |
 | Contrôle SQL | dev : `@electric-sql/pglite` (version exacte 0.5.15) | M23 | accord de l'utilisateur le 2026-11-27 ; Postgres dans Node pour exécuter `supabase/*.sql` et vérifier les règles d'accès (`npm run check:sql`, dans `check:all`) ; outil de développement, jamais dans l'application |
@@ -45,10 +45,11 @@ Tests : `idb-keyval` est simulé avec `vi.mock` (pas de `fake-indexeddb`).
 
 ## Structure des dossiers
 
-> **Arborescence d'origine (MVP), en partie périmée.** Aujourd'hui s'y ajoutent `packages/pascal/`
-> (éditeur, scène, 3D, IFC…, intégré en M17), `src/pascal/` (pont avec l'éditeur) et `src/features/scene/`.
-> **Cible M24 bis (ADR 0008)** : modules `packages/core`, `editor`, `nodes`, `viewer`, `ifc`, `mcp`, `cli`
-> (`@fabrics/*`) et l'application dans `src/`. Cette section sera réécrite au lot U10.
+> **Arborescence d'origine (MVP), en partie périmée.** Depuis M24 bis U2 s'y ajoutent les modules
+> `packages/{core,editor,nodes,viewer,ifc-converter,geometry-script,mcp,cli}` (`@fabrics/*`), les
+> extensions `plugins/plugin-*` (`@fabrics/plugin-*`), `apps/editor` (composants repris de l'application
+> de Pascal, à verser dans `src/` au lot U9), `tooling/typescript`, ainsi que `src/pascal/` (pont avec
+> l'éditeur, renommé au lot U10) et `src/features/scene/`. Cette section sera réécrite au lot U10.
 
 ```
 fabrics/
@@ -460,7 +461,7 @@ pas sur une feuille, ce qui est normal puisque seule l'emprise du contenu est ex
 ## Raccourcis clavier
 
 **Décision D82 (2026-11-27)** : une lettre pour les débutants (anciennes touches de Fabrics) **et** les codes
-Revit à deux lettres pour les habitués, dans l'éditeur Plan (Pascal). Code : `packages/pascal/packages/editor/src/lib/fabrics-shortcuts.ts`.
+Revit à deux lettres pour les habitués, dans l'éditeur Plan (Pascal). Code : `packages/editor/src/lib/fabrics-shortcuts.ts`.
 
 | Lettre | Code Revit | Action |
 |---|---|---|
@@ -858,15 +859,16 @@ données » et « Mode bâtiment » ci-dessus décrivent l'état jusqu'à M16 ; 
 sont remplacées à partir de M18 par la scène Pascal (après migration testée).
 
 - **Source** : clone local `C:\Users\My PC\Documents\Projects\BIM Project`, commit `7f30521`, MIT.
-  Copié dans `packages/pascal/` (paquets `@pascal-app/*` et `@repo/*`), `apps/` (apps de Pascal,
-  comme source de fonctions et de composants) et `public/pascal/` (objets, matériaux, HDRI, polices,
-  sons). Modifications de Fabrics notées dans `packages/pascal/FABRICS_CHANGES.md`.
+  Copié en M17 dans `packages/pascal/`, puis déménagé en M24 bis (U2) : modules dans `packages/*`
+  (renommés `@fabrics/*`), extensions dans `plugins/*`, composants de l'application dans `apps/editor`
+  (avec ses ressources `public/` : objets, matériaux, HDRI, polices, sons). Journal des modifications
+  d'avant le déménagement : `docs/history/pascal-changes.md`.
 - **Monorepo** : workspaces npm (depuis M24 bis U2a ; une installation Bun séparée de M17 à U1) ;
-  l'application Fabrics reste à la racine (Vite, qui lit les sources TypeScript des paquets). Versions de
-  `packages/pascal/bun.lock` reportées dans les `overrides` (`scripts/lock-versions-from-bun.mjs`) ;
+  l'application Fabrics reste à la racine (Vite, qui lit les sources TypeScript des paquets). Versions figées
+  par `package-lock.json` et les `overrides` (reprises du `bun.lock` de Pascal au lot U2a) ;
   correctifs (`three`, `three-bvh-csg`, `iwer`, dossier `patches/`) appliqués après `npm install` par
-  `scripts/apply-patches.mjs` (`git apply`, sans `patch-package`). Tests de Pascal sous bun
-  (`npm run test:pascal`), lint de Pascal sous Biome (`npm run lint:pascal`). `next/image` remplacé
+  `scripts/apply-patches.mjs` (`git apply`, sans `patch-package`). Tests des modules sous bun
+  (`npm run test:pascal`) et lint sous Biome (`npm run lint:pascal`) jusqu'au lot U3. `next/image` remplacé
   par un alias Vite ; Lingui reçoit un catalogue français.
 - **Paquets navigateur** : `core`, `viewer`, `nodes`, `ifc-converter`, `editor` (composants).
   **Paquets Node** (jamais dans le bundle) : `mcp`, `cli`, `geometry-script` (mode Bun).
@@ -888,7 +890,7 @@ sont remplacées à partir de M18 par la scène Pascal (après migration testée
   de commandes, modes d'accrochage).
 - **Ce qui n'est pas repris** : persistance SQLite et routes serveur Next de Pascal (Supabase fait ce
   travail) ; la page de connexion de Pascal est reprise mais branchée sur Supabase Auth. Le code
-  d'origine reste disponible dans `packages/pascal/` et `apps/`.
+  d'origine reste disponible dans l'historique Git (avant M24 bis U2).
 - **Doublons à trancher en M17** (règle anti-duplication de `docs/03-ROADMAP.md`) : vue 3D Fabrics /
   `viewer` ; export IFC Fabrics / `ifc-converter` ; `jspdf` / `pdfkit` ; oxlint / Biome ;
   `crypto.randomUUID()` / `nanoid` ; historique Fabrics + `Y.UndoManager` / `zundo` ; bibliothèque

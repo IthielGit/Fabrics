@@ -57,7 +57,7 @@ Les propositions ci-dessous ne sont pas encore approuvées.
   les fondations et fosses septiques avant de définir leur traitement dans Fabrics.
   Ne pas conclure à leur exclusion sur la seule base du périmètre antérieur.
 - Premier repérage : Pascal déclare le type `foundation-plan` et contient du code
-  de fondations. Cependant, `packages/pascal/packages/editor/src/store/use-drawing-view.ts`
+  de fondations. Cependant, `packages/editor/src/store/use-drawing-view.ts`
   indique explicitement que seuls `floor-plan` et `site-plan` disposent du rendu
   éditeur correspondant ; la déclaration ne prouve pas un plan de fondations opérationnel.
 

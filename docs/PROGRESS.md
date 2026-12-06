@@ -4,7 +4,7 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## État actuel
 
-- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes), U1 (doublons visibles), U2a (une seule installation npm). Suite : U1 à U10 enchaînés, essai à la fin (demande de l'utilisateur).
+- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes), U1 (doublons visibles), U2 (une seule installation npm, déménagement, `@fabrics/*`). Suite : U3 à U10 enchaînés, essai à la fin (demande de l'utilisateur) ; mise en ligne à préparer avant l'essai final (commande de build Cloudflare).
 - **Jalon précédent :** M24 Contrôles qualité, performance et sécurité (gate G7), en cours depuis le 2026-11-28 (plan replanifié : `docs/phases/M24-plan.md`, décisions `M24-decisions.md`). Fait : contrôles (24.1), imports et exports sûrs (24.2), ne rien perdre (24.3, sauvegarde, journal d'audit). **Reste** (plan à six sous-lots, `docs/03-ROADMAP.md`) : 24.4 plans d'essai et anti-régression, 24.5 performance (seuils D24-1), 24.6 revue et gate G7. **À faire de l'utilisateur** : lancer `supabase/m24-audit.sql` dans Supabase ; valider D24-1 à D24-9. M23 Bibliothèque de prix et DQE **terminé et validé par l'utilisateur le 2026-11-27 : gate G6 validé** ; contrôle des scripts SQL ajouté à `npm run check:all` (PGlite). M22 Échanges IFC **terminé et validé par l'utilisateur le 2026-11-24** (essai dans le navigateur et HOUSE-01 dans 2 visionneuses : **gate G5 validé**). M21 : sous-lots faits, essai de l'utilisateur OK le 2026-11-24 ; **gate G4 encore ouvert** (revue d'un métreur à faire). M20 : tous les sous-lots faits, essai de l'utilisateur OK le 2026-11-23 ; **gate G3 encore ouvert** (mesure à la règle confirmée et revue d'un professionnel à faire). M19 terminé, **gate G2 validé PASS par l'utilisateur le 2026-11-21**.
 - **Branche :** tout le travail se fait sur la branche `pascal` (commit + push sur `pascal`). `main` est la version en ligne : chaque push la redéploie. On fusionne `pascal` dans `main` seulement avec l'accord explicite de l'utilisateur, après un `npm run check:all` réussi (mises à jour M17 → M24 mises en production le 2026-12-04, correctifs le 2026-12-05).
 - **Lot Performance :** lots 1 et 2 faits (lot 2 le 2026-12-04, essai de l'utilisateur à faire) ; lot 3 remis à plus tard (voir « Idées »).
@@ -54,6 +54,26 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 | M25 Assistant IA (G8) | à faire | |
 
 ## Journal
+
+### 2026-12-06 — M24 bis · U2b Déménagement : fait (U2 terminé)
+
+- **Plus de `packages/pascal/`** : les modules sont dans `packages/{core,editor,nodes,viewer,ifc-converter,
+  geometry-script,mcp,cli}`, les extensions dans `plugins/`, les composants de l'application de Pascal dans
+  `apps/editor` (versés dans `src/` au lot U9), la configuration TypeScript dans `tooling/typescript`. La
+  disposition d'origine est conservée, donc les chemins relatifs entre modules restent valables.
+- **Renommage** : `@pascal-app/*` → `@fabrics/*` (3 620 fichiers), `@pascal/typescript-config` →
+  `@fabrics/typescript-config`. `@pascal-app/lingo` (bibliothèque npm externe) garde son nom.
+- **8 extensions dans le dépôt** (C13) : environnement, piscine, rues, arbres et réalité virtuelle
+  (`@fabrics/plugin-webxr`) rejoignent bones, paysage et salle de bain ; plus aucune dépendance téléchargée
+  depuis GitHub. Sources identiques à celles installées avant.
+- Supprimés avec `packages/pascal/` : documentation, wiki, compétences d'agents, CI et publication de Pascal,
+  application Next.js `ifc-converter`, paquets inutilisés (`ui`, `eslint-config`, `typescript-config`),
+  `bun.lock` et `scripts/lock-versions-from-bun.mjs` (`package-lock.json` fait foi). Journal des
+  modifications archivé dans `docs/history/pascal-changes.md` ; notice MIT complète dans
+  `THIRD_PARTY_NOTICES.md` (D84). Référence des tests bun : `baseline/bun-tests/`.
+- **Aucun changement visible.** Build, lint, Biome, Vitest (3 670), tests bun (identiques à la référence ;
+  un test MCP de plus passe, son fichier de données ayant été rangé à côté de lui) et gardes identiques
+  (mêmes 1 096 doublons ; nommage 3 076 au lieu de 6 004).
 
 ### 2026-12-06 — M24 bis · U2a Une seule installation npm : fait (U2b, déménagement, à suivre)
 

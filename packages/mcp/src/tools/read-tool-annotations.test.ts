@@ -153,7 +153,7 @@ const TOOL_POLICIES = [
 const EXPECTED_TOOL_NAMES = TOOL_POLICIES.flatMap(({ tools }) => tools).toSorted()
 const annotationPacket = JSON.parse(
   readFileSync(
-    resolve(import.meta.dir, '../../../../plugin-evals/tool-annotation-justifications.json'),
+    resolve(import.meta.dir, './__fixtures__/tool-annotation-justifications.json'),
     'utf8',
   ),
 ) as {

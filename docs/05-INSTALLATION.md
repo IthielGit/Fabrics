@@ -70,33 +70,32 @@ Supabase est utilisée par l'application.
 
 ## Outils Pascal (à partir de M17)
 
-Depuis M17, le dépôt contient Pascal Editor (`packages/pascal/`). Il faut en plus :
+Depuis M17, le dépôt contient le code venu de Pascal Editor (modules `packages/*`, `apps/editor`,
+`plugins/*`). Il faut en plus :
 
 | Outil | Version | Installation (terminal de VS Code, PowerShell) | Vérifier |
 |---|---|---|---|
 | Node.js | **≥ 26.12.1** (ou 24.22.1) : Pascal refuse les versions plus anciennes | `winget upgrade --id OpenJS.NodeJS.LTS` | `node -v` → `v26.13.1` |
-| Bun | **1.4.4** (sert seulement aux tests de Pascal, `npm run test:pascal`, jusqu'au lot U3) | `powershell -c "irm bun.sh/install.ps1 \| iex"` | `bun --version` → `1.4.4` |
+| Bun | **1.4.4** (sert seulement aux tests des modules, `npm run test:pascal`, jusqu'au lot U3) | `powershell -c "irm bun.sh/install.ps1 \| iex"` | `bun --version` → `1.4.4` |
 | Python | 3.11 ou plus (contrôle des fichiers IFC) | https://www.python.org/downloads/ | `python --version` |
 
 Après une installation, **fermer puis rouvrir VS Code** pour que les nouvelles commandes soient
 reconnues. Ensuite, à la racine du projet :
 
 ```bash
-npm install              # tout : Fabrics et les paquets de Pascal (workspaces npm), puis les correctifs (patches/)
-npm run check:all        # tout vérifier : build, lint, tests Fabrics, tests Pascal, lint Pascal, doublons
+npm install              # tout : l'application et ses modules (workspaces npm), puis les correctifs (patches/)
+npm run check:all        # tout vérifier : build, lint, tests Vitest et bun, Biome, gardes et doublons
 ```
 
 Depuis le 2026-12-05 (M24 bis, lot U2a), **une seule installation** suffit : `npm install` installe
-aussi les paquets de Pascal (`packages/pascal/packages/*`, `packages/pascal/apps/editor`) et applique
+aussi les modules (`packages/*`, `plugins/*`, `apps/editor`) et applique
 les correctifs de `patches/` (`three`, `three-bvh-csg`, `iwer`) par `node scripts/apply-patches.mjs`.
 Il n'y a plus de `npm run install:pascal` ni de `npm run build:pascal` : `npm run dev` lit directement le
 code source de Pascal (une modification est prise en compte au rechargement, sans `--force`), et
 `npm run build` compile ses paquets avec le reste.
 
-Les versions des paquets de Pascal restent celles de `packages/pascal/bun.lock` : elles sont reportées
-dans `package.json` (`overrides`) par `npm run lock:versions`. À relancer seulement après une
-modification de `bun.lock`, des workspaces ou des dépendances ; `node scripts/lock-versions-from-bun.mjs
---report` liste les écarts entre l'installation et `bun.lock`.
+Les versions des dépendances sont figées par `package-lock.json` et les `overrides` de `package.json`
+(reprises du `bun.lock` de Pascal au lot U2a ; ce fichier a disparu au lot U2b).
 
 Contrôle IFC avec IfcOpenShell (facultatif, environnement Python séparé) :
 

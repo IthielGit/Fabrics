@@ -15,7 +15,7 @@ codée. Rempli en M17 (2026-11-17) à partir du code de Fabrics et de Pascal (co
   d'équivalent : le module Fabrics reste propriétaire et sera branché sur la scène Pascal).
 - **Propriétaire** (dernière colonne) : le module qui fait foi **à la fin de la phase**. Jusqu'à la
   bascule indiquée, le module Fabrics actuel reste actif (M17 ne change rien pour l'utilisateur).
-- Chemins Pascal relatifs à `packages/pascal/` ; chemins Fabrics relatifs à la racine.
+- Tous les chemins sont relatifs à la racine (les modules venus de Pascal sont dans `packages/`, `apps/editor` et `plugins/` depuis M24 bis U2).
 
 ## 1. Modèle, édition, historique
 
@@ -61,7 +61,7 @@ codée. Rempli en M17 (2026-11-17) à partir du code de Fabrics et de Pascal (co
 | Plan 2D en lecture seule | ~~page de partage (Konva)~~ remplacée en A7 par `src/pascal/PascalReadOnly.tsx` (éditeur de Pascal en mode aperçu : lecteur invité, lien public, aperçu de version) ; le Visuel garde `ReadOnlyViewer` | `viewer/ui` `FloorplanPreview` | EXISTANT | `viewer/src/ui/floorplan/floorplan-preview.tsx` | Réutiliser (M19) | — | `sharing/shareLogic.test.ts` | Pascal |
 | Aimantation, guides | `geometry/snapping.ts`, `guides.ts` | `core/src/services/snap.ts`, `alignment.ts` (E-004) | EXISTANT | fichiers cités | Réutiliser (M19 B1 : modes d'accrochage de Pascal, Maj / Alt) ; Étendre plus tard (fond DXF, niveau de référence : « Idées ») | Les modules Fabrics ne servent plus qu'à l'ancien plan Konva (Visuels, exports) jusqu'à M20 | `geometry/snapping.test.ts`, `backgroundSnap.test.ts` | Pascal |
 | Saisie précise (longueur au clavier) | `geometry/typedLength.ts` | `editor/src/lib/floorplan/dimension-drive.ts` | EXISTANT | fichier cité | Réutilisé (M19 B1) : un nombre tapé sans unité est lu en cm depuis D83 (`placementTypingLengthOptions`) | `typedLength.ts` ne sert plus qu'à l'ancien plan Konva | `src/pascal/lengthUnits.test.ts`, `typedLength.test.ts` | Pascal |
-| Vue 3D | ~~`src/components/viewer3d/`~~ retirée en A7 (2026-11-18) | `@pascal-app/viewer` (WebGPU, repli WebGL) | EXISTANT | `viewer/src/components/viewer/index.tsx` | Remplacer par Pascal en **M19** (ADR 0003) | Moteur plus complet | critères M8 | Pascal `viewer` |
+| Vue 3D | ~~`src/components/viewer3d/`~~ retirée en A7 (2026-11-18) | `@fabrics/viewer` (WebGPU, repli WebGL) | EXISTANT | `viewer/src/components/viewer/index.tsx` | Remplacer par Pascal en **M19** (ADR 0003) | Moteur plus complet | critères M8 | Pascal `viewer` |
 | Façades, coupes, planche | `src/features/building/views/` (SVG, PDF vectoriel) | `section-group.tsx` (3D) ; pas de façades 2D | PARTIEL | — | Garder Fabrics, branché sur la scène (M18), étendu en M20 ; escaliers et mobilier natifs dessinés avec la géométrie de plan de Pascal (ADR 0007) ; plan d'un niveau seul dans l'écran Vues, escalier du niveau du dessous dessiné sur l'étage où il arrive (M20 20.1b) ; plan de toiture lu dans les toitures natives de Pascal (contour, pentes, escalier d'accès) | Pascal n'a pas de façades/coupes dessinées | baseline SVG, `views/*.test.ts` | Fabrics (+ géométrie Pascal) |
 | Cotation Client / Exécution, repères M01/P01/F01 | `src/features/dimensioning/`, `measurements/references.ts` | — | ABSENT | — | Garder Fabrics, branché sur la scène (M18) | Fonction propre à Fabrics, validée | baseline, `dimensioning/*.test.ts` | Fabrics |
 | Noms automatiques | `src/features/naming/autoNames.ts` | — | ABSENT | — | Garder Fabrics | — | `autoNames.test.ts` | Fabrics |
@@ -107,7 +107,7 @@ codée. Rempli en M17 (2026-11-17) à partir du code de Fabrics et de Pascal (co
 |---|---|---|---|---|---|---|---|---|
 | Serveur MCP | — | `packages/mcp/src/server.ts`, `tools/index.ts` (~80 outils) | EXISTANT | fichiers cités | Réutiliser (M25) | — | tests Pascal | Pascal `mcp` |
 | CLI | — | `packages/cli/src/bin/pascal.ts` | EXISTANT | fichier cité | Réutiliser tel quel (non intégré à l'application) | — | tests Pascal | Pascal `cli` |
-| Calcul sur copie détachée de la scène | — | `@pascal-app/core/runtime` (E-018) | EXISTANT | `core/src/runtime/*` | Réutiliser (M25 : aperçu avant accord) | — | `fixture-parity.test.ts` | Pascal |
+| Calcul sur copie détachée de la scène | — | `@fabrics/core/runtime` (E-018) | EXISTANT | `core/src/runtime/*` | Réutiliser (M25 : aperçu avant accord) | — | `fixture-parity.test.ts` | Pascal |
 | Assistant IA (chat) | — | contrats seulement (`editor/src/lib/plugin-chat.ts`, `point-ask/*`) ; service hébergé absent | PARTIEL | fichiers cités | Étendre : écrire l'orchestration (M25) | Le service de Pascal n'est pas public | — | Fabrics (nouveau) sur contrats Pascal |
 | Services hébergés de Pascal (site, médias) | — | `hosted-services.ts` | PARTIEL | fichier cité | Ne pas utiliser sans ADR | Service externe, coût, compte | — | — |
 

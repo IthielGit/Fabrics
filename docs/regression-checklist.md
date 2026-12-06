@@ -242,9 +242,9 @@ apportent les outils de Pascal.
 
 ## 2. Pascal — fonctions natives
 
-Chemins relatifs à `packages/pascal/`. **Auto** = `npm run test:pascal` (résultats comparés à
-`packages/pascal/.fabrics/known-failures-<système>.json`). **Nav.** = geste dans l'éditeur de Pascal
-(en M17 : Pascal lancé seul, `bun run dev` dans `packages/pascal` ; à partir de M19 : dans Fabrics,
+Chemins relatifs à la racine (même disposition qu’à l’origine depuis M24 bis U2). **Auto** = `npm run test:pascal` (résultats comparés à
+`baseline/bun-tests/known-failures-<système>.json`). **Nav.** = geste dans l'éditeur de Pascal
+(en M17 : Pascal lancé seul dans son ancien dossier ; à partir de M19 : dans Fabrics,
 comparaison côte à côte, D81).
 
 ### 2.1 Modèle et données

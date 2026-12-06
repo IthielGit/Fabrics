@@ -12,7 +12,7 @@ constaté pendant M17. Mis à jour à chaque jalon.
 | R5 | Méthodes de métré propres au pays | Majeure | Règles paramétrables, versionnées, validées par un métreur | M21 | Ouvert |
 | R6 | Licences des dépendances | Majeure | `THIRD_PARTY_NOTICES.md`, vérification avant diffusion commerciale ; IfcOpenShell (LGPL) reste hors de l'application | M17 → | Suivi |
 | R7 | Prix périmés | Majeure | Date d'effet, origine, version, avertissements | M23 | Ouvert |
-| R8 | Paquets Pascal qui évoluent | Mineure | Versions figées (commit `7f30521`), `packages/pascal/FABRICS_CHANGES.md`, CI | M17 → | Suivi |
+| R8 | Paquets Pascal qui évoluent | Mineure | Rupture avec Pascal (D84, M24 bis) : plus aucune mise à jour reprise ; versions figées par `package-lock.json`, CI | M17 → | Clos (U2) |
 | R9 | Actions IA incorrectes | Majeure | Aperçu, validation, une seule annulation | M25 | Ouvert |
 | R10 | Performance des grands bâtiments | Majeure | Mesures, tests progressifs, caches ciblés (règle E-010 de Pascal) | M19, M24 | Ouvert |
 | R11 | Documents diffusés sans vérification | Majeure | Statut « brouillon / non validé », revue humaine | M20 → | Ouvert |
