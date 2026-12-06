@@ -1,0 +1,19 @@
+{
+  "name": "@pascal-app/plugin-bath-space",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bathroom design plugin for the Pascal editor.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "dependencies": {
+    "@tanstack/react-virtual": "^3.14.13"
+  }
+}

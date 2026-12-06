@@ -23,22 +23,28 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
 
-    /* Pascal (M18, ADR 0002 § 5) : types du paquet compilé */
+    /* Pascal (M24 bis, U2a) : core, viewer, nodes et ifc-converter sont des workspaces npm ; `tsc -b`
+       construit d'abord leurs déclarations (références ci-dessous) et `@pascal-app/*` est résolu par
+       node_modules. L'éditeur, les composants de l'application Pascal et les modules d'extension sont
+       compilés par Vite seulement : types minimaux, pour que `tsc` ne parcoure pas leur code avec les
+       réglages stricts de Fabrics (ADR 0002 § 5). Exception : nodes est lu par ses déclarations (chemin
+       ci-dessous) et non par une référence, car les imports d'une référence sont résolus avec les réglages
+       du projet référencé, qui mèneraient aux sources de l'éditeur ; tsconfig.json le construit avant. */
     "paths": {
-      "@pascal-app/core/i18n": ["./packages/pascal/packages/core/dist/i18n/index.d.ts"],
-      "@pascal-app/core": ["./packages/pascal/packages/core/dist/index.d.ts"],
       "@pascal-app/editor": ["./src/pascal/editor-types.d.ts"],
       "@pascal-app/editor/locales": ["./src/pascal/editor-locales-types.d.ts"],
+      "@pascal-app/editor/*": ["./src/pascal/editor-types.d.ts"],
+      "@pascal-app/nodes": ["./packages/pascal/packages/nodes/dist/index.d.ts"],
       "@pascal-app-host/*": ["./src/pascal/host-types.d.ts"],
       "@pascal-app/plugin-*": ["./src/pascal/plugin-types.d.ts"],
       "@webxr/plugin": ["./src/pascal/plugin-types.d.ts"],
-      "@webxr/plugin/pascal-editor": ["./src/pascal/plugin-types.d.ts"],
-      "@pascal-app/viewer": ["./packages/pascal/packages/viewer/dist/index.d.ts"],
-      "@pascal-app/nodes": ["./packages/pascal/packages/nodes/dist/index.d.ts"],
-      "@pascal-app/ifc-converter": ["./packages/pascal/packages/ifc-converter/dist/index.d.ts"],
-      "@pascal-app/ifc-converter/export": ["./packages/pascal/packages/ifc-converter/dist/export/index.d.ts"],
-      "zod": ["./packages/pascal/node_modules/zod/index.d.ts"]
+      "@webxr/plugin/pascal-editor": ["./src/pascal/plugin-types.d.ts"]
     }
   },
-  "include": ["src"]
+  "include": ["src"],
+  "references": [
+    { "path": "./packages/pascal/packages/core" },
+    { "path": "./packages/pascal/packages/viewer" },
+    { "path": "./packages/pascal/packages/ifc-converter" }
+  ]
 }

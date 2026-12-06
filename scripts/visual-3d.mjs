@@ -4,7 +4,7 @@
 //
 // Déroulé : Fabrics lancé en mode local (sans compte), maison d'exemple R+1 ouverte depuis l'accueil,
 // vue 3D attendue jusqu'à ce qu'elle ne bouge plus, capture, comparaison pixel par pixel dans Chromium
-// (playwright-core, déjà dans les paquets de Pascal). Aucune nouvelle dépendance.
+// (playwright-core, dépendance de développement de la racine). Aucune nouvelle dépendance.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { launchBrowser, openExampleHouse, repo, startServer, stopServer } from './lib/app-browser.mjs'

@@ -1,6 +1,6 @@
 // Mesure du chargement (lot Performance 2 « Alléger ») : `npm run measure:load` (`-- --dev` ou `-- --prod`
 // pour un seul mode). Fabrics est lancé en mode local (sans compte Supabase), puis Chromium (playwright-core,
-// déjà dans les paquets de Pascal) ouvre trois parcours : l'accueil, « Nouveau plan », la maison d'exemple.
+// dépendance de développement de la racine) ouvre trois parcours : l'accueil, « Nouveau plan », la maison d'exemple.
 // Pour chacun : fichiers téléchargés, poids du JavaScript, présence du moteur de Pascal, plus long blocage de
 // la page (« long task » du navigateur) et temps jusqu'à l'éditeur prêt.
 //
@@ -15,7 +15,7 @@ import { createRequire } from 'node:module'
 import { join } from 'node:path'
 
 const repo = join(import.meta.dirname, '..')
-const require = createRequire(join(repo, 'packages/pascal/package.json'))
+const require = createRequire(join(repo, 'package.json'))
 const { chromium } = require('playwright-core')
 
 const DEV_PORT = 5196

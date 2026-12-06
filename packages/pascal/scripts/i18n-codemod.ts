@@ -2,7 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parsePo } from 'pofile-ts'
-import ts from 'typescript'
+import ts from '@typescript/typescript6'
 import {
   ASCII_EDGE_WHITESPACE,
   attributeText,

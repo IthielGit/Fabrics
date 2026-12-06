@@ -75,18 +75,28 @@ Depuis M17, le dépôt contient Pascal Editor (`packages/pascal/`). Il faut en p
 | Outil | Version | Installation (terminal de VS Code, PowerShell) | Vérifier |
 |---|---|---|---|
 | Node.js | **≥ 26.12.1** (ou 24.22.1) : Pascal refuse les versions plus anciennes | `winget upgrade --id OpenJS.NodeJS.LTS` | `node -v` → `v26.13.1` |
-| Bun | **1.4.4** (sert aux tests de Pascal) | `powershell -c "irm bun.sh/install.ps1 \| iex"` | `bun --version` → `1.4.4` |
+| Bun | **1.4.4** (sert seulement aux tests de Pascal, `npm run test:pascal`, jusqu'au lot U3) | `powershell -c "irm bun.sh/install.ps1 \| iex"` | `bun --version` → `1.4.4` |
 | Python | 3.11 ou plus (contrôle des fichiers IFC) | https://www.python.org/downloads/ | `python --version` |
 
 Après une installation, **fermer puis rouvrir VS Code** pour que les nouvelles commandes soient
 reconnues. Ensuite, à la racine du projet :
 
 ```bash
-npm install              # Fabrics
-npm run install:pascal   # Pascal, avec Bun, aux versions exactes de son bun.lock (~2 min)
-npm run build:pascal     # compile les paquets de Pascal (Fabrics lit @pascal-app/core depuis M18) ; ~5 min la première fois
+npm install              # tout : Fabrics et les paquets de Pascal (workspaces npm), puis les correctifs (patches/)
 npm run check:all        # tout vérifier : build, lint, tests Fabrics, tests Pascal, lint Pascal, doublons
 ```
+
+Depuis le 2026-12-05 (M24 bis, lot U2a), **une seule installation** suffit : `npm install` installe
+aussi les paquets de Pascal (`packages/pascal/packages/*`, `packages/pascal/apps/editor`) et applique
+les correctifs de `patches/` (`three`, `three-bvh-csg`, `iwer`) par `node scripts/apply-patches.mjs`.
+Il n'y a plus de `npm run install:pascal` ni de `npm run build:pascal` : `npm run dev` lit directement le
+code source de Pascal (une modification est prise en compte au rechargement, sans `--force`), et
+`npm run build` compile ses paquets avec le reste.
+
+Les versions des paquets de Pascal restent celles de `packages/pascal/bun.lock` : elles sont reportées
+dans `package.json` (`overrides`) par `npm run lock:versions`. À relancer seulement après une
+modification de `bun.lock`, des workspaces ou des dépendances ; `node scripts/lock-versions-from-bun.mjs
+--report` liste les écarts entre l'installation et `bun.lock`.
 
 Contrôle IFC avec IfcOpenShell (facultatif, environnement Python séparé) :
 
@@ -114,20 +124,24 @@ Supabase tant que M18 n'est pas validé. Ne les supprime qu'avec l'accord de l'u
 
 ### Commande de build de Cloudflare Pages
 
-Depuis M18, l'application importe Pascal. Cloudflare Pages doit donc installer Bun et compiler
-Pascal avant le build de l'application. Dans Cloudflare → Workers & Pages → fabrics → Settings →
-Builds, règle (le projet Pages est celui de `https://fabrics-8zd.pages.dev`) :
+Depuis M18, l'application importe Pascal. Depuis le lot U2a de M24 bis (2026-12-05), Bun n'est plus
+nécessaire pour la mise en ligne : Cloudflare Pages installe tout avec npm (il lance lui-même
+`npm clean-install` quand il trouve `package-lock.json`, ce qui applique aussi les correctifs), et
+`npm run build` compile Pascal avec l'application. Dans Cloudflare → Workers & Pages → fabrics →
+Settings → Builds, règle (le projet Pages est celui de `https://fabrics-8zd.pages.dev`) :
 
 | Réglage | Valeur |
 |---|---|
-| Build command | `npm install -g bun@1.4.4 && npm run install:pascal && npm run build:pascal && npm run build` |
+| Build command | `npm run build` |
 | Build output directory | `dist` |
 | Variable `NODE_VERSION` | `26.13.1` |
 
-Cette commande n'a pas encore été essayée sur Cloudflare. Le premier déploiement doit être
-surveillé : la compilation de Pascal est lourde (environ 5 min, et la construction du paquet
-`nodes` demande environ 6 Go de mémoire). Si le build échoue pour cette raison, le signaler et ne
-pas le relancer en boucle.
+**À changer à la main dans Cloudflare** (personne ne l'a encore fait) : l'ancienne commande
+(`npm install -g bun@1.4.4 && npm run install:pascal && npm run build:pascal && npm run build`)
+échouerait, `install:pascal` et `build:pascal` n'existant plus. Si le journal de Cloudflare montre que
+l'installation automatique n'a pas eu lieu, utiliser `npm ci && npm run build`. Cette commande n'a pas
+encore été essayée sur Cloudflare : surveiller le premier déploiement (correctifs appliqués avec `git`,
+compilation des paquets de Pascal par `tsc -b`) ; s'il échoue, le signaler et ne pas le relancer en boucle.
 
 ## Journal d'audit (M24) : script à lancer dans Supabase
 

@@ -21,19 +21,15 @@ jobs:
           node-version: 26.13.1
           cache: npm
 
+      # Bun : seulement pour les tests de Pascal (`npm run test:pascal`), jusqu'au lot U3.
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.4
 
-      - name: Installation de Fabrics
+      # Une seule installation (M24 bis, U2a) : Fabrics et les paquets de Pascal (workspaces npm),
+      # correctifs appliqués par `postinstall`. `check:all` compile les paquets (`tsc -b` du build).
+      - name: Installation
         run: npm ci
-
-      - name: Installation de Pascal (bun.lock gelé)
-        run: npm run install:pascal
-
-      - name: Construire les paquets de Pascal (les tests lisent leur dossier dist/)
-        working-directory: packages/pascal
-        run: bunx turbo run build --filter='@pascal-app/*'
 
       - name: npm run check:all
         run: npm run check:all

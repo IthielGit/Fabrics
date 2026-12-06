@@ -1,5 +1,5 @@
-// Fabrics lancé en mode local (sans compte) et piloté dans Chromium (playwright-core, déjà dans les paquets
-// du dépôt). Partagé par `visual-3d.mjs` (comparaison de la vue 3D) et `check-display-units.mjs` (garde 2 de
+// Fabrics lancé en mode local (sans compte) et piloté dans Chromium (playwright-core, dépendance de développement
+// de la racine). Partagé par `visual-3d.mjs` (comparaison de la vue 3D) et `check-display-units.mjs` (garde 2 de
 // M24 bis : aucune longueur en m ni en mm à l'écran). Aucune nouvelle dépendance.
 import { spawn, spawnSync } from 'node:child_process'
 import { existsSync, readdirSync } from 'node:fs'
@@ -7,7 +7,7 @@ import { createRequire } from 'node:module'
 import { join } from 'node:path'
 
 export const repo = join(import.meta.dirname, '..', '..')
-const require = createRequire(join(repo, 'packages/pascal/package.json'))
+const require = createRequire(join(repo, 'package.json'))
 export const { chromium } = require('playwright-core')
 
 /** Codes de couleur du terminal (caractère d'échappement 27, puis « [ … m »). */

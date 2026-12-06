@@ -14,7 +14,7 @@ import { importedPlanProject, importIfc } from './importIfc'
 import { decodeStepString, importReportHasIssues, importReportSections, stepArguments } from './importReport'
 import { fr } from '../../i18n/fr'
 
-const WASM = `${process.cwd()}/packages/pascal/node_modules/web-ifc/`.split(String.fromCharCode(92)).join('/')
+const WASM = `${process.cwd()}/node_modules/web-ifc/`.split(String.fromCharCode(92)).join('/')
 const FIXTURES = 'packages/pascal/packages/ifc-converter/tests/fixtures'
 const encode = (text: string) => new TextEncoder().encode(text)
 

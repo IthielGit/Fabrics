@@ -32,7 +32,7 @@ Installe toujours la **dernière version stable** au moment de l'installation, s
 | Temps réel (serveur) | `yjs`, `y-protocols`, `lib0` ; dev : `wrangler`, `typescript`, `vitest` | M14 lot C | accord de l'utilisateur le 2026-11-13 ; **uniquement dans `collab-server/`** (son propre `package.json`), jamais dans l'application |
 
 | Paquets Pascal Editor | `@pascal-app/core`, `viewer`, `editor`, `nodes`, `ifc-converter`, `geometry-script`, `mcp`, `cli` et **toutes leurs dépendances** (zod, zundo, mitt, nanoid, polygon-clipping, three-bvh-csg, three-mesh-bvh, manifold-3d, web-ifc, pdfkit, Lingui, Radix, cmdk, dnd-kit, motion, howler, SDK MCP, hono…) | M17 | accord D78 du 2026-11-17 ; workspaces npm sous `packages/pascal/` ; doublons avec Fabrics tranchés en M17 (voir « Intégration de Pascal Editor ») |
-| Outils Pascal | `bun` (tests Pascal), `turbo`, Biome, `patch-package`, Playwright | M17 | accord D78 ; outils de développement uniquement |
+| Outils Pascal | `bun` (tests Pascal, jusqu'au lot U3), Biome, Playwright (`turbo` et `patch-package` inutilisés depuis M24 bis U2a) | M17 | accord D78 ; outils de développement uniquement |
 | IfcOpenShell | Python 3.11+ (`ifcopenshell`) | M17, M22 | validation IFC hors application (script local et CI), LGPL ; service hébergé seulement par ADR |
 | Contrôle SQL | dev : `@electric-sql/pglite` (version exacte 0.5.15) | M23 | accord de l'utilisateur le 2026-11-27 ; Postgres dans Node pour exécuter `supabase/*.sql` et vérifier les règles d'accès (`npm run check:sql`, dans `check:all`) ; outil de développement, jamais dans l'application |
 
@@ -738,8 +738,8 @@ Sans ces variables, l'application fonctionne en mode local (pas de bouton de con
 
 ## Hébergement
 
-- **Cloudflare Pages** (M12) : dossier `dist`. Commande de build actuelle (avec Bun, jusqu'au lot U2 de
-  M24 bis) : voir `docs/05-INSTALLATION.md` ; elle redeviendra `npm run build` après U2 (ADR 0008). Ajouter une règle de
+- **Cloudflare Pages** (M12) : dossier `dist`. Commande de build `npm run build` depuis le lot U2a de
+  M24 bis (une seule installation npm, ADR 0008) : voir `docs/05-INSTALLATION.md`. Ajouter une règle de
   redirection SPA : fichier `public/_redirects` contenant `/* /index.html 200`.
 - **Supabase** (M13) : offre gratuite. Attention : un projet gratuit inactif peut être mis en
   pause ; vérifier les limites actuelles sur le site de Supabase.
@@ -861,8 +861,11 @@ sont remplacées à partir de M18 par la scène Pascal (après migration testée
   Copié dans `packages/pascal/` (paquets `@pascal-app/*` et `@repo/*`), `apps/` (apps de Pascal,
   comme source de fonctions et de composants) et `public/pascal/` (objets, matériaux, HDRI, polices,
   sons). Modifications de Fabrics notées dans `packages/pascal/FABRICS_CHANGES.md`.
-- **Monorepo** : workspaces npm ; l'application Fabrics reste à la racine (Vite). Correctifs de Pascal
-  (`three`, `three-bvh-csg`, `iwer`) appliqués par `patch-package`. Tests de Pascal sous bun
+- **Monorepo** : workspaces npm (depuis M24 bis U2a ; une installation Bun séparée de M17 à U1) ;
+  l'application Fabrics reste à la racine (Vite, qui lit les sources TypeScript des paquets). Versions de
+  `packages/pascal/bun.lock` reportées dans les `overrides` (`scripts/lock-versions-from-bun.mjs`) ;
+  correctifs (`three`, `three-bvh-csg`, `iwer`, dossier `patches/`) appliqués après `npm install` par
+  `scripts/apply-patches.mjs` (`git apply`, sans `patch-package`). Tests de Pascal sous bun
   (`npm run test:pascal`), lint de Pascal sous Biome (`npm run lint:pascal`). `next/image` remplacé
   par un alias Vite ; Lingui reçoit un catalogue français.
 - **Paquets navigateur** : `core`, `viewer`, `nodes`, `ifc-converter`, `editor` (composants).

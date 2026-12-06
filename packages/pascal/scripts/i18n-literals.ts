@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { decodeHTMLStrict } from 'entities'
-import ts from 'typescript'
+import ts from '@typescript/typescript6'
 import { baseRevision, readAtRevision } from './i18n-git'
 
 /**

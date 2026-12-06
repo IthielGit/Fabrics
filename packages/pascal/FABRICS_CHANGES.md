@@ -288,3 +288,30 @@ Fabrics garde un seul export PDF de plan, le sien (jsPDF, `src/features/export`)
   retirées. `bun.lock` reste à régénérer (`bun install --cwd packages/pascal`, sans `--frozen-lockfile`) :
   d'ici là, `npm run install:pascal` (gelé) refuse le manifeste modifié.
 - Catalogues Lingui (`messages.po`) non nettoyés : les identifiants devenus inutiles sont sans effet.
+
+## 2026-12-06 — M24 bis, U2a : une seule installation npm (ADR 0008, D1)
+
+- Les paquets (`packages/*`, `apps/editor`, `tooling/typescript`) sont des workspaces npm de la racine :
+  plus d'installation Bun séparée. `package.json` (ce dossier) : `patchedDependencies` retiré.
+- Correctifs `iwer@2.3.0`, `three-bvh-csg@0.0.18`, `three@0.187.0` déplacés (`git mv`) vers `/patches`,
+  appliqués après `npm install` par `scripts/apply-patches.mjs` (`git apply`).
+- Versions de `bun.lock` reportées dans les `overrides` de la racine (`scripts/lock-versions-from-bun.mjs`).
+- `scripts/i18n-codemod.ts`, `i18n-literals.ts` (+ test) : importent l'API du compilateur TypeScript 6
+  (`@typescript/typescript6`), la racine installant une autre version majeure de `typescript`.
+- `geometry-script` : `dist/sandbox.js` (worker du bac à sable) est construit par `scripts/build-sandbox.mjs`
+  (esbuild) après `npm install` et avant `npm run build`, à la place de l'étape Bun du paquet.
+- `@pascal-app/plugin-bones` : copié du dépôt GitHub (commit `5679260`) dans `plugins/plugin-bones`, devenu
+  un workspace (début de C13). npm, contrairement à Bun, n'installait pas son dossier `data/` (champ
+  `files`). `package.json` réduit (ni scripts ni devDependencies) ; `apps/editor` le demande en `0.1.0`.
+- Racine : `ai`, `@ai-sdk/anthropic`, `@ai-sdk/openai` (outils de traduction de `scripts/i18n.ts`) et
+  `use-sync-external-store` (absent sous npm : les tests du viewer chargeaient un React d'un autre dossier)
+  déclarés aux versions de `bun.lock`.
+- `three-mesh-bvh` 0.9.18 déclaré à la racine : npm (sans peer dependencies) installait la 0.8.3 de drei, et
+  les découpes de murs (`three-bvh-csg`) ne donnaient plus les mêmes octets que la référence.
+- `@pascal-app/plugin-landscape` et `@pascal-app/plugin-bath-space` copiés eux aussi dans `plugins/` (C13).
+  Leurs boutons d'export PDF (planting schedule, estimate, bathroom inventory, project plans) appelaient
+  `exportSheetsToPdf` / `exportFloorplanPdf`, retirés en U1 (A1, un seul export PDF) : boutons, états et
+  modules `estimate-pages.ts`, `planting-schedule-pages.ts`, `inventory-pages.ts` (+ test) retirés. Les
+  exports CSV restent. (Avant U2a, Vite lisait un éditeur pré-construit qui masquait l'erreur.)
+- Seul changement visible : les boutons PDF des greffons paysage et salle de bain (ci-dessus). Tests Fabrics
+  et tests des paquets identiques à la référence.

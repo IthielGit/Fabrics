@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { compileMessageOrThrow } from '@lingui/message-utils/compileMessage'
 import { parsePo, stringifyPo } from 'pofile-ts'
-import ts from 'typescript'
+import ts from '@typescript/typescript6'
 import {
   annotatedState,
   checkTranslationEntries,

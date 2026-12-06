@@ -19,7 +19,7 @@ import { sceneToFabricsView } from '../scene/view/toFabricsView'
 import { buildFabricsIfc } from './exportIfc'
 import { importIfc } from './importIfc'
 
-const WASM = `${process.cwd()}/packages/pascal/node_modules/web-ifc/`.split(String.fromCharCode(92)).join('/')
+const WASM = `${process.cwd()}/node_modules/web-ifc/`.split(String.fromCharCode(92)).join('/')
 const NOW = new Date('2026-11-17T00:00:00Z')
 const SETS: [string, () => FabricsDocument][] = [
   ['HOUSE-01', house01],

@@ -1,18 +1,18 @@
 @import "tailwindcss";
 /* Éditeur de Pascal (M19 A2) : thème de ses composants et sources où Tailwind cherche ses classes. */
-@import "../packages/pascal/packages/viewer/dist/ui/theme.css";
+@import "../packages/pascal/packages/viewer/src/ui/theme.css";
 @source "../packages/pascal/packages/editor/src";
-@source "../packages/pascal/packages/viewer/dist";
-@source "../packages/pascal/packages/nodes/dist";
+@source "../packages/pascal/packages/viewer/src";
+@source "../packages/pascal/packages/nodes/src";
 @source "../packages/pascal/apps/editor/components";
-@source "../packages/pascal/node_modules/@pascal-app/plugin-trees/src";
-@source "../packages/pascal/node_modules/@pascal-app/plugin-environment/src";
-@source "../packages/pascal/node_modules/@pascal-app/plugin-pool/src";
-@source "../packages/pascal/node_modules/@pascal-app/plugin-landscape/src";
-@source "../packages/pascal/node_modules/@pascal-app/plugin-bath-space/src";
-@source "../packages/pascal/node_modules/@pascal-app/plugin-streetscape/src";
-@source "../packages/pascal/node_modules/@pascal-app/plugin-bones/src";
-@source "../packages/pascal/node_modules/@webxr/plugin/src";
+@source "../node_modules/@pascal-app/plugin-trees/src";
+@source "../node_modules/@pascal-app/plugin-environment/src";
+@source "../node_modules/@pascal-app/plugin-pool/src";
+@source "../node_modules/@pascal-app/plugin-landscape/src";
+@source "../node_modules/@pascal-app/plugin-bath-space/src";
+@source "../node_modules/@pascal-app/plugin-streetscape/src";
+@source "../node_modules/@pascal-app/plugin-bones/src";
+@source "../node_modules/@webxr/plugin/src";
 @import "./pascal-theme.css";
 
 @theme {

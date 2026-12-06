@@ -1,0 +1,25 @@
+{
+  "name": "@pascal-app/plugin-landscape",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Landscape design plugin for the Pascal editor.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sudhir9297/landscape-pascal-plugin.git"
+  },
+  "dependencies": {
+    "clipper-lib": "^6.4.2",
+    "polygon-clipping": "^0.15.7",
+    "@types/clipper-lib": "^6.4.0"
+  }
+}

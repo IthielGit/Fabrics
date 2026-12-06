@@ -4,13 +4,13 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## État actuel
 
-- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes). Suite : U1 à U10 enchaînés, essai à la fin (demande de l'utilisateur).
+- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes), U1 (doublons visibles), U2a (une seule installation npm). Suite : U1 à U10 enchaînés, essai à la fin (demande de l'utilisateur).
 - **Jalon précédent :** M24 Contrôles qualité, performance et sécurité (gate G7), en cours depuis le 2026-11-28 (plan replanifié : `docs/phases/M24-plan.md`, décisions `M24-decisions.md`). Fait : contrôles (24.1), imports et exports sûrs (24.2), ne rien perdre (24.3, sauvegarde, journal d'audit). **Reste** (plan à six sous-lots, `docs/03-ROADMAP.md`) : 24.4 plans d'essai et anti-régression, 24.5 performance (seuils D24-1), 24.6 revue et gate G7. **À faire de l'utilisateur** : lancer `supabase/m24-audit.sql` dans Supabase ; valider D24-1 à D24-9. M23 Bibliothèque de prix et DQE **terminé et validé par l'utilisateur le 2026-11-27 : gate G6 validé** ; contrôle des scripts SQL ajouté à `npm run check:all` (PGlite). M22 Échanges IFC **terminé et validé par l'utilisateur le 2026-11-24** (essai dans le navigateur et HOUSE-01 dans 2 visionneuses : **gate G5 validé**). M21 : sous-lots faits, essai de l'utilisateur OK le 2026-11-24 ; **gate G4 encore ouvert** (revue d'un métreur à faire). M20 : tous les sous-lots faits, essai de l'utilisateur OK le 2026-11-23 ; **gate G3 encore ouvert** (mesure à la règle confirmée et revue d'un professionnel à faire). M19 terminé, **gate G2 validé PASS par l'utilisateur le 2026-11-21**.
 - **Branche :** tout le travail se fait sur la branche `pascal` (commit + push sur `pascal`). `main` est la version en ligne : chaque push la redéploie. On fusionne `pascal` dans `main` seulement avec l'accord explicite de l'utilisateur, après un `npm run check:all` réussi (mises à jour M17 → M24 mises en production le 2026-12-04, correctifs le 2026-12-05).
 - **Lot Performance :** lots 1 et 2 faits (lot 2 le 2026-12-04, essai de l'utilisateur à faire) ; lot 3 remis à plus tard (voir « Idées »).
 - **Unités (2026-12-05) :** longueurs en cm partout (`280 cm`, `280,5 cm`), stockage inchangé ; essai de l’utilisateur à faire.
 - **Mise en ligne de M18 :** base faite le 2026-11-18 (sauvegarde `supabase/m18-backup.sql` vérifiée à 10/10 projets et 40/40 versions ; projets tests supprimés, aucune conversion lancée). Commande de build Cloudflare Pages changée par l'utilisateur et essayée sur l'aperçu de la branche (`docs/05-INSTALLATION.md`). Les tables `projects_backup_m18` et `project_versions_backup_m18` restent dans Supabase jusqu'à décision de l'utilisateur.
-- **Installation (depuis M17) :** `npm install` puis `npm run install:pascal` (Bun) ; vérification complète : `npm run check:all`
+- **Installation (depuis M24 bis U2a, 2026-12-06) :** `npm install` seul ; vérification complète : `npm run check:all`
 - **Avant M18 :** relire les calculs à la main de `fixtures/HOUSE-01`, `HOUSE-02`, `EDGE-01`
 - **Hors jalon (demande de l'utilisateur) :** taille de la page modifiable dans Propriétés (largeur, hauteur, formats proposés) pour plans et visuels
 - **Problèmes connus :** sur une machine chargée, quelques tests de Pascal dépassent leur délai de 5 s ou Bun s'arrête sans résultat (vu le 2026-11-18, passent seuls) ; le test de durée « 600 murs en moins de 200 ms » (`src/features/building/model.test.ts`) échoue parfois quand toute la suite tourne sur une machine chargée (passe seul) ; aucun test automatisé du rendu Konva (clics, poignées, glisser) : à contrôler à la main ; avertissement de taille de bundle au build (Konva, ~600 Ko, sans conséquence pour M1) ; voir D16 et D17 (lint = oxlint, TypeScript 7)
@@ -54,6 +54,25 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 | M25 Assistant IA (G8) | à faire | |
 
 ## Journal
+
+### 2026-12-06 — M24 bis · U2a Une seule installation npm : fait (U2b, déménagement, à suivre)
+
+- **Une seule commande `npm install`** : les paquets de `packages/pascal` sont des workspaces npm de la racine ;
+  plus de `npm run install:pascal` (Bun) ni de `npm run dev -- --force`. Bun ne sert plus qu'à `test:pascal`
+  jusqu'à U3.
+- Versions de `bun.lock` reportées dans les `overrides` (`scripts/lock-versions-from-bun.mjs`, `--check`) ;
+  correctifs de dépendances dans `/patches`, appliqués par `scripts/apply-patches.mjs` après l'installation ;
+  bac à sable des scripts de géométrie construit par `scripts/build-sandbox.mjs` (esbuild).
+- Greffons `plugin-bones`, `plugin-landscape`, `plugin-bath-space` copiés dans `packages/pascal/plugins/`
+  (npm n'installait pas les données de bones). `three-mesh-bvh` 0.9.18, `use-sync-external-store`, `ai`,
+  `@ai-sdk/*` déclarés à la racine aux versions de bun.
+- **Changement visible** : les boutons « Export … PDF » des panneaux Paysage et Salle de bain sont retirés.
+  Ils passaient par l'ancien export PDF retiré en U1 (A1) et cassaient le build depuis qu'il lit les sources ;
+  les exports CSV restent.
+- `tsconfig.app.json` : `nodes` lu par ses déclarations, pour que la vérification stricte de l'application ne
+  parcoure plus le code de l'éditeur.
+- **À faire par l'utilisateur avant la prochaine mise en ligne** : dans Cloudflare Pages, commande de build
+  `npm run build` (sinon `npm ci && npm run build`), voir `docs/05-INSTALLATION.md`.
 
 ### 2026-12-05 — M24 bis · U1 Doublons visibles : fait (A1, A4, A5 ; A2 en U5, A3 en U6)
 

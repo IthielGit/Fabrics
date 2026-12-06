@@ -7,9 +7,8 @@
 import { spawnSync } from 'node:child_process'
 
 const STEPS = [
-  // M18 : `src/features/scene/` importe la version compilée de `@pascal-app/core` (ADR 0002 § 5) ;
-  // les tests de Pascal ont besoin de tous ses paquets compilés (comme la CI).
-  ['Compilation des paquets de Pascal', ['run', 'build:pascal']],
+  // M24 bis, U2a : `npm run build` (`tsc -b`) compile aussi les paquets de Pascal (projets référencés) ;
+  // leurs tests (bun) lisent ces fichiers compilés.
   ['Build', ['run', 'build']],
   // Lot Performance 2 : l'accueil reste léger (budget de poids, sans moteur 3D), d'après le build.
   ['Poids de l’accueil (build)', ['run', 'check:weight']],

@@ -1,5 +1,5 @@
 {
-  "total": 6020,
+  "total": 6012,
   "deviations": {
     "src/App.tsx": 6,
     "src/components/auth/AuthLayout.tsx": 1,
@@ -96,7 +96,7 @@
     "src/i18n/pascalTexts.ts": 29,
     "src/i18n/runtime.tsx": 6,
     "src/i18n/useT.ts": 3,
-    "src/index.css": 22,
+    "src/index.css": 14,
     "src/pages/EditorPage.tsx": 5,
     "src/pages/HomePage.tsx": 1,
     "src/pages/lazyPages.ts": 6,
