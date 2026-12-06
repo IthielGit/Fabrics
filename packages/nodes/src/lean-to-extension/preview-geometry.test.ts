@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { LeanToExtensionNode, RoofSegmentNode } from '@fabrics/core'
 import { Mesh, MeshBasicMaterial } from 'three'
 import { resolveConicalLeanToPlacement } from './conical-host'

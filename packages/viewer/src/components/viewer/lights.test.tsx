@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test } from 'vitest'
 import { type SitePresentation, sceneRegistry } from '@fabrics/core'
 import { act, create } from '@react-three/test-renderer'
 import { BoxGeometry, Color, type DirectionalLight, Mesh, Vector3 } from 'three'

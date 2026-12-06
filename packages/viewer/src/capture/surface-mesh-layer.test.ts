@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { buildSurfaceMeshData } from './layers/surface-mesh-layer'
 
 describe('surface mesh layer', () => {

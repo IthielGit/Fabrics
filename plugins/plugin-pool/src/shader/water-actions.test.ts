@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { subscribePoolWaterActions, triggerPoolWaterAction } from './water-actions'
 
 describe('pool water actions', () => {

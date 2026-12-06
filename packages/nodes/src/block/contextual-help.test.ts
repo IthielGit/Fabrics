@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { getContextualHelpNodeExtension } from '@fabrics/editor'
 import { blockDefinition } from './definition'
 import useBlockEditSession from './edit-session'

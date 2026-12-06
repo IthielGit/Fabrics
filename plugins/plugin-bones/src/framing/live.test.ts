@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { computeLevel } from './compute'
 import { effectiveNodesFor, throttleTrailing } from './live'
 import { baselineConfig, baselineScene } from './baseline-scene'

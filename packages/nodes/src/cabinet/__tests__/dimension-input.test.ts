@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { parseCabinetDimensionInput } from '../dimension-input'
 
 test('cabinet dimension input follows the scoped locale', () => {

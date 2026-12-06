@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { reconcileSceneStructure } from '../../lib/structure-reconcile'
 import {
   type AnyNode,

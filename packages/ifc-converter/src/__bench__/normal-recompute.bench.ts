@@ -1,3 +1,4 @@
+import * as Bun from 'bun'
 import { emptyConversionReport, keepValidTriangles } from '../geometry-validity'
 
 // keepValidTriangles on a million-triangle grid whose every normal is NaN, so every vertex goes

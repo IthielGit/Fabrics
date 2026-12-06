@@ -64,6 +64,7 @@ export async function ensureWebRuntime(
 
   const source = await readRuntimeSource(options.sourceFile)
   const existing = await findInstalledRuntime(paths, source.version)
+  // oxlint-disable-next-line react/rules-of-hooks -- `useInstalled` n'est pas un hook React.
   if (existing) return { runtime: await useInstalled(paths, existing, options), installed: false }
   return withRuntimeInstallLock(
     paths,

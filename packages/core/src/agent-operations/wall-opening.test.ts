@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { DOOR_TYPE_SIZES } from '@fabrics/core/building'
 import { z } from 'zod'
 import { addDoorOutput, addWindowOutput, addWindowTool } from '../agent-tools'

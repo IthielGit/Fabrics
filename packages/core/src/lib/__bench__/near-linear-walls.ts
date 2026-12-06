@@ -1,3 +1,4 @@
+import * as Bun from 'bun'
 import { WallNode } from '../../schema'
 import { extractRooms } from '../room-graph'
 

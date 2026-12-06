@@ -1,4 +1,4 @@
-import { describe, expect, mock, test } from 'bun:test'
+import { describe, expect, test, vi } from 'vitest'
 import {
   advanceXRFrameWithoutDesktopRender,
   createXRFrameClock,
@@ -82,18 +82,18 @@ describe('takeOverXRFrameLoop', () => {
       type: 'app-camera',
     }
     const renderer = {
-      render: mock((_scene: unknown, camera: unknown) => {
+      render: vi.fn((_scene: unknown, camera: unknown) => {
         expect(camera).toBe(appCamera)
         expect(appCamera.parent).toBeNull()
         calls.push('render')
       }),
       xr: {
         cameraAutoUpdate: true,
-        getCamera: mock(() => {
+        getCamera: vi.fn(() => {
           calls.push('get-camera')
           return xrCamera
         }),
-        updateCamera: mock(() => {
+        updateCamera: vi.fn(() => {
           expect(appCamera.parent).toBe(xrOrigin)
           calls.push('update-camera')
         }),
@@ -110,11 +110,11 @@ describe('takeOverXRFrameLoop', () => {
     const appParent = { type: 'app-parent' }
     const appCamera = { parent: appParent }
     const renderer = {
-      render: mock(() => undefined),
+      render: vi.fn(() => undefined),
       xr: {
         cameraAutoUpdate: true,
-        getCamera: mock(() => ({ parent: { type: 'xr-origin' } })),
-        updateCamera: mock(() => {
+        getCamera: vi.fn(() => ({ parent: { type: 'xr-origin' } })),
+        updateCamera: vi.fn(() => {
           throw new Error('update failed')
         }),
       },
@@ -126,13 +126,13 @@ describe('takeOverXRFrameLoop', () => {
 
   test('restores automatic camera updates when an XR draw fails', () => {
     const renderer = {
-      render: mock(() => {
+      render: vi.fn(() => {
         throw new Error('draw failed')
       }),
       xr: {
         cameraAutoUpdate: true,
-        getCamera: mock(() => ({ type: 'xr-camera' })),
-        updateCamera: mock(() => undefined),
+        getCamera: vi.fn(() => ({ type: 'xr-camera' })),
+        updateCamera: vi.fn(() => undefined),
       },
     }
 
@@ -153,17 +153,17 @@ describe('takeOverXRFrameLoop', () => {
 
   test('disconnects R3F and installs the renderer-owned XR frame loop', async () => {
     const calls: string[] = []
-    const setAnimationLoop = mock(async (callback: XRFrameRequestCallback | null) => {
+    const setAnimationLoop = vi.fn(async (callback: XRFrameRequestCallback | null) => {
       calls.push(callback ? 'set-loop' : 'clear-loop')
     })
     const renderer = {
       setAnimationLoop,
-      setPixelRatio: mock((dpr: number) => calls.push(`dpr:${dpr}`)),
-      setSize: mock((width: number, height: number) => calls.push(`size:${width}x${height}`)),
+      setPixelRatio: vi.fn((dpr: number) => calls.push(`dpr:${dpr}`)),
+      setSize: vi.fn((width: number, height: number) => calls.push(`size:${width}x${height}`)),
       xr: { enabled: false, isPresenting: false },
     }
     const r3fXR = {
-      disconnect: mock(() => calls.push('disconnect')),
+      disconnect: vi.fn(() => calls.push('disconnect')),
     }
     const renderFrame = (() => undefined) as XRFrameRequestCallback
 
@@ -184,11 +184,11 @@ describe('takeOverXRFrameLoop', () => {
   })
 
   test('keeps Three’s XR wrapper alive until the presenting session ends', async () => {
-    const setAnimationLoop = mock(async () => undefined)
+    const setAnimationLoop = vi.fn(async () => undefined)
     const renderer = {
       setAnimationLoop,
-      setPixelRatio: mock(() => undefined),
-      setSize: mock(() => undefined),
+      setPixelRatio: vi.fn(() => undefined),
+      setSize: vi.fn(() => undefined),
       xr: { enabled: false, isPresenting: false },
     }
 

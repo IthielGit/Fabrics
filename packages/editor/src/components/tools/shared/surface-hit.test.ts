@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { type ItemEvent, ItemNode, sceneRegistry } from '@fabrics/core'
 import { Group, Matrix3, Vector3 } from 'three'
 import { itemEventToSurfaceHit } from './surface-hit'

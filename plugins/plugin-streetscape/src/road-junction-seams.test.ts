@@ -1,4 +1,5 @@
-import { expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { expect, test } from 'vitest'
 import {
   buildRoadJunctionSeams,
   mergeCollidingJunctionSurfaces,
@@ -218,7 +219,7 @@ test('concave junction triangulation covers the polygon without overlapping cent
 
 test('captured Times Square roads produce matching mouths for every imported junction', async () => {
   const node = RoadNetworkNode.parse(
-    await Bun.file(`${import.meta.dir}/__fixtures__/osm-times-square-roads.json`).json(),
+    await Bun.file(`${import.meta.dirname}/__fixtures__/osm-times-square-roads.json`).json(),
   )
   const profiles = buildRoadTransitionProfiles(node)
   const junctions = Object.values(node.graphNodes).flatMap((center) => {

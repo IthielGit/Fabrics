@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { sceneRegistry, useInteractive, useScene, WindowNode } from '@fabrics/core'
 import { advanceWindowAnimations, buildWindowPreviewMesh, poseWindowMovingParts } from '../../index'
 import { pendingWindowAnimationRebuilds } from './window-system'

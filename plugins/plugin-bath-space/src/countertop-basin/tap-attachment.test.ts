@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { BaseNode, LevelNode, nodeType, objectId, nodeRegistry, registerNode, useScene, type AnyNode, type AnyNodeId, type AnyNodeDefinition } from '@fabrics/core'
 import { z } from 'zod'
 import { Group, Mesh, BoxGeometry, MeshBasicMaterial } from 'three'

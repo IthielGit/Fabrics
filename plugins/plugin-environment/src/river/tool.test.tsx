@@ -8,7 +8,7 @@ import {
 import { useEditor, useInteractionScope } from '@fabrics/editor'
 import { useViewer } from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { StrictMode, type ComponentType, type ReactNode } from 'react'
 import { OrthographicCamera, Raycaster, Vector2, Vector3 } from 'three'
 import { activateRiverTool } from '../pascal-tool-actions'

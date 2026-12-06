@@ -1,4 +1,4 @@
-import { afterAll, afterEach, describe, expect, spyOn, test } from 'bun:test'
+import { afterAll, afterEach, describe, expect, test, vi } from 'vitest'
 import { sceneRegistry, useScene } from '@fabrics/core'
 import * as viewerExports from '@fabrics/viewer'
 import { SCENE_LAYER, useViewer } from '@fabrics/viewer'
@@ -26,7 +26,7 @@ let nowMs = 0
 const wakeRef: { current: ReturnType<typeof setTimeout> | null } = { current: null }
 const runFrame = (_state?: unknown, _delta?: number) => runBatchFrame(() => undefined, wakeRef)
 
-const performanceNow = spyOn(performance, 'now').mockImplementation(() => nowMs)
+const performanceNow = vi.spyOn(performance, 'now').mockImplementation(() => nowMs)
 
 const registeredIds: string[] = []
 const originalViewer = useViewer.getState()
@@ -271,7 +271,7 @@ test('merged wall batches are stripped from GLB exports', () => {
 test('wall batches keep waiting for pending neighbours even after the dirty census is clean', () => {
   const { root, walls } = setupBatchedLevel()
   let pending = 1
-  const queue = spyOn(viewerExports, 'getPendingWallRebuildCount').mockImplementation(() => pending)
+  const queue = vi.spyOn(viewerExports, 'getPendingWallRebuildCount').mockImplementation(() => pending)
   try {
     useViewer.setState({ wallMode: 'down' })
     runFrame()
@@ -294,7 +294,7 @@ test('wall batches keep waiting for pending neighbours even after the dirty cens
 
 test('walls still rising stay out of the merge; their level merges once the rise ends', () => {
   const rising = new Set(Array.from({ length: 8 }, (_, index) => `wall_${index}`))
-  const revealing = spyOn(viewerExports, 'isNodeRevealing').mockImplementation((id) =>
+  const revealing = vi.spyOn(viewerExports, 'isNodeRevealing').mockImplementation((id) =>
     rising.has(id),
   )
   try {
@@ -343,7 +343,7 @@ test('batched walls whose reverse play begins draw themselves again, and the lev
   const { root, walls } = setupBatchedLevel()
   expect(walls.every((wall) => !wall.layers.isEnabled(SCENE_LAYER))).toBe(true)
   const going = new Set<string>()
-  const revealing = spyOn(viewerExports, 'isNodeRevealing').mockImplementation((id) =>
+  const revealing = vi.spyOn(viewerExports, 'isNodeRevealing').mockImplementation((id) =>
     going.has(id),
   )
   try {

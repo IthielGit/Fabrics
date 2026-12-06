@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, WallNode } from '../schema'
 import { FRAMING_POST_SIZES } from './framing-post'
 import { PORCH_POST_SETBACK, planPorchFraming } from './porch-framing'

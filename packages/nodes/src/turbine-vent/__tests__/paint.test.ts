@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Group, Mesh, MeshBasicMaterial } from 'three'
 import { resolveTurbineVentMaterialRole, turbineVentPaint } from '../paint'
 import { TurbineVentNode } from '../schema'

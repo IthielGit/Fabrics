@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { parseStreetName, sameStreet } from './street-name'
 
 describe('parseStreetName (USPS Pub. 28)', () => {

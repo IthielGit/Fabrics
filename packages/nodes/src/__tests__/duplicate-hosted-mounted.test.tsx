@@ -1,4 +1,4 @@
-import { expect, spyOn, test } from 'bun:test'
+import { expect, test, vi } from 'vitest'
 import * as Core from '@fabrics/core'
 import {
   type AnyNode,
@@ -240,7 +240,7 @@ for (const mover of ['catalog', 'registry'] as const)
           const targets = new Set([copy.id, target.id, ...target.children])
           const update = useScene.getState().updateNodes
           // Capture an attempted cycle before it can hang renderer/store ancestor walks.
-          writes = spyOn(useScene.getState(), 'updateNodes').mockImplementation((updates) => {
+          writes = vi.spyOn(useScene.getState(), 'updateNodes').mockImplementation((updates) => {
             if (
               updates.some(
                 (u) => u.id === copy.id && u.data.parentId && targets.has(u.data.parentId),
@@ -364,7 +364,7 @@ for (const view of ['3d', '2d'])
     const before = snapshot()
     const commits: unknown[] = []
     const unsubscribe = subscribeSceneCommits((c) => commits.push(c))
-    const changes = spyOn(useScene.getState(), 'applyNodeChanges')
+    const changes = vi.spyOn(useScene.getState(), 'applyNodeChanges')
     const renderer = await create(
       <StrictMode>
         <Scene menu />
@@ -811,7 +811,7 @@ for (const route of ['item', 'item-events', 'registry', '2d'])
     const { root } = lifecycleFixture(route.startsWith('item') ? 'item' : 'procedural-item', false)
     select(root, route === '2d' ? '2d' : '3d')
     const reported: unknown[] = []
-    const report = spyOn(globalThis, 'reportError').mockImplementation((error) =>
+    const report = vi.spyOn(globalThis, 'reportError').mockImplementation((error) =>
       reported.push(error),
     )
     const renderer = await create(
@@ -823,13 +823,13 @@ for (const route of ['item', 'item-events', 'registry', '2d'])
     const target = route === 'item' ? usePlacementPreview.getState() : window
     const method = route === 'item' ? 'set' : 'addEventListener'
     const original = (target as any)[method].bind(target)
-    const setup = spyOn(target as any, method).mockImplementation((...args: any[]) => {
+    const setup = vi.spyOn(target as any, method).mockImplementation((...args: any[]) => {
       if (route === 'item' || args[0] === 'pointerup')
         throw new Error('injected mover setup failure')
       return original(...args)
     })
-    const errors = spyOn(console, 'error').mockImplementation(() => {})
-    const listeners = spyOn(emitter, 'on')
+    const errors = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const listeners = vi.spyOn(emitter, 'on')
     try {
       await renderer.update(
         <SetupBoundary>
@@ -1232,7 +1232,7 @@ for (const view of ['3d', '2d'])
     test(`a scene subscriber that throws on drop rolls the drop back (${view} ${kind})`, async () => {
       const { root } = interactionFixture(kind)
       select(root, view)
-      const listeners = spyOn(window, 'addEventListener')
+      const listeners = vi.spyOn(window, 'addEventListener')
       const renderer = await create(<Scene menu />)
       let unsubscribe = () => {}
       try {
@@ -1302,7 +1302,7 @@ for (const view of ['2d', '3d'])
           genericPlanDOM()
           const indicators: any[] = []
           const createElement = document.createElementNS.bind(document)
-          const elements = spyOn(document, 'createElementNS').mockImplementation(
+          const elements = vi.spyOn(document, 'createElementNS').mockImplementation(
             (...args: any[]) => {
               const element = createElement(...(args as [string, string]))
               const attributes: Record<string, string> = {}
@@ -1441,7 +1441,7 @@ for (const view of ['3d', '2d'])
         const before = snapshot()
         const adopt =
           adoption === 'refused'
-            ? spyOn(useInteractionScope.getState(), 'adoptSubtree').mockReturnValue(false)
+            ? vi.spyOn(useInteractionScope.getState(), 'adoptSubtree').mockReturnValue(false)
             : null
         const renderer = await create(
           <Scene
@@ -1472,7 +1472,7 @@ for (const kind of ['item', 'shelf', 'procedural-item', 'cabinet'])
       const { root } = interactionFixture(kind)
       select(root)
       const before = snapshot()
-      const adopt = spyOn(useInteractionScope.getState(), 'adoptSubtree').mockReturnValue(false)
+      const adopt = vi.spyOn(useInteractionScope.getState(), 'adoptSubtree').mockReturnValue(false)
       const renderer = await create(<Scene menu panes={panesFor('3d')} />)
       try {
         const copy = await duplicate(renderer)

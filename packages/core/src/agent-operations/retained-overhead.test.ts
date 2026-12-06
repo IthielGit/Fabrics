@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { sceneViewInterior, verifyScene } from '@fabrics/core/agent-operations'
 import {
   type AnyNode,

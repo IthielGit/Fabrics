@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { RunSurfaceTarget } from './distribution-run-contract'
 import { findNearestPort3D, findNearestPortXZ, type ScenePort } from './ports'
 

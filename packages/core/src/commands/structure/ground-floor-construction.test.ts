@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { groundFloorConstruction } from '../../lib/floor-foundation-datum'
 import { wallSupportForNodes } from '../../lib/opening-floor-datum'
 import {

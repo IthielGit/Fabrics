@@ -1,5 +1,6 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { circuitColor } from './circuit-colors'
+import * as __required0 from './circuit-colors'
 
 const rgb = (hex: string): [number, number, number] => [
   Number.parseInt(hex.slice(1, 3), 16),
@@ -124,7 +125,7 @@ describe('circuit colors (checklist E3)', () => {
 
   test('the legend zone hint for EXT-1 is a family hint, never the raw lowercased id', () => {
     const { circuitZoneHint } =
-      require('./circuit-colors') as typeof import('./circuit-colors')
+      __required0
     expect(circuitZoneHint('EXT-1')).toContain('outdoor')
     expect(circuitZoneHint('EXT-1')).not.toBe('ext-1')
   })
@@ -133,7 +134,7 @@ describe('circuit colors (checklist E3)', () => {
 describe('plumbing pipe colors — WH T&P discharge (B20 closing round)', () => {
   test('wh-tp-* joins the hot supply family — a null tone resurrected the LOD-200 legend row', () => {
     const { plumbingPipeColor, PLUMBING_COLORS } =
-      require('./circuit-colors') as typeof import('./circuit-colors')
+      __required0
     expect(plumbingPipeColor('wh-tp-discharge')).toBe(PLUMBING_COLORS.hot)
     // the room-category fallback ids stay null (their single-tint contract)
     expect(plumbingPipeColor('r_bath')).toBeNull()

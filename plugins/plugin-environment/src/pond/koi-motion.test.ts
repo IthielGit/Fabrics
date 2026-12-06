@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Group, InstancedMesh, Matrix4, Vector3, type Object3D } from 'three'
 import type { PondSurface } from './basin'
 import {

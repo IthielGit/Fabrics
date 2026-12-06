@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { createZone, divideZone, structureChangeBatch } from '../commands/structure'
 import { type AnyNode, type AnyNodeId, CeilingNode, LevelNode, WallNode, ZoneNode } from '../schema'
 import { subscribeSceneCommits } from '../store/history-control'

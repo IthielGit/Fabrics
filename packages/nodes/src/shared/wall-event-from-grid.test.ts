@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { BuildingNode, type GridEvent, LevelNode, WallNode } from '@fabrics/core'
 import { BoxGeometry, Group, Matrix3, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three'
 import { wallEventFromGrid } from './wall-event-from-grid'

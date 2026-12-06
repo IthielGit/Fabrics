@@ -1,4 +1,4 @@
-import { afterAll, beforeEach, describe, expect, mock, test } from 'bun:test'
+import { afterAll, beforeEach, describe, expect, test, vi } from 'vitest'
 
 // bun's mock.module poisons the module registry for EVERY test file that
 // runs after this one in the same process — capture the real modules and
@@ -7,19 +7,19 @@ import { afterAll, beforeEach, describe, expect, mock, test } from 'bun:test'
 const realOperations = await import('@fabrics/mcp/operations')
 const realStorage = await import('@fabrics/mcp/storage')
 afterAll(() => {
-  mock.module('@fabrics/mcp/operations', () => realOperations)
-  mock.module('@fabrics/mcp/storage', () => realStorage)
+  vi.doMock('@fabrics/mcp/operations', () => realOperations)
+  vi.doMock('@fabrics/mcp/storage', () => realStorage)
 })
 
 describe('getSceneStore', () => {
   beforeEach(() => {
-    mock.module('@fabrics/mcp/operations', () => ({
+    vi.doMock('@fabrics/mcp/operations', () => ({
       createSceneOperations: ({ store }: { store: unknown }) => ({
         __store: store,
         hasStore: true,
       }),
     }))
-    mock.module('@fabrics/mcp/storage', () => {
+    vi.doMock('@fabrics/mcp/storage', () => {
       let callCount = 0
       return {
         createSceneStore: async (_env?: NodeJS.ProcessEnv) => {

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { WindowNode } from '@fabrics/core'
 import { windowParametrics } from './parametrics'
 

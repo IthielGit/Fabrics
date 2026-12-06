@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { isAgentRefusal } from '../agent-tools/refusal'
 import { getCatalogMaterialById } from '../material-library'
 import { finishSurface, nearestLibraryMaterials, requireMaterialRef } from './material-refs'

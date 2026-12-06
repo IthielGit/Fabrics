@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   type AnyNodeId,
@@ -238,7 +238,7 @@ describe('opening move history session', () => {
       useEditor.getState().setMovingNode(original)
       await preloadRegistryToolModules(definition.kind)
       const renderer = await create(createElement(ToolManager))
-      const now = spyOn(performance, 'now').mockReturnValue(performance.now() + 1000)
+      const now = vi.spyOn(performance, 'now').mockReturnValue(performance.now() + 1000)
       try {
         expect(useScene.getState().nodes[original.id]!.metadata?.isTransient).toBe(true)
         expect(getSavedSceneDocument().nodes[original.id]).toEqual(original)

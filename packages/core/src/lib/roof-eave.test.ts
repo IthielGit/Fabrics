@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { RoofSegmentNode } from '../schema/nodes/roof-segment'
 import { LUMBER_DEPTH, ROOF_BUILD_UP_PRESETS, roofBuildUpPatch } from './build-up'
 import {

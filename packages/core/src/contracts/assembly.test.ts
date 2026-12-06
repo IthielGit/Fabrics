@@ -6,7 +6,7 @@
  * rule). Wall and roof rendering must reproduce these numbers; the fixtures
  * pin the stacking datum against explicit layer boundaries.
  */
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { z } from 'zod'
 import { resolveAssemblyStack } from '../lib/assembly-stack'
 import { Assembly, type AssemblyLayer } from '../schema/assembly'

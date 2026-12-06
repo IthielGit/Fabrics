@@ -12,7 +12,7 @@
  *   box instead of fetched;
  * - fake timers: `settle()` and `advance()` move time, nothing waits on the wall clock.
  */
-import { afterEach, beforeAll, beforeEach, jest, spyOn } from 'bun:test'
+import { afterEach, beforeAll, beforeEach, vi } from 'vitest'
 import {
   type AnyNode,
   type BuildingNode,
@@ -161,7 +161,7 @@ function stubGlobals() {
 }
 
 function stubModels(size: () => (url: string) => Size) {
-  return spyOn(ItemGLTFLoader.prototype, 'load').mockImplementation((url, onLoad) => {
+  return vi.spyOn(ItemGLTFLoader.prototype, 'load').mockImplementation((url, onLoad) => {
     const [width, height, depth] = size()(url)
     const scene = new Group()
     scene.add(
@@ -210,18 +210,18 @@ export function installMountedScene(options: MountedSceneOptions = {}): MountedS
   beforeAll(() => loadLazyModules(options.nodes ?? builtinPlugin.nodes!))
 
   beforeEach(() => {
-    jest.useFakeTimers()
+    vi.useFakeTimers()
     modelSize = defaultSize
     animationFrames.length = 0
     const stores = [useScene, useEditor, useViewer, useInteractionScope] as const
     const saved = stores.map((store) => store.getState())
     const restoreGlobals = stubGlobals()
-    const html = spyOn(
+    const html = vi.spyOn(
       Html as unknown as { render: (props: { children?: ReactNode }) => ReactNode },
       'render',
     ).mockImplementation(options.html ?? (() => null))
     const portal = options.portal
-      ? spyOn(ReactDOM, 'createPortal').mockImplementation((children) => {
+      ? vi.mocked(ReactDOM.createPortal).mockImplementation((children) => {
           options.portal!(children)
           return null as never
         })
@@ -246,7 +246,7 @@ export function installMountedScene(options: MountedSceneOptions = {}): MountedS
         (store.setState as (state: unknown, replace: true) => void)(saved[i], true)
       restoreRegistry()
       restoreGlobals()
-      jest.useRealTimers()
+      vi.useRealTimers()
     }
   })
   afterEach(async () => {
@@ -271,7 +271,7 @@ export async function mount(element: ReactElement) {
 /** Moves virtual time by `ms`, firing due timers inside `act`. */
 export async function advance(ms = FRAME_MS) {
   await act(async () => {
-    jest.advanceTimersByTime(ms)
+    vi.advanceTimersByTime(ms)
   })
 }
 

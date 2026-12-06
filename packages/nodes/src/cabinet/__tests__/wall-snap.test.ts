@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, type AnyNodeId, DoorNode, LevelNode, WallNode } from '@fabrics/core'
 import type { WallHit } from '../../shared/wall-attach-target'
 import { cabinetDefinition } from '../definition'

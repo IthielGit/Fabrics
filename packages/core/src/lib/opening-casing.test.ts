@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { openingExteriorFace } from '../index'
 import { type AnyNode, DoorNode, RoofSegmentNode, WallNode, WindowNode } from '../schema'
 import {

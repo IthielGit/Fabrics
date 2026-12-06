@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { resolveServicePlacement, SERVICE_BODY } from './placement'
 import { SERVICE_TYPES, ServiceNode } from './schema'
 

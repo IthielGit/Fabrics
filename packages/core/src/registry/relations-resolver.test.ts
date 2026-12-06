@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { z } from 'zod'
 import type { AnyNode, AnyNodeId } from '../schema/types'
 import { nodeRegistry, registerNode } from './registry'

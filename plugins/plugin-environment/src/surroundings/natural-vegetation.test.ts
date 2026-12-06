@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { deriveNaturalVegetationPlan, NATURAL_VEGETATION_TILE_SIZE } from './natural-vegetation'
 
 const boundary = [

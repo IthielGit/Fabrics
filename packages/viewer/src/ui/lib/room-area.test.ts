@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { formatRoomArea } from './room-area'
 
 test('a room area reads in the active unit system', () => {

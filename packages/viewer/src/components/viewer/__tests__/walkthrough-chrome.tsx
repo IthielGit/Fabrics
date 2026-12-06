@@ -1,4 +1,4 @@
-import { mock } from 'bun:test'
+import { vi } from 'vitest'
 import * as drei from '@react-three/drei'
 import { extend } from '@react-three/fiber'
 import type { ReactNode } from 'react'
@@ -20,7 +20,7 @@ console.warn = (...args) => {
   if (String(args[0]).startsWith('Text is not allowed in the R3F tree!')) return
   warn(...args)
 }
-mock.module('@react-three/drei', () => ({
+vi.mock('@react-three/drei', () => ({
   ...drei,
   Html: ({ children }: { children: ReactNode }) => (
     <group userData={{ html: renderToStaticMarkup(children) }} />

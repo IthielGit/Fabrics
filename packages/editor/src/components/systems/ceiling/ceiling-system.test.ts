@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { BuildingNode, CeilingNode, LevelNode, useScene } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { act, createRoot } from '@react-three/fiber'

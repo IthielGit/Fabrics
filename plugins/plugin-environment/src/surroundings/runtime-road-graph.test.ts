@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { deriveBoundarySegments, type FrontageContext, type Point2 } from './frontages'
 import {
   deriveSurroundingsLayout,

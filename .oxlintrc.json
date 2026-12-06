@@ -1,9 +1,236 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "ignorePatterns": ["packages/**", "apps/**", "plugins/**", "tooling/**", "scripts/i18n*.ts", "scripts/bun-preload-three.ts", "fixtures/viewer-live/**", "collab-server/**", "baseline/**"],
+  "plugins": [
+    "react",
+    "typescript",
+    "oxc"
+  ],
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/.next/**",
+    "**/public/**",
+    "**/__fixtures__/**",
+    "collab-server/**",
+    "baseline/**",
+    "packages/editor/src/i18n/locales/**/messages.ts",
+    "packages/core/src/i18n/english-formatting-fallback.ts",
+    "packages/nodes/src/i18n/definition-messages.ts"
+  ],
   "rules": {
     "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+    "react/only-export-components": [
+      "warn",
+      {
+        "allowConstantExport": true
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "packages/**",
+        "apps/**",
+        "plugins/**",
+        "tooling/**",
+        "scripts/i18n*.ts",
+        "fixtures/viewer-live/**"
+      ],
+      "rules": {
+        "react/only-export-components": "off",
+        "no-unused-vars": "off",
+        "no-unused-expressions": "off",
+        "react-hooks/exhaustive-deps": "off",
+        "no-control-regex": "off",
+        "no-loss-of-precision": "off",
+        "oxc/erasing-op": "off",
+        "no-unsafe-optional-chaining": "off",
+        "no-dupe-keys": "off",
+        "react/no-children-prop": "off",
+        "react/set-state-in-effect": "off",
+        "react/refs": "off",
+        "react/immutability": "off",
+        "react/preserve-manual-memoization": "off",
+        "react/static-components": "off",
+        "react/use-memo": "off",
+        "react/globals": "off",
+        "react/purity": "off",
+        "react/void-use-memo": "off",
+        "react/incompatible-library": "off",
+        "react/no-did-update-set-state": "off"
+      }
+    },
+    {
+      "files": [
+        "packages/editor/**",
+        "packages/viewer/**",
+        "packages/core/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@fabrics/nodes",
+                "message": "Les modules de base n'importent pas @fabrics/nodes : passer par nodeRegistry.get(kind). See docs/02-ARCHITECTURE.md (sens des dépendances : core → viewer → editor ; nodes via nodeRegistry)."
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "@fabrics/nodes/**",
+                  "**/nodes/src",
+                  "**/nodes/src/**"
+                ],
+                "message": "Les modules de base n'importent pas @fabrics/nodes : passer par nodeRegistry.get(kind). See docs/02-ARCHITECTURE.md (sens des dépendances : core → viewer → editor ; nodes via nodeRegistry)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "packages/core/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@fabrics/nodes",
+                "message": "Les modules de base n'importent pas @fabrics/nodes : passer par nodeRegistry.get(kind). See docs/02-ARCHITECTURE.md (sens des dépendances : core → viewer → editor ; nodes via nodeRegistry)."
+              },
+              {
+                "name": "@fabrics/viewer",
+                "message": "core est sous viewer et editor. See docs/02-ARCHITECTURE.md (sens des dépendances : core → viewer → editor ; nodes via nodeRegistry)."
+              },
+              {
+                "name": "@fabrics/editor",
+                "message": "core est sous viewer et editor. See docs/02-ARCHITECTURE.md (sens des dépendances : core → viewer → editor ; nodes via nodeRegistry)."
+              },
+              {
+                "name": "three",
+                "message": "core tourne sans écran : pas d'import de three (types seulement). See docs/02-ARCHITECTURE.md (sens des dépendances : core → viewer → editor ; nodes via nodeRegistry).",
+                "allowTypeImports": true
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "@fabrics/nodes/**",
+                  "**/nodes/src",
+                  "**/nodes/src/**",
+                  "@fabrics/viewer/**",
+                  "**/viewer/src",
+                  "**/viewer/src/**",
+                  "@fabrics/editor/**",
+                  "**/editor/src",
+                  "**/editor/src/**"
+                ],
+                "message": "core est sous viewer, editor et nodes. See docs/02-ARCHITECTURE.md (sens des dépendances : core → viewer → editor ; nodes via nodeRegistry)."
+              },
+              {
+                "group": [
+                  "three/**",
+                  "@react-three/**"
+                ],
+                "message": "core tourne sans écran : pas de three ni @react-three. See docs/02-ARCHITECTURE.md (sens des dépendances : core → viewer → editor ; nodes via nodeRegistry).",
+                "allowTypeImports": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "packages/core/**/*.test.ts",
+        "packages/core/**/*.test.tsx"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@fabrics/nodes",
+                "message": "Les modules de base n'importent pas @fabrics/nodes : passer par nodeRegistry.get(kind). See docs/02-ARCHITECTURE.md (sens des dépendances : core → viewer → editor ; nodes via nodeRegistry)."
+              },
+              {
+                "name": "@fabrics/viewer",
+                "message": "See docs/02-ARCHITECTURE.md (sens des dépendances : core → viewer → editor ; nodes via nodeRegistry)."
+              },
+              {
+                "name": "@fabrics/editor",
+                "message": "See docs/02-ARCHITECTURE.md (sens des dépendances : core → viewer → editor ; nodes via nodeRegistry)."
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "@fabrics/nodes/**",
+                  "**/nodes/src",
+                  "**/nodes/src/**",
+                  "@fabrics/viewer/**",
+                  "**/viewer/src",
+                  "**/viewer/src/**",
+                  "@fabrics/editor/**",
+                  "**/editor/src",
+                  "**/editor/src/**"
+                ],
+                "message": "See docs/02-ARCHITECTURE.md (sens des dépendances : core → viewer → editor ; nodes via nodeRegistry)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "packages/viewer/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@fabrics/nodes",
+                "message": "Les modules de base n'importent pas @fabrics/nodes : passer par nodeRegistry.get(kind). See docs/02-ARCHITECTURE.md (sens des dépendances : core → viewer → editor ; nodes via nodeRegistry)."
+              },
+              {
+                "name": "@fabrics/editor",
+                "message": "Le viewer ne connaît pas l'éditeur : passer ce qu'il faut par ses props ou le registre. See docs/02-ARCHITECTURE.md (sens des dépendances : core → viewer → editor ; nodes via nodeRegistry)."
+              },
+              {
+                "name": "next",
+                "message": "Le viewer tourne dans tout hôte React. See docs/02-ARCHITECTURE.md (sens des dépendances : core → viewer → editor ; nodes via nodeRegistry)."
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "@fabrics/nodes/**",
+                  "**/nodes/src",
+                  "**/nodes/src/**",
+                  "@fabrics/editor/**",
+                  "**/editor/src",
+                  "**/editor/src/**"
+                ],
+                "message": "Le viewer ne connaît ni l'éditeur ni nodes. See docs/02-ARCHITECTURE.md (sens des dépendances : core → viewer → editor ; nodes via nodeRegistry)."
+              },
+              {
+                "group": [
+                  "next/**"
+                ],
+                "message": "Le viewer tourne dans tout hôte React. See docs/02-ARCHITECTURE.md (sens des dépendances : core → viewer → editor ; nodes via nodeRegistry)."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
 }

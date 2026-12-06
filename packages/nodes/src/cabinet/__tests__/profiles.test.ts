@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { cabinetDimensionProfileById, cabinetDimensionProfileId } from '../profiles'
 
 test('recognizes the metric base profile', () => {

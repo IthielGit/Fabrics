@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { usePoolStairStore } from './store'
 
 describe('pool stair preset selection', () => {

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { poolOutlineInsertIndices, visiblePoolOutlineAnchors } from './outline-control-visibility'
 import type { PoolPoint } from '../core/schema'
 

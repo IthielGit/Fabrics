@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -120,6 +120,7 @@ describe('the design brief over MCP', () => {
   let directory: string
   let bridge: SceneBridge
   let client: Client
+  let store: SqliteSceneStore | undefined
   let compiles: number
   let levelId: string
   let zoneId: string
@@ -170,7 +171,7 @@ describe('the design brief over MCP', () => {
     bridge.setActiveScene({ id: 'scene_brief', name: 'Brief' } as never)
     const server = createPascalMcpServer({
       bridge,
-      store: new SqliteSceneStore({ databasePath: join(directory, 'pascal.db') }),
+      store: (store = new SqliteSceneStore({ databasePath: join(directory, 'pascal.db') })),
       geometryScripts: host,
       catalog,
     })
@@ -185,7 +186,8 @@ describe('the design brief over MCP', () => {
 
   afterEach(async () => {
     await client.close()
-    rmSync(directory, { recursive: true, force: true })
+    store?.close()
+    rmSync(directory, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })
   })
 
   test('before a brief nothing is placed or made, and the room, its finishes and the catalog’s reads are open', async () => {

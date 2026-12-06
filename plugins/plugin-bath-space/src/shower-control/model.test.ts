@@ -1,4 +1,4 @@
-import { test, expect } from 'bun:test'
+import { test, expect } from 'vitest'
 import { WallNode, LevelNode, type AnyNode, type GeometryContext } from '@fabrics/core'
 import { Mesh, Vector3, Euler, Quaternion } from 'three'
 import {

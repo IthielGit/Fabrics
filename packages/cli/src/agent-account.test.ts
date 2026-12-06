@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { agentClaimHandoffUrl, getAgentStatus, startAgentClaim } from './agent-account.js'
 import { CliError } from './errors.js'
 

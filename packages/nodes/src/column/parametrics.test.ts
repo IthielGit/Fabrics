@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { ColumnNode, LeanToExtensionNode } from '@fabrics/core'
 import { columnParametrics } from './parametrics'
 

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { Box3, Vector3 } from 'three'
 import { getSkimmerPortsLocal } from './ports'
 import { PoolSkimmerNode } from './schema'

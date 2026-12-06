@@ -1,4 +1,4 @@
-import { describe, expect, spyOn, test } from 'bun:test'
+import { describe, expect, test, vi } from 'vitest'
 import { readdirSync, readFileSync } from 'node:fs'
 import clipping from 'polygon-clipping'
 import { buildFloorPlates, footprintIoU, slabFootprint } from '../lib/floor-plates'
@@ -124,7 +124,7 @@ describe('M4/M5 trimmed production levels', () => {
     '$sceneId $levelId is deterministic, pure and stable across the server reload',
     ({ nodes }) => {
       const original = JSON.stringify(nodes)
-      const warning = spyOn(console, 'warn').mockImplementation(() => {})
+      const warning = vi.spyOn(console, 'warn').mockImplementation(() => {})
       try {
         const after = migrate(nodes)
         expect(JSON.stringify(nodes)).toBe(original)

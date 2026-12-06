@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AlignmentAnchor, bboxAnchors, resolveAlignment } from './alignment'
 
 function center(nodeId: string, x: number, z: number): AlignmentAnchor {

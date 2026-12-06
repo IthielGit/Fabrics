@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { planAutomaticDownspouts } from './automatic-downspout'
 import { DownspoutNode } from './downspout'
 import { GutterNode } from './gutter'

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { CORNER_BLOCK_NOTES, cornerHintRows } from './use-corner-snap-hint'
 
 // The HUD near a wall end: what a click does where a window can join, and why not where it cannot,

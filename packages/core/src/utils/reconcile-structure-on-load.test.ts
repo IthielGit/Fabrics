@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { reconcileSceneStructure } from '../lib/structure-reconcile'
 import {
   type AnyNode,

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { DEFAULT_LEVEL_HEIGHT, LevelNode, type Polygon, roomCounts } from '@fabrics/core'
 import { ZoneNode } from '@fabrics/core/schema'
 import { Matrix4, Object3D, PerspectiveCamera, Vector3 } from 'three'

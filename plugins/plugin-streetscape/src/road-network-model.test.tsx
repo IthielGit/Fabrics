@@ -1,4 +1,5 @@
-import { describe, expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { describe, expect, test } from 'vitest'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import {
@@ -517,7 +518,7 @@ describe('road WebGPU resource lifecycle', () => {
 })
 
 test('renders every captured Times Square junction with the production seam builder', async () => {
-  const node = RoadNetworkNode.parse(await Bun.file(`${import.meta.dir}/__fixtures__/osm-times-square-roads.json`).json())
+  const node = RoadNetworkNode.parse(await Bun.file(`${import.meta.dirname}/__fixtures__/osm-times-square-roads.json`).json())
   const markup = renderRoad(node)
   expect(markup.match(/name="road-junction-surface"/g)).toHaveLength(19)
   expect(markup).toContain('name="road-junction-sidewalk"')

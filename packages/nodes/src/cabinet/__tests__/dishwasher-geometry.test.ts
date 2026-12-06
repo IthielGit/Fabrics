@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import type { Mesh, Object3D } from 'three'
 import { Box3 } from 'three'
 import { buildCabinetGeometry } from '../geometry'

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { detectFrontEdgeFromRoads, streetCore } from './front-edge'
 import type { Pt } from './geometry'
 

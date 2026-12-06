@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { resolveWallMaterialVariant } from './wall-material-variant'
 
 // Truth table for WallCutout's per-wall material choice. The new arm: a

@@ -1,5 +1,5 @@
 // @ts-expect-error — Bun types are not part of the viewer's production declaration build.
-import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { BuildingNode, LevelNode, sceneRegistry, useInteractive, useScene } from '@fabrics/core'
 import { create } from '@react-three/test-renderer'
 import { createElement } from 'react'
@@ -179,11 +179,11 @@ async function mountedRooms(
   const positions = fixture.levels.map((level) => level.position.y)
   // The host has placed the levels before the first daylight frame.
   if (mode !== 'stacked') fixture.levels[1]!.position.y += 12
-  const presentation = spyOn(daylightRooms, 'setLevelPresentation')
+  const presentation = vi.spyOn(daylightRooms, 'setLevelPresentation')
   const originalBuild = daylightRooms.build.bind(daylightRooms)
   const inputs: unknown[] = []
   const outputs: unknown[] = []
-  const build = spyOn(daylightRooms, 'build').mockImplementation((input) => {
+  const build = vi.spyOn(daylightRooms, 'build').mockImplementation((input) => {
     inputs.push({
       levels: input.levels,
       zones: input.zones,

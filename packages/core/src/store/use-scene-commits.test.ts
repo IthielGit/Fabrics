@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { z } from 'zod'
 import { initSpaceDetectionSync, type Space } from '../lib/space-detection'
 import { nodeRegistry } from '../registry/registry'
@@ -1361,12 +1361,12 @@ describe('scene commit boundary', () => {
 
   test('isolates a throwing listener so later listeners and Zundo still run', () => {
     const originalConsoleError = console.error
-    const errorLog = mock(() => {})
+    const errorLog = vi.fn(() => {})
     console.error = errorLog
     const stopThrowing = subscribeSceneCommits(() => {
       throw new Error('listener failed')
     })
-    const healthyListener = mock(() => {})
+    const healthyListener = vi.fn(() => {})
     unsubscribe = subscribeSceneCommits(healthyListener)
 
     try {

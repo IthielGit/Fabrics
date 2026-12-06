@@ -1,5 +1,5 @@
 import { sectionFieldPatch } from './fields'
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { CountertopBasinNode, UndermountBasinNode, DropInBasinNode, SemiRecessedBasinNode, WallHungBasinNode, FullPedestalBasinNode, HalfPedestalBasinNode } from '../countertop-basin/schema'
 import { FreestandingVanityNode, WallMountedVanityNode, CornerVanityNode } from '../freestanding-vanity/schema'
 import { TapNode } from '../taps/schema'

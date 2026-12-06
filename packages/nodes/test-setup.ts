@@ -1,4 +1,13 @@
-import { afterEach, beforeEach } from 'bun:test'
+import { afterEach, beforeEach, vi } from 'vitest'
+
+// `createPortal` remplaçable par les tests (harness.tsx) : sous Vitest, l'espace de noms d'un module
+// ne peut pas être espionné ; la fonction est donc une fonction simulée qui appelle la vraie, et
+// `mockReset()` lui rend ce comportement.
+vi.mock('react-dom', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('react-dom')>()
+  const createPortal = vi.fn(actual.createPortal)
+  return { ...actual, default: { ...actual, createPortal }, createPortal }
+})
 import { nodeRegistry, useLiveNodeOverrides, useLiveTransforms, useScene } from '@fabrics/core'
 import { useAlignmentGuides, useEditor, usePlacementPreview } from '@fabrics/editor'
 import { useViewer } from '@fabrics/viewer'

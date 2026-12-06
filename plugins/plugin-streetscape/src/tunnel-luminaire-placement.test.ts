@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import { CeilingNode, sceneRegistry } from '@fabrics/core'
 import { Object3D } from 'three'
 import { findCeilingPlacementTarget } from './ceiling-placement'

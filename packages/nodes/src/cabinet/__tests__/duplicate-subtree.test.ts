@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { AnyNode, AnyNodeId, DuplicableConfig } from '@fabrics/core'
 import { cabinetDefinition } from '../definition'
 import { CabinetModuleNode, CabinetNode } from '../schema'

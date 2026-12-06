@@ -1,8 +1,6 @@
-import { describe, expect, mock, test } from 'bun:test'
+import { describe, expect, test, vi } from 'vitest'
 import * as THREE from 'three'
 
-// Bun cannot load Three's ESM-only build through React Three Fiber's CJS require.
-mock.module('three', () => THREE)
 
 const { DefaultXRController, DefaultXRHand } = await import('@react-three/xr')
 const {

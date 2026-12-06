@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { createTerrainField } from '@fabrics/core'
 import { Group, MeshBasicMaterial, OrthographicCamera, PerspectiveCamera } from 'three'
 import { GrassFieldNode } from '../schema'

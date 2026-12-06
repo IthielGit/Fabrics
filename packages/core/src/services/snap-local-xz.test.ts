@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { snapLocalXZInWorld } from './snap'
 
 test('world-axis callbacks receive translated and rotated model coordinates', () => {

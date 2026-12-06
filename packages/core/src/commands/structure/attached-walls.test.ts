@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { extractRooms } from '../../lib/room-graph'
 import { type AnyNode, DoorNode, LevelNode, WallNode } from '../../schema'
 import { planAttachedWallUpdates } from '../../systems/wall/wall-move'

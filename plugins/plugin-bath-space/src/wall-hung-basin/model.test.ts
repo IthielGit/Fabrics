@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { WallNode, LevelNode, type AnyNode, type AnyNodeId } from '@fabrics/core'
 import { Box3, Mesh, Raycaster, Vector3, type Group, type Material } from 'three'
 import { WallHungBasinNode, wallHungBasinPresets } from '../countertop-basin/schema'

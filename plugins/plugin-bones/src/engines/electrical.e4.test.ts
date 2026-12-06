@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { OpeningSlice, RoomSlice, WallSlice } from '../core/types'
 import { layoutElectrical, routeWiring } from './electrical'
 import { endpointsOf, unreachableDevices } from './electrical.test-helpers'

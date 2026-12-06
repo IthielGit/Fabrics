@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { readFileSync } from 'node:fs'
 
 test('the floor region preview draws with WebGPU node materials, not drei fat lines', () => {

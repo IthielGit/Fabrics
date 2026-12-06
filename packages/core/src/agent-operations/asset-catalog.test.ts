@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { SEARCH_ASSETS_LIMIT } from '../agent-tools/assets'
 import { scriptSource } from '../lib/geometry-script-node'
 import { type AssetInput, GeometryArtifactManifest, ItemNode } from '../schema'

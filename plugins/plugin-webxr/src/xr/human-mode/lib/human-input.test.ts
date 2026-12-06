@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Vector3 } from 'three'
 import { HAND_TURN_SPEED, HAND_ZONE_RADIUS } from '../constants/human-mode-constants'
 import { resolveComfortOpacity } from './comfort'

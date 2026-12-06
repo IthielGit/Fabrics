@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, DoorNode, LevelNode, WallNode, WindowNode } from '../schema'
 import { CORNER_SNAP_EXIT_M, type CornerInput, evaluateCorner } from './corner-snap'
 

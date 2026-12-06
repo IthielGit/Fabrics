@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { refreshWallRunAttachment, translateWallRun } from './wall-run-move'
 
 const wall = {

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import packageJson from '../package.json'
 
 test('version module loads', async () => {

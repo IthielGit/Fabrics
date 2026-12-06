@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import { type AnyNode, sceneRegistry, useScene } from '@fabrics/core'
 import { verifyScene } from '@fabrics/core/agent-operations'
 import { ItemNode, LevelNode, WallNode, WindowNode } from '@fabrics/core/schema'

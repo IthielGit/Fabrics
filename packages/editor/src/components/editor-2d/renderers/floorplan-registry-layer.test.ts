@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import type {
   AnyNode,
   AnyNodeId,
@@ -403,15 +403,15 @@ function registerCabinetFloorplanDefinition(kind: 'cabinet' | 'cabinet-module') 
 
 describe('floorplan affordance cancellation', () => {
   test('tool:cancel reverts the drag and makes a later pointerup inert', () => {
-    const releasePointerCapture = mock(() => {})
-    const commit = mock(() => {})
+    const releasePointerCapture = vi.fn(() => {})
+    const commit = vi.fn(() => {})
     const session: FloorplanAffordanceSession = {
       affectedIds: ['wall_a', 'wall_b'],
       apply: () => {},
       canCommit: () => true,
       commit,
     }
-    const revert = mock(() => {})
+    const revert = vi.fn(() => {})
     const writes = {
       record: (run: () => unknown) => run(),
       revert,
@@ -421,7 +421,7 @@ describe('floorplan affordance cancellation', () => {
     const drag = {
       pointerId: 7,
       captureTarget: {
-        hasPointerCapture: mock(() => true),
+        hasPointerCapture: vi.fn(() => true),
         releasePointerCapture,
       } as unknown as Element,
       handleId: 'wall_a:endpoint',
@@ -431,12 +431,12 @@ describe('floorplan affordance cancellation', () => {
       lastPlanPoint: [0, 0] as [number, number],
     }
     const dragRef = { current: drag }
-    const resumeHistory = mock(() => {})
-    const clearPreview = mock(() => {})
-    const clearSnapFeedback = mock(() => {})
-    const endReshapeScope = mock(() => {})
-    const clearDragFeedback = mock(() => {})
-    const consumeToolCancel = mock(() => {})
+    const resumeHistory = vi.fn(() => {})
+    const clearPreview = vi.fn(() => {})
+    const clearSnapFeedback = vi.fn(() => {})
+    const endReshapeScope = vi.fn(() => {})
+    const clearDragFeedback = vi.fn(() => {})
+    const consumeToolCancel = vi.fn(() => {})
 
     const unsubscribe = subscribeFloorplanAffordanceToolCancel(
       () =>

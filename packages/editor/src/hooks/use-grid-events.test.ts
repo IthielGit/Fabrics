@@ -1,4 +1,4 @@
-import { expect, spyOn, test } from 'bun:test'
+import { expect, test, vi } from 'vitest'
 import {
   CeilingNode,
   emitter,
@@ -30,7 +30,7 @@ test('grid moves throttle camera drags at 100 ms and resume immediately during t
   const previousAct = actGlobal.IS_REACT_ACT_ENVIRONMENT
   actGlobal.IS_REACT_ACT_ENVIRONMENT = true
   let now = 0
-  const clock = spyOn(performance, 'now').mockImplementation(() => now)
+  const clock = vi.spyOn(performance, 'now').mockImplementation(() => now)
   let rectReads = 0
   const canvas = Object.assign(new EventTarget(), {
     getBoundingClientRect() {

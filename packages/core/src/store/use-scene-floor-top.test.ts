@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test } from 'vitest'
 import { createZone, divideZone, setZoneIntent, structureChangeBatch } from '../commands/structure'
 import { roomFace } from '../commands/structure/shared'
 import { roomClearPolygon } from '../lib/level-footprints'

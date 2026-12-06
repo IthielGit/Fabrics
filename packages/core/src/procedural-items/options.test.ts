@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import cabinetJson from './__fixtures__/cabinet_two_doors_drawer.json'
 import pendantJson from './__fixtures__/pendant_lamp.json'
 import e3CompactJson from './__fixtures__/trial_e3_kitchen_compact.json'

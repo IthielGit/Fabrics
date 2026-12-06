@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import { useSidebarStore } from '../components/ui/primitives/sidebar'
 import useEditor from '../store/use-editor'
 import {

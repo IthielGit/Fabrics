@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { RoofSegmentNode } from '@fabrics/core'
 import * as THREE from 'three'
 import { ROOF_PLANE_CASES, type RoofPlaneCall } from './__fixtures__/roof-plane-cases'

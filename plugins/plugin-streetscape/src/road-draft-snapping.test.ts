@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import {
   ROAD_ANGLE_SNAP_STEP,
   roadLegAngleDegrees,

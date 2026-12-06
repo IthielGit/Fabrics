@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { PipeFittingNode, PipeSegmentNode } from '@fabrics/core'
 import { Vector3 } from 'three'
 import { nativeFittingPorts } from '../../tests/pipe-fitting-ports'

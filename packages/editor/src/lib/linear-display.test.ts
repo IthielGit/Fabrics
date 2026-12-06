@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { getLinearDisplay } from './linear-display'
 
 describe('linear property control units', () => {

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { AnyNode } from '@fabrics/core/schema'
 import { TEMPLATES, type TemplateId } from './index'
 

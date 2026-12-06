@@ -1,4 +1,4 @@
-import { expect } from 'bun:test'
+import { expect } from 'vitest'
 import { BuildingNode, DoorNode, LevelNode, SiteNode, WallNode, WindowNode } from '../../schema'
 import type { AnyNode, SceneMaterial } from '../../schema'
 

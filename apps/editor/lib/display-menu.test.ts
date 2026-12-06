@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { displayMenuLayout } from './display-menu'
 
 describe('Display menu layout', () => {

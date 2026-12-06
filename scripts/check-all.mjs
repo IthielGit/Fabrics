@@ -1,21 +1,20 @@
 // Vérification complète (M17, mécanisme anti-régression du roadmap) : `npm run check:all`.
 //
 // Enchaîne : build, poids de l'accueil, lint (oxlint), tests Vitest (dont la baseline `src/baseline` et le test
-// d'architecture `src/architecture.test.ts`), tests de Pascal (bun, comparés à leur référence) et
-// lint de Pascal (Biome), contrôle des scripts SQL (PGlite, M23), puis détection de copier-coller dans `src/` (jscpd, accord de
+// d'architecture `src/architecture.test.ts`), tests des modules (Vitest, comparés à leur référence),
+// contrôle des scripts SQL (PGlite, M23), puis détection de copier-coller dans `src/` (jscpd, accord de
 // l'utilisateur le 2026-11-18), croissance du temps de calcul (M24), gardes « Fabrics unifié » et affichage réel en cm (M24 bis). S'arrête au premier échec.
 import { spawnSync } from 'node:child_process'
 
 const STEPS = [
-  // M24 bis, U2a : `npm run build` (`tsc -b`) compile aussi les paquets de Pascal (projets référencés) ;
-  // leurs tests (bun) lisent ces fichiers compilés.
+  // `npm run build` (`tsc -b`) vérifie aussi les types des modules (projets référencés).
   ['Build', ['run', 'build']],
   // Lot Performance 2 : l'accueil reste léger (budget de poids, sans moteur 3D), d'après le build.
   ['Poids de l’accueil (build)', ['run', 'check:weight']],
-  ['Lint Fabrics (oxlint)', ['run', 'lint']],
+  ['Lint (oxlint, application et modules)', ['run', 'lint']],
   ['Tests Fabrics (Vitest, baseline, architecture)', ['test']],
-  ['Tests Pascal (bun)', ['run', 'test:pascal']],
-  ['Lint Pascal (Biome)', ['run', 'lint:pascal']],
+  // M24 bis, U3 : tests des modules sous Vitest, comparés à baseline/module-tests/known-failures.json.
+  ['Tests des modules (Vitest)', ['run', 'test:modules']],
   // M23 : scripts SQL de Supabase exécutés dans PGlite, règles d'accès vérifiées.
   ['Scripts SQL et règles d’accès (PGlite)', ['run', 'check:sql']],
   ['Doublons de code (jscpd)', ['run', 'check:duplicates']],

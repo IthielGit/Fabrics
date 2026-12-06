@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { sceneRegistry, ZoneNode } from '@fabrics/core'
 import { Group } from 'three'
 import { prepareSceneForExport } from './glb-export'

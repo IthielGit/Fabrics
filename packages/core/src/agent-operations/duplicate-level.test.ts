@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, BuildingNode, LevelNode, WallNode } from '../schema'
 import { building, bungalow, level, mainRoof, room, scene } from './__fixtures__/roof-bearing-cases'
 import { applySceneChanges } from './apply-changes'

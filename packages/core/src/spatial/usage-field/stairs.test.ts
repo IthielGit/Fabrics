@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, BuildingNode, LevelNode, StairNode } from '../../schema'
 import { rotateXZ } from '../../systems/stair/stair-footprint'
 import { SLOPE_STEP_M, stairBodies } from './stairs'

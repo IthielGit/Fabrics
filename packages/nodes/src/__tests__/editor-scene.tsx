@@ -3,7 +3,7 @@
  * movers, keyboard and grid events, plus pointer, key and menu drivers. Used by the duplicate and
  * host-lifecycle suites.
  */
-import { beforeEach, expect } from 'bun:test'
+import { beforeEach, expect } from 'vitest'
 import {
   type AnyNode,
   type AnyNodeId,

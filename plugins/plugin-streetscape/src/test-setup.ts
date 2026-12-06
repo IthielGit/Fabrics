@@ -1,14 +1,4 @@
-// Next.js turns static image imports into metadata objects. Mirror that shape in
-// Bun tests so importing the plugin manifest does not parse image bytes as code.
-Bun.plugin({
-  name: 'static image imports',
-  setup(build) {
-    build.onLoad({ filter: /\.(?:svg|webp)$/ }, ({ path }) => ({
-      contents: `export default ${JSON.stringify({ src: path, height: 0, width: 0 })}`,
-      loader: 'js',
-    }))
-  },
-})
+// Les imports d'images (svg, webp) sont gérés par Vite sous Vitest (M24 bis, U3).
 
 /**
  * React DOM's static renderer does not know React Three Fiber's intrinsic

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { shouldRecallWorkspaceForSelection } from './workspace-selection'
 
 test('only a completed scene selection recalls the workspace', () => {

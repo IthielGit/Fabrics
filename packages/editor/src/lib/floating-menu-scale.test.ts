@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { OrthographicCamera, PerspectiveCamera, Vector3 } from 'three'
 import { getFloatingMenuScale } from './floating-menu-scale'
 

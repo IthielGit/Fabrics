@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { isPlaceholderWallGeometry, sweepUnbuiltWalls } from './wall-placeholder-sweep'
 
 // The wall-geometry self-heal: walls stuck on their mount-time placeholder

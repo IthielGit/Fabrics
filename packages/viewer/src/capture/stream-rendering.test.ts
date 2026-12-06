@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { isCaptureStreamRenderable } from './stream-rendering'
 
 describe('isCaptureStreamRenderable', () => {

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { applySceneChanges } from '../agent-operations/apply-changes'
 import { setRoomFloorScript } from '../agent-operations/room-floor-script'
 import { isAgentRefusal } from '../agent-tools'

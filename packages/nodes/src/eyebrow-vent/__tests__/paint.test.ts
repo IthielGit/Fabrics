@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { eyebrowVentDefinition } from '../definition'
 import { eyebrowVentPaint, resolveEyebrowVentMaterialRole } from '../paint'
 import { EyebrowVentNode } from '../schema'

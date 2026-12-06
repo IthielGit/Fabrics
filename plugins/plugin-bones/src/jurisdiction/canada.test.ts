@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it } from 'vitest'
 import adoptionData from '../../data/jurisdictions-adoption.json'
 import climateData from '../../data/jurisdictions-climate.json'
 import { DEFAULT_SPEC, HEADER_RULES_SNOW70 } from '../core/spec'

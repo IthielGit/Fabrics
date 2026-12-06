@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Ray, Vector3 } from 'three'
 import { getSpatialPointerId, SpatialPointerInput } from './spatial-pointer-input'
 

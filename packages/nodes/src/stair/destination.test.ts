@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it } from 'vitest'
 import { LevelNode, SlabNode, StairNode } from '@fabrics/core'
 import { getStairDestinationUpdates } from './destination'
 

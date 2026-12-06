@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { LevelNode, RoofNode, RoofSegmentNode } from '@fabrics/core'
 import { resolveConicalRoofPlacement } from './conical-roof-placement'
 

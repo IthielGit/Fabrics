@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { CeilingNode, LevelNode, SlabNode, StairNode, StairSegmentNode } from '../schema'
 import {
   materializeLegacyAutoOpenings,

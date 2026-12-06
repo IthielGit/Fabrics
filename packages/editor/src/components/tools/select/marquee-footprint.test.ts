@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { marqueePolygon } from './marquee-footprint'
 import { type Point2, polygonsIntersect } from './marquee-geometry'
 

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { getRenderableSlabPolygon } from '../../lib/slab-polygon'
 import { SlabNode, WallNode } from '../../schema'
 import { computeWallSlabSupport } from '../slab/slab-support'

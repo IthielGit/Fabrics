@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { createI18n, setLocale, translate } from '@fabrics/core'
 import { authoredLevelName, localizedLevelName } from '@fabrics/viewer/ui'
 import { registerBundledLocales } from './locales'

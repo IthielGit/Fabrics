@@ -1,6 +1,4 @@
-// @ts-expect-error - bun:test is provided by the Bun runtime; viewer does not
-// include Bun globals in its package tsconfig.
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, RoofNode, RoofSegmentNode } from '@fabrics/core'
 import * as THREE from 'three'
 import { Evaluator, SUBTRACTION } from 'three-bvh-csg'

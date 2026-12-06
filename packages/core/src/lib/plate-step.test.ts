@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { type AnyNode, SlabNode, WallNode, ZoneNode } from '../schema'
 import { floorStepFixture } from '../systems/slab/__fixtures__/floor-step'

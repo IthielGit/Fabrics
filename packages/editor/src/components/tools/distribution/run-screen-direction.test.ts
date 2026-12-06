@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { chooseScreenDirection, screenDirectionScore } from './run-screen-direction'
 
 test('picks the visually closest guide including diagonals', () => {

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { DoorNode, WallNode, WindowNode } from '@fabrics/core'
 import * as THREE from 'three'
 import { buildPrintableWallSolids } from './print-wall-solids'

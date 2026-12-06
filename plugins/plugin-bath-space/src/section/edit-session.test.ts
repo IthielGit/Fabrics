@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { createDimensionEdit, type DimensionPatch } from './edit-session'
 import { basinSection } from './model'
 import { CountertopBasinNode } from '../countertop-basin/schema'

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { getDutchRoofMetrics, getRidgeVentLinesForSegment, RoofSegmentNode } from '@fabrics/core'
 import type * as THREE from 'three'
 import { getRoofTopSurfaceY } from '../../shared/roof-surface'

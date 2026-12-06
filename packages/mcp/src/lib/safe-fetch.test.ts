@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, jest, mock, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import type { LookupAddress } from 'node:dns'
 import { createServer, request as httpRequest, type IncomingMessage } from 'node:http'
 import type { AddressInfo } from 'node:net'
@@ -84,7 +84,7 @@ async function expectBlocked(promise: Promise<unknown>, reason = 'url_host_block
 
 let errorLog: ReturnType<typeof spyOn>
 beforeEach(() => {
-  errorLog = spyOn(console, 'error').mockImplementation(() => {})
+  errorLog = vi.spyOn(console, 'error').mockImplementation(() => {})
   __resetAllowedOriginsCacheForTests()
 })
 afterEach(() => {
@@ -415,7 +415,7 @@ describe('safeFetch — SSRF protection', () => {
   })
 
   test('a DNS lookup that never answers still times out', async () => {
-    jest.useFakeTimers()
+    vi.useFakeTimers()
     try {
       const { deps, resolved, requests } = fakeNetwork({})
       deps.resolve = (hostname) => {
@@ -427,13 +427,13 @@ describe('safeFetch — SSRF protection', () => {
       )
       await Promise.resolve()
       expect(resolved).toEqual(['hang.example'])
-      jest.advanceTimersByTime(5_000)
+      vi.advanceTimersByTime(5_000)
       const err = await pending
       expect(err).toBeInstanceOf(ProtocolError)
       expect((err as Error).message).toContain('fetch_timeout')
       expect(requests).toHaveLength(0)
     } finally {
-      jest.useRealTimers()
+      vi.useRealTimers()
     }
   })
 
@@ -520,7 +520,7 @@ describe('safeFetch — origin allowlist', () => {
   })
 
   test('rejected entries are skipped and logged by index and reason, never by value', async () => {
-    const warn = spyOn(console, 'warn').mockImplementation(() => {})
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     try {
       const { deps } = fakeNetwork(dns, routes)
       const raw =
@@ -547,7 +547,7 @@ describe('safeFetch — origin allowlist', () => {
   })
 
   test('an allowlist with no valid entry, or only whitespace, blocks everything', async () => {
-    const warn = spyOn(console, 'warn').mockImplementation(() => {})
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     try {
       const { deps, resolved } = fakeNetwork(dns, routes)
       for (const value of ['cdn.example.com', '  ', ' , ', 'blob:https://cdn.example.com/x']) {
@@ -620,7 +620,7 @@ describe('safeFetch — DNS and the timeout', () => {
     const unhandled: unknown[] = []
     const onUnhandled = (reason: unknown) => unhandled.push(reason)
     process.on('unhandledRejection', onUnhandled)
-    jest.useFakeTimers()
+    vi.useFakeTimers()
     try {
       const answers: {
         resolve: (addresses: LookupAddress[]) => void
@@ -635,12 +635,12 @@ describe('safeFetch — DNS and the timeout', () => {
         (e) => e,
       )
       const failed = safeFetch('https://late.example/x', { timeoutMs: 1_000 }, deps).catch((e) => e)
-      jest.advanceTimersByTime(1_000)
+      vi.advanceTimersByTime(1_000)
       for (const err of [await answered, await failed]) {
         expect(err).toBeInstanceOf(ProtocolError)
         expect((err as Error).message).toContain('fetch_timeout')
       }
-      jest.useRealTimers()
+      vi.useRealTimers()
       // A rebinding answer: had safeFetch still been waiting, it would block or pin it.
       answers[0]!.resolve([{ address: '127.0.0.1', family: 4 }])
       answers[1]!.reject(new Error('ENOTFOUND late.example'))
@@ -650,7 +650,7 @@ describe('safeFetch — DNS and the timeout', () => {
       expect(errorLog.mock.calls.map((args) => String(args[0]))).toEqual([])
       expect(unhandled).toEqual([])
     } finally {
-      jest.useRealTimers()
+      vi.useRealTimers()
       process.off('unhandledRejection', onUnhandled)
     }
   })
@@ -660,14 +660,14 @@ describe('safeFetch — DNS and the timeout', () => {
     const removed: unknown[] = []
     const originalAdd = AbortSignal.prototype.addEventListener
     const originalRemove = AbortSignal.prototype.removeEventListener
-    const add = spyOn(AbortSignal.prototype, 'addEventListener').mockImplementation(function (
+    const add = vi.spyOn(AbortSignal.prototype, 'addEventListener').mockImplementation(function (
       this: AbortSignal,
       ...args: Parameters<AbortSignal['addEventListener']>
     ) {
       if (args[0] === 'abort') added.push(args[1])
       return originalAdd.apply(this, args)
     })
-    const remove = spyOn(AbortSignal.prototype, 'removeEventListener').mockImplementation(function (
+    const remove = vi.spyOn(AbortSignal.prototype, 'removeEventListener').mockImplementation(function (
       this: AbortSignal,
       ...args: Parameters<AbortSignal['removeEventListener']>
     ) {
@@ -731,7 +731,7 @@ describe('pinnedLookup', () => {
     const server = createServer((req, res) => res.end(`host=${req.headers.host}`))
     await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
     const { port } = server.address() as AddressInfo
-    const lookup = mock(pinnedLookup([{ address: '127.0.0.1', family: 4 }]))
+    const lookup = vi.fn(pinnedLookup([{ address: '127.0.0.1', family: 4 }]))
     try {
       const body = await new Promise<string>((resolve, reject) => {
         const req = httpRequest(
@@ -843,15 +843,15 @@ describe('safeFetch — error data is redacted at the source', () => {
     [
       'fetch_timeout',
       async () => {
-        jest.useFakeTimers()
+        vi.useFakeTimers()
         try {
           const pending = safeFetch(at('/hang'), { timeoutMs: 1_000 }, net()).catch((e) => e)
           await Promise.resolve()
           await Promise.resolve()
-          jest.advanceTimersByTime(1_000)
+          vi.advanceTimersByTime(1_000)
           throw await pending
         } finally {
-          jest.useRealTimers()
+          vi.useRealTimers()
         }
       },
     ],

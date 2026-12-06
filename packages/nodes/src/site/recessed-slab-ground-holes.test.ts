@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, SlabNode, WallNode } from '@fabrics/core'
 import { getRecessedSlabGroundHoles } from './recessed-slab-ground-holes'
 

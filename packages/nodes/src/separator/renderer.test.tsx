@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { SeparatorNode, sceneRegistry, useScene, ZoneNode } from '@fabrics/core'
 import { useEditor } from '@fabrics/editor'
 import { builtinPlugin } from '@fabrics/nodes'

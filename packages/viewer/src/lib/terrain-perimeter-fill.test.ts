@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { buildTerrainPerimeterFillGeometry } from './terrain-perimeter-fill'
 
 test('foundation U continues by arc length across corners and terrain subdivisions', () => {

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { CaptureSessionDescriptor } from './schema'
 import { createHttpCaptureSource, PushCaptureSource } from './source'
 

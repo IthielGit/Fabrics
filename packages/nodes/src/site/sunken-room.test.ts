@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { applyHeightPatch, createTerrainField, type Ring } from '@fabrics/core'
 import { Group, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three'
 import { raisedRoomFixture } from '../../../core/src/systems/slab/__fixtures__/raised-room'

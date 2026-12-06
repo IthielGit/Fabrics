@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { bedRecipe, radiatorRecipe, shelfRecipe } from './fixtures'
 import { ProceduralItemNode } from './node'
 import { evaluateRecipe, parseRecipe, sweepRecipe } from './recipe'

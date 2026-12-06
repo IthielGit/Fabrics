@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { DeviceOverrides, Fixture, OpeningSlice, RoomSlice, WallSlice } from '../core/types'
 import { inches } from '../core/units'
 import { applyDeviceOverrides, layoutElectrical, pointInPolygon, routeWiring } from './electrical'

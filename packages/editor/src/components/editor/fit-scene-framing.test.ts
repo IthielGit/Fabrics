@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { CameraControlsImpl } from '@react-three/drei'
 import * as THREE from 'three'
 import {

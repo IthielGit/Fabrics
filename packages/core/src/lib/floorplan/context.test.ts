@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { GeometryContext } from '../../registry/types'
 import { LevelNode, WallNode } from '../../schema'
 import {

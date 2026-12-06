@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { type RootState, useThree } from '@react-three/fiber'
 import { create } from '@react-three/test-renderer'
 import { useLayoutEffect } from 'react'

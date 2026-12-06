@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { Matrix4, Ray, Vector3 } from 'three'
 import {
   createSpatialDragPlane,

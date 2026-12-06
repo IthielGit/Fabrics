@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { DEFAULT_SKY_SETTINGS, type SkySettings } from './settings'
 import { createSkyProvider, type SkyProvider } from './sky-provider'
 import {

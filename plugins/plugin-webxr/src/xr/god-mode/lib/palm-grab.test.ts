@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { advancePalmGrab, PALM_GRAB_HOLD_SECONDS } from './palm-grab'
 
 const wrist = { x: 0, y: 0, z: 0 }

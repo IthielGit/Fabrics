@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { MeasurementNode, measurementDistance } from '@fabrics/core'
 import {
   constrainMeasurementPlanEditPoint,

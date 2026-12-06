@@ -1,4 +1,4 @@
-import { expect, spyOn, test } from 'bun:test'
+import { expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   BlockNode,
@@ -114,7 +114,7 @@ function snapshot() {
 function plan(childId: string) {
   // SSR normally reads Zustand's empty startup state; render the current committed scene instead.
   const useSyncExternalStore = React.useSyncExternalStore
-  const serverSnapshot = spyOn(React, 'useSyncExternalStore').mockImplementation(
+  const serverSnapshot = vi.spyOn(React, 'useSyncExternalStore').mockImplementation(
     (subscribe, getSnapshot) => useSyncExternalStore(subscribe, getSnapshot, getSnapshot),
   )
   try {
@@ -521,7 +521,7 @@ for (const finish of ['Escape', 'Enter'])
       const initial = geometryIds()
       useScene.temporal.getState().resume()
       useScene.temporal.getState().clear()
-      const rebuild = spyOn(nodeRegistry.get('block')!, 'geometry')
+      const rebuild = vi.spyOn(nodeRegistry.get('block')!, 'geometry')
       await act(async () => {
         expect(beginFaceOperation('extrude')).toBe(true)
       })

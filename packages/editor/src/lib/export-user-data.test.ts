@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import * as THREE from 'three'
 import { uniform } from 'three/tsl'
 import { cloneExportUserData } from './export-user-data'

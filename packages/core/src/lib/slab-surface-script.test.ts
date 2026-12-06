@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { readableScript } from '../agent-operations/add-object'
 import { applySceneChanges } from '../agent-operations/apply-changes'
 import { paint } from '../agent-operations/paint'

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { canRegisterItemLight } from './item-light-placement'
 
 test('fresh placement drafts wait for commit before registering lights', () => {

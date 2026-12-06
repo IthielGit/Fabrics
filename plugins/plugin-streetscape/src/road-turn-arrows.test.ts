@@ -1,4 +1,5 @@
-import { expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { expect, test } from 'vitest'
 import { approachTurnLanes, parseTurnLanes, turnArrowPolygons } from './road-turn-arrows'
 import {
   buildRoadGraphFromSegments,
@@ -147,7 +148,7 @@ test('combined arrows share a shaft and fit within a standard lane', () => {
 
 test('captured Manhattan import retains West 48th Street lane indications', async () => {
   const raw = await Bun.file(
-    `${import.meta.dir}/../docs/research/osm-road-audit/manhattan-response.json`,
+    `${import.meta.dirname}/../docs/research/osm-road-audit/manhattan-response.json`,
   ).json()
   const prepared = await prepareOsmStreetImport(center, 250, {
     loadMapData: async () => parseOsmMapResponse(raw),

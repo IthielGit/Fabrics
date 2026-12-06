@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { getOpeningFloorDatum, getOpeningFloorTarget } from '../lib/opening-floor-datum'
 import { checkRoomFloor } from '../lib/room-floor-feasibility'
 import {

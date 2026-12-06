@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { registerPatchGuard, runPatchGuards } from './patch-guards'
 
 // Patch guards register from the module that owns what they protect: the honest-update check from

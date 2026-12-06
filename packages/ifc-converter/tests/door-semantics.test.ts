@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it } from 'vitest'
 import { DoorNode } from '@fabrics/core'
 import { doorGlazingStyle, doorStyleFromIfcOperation } from '../src/door-semantics'
 

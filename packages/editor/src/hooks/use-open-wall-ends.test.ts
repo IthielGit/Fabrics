@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, DoorNode, type OpenWallEnd, WallNode } from '@fabrics/core'
 import { analyseOpenWallEnds } from './use-open-wall-ends'
 

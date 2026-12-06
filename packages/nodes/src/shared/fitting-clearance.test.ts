@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { hasFittingClearance } from './fitting-clearance'
 
 test('overlapping collars cannot pass by their unsigned distance', () => {

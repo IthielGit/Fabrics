@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import type { Expr } from '../procedural-items/recipe'
 
 // Expr is what parsed recipes carry: consumers that switch exhaustively must handle select.

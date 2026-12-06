@@ -5,7 +5,7 @@ import {
   type SiteNode as SiteNodeValue,
   SiteNode,
 } from '@fabrics/core'
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Box3, DoubleSide, Group, Mesh, MeshStandardMaterial, Vector3 } from 'three'
 import { planMaterialBakeSize } from '../export/material-baker'
 import { buildSurfaceMaterialBakeGeometry } from './bake-geometry'

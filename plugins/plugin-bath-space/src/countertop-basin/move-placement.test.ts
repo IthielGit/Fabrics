@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { LevelNode, type AnyNode, type AnyNodeId, useScene, nodeRegistry, registerNode, type AnyNodeDefinition, sceneRegistry, useLiveNodeOverrides } from '@fabrics/core'
 import { Group, Matrix4, Ray, Vector3 } from 'three'
 import { FreestandingVanityNode } from '../freestanding-vanity/schema'

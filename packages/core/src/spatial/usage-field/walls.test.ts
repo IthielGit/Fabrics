@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { area } from '../../lib/polygon-boolean'
 import { type AnyNode, BuildingNode, DoorNode, LevelNode, WallNode, WindowNode } from '../../schema'
 import { type Nodes, wallBodies, wallTrims } from './walls'

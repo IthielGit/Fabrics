@@ -357,12 +357,12 @@ function readPieces(nodes: SceneNodes, rooms: readonly ZoneNode[]): Map<string, 
     list.push(zone)
     byLevel.set(zone.parentId ?? '', list)
   }
-  // biome-ignore lint/plugin: every piece, of any kind, is filed under the room it stands in
+  // scene-read-all: every piece, of any kind, is filed under the room it stands in
   const byId = new Map<string, AnyNode>(Object.entries(nodes))
   const found = new Map<string, RawPiece[]>()
   const put = (zoneId: string, piece: RawPiece) =>
     found.set(zoneId, [...(found.get(zoneId) ?? []), piece])
-  // biome-ignore lint/plugin: every piece, of any kind, is filed under the room it stands in
+  // scene-read-all: every piece, of any kind, is filed under the room it stands in
   for (const node of Object.values(nodes)) {
     let placed: Placed | null = null
     if (node.type === 'item') {
@@ -485,7 +485,7 @@ export function readRooms(
       if (node.type === 'zone' && node.spaceRole === 'room' && node.hasFloor !== false)
         rooms.push({ zone: node, levelName })
   }
-  // biome-ignore lint/plugin: every piece, of any kind, is filed under the room it stands in
+  // scene-read-all: every piece, of any kind, is filed under the room it stands in
   const byId = new Map<string, AnyNode>(Object.entries(nodes))
   const pieces = readPieces(
     nodes,

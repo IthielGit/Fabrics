@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { resolveGenericFloorplanGridEventPoint } from './floorplan-grid-event-point'
 
 const snapHalf = ([x, z]: [number, number]): [number, number] => [

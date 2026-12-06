@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { CATALOG_SOURCE, isAgentRefusal, runBatchTool } from '../agent-tools'
 import { type AgentRefusal, refuse } from '../agent-tools/refusal'
 import type { AnyNode, CompiledGeometryScript } from '../schema'

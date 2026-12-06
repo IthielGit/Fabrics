@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
 import type { PlannedPiece } from '@fabrics/core/agent-operations'
 import { AgentRefusal } from '@fabrics/core/agent-tools'

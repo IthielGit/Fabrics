@@ -1,6 +1,6 @@
 import { bathDimensionLimits, fitBathToDeck, deckMinimumDimensions } from './fit'
 import { bathMovePose } from '../bathtub/floorplan-move'
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { type AnyNode, type GeometryContext } from '@fabrics/core'
 import { Mesh, Raycaster, Vector3 } from 'three'
 import { BathtubNode } from '../bathtub/schema'

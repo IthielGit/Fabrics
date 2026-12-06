@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { LGS, machineFor, machineKeys } from './engines/lgs-profiles'
 import { FramingNode } from './framing/schema'
 import {

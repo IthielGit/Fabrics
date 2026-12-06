@@ -5,7 +5,7 @@ import {
   SiteNode,
   type SiteNode as SiteNodeType,
 } from '@fabrics/core'
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { RiverNode, type RiverNode as RiverNodeType } from '../river/schema'
 import { riverSurfaceInset, sampleRiverPath } from '../river/terrain'
 import {

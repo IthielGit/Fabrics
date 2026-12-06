@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { useScene } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import useEditor from '../store/use-editor'

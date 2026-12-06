@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import {
   BuildingNode,
   createSceneApi,
@@ -55,7 +55,7 @@ let savedGlobals: (PropertyDescriptor | undefined)[] = []
 let htmlLabels: ReturnType<typeof spyOn>
 beforeEach(() => {
   // The draft's labels and the typing HUD are DOM overlays; there is no DOM here.
-  htmlLabels = spyOn(Html as unknown as { render: () => ReactNode }, 'render').mockImplementation(
+  htmlLabels = vi.spyOn(Html as unknown as { render: () => ReactNode }, 'render').mockImplementation(
     () => null,
   )
   // The tool listens for typed keys on window; there is no DOM here.

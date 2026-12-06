@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { spatialGridManager } from '../../hooks/spatial-grid/spatial-grid-manager'
 import {
   initSpatialGridSync,

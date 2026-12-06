@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { area } from '../lib/polygon-boolean'
 import { detectRoomFaces, extractRooms } from '../lib/room-graph'
 import {

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import * as core from '@fabrics/core'
 import {
   type AnyNode,
@@ -334,7 +334,7 @@ describe('3D wall move', () => {
     expect(nodesOfType('zone')).toHaveLength(2)
     expect(nodesOfType('ceiling')).toHaveLength(2)
     const before = sceneNodes()
-    const detect = spyOn(core, 'detectSpacesForLevel')
+    const detect = vi.spyOn(core, 'detectSpacesForLevel')
 
     const renderer = await armWall(DIVIDER_ID)
     await dragFrom(2, 2.5)
@@ -350,7 +350,7 @@ describe('3D wall move', () => {
     expect(useScene.getState().nodes).toEqual(before)
     expect(useScene.temporal.getState().pastStates).toHaveLength(0)
 
-    const commitDetect = spyOn(core, 'detectSpacesForLevel')
+    const commitDetect = vi.spyOn(core, 'detectSpacesForLevel')
     reconcilePasses = 0
     await act(async () => {
       window.dispatchEvent(new Event('pointerup'))

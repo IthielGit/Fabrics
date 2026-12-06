@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { CeilingNode } from '../schema/nodes/ceiling'
 import { LevelNode } from '../schema/nodes/level'
 import cabinetJson from './__fixtures__/cabinet_two_doors_drawer.json'

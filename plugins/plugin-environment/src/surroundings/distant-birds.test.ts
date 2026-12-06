@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { create } from '@react-three/test-renderer'
 import { Activity, createElement } from 'react'
 import type { InstancedMesh } from 'three'

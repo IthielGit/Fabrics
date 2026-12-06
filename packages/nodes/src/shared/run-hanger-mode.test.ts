@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { ductSegmentDefinition } from '../duct-segment/definition'
 import { pipeSegmentDefinition } from '../pipe-segment/definition'
 import { createRunHangerToolHint, useRunHangerMode } from './run-hanger-mode'

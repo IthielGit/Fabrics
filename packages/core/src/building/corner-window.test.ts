@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { cornerWindowIssues } from '../agent-operations/corner-window'
 import { isAgentRefusal } from '../agent-tools/refusal'
 import { cornerPair } from '../lib/corner-pair'

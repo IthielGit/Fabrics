@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import {
   LevelNode, WallNode, createSceneApi, nodeRegistry, registerNode, useScene,
   type AnyNode, type AnyNodeId, type AnyNodeDefinition, type GeometryContext,

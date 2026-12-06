@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test } from 'vitest'
 import { type AnyNode, type AnyNodeId, nodeRegistry, type SceneGraph } from '@fabrics/core'
 import { familyForNode, sceneFamilies } from '../index'
 import { resolveFamilyVisibility } from './scene-families'

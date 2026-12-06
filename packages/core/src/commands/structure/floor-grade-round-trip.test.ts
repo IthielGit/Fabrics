@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { groundFloorConstruction } from '../../lib/floor-foundation-datum'
 import { expandFloorIntentChanges } from '../../lib/floor-intent-changes'
 import type { AnyNode, SlabNode } from '../../schema'

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { followUpSuggestionsFor, suggestionsFor } from './suggestions'
 
 // Chosen locally from the kind and the element's state, with no model call, so they are there on

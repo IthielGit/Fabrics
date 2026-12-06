@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { buildTurbineVentBase, buildTurbineVentGeometry, buildTurbineVentHead } from '../geometry'
 import { TurbineVentNode } from '../schema'
 

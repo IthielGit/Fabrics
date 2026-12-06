@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { buildOsmRoadStyle } from './osm-road-style'
 import {
   osmSurfaceMaterial,

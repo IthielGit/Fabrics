@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { type AnyNode, sceneRegistry, useScene } from '@fabrics/core'
 import * as THREE from 'three'
 import { FloorSurface } from './floor-surface'

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { type AnyNode, useScene } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { beginGesture } from '../lib/gesture-lifecycle'

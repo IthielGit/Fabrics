@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { setZoneIntent } from '../commands/structure/set-zone-intent'
 import {
   type AnyNode,

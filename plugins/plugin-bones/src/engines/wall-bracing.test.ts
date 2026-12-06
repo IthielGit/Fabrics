@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { DEFAULT_SPEC } from '../core/spec'
 import type { WallSlice } from '../core/types'
 import { feet, inches } from '../core/units'

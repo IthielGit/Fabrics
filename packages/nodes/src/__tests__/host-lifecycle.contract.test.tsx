@@ -7,7 +7,7 @@
  * - a reload of the committed scene renders the same pose;
  * - tearing down the view that owns a move cancels it rather than committing it elsewhere.
  */
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import {
   type AnyNode,
   type AnyNodeId,

@@ -8,7 +8,7 @@ import {
   type SceneStoreLike,
   type TerrainField,
 } from '@fabrics/core'
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import {
   commitPondLevelAction,
   commitPondPropPlacement,

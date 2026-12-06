@@ -1,4 +1,5 @@
-import { afterAll, afterEach, describe, expect, mock, spyOn, test } from 'bun:test'
+import * as Bun from 'bun'
+import { afterAll, afterEach, describe, expect, test, vi } from 'vitest'
 import { DefaultLoadingManager, LoadingManager, type Mesh, MeshBasicMaterial } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {
@@ -105,9 +106,9 @@ describe('ItemGLTFLoader', () => {
   })
 
   test('resolves missing responses as an unavailable item instead of rejecting', async () => {
-    const consoleError = spyOn(console, 'error').mockImplementation(() => {})
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
     try {
-      globalThis.fetch = mock(async () => new Response(null, { status: 404 })) as typeof fetch
+      globalThis.fetch = vi.fn(async () => new Response(null, { status: 404 })) as typeof fetch
 
       const result = await load(
         new ItemGLTFLoader(undefined, []),
@@ -125,9 +126,9 @@ describe('ItemGLTFLoader', () => {
   })
 
   test('resolves exhausted network failures as an unavailable item', async () => {
-    const consoleError = spyOn(console, 'error').mockImplementation(() => {})
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
     try {
-      globalThis.fetch = mock(async () => {
+      globalThis.fetch = vi.fn(async () => {
         throw new TypeError('Failed to fetch')
       }) as typeof fetch
 
@@ -147,7 +148,7 @@ describe('ItemGLTFLoader', () => {
   })
 
   test('keeps malformed model data on the unexpected error path', async () => {
-    globalThis.fetch = mock(
+    globalThis.fetch = vi.fn(
       async () => new Response(new Uint8Array([1, 2, 3]), { status: 200 }),
     ) as typeof fetch
 
@@ -159,7 +160,7 @@ describe('ItemGLTFLoader', () => {
 
   test('retries a transient response and can recover', async () => {
     let attempt = 0
-    globalThis.fetch = mock(async () => {
+    globalThis.fetch = vi.fn(async () => {
       attempt += 1
       return attempt === 1
         ? new Response(null, { status: 503 })
@@ -187,7 +188,7 @@ describe('ItemGLTFLoader', () => {
 
   test('does not retry after the last consumer cancels a missing asset', async () => {
     const url = 'https://example.test/cancelled.glb'
-    const request = mock(async () => {
+    const request = vi.fn(async () => {
       throw new TypeError('Failed to fetch')
     })
     globalThis.fetch = request as typeof fetch
@@ -212,7 +213,7 @@ describe('ItemGLTFLoader', () => {
 
   test('counts concurrent transactions separately from shared URLs and other host loads', async () => {
     const request = Promise.withResolvers<Response>()
-    globalThis.fetch = mock(() => request.promise) as typeof fetch
+    globalThis.fetch = vi.fn(() => request.promise) as typeof fetch
     const url = 'https://example.test/shared.glb'
     DefaultLoadingManager.itemStart(url)
     try {
@@ -232,7 +233,7 @@ describe('ItemGLTFLoader', () => {
     const firstRequest = Promise.withResolvers<Response>()
     const secondRequest = Promise.withResolvers<Response>()
     let index = 0
-    globalThis.fetch = mock(() =>
+    globalThis.fetch = vi.fn(() =>
       index++ === 0 ? firstRequest.promise : secondRequest.promise,
     ) as typeof fetch
     const manager = new LoadingManager()
@@ -253,7 +254,7 @@ describe('ItemGLTFLoader', () => {
     const retryStarted = Promise.withResolvers<void>()
     const retry = Promise.withResolvers<Response>()
     let attempt = 0
-    globalThis.fetch = mock(async () => {
+    globalThis.fetch = vi.fn(async () => {
       attempt += 1
       if (attempt === 1) return new Response(null, { status: 503 })
       retryStarted.resolve()
@@ -270,12 +271,12 @@ describe('ItemGLTFLoader', () => {
 
   test('cancellation balances the count once without delivering the completed asset', async () => {
     const request = Promise.withResolvers<Response>()
-    globalThis.fetch = mock(() => request.promise) as typeof fetch
+    globalThis.fetch = vi.fn(() => request.promise) as typeof fetch
     const manager = new LoadingManager()
     const ended = Promise.withResolvers<void>()
     manager.onLoad = () => ended.resolve()
-    const onLoad = mock(() => {})
-    const onError = mock(() => {})
+    const onLoad = vi.fn(() => {})
+    const onError = vi.fn(() => {})
     const url = 'https://example.test/cancel-in-flight.glb'
     new ItemGLTFLoader(manager).load(url, onLoad, undefined, onError)
     expect(getPendingItemModelLoadCount(manager)).toBe(1)
@@ -289,13 +290,13 @@ describe('ItemGLTFLoader', () => {
 
   test('balances a synchronous loader failure', () => {
     const error = new Error('cannot start request')
-    const start = spyOn(GLTFLoader.prototype, 'load').mockImplementation(() => {
+    const start = vi.spyOn(GLTFLoader.prototype, 'load').mockImplementation(() => {
       throw error
     })
     try {
       const manager = new LoadingManager()
-      const onError = mock(() => {})
-      const itemEnd = spyOn(manager, 'itemEnd')
+      const onError = vi.fn(() => {})
+      const itemEnd = vi.spyOn(manager, 'itemEnd')
       new ItemGLTFLoader(manager).load('invalid', () => {}, undefined, onError)
       expect(onError).toHaveBeenCalledWith(error)
       expect(itemEnd).toHaveBeenCalledTimes(1)
@@ -309,7 +310,7 @@ describe('ItemGLTFLoader', () => {
     for (const failure of ['onLoad', 'onError', 'managerError', 'managerStart'] as const) {
       const error = new Error(failure)
       const manager = new LoadingManager()
-      const itemEnd = spyOn(manager, 'itemEnd')
+      const itemEnd = vi.spyOn(manager, 'itemEnd')
       if (failure === 'managerError')
         manager.onError = () => {
           throw error
@@ -318,7 +319,7 @@ describe('ItemGLTFLoader', () => {
         manager.onStart = () => {
           throw error
         }
-      const start = spyOn(GLTFLoader.prototype, 'load').mockImplementation(
+      const start = vi.spyOn(GLTFLoader.prototype, 'load').mockImplementation(
         (url, complete, _, fail) => {
           if (failure === 'onLoad') complete(createUnavailableItemGltf(url, 'unavailable'))
           else fail?.(new Error('invalid model'))

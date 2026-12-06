@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { isMovedDeviceNode } from '../device/overrides'
 import { RECEPTACLE_HEIGHT_BAND, SWITCH_HEIGHT_BAND } from '../engines/electrical'
 import { DEVICE_TOL, endpointsOf, unreachableDevices } from '../engines/electrical.test-helpers'

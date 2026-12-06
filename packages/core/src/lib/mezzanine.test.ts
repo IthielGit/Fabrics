@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { createMezzanine, deleteZone, setZoneIntent } from '../commands/structure'
 import { spatialGridManager } from '../hooks/spatial-grid/spatial-grid-manager'
 import { AnyNode, ItemNode, type SlabNode, StairNode } from '../schema'

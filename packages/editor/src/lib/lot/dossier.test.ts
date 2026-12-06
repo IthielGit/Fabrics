@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import miami from './__fixtures__/map-dossier-miami-shores.json'
 import stpete from './__fixtures__/map-dossier-stpete.json'
 import { cleanLotRing } from './clean-ring'

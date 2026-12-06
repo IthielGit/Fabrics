@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { useScene } from '@fabrics/core'
 import { computeLevel } from '../framing/compute'
 import { FramingNode } from '../framing/schema'

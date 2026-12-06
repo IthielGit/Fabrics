@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { DoorNode, doorHandleStyle } from '../schema'
 import { doorTypeChange, doorTypeFields } from './door-types'
 import { doorStyleLook, doorStylesOf } from './opening-style-presets'

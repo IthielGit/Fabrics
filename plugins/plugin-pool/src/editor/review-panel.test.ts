@@ -1,4 +1,5 @@
-import { expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { expect, test } from 'vitest'
 
 // Exercise the real panel and Zustand shallow selectors; isolate host hook mocks.
 test('Review snapshots stay stable for repeated reads and update after fitting changes', async () => {
@@ -6,7 +7,7 @@ test('Review snapshots stay stable for repeated reads and update after fitting c
   const schemaPath = import.meta.resolve('../core/schema')
   const attachmentsPath = import.meta.resolve('../design/default-pool-attachments')
   const script = `
-    import { mock } from 'bun:test'
+    import { vi } from 'vitest'
     import * as React from 'react'
     import * as Core from '@fabrics/core'
     import { PoolNode } from ${JSON.stringify(schemaPath)}
@@ -18,12 +19,12 @@ test('Review snapshots stay stable for repeated reads and update after fitting c
     React.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE.H = {
       useRef: value => ({ current: value }), useMemo: callback => callback(),
     }
-    mock.module('@fabrics/core', () => ({ ...Core, useScene: selector => {
+    vi.mock('@fabrics/core', () => ({ ...Core, useScene: selector => {
       const first = selector(state), second = selector(state)
       if (!Object.is(first, second)) throw new Error('Review getSnapshot is unstable: identical scene reads trigger a render loop')
       return second
     } }))
-    mock.module('@fabrics/viewer', () => ({ useViewer: selector => selector({ selection: { selectedIds } }) }))
+    vi.mock('@fabrics/viewer', () => ({ useViewer: selector => selector({ selection: { selectedIds } }) }))
     const { PoolReviewPanel } = await import(${JSON.stringify(panelPath)})
     const render = () => PoolReviewPanel({ onOpenShell() {}, onOpenSystems() {} })
     function text(element) {
@@ -42,7 +43,7 @@ test('Review snapshots stay stable for repeated reads and update after fitting c
     if (!text(render()).includes('Place or select one pool')) throw new Error('Empty review did not render')
   `
   const process = Bun.spawn([Bun.which('bun')!, '-e', script], {
-    cwd: import.meta.dir, stdout: 'pipe', stderr: 'pipe',
+    cwd: import.meta.dirname, stdout: 'pipe', stderr: 'pipe',
   })
   const [exitCode, stderr] = await Promise.all([process.exited, new Response(process.stderr).text()])
   expect(stderr).toBe('')

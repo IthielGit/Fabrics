@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { encodeTerrainField } from '../../lib/terrain-codec'
 import { createTerrainField } from '../../lib/terrain-field'
 import { SiteNode } from './site'

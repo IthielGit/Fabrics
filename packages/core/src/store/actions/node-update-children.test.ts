@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { z } from 'zod'
 import { nodeRegistry, registerNode } from '../../registry/registry'
 import { nodeFixtures } from '../../schema/__fixtures__/node-fixtures'

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { TerrainVerb } from '@fabrics/core'
 import { brushRingColor } from './terrain-verb-color'
 

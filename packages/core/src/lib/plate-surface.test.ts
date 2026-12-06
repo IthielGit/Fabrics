@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { applySceneChanges, authorScene, finalizeAuthorScene } from '../agent-operations'
 import { ROOM_OPERATIONS } from '../agent-operations/room-structure'
 import { authorScenePayload } from '../agent-tools/author-scene'

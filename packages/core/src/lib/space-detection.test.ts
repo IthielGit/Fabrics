@@ -1,4 +1,5 @@
-import { describe, expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { describe, expect, test } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { findOpenWallEnds, SeparatorNode } from '../index'
@@ -1931,7 +1932,7 @@ describe('near-miss joints follow the drawn wall bodies', () => {
     // other test files leave behind made the large run pay for collections the small one didn't
     // (CI read 41–57 while the code runs at ~26).
     const run = Bun.spawnSync(
-      [process.execPath, resolve(import.meta.dir, '__bench__/near-linear-walls.ts')],
+      [process.execPath, resolve(import.meta.dirname, '__bench__/near-linear-walls.ts')],
       {
         stdout: 'pipe',
         stderr: 'pipe',

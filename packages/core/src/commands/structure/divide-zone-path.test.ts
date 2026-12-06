@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { containsPoint } from '../../lib/polygon-boolean'
 import { extractRooms } from '../../lib/room-graph'
 import { initSpaceDetectionSync } from '../../lib/space-detection'

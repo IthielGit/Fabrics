@@ -1,4 +1,4 @@
-import {expect,test} from 'bun:test'
+import { expect, test } from 'vitest'
 import {LevelNode,WallNode,type AnyNode} from '@fabrics/core'
 import {MirrorNode} from '../mirror/schema'
 import {TowelRailNode} from '../towel-rail/schema'

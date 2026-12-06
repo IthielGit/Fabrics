@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { calculateLevelMiters, useLiveNodeOverrides, WallNode, WindowNode } from '@fabrics/core'
 import { generateExtrudedWall } from '@fabrics/viewer'
 import { DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three'

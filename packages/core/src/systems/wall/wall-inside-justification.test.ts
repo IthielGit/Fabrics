@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { WallNode } from '../../schema/nodes/wall'
 import { justificationInsidePolygon, justifyWallsInsidePolygon } from './wall-inside-justification'
 

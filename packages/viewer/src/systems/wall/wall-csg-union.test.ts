@@ -1,4 +1,4 @@
-import { describe, expect, spyOn, test } from 'bun:test'
+import { describe, expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   calculateLevelMiters,
@@ -62,7 +62,7 @@ function withChainedSubtraction(cutters: Brush[], generate: () => THREE.BufferGe
   referenceEvaluator.evaluate = evaluate
   // Substitute only the boolean stage so both paths use the actual wall's
   // mitering, band splitting, and final reveal material classification.
-  const spy = spyOn(Evaluator.prototype, 'evaluate').mockImplementation(function (
+  const spy = vi.spyOn(Evaluator.prototype, 'evaluate').mockImplementation(function (
     this: Evaluator,
     a: Brush,
     b: Brush,
@@ -146,7 +146,7 @@ describe('wall cutter union', () => {
   test('subtracts three disjoint boxes once with equivalent solid and reveal materials', () => {
     const { wall, windowAt, cleanup } = fixture()
     const openings = [windowAt(1), windowAt(3), windowAt(6)]
-    const spy = spyOn(Evaluator.prototype, 'evaluate')
+    const spy = vi.spyOn(Evaluator.prototype, 'evaluate')
     try {
       const actual = generateExtrudedWall(wall, openings, calculateLevelMiters([wall]))
       expect(spy.mock.calls.map((call) => call[2])).toEqual([SUBTRACTION])
@@ -177,7 +177,7 @@ describe('wall cutter union', () => {
     test(`combines ${name} cutouts before subtraction`, () => {
       const { wall, windowAt, cleanup } = fixture()
       const openings = centers.map((x, index) => windowAt(x, widths[index]))
-      const spy = spyOn(Evaluator.prototype, 'evaluate')
+      const spy = vi.spyOn(Evaluator.prototype, 'evaluate')
       try {
         const actual = generateExtrudedWall(wall, openings, calculateLevelMiters([wall]))
         expect(spy.mock.calls.filter((call) => call[2] === ADDITION)).toHaveLength(unions)
@@ -198,7 +198,7 @@ describe('wall cutter union', () => {
     const { wall, windowAt, cleanup } = fixture()
     const openings = Array.from({ length: 20 }, () => windowAt(2))
     const brushes = openings.map((opening) => openingBrush(opening, wall.thickness))
-    const spy = spyOn(Evaluator.prototype, 'evaluate')
+    const spy = vi.spyOn(Evaluator.prototype, 'evaluate')
     try {
       const merged = mergeWallCutoutBrushes(brushes)
       expect(merged.droppedCount).toBe(19)
@@ -232,7 +232,7 @@ describe('wall cutter union', () => {
     const openings = unique.flatMap((door, index) =>
       Array.from({ length: index === 2 ? 4 : 8 }, () => DoorNode.parse({ ...door, id: undefined })),
     )
-    const spy = spyOn(Evaluator.prototype, 'evaluate')
+    const spy = vi.spyOn(Evaluator.prototype, 'evaluate')
     try {
       const actual = generateExtrudedWall(wall, openings, calculateLevelMiters([wall]))
       expect(spy.mock.calls.map((call) => call[2])).toEqual([ADDITION, ADDITION, SUBTRACTION])
@@ -253,7 +253,7 @@ describe('wall cutter union', () => {
       const inner = new Brush(new THREE.BoxGeometry(0.5, 0.5, 0.5).toNonIndexed())
       outer.position.set(3, 2, 1)
       inner.position.set(3.25, 2.25, 1.25)
-      const spy = spyOn(Evaluator.prototype, 'evaluate')
+      const spy = vi.spyOn(Evaluator.prototype, 'evaluate')
       try {
         const merged = mergeWallCutoutBrushes(reverse ? [inner, outer] : [outer, inner])
         expect(merged.droppedCount).toBe(1)
@@ -278,7 +278,7 @@ describe('wall cutter union', () => {
         WindowNode.parse({ ...windowAt(2), openingShape: 'arch' }),
         wall.thickness,
       )
-      const spy = spyOn(Evaluator.prototype, 'evaluate')
+      const spy = vi.spyOn(Evaluator.prototype, 'evaluate')
       try {
         expect(arch.geometry.boundingBox).toEqual(box.geometry.boundingBox)
         const merged = mergeWallCutoutBrushes(reverse ? [arch, box] : [box, arch])
@@ -343,7 +343,7 @@ describe('wall cutter union', () => {
 
       const disposed = new Map<THREE.BufferGeometry, number>()
       const evaluate = Evaluator.prototype.evaluate
-      const spy = spyOn(Evaluator.prototype, 'evaluate').mockImplementation(function (
+      const spy = vi.spyOn(Evaluator.prototype, 'evaluate').mockImplementation(function (
         this: Evaluator,
         a: Brush,
         b: Brush,
@@ -415,7 +415,7 @@ describe('wall cutter union', () => {
 
   test('keeps the zero-cutout path free of CSG', () => {
     const { wall, cleanup } = fixture()
-    const spy = spyOn(Evaluator.prototype, 'evaluate')
+    const spy = vi.spyOn(Evaluator.prototype, 'evaluate')
     try {
       const geometry = generateExtrudedWall(wall, [], calculateLevelMiters([wall]))
       expect(spy).not.toHaveBeenCalled()
@@ -432,7 +432,7 @@ describe('wall cutter union', () => {
     const { wall, windowAt, cleanup } = fixture()
     const evaluate = Evaluator.prototype.evaluate
     const disposed = new Map<THREE.BufferGeometry, number>()
-    const spy = spyOn(Evaluator.prototype, 'evaluate').mockImplementation(function (
+    const spy = vi.spyOn(Evaluator.prototype, 'evaluate').mockImplementation(function (
       this: Evaluator,
       a: Brush,
       b: Brush,

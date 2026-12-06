@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { DuctSegmentNode, useScene } from '@fabrics/core'
 import type { RunSurfaceTarget } from '@fabrics/editor/distribution'
 import { findRunBodyCrossingSurface } from '@fabrics/editor/distribution'

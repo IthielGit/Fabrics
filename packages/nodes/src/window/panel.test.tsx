@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test } from 'vitest'
 import { type AnyNode, type AnyNodeId, useScene, WallNode, WindowNode } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { control, renderPanelControls, sections } from '../__tests__/panel-controls'

@@ -4,7 +4,7 @@
  * Sources are plain meshes registered by hand; the clock is `performance.now`, stepped past the
  * 180 ms quiet window that lets released nodes rejoin.
  */
-import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   BuildingNode,
@@ -62,7 +62,7 @@ beforeEach(() => {
     else Reflect.deleteProperty(globalThis, 'window')
   }
   now = 0
-  const clock = spyOn(performance, 'now').mockImplementation(() => now)
+  const clock = vi.spyOn(performance, 'now').mockImplementation(() => now)
   restoreClock = () => clock.mockRestore()
   restoreRegistry = nodeRegistry._snapshot()
   for (const [kind, batchable] of [

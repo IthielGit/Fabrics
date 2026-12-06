@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { extractRooms } from '../../lib/room-graph'
 import { getRenderableSlabPolygon } from '../../lib/slab-polygon'
 import { detectSpacesForLevel, initSpaceDetectionSync } from '../../lib/space-detection'

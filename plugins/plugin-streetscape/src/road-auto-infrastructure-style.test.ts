@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { buildRoadDraftStyle, roadDraftSettingsForPreset } from './road-draft-style'
 import {
   applyRoadAutoInfrastructureClearances,

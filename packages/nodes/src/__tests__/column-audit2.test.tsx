@@ -1,4 +1,4 @@
-import { expect, spyOn, test } from 'bun:test'
+import { expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   type AnyNodeId,
@@ -273,7 +273,7 @@ for (const mover of ['catalog', 'registry'] as const)
         const observe = (e: { node: AnyNode }) => seen.push(e.node.id)
         emitter.on('node:move', observe)
         const provider = getSurfaceProvider(column),
-          ancestor = spyOn(provider, 'resolveHit')
+          ancestor = vi.spyOn(provider, 'resolveHit')
         try {
           await settle(renderer)
           let rejection: string | undefined

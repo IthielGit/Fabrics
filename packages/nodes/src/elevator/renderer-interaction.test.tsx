@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { BuildingNode, ElevatorNode, LevelNode, useScene } from '@fabrics/core'
 import { useEditor } from '@fabrics/editor'
 import { act } from '@react-three/test-renderer'

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { useXRWorkspace } from './workspace-store'
 
 function withWorkspace(check: () => void) {

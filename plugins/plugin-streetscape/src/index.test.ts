@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { readFileSync } from 'node:fs'
 import type { AnyNode } from '@fabrics/core'
 import { CATALOG_LAMP_VARIANTS, getCatalogLampStyleOptions, isCatalogLampKind, LAMP_VISUAL_FAMILIES } from './catalog-lamp-config'

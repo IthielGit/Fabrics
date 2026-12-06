@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, jest, spyOn, test } from 'bun:test'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 import {
   createFloorplanContextExtensions,
   DoorNode,
@@ -337,10 +337,10 @@ test('opening world cursor uses the body centre on rotated justified walls', () 
 
 test('3D endpoint rotation across 90 degrees preserves orientation fields', async () => {
   // The release arms a click-swallow cleanup timer on `window`; drain it before `window` goes.
-  jest.useFakeTimers()
+  vi.useFakeTimers()
   const savedWindow = Object.getOwnPropertyDescriptor(globalThis, 'window')
   globalThis.window = new EventTarget() as Window & typeof globalThis
-  const html = spyOn(Html as unknown as { render: () => ReactNode }, 'render').mockImplementation(
+  const html = vi.spyOn(Html as unknown as { render: () => ReactNode }, 'render').mockImplementation(
     () => null,
   )
   try {
@@ -385,8 +385,8 @@ test('3D endpoint rotation across 90 degrees preserves orientation fields', asyn
       }
     }
   } finally {
-    jest.runOnlyPendingTimers()
-    jest.useRealTimers()
+    vi.runOnlyPendingTimers()
+    vi.useRealTimers()
     html.mockRestore()
     if (savedWindow) Object.defineProperty(globalThis, 'window', savedWindow)
     else Reflect.deleteProperty(globalThis, 'window')

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type LocalProject, resolveLocalProject } from './projects.js'
 
 const projects: LocalProject[] = [

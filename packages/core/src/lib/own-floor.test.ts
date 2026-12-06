@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { setRoomFloorConstruction } from '../commands/structure/set-room-floor-construction'
 import { setZoneIntent } from '../commands/structure/set-zone-intent'
 import { applyToScratch, structureChangeBatch } from '../commands/structure/shared'

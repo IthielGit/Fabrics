@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { AnyNode, AnyNodeId } from '@fabrics/core'
 import { collectQuickActionNodeScope } from './quick-action-nodes'
 

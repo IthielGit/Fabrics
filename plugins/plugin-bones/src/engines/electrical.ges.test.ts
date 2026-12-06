@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Vector3 } from 'three'
 import type { Member, OpeningSlice, RoomSlice, WallSlice } from '../core/types'
 import { feet } from '../core/units'

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { levelBaseElevationAt } from '../../lib/terrain-support-query'
 import { getWallCurveFrameAt } from '../wall/wall-curve'
 import { getWallFaceOffsets } from '../wall/wall-frame'

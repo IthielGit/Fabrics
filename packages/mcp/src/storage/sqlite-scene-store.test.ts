@@ -1,5 +1,22 @@
-import { Database } from 'bun:sqlite'
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import { DatabaseSync } from 'node:sqlite'
+
+// Accès direct à la base pour les vérifications (node:sqlite, M24 bis U3 : plus de bun:sqlite).
+class Database {
+  private readonly db: DatabaseSync
+  constructor(filename: string, _options?: { create?: boolean }) {
+    this.db = new DatabaseSync(filename)
+  }
+  exec(sql: string) {
+    this.db.exec(sql)
+  }
+  query(sql: string) {
+    return this.db.prepare(sql)
+  }
+  close() {
+    this.db.close()
+  }
+}
+import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import * as fs from 'node:fs/promises'
 import * as os from 'node:os'
 import * as path from 'node:path'

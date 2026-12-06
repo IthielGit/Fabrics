@@ -138,8 +138,9 @@ L'utilisateur part de zéro sur VS Code. Il ne lit pas forcément le code.
   la quantité d'un poste s'écrit dans l'unité de ce poste (`12,50 ml × 8 500,0 Ar/ml`), comme dans les
   devis du BTP. Plans, métrés, cotes et nomenclatures restent en cm.
 - Modules `packages/*` (`@fabrics/*`), `apps/editor` et `plugins/*` (venus de Pascal, déménagés au lot
-  U2 de M24 bis, ADR 0008) : c'est du code Fabrics comme `src/`. Jusqu'au lot U3, on garde le format
-  de Biome pour que `lint:pascal` passe et leurs tests restent sous bun (`test:pascal`). Les règles
+  U2 de M24 bis, ADR 0008) : c'est du code Fabrics comme `src/`. Depuis le lot U3, mêmes outils que
+  `src/` : oxlint (`npm run lint`, qui porte aussi le sens des dépendances entre modules) et Vitest
+  (`npm run test:modules`) ; bun et Biome ont disparu. Les règles
   propres à Pascal **ne s'appliquent plus** (PR, dépendances, publication, règles E-001…) ; l'ancien
   journal des modifications est archivé dans `docs/history/pascal-changes.md`.
 - Identifiants : `crypto.randomUUID()`.
@@ -153,8 +154,7 @@ npm run build    # vérification TypeScript + build de production
 npm run lint     # oxlint
 npm test         # Vitest (à partir du jalon M1)
 # À partir de M17 :
-npm run test:pascal   # tests des modules packages/* et apps/editor (bun, jusqu'au lot U3)
-npm run lint:pascal   # Biome sur packages/, apps/ (jusqu'au lot U3)
+npm run test:modules  # tests des modules packages/*, plugins/*, apps/editor (Vitest, comparés à leur référence)
 npm run check:all     # tout : build, lint, tests, références, doublons
 ```
 

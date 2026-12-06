@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
 import {
   type AnyNodeId,

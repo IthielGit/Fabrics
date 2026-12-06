@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { useEnvironmentStore } from './store'
 
 describe('Environment master visibility', () => {

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { createWallRayHitClassifier, type HitOwnerDeps } from './selection-hit-owner'
 
 // Ownership resolution for the hidden-wall nearest-first rule: each hit is

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { clearSceneHistory, LevelNode, SlabNode, type AnyNodeId, useScene } from '@fabrics/core'
 import { createEmptyRoadGraph, insertRoadSegment } from './road-network-topology'
 import { localToGeo, type OsmImportResult } from './osm-import'

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { emitter } from '@fabrics/core'
 import { Object3D, Vector3 } from 'three'
 import { useNodeEvents, useViewer } from '../index'

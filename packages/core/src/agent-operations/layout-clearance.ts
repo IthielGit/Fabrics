@@ -393,7 +393,7 @@ export function itemSolidsInLevel(
 
 /** The map of a manifest point to the level for an item hosted by other items, or undefined. */
 function hostedToLevel(node: ItemNode, nodes: Record<string, AnyNode>): ToLevel | undefined {
-  // biome-ignore lint/plugin: an item hosted by other items resolves each parent through the whole scene
+  // scene-read-all: an item hosted by other items resolves each parent through the whole scene
   const byId = new Map(Object.entries(nodes))
   const pose = itemLevelPose(node, byId)
   if (

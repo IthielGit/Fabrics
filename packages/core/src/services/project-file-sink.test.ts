@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { getProjectFileSink, setProjectFileSink } from '@fabrics/core'
 
 test('an export keeps its original project destination across navigation', async () => {

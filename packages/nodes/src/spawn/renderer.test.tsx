@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { SiteNode, SpawnNode, sceneRegistry, useScene } from '@fabrics/core'
 import { LiveWalkthroughController, useViewer } from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'

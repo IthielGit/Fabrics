@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { createToolHintsStore } from './panel-tool-options'
 
 test('tool hints share subscriptions, react to visibility and chip state, and unsubscribe', () => {

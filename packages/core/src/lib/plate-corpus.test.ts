@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { WallNode } from '../schema'
 import { getWallCurveFrameAt } from '../systems/wall/wall-curve'

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import { setZoneIntent } from '../commands/structure/set-zone-intent'
 import { type AnyNode, type AnyNodeId, BuildingNode, SeparatorNode, type ZoneNode } from '../schema'
 import useScene, { clearSceneHistory } from '../store/use-scene'

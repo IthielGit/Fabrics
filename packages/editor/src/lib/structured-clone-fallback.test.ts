@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 
 const native = globalThis.structuredClone
 
@@ -7,8 +7,9 @@ afterEach(() => {
 })
 
 async function installFallback() {
-  // Fresh module instance each time — the shim is a module side effect.
-  await import(`./structured-clone-fallback?${Math.random()}`)
+  // Fresh module instance each time — the shim is a module side effect (`vi.resetModules()`, Vitest).
+  vi.resetModules()
+  await import('./structured-clone-fallback')
 }
 
 describe('structuredClone fallback', () => {

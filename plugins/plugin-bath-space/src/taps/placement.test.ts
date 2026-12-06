@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { LevelNode, nodeRegistry, registerNode, useScene, type AnyNode, type AnyNodeDefinition, type AnyNodeId } from '@fabrics/core'
 import { BoxGeometry, Group, Matrix4, Mesh, MeshBasicMaterial, Ray, Vector3 } from 'three'
 import { CountertopBasinNode, UndermountBasinNode, DropInBasinNode, SemiRecessedBasinNode, WallHungBasinNode, FullPedestalBasinNode, FULL_PEDESTAL_BASIN } from '../countertop-basin/schema'

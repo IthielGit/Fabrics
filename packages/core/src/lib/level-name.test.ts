@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { getDefaultLevelName, getLevelDisplayName } from './level-name'
 
 describe('level names', () => {

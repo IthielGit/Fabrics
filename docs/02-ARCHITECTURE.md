@@ -32,7 +32,7 @@ Installe toujours la **dernière version stable** au moment de l'installation, s
 | Temps réel (serveur) | `yjs`, `y-protocols`, `lib0` ; dev : `wrangler`, `typescript`, `vitest` | M14 lot C | accord de l'utilisateur le 2026-11-13 ; **uniquement dans `collab-server/`** (son propre `package.json`), jamais dans l'application |
 
 | Modules venus de Pascal Editor (`@fabrics/*`, ex-`@pascal-app/*`) | `core`, `viewer`, `editor`, `nodes`, `ifc-converter`, `geometry-script`, `mcp`, `cli` et **toutes leurs dépendances** (zod, zundo, mitt, nanoid, polygon-clipping, three-bvh-csg, three-mesh-bvh, manifold-3d, web-ifc, pdfkit, Lingui, Radix, cmdk, dnd-kit, motion, howler, SDK MCP, hono…) | M17 | accord D78 du 2026-11-17 ; workspaces npm `packages/*`, `plugins/*`, `apps/editor` (M24 bis U2) ; doublons avec Fabrics tranchés en M17 (voir « Intégration de Pascal Editor ») |
-| Outils Pascal | `bun` (tests Pascal, jusqu'au lot U3), Biome, Playwright (`turbo` et `patch-package` inutilisés depuis M24 bis U2a) | M17 | accord D78 ; outils de développement uniquement |
+| Outils des modules | Vitest et oxlint, comme `src/` (bun et Biome retirés au lot U3 de M24 bis, D86), Playwright | M17 | outils de développement uniquement |
 | IfcOpenShell | Python 3.11+ (`ifcopenshell`) | M17, M22 | validation IFC hors application (script local et CI), LGPL ; service hébergé seulement par ADR |
 | Contrôle SQL | dev : `@electric-sql/pglite` (version exacte 0.5.15) | M23 | accord de l'utilisateur le 2026-11-27 ; Postgres dans Node pour exécuter `supabase/*.sql` et vérifier les règles d'accès (`npm run check:sql`, dans `check:all`) ; outil de développement, jamais dans l'application |
 
@@ -867,11 +867,11 @@ sont remplacées à partir de M18 par la scène Pascal (après migration testée
   l'application Fabrics reste à la racine (Vite, qui lit les sources TypeScript des paquets). Versions figées
   par `package-lock.json` et les `overrides` (reprises du `bun.lock` de Pascal au lot U2a) ;
   correctifs (`three`, `three-bvh-csg`, `iwer`, dossier `patches/`) appliqués après `npm install` par
-  `scripts/apply-patches.mjs` (`git apply`, sans `patch-package`). Tests des modules sous bun
-  (`npm run test:pascal`) et lint sous Biome (`npm run lint:pascal`) jusqu'au lot U3. `next/image` remplacé
+  `scripts/apply-patches.mjs` (`git apply`, sans `patch-package`). Tests des modules sous Vitest
+  (`npm run test:modules`, `vitest.modules.config.ts`) et lint sous oxlint depuis le lot U3. `next/image` remplacé
   par un alias Vite ; Lingui reçoit un catalogue français.
 - **Paquets navigateur** : `core`, `viewer`, `nodes`, `ifc-converter`, `editor` (composants).
-  **Paquets Node** (jamais dans le bundle) : `mcp`, `cli`, `geometry-script` (mode Bun).
+  **Paquets Node** (jamais dans le bundle) : `mcp`, `cli`, `geometry-script` (exécutés par Node).
 - **Source de vérité (D79)** : la scène Pascal (`Record<id, node>` + `parentId`, schémas zod) est le
   document des projets Plan, enregistré dans Supabase (`projects.document`), synchronisé par Yjs,
   versionné (M15), commenté (M16). Stockage en **mètres**, plan XZ, Y vers le haut ; **affichage et
@@ -892,7 +892,7 @@ sont remplacées à partir de M18 par la scène Pascal (après migration testée
   travail) ; la page de connexion de Pascal est reprise mais branchée sur Supabase Auth. Le code
   d'origine reste disponible dans l'historique Git (avant M24 bis U2).
 - **Doublons à trancher en M17** (règle anti-duplication de `docs/03-ROADMAP.md`) : vue 3D Fabrics /
-  `viewer` ; export IFC Fabrics / `ifc-converter` ; `jspdf` / `pdfkit` ; oxlint / Biome ;
+  `viewer` ; export IFC Fabrics / `ifc-converter` ; `jspdf` / `pdfkit` ; oxlint (Biome retiré en U3) ;
   `crypto.randomUUID()` / `nanoid` ; historique Fabrics + `Y.UndoManager` / `zundo` ; bibliothèque
   Fabrics / catalogue Pascal (fusion) ; `src/i18n/fr.ts` / Lingui ; composants d'interface Fabrics /
   Pascal (D80).

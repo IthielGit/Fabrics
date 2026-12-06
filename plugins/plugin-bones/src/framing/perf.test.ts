@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { FramingNode } from './schema'
 import { computeLevel } from './compute'
 

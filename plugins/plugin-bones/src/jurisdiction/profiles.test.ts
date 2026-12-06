@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import {
   DEFAULT_SPEC,
   HEADER_RULES_SNOW30,

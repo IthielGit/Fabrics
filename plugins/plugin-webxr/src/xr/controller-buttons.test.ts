@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { isQuestXPressed, isQuestYPressed } from './controller-buttons'
 
 function controller(buttons: boolean[]) {

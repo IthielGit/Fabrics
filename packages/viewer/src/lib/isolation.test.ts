@@ -1,6 +1,4 @@
-// @ts-expect-error — bun:test is provided by the Bun runtime; viewer does not
-// depend on @types/bun so the import type is unresolved at compile time.
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import type { AnyNodeId } from '@fabrics/core'
 import { sceneRegistry } from '@fabrics/core'
 import * as THREE from 'three'

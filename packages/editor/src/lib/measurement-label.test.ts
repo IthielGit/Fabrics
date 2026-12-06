@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { measurementCentroid, pointInPolygon2D } from '@fabrics/core'
 import { measurementPolygonLabelAnchor, triangulateMeasurementPolygon } from '@fabrics/viewer'
 

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { deriveBoundarySegments, type Point2 } from './frontages'
 import { deriveRoadPresentationAlignments, deriveSurroundingsLayout, deriveSurroundingsLevelTerrainDistance, STREETSCAPE_SURROUNDINGS_CORRIDOR_DIMENSIONS } from './corridor'
 import { deriveOuterRoads, distanceToRoads } from './outer-roads'

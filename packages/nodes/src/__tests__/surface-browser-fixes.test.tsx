@@ -1,4 +1,4 @@
-import { beforeEach, expect, spyOn, test } from 'bun:test'
+import { beforeEach, expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   type AnyNodeId,
@@ -1104,7 +1104,7 @@ for (const height of [0.8688, 2])
           useEditor.getState().setSnappingMode('item', mode)
           useEditor.setState({ gridSnapStep: 0.1 })
           arm('catalog', child, fresh)
-          const loader = spyOn(ItemGLTFLoader.prototype, 'load').mockImplementation(
+          const loader = vi.spyOn(ItemGLTFLoader.prototype, 'load').mockImplementation(
             (url, onLoad) => {
               const scene = new Group()
               const boards = new Group()

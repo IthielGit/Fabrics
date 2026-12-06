@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { createMezzanine } from '../commands/structure/create-mezzanine'
 import { createZone } from '../commands/structure/create-zone'
 import { cutFloorOpening, removeFloorOpening } from '../commands/structure/floor-opening'

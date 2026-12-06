@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { createPerimeterBenchGeometry, perimeterBenchBoundaries } from './geometry'
 import type { PoolPoint } from './schema'
 

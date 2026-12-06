@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { createZone } from '../commands/structure/create-zone'
 import { duplicateZone } from '../commands/structure/duplicate-zone'
 import { applyToScratch, structureChangeBatch } from '../commands/structure/shared'

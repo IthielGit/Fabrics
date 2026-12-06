@@ -1,4 +1,4 @@
-import { describe, expect, spyOn, test } from 'bun:test'
+import { describe, expect, test, vi } from 'vitest'
 import {
   DirectionalLight,
   Group,
@@ -498,8 +498,8 @@ test('refreshes shared ancestors only once per preparation and again on the next
   f.parent.add(second)
   f.mesh.layers.set(OVERLAY_LAYER)
   second.layers.set(OVERLAY_LAYER)
-  const sceneUpdate = spyOn(f.scene, 'updateWorldMatrix')
-  const parentUpdate = spyOn(f.parent, 'updateWorldMatrix')
+  const sceneUpdate = vi.spyOn(f.scene, 'updateWorldMatrix')
+  const parentUpdate = vi.spyOn(f.parent, 'updateWorldMatrix')
   try {
     for (let frame = 1; frame <= 2; frame++) {
       f.tick()

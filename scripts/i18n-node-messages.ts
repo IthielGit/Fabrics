@@ -1,3 +1,4 @@
+import * as Bun from 'bun'
 import {
   existsSync,
   mkdirSync,

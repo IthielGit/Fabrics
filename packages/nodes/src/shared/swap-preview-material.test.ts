@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { hasMaterialsForGroups } from '@fabrics/viewer'
 import { BufferGeometry, Mesh, MeshBasicMaterial } from 'three'
 import { swapPreviewMaterial } from './swap-preview-material'

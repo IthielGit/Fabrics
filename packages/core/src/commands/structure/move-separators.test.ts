@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { area } from '../../lib/polygon-boolean'
 import { reconcileLevelStructure } from '../../lib/structure-kernel'
 import {

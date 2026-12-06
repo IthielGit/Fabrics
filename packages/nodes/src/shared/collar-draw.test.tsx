@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   type AnyNodeId,
@@ -137,7 +137,7 @@ beforeEach(() => {
     Object.defineProperty(globalThis, name, { value, configurable: true, writable: true })
   savedScope = useInteractionScope.getState()
   labels.length = 0
-  htmlLabels = spyOn(
+  htmlLabels = vi.spyOn(
     Html as unknown as { render: (props: { children?: ReactNode }) => ReactNode },
     'render',
   ).mockImplementation((props) => {

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { BlockNode, ItemNode, type LevelNode, useScene } from '@fabrics/core'
 import { Vector3 } from 'three'
 import { resolveFaceHostPreviewCommit } from './face-host-commit'

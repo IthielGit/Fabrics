@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import type { RoofType } from '@fabrics/core'
 import { RoofTypeThumbnail } from '@fabrics/nodes'
 import { createElement } from 'react'

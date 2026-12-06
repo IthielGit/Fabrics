@@ -1,3 +1,4 @@
+import * as Bun from 'bun'
 import { dirname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 

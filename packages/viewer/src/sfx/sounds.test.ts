@@ -1,4 +1,5 @@
-import { expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { expect, test } from 'vitest'
 import { INTERACTION_SOUNDS, SOUNDS } from '@fabrics/viewer/sfx'
 
 test('every core interaction maps to a viewer cue with its intended gain', () => {
@@ -43,7 +44,7 @@ test('a fresh import starts no audio, storage access or browser listeners', () =
         throw new Error('SFX import performed browser or audio work')
     `,
     ],
-    cwd: import.meta.dir,
+    cwd: import.meta.dirname,
     stdout: 'pipe',
     stderr: 'pipe',
   })

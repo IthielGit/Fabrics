@@ -1,3 +1,4 @@
+import * as Bun from 'bun'
 // Bundles the sandbox compile worker into one file and publishes it as a
 // string module (`@fabrics/geometry-script/sandbox`), so a host can hand it
 // to an opaque-origin frame that cannot fetch anything itself.

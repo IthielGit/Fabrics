@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { type AnyNode, createSceneApi, type LinearResizeHandle, useScene } from '@fabrics/core'
 import { Euler, Vector3 } from 'three'
 import { createArrowHandleGeometry } from './handle-arrow'

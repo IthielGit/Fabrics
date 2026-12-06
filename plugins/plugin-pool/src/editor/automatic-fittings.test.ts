@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { useScene, type AnyNode } from '@fabrics/core'
 import { PoolNode } from '../core/schema'
 import { createPoolPluginNode } from './scene-nodes'

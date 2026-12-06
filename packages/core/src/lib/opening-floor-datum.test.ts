@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { type AnyNode, DoorNode, LevelNode, SlabNode, WallNode } from '../schema'
 import { getWallBodyCenterOffset } from '../systems/wall/wall-frame'
 import { getOpeningWallCut } from './opening-floor-datum'

@@ -15,7 +15,7 @@ import {
   useScene,
 } from '@fabrics/core'
 import { act, create } from '@react-three/test-renderer'
-import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { createElement } from 'react'
 import { type BufferAttribute, Group, InstancedMesh, type Material, Mesh } from 'three'
 import { PondNode } from '../pond/schema'
@@ -140,7 +140,7 @@ async function fixture(water = false, flowers = false) {
   const api = createSceneApi(useScene)
   const markDirty = api.markDirty
   api.markDirty = (id) => { dirty.push(id); markDirty(id) }
-  obstacleSpy = spyOn(obstacles, 'buildGrassObstacleField')
+  obstacleSpy = vi.spyOn(obstacles, 'buildGrassObstacleField')
   renderer = await create(createElement(GrassFieldSystem, { sceneApi: api }))
   return { main, untouched, dirty }
 }

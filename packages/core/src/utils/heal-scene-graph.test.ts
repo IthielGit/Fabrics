@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { healSceneNodes, repairClaimedParentLinks, repairHostChildLinks } from './heal-scene-graph'
 
 describe('healSceneNodes', () => {

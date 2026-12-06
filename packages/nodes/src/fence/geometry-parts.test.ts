@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { FenceNode } from '@fabrics/core'
 import { generateFenceGeometry, generateFenceSlotGeometries } from './geometry-parts'
 

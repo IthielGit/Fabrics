@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { BlockNode, ItemNode, ShelfNode, SlabNode, StairNode, StairSegmentNode } from '../schema'
 import { replacementPlateFor } from './plate-reference'
 

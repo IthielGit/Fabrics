@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { AnyNode, FloorplanGeometry, GeometryContext } from '@fabrics/core'
 import { cabinetDefinition } from '../definition'
 import { buildCabinetFloorplan, buildCabinetModuleFloorplan } from '../floorplan'

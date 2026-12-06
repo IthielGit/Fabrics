@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { addObject, applySceneChanges } from '../agent-operations'
 import {
   applySceneOperationPatch,

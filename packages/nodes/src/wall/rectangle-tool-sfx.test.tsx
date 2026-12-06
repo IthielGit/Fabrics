@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import {
   BuildingNode,
   createSceneApi,
@@ -46,7 +46,7 @@ let savedScene: ReturnType<typeof useScene.getState>
 let htmlLabels: ReturnType<typeof spyOn>
 beforeEach(() => {
   // The cursor bubble and the side lengths are DOM labels; there is no DOM here.
-  htmlLabels = spyOn(Html as unknown as { render: () => ReactNode }, 'render').mockImplementation(
+  htmlLabels = vi.spyOn(Html as unknown as { render: () => ReactNode }, 'render').mockImplementation(
     () => null,
   )
   sounds.length = 0

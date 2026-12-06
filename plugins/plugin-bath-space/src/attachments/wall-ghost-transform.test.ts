@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { Group, Vector3 } from 'three'
 import { wallGhostMatrix } from './wall-ghost-transform'
 

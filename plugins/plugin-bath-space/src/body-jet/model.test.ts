@@ -1,4 +1,4 @@
-import { test, expect } from 'bun:test'
+import { test, expect } from 'vitest'
 import { WallNode, type GeometryContext, type AnyNode } from '@fabrics/core'
 import { Box3, Mesh } from 'three'
 import { BodyJetNode, bodyJetPresets, bodyJetPresetNode, bodyJetPresetParameters } from './schema'

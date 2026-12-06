@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { pointInPolygon2D, SlabNode } from '@fabrics/core'
 import { generateSlabGeometry } from '@fabrics/viewer'
 import { Euler, Group, Mesh, Vector3 } from 'three'

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { AnyNode, SceneMaterial, ZoneNode } from '../schema'
 import { paintedKitchenScene } from './__fixtures__/room-cases'
 import { changedFinishes, describeFinish, levelFinishes, roomFinishes } from './room-finishes'

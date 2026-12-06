@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { BoxGeometry, Group, Mesh, MeshStandardMaterial } from 'three'
 import { applyPoolColors, poolPaint, resolvePoolPaintColor } from './paint'
 import { generateSceneMaterialId, toSceneMaterialRef, useScene, resolveMaterial, type AnyNode } from '@fabrics/core'

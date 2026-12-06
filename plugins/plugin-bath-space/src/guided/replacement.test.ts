@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import type { AnyNode } from '@fabrics/core'
 import { FreestandingVanityNode } from '../freestanding-vanity/schema'
 import { CountertopBasinNode } from '../countertop-basin/schema'

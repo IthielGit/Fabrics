@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { LevelNode, type AnyNode } from '@fabrics/core'
 import { Group, Mesh, BoxGeometry, MeshBasicMaterial, Matrix4, Vector3 } from 'three'
 import { FreestandingVanityNode } from '../freestanding-vanity/schema'

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { CeilingNode, LevelNode, SlabNode, UnitNode, WallNode, ZoneNode } from '../schema'
 import { containsPoint, distanceToBoundary, type Ring } from './polygon-boolean'
 import { polygonInteriorPoint } from './polygon-label'

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { setZoneIntent } from '../commands/structure/set-zone-intent'
 import { transformZone } from '../commands/structure/transform-zone'
 import type { AnyNode, AnyNodeId } from '../schema'

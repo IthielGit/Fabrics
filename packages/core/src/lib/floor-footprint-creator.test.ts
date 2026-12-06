@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { duplicateZone } from '../commands/structure/duplicate-zone'
 import { setZoneIntent, type ZoneIntentPatch } from '../commands/structure/set-zone-intent'
 import { applyToScratch, structureChangeBatch } from '../commands/structure/shared'

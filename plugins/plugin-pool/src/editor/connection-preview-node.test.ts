@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { PoolFilterNode } from '../filter/core/schema'
 import { PoolPumpNode } from '../pump/core/schema'
 import { PoolHeaterNode } from '../heater/core/schema'

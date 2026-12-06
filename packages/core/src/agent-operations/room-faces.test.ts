@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { ZoneNode } from '../schema'
 import { twoRooms } from './__fixtures__/dressing-scenes'
 import { roomBoundaryWalls, roomWallFaces } from './room-faces'

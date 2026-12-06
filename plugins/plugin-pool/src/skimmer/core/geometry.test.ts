@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Mesh } from 'three'
 import { buildSkimmerGeometry } from './geometry'
 import { PoolSkimmerNode } from './schema'

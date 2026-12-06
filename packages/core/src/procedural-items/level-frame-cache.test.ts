@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { LevelNode } from '../schema/nodes/level'
 import { WallNode } from '../schema/nodes/wall'
 import { WindowNode } from '../schema/nodes/window'

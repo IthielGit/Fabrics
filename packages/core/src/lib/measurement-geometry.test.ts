@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { MeasurementFeature } from '../registry/types'
 import type { MeasurementAnchor, MeasurementPoint } from '../schema/nodes/measurement'
 import {

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import { type AnyNode, RoofSegmentNode, registerNode, sceneRegistry } from '@fabrics/core'
 import { generateRoofSegmentGeometry } from '@fabrics/viewer'
 import { XMLParser } from 'fast-xml-parser'

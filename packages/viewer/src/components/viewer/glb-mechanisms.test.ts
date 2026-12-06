@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Object3D } from 'three'
 import { bakedLoopMechanisms } from './glb-mechanisms'
 

@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import type { GroundBox } from '@fabrics/core'
 import { PerspectiveCamera, Vector3 } from 'three'
 import {

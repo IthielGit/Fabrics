@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, mock, test } from 'bun:test'
+import { beforeEach, describe, expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   type AnyNodeId,
@@ -651,7 +651,7 @@ describe('scene clipboard', () => {
   test('waits for an in-flight copy before reading the browser clipboard', async () => {
     let systemClipboardText = 'older clipboard contents'
     let finishWrite!: () => void
-    const readText = mock(async () => systemClipboardText)
+    const readText = vi.fn(async () => systemClipboardText)
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
       value: {
@@ -715,7 +715,7 @@ describe('scene clipboard', () => {
 
     useViewer.getState().setProjectId('project_clipboard-target')
     // The source project can no longer be read: neither its geometry nor its code comes.
-    const copyFrom = mock(async (_projectId: string, _sha256s: string[]) => [
+    const copyFrom = vi.fn(async (_projectId: string, _sha256s: string[]) => [
       unreadable.source!.script,
       unreadable.source!.artifact,
     ])
@@ -803,7 +803,7 @@ describe('scene clipboard', () => {
       useViewer.getState().setProjectId('project_clipboard-source')
       expect(copySelectedNodesToEditorClipboard([node.id])).toBe(true)
       useViewer.getState().setProjectId('project_clipboard-target')
-      const copyFrom = mock(async (_projectId: string, _sha256s: string[]) => [] as string[])
+      const copyFrom = vi.fn(async (_projectId: string, _sha256s: string[]) => [] as string[])
       const previousStore = getArtifactStore()
       configureArtifactStore({ ...previousStore, copyFrom })
       try {
@@ -872,7 +872,7 @@ describe('scene clipboard', () => {
   test('hosted paste requires artifact origin but does not copy again within the same project', async () => {
     const node = copyScriptedWindow(null)
     const previousStore = getArtifactStore()
-    const copyFrom = mock(async () => [])
+    const copyFrom = vi.fn(async () => [])
     configureArtifactStore({ ...previousStore, copyFrom })
     try {
       const missingOrigin = await pasteSystemEditorClipboardToLevel(targetLevelId)
@@ -891,7 +891,7 @@ describe('scene clipboard', () => {
   test('build files verify artifacts even when their origin is absent or names the current project', async () => {
     const node = copyScriptedWindow()
     const previousStore = getArtifactStore()
-    const copyFrom = mock(async (_projectId: string, _hashes: string[]) => [node.source!.script])
+    const copyFrom = vi.fn(async (_projectId: string, _hashes: string[]) => [node.source!.script])
     configureArtifactStore({ ...previousStore, copyFrom })
     try {
       for (const projectId of [undefined, 'project_clipboard-target', 'project_unreadable']) {

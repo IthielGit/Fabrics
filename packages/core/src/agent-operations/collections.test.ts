@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { planSceneNodeChanges } from '../index'
 import type { AnyNode, AnyNodeId, Collection, CollectionId } from '../schema'
 import { applySceneChanges } from './apply-changes'

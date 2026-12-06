@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { Group } from 'three'
 import type { Member } from '../core/types'
 import {

@@ -1,4 +1,4 @@
-import { afterAll, afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
+import { afterAll, afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import {
   type AnyNodeId,
   clearSceneHistory,
@@ -90,7 +90,7 @@ beforeEach(() => {
   }
   // The nodes package that registers walls is not loaded here.
   const get = nodeRegistry.get.bind(nodeRegistry)
-  registry = spyOn(nodeRegistry, 'get').mockImplementation(((kind: string) =>
+  registry = vi.spyOn(nodeRegistry, 'get').mockImplementation(((kind: string) =>
     kind === 'wall' ? { snapProfile: 'structural' } : get(kind)) as typeof nodeRegistry.get)
   cancelGestures('cancel')
   useInteractionScope.getState().end()

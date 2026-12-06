@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { DoorNode, useScene, WallNode } from '@fabrics/core'
 import { DOOR_STYLES, doorStyleLook } from '@fabrics/core/building'
 import * as THREE from 'three'

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, jest, spyOn, test } from 'bun:test'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import {
   type AnyNode,
@@ -90,7 +90,7 @@ function fixture(
 }
 
 afterEach(() => {
-  jest.useRealTimers()
+  vi.useRealTimers()
   useEditor.getState().clearRoom()
   useInteractionScope.getState().end()
 })
@@ -314,7 +314,7 @@ describe('room hit resolution', () => {
     const cache = new RoomSelectionIndex(levelId)
     const records = cache.update(nodes)
     const room = records.find((record) => record.slabId === slab.id)!
-    const delta = spyOn(cache.topology, 'applyWallDelta')
+    const delta = vi.spyOn(cache.topology, 'applyWallDelta')
     const metadata = { ...nodes, [buildingId]: { ...nodes[buildingId]!, name: 'Renamed' } }
     expect(cache.update(metadata)).toBe(records)
     expect(
@@ -342,8 +342,8 @@ describe('room hit resolution', () => {
     const { nodes, shared } = fixture()
     const cache = new RoomSelectionIndex(levelId)
     const records = cache.update(nodes)
-    const rebuild = spyOn(cache.topology, 'rebuildLevel')
-    const delta = spyOn(cache.topology, 'applyWallDelta')
+    const rebuild = vi.spyOn(cache.topology, 'rebuildLevel')
+    const delta = vi.spyOn(cache.topology, 'applyWallDelta')
     for (let i = 0; i < 100; i++) {
       expect(cache.update(nodes)).toBe(records)
       resolveRoomHit(cache.topology, levelId, shared, [3.9, 2])
@@ -592,7 +592,7 @@ describe('room drill-down state through the mounted selection manager', () => {
     })
   })
   test('furniture, stairs, spawn and walls all select in place; furniture and ground end the room', async () => {
-    jest.useFakeTimers()
+    vi.useFakeTimers()
     const chair = ItemNode.parse({
       id: 'item_chair',
       parentId: levelId,
@@ -625,21 +625,21 @@ describe('room drill-down state through the mounted selection manager', () => {
       expect(useViewer.getState().selection.selectedIds).toEqual([chair.id])
       expect(useEditor.getState().room).toBeNull()
 
-      jest.advanceTimersByTime(50)
+      vi.advanceTimersByTime(50)
       await click(stair.id, [6, 2])
       expect(useEditor.getState().phase).toBe('building')
       expect(useViewer.getState().selection.selectedIds).toEqual([stair.id])
-      jest.advanceTimersByTime(50)
+      vi.advanceTimersByTime(50)
       await click(spawn.id, [1, 1])
       expect(useEditor.getState().phase).toBe('building')
       expect(useViewer.getState().selection.selectedIds).toEqual([spawn.id])
 
-      jest.advanceTimersByTime(50)
+      vi.advanceTimersByTime(50)
       await click('wall_south', [2, 0.1])
       expect(useEditor.getState().phase).toBe('building')
       expect(useEditor.getState().room).toEqual(left)
       // The room click guards the same pointer's ground click for 50 ms.
-      jest.advanceTimersByTime(50)
+      vi.advanceTimersByTime(50)
       await act(async () =>
         emitter.emit('grid:click', {
           position: [20, 0, 20],
@@ -651,7 +651,7 @@ describe('room drill-down state through the mounted selection manager', () => {
     })
   })
   test('a second click on the selected crate picks it up, and that click cannot drop it', async () => {
-    jest.useFakeTimers()
+    vi.useFakeTimers()
     if (!nodeRegistry.has('test-crate')) {
       registerNode({
         kind: 'test-crate',
@@ -675,7 +675,7 @@ describe('room drill-down state through the mounted selection manager', () => {
         useScene.setState({ nodes: { ...useScene.getState().nodes, [crate.id]: crate } })
       })
       await click(crate.id, [2, 2])
-      jest.advanceTimersByTime(50)
+      vi.advanceTimersByTime(50)
       await click(crate.id, [2, 2])
       expect(getMovingNode()?.id).toBe(crate.id)
 
@@ -874,7 +874,7 @@ describe('room drill-down state through the mounted selection manager', () => {
       expect(resolvePlanRoomHit('wall_shared', [3.95, 2])).toEqual(left)
       // The wall definition declares it (its floor-plan extension).
       const get = nodeRegistry.get.bind(nodeRegistry)
-      const spy = spyOn(nodeRegistry, 'get').mockImplementation(((kind: string) =>
+      const spy = vi.spyOn(nodeRegistry, 'get').mockImplementation(((kind: string) =>
         kind === 'wall'
           ? ({
               ...get(kind),

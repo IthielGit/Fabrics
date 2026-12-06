@@ -1,5 +1,5 @@
 // @ts-expect-error — Bun types are not part of the viewer's production declaration build.
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { presetInstant, solarPosition } from '../../index'
 import { resolveLocation, siteLocation, timezoneLocation } from './location'
 import { skyPhase, solarClockMinutes, solarLight } from './solar'

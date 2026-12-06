@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { createQuickMeasurementPointerScheduler } from './quick-measurement'
 
 function pointer(clientX: number, clientY: number): PointerEvent {

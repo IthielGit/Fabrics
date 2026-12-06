@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { RevealStyle } from '@fabrics/core'
 import { Matrix4, Object3D, Vector3 } from 'three'
 import {

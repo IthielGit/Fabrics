@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { setRoomFloorConstruction } from '../commands/structure/set-room-floor-construction'
 import { setZoneIntent } from '../commands/structure/set-zone-intent'
 import { type AnyNode, LevelNode, SlabNode, ZoneNode } from '../schema'

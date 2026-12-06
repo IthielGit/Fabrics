@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { setZoneIntentTool } from '../../agent-tools/room-structure'
 import type { AnyNode, ZoneNode } from '../../schema'
 import { floorStepFixture } from '../../systems/slab/__fixtures__/floor-step'

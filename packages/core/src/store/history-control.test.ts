@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, mock, test } from 'bun:test'
+import { beforeEach, describe, expect, test, vi } from 'vitest'
 import {
   acquireSceneHistoryPause,
   beginSceneHistoryPauseSession,
@@ -9,8 +9,8 @@ import {
 } from './history-control'
 
 function temporalStore() {
-  const pause = mock(() => {})
-  const resume = mock(() => {})
+  const pause = vi.fn(() => {})
+  const resume = vi.fn(() => {})
   return {
     pause,
     resume,

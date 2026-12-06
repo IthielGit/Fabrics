@@ -1,4 +1,5 @@
-import { expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { expect, test } from 'vitest'
 import { fileURLToPath } from 'node:url'
 
 test('viewer English formats in production without a provider or catalog registration', () => {

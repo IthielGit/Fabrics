@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test } from 'vitest'
 import { useFirstPersonHud, useViewer } from '@fabrics/viewer'
 import { WalkthroughHud, WalkthroughTouchControls } from '@fabrics/viewer/ui'
 import { renderToStaticMarkup } from 'react-dom/server'

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { nodeRegistry, registerNode, spatialGridManager, useScene } from '@fabrics/core'
 import { cabinetDefinition, cabinetModuleDefinition } from '../definition'
 import { CabinetModuleNode, CabinetNode } from '../schema'

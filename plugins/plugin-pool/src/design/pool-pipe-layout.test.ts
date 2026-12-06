@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { useScene, type AnyNode } from '@fabrics/core'
 import { Vector3 } from 'three'
 import { poolOutlineDistance } from './pool-pipe-outline'

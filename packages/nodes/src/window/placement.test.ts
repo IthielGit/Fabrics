@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { WindowNode } from '@fabrics/core'
 import { windowTakesStyle } from '@fabrics/core/building'
 import { placedWindowFields, useWindowPlacement, WINDOW_PLACEMENT_HINTS } from './placement'

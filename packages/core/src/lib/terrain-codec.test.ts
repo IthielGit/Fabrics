@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { TerrainData } from '../schema/terrain'
 import {
   decodeHeightPatch,

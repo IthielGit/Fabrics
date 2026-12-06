@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -153,7 +153,7 @@ const TOOL_POLICIES = [
 const EXPECTED_TOOL_NAMES = TOOL_POLICIES.flatMap(({ tools }) => tools).toSorted()
 const annotationPacket = JSON.parse(
   readFileSync(
-    resolve(import.meta.dir, './__fixtures__/tool-annotation-justifications.json'),
+    resolve(import.meta.dirname, './__fixtures__/tool-annotation-justifications.json'),
     'utf8',
   ),
 ) as {
@@ -200,7 +200,7 @@ describe('MCP tool annotations', () => {
       await client.close()
       await server.close()
       store.close()
-      rmSync(directory, { recursive: true, force: true })
+      rmSync(directory, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })
     }
   })
 })
@@ -239,7 +239,7 @@ describe('MCP tool input schemas', () => {
     } finally {
       await client.close()
       await server.close()
-      rmSync(directory, { recursive: true, force: true })
+      rmSync(directory, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })
     }
   })
 })
@@ -299,7 +299,7 @@ describe('MCP tool descriptions', () => {
       await client.close()
       await server.close()
       store.close()
-      rmSync(directory, { recursive: true, force: true })
+      rmSync(directory, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 })
     }
   })
 })

@@ -1,4 +1,4 @@
-import { afterEach, expect, spyOn, test } from 'bun:test'
+import { afterEach, expect, test, vi } from 'vitest'
 import { LevelNode, nodeRegistry, useScene, type AnyNode, PipeSegmentNode } from '@fabrics/core'
 import { Vector3 } from 'three'
 import { nativeFittingPorts } from '../../tests/pipe-fitting-ports'
@@ -24,7 +24,7 @@ function setup(shape: PoolShape = 'rectangle') {
   const pool = PoolNode.parse({ parentId: level.id, shape, ...DEFAULT_POOL_SHAPE_DIMENSIONS[shape], polygon: createPoolShapePolygon(shape, DEFAULT_POOL_SHAPE_DIMENSIONS[shape].length, DEFAULT_POOL_SHAPE_DIMENSIONS[shape].width) })
   const children = createDefaultPoolAttachments(pool)
   useScene.setState({ readOnly: false, nodes: Object.fromEntries([level, pool, ...children].map((node) => [node.id, node])) as Record<AnyNode['id'], AnyNode> })
-  spies.push(spyOn(nodeRegistry, 'get').mockImplementation((kind) => {
+  spies.push(vi.spyOn(nodeRegistry, 'get').mockImplementation((kind) => {
     if (kind === 'pool:drain') return poolDrainDefinition as never
     if (kind === 'pool:skimmer') return poolSkimmerDefinition as never
     if (kind === 'pool:inlet') return poolInletDefinition as never
@@ -38,7 +38,7 @@ function setup(shape: PoolShape = 'rectangle') {
 test.each(['inlets', 'skimmers', 'drains'] as const)('%s: one batch, duplicate guard and independent circuits', (circuit) => {
   const options = { ...DEFAULT_POOL_PIPE_OPTIONS, circuit }
   const { pool, level } = setup()
-  const commit = spyOn(useScene.getState(), 'applyNodeChanges').mockImplementation((changes) => {
+  const commit = vi.spyOn(useScene.getState(), 'applyNodeChanges').mockImplementation((changes) => {
     const nodes = { ...useScene.getState().nodes }
     for (const { node, parentId } of changes.create ?? []) nodes[node.id] = { ...node, parentId } as AnyNode
     useScene.setState({ nodes })
@@ -59,7 +59,7 @@ test.each(['inlets', 'skimmers', 'drains'] as const)('%s: one batch, duplicate g
 
 test('stale previews and read-only scenes never mutate', () => {
   const { pool } = setup()
-  const commit = spyOn(useScene.getState(), 'applyNodeChanges').mockImplementation(() => {})
+  const commit = vi.spyOn(useScene.getState(), 'applyNodeChanges').mockImplementation(() => {})
   spies.push(commit)
   const preview = preparePoolPipes(pool.id, DEFAULT_POOL_PIPE_OPTIONS)
   useScene.setState({ readOnly: true })
@@ -125,7 +125,7 @@ for (const circuit of ['inlets', 'skimmers', 'drains'] as const) test(`${circuit
   expect(state.status).toBe('connected')
   expect(new Set(state.pipeIds)).toEqual(new Set(members.map((node) => node.id)))
   expect(state.shared).toBe(false)
-  const apply = spyOn(useScene.getState(), 'applyNodeChanges').mockImplementation((changes) => {
+  const apply = vi.spyOn(useScene.getState(), 'applyNodeChanges').mockImplementation((changes) => {
     const nodes = { ...useScene.getState().nodes }
     for (const id of changes.delete ?? []) delete nodes[id]
     useScene.setState({ nodes })
@@ -210,7 +210,7 @@ test.each(['inlets', 'skimmers', 'drains'] as const)('%s: preview and creation s
     const plan = await request.promise
     expect(plan.preview.length).toBeGreaterThan(0)
     expect(plan.corners.length).toBe(4)
-    const commit = spyOn(useScene.getState(), 'applyNodeChanges').mockImplementation(() => {})
+    const commit = vi.spyOn(useScene.getState(), 'applyNodeChanges').mockImplementation(() => {})
     spies.push(commit)
     commitPoolPipes(plan)
     expect(commit).toHaveBeenCalledTimes(1)

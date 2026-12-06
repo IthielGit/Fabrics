@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import type { z } from 'zod'
 import { type AnyNode, AnyNode as AnyNodeSchema, nodeKindOf } from '../schema/types'
@@ -144,10 +144,10 @@ beforeEach(() => {
   loadErrors = []
   // A load migration that throws is reported and skipped; these tests demand
   // none is, so a crash cannot hide behind the fallback.
-  const error = spyOn(console, 'error').mockImplementation((...args: unknown[]) => {
+  const error = vi.spyOn(console, 'error').mockImplementation((...args: unknown[]) => {
     if (String(args[0]).startsWith('[scene load]')) loadErrors.push(args)
   })
-  const warn = spyOn(console, 'warn').mockImplementation((...args: unknown[]) => {
+  const warn = vi.spyOn(console, 'warn').mockImplementation((...args: unknown[]) => {
     if (String(args[0]).startsWith('[floor plates] Keeping existing')) loadErrors.push(args)
   })
   restoreSpies = [() => error.mockRestore(), () => warn.mockRestore()]

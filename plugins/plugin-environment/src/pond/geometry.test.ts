@@ -7,7 +7,7 @@ import {
   SiteNode,
   type SiteNode as SiteNodeValue,
 } from '@fabrics/core'
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Mesh } from 'three'
 import { buildPondGeometry } from './geometry'
 import { PondNode } from './schema'

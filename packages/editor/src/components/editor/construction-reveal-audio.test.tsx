@@ -1,4 +1,4 @@
-import { expect, spyOn, test } from 'bun:test'
+import { expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   type AnyNodeDefinition,
@@ -37,7 +37,7 @@ test('real reveal landings respect audio controls and the shared cue clock', asy
     cancelAnimationFrame: { configurable: true, value: () => {} },
   })
   let audioClock = 0
-  const clock = spyOn(performance, 'now').mockImplementation(() => audioClock)
+  const clock = vi.spyOn(performance, 'now').mockImplementation(() => audioClock)
   const cues: string[] = []
   const observe = (name: string) => cues.push(name)
   sfxEmitter.on('*', observe)

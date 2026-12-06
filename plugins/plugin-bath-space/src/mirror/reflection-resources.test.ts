@@ -1,5 +1,5 @@
 import { PerspectiveCamera } from "three";
-import { expect, test } from "bun:test";
+import { expect, test } from 'vitest';
 import { MirrorNode, mirrorPresets } from "./schema";
 import {
 	createReflection,

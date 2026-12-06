@@ -1,4 +1,4 @@
-import { afterEach, beforeAll, describe, expect, test } from 'bun:test'
+import { afterEach, beforeAll, describe, expect, test } from 'vitest'
 import { type AnyNode, type AnyNodeId, createSceneApi, LevelNode, useScene } from '@fabrics/core'
 import { cabinetModuleDefinition } from '../definition'
 import { addCornerRun } from '../run-ops'

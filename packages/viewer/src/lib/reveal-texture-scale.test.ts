@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { BoxGeometry, Group, Mesh, MeshStandardMaterial } from 'three'
 import { clearRiseTextureScale, setRiseTextureScale } from './reveal-texture-scale'
 

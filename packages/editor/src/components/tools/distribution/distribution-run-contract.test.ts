@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { offsetRunPointFromSurface, type RunSurfaceTarget } from './distribution-run-contract'
 
 const wall = (

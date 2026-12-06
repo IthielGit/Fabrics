@@ -1,4 +1,4 @@
-import { expect, spyOn, test } from 'bun:test'
+import { expect, test, vi } from 'vitest'
 import {
   ColumnNode,
   configureArtifactStore,
@@ -46,7 +46,7 @@ test.each([false, true])(
       },
     })
     useScene.setState({ nodes: { [node.id]: node } })
-    const loader = spyOn(ItemGLTFLoader.prototype, 'load').mockImplementation((_url, onLoad) => {
+    const loader = vi.spyOn(ItemGLTFLoader.prototype, 'load').mockImplementation((_url, onLoad) => {
       const scene = new Group()
       const pane = new Mesh(
         new BoxGeometry(1, 2, 0.02),
@@ -101,7 +101,7 @@ const source = {
 }
 
 function stubGlassPanel() {
-  return spyOn(ItemGLTFLoader.prototype, 'load').mockImplementation((_url, onLoad) => {
+  return vi.spyOn(ItemGLTFLoader.prototype, 'load').mockImplementation((_url, onLoad) => {
     const scene = new Group()
     const material = new MeshStandardMaterial()
     material.name = 'slot_panel'

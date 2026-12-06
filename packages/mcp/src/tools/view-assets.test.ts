@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Client } from '@modelcontextprotocol/client'
@@ -18,7 +18,7 @@ import { type PlanReadingHosts, registerSharedTools } from './shared-tools'
 type Content = { type: string; text?: string; data?: string; mimeType?: string }
 type Result = { isError?: boolean; content: Content[]; structuredContent?: Record<string, unknown> }
 
-const ITEMS = join(import.meta.dir, '../../../../apps/editor/public/items')
+const ITEMS = join(import.meta.dirname, '../../../../apps/editor/public/items')
 const glb = (id: string) => new Uint8Array(readFileSync(join(ITEMS, id, 'model.glb')))
 const PNG = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10])
 

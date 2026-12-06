@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { resolveFloorplanBackgroundSelection } from './floorplan-background-selection'
 
 const baseArgs = {

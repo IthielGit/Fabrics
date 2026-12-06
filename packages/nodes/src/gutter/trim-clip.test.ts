@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { GutterNode, RoofSegmentNode } from '@fabrics/core'
 import { segmentForGutterTrimClip } from './trim-clip'
 

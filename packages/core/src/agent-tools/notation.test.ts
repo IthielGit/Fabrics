@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { z } from 'zod'
 import { NOT_LENGTHS, NOTATION_CASES } from '../agent-operations/__fixtures__/notation-cases'
 import { HOSTED_SERVICE_TOOL_CONTRACTS } from './hosted-services'

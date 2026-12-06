@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { encodeTerrainField } from './terrain-codec'
 import { applyHeightPatch, createTerrainField, flattenPatch, heightAt } from './terrain-field'
 import { commitTerrainField, terrainFieldForEdit, terrainFieldOf } from './terrain-source'

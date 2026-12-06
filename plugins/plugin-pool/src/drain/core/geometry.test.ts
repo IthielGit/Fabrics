@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Box3, Vector3 } from 'three'
 import { disposeObject3D } from '../../editor/dispose-object'
 import { buildDrainGeometry, getDrainPortDirection, getDrainPortPosition } from './geometry'

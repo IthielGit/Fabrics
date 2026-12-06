@@ -1,4 +1,4 @@
-import { expect, spyOn, test } from 'bun:test'
+import { expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   BuildingNode,
@@ -168,7 +168,7 @@ function snapshot() {
 function plan(childId: string) {
   // SSR normally reads Zustand's empty startup state; render the current committed scene instead.
   const useSyncExternalStore = React.useSyncExternalStore
-  const serverSnapshot = spyOn(React, 'useSyncExternalStore').mockImplementation(
+  const serverSnapshot = vi.spyOn(React, 'useSyncExternalStore').mockImplementation(
     (subscribe, getSnapshot) => useSyncExternalStore(subscribe, getSnapshot, getSnapshot),
   )
   try {
@@ -442,7 +442,7 @@ for (const mover of ['catalog', 'registry'] as const)
         expect(v).toBeCloseTo(before[i]!, 5)
       })
       useScene.temporal.getState().pause()
-      const dirty = spyOn(useScene.getState(), 'markDirty')
+      const dirty = vi.spyOn(useScene.getState(), 'markDirty')
       await act(async () =>
         useLiveTransforms.getState().set(host.id, { position: [2, 0, -2], rotation: 0.8 }),
       )

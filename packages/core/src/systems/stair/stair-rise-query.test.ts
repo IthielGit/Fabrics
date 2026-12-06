@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { type AnyNode, LevelNode, StairNode, StairSegmentNode } from '../../schema'
 import { syncStairRises } from './stair-rise-query'
 

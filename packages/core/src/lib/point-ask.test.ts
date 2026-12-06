@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { PointAskSubmit } from '../agent-operations/point-context'
 import { hasPointAskHandler, registerPointAskHandler, submitPointAsk } from './point-ask'
 

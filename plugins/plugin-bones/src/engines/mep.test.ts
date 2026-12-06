@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { Fixture, Member, RoomSlice, WallSlice } from '../core/types'
 import { layoutHvac, polygonArea, tonsFor } from './hvac'
 import { layoutPlumbing, wetWallFor } from './plumbing'

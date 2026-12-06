@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import * as core from '@fabrics/core'
 import {
   type AnyNodeId,
@@ -100,7 +100,7 @@ beforeEach(() => {
   levelMesh.updateMatrixWorld(true)
   sceneRegistry.nodes.set(level.id, levelMesh)
   sceneRegistry.nodes.set(host.id, hostMesh)
-  resolver = spyOn(core, 'resolveSurfacePlacement')
+  resolver = vi.spyOn(core, 'resolveSurfacePlacement')
 })
 
 afterEach(() => {
@@ -161,7 +161,7 @@ test('a null resolver result leaves the fresh floor draft and live transform unt
   resolver.mockReturnValue(null)
   const session = createRegistryItemSurfaceMove(child)!
   const event = hit()
-  const stopped = spyOn(event, 'stopPropagation')
+  const stopped = vi.spyOn(event, 'stopPropagation')
   useLiveTransforms.getState().set(child.id, { position: [8, 0, 9], rotation: 0.3 })
   const before = useScene.getState().nodes
   expect(session.enter(event, dimensions, 0.3)).toBeNull()

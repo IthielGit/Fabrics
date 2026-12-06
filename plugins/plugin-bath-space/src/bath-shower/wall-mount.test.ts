@@ -1,4 +1,4 @@
-import {expect,test} from 'bun:test'
+import { expect, test } from 'vitest'
 import {LevelNode,WallNode,type AnyNode} from '@fabrics/core'
 import {BathtubNode} from '../bathtub/schema'
 import {BathScreenNode} from '../bath-screen/schema'

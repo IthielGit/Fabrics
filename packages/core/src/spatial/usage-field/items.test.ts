@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, BuildingNode, ItemNode, LevelNode, SlabNode, WallNode } from '../../schema'
 import { catalogueKey } from './catalogue'
 import { itemBodies } from './items'

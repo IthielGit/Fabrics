@@ -4,7 +4,7 @@ import {
   type GeometryContext,
   SiteNode,
 } from '@fabrics/core'
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { inflateSync } from 'node:zlib'
 import { buildGrassFieldFloorplan } from './floorplan'
 import { createGrassPaintField, encodeGrassPaintField } from './paint-field'

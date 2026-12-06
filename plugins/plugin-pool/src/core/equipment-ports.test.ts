@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { NodePort } from '@fabrics/core'
 import { poolDrainDefinition } from '../drain/core/definition'
 import { getDrainPortPosition } from '../drain/core/geometry'

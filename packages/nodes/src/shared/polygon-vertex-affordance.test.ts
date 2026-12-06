@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { type AnyNode, type AnyNodeId, useScene } from '@fabrics/core'
 import { ceilingDefinition } from '../ceiling/definition'
 import { slabDefinition } from '../slab/definition'

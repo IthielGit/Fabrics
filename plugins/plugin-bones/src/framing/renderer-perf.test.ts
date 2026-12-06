@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { InstancedMesh, Material, MeshStandardMaterial } from 'three'
 import type { Fixture, Member, MemberMaterial, MemberRole } from '../core/types'
 import { baselineConfig, baselineScene } from './baseline-scene'

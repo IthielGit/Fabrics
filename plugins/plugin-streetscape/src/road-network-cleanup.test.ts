@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from 'vitest';
 import { planRoadGraphCleanup } from "./road-network-cleanup";
 import { DEFAULT_ROAD_STYLE_PRESETS } from "./road-style-presets";
 import type { RoadNetworkGraph } from "./road-network-topology";

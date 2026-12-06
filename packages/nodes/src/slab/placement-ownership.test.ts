@@ -1,4 +1,4 @@
-import { describe, expect, jest, test } from 'bun:test'
+import { describe, expect, test, vi } from 'vitest'
 import type { AnyNodeId, GridEvent, SlabNode } from '@fabrics/core'
 import { type SlabCompletionTrigger, shouldRegistryCommitSlab } from './placement-ownership'
 
@@ -60,7 +60,7 @@ test('focus completion: ready SlabTool ignores fields and commits outside Enter'
   }
   const settle = async () => {
     await act(async () => {
-      jest.advanceTimersByTime(20)
+      vi.advanceTimersByTime(20)
       flush()
     })
   }
@@ -69,7 +69,7 @@ test('focus completion: ready SlabTool ignores fields and commits outside Enter'
     querySelector: () => null,
   })
   let root: ReturnType<typeof createRoot> | undefined
-  jest.useFakeTimers()
+  vi.useFakeTimers()
   try {
     Object.defineProperties(globalThis, {
       document: { configurable: true, value: documentTarget },
@@ -236,7 +236,7 @@ test('focus completion: ready SlabTool ignores fields and commits outside Enter'
       await act(async () => {
         root!.unmount()
       })
-    jest.runOnlyPendingTimers()
+    vi.runOnlyPendingTimers()
     frames.clear()
     restoreRegistry()
     core.sceneRegistry.nodes.clear()
@@ -244,7 +244,7 @@ test('focus completion: ready SlabTool ignores fields and commits outside Enter'
     stores.forEach((store, index) => {
       store.setState(saved[index], true)
     })
-    jest.useRealTimers()
+    vi.useRealTimers()
     keys.forEach((key, index) => {
       const descriptor = globals[index]
       if (descriptor) Object.defineProperty(globalThis, key, descriptor)

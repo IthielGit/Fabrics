@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { type AnyNodeId, type SceneGraph, useInteractive } from '@fabrics/core'
 import type { EvaluatedLight } from '@fabrics/core/procedural-items'
 import { Group, Vector3 } from 'three'

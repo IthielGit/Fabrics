@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
 import { DESIGN_EXAMPLE, validateDesign } from '@fabrics/core/procedural-items'
 import jointCabinetJson from '../../../core/src/procedural-items/__fixtures__/joint_cabinet.json'

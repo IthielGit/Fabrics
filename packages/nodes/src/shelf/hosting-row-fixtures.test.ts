@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { ShelfNode } from '@fabrics/core'
 import { shelfSurfaceRows } from '../../../core/src/services/__fixtures__/shelf-surface-rows'
 import { shelfRowSurfaceYs } from './geometry'

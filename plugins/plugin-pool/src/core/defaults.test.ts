@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { poolDefinition } from './definition'
 import { DEFAULT_POOL, PoolNode } from './schema'
 import { poolDrainDefinition } from '../drain/core/definition'

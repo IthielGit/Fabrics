@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { cutFloorOpening } from '../../../core/src/commands/structure/floor-opening'
 import { applyToScratch, structureChangeBatch } from '../../../core/src/commands/structure/shared'
 import { area } from '../../../core/src/lib/polygon-boolean'

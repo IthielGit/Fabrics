@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { PipeSegmentNode } from '@fabrics/core'
 import type { RunBodyHit, ScenePort } from '@fabrics/editor/distribution'
 import { getPipeFittingPorts } from '../pipe-fitting/ports'

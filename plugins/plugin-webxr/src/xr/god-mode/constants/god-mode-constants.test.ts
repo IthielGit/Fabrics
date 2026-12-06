@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Object3D, PerspectiveCamera, Vector3 } from 'three'
 import { GOD_ORIGIN_POSITION, GOD_ORIGIN_ROTATION } from './god-mode-constants'
 

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test } from 'vitest'
 import { resetSceneHistoryPauseDepth, useScene } from '@fabrics/core'
 import { create } from '@react-three/test-renderer'
 import useViewer from '../../store/use-viewer'

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import {
@@ -391,7 +391,7 @@ describe('R3F 9.8.2 pointer-event differential', () => {
   test('only perf sessions expose counters; development warns once per offending function name', async () => {
     const probeWindow = perfWindow('')
     const original = process.env.NODE_ENV
-    const warn = spyOn(console, 'warn').mockImplementation(() => {})
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     cleanups.push(() => {
       warn.mockRestore()
       if (original === undefined) delete process.env.NODE_ENV
@@ -420,7 +420,7 @@ describe('R3F 9.8.2 pointer-event differential', () => {
 
   test('camera move bursts dispatch only the first move, then resume at 100 ms or immediately after release', async () => {
     let now = 0
-    const clock = spyOn(performance, 'now').mockImplementation(() => now)
+    const clock = vi.spyOn(performance, 'now').mockImplementation(() => now)
     cleanups.push(() => clock.mockRestore())
     const run = (f: Fixture, burst: boolean) => {
       now = 0
@@ -457,7 +457,7 @@ describe('R3F 9.8.2 pointer-event differential', () => {
 
   test('hover survives camera moves and leaves empty space exactly once after release, as stock', async () => {
     let now = 0
-    const clock = spyOn(performance, 'now').mockImplementation(() => now)
+    const clock = vi.spyOn(performance, 'now').mockImplementation(() => now)
     cleanups.push(() => clock.mockRestore())
     await differential((f) => {
       now = 0
@@ -504,7 +504,7 @@ describe('R3F 9.8.2 pointer-event differential', () => {
 
   test('camera drag preserves capture delivery, propagation and release on admitted moves', async () => {
     let now = 0
-    const clock = spyOn(performance, 'now').mockImplementation(() => now)
+    const clock = vi.spyOn(performance, 'now').mockImplementation(() => now)
     cleanups.push(() => clock.mockRestore())
     await differential((f) => {
       now = 0
@@ -706,7 +706,7 @@ describe('R3F 9.8.2 pointer-event differential', () => {
       const mesh = f.mesh('bvh')
       mesh.geometry = new THREE.BoxGeometry(2, 2, 2)
       const tree = computeBoundsTree.call(mesh.geometry)
-      const raycast = spyOn(tree, 'raycast')
+      const raycast = vi.spyOn(tree, 'raycast')
       cleanups.push(() => {
         raycast.mockRestore()
         mesh.geometry.dispose()

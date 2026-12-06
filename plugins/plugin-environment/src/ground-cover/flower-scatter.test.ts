@@ -1,5 +1,5 @@
 import { createTerrainField, SiteNode, surfaceHeightAt, type TerrainField } from '@fabrics/core'
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { GroundCoverFields } from './field-context'
 import { collectFlowerPlacements, FLOWER_KINDS } from './flower-scatter'
 import { resolveGrassHeightField } from './height-field'

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, CeilingNode, LevelNode, WallNode } from '../schema'
 import { achievedChanges } from './achieved'
 import { applySceneChanges } from './apply-changes'

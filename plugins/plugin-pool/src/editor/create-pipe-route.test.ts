@@ -1,4 +1,4 @@
-import { afterEach, expect, spyOn, test } from 'bun:test'
+import { afterEach, expect, test, vi } from 'vitest'
 import { LevelNode, nodeRegistry, sceneRegistry, useScene, type AnyNode, type PipeFittingNode } from '@fabrics/core'
 import { BoxGeometry, Euler, Group, Mesh, MeshBasicMaterial, Vector3 } from 'three'
 import { PoolHeaterNode } from '../heater/core/schema'
@@ -26,14 +26,14 @@ test.each(['baseline', 'hidden equipment', 'unrendered helper', 'missing endpoin
       return { id: p.id, direction: direction.toArray(), position: direction.clone().multiplyScalar(leg).add(new Vector3(...node.position)).toArray(), diameter: node.diameter, system: node.system }
     })
   }
-  const registry = spyOn(nodeRegistry, 'get').mockImplementation((kind) => (kind === 'pipe-fitting' ? { ports } : {}) as never)
+  const registry = vi.spyOn(nodeRegistry, 'get').mockImplementation((kind) => (kind === 'pipe-fitting' ? { ports } : {}) as never)
   const group = new Group()
   const geometry = new BoxGeometry(0.4, 0.4, 0.4)
   const material = new MeshBasicMaterial()
   const a = new Mesh(geometry, material), b = new Mesh(geometry, material)
   b.position.set(3, 1, 0); group.add(a, b)
-  const lookup = spyOn(sceneRegistry.nodes, 'get').mockImplementation((id) => id === level.id ? group : id === source.id ? a : id === target.id && scenario !== 'missing endpoint' ? b : undefined)
-  const commit = spyOn(useScene.getState(), 'applyNodeChanges').mockImplementation(() => {})
+  const lookup = vi.spyOn(sceneRegistry.nodes, 'get').mockImplementation((id) => id === level.id ? group : id === source.id ? a : id === target.id && scenario !== 'missing endpoint' ? b : undefined)
+  const commit = vi.spyOn(useScene.getState(), 'applyNodeChanges').mockImplementation(() => {})
   try {
     if (scenario === 'missing endpoint') {
       expect(() => createPipeRoute(source as unknown as AnyNode, { id: 'outlet', position: [0.3, 0, 0], direction: [1, 0, 0], diameter: 2, system: 'waste' }, target as unknown as AnyNode, { id: 'inlet', position: [3.3, 1, 0], direction: [1, 0, 0], diameter: 2, system: 'waste' })).toThrow(target.id)

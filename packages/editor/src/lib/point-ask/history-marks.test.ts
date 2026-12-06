@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { createdSince, markHistory, stateAfterMark, stepsSince } from './history-marks'
 
 // Undo from a pin steps back through what the ask's turn wrote. The scene history keeps only the

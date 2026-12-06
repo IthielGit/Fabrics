@@ -1,5 +1,5 @@
 // Run: bun test ./packages/nodes/src/elevator/__bench__/rendering.bench.tsx
-import { test } from 'bun:test'
+import { test } from 'vitest'
 import { BuildingNode, ElevatorNode, LevelNode, useScene } from '@fabrics/core'
 import { InstancedMesh, Mesh } from 'three'
 import { installMountedScene, mount } from '../../__tests__/harness'

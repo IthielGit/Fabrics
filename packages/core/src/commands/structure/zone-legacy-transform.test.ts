@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { readFileSync } from 'node:fs'
 import useScene from '../../store/use-scene'
 import { transformZone } from './transform-zone'

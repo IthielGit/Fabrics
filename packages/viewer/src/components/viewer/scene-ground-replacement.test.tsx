@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { create } from '@react-three/test-renderer'
 import { StrictMode } from 'react'
 import { SceneGroundReplacement, useSceneGroundReplacement } from './scene-ground-replacement'

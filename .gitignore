@@ -45,3 +45,7 @@ tmp/
 .next/
 coverage/
 next-env.d.ts
+
+# Fichiers regroupés pour les tests (tooling/vitest/bun-compat.ts), effacés en fin de tests.
+.bun-compat-*
+.isolated-*.tsx

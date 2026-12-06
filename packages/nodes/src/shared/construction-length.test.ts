@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { formatConstructionLength } from './construction-length'
 
 describe('formatConstructionLength profiles', () => {

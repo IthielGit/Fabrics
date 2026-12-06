@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { planFootprintAABB, planFootprintCorners } from './plan-footprint'
 
 describe('planFootprintAABB', () => {

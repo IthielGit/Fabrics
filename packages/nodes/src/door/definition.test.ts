@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it } from 'vitest'
 import { doorDefinition } from './definition'
 import { DoorNode } from './schema'
 

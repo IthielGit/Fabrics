@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { BoxGeometry, Group, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three'
 import { isSpatialUIObject, rayHitsSpatialUI, SpatialUIInputOwnership } from './spatial-ui'
 

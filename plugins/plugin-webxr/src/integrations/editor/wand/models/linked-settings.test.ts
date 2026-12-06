@@ -1,4 +1,4 @@
-import { test } from 'bun:test'
+import { test } from 'vitest'
 import assert from 'node:assert/strict'
 import { BuildingNode, ElevatorNode, GutterNode, LevelNode, RoofSegmentNode, useScene } from '@fabrics/core'
 import { linkedSettingsRows } from './linked-settings'

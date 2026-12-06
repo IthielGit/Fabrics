@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { PoolNode } from '../core/schema'
 import { editPoolOutline, poolOutlineAnchors, poolOutlineTangents } from './outline-edit'
 import { sampleClosedPoolSpline } from './shapes'

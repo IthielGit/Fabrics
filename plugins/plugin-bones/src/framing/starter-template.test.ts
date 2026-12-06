@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { classifyRoom, extractRooms } from '../core/wall-model'
 import type { Fixture, Member, RoomSlice, SlabSlice } from '../core/types'
 import {

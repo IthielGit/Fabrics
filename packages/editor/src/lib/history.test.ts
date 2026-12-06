@@ -1,9 +1,10 @@
-import { describe, expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { describe, expect, test } from 'vitest'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
 function runSourceHistoryTest(body: string) {
-  const cache = join(import.meta.dir, '.turbo')
+  const cache = join(import.meta.dirname, '.turbo')
   mkdirSync(cache, { recursive: true })
   const directory = mkdtempSync(join(cache, 'history-'))
   const probe = join(directory, 'probe.ts')
@@ -12,12 +13,12 @@ function runSourceHistoryTest(body: string) {
       probe,
       `
       import assert from 'node:assert/strict'
-      import { mock } from 'bun:test'
+      import { vi } from 'vitest'
       import { fileURLToPath, pathToFileURL } from 'node:url'
-      const editorConsumer = ${JSON.stringify(resolve(import.meta.dir, 'history.ts'))}
-      const coreConsumer = ${JSON.stringify(resolve(import.meta.dir, '../../../core/src/index.ts'))}
-      const viewerConsumer = ${JSON.stringify(resolve(import.meta.dir, '../../../viewer/src/systems/wall/wall-system.tsx'))}
-      const nodesConsumer = ${JSON.stringify(resolve(import.meta.dir, '../../../nodes/src/shared/node-batch/system.tsx'))}
+      const editorConsumer = ${JSON.stringify(resolve(import.meta.dirname, 'history.ts'))}
+      const coreConsumer = ${JSON.stringify(resolve(import.meta.dirname, '../../../core/src/index.ts'))}
+      const viewerConsumer = ${JSON.stringify(resolve(import.meta.dirname, '../../../viewer/src/systems/wall/wall-system.tsx'))}
+      const nodesConsumer = ${JSON.stringify(resolve(import.meta.dirname, '../../../nodes/src/shared/node-batch/system.tsx'))}
       const peerConsumers = [editorConsumer, coreConsumer, viewerConsumer, nodesConsumer]
       // Resolve only from declared consumers; isolated installs cannot see sibling dependencies.
       const sharedConsumers = [
@@ -34,7 +35,7 @@ function runSourceHistoryTest(body: string) {
         ]),
       )
       function mockShared(specifier, factory) {
-        for (const path of sharedPaths.get(specifier)) mock.module(path, factory)
+        for (const path of sharedPaths.get(specifier)) vi.mock(path, factory)
       }
       async function importShared(specifier) {
         const module = await import(sharedPaths.get(specifier)[0])
@@ -46,12 +47,12 @@ function runSourceHistoryTest(body: string) {
       await importShared('@react-three/fiber')
       globalThis.requestAnimationFrame = callback => { callback(0); return 0 }
       globalThis.cancelAnimationFrame = () => {}
-      const core = await import(${JSON.stringify(resolve(import.meta.dir, '../../..', 'core/src/index.ts'))})
+      const core = await import(${JSON.stringify(resolve(import.meta.dirname, '../../..', 'core/src/index.ts'))})
       mockShared('@fabrics/core', () => core)
       await importShared('@fabrics/viewer')
       const { useScene: scene, clearSceneHistory, useLiveTransforms: transforms, useLiveNodeOverrides: overrides } = core
-      const { runUndo, runRedo, installHistoryCommandDelegate, getHistoryCommandState, shouldCancelDraftOnHistoryJump, subscribeHistoryCommandState } = await import(${JSON.stringify(resolve(import.meta.dir, 'history.ts'))})
-      const { default: useInteractionScope } = await import(${JSON.stringify(resolve(import.meta.dir, '../store/use-interaction-scope.ts'))})
+      const { runUndo, runRedo, installHistoryCommandDelegate, getHistoryCommandState, shouldCancelDraftOnHistoryJump, subscribeHistoryCommandState } = await import(${JSON.stringify(resolve(import.meta.dirname, 'history.ts'))})
+      const { default: useInteractionScope } = await import(${JSON.stringify(resolve(import.meta.dirname, '../store/use-interaction-scope.ts'))})
       const level = core.LevelNode.parse({ id: 'level_history_source', children: ['wall_history_source', 'wall_remote_source', 'slab_history_source'] })
       const wall = core.WallNode.parse({ id: 'wall_history_source', parentId: level.id, start: [0,0], end: [4,0] })
       const remote = core.WallNode.parse({ id: 'wall_remote_source', parentId: level.id, start: [20,0], end: [24,0] })
@@ -121,7 +122,7 @@ describe('standalone history source invalidation', () => {
       const selector = store => Object.assign(fn => fn(store.getState()), store)
       mockShared('@fabrics/core', () => ({ ...core, useScene: selector(scene), useLiveNodeOverrides: selector(overrides) }))
       const { Mesh } = await importShared('three')
-      const { WallSystem, getPendingWallRebuildCount } = await import(${JSON.stringify(resolve(import.meta.dir, '../../../viewer/src/systems/wall/wall-system.tsx'))})
+      const { WallSystem, getPendingWallRebuildCount } = await import(${JSON.stringify(resolve(import.meta.dirname, '../../../viewer/src/systems/wall/wall-system.tsx'))})
       const neighbor = { ...remote, start: [8,0], end: [8,4] }
       scene.setState({ nodes: { ...baseline, [level.id]: { ...level, children: [wall.id, neighbor.id] }, [neighbor.id]: neighbor } })
       clearSceneHistory()
@@ -216,9 +217,9 @@ describe('standalone history source invalidation', () => {
     runSourceHistoryTest(`
       const { Group, Mesh, MeshBasicMaterial, BoxGeometry } = await importShared('three')
       const viewer = await importShared('@fabrics/viewer')
-      const { captureChangedNodes, runBatchFrame, resetNodeBatchState } = await import(${JSON.stringify(resolve(import.meta.dir, '../../../nodes/src/shared/node-batch/system.tsx'))})
+      const { captureChangedNodes, runBatchFrame, resetNodeBatchState } = await import(${JSON.stringify(resolve(import.meta.dirname, '../../../nodes/src/shared/node-batch/system.tsx'))})
       // The node batch reads each kind's \`capabilities.batchable\` from the registry.
-      const { doorBatchable } = await import(${JSON.stringify(resolve(import.meta.dir, '../../../nodes/src/shared/node-batch/batchable.ts'))})
+      const { doorBatchable } = await import(${JSON.stringify(resolve(import.meta.dirname, '../../../nodes/src/shared/node-batch/batchable.ts'))})
       core.nodeRegistry._register({ kind: 'door', schemaVersion: 1, capabilities: { batchable: doorBatchable } })
       const root = new Group()
       core.sceneRegistry.nodes.set(level.id, root)
@@ -262,9 +263,9 @@ describe('standalone history source invalidation', () => {
     runSourceHistoryTest(`
       const { Group, Mesh, MeshBasicMaterial, BoxGeometry } = await importShared('three')
       const viewer = await importShared('@fabrics/viewer')
-      const { captureChangedNodes, runBatchFrame, resetNodeBatchState } = await import(${JSON.stringify(resolve(import.meta.dir, '../../../nodes/src/shared/node-batch/system.tsx'))})
+      const { captureChangedNodes, runBatchFrame, resetNodeBatchState } = await import(${JSON.stringify(resolve(import.meta.dirname, '../../../nodes/src/shared/node-batch/system.tsx'))})
       // The node batch reads each kind's \`capabilities.batchable\` from the registry.
-      const { doorBatchable } = await import(${JSON.stringify(resolve(import.meta.dir, '../../../nodes/src/shared/node-batch/batchable.ts'))})
+      const { doorBatchable } = await import(${JSON.stringify(resolve(import.meta.dirname, '../../../nodes/src/shared/node-batch/batchable.ts'))})
       core.nodeRegistry._register({ kind: 'door', schemaVersion: 1, capabilities: { batchable: doorBatchable } })
       const root = new Group()
       core.sceneRegistry.nodes.set(level.id, root)
@@ -352,11 +353,11 @@ describe('standalone history source invalidation', () => {
       const selector = store => Object.assign(fn => fn(store.getState()), store)
       mockShared('@fabrics/core', () => ({ ...core, useScene: selector(scene), useLiveNodeOverrides: selector(overrides) }))
       const viewer = await importShared('@fabrics/viewer')
-      mock.module(${JSON.stringify(resolve(import.meta.dir, '../../../viewer/src/store/use-viewer.ts'))}, () => ({ default: selector(viewer.useViewer) }))
+      vi.mock(${JSON.stringify(resolve(import.meta.dirname, '../../../viewer/src/store/use-viewer.ts'))}, () => ({ default: selector(viewer.useViewer) }))
       const { Mesh } = await importShared('three')
-      const { DoorSystem } = await import(${JSON.stringify(resolve(import.meta.dir, '../../../viewer/src/systems/door/door-system.tsx'))})
-      const { WindowSystem } = await import(${JSON.stringify(resolve(import.meta.dir, '../../../viewer/src/systems/window/window-system.tsx'))})
-      const { ItemSystem } = await import(${JSON.stringify(resolve(import.meta.dir, '../../../viewer/src/systems/item/item-system.tsx'))})
+      const { DoorSystem } = await import(${JSON.stringify(resolve(import.meta.dirname, '../../../viewer/src/systems/door/door-system.tsx'))})
+      const { WindowSystem } = await import(${JSON.stringify(resolve(import.meta.dirname, '../../../viewer/src/systems/window/window-system.tsx'))})
+      const { ItemSystem } = await import(${JSON.stringify(resolve(import.meta.dirname, '../../../viewer/src/systems/item/item-system.tsx'))})
       const window = core.WindowNode.parse({ id: 'window_thickness', parentId: wall.id })
       const item = core.ItemNode.parse({ id: 'item_thickness', parentId: wall.id, side: 'front', asset: { id: 'test', name: 'test', category: 'test', thumbnail: '', src: '/test.glb', attachTo: 'wall-side' } })
       const children = [opening, window, item]
@@ -421,7 +422,7 @@ describe('standalone history source invalidation', () => {
       const react = await importShared('react')
       const effects = []
       mockShared('react', () => ({ ...react, useEffect: effect => effects.push(effect) }))
-      const { default: SlabSystems } = await import(${JSON.stringify(resolve(import.meta.dir, '../../../nodes/src/slab/system.tsx'))})
+      const { default: SlabSystems } = await import(${JSON.stringify(resolve(import.meta.dirname, '../../../nodes/src/slab/system.tsx'))})
       SlabSystems()
       const stopSlabs = effects[0]()
       let publications = 0
@@ -458,7 +459,7 @@ describe('standalone history source invalidation', () => {
   test('the wall geometry harness restores positions, normals, UVs and opening cutouts after undo', () => {
     runSourceHistoryTest(`
       const { Mesh } = await importShared('three')
-      const { generateExtrudedWall } = await import(${JSON.stringify(resolve(import.meta.dir, '../../../viewer/src/systems/wall/wall-system.tsx'))})
+      const { generateExtrudedWall } = await import(${JSON.stringify(resolve(import.meta.dirname, '../../../viewer/src/systems/wall/wall-system.tsx'))})
       core.sceneRegistry.nodes.set(wall.id, new Mesh())
       const geometry = () => {
         const nodes = scene.getState().nodes
@@ -491,7 +492,7 @@ describe('standalone history source invalidation', () => {
       // Off the slab: the flight rises from the level base, whatever elects the stair's support.
       const stair = core.StairNode.parse({ id: 'stair_history', parentId: level.id, position: [10, 0, 10], children: [segment.id] })
       scene.setState({ nodes: { ...baseline, [level.id]: { ...level, height: 2.5, children: [stair.id] }, [stair.id]: stair, [segment.id]: segment } })
-      const { StairOpeningSystem } = await import(${JSON.stringify(resolve(import.meta.dir, '../../../core/src/systems/stair/stair-opening-system.tsx'))})
+      const { StairOpeningSystem } = await import(${JSON.stringify(resolve(import.meta.dirname, '../../../core/src/systems/stair/stair-opening-system.tsx'))})
       StairOpeningSystem()
       const stop = effects[0]()
       await flush(); clearSceneHistory()

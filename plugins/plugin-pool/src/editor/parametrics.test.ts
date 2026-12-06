@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { poolParametrics } from './parametrics'
 
 test('pool inspector starts with pool settings before circulation controls', () => {

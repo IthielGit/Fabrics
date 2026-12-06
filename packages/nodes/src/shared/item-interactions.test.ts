@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { type AnyNode, toggleMechanism, useInteractive } from '@fabrics/core'
 import { itemDefinition } from '../item/definition'
 import { proceduralItemDefinition } from '../procedural-item/definition'

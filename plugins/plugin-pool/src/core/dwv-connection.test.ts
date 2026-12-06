@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { planDwvConnection } from './dwv-connection'
 
 const port = (id: string, diameter = 2, system: 'waste' | 'vent' = 'waste') => ({

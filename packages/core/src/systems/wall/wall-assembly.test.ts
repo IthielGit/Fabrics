@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { FOUNDATION_CONSTRUCTIONS } from '../../lib/foundation-construction'
 import { Assembly, type WallNode } from '../../schema'
 import type { WallAssembly } from '../../schema/nodes/wall'

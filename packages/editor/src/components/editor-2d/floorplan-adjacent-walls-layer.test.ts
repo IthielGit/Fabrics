@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { type AnyNode, BuildingNode, LevelNode, WallNode } from '@fabrics/core'
 import { normalizePersistedEditorLayoutState } from '../../store/use-editor'
 import { adjacentWallLevels, adjacentWallOutlines } from './floorplan-adjacent-walls-layer'

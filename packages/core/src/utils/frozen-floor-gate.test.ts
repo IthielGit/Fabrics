@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { readdirSync, readFileSync } from 'node:fs'
 import { slabFootprint } from '../lib/floor-plates'
 import { area, containsPoint, difference, distanceToBoundary, union } from '../lib/polygon-boolean'

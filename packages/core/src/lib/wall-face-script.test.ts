@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { applySceneChanges } from '../agent-operations/apply-changes'
 import { paint } from '../agent-operations/paint'
 import { setWallFaceScript } from '../agent-operations/wall-face-script'

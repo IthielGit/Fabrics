@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { BoxGeometry, Color, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, PerspectiveCamera, Scene } from 'three'
 import { captureReflection, createReflection } from './reflection-material'
 import { MirrorNode } from './schema'

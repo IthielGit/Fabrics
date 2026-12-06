@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { LOW_POLY_ROCK_PROFILES, createLowPolyRockGeometry } from './low-poly-rock'
 
 describe('low-poly rock geometry', () => {

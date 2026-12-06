@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AgentRefusal, isAgentRefusal } from '../agent-tools/refusal'
 import { BuildingNode, LevelNode, RoofSegmentNode, WallNode } from '../schema'
 import { planRoofLevel, type RoofLevelPlan } from '../services/roof-level'

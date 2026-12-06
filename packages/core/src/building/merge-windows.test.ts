@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, LevelNode, WallNode, WindowNode } from '../schema'
 import { MERGE_GAP_M, windowMergeOffer } from './merge-windows'
 import { planWallOpening } from './wall-openings'

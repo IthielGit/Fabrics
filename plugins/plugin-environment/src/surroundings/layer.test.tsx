@@ -2,7 +2,7 @@ import { createTerrainField, SiteNode, useLiveTerrain, useScene } from '@fabrics
 import type { AnyNode } from '@fabrics/core'
 import * as PascalViewer from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
-import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { Fragment, StrictMode } from 'react'
 import { DataTexture, Group, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three'
 import type { BufferAttribute, InstancedMesh } from 'three'
@@ -31,11 +31,11 @@ else Object.defineProperty(globalThis, 'document', {
   writable: true,
 })
 
-mock.module('@fabrics/viewer', () => ({
+vi.doMock('@fabrics/viewer', () => ({
   ...PascalViewer,
   useGLTFKTX2: () => ({ scene: new Group() }),
 }))
-mock.module('./neighborhood-trees', () => ({
+vi.doMock('./neighborhood-trees', () => ({
   ...neighborhoodTreeModule,
   NeighborhoodTrees: () => null,
 }))
@@ -49,7 +49,7 @@ beforeEach(() => {
   useLiveTerrain.getState().endAll()
   // Test the scene lifecycle with decoded textures, not browser image loading.
   const albedo = new DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1)
-  const loader = spyOn(SurfaceMaterials, 'loadPresentationAlbedos')
+  const loader = vi.spyOn(SurfaceMaterials, 'loadPresentationAlbedos')
     .mockResolvedValue({ grass: albedo, sand: albedo, soil: albedo, paved: albedo })
   restoreAlbedos = () => { loader.mockRestore(); albedo.dispose() }
   const site = SiteNode.parse({ id: 'site_surroundings_test' })
@@ -72,7 +72,7 @@ afterEach(() => {
 
 describe('Surroundings presentation layer', () => {
   test('mounts the initial roadless scene slot without adding an undefined Object3D', async () => {
-    const consoleError = mock(() => {})
+    const consoleError = vi.fn(() => {})
     const originalConsoleError = console.error
     console.error = consoleError
 
@@ -280,8 +280,8 @@ describe('Surroundings presentation layer', () => {
     const { default: SurroundingsLayer } = await import('./layer')
     const previousSeed = useEnvironmentStore.getState().surroundingsSeed
     const renderer = await create(<SurroundingsLayer groundReplacementComponent={Fragment} />)
-    const currentGeometryDisposed = mock(() => {})
-    const materialDisposed = mock(() => {})
+    const currentGeometryDisposed = vi.fn(() => {})
+    const materialDisposed = vi.fn(() => {})
     try {
       await act(async () => {
         useEnvironmentStore.setState({ frontageContexts: {
@@ -291,7 +291,7 @@ describe('Surroundings presentation layer', () => {
       })
       const ground = renderer.scene.findByProps({ name: 'environment-exterior-ground' }).instance as Mesh
       const geometry = ground.geometry
-      const disposed = mock(() => {})
+      const disposed = vi.fn(() => {})
       geometry.addEventListener('dispose', disposed)
       await act(async () => { useEnvironmentStore.setState({ surroundingsSeed: 'surface-buffer-replacement' }) })
       expect(renderer.scene.findByProps({ name: 'environment-exterior-ground' }).instance).toBe(ground)

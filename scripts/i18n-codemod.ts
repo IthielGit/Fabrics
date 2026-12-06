@@ -1,3 +1,4 @@
+import * as Bun from 'bun'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -672,11 +673,4 @@ export async function convertFiles(args: string[]): Promise<void> {
   console.log(
     `\n${converted} literals ${apply ? 'converted' : 'convertible'} in ${changed.length} files; ${manual} need manual work`,
   )
-  if (apply && changed.length > 0) {
-    Bun.spawnSync([join(ROOT, 'node_modules/.bin/biome'), 'check', '--write', ...changed], {
-      cwd: ROOT,
-      stdout: 'inherit',
-      stderr: 'inherit',
-    })
-  }
 }

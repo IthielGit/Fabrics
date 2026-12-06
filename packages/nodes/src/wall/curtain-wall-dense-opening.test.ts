@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { calculateLevelMiters, DoorNode, WallNode } from '@fabrics/core'
 import { generateExtrudedWall } from '@fabrics/viewer'
 import { DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three'

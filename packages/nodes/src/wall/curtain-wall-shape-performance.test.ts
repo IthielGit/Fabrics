@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { LevelNode, sceneRegistry, useScene, WallNode, WindowNode } from '@fabrics/core'
 import { runWallBuildFrame } from '@fabrics/viewer'
 import { Mesh } from 'three'

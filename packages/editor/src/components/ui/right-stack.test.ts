@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { rightStackFloors } from './right-stack'
 
 const tall = { headerHeight: 52, cardHeight: 240 }

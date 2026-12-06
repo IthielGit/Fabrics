@@ -1,5 +1,4 @@
-// @ts-expect-error — bun:test is provided by the Bun runtime.
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { DoorNode } from '@fabrics/core'
 import { Mesh } from 'three'
 import { buildDoorPreviewMesh } from './door-system'

@@ -1,12 +1,12 @@
-import { expect, spyOn, test } from 'bun:test'
+import { expect, test, vi } from 'vitest'
 import { swallowNextClick } from './use-handle-drag'
 
 test('deferred click cleanup removes the listener from its original window', () => {
   const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window')
   const target = new EventTarget()
-  const remove = spyOn(target, 'removeEventListener')
+  const remove = vi.spyOn(target, 'removeEventListener')
   let cleanup: (() => void) | undefined
-  const timer = spyOn(globalThis, 'setTimeout').mockImplementation(((
+  const timer = vi.spyOn(globalThis, 'setTimeout').mockImplementation(((
     callback: Parameters<typeof setTimeout>[0],
   ) => {
     cleanup = callback as () => void

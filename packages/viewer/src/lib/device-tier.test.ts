@@ -1,5 +1,5 @@
 // @ts-expect-error — Bun types are not part of the viewer's production declaration build.
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { classifyDevice, type DeviceSignals, isSoftwareRenderer } from './device-tier'
 
 const desktop = (gpu: string, extra: Partial<DeviceSignals> = {}): DeviceSignals => ({

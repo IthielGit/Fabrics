@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { DuctFittingNode, PipeFittingNode } from '@fabrics/core'
 import { Box3, Euler, Mesh, Quaternion, Vector3 } from 'three'
 import { buildDuctFittingGeometry } from '../duct-fitting/geometry'

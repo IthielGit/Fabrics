@@ -1,5 +1,5 @@
 import { createTerrainField, type TerrainField } from '@fabrics/core'
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import {
   analyzePondBasin,
   buildPondContourPositions,

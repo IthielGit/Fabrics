@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Box3, Euler, Vector3 } from 'three'
 import { buildHeaterGeometry, getHeaterPortPositions, getHeaterPortsLocal } from './geometry'
 import { PoolHeaterNode } from './schema'

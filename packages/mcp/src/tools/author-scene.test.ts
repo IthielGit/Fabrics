@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
 import { compileGeometryScript } from '@fabrics/geometry-script'
 import { SceneBridge } from '../bridge/scene-bridge'

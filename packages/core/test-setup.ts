@@ -1,4 +1,4 @@
-import { afterEach, beforeEach } from 'bun:test'
+import { afterEach, beforeEach } from 'vitest'
 import { nodeRegistry } from './src/registry/registry'
 
 // bun runs every test file of this package in one process, in filesystem

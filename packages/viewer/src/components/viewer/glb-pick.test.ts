@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import * as THREE from 'three'
 import { resolveGlbPick } from '../../index'
 import { filterSectionHits, SECTION_DEFAULTS } from '../../lib/section'

@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
+import * as Bun from 'bun'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import {
   BuildingNode,
   LevelNode,
@@ -164,9 +165,9 @@ describe('WallCutoutCache', () => {
     const { mesh } = addWall()
     const writes = trackWrites(mesh)
     cache.update(camera, 1)
-    const direction = spyOn(camera, 'getWorldDirection')
-    const registry = spyOn(sceneRegistry.nodes, 'get')
-    const wallIteration = spyOn(cache.walls, Symbol.iterator)
+    const direction = vi.spyOn(camera, 'getWorldDirection')
+    const registry = vi.spyOn(sceneRegistry.nodes, 'get')
+    const wallIteration = vi.spyOn(cache.walls, Symbol.iterator)
     for (let i = 0; i < 100; i++) {
       camera.position.x += 1
       camera.rotation.y += 0.1
@@ -186,7 +187,7 @@ describe('WallCutoutCache', () => {
     const writes = trackWrites(mesh)
     cache.update(camera, 1)
     expect(mesh.userData.wallHidden).toBe(true)
-    const matrices = spyOn(mesh, 'updateWorldMatrix')
+    const matrices = vi.spyOn(mesh, 'updateWorldMatrix')
     for (let i = 0; i < 10; i++) {
       camera.position.x++
       cache.update(camera, 2 + i)
@@ -203,7 +204,7 @@ describe('WallCutoutCache', () => {
   test('coalesces small movement and preserves the existing time gate', () => {
     const { mesh } = addWall()
     cache.update(camera, 1)
-    const dot = spyOn(cache.walls.values().next().value!.normal, 'dot')
+    const dot = vi.spyOn(cache.walls.values().next().value!.normal, 'dot')
     camera.position.x = 0.1
     cache.update(camera, 2)
     expect(dot).not.toHaveBeenCalled()
@@ -238,7 +239,7 @@ describe('WallCutoutCache', () => {
     const moved = addWall()
     const other = addWall()
     cache.update(camera, 1)
-    const otherMatrix = spyOn(other.mesh, 'updateWorldMatrix')
+    const otherMatrix = vi.spyOn(other.mesh, 'updateWorldMatrix')
     moved.mesh.rotation.y = Math.PI
     moved.mesh.geometry = new BoxGeometry()
     notifyWallRebuilt(moved.node.id)
@@ -338,7 +339,7 @@ describe('WallCutoutCache', () => {
     viewerStore.setState({ hoveredId: node.id })
     viewerStore.setState({ hoverHighlightMode: 'paint-ready' })
     mesh.material = preview
-    const normal = spyOn(mesh, 'updateWorldMatrix')
+    const normal = vi.spyOn(mesh, 'updateWorldMatrix')
     cache.update(camera, 1.01)
     expect(mesh.material).toBe(preview)
     expect(normal).not.toHaveBeenCalled()
@@ -466,8 +467,8 @@ describe('WallCutoutCache', () => {
       })
     }
     cache.update(camera, 1)
-    const outerUpdate = spyOn(outer, 'updateWorldMatrix')
-    const innerUpdate = spyOn(inner, 'updateWorldMatrix')
+    const outerUpdate = vi.spyOn(outer, 'updateWorldMatrix')
+    const innerUpdate = vi.spyOn(inner, 'updateWorldMatrix')
     outer.rotation.y = Math.PI
     useLiveTransforms.getState().set(building.id, { position: [0, 0, 0], rotation: Math.PI })
     cache.update(camera, 1.01)
@@ -497,8 +498,8 @@ describe('WallCutoutCache', () => {
       return wall
     })
     cache.update(camera, 1)
-    const parentUpdates = parents.map(({ mesh }) => spyOn(mesh, 'updateWorldMatrix'))
-    const wallUpdates = walls.map(({ mesh }) => spyOn(mesh, 'updateWorldMatrix'))
+    const parentUpdates = parents.map(({ mesh }) => vi.spyOn(mesh, 'updateWorldMatrix'))
+    const wallUpdates = walls.map(({ mesh }) => vi.spyOn(mesh, 'updateWorldMatrix'))
     const variants = walls.map(({ node }) => cache.walls.get(node.id)!.visibleVariant)
     const unrelated = BuildingNode.parse({})
     useScene.setState({ nodes: { ...useScene.getState().nodes, [unrelated.id]: unrelated } })
@@ -532,7 +533,7 @@ describe('WallCutoutCache', () => {
   test('appearance changes do not revisit transforms', () => {
     const { mesh } = addWall()
     cache.update(camera, 1)
-    const matrix = spyOn(mesh, 'updateWorldMatrix')
+    const matrix = vi.spyOn(mesh, 'updateWorldMatrix')
     viewerStore.setState({ colorPreset: 'white' })
     cache.update(camera, 1.01)
     expect(matrix).not.toHaveBeenCalled()
@@ -784,7 +785,7 @@ describe('WallCutoutCache', () => {
     ).visible[1]! as Material & { map: Texture | null }
     const originalMap = source.map
     const texture = new Texture()
-    const loader = spyOn(TextureLoader.prototype, 'loadAsync').mockResolvedValue(texture)
+    const loader = vi.spyOn(TextureLoader.prototype, 'loadAsync').mockResolvedValue(texture)
     try {
       applyMaterialPresetToMaterials(
         source,

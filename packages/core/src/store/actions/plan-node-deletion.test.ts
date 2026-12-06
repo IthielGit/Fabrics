@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { LevelNode } from '../../schema/nodes/level'
 import { RoofNode } from '../../schema/nodes/roof'
 import { RoofSegmentNode } from '../../schema/nodes/roof-segment'

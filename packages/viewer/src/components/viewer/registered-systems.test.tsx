@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import {
   type AnyNodeDefinition,
   loadPlugin,
@@ -35,8 +35,8 @@ test.each(['render', 'effect', 'load'] as const)(
   'a system failing during %s disables itself while siblings keep running without remounting',
   async (phase) => {
     const error = new Error(`broken system ${phase}`)
-    const log = spyOn(console, 'error').mockImplementation(() => {})
-    const report = spyOn(globalThis, 'reportError').mockImplementation(() => {})
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const report = vi.spyOn(globalThis, 'reportError').mockImplementation(() => {})
     let mounts = 0
     let unmounts = 0
     let frames = 0

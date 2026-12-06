@@ -1,4 +1,4 @@
-import { expect } from 'bun:test'
+import { expect } from 'vitest'
 import { Vector3 } from 'three'
 import type { Fixture, Member } from '../core/types'
 import { endpointsOf, segDist } from './electrical.test-helpers'

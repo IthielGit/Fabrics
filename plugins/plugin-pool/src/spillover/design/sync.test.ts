@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { PoolNode } from '../../core/schema'
 import { buildPoolSpilloverGeometry } from '../core/geometry'
 import { PoolSpilloverNode } from '../core/schema'

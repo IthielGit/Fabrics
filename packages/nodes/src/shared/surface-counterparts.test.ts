@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { type AnyNode, CeilingNode, LevelNode, SlabNode } from '@fabrics/core'
 import { sameOutlineSurfaceCounterparts } from './surface-counterparts'
 

@@ -1,4 +1,4 @@
-import { expect, spyOn, test } from 'bun:test'
+import { expect, test, vi } from 'vitest'
 import {
   configureArtifactStore,
   DoorNode,
@@ -41,7 +41,7 @@ const source = {
 }
 
 function stubSlidingLeaves() {
-  return spyOn(ItemGLTFLoader.prototype, 'load').mockImplementation((_url, onLoad) => {
+  return vi.spyOn(ItemGLTFLoader.prototype, 'load').mockImplementation((_url, onLoad) => {
     const scene = new Group()
     for (const side of [-1, 1]) {
       const leaf = new Group()

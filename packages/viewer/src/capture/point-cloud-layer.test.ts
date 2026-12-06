@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { CaptureStreamPacket } from '@fabrics/core/capture'
 import { buildPointCloudData, buildPointCloudPayloadData } from './layers/point-cloud-layer'
 

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, DoorNode, LevelNode, WallNode, ZoneNode } from '../../schema'
 import { planWallInsertion } from '../../systems/wall/wall-topology'
 import { setWallGeometry } from './set-wall-geometry'

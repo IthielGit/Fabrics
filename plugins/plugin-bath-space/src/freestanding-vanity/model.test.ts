@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Box3, Group, Mesh, Vector3, type MeshStandardMaterial } from 'three'
 import { MaterialSchema, useScene, type AnyNode, type AnyNodeId, type GeometryContext } from '@fabrics/core'
 import { buildFreestandingVanityGeometry, vanityGeometryKey } from './geometry'

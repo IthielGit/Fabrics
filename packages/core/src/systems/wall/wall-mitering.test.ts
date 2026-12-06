@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { WallNode } from '../../schema'
 import { getWallPlanFootprint } from './wall-footprint'
 import { calculateLevelMiters, getWallMiterBoundaryPoints, pointToKey } from './wall-mitering'

@@ -4,7 +4,7 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## État actuel
 
-- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes), U1 (doublons visibles), U2 (une seule installation npm, déménagement, `@fabrics/*`). Suite : U3 à U10 enchaînés, essai à la fin (demande de l'utilisateur) ; mise en ligne à préparer avant l'essai final (commande de build Cloudflare).
+- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes), U1 (doublons visibles), U2 (une seule installation npm, déménagement, `@fabrics/*`), U3 (Vitest + oxlint pour tout le code, bun et Biome retirés). Suite : U4 à U10 enchaînés, essai à la fin (demande de l'utilisateur) ; mise en ligne à préparer avant l'essai final (commande de build Cloudflare).
 - **Jalon précédent :** M24 Contrôles qualité, performance et sécurité (gate G7), en cours depuis le 2026-11-28 (plan replanifié : `docs/phases/M24-plan.md`, décisions `M24-decisions.md`). Fait : contrôles (24.1), imports et exports sûrs (24.2), ne rien perdre (24.3, sauvegarde, journal d'audit). **Reste** (plan à six sous-lots, `docs/03-ROADMAP.md`) : 24.4 plans d'essai et anti-régression, 24.5 performance (seuils D24-1), 24.6 revue et gate G7. **À faire de l'utilisateur** : lancer `supabase/m24-audit.sql` dans Supabase ; valider D24-1 à D24-9. M23 Bibliothèque de prix et DQE **terminé et validé par l'utilisateur le 2026-11-27 : gate G6 validé** ; contrôle des scripts SQL ajouté à `npm run check:all` (PGlite). M22 Échanges IFC **terminé et validé par l'utilisateur le 2026-11-24** (essai dans le navigateur et HOUSE-01 dans 2 visionneuses : **gate G5 validé**). M21 : sous-lots faits, essai de l'utilisateur OK le 2026-11-24 ; **gate G4 encore ouvert** (revue d'un métreur à faire). M20 : tous les sous-lots faits, essai de l'utilisateur OK le 2026-11-23 ; **gate G3 encore ouvert** (mesure à la règle confirmée et revue d'un professionnel à faire). M19 terminé, **gate G2 validé PASS par l'utilisateur le 2026-11-21**.
 - **Branche :** tout le travail se fait sur la branche `pascal` (commit + push sur `pascal`). `main` est la version en ligne : chaque push la redéploie. On fusionne `pascal` dans `main` seulement avec l'accord explicite de l'utilisateur, après un `npm run check:all` réussi (mises à jour M17 → M24 mises en production le 2026-12-04, correctifs le 2026-12-05).
 - **Lot Performance :** lots 1 et 2 faits (lot 2 le 2026-12-04, essai de l'utilisateur à faire) ; lot 3 remis à plus tard (voir « Idées »).
@@ -13,7 +13,7 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 - **Installation (depuis M24 bis U2a, 2026-12-06) :** `npm install` seul ; vérification complète : `npm run check:all`
 - **Avant M18 :** relire les calculs à la main de `fixtures/HOUSE-01`, `HOUSE-02`, `EDGE-01`
 - **Hors jalon (demande de l'utilisateur) :** taille de la page modifiable dans Propriétés (largeur, hauteur, formats proposés) pour plans et visuels
-- **Problèmes connus :** sur une machine chargée, quelques tests de Pascal dépassent leur délai de 5 s ou Bun s'arrête sans résultat (vu le 2026-11-18, passent seuls) ; le test de durée « 600 murs en moins de 200 ms » (`src/features/building/model.test.ts`) échoue parfois quand toute la suite tourne sur une machine chargée (passe seul) ; aucun test automatisé du rendu Konva (clics, poignées, glisser) : à contrôler à la main ; avertissement de taille de bundle au build (Konva, ~600 Ko, sans conséquence pour M1) ; voir D16 et D17 (lint = oxlint, TypeScript 7)
+- **Problèmes connus :** les tests des modules (`npm run test:modules`) prennent 45 min à plus d'une heure sur cette machine ; 73 échecs connus et 15 fichiers instables, expliqués par catégorie dans `baseline/module-tests/known-failures.json` ; le test de durée « 600 murs en moins de 200 ms » (`src/features/building/model.test.ts`) échoue parfois quand toute la suite tourne sur une machine chargée (passe seul) ; aucun test automatisé du rendu Konva (clics, poignées, glisser) : à contrôler à la main ; avertissement de taille de bundle au build (Konva, ~600 Ko, sans conséquence pour M1) ; voir D16 et D17 (lint = oxlint, TypeScript 7)
 
 ## Jalons
 
@@ -54,6 +54,31 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 | M25 Assistant IA (G8) | à faire | |
 
 ## Journal
+
+### 2026-12-06 — M24 bis · U3 Outils : fait
+
+- **Un seul jeu d'outils (D86)** : les tests des modules (`packages/*`, `plugins/*`, `apps/editor`) tournent
+  sous Vitest (`npm run test:modules`, configuration `vitest.modules.config.ts`, un projet par module) ;
+  oxlint vérifie tout le code. **Bun et Biome sont retirés** : `bunfig.toml`, `biome.jsonc`, règles grit,
+  `@types/bun`, `scripts/test-pascal.mjs`, `lint:pascal`, `test:pascal`, l'étape Bun de la CI.
+- Les tests qui utilisaient l'API de Bun passent par une petite cale (`tooling/vitest/bun-compat.ts`) ; les
+  scripts TypeScript lancés à part tournent sous Node avec `tooling/vitest/ts-loader.mjs` (esbuild).
+- **Sens des dépendances** (core → viewer → editor, pas d'import de `@fabrics/nodes` dans les modules de
+  base, pas de three à l'exécution dans core) : règles `no-restricted-imports` d'oxlint. Les deux règles
+  grit de Biome deviennent `tooling/architecture/module-rules.test.ts` (commentaire `scene-read-all:` ;
+  cliquet sur les imports `../../<module>/src` dans les tests, `baseline/unified/cross-module-src-in-tests.json`).
+- **Référence des tests des modules** : `baseline/module-tests/known-failures.json` (73 échecs connus sur
+  23 882 tests, plus 15 fichiers marqués instables dont le résultat varie avec la charge de la machine ou
+  les verrous de Windows ; chaque cas est rangé dans une catégorie expliquée : derniers chiffres après la virgule V8/JSC,
+  modèles 3D sous Vitest, processus lancés à part, liens symboliques Windows, outils i18n retirés en U8…).
+  Tout nouvel échec bloque `check:all`. L'ancienne référence `baseline/bun-tests/` est supprimée.
+- Corrigés au passage : base SQLite des tests MCP fermée après chaque test (19 tests), comparaison de
+  tampons, imports rechargés avec `vi.resetModules()`.
+- Restent sans effet : quelques commentaires `biome-ignore` (nettoyés en U9).
+- **Aucun changement visible** dans l'application.
+- Fichiers : `vitest.modules.config.ts`, `scripts/test-modules.mjs`, `scripts/check-all.mjs`, `tooling/vitest/*`,
+  `tooling/architecture/module-rules.test.ts`, `.oxlintrc.json`, `package.json`, tests des modules,
+  `CLAUDE.md`, `docs/{02-ARCHITECTURE,03-ROADMAP,05-INSTALLATION,capabilities,regression-checklist,PROGRESS}.md`.
 
 ### 2026-12-06 — M24 bis · U2b Déménagement : fait (U2 terminé)
 

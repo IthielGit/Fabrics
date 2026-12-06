@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { act, create } from '@react-three/test-renderer'
 import {
   SCENE_DATA_ATTRIBUTE,
@@ -26,7 +26,7 @@ beforeEach(() => {
       removeAttribute: (name: string) => rootAttributes.delete(name),
     },
   } as unknown as Document
-  warn = spyOn(console, 'warn').mockImplementation(() => {})
+  warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
 })
 
 afterEach(async () => {

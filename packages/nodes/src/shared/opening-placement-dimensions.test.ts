@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { DoorNode, type FloorplanGeometry, type GeometryContext, WallNode } from '@fabrics/core'
 import { buildOpeningPlacementDimensions } from './opening-placement-dimensions'
 

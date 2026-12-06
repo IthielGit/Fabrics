@@ -1,6 +1,6 @@
 import {bathDrainPosition} from './drain'
 import { bathWallSnap } from './wall-snap'
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { LevelNode, WallNode, type AnyNode } from '@fabrics/core'
 import { Box3, Matrix4, Mesh, Ray, Raycaster, Vector3 } from 'three'
 import { BathtubNode, bathtubPresets, bathDrainX, bathBowlDepth } from './schema'

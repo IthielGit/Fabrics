@@ -1,4 +1,4 @@
-import { afterAll, afterEach, beforeAll, describe, expect, test } from 'bun:test'
+import { afterAll, afterEach, beforeAll, describe, expect, test } from 'vitest'
 import type { AnyNodeDefinition } from '@fabrics/core'
 import { BaseNode, loadPlugin, nodeRegistry, nodeType, objectId, useScene } from '@fabrics/core'
 import { ANIMATION_SPEEDS } from '@fabrics/viewer'

@@ -10,7 +10,7 @@ import {
   type SceneStoreLike,
   type SiteNode as SiteNodeValue,
 } from '@fabrics/core'
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import {
   createRiver,
   deleteRiver,

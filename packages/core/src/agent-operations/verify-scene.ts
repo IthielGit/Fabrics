@@ -371,7 +371,7 @@ export const verifySceneSteps: AgentOperationSteps<VerifySceneInput | undefined>
     unreadOn.size === 0
       ? nodes
       : Object.fromEntries(
-          // biome-ignore lint/plugin: verify_scene reads the whole scene
+          // scene-read-all: verify_scene reads the whole scene
           Object.entries(nodes).filter(([id]) => !unreadOn.has(levelIdOf(scene, id) ?? '')),
         )
 
@@ -863,7 +863,7 @@ export const verifySceneSteps: AgentOperationSteps<VerifySceneInput | undefined>
 
 /** Objects built by add_object, with what each stands in for: each is a gap in what Pascal builds. */
 function authoredObjects(nodes: SceneNodes) {
-  // biome-ignore lint/plugin: verify_scene reads the whole scene
+  // scene-read-all: verify_scene reads the whole scene
   const objects = Object.values(nodes)
     .flatMap((node) =>
       node.type === 'item' && node.source

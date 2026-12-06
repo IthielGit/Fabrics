@@ -10,7 +10,7 @@
  * - The clone columns match what the three clone passes do today.
  * - Every rule R1–R9 names existing gates and existing tests.
  */
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import * as fs from 'node:fs'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -123,7 +123,7 @@ describe('existing-reference inventory (R3)', () => {
 
 // ─── metadata.* ───────────────────────────────────────────────────────────
 
-const EDITOR_ROOT = path.resolve(import.meta.dir, '../../../..')
+const EDITOR_ROOT = path.resolve(import.meta.dirname, '../../../..')
 const SOURCE_ROOTS = [
   ...readdirSync(path.join(EDITOR_ROOT, 'packages')).map((p) => `packages/${p}/src`),
   'apps/editor/app',

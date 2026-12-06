@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { type AnyNode, LevelNode, WallNode } from '../schema'
 import { shapeOfRect, wallsUnder } from './roof-bearing'
 

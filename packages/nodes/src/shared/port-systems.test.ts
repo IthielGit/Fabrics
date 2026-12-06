@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { runSectionHalfSizeM } from './port-systems'
 
 test('places a run centerline half its section above the support plane', () => {

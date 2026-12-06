@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { z } from 'zod'
 import { healSceneNodes } from '../utils/heal-scene-graph'
 import { NODE_KINDS, nodeFixtures } from './__fixtures__/node-fixtures'

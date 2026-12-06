@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { deviceParentFrame } from '../device/frame'
 import { resolveServiceParent, serviceParentFrame } from './frame'
 import { normalizeServiceAnchors } from './normalize'

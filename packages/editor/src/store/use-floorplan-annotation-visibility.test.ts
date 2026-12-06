@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 
 const STORAGE_KEY = 'pascal-floorplan-annotation-visibility'
 const savedWindow = Object.getOwnPropertyDescriptor(globalThis, 'window')
@@ -21,11 +21,10 @@ function stubStorage(state?: Record<string, unknown>) {
   return { read: () => JSON.parse(values.get(STORAGE_KEY) ?? 'null')?.state }
 }
 
-let fresh = 0
 async function loadStore() {
-  const { default: store } = await import(
-    `./use-floorplan-annotation-visibility.ts?load=${++fresh}`
-  )
+  // Une copie neuve du module à chaque chargement : `vi.resetModules()` (Vitest), au lieu de `?load=n` (bun).
+  vi.resetModules()
+  const { default: store } = await import('./use-floorplan-annotation-visibility.ts')
   return store as typeof import('./use-floorplan-annotation-visibility').default
 }
 

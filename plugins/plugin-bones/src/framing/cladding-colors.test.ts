@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { Member } from '../core/types'
 import DATA from '../../data/wall-assemblies.json'
 import { colorOf } from './renderer'

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { isAgentRefusal } from '../agent-tools'
 import { setWallGeometry } from '../commands/structure'
 import { type AnyNode, LevelNode, WallNode } from '../schema'

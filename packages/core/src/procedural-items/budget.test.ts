@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import e3CompactJson from './__fixtures__/trial_e3_kitchen_compact.json'
 import e3Json from './__fixtures__/trial_e3_kitchen_direct.json'
 import { evaluateRecipe, parseRecipe, type Recipe, RecipeSchema, recipeBytes } from './recipe'

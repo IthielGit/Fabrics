@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { readdirSync, readFileSync } from 'node:fs'
 import { computeWallSlabSupport } from '../systems/slab/slab-support'
 import { resolveWallTop } from '../systems/wall/wall-top'

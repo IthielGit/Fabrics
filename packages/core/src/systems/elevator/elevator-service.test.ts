@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, BuildingNode, ElevatorNode, LevelNode } from '../../schema'
 import { getLevelElevations } from '../../services/storey'
 import { resolveElevatorLevels } from './elevator-service'

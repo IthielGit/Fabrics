@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { type AnyNode, FloorOpeningNode, WallNode } from '@fabrics/core'
 import { skirtingFloorOpeningRanges } from './skirting-floor-gaps'
 

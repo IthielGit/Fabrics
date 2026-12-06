@@ -1,11 +1,12 @@
-import { expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { expect, test } from 'vitest'
 
 test('pool tool owns freehand strokes and gives one placement sound with grid snap feedback', async () => {
   const toolPath = import.meta.resolve('./tool')
   const storePath = import.meta.resolve('./store')
   const nodesPath = import.meta.resolve('./scene-nodes')
   const script = `
-    import { mock } from 'bun:test'
+    import { vi } from 'vitest'
     import * as React from 'react'
     import * as Core from '@fabrics/core'
     import { Group } from 'three'
@@ -25,24 +26,24 @@ test('pool tool owns freehand strokes and gives one placement sound with grid sn
     const settings = { ...DEFAULT_POOL, shape: 'spline' }
     const scene = { nodes: {}, readOnly: false }
     const editor = { gridSnapStep: 1, setDraftVertexCount() {}, setTool() {}, setMode: next => mode = next }
-    mock.module('react', () => ({ ...React,
+    vi.mock('react', () => ({ ...React,
       useRef: value => ({ current: refIndex++ === 0 ? new Group() : value }),
       useMemo: fn => fn(), useState: value => [value, () => {}],
       useEffect: fn => { const cleanup = fn(); if (cleanup) cleanups.push(cleanup) },
     }))
-    mock.module('@fabrics/core', () => ({ ...Core, emitter,
+    vi.mock('@fabrics/core', () => ({ ...Core, emitter,
       useScene: Object.assign(selector => selector(scene), { getState: () => scene }),
     }))
-    mock.module('@fabrics/viewer', () => ({ useViewer: selector => selector({
+    vi.mock('@fabrics/viewer', () => ({ useViewer: selector => selector({
       selection: { levelId: 'level_test' }, setSelection() {},
     }) }))
-    mock.module('@react-three/fiber', () => ({ useThree: selector => selector({ camera: {} }) }))
-    mock.module(${JSON.stringify(storePath)}, () => ({ usePoolStore: Object.assign(selector => selector(settings), { getState: () => settings }) }))
-    mock.module(${JSON.stringify(nodesPath)}, () => ({
+    vi.mock('@react-three/fiber', () => ({ useThree: selector => selector({ camera: {} }) }))
+    vi.mock(${JSON.stringify(storePath)}, () => ({ usePoolStore: Object.assign(selector => selector(settings), { getState: () => settings }) }))
+    vi.mock(${JSON.stringify(nodesPath)}, () => ({
       nextSwimmingPoolName: () => 'Test Pool', getPoolNodes: () => [],
       createPoolPluginNode: node => created.push(node),
     }))
-    mock.module('@fabrics/editor', () => ({
+    vi.mock('@fabrics/editor', () => ({
       CursorSphere() {}, EDITOR_LAYER: 0, clearPlacementSurface() {}, clearSlabSnapFeedback() {},
       isAngleSnapActive: () => false, isGridSnapActive: () => gridSnap,
       markToolCancelConsumed() {}, publishHorizontalConstructionPlane() {}, publishPlacementSurface() {},

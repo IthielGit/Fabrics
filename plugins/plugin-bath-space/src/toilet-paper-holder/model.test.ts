@@ -1,4 +1,4 @@
-import {expect,test} from 'bun:test'
+import { expect, test } from 'vitest'
 import {WallNode} from '@fabrics/core'
 import {Box3} from 'three'
 import {ToiletPaperHolderNode,holderPresets} from './schema'

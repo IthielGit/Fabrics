@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { DuctFittingNode, PipeFittingNode } from '@fabrics/core'
 import { useEditor } from '@fabrics/editor'
 import { Mesh } from 'three'

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { insertRoadSegment, createEmptyRoadGraph } from './road-network-topology'
 import {
   exportRoadNetworkGraph,

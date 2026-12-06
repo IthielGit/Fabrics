@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { requestGodScaleReset, useGodScaleView } from './god-mode-view-store'
 
 describe('God-scale reset requests', () => {

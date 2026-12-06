@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import { type AnyNode, sceneRegistry } from '@fabrics/core'
 import * as THREE from 'three'
 import { prepareSceneForExport } from './glb-export'

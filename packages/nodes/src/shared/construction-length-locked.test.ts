@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { configureMeasurementDisplay, formatLinearMeasurement } from '@fabrics/core'
 import { formatConstructionLength } from './construction-length'
 

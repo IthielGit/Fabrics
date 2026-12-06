@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, expect, test } from 'bun:test'
+import { afterAll, beforeAll, expect, test } from 'vitest'
 import { useViewer } from '@fabrics/viewer'
 import {
   acceptsKeyboardPan,

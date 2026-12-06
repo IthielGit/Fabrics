@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { legacySpecToMaterialRef, migrateStructuralMaterialSlots } from './legacy-material-slots'
 
 describe('legacy material slots', () => {

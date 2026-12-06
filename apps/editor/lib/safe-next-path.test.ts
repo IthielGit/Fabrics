@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { safeNextPath } from './safe-next-path'
 
 const ORIGIN = 'https://pascal.example'

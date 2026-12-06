@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { collectRegistrySelectionIdsInBounds } from './use-floorplan-hit-testing'
 
 const identityMatrix = {

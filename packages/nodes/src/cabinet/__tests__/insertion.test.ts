@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { AnyNode, AnyNodeId, SceneApi } from '@fabrics/core'
 import { applyCabinetModuleInsertion } from '../insertion'
 import { planRunModuleInsertion, type RunWallConstraints } from '../run-layout'

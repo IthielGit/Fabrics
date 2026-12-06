@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { createWalkthroughInput, useViewer } from '../../index'
 import { consumeWalkthroughFrame, onWalkthroughInputClear } from '../../lib/walkthrough-input'
 import { createWalkthroughTouchGestures, STICK_RADIUS, walkthroughStick } from './walkthrough-touch'

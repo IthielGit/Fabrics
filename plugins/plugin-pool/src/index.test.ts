@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { poolHostPanel, poolPlugin, PoolInletNode, PoolNode, PoolSharedJointNode, PoolSkimmerNode, PoolValveNode, PoolPumpNode, PoolFilterNode, PoolWaterfallNode, PoolStairNode } from './index'
 
 describe('Swimming pool plugin manifest', () => {

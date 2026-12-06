@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { createTerrainField, heightAt, surfaceHeightAt, type TerrainField } from '@fabrics/core'
 import {
   buildDrapedPolyline,

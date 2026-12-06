@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { Group } from 'three'
 import { z } from 'zod'
 import { BaseNode, nodeType, objectId } from '../schema/base'
@@ -373,7 +373,7 @@ describe('plugin API v1: editing and reload', () => {
   // Known v1 gap (R1 portable clone hook, owner P-03): a plugin cannot declare
   // which of its fields hold node ids, so subtree duplicate copies them verbatim
   // and they keep pointing at the source nodes.
-  test.failing('subtree duplicate remaps plugin-owned node references', async () => {
+  test.fails('subtree duplicate remaps plugin-owned node references', async () => {
     await loadPlugin(fixturePlugin())
     const sprout = asSceneNode(Sprout.parse({}))
     const marker = asSceneNode(Marker.parse({ targetIds: [sprout.id] }))

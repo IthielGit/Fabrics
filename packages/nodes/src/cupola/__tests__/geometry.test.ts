@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { buildCupolaGeometry } from '../geometry'
 import { CupolaNode } from '../schema'
 

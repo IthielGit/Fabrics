@@ -1,5 +1,5 @@
 import { buildJunctionBoundaryGeometry } from './road-network-geometry'
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { importStreetsFromOsm, localToGeo } from './osm-import'
 import { buildRoadCrossSection } from './road-cross-section'
 

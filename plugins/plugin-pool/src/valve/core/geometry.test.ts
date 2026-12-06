@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Box3, Group } from 'three'
 import { disposeObject3D } from '../../editor/dispose-object'
 import { buildValveGeometry, getValveConnectionPortIndices, getValveFlowPairs, getValveOpenPortIndices } from './geometry'

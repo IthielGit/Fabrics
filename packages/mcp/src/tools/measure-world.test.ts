@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Client } from '@modelcontextprotocol/client'
@@ -488,7 +488,7 @@ describe('measure in world space', () => {
     // Source scan, like core's metadata-reference inventory: MCP cannot load
     // @fabrics/nodes (React, three), so keep this list in step with it.
     // Capabilities live in each kind's render contribution.
-    const nodesSrc = join(import.meta.dir, '../../../nodes/src')
+    const nodesSrc = join(import.meta.dirname, '../../../nodes/src')
     const declared: string[] = []
     for (const dir of readdirSync(nodesSrc)) {
       const file = join(nodesSrc, dir, 'definition.render.ts')

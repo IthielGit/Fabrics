@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, jest, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import {
   type AnyNodeId,
   createSceneApi,
@@ -423,7 +423,7 @@ test('mounted registry tool routes shelf events, flushes grid arbitration on cli
   }
   const createContainer = reconciler.createContainer
   // R3F hardcodes a non-strict root; React only replays passive effects for a strict root.
-  const strictRoot = spyOn(reconciler, 'createContainer').mockImplementation((...args) => {
+  const strictRoot = vi.spyOn(reconciler, 'createContainer').mockImplementation((...args) => {
     args[3] = true
     return createContainer(...args)
   })
@@ -520,7 +520,7 @@ test('shelf move and 2D resize re-mark the hosted child after dirty work drains'
 
 test('3D resize handle cascades each tick and cancel restores dirty descendants', async () => {
   // The drag arms a click-swallow cleanup timer on `window`; drain it before `window` goes.
-  jest.useFakeTimers()
+  vi.useFakeTimers()
   createRegistryItemSurfaceMove(original)!.enter(hit(), dimensions, 0.2)
   const host = useScene.getState().nodes[shelf.id]!
   let begin: ReturnType<typeof useHandleDrag>
@@ -558,8 +558,8 @@ test('3D resize handle cascades each tick and cancel restores dirty descendants'
     expect(useScene.getState().nodes[shelf.id]).toEqual(host)
   } finally {
     await renderer.unmount()
-    jest.runOnlyPendingTimers()
-    jest.useRealTimers()
+    vi.runOnlyPendingTimers()
+    vi.useRealTimers()
   }
 })
 

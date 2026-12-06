@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { routePipe, segmentHitsBox, type RoutePoint } from './pipe-route'
 
 test('underground routes use the requested depth even when overhead is shorter', () => {

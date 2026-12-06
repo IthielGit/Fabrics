@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Vector3 } from 'three'
 import type { Fixture, Member, OpeningSlice, RoomSlice, WallSlice } from '../core/types'
 import { inches } from '../core/units'
@@ -15,6 +15,9 @@ import {
   stubs,
   unreachableFrom,
 } from './plumbing.test-helpers'
+import * as __required0 from './electrical'
+import * as __required1 from './takeoff'
+import * as __required2 from '../plans/circuit-colors'
 
 /**
  * Checklist invariant P5 — placed-fixture plumbing is PHYSICAL:
@@ -402,7 +405,7 @@ describe('P5 gate — cross-trade coexistence (verify round)', () => {
     pf('ks', 'kitchen-sink', [1.5, 7.6]),
   ]
   const { members, fixtures } = layoutPlumbing(walls, rooms, undefined, placed)
-  const { layoutElectrical, routeWiring } = require('./electrical') as typeof import('./electrical')
+  const { layoutElectrical, routeWiring } = __required0
   const elecFixtures = layoutElectrical(walls, rooms)
   const wires = routeWiring(elecFixtures, walls).filter((m) => m.role === 'wire-run')
 
@@ -492,7 +495,7 @@ describe('P5 gate — re-verify round 2 (riser colinearity, short garage wall)',
     const { walls, rooms } = housePlan()
     const placed = [pf('wc', 'toilet', [6.5, 0.6]), pf('ks', 'kitchen-sink', [1.5, 7.6])]
     const { members } = layoutPlumbing(walls, rooms, undefined, placed)
-    const { layoutElectrical, routeWiring } = require('./electrical') as typeof import('./electrical')
+    const { layoutElectrical, routeWiring } = __required0
     const wires = routeWiring(layoutElectrical(walls, rooms), walls)
     const vertical = (m: Member) => m.dims[1] > m.dims[0]
     const pipeRisers = members.filter((m) => m.role === 'pipe-run' && vertical(m) && (m.sourceId.startsWith('cold-') || m.sourceId.startsWith('hot-')))
@@ -526,7 +529,7 @@ describe('P5 gate — re-verify round 2 (riser colinearity, short garage wall)',
     const whFix = fixtures.find((f) => f.kind === 'water-heater')
     expect((whFix?.label ?? '').toLowerCase()).toContain('tankless')
     // and never overlapping the panel enclosure box
-    const { layoutElectrical } = require('./electrical') as typeof import('./electrical')
+    const { layoutElectrical } = __required0
     const panel = layoutElectrical(walls, rooms).find((f) => f.kind === 'panel')
     if (wh && panel) {
       const overlap =
@@ -606,7 +609,7 @@ describe('P5 gate — re-verify round 4 (exhaustion flags, clamp re-check, wire 
       const u = r.position[0] // w_s runs along +x from origin
       if (Math.abs(r.position[2]) > 0.1) continue
       for (const w of wideWalls(0.465, 0.5).slice(0, 1)) {
-        const { openingSpans } = require('./electrical') as typeof import('./electrical')
+        const { openingSpans } = __required0
         for (const sp of openingSpans(w, 0.02, w.height - 0.02)) {
           if (u > sp.lo - 0.02 && u < sp.hi + 0.02) {
             throw new Error(`riser ${r.sourceId} at u=${u.toFixed(3)} within 2cm of RO [${sp.lo},${sp.hi}]`)
@@ -739,7 +742,7 @@ describe('connector defects — round-3 scorecard fix batch', () => {
   })
 
   test('takeoff: off-wall fixtures add ZERO copper lf + zero elbows; hoses count as pcs', () => {
-    const { computeTakeoff } = require('./takeoff') as typeof import('./takeoff')
+    const { computeTakeoff } = __required1
     const flush = layoutPlumbing(walls, rooms, undefined, [
       pf('wc', 'toilet', [6.5, 0.0]),
       pf('lav', 'lavatory', [7.6, 0.0]),
@@ -766,7 +769,7 @@ describe('connector defects — round-3 scorecard fix batch', () => {
 
   test('hoses read cold-blue / hot-red in 3D and on the MEP sheet', () => {
     const { PLUMBING_COLORS, plumbingPipeColor } =
-      require('../plans/circuit-colors') as typeof import('../plans/circuit-colors')
+      __required2
     expect(plumbingPipeColor('conn-cold-lav')).toBe(PLUMBING_COLORS.cold)
     expect(plumbingPipeColor('conn-hot-lav')).toBe(PLUMBING_COLORS.hot)
   })

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { LeanToExtensionNode, leanToSlots } from '@fabrics/core'
 import { generateRoofSegmentGeometry, resolveSurfaceColor } from '@fabrics/viewer'
 import {

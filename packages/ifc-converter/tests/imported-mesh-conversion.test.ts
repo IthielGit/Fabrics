@@ -1,4 +1,4 @@
-import { describe, expect, spyOn, test } from 'bun:test'
+import { describe, expect, test, vi } from 'vitest'
 import { readFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -344,7 +344,7 @@ describe('IFC geometry with an unreadable number', () => {
 
     // web-ifc hands back a NaN normal for some degenerate faces; give every vertex one.
     const read = WebIFC.IfcAPI.prototype.GetVertexArray
-    const spy = spyOn(WebIFC.IfcAPI.prototype, 'GetVertexArray').mockImplementation(function (
+    const spy = vi.spyOn(WebIFC.IfcAPI.prototype, 'GetVertexArray').mockImplementation(function (
       this: WebIFC.IfcAPI,
       ...args: Parameters<typeof read>
     ) {
@@ -387,7 +387,7 @@ describe('IFC geometry with an unreadable number', () => {
     const source = await readFile(`${fixturesDirectory}04-ifc-open-house.ifc`)
     // Every vertex at one point (finite, so kept) and every normal NaN: no face has an area.
     const read = WebIFC.IfcAPI.prototype.GetVertexArray
-    const spy = spyOn(WebIFC.IfcAPI.prototype, 'GetVertexArray').mockImplementation(function (
+    const spy = vi.spyOn(WebIFC.IfcAPI.prototype, 'GetVertexArray').mockImplementation(function (
       this: WebIFC.IfcAPI,
       ...args: Parameters<typeof read>
     ) {

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { buildBladeGeometry } from './blade-geometry'
 
 test('builds two crossed blades with flared roots', () => {

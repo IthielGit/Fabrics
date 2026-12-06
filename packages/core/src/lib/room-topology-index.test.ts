@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { LevelNode, WallNode } from '../schema'
 import { sampleWallPointsForRoomDetection } from './room-graph'
 import { RoomTopologyIndex } from './room-topology-index'

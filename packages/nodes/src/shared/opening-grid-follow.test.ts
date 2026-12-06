@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { shouldFollowOpeningGrid, shouldHandleOpeningHostLeave } from './opening-grid-follow'
 
 describe('opening grid free-follow', () => {

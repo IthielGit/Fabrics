@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { normalizeMaterialReadback } from './material-baker'
 
 const WIDTH = 3

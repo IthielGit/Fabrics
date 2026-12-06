@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import type { AnyNode, GeometryContext } from '@fabrics/core'
 import { getRunSpanEnds, getRunSpans } from '../run-layout'
 import { CabinetModuleNode, CabinetNode } from '../schema'

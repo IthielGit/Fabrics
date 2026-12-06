@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { DoorNode, RoofSegmentNode, type RoofType } from '@fabrics/core'
 import { buildPrintableRoofSegmentSolids } from '@fabrics/editor'
 import * as THREE from 'three'

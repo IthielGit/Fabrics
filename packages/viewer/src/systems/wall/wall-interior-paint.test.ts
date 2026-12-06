@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import {
   DEFAULT_EXTERIOR_WALL_FINISH,
   DEFAULT_INTERIOR_WALL_PAINT,

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { type ItemEvent, ItemNode, nodeRegistry, sceneRegistry, useScene } from '@fabrics/core'
 import { Group, Vector3 } from 'three'
 import useEditor from '../../../store/use-editor'

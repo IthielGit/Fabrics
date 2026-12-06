@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { AGENT_OPERATIONS } from '../agent-operations'
 import { BATH_CATALOG, bathScene } from '../agent-operations/__fixtures__/place-items-cases'
 import type { AnyNode } from '../schema'

@@ -1,4 +1,5 @@
-import { expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { expect, test } from 'vitest'
 
 // Review guardrail for the writers contract (DECISIONS.md E-012, wiki/architecture/space-detection.md):
 // derived construction — a slab or ceiling marked `boundary: 'auto'` or the

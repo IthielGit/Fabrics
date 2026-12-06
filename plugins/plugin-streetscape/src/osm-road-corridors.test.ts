@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { localToGeo, type OsmMappedSurface } from './osm-import'
 import { associateOsmCrossings, associateOsmMappedSurfaces } from './osm-road-corridors'
 import { insertRoadSegment, createEmptyRoadGraph } from './road-network-topology'

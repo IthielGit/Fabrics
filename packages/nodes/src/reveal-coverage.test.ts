@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { type AnyNode, type AnyNodeId, nodeRegistry, registerNode } from '@fabrics/core'
 import { commitRevealCandidates } from '@fabrics/viewer'
 import { builtinPlugin } from './index'

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, setSystemTime, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { SiteNode, useInteractive, useScene } from '@fabrics/core'
 import { act, create } from '@react-three/test-renderer'
 import { DaylightAtmosphere } from '../../components/viewer/daylight-atmosphere'
@@ -63,8 +63,8 @@ beforeEach(() => {
     cancelAnimationFrame: (id: number) => frames.delete(id),
     IS_REACT_ACT_ENVIRONMENT: true,
   })
-  const clock = spyOn(performance, 'now').mockImplementation(() => timestamp)
-  setSystemTime(day)
+  const clock = vi.spyOn(performance, 'now').mockImplementation(() => timestamp)
+  vi.setSystemTime(day)
   useScene.setState({ nodes: {}, rootNodeIds: [] })
   useViewer.setState({
     daylightSite: { northRotation: 0, ...location },
@@ -86,7 +86,7 @@ beforeEach(() => {
 afterEach(() => {
   cancelTimeTransition()
   restore()
-  setSystemTime()
+  vi.setSystemTime()
   useViewer.setState(previous, true)
   useScene.setState(graph, true)
   useInteractive.setState(interactive, true)
@@ -127,7 +127,7 @@ test.each(['rising', 'setting'] as const)(
     useViewer.setState({ daylightSite: { lat, lng, northRotation: 0 } })
     for (const month of [5, 11]) {
       const date = new Date(2026, month, 21, 12)
-      setSystemTime(date)
+      vi.setSystemTime(date)
       const noon = presetInstant(date, lat, lng, 'midday').getTime()
       // Below the summer minimum; above the winter maximum.
       const elevation = month === 5 ? -2.5 : 6
@@ -236,9 +236,9 @@ test('a resting -2.5 degree sun keeps lamps on and exposure settles with the liv
     await renderer.advanceFrames(300, 1 / 30)
     const exposure = source!.exposure
     expect(Number.isFinite(exposure)).toBe(true)
-    const switches = spyOn(useInteractive.getState(), 'setLampDefault')
+    const switches = vi.spyOn(useInteractive.getState(), 'setLampDefault')
     try {
-      setSystemTime(new Date(day.getTime() + 10 * 60_000))
+      vi.setSystemTime(new Date(day.getTime() + 10 * 60_000))
       await act(async () => useViewer.setState({ timeOfDay: 'night' }))
       await renderer.advanceFrames(300, 1 / 30)
       expect(source!.sunDirection.distanceTo(direction)).toBeLessThan(1e-10)

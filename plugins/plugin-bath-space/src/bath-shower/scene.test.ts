@@ -1,7 +1,7 @@
 import {attachHandShower} from '../hand-shower/attachment'
 import {HandShowerNode} from '../hand-shower/schema'
 import {hoseTargetId,hoseConnection} from '../shower-hose/connection'
-import {expect,test} from 'bun:test'
+import { expect, test } from 'vitest'
 import {useScene,nodeRegistry,registerNode,cloneNodesInto,collectSubtree,type AnyNode,type AnyNodeId,type AnyNodeDefinition} from '@fabrics/core'
 import {comboFixture} from './test-fixture'
 import {createBathShower} from './creation'

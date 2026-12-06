@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { classifyEdges, setbackEnvelope } from '@fabrics/core'
 import type { Pt } from '../floorplan/site-plan/geometry'
 import { polygonArea } from '../floorplan/site-plan/geometry'

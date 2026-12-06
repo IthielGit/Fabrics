@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { measurementFeatureLength } from '@fabrics/core'
 import { closestMeasurementFeature, measurementFeaturePoint } from '../measurement/resolve'
 import { polygonMeasurementFeatures } from './polygon-measurement'

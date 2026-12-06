@@ -1,4 +1,5 @@
-import { expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { expect, test } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import ts from '@typescript/typescript6'
@@ -102,7 +103,7 @@ function fileScopeWrites(file: string, source: string): number[] {
 }
 
 test('a test file that writes the node registry at file scope restores it', () => {
-  const root = join(import.meta.dir, '..')
+  const root = join(import.meta.dirname, '..')
   const leaking: string[] = []
   for (const file of new Bun.Glob('**/*.test.{ts,tsx}').scanSync(root)) {
     const source = readFileSync(join(root, file), 'utf8')

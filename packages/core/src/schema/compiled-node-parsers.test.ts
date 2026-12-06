@@ -1,4 +1,5 @@
-import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { z } from 'zod'
@@ -279,7 +280,7 @@ describe('compiled node parsers — jitless (CSP) profile', () => {
   // and zod's `allowsEval` probe is one-shot per process — so this has to run in
   // a fresh one, with the config set before any schema module is imported.
   test('declines to compile and keeps parsing correctly', () => {
-    const dir = import.meta.dir
+    const dir = import.meta.dirname
     const source = `
       import { z } from 'zod'
       z.config({ jitless: true })

@@ -1,5 +1,5 @@
 import type { FloorplanNodeExtension } from '@fabrics/editor'
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { grassFieldDefinition } from './ground-cover/definition'
 import { pondDefinition } from './pond/definition'
 import { riverDefinition } from './river/definition'

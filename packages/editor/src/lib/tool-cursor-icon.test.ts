@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { wallCursorIcon } from './tool-cursor-icon'
 import { getWallDrawVariantInfo, WALL_DRAW_VARIANTS } from './wall-draw-variant'
 

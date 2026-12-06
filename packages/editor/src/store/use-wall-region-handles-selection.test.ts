@@ -1,4 +1,4 @@
-import { afterAll, beforeEach, describe, expect, test } from 'bun:test'
+import { afterAll, beforeEach, describe, expect, test } from 'vitest'
 import { type AnyNodeId, useScene, WallNode } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import useInteractionScope from './use-interaction-scope'

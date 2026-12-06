@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import downlightJson from './__fixtures__/recessed_downlight.json'
 import { evaluateRecipe, parseRecipe, type Recipe } from './recipe'
 

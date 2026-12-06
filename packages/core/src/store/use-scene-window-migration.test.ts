@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { type AnyNode, getRoofSegmentSurfaceY, type RoofSegmentNode } from '../schema'
 import useScene from './use-scene'
 

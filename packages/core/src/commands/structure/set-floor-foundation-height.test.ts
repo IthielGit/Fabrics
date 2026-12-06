@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { automaticFloorHeight } from '../../lib/floor-foundation-datum'
 import type { AnyNode, SlabNode } from '../../schema'
 import { floorStepFixture } from '../../systems/slab/__fixtures__/floor-step'

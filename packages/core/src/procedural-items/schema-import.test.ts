@@ -1,4 +1,5 @@
-import { expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { expect, test } from 'vitest'
 
 test.each(['./node.ts', '../schema/types.ts'])(
   'a clean browser bundle can initialize %s without loading scene runtime',

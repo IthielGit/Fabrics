@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import { sceneRegistry } from '@fabrics/core'
 import { Group } from 'three'
 import { isWallMeshHidden, shouldIgnoreWallEventForOpeningMove } from './opening-move-wall-gate'

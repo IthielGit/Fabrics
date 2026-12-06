@@ -1,5 +1,5 @@
 // @ts-expect-error — Bun types are not part of the viewer's production declaration build.
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { backdropColors } from '../index'
 
 test('an explicitly flat sky has the same colour at the horizon and zenith', () => {

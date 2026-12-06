@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { fractalNoise3, perlin3 } from './hole-noise'
 
 // The CPU twin of the ground's edge noise (three's MaterialX perlin): deterministic, bounded and

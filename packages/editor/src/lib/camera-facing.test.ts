@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { cameraPoseStore, publishCameraPose } from '@fabrics/viewer/ui'
 import { cameraFacingYaw } from './camera-facing'
 

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { MOMENTUM, SPRING } from './choreography'
 import { Spring } from './spring'
 

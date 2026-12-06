@@ -1,6 +1,4 @@
-// @ts-expect-error — bun:test is provided by the Bun runtime; viewer does not
-// depend on @types/bun so the import type is unresolved at compile time.
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { WallNode } from '@fabrics/core'
 import { clearLevelMiterCache, getCachedLevelMiters, sameMiterInputs } from './level-miter-cache'
 

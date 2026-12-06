@@ -1,4 +1,4 @@
-import { afterAll, afterEach, describe, expect, mock, test } from 'bun:test'
+import { afterAll, afterEach, describe, expect, test, vi } from 'vitest'
 import { LoadingManager } from 'three'
 import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import {
@@ -49,7 +49,7 @@ function glb(json: string): ArrayBuffer {
 }
 
 function respondWith(body: string | ArrayBuffer) {
-  const request = mock(async () => new Response(body, { status: 200 }))
+  const request = vi.fn(async () => new Response(body, { status: 200 }))
   globalThis.fetch = request as typeof fetch
   return request
 }

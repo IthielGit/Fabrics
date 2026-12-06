@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { AnimationClip, AnimationMixer, Group, Mesh, MeshBasicMaterial, SphereGeometry } from 'three'
 import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js'
 import { buildPoolGeometry } from './geometry'

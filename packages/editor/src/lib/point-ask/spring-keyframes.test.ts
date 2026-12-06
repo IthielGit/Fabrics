@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { springKeyframes } from './spring-keyframes'
 
 // The bubble grows from the click as a spring: scale 0.92 to 1 with the opacity and the blur

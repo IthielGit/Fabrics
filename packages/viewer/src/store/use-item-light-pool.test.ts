@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import type { AnyNodeId } from '@fabrics/core'
 import { sceneRegistry, useInteractive } from '@fabrics/core'
 import { Group, Vector3 } from 'three'

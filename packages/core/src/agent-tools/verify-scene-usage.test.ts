@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { sceneIssueGroups } from '../agent-operations/scene-issue-groups'
 import type { SceneNodes } from '../agent-operations/types'
 import { BED_ACCESS_M } from '../spatial/usage-field/beds'

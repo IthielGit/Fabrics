@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { clampScroll, ScrollDrag } from './scroll-drag'
 
 describe('spatial list dragging', () => {

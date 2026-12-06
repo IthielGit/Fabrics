@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -29,7 +29,7 @@ test('persists thumbnails beside the database and derives their URLs until delet
     const bytes = new Uint8Array([1, 2, 3, 4])
     await writeSceneThumbnail('scene_1', bytes)
     expect(await sceneThumbnailUrl('scene_1')).toMatch(/^\/api\/scenes\/scene_1\/thumbnail\?t=\d/)
-    expect(await readSceneThumbnail('scene_1')).toEqual(bytes)
+    expect(new Uint8Array((await readSceneThumbnail('scene_1'))!)).toEqual(bytes)
     await deleteSceneThumbnail('scene_1')
     expect(await sceneThumbnailUrl('scene_1')).toBeNull()
     expect(await readSceneThumbnail('scene_1')).toBeNull()

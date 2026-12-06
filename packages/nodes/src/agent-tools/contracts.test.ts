@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { bareNumberPaths, unshownDefaultPaths } from '@fabrics/core/agent-tools'
@@ -7,7 +7,7 @@ import { builtinAgentTools } from '@fabrics/nodes/agent-tools'
 // The plugin's contracts are declared where core's are, including the hosted chat's sandbox,
 // which rejects packages that depend on Node modules: they import zod and core's types only.
 test('the built-in tool contracts use sandbox-safe entry points', () => {
-  const source = readFileSync(resolve(import.meta.dir, 'index.ts'), 'utf8')
+  const source = readFileSync(resolve(import.meta.dirname, 'index.ts'), 'utf8')
   const runtime = [
     ...source.matchAll(/^(?:import|export)\s+(?!type\s)[^'"]*?from\s+['"]([^'"]+)['"]/gm),
   ].map((match) => match[1])

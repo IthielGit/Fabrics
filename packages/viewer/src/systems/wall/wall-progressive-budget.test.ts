@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import {
@@ -81,8 +81,8 @@ describe('progressive wall budget', () => {
 // Isolate source aliases from Bun's process-global mocks while live dists stay untouched.
 test('initial wall drain lifecycle and scheduling against source packages', () => {
   const sourcePath = (path: string) =>
-    JSON.stringify(resolve(import.meta.dir, '../../../../..', path))
-  const cache = join(import.meta.dir, '.turbo')
+    JSON.stringify(resolve(import.meta.dirname, '../../../../..', path))
+  const cache = join(import.meta.dirname, '.turbo')
   mkdirSync(cache, { recursive: true })
   const directory = mkdtempSync(join(cache, 'initial-build-'))
   try {
@@ -90,16 +90,16 @@ test('initial wall drain lifecycle and scheduling against source packages', () =
     writeFileSync(
       preload,
       `
-      import { mock } from 'bun:test'
-      mock.module(${sourcePath('packages/viewer/src/lib/gpu-perf.ts')}, () => ({ PERF_OVERLAY_ENABLED: process.env.WALL_TEST_PERF !== 'off' }))
-      mock.module('@fabrics/core', () => require(${sourcePath('packages/core/src/index.ts')}))
+      import { vi } from 'vitest'
+      vi.mock(${sourcePath('packages/viewer/src/lib/gpu-perf.ts')}, () => ({ PERF_OVERLAY_ENABLED: process.env.WALL_TEST_PERF !== 'off' }))
+      vi.mock('@fabrics/core', () => require(${sourcePath('packages/core/src/index.ts')}))
     `,
     )
     const probe = join(directory, 'probe.test.ts')
     writeFileSync(
       probe,
       `
-import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   initSpaceDetectionSync,
@@ -157,7 +157,7 @@ beforeEach(() => {
   }
   now = 0
   rebuildCost = 0
-  const clock = spyOn(performance, 'now').mockImplementation(() => now)
+  const clock = vi.spyOn(performance, 'now').mockImplementation(() => now)
   restoreClock = () => clock.mockRestore()
   useScene.getState().unloadScene()
   useScene.setState({ readOnly: false })
@@ -690,21 +690,21 @@ test('a new hydration resets counters and pending neighbours; node stats preserv
     writeFileSync(
       mountPreload,
       `
-import { mock } from 'bun:test'
+import { vi } from 'vitest'
 const react = require('react')
-mock.module('react', () => ({ ...react, default: react, useEffect: (effect) => { globalThis.wallCleanup = effect() } }))
-mock.module('@react-three/fiber', () => ({ useFrame: (frame) => { globalThis.wallFrame = frame } }))
+vi.mock('react', () => ({ ...react, default: react, useEffect: (effect) => { globalThis.wallCleanup = effect() } }))
+vi.mock('@react-three/fiber', () => ({ useFrame: (frame) => { globalThis.wallFrame = frame } }))
 const core = require(${sourcePath('packages/core/src/index.ts')})
 const storeWithoutHooks = (store) => Object.assign((selector) => selector(store.getState()), store)
-mock.module('@fabrics/core', () => ({ ...core, useScene: storeWithoutHooks(core.useScene), useLiveNodeOverrides: storeWithoutHooks(core.useLiveNodeOverrides) }))
-mock.module(${sourcePath('packages/viewer/src/lib/gpu-perf.ts')}, () => ({ PERF_OVERLAY_ENABLED: process.env.WALL_TEST_PERF !== 'off' }))
+vi.mock('@fabrics/core', () => ({ ...core, useScene: storeWithoutHooks(core.useScene), useLiveNodeOverrides: storeWithoutHooks(core.useLiveNodeOverrides) }))
+vi.mock(${sourcePath('packages/viewer/src/lib/gpu-perf.ts')}, () => ({ PERF_OVERLAY_ENABLED: process.env.WALL_TEST_PERF !== 'off' }))
 `,
     )
     const mountProbe = join(directory, 'mount.test.ts')
     writeFileSync(
       mountProbe,
       `
-import { expect, spyOn, test } from 'bun:test'
+import { expect, test, vi } from 'vitest'
 import { LevelNode, WallNode, useScene, useLiveNodeOverrides, useLiveTransforms, sceneRegistry } from '@fabrics/core'
 import { BoxGeometry, Mesh } from 'three'
 import { subscribeWallBuildInteractions, isWallInitialBuildActive, drainStats } from ${sourcePath('packages/viewer/src/systems/wall/wall-build-lifecycle.ts')}
@@ -713,8 +713,8 @@ import { subscribePerfSamples } from ${sourcePath('packages/viewer/src/lib/perf-
 
 test('canvas and live-state owner precede the lazy wall consumer; remount retains drain identity', async () => {
   let now = 0
-  const clock = spyOn(performance, 'now').mockImplementation(() => now)
-  const publish = spyOn(perfStore, 'publishPerfWallDrainStats')
+  const clock = vi.spyOn(performance, 'now').mockImplementation(() => now)
+  const publish = vi.spyOn(perfStore, 'publishPerfWallDrainStats')
   const spans: number[] = []
   const stopSamples = subscribePerfSamples((track, ms) => { if (track === 'wall-initial-build') spans.push(ms) })
   const canvas = new EventTarget()

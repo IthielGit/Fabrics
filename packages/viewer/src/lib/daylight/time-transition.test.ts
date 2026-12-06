@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, setSystemTime, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { SiteNode, useScene } from '@fabrics/core'
 import { presetInstant, solarClockMinutes, transitionTimeOfDay, useViewer } from '../../index'
 import { cancelTimeTransition } from './time-transition'
@@ -40,8 +40,8 @@ beforeEach(() => {
     },
     cancelAnimationFrame: (id: number) => frames.delete(id),
   })
-  const clock = spyOn(performance, 'now').mockImplementation(() => timestamp)
-  setSystemTime(date)
+  const clock = vi.spyOn(performance, 'now').mockImplementation(() => timestamp)
+  vi.setSystemTime(date)
   useViewer.setState({
     daylightSite: { northRotation: 0, ...location },
     skyLive: false,
@@ -58,7 +58,7 @@ beforeEach(() => {
 afterEach(() => {
   cancelTimeTransition()
   restore()
-  setSystemTime()
+  vi.setSystemTime()
   useViewer.setState(previous, true)
   useScene.setState(graph, true)
 })

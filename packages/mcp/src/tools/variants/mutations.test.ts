@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { SceneGraph } from '@fabrics/core/clone-scene-graph'
 import type { AnyNodeId } from '@fabrics/core/schema'
 import { applyMutation, mulberry32 } from './mutations'

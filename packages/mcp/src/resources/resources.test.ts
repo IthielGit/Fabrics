@@ -1,7 +1,7 @@
 // Side-effect import MUST come first: installs RAF polyfill before core loads.
 import '../bridge/node-shims'
 
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { Client } from '@modelcontextprotocol/client'
 import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server'
 import { WallNode, ZoneNode } from '@fabrics/core/schema'

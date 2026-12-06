@@ -1,4 +1,4 @@
-import { afterAll, afterEach, beforeAll, describe, expect, spyOn, test } from 'bun:test'
+import { afterAll, afterEach, beforeAll, describe, expect, test, vi } from 'vitest'
 import {
   type AnyNodeId,
   LevelNode,
@@ -154,7 +154,7 @@ const canonicalKey = (build: ReturnType<typeof wallBuild>) =>
   materialSetKey(canonicalWallMaterials({ geometry: build.geometry }, build.materials))
 
 let nowMs = 0
-const performanceNow = spyOn(performance, 'now').mockImplementation(() => nowMs)
+const performanceNow = vi.spyOn(performance, 'now').mockImplementation(() => nowMs)
 const registered: string[] = []
 const actEnvironment = globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean }
 const savedActEnvironment = actEnvironment.IS_REACT_ACT_ENVIRONMENT
@@ -484,7 +484,7 @@ function registerRevealTexture(id: string) {
 function createRevealFixture(shading: 'solid' | 'rendered') {
   const id = `mtl_wall_reveal_${shading}`
   const textures: Texture[] = []
-  const loader = spyOn(TextureLoader.prototype, 'loadAsync').mockImplementation(async () => {
+  const loader = vi.spyOn(TextureLoader.prototype, 'loadAsync').mockImplementation(async () => {
     const texture = new Texture()
     textures.push(texture)
     return texture

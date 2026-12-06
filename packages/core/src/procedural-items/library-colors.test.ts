@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { MATERIAL_CATALOG, type MaterialCatalogItem } from '../material-library'
 import { shelfRecipe } from './fixtures'
 import {

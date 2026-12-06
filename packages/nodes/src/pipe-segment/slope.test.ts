@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { applyPipeGrade, pipeGrade } from './slope'
 
 test('grade uses horizontal length and signed elevation change', () => {

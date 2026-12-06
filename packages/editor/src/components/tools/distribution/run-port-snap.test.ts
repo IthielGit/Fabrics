@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { PerspectiveCamera, Vector3 } from 'three'
 import type { ScenePort } from './ports'
 import { findScreenPort } from './run-port-snap'

@@ -1,5 +1,5 @@
 // @ts-expect-error — Bun types are not part of the viewer's production declaration build.
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import * as THREE from 'three'
 import { isHighlight, markHighlight, tintEmissive } from './editor-highlight'
 

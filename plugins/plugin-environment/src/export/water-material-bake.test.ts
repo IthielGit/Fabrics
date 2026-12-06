@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Float32BufferAttribute, PlaneGeometry } from 'three'
 import { bakeWaterMaterial } from './water-material-bake'
 

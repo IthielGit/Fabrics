@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { applyAgentOutcome } from '../agent-operations/apply-outcome'
 import { AGENT_OPERATIONS, applySceneChanges } from '../agent-operations/index'
 import { addWallOpening } from '../agent-operations/wall-opening'

@@ -1,4 +1,4 @@
-import {expect,test} from 'bun:test'
+import { expect, test } from 'vitest'
 import {Box3,Mesh,MeshPhysicalMaterial,Vector3,Raycaster} from 'three'
 import {type AnyNode} from '@fabrics/core'
 import {BathtubNode} from '../bathtub/schema'

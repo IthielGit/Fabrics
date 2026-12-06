@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { evaluateRecipe, ProceduralItemNode, parseRecipe } from '@fabrics/core/procedural-items'
 import * as THREE from 'three'
 import fanJson from '../../../core/src/procedural-items/__fixtures__/ceiling_fan.json'

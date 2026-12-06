@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { Mesh, Vector3 } from 'three'
 import { ShowerConnectorNode, showerConnectorPresets, connectorPresetNode } from './schema'
 import { buildShowerConnectorGeometry, connectorOutlet } from './geometry'

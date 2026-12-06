@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { outlineBox } from './outline-box'
 
 // A room is a floor to the person pointing: its corner brackets frame the footprint, not the

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import type { AnyNode, GeometryContext, SlabNode } from '@fabrics/core'
 import { reconcileStructureOnLoad } from '@fabrics/core/scene-migrations'
 import { type Mesh, Raycaster, Vector3 } from 'three'

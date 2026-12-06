@@ -1,8 +1,8 @@
-import { afterAll, afterEach, expect, spyOn, test } from 'bun:test'
+import { afterAll, afterEach, expect, test, vi } from 'vitest'
 import { type AnyNodeDefinition, nodeRegistry } from '@fabrics/core'
 import { getRegistryAffordanceTool, preloadRegistryAffordanceTools } from './affordance-dispatch'
 
-const get = spyOn(nodeRegistry, 'get')
+const get = vi.spyOn(nodeRegistry, 'get')
 afterEach(() => get.mockReset())
 afterAll(() => get.mockRestore())
 

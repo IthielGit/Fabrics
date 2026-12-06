@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { type AnyNodeId, generateId, SiteNode, useScene } from '@fabrics/core'
 import { dropInLot } from './drop-in'
 import type { ParcelResolveData } from './lot-patch'

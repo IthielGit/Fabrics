@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { evaluateRecipe, parseRecipe, type Recipe } from './recipe'
 import { sectionRings } from './section'
 

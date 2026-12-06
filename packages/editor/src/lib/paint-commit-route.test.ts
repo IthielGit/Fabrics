@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { paintCommitRoute } from './paint-commit-route'
 
 test('only the hovered surface itself keeps the kind commit', () => {

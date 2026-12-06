@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { reconcileSceneStructure } from '../lib/structure-reconcile'
 import { type AnyNode, generateId, WallNode } from '../schema'
 import { building, level, ROOM, scene } from './__fixtures__/verify-scene-cases'

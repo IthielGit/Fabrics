@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { BlockNode, getBlockFaceFrame } from '@fabrics/core'
 import { applyBlockCommand } from '../block/commands'
 import { resolveBlockFaceHostTransform } from './block-face-host'

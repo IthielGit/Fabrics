@@ -1,4 +1,4 @@
-import { afterEach, expect, mock, spyOn, test } from 'bun:test'
+import { afterEach, expect, test, vi } from 'vitest'
 import { create } from '@react-three/test-renderer'
 import { Suspense } from 'react'
 import { FileLoader } from 'three'
@@ -6,7 +6,7 @@ import { ErrorBoundary } from '../components/error-boundary'
 import { useJsonArtifactPayload } from './use-json-artifact'
 
 afterEach(() => {
-  mock.restore()
+  vi.restoreAllMocks()
 })
 
 function Preview({ url }: { url: string }) {
@@ -15,9 +15,9 @@ function Preview({ url }: { url: string }) {
 }
 
 test('a failed artifact can load after resetting its error boundary without reloading the page', async () => {
-  spyOn(console, 'error').mockImplementation(() => {})
-  spyOn(globalThis, 'reportError').mockImplementation(() => {})
-  const load = spyOn(FileLoader.prototype, 'load')
+  vi.spyOn(console, 'error').mockImplementation(() => {})
+  vi.spyOn(globalThis, 'reportError').mockImplementation(() => {})
+  const load = vi.spyOn(FileLoader.prototype, 'load')
   const failure = new Error('Temporarily unavailable')
   const payload = { positions: [1, 2, 3] }
   load.mockImplementationOnce((_url, _loaded, _progress, failed) => {
@@ -47,7 +47,7 @@ test('a failed artifact can load after resetting its error boundary without relo
 })
 
 test('returning to a successful artifact reuses its parsed payload', async () => {
-  const load = spyOn(FileLoader.prototype, 'load')
+  const load = vi.spyOn(FileLoader.prototype, 'load')
   const payload = { positions: [1, 2, 3] }
   load.mockImplementation((_url, loaded) => {
     queueMicrotask(() => loaded?.(payload))

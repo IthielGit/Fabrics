@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { DuctFittingNode, PipeFittingNode } from '@fabrics/core'
 import { getDuctFittingPorts } from '../duct-fitting/ports'
 import { getPipeFittingPorts } from '../pipe-fitting/ports'

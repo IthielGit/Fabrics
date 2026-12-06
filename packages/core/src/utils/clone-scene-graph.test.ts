@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { BuildingNode, LevelNode, UnitNode, ZoneNode } from '../schema'
 import type { CollectionId } from '../schema/collections'
 import type { SceneMaterialId } from '../schema/scene-material'

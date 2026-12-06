@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { slabFootprint } from '../lib/floor-plates'
 import { area, containsPoint, difference } from '../lib/polygon-boolean'
 import { type AnyNode, LevelNode, SlabNode, WallNode, type ZoneNode } from '../schema'

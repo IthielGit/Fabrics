@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { type AnyNode, type AnyNodeId, LevelNode, WallNode, ZoneNode } from '../../schema'
 import useScene from '../../store/use-scene'
 import { mergeWallFaceRegions, planWallMerge, wallStyleMismatch } from './wall-merge'

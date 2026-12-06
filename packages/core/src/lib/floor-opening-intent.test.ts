@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { duplicateZone } from '../commands/structure/duplicate-zone'
 import { cutFloorOpening, removeFloorOpening } from '../commands/structure/floor-opening'
 import { applyToScratch, structureChangeBatch } from '../commands/structure/shared'

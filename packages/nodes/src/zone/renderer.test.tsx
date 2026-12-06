@@ -1,4 +1,4 @@
-import { expect, spyOn, test } from 'bun:test'
+import { expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   containsPoint,
@@ -18,7 +18,7 @@ import { ZoneRenderer } from './renderer'
 
 test('1000 hidden rooms allocate no geometry, material, or HTML; toggling creates and disposes visuals', async () => {
   const previous = useViewer.getState()
-  const html = spyOn(
+  const html = vi.spyOn(
     Html as unknown as { render: (props: any) => ReactNode },
     'render',
   ).mockImplementation(() => null)
@@ -71,8 +71,8 @@ test('1000 hidden rooms allocate no geometry, material, or HTML; toggling create
     expect(ray.intersectObject(floor).length).toBeGreaterThan(0)
     const material = Array.isArray(floor.material) ? floor.material[0]! : floor.material
     expect(material.side).toBe(DoubleSide)
-    const disposeMaterial = spyOn(material, 'dispose')
-    const disposeBorders = spyOn(borders.geometry, 'dispose')
+    const disposeMaterial = vi.spyOn(material, 'dispose')
+    const disposeBorders = vi.spyOn(borders.geometry, 'dispose')
     await act(async () => useViewer.setState({ showZones: false }))
     expect(root.children).toHaveLength(0)
     expect(disposeMaterial).toHaveBeenCalled()

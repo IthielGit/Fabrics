@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { BoxGeometry, Mesh, Vector3 } from 'three'
 import { computeBoundsTree } from 'three-mesh-bvh'
 import { resolveCapsuleTranslation, resolveRoomScaleOriginCorrection } from './capsule-collision'

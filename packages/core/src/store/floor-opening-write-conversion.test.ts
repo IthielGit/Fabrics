@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { type AnyNode, FloorOpeningNode, SlabNode } from '../schema'
 import { convertDerivedPlateHoleWrites, filterDerivedNodeWrites } from './derived-node-guard'
 

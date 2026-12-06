@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, LevelNode, PipeSegmentNode, useScene } from '@fabrics/core'
 import { connectionPorts } from '../../core/connection-ports'
 import { getValvePortsLocal } from '../core/ports'

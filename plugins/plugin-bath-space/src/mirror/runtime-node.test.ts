@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { expect, test } from 'vitest';
 import { useLiveNodeOverrides } from "@fabrics/core";
 import { MirrorNode } from "./schema";
 import { readMirrorNode } from "./runtime-node";

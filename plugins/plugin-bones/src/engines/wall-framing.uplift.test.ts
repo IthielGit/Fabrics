@@ -19,7 +19,7 @@
  * Compute-level gates live below the unit describes (computeLevel composes).
  */
 
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { DEFAULT_SPEC, type FramingSpec } from '../core/spec'
 import type { Member, OpeningSlice, WallSlice } from '../core/types'
 import { feet, inches } from '../core/units'

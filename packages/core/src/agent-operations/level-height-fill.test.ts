@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { AnyNode } from '../schema'
 import { BuildingNode, LevelNode, WallNode } from '../schema'
 import { DEFAULT_LEVEL_HEIGHT } from '../services/level-height'

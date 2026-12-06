@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { emitter, type GridEvent } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { act } from '@react-three/fiber'

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { Vector3 } from 'three'
 import { createEntryTargeting } from './entry-targeting'
 import { useXRPlayerMode } from '../store/player-mode'

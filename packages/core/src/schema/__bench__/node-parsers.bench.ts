@@ -1,3 +1,4 @@
+import * as Bun from 'bun'
 /**
  * Bench harness for compiled per-kind node parsers (`z.compile`).
  *

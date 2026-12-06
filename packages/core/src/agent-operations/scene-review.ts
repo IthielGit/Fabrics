@@ -83,7 +83,7 @@ export function reviewSince(session: SessionRecord, name: string, nodes: SceneNo
     return checkpoint.nodes[levelId]?.name ?? levelId
   }
 
-  // biome-ignore lint/plugin: a review compares every node with the checkpoint
+  // scene-read-all: a review compares every node with the checkpoint
   for (const node of Object.values(nodes)) {
     const was = checkpoint.nodes[node.id]
     const levelId = levelIdOf(nodes, node.id)

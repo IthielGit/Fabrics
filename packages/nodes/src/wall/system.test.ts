@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import { type AnyNodeId, useLiveNodeOverrides, useScene, type WallNode } from '@fabrics/core'
 import { resetWallTreatmentLevels, updateWallTreatmentLevels } from './system'
 import { useWallTreatmentLevelData } from './treatment-level-data'

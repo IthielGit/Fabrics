@@ -1,7 +1,8 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { DEFAULT_SPEC } from '../core/spec'
 import type { RoomSlice, WallSlice } from '../core/types'
 import { exteriorSide, layoutWallLayers, type WallLayerOverride } from './wall-layers'
+import * as __required0 from '../../data/wall-assemblies.json'
 
 const spec400 = { ...DEFAULT_SPEC, detail: '400' as const }
 
@@ -333,7 +334,7 @@ describe('cladding families all emit members (verify round: brick/EIFS were bare
 
 describe('INTL fallback parity (verify S6: hint said R-30, members said R-13)', () => {
   test('zone-less jurisdictions label batts with the SAME assumed-zone-4 R as the panel hint', () => {
-    const DATA = require('../../data/wall-assemblies.json')
+    const DATA = __required0
     const zone4R = Number.parseInt(
       (DATA.exterior.insulationByClimateZone['4'].value as string).replace(/^R/i, ''),
       10,
@@ -399,7 +400,7 @@ describe('climate-zone labels live (LOD-400 B4 rider: the raw-value zone lookup 
   // CANADA (2026-08-24, PR #1 adoption): the contributor's found-bug note
   // was exactly this dead-key class — the CA-* rows must never re-open it.
   test('every stateClimateZone entry (67 rows incl. CA-*) parses AND resolves a live insulation row', () => {
-    const data = require('../../data/wall-assemblies.json') as {
+    const data = __required0 as {
       exterior: {
         stateClimateZone: Record<string, string>
         insulationByClimateZone: Record<string, { value?: string }>

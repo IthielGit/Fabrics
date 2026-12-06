@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { expect, test } from 'vitest';
 import { withProductSizes, productSizeReferences } from "./product-sizes";
 import { sectionDimension, sectionFieldPatch } from "./fields";
 import { boundedDimensionValue } from "./model";

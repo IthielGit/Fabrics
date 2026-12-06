@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { createRoutingClient } from './routing-client'
 import { routePipe } from '../design/pipe-route'
 

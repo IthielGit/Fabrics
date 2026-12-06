@@ -1079,7 +1079,7 @@ ou accord documenté.
    façades, coupes, plans cotés Client et Exécution), exports de référence (CSV, XLSX, IFC).
 2. **`docs/regression-checklist.md`** : chaque critère d'acceptation de M0 à M16 et chaque fonction
    native de Pascal, avec sa façon de le vérifier (test automatique ou geste dans le navigateur).
-3. **`npm run check:all`** : build, lint, Vitest, `test:pascal`, `lint:pascal`, comparaison aux
+3. **`npm run check:all`** : build, lint (oxlint), Vitest (application et modules, `test:modules`), comparaison aux
    références, test d'architecture, détection de doublons. Lancé aussi par GitHub Actions à chaque push.
 4. **Règle du gate** : un écart avec la référence = **FAIL**, sauf s'il est voulu et documenté
    (raison dans `docs/PROGRESS.md`, référence mise à jour dans un commit séparé, accord de
@@ -1528,7 +1528,7 @@ du jalon, à verser dans `docs/capabilities.md` et l'ADR 0008 au lot U0).
 - [x] **U2** Déménagement : `packages/pascal/packages/*` → `packages/*`, `@pascal-app/*` → `@fabrics/*`, npm workspaces, `packages/pascal/` supprimé
       — fait le 2026-12-06 (U2a : une seule installation npm ; U2b : déménagement, 8 extensions dans `plugins/`,
       renommage, suppression). `apps/editor` reste en place : ses composants rejoignent `src/` au lot U9 (C11)
-- [ ] **U3** Outils : Vitest + oxlint pour tout le code (Biome et `bun test` retirés)
+- [x] **U3** Outils : Vitest + oxlint pour tout le code (Biome et `bun test` retirés)
 - [ ] **U4** Unités : une seule fonction de mise en forme et de saisie ; garde unités et test d'affichage bloquants
 - [ ] **U5** Modèle : métrés, DQE, IFC, DXF, vues lus directement sur la scène ; `toFabricsView.ts` supprimé
 - [ ] **U6** Éditeur de plan unique : exports depuis la 2D, un seul moteur de cotes, Konva réservé aux Visuels

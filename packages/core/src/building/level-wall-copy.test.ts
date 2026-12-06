@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { createZone } from '../commands/structure/create-zone'
 import { structureChangeBatch } from '../commands/structure/shared'
 import { FOUNDATION_CONSTRUCTIONS } from '../lib/foundation-construction'

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { useInteractive } from '@fabrics/core'
 import { itemDefinition } from './definition'
 import type { ItemNode } from './schema'

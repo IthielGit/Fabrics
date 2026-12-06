@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { z } from 'zod'
 import { nodeRegistry, registerNode } from '../registry/registry'
 import type { AnyNodeDefinition, DragAction, Relations, SceneApi } from '../registry/types'
@@ -129,7 +129,7 @@ describe('createDragSession', () => {
   })
 
   test('commit returns false when action.commit returns false; calls action.cancel and restoreAll', () => {
-    const cancelSpy = mock(() => {})
+    const cancelSpy = vi.fn(() => {})
     const action: DragAction<{ id: AnyNodeId }, { x: number }> = {
       ...makeAction(),
       cancel: cancelSpy,
@@ -180,8 +180,8 @@ describe('createDragSession', () => {
   })
 
   test('onCommit callback fires on successful commit', () => {
-    const onCommit = mock(() => {})
-    const onCancel = mock(() => {})
+    const onCommit = vi.fn(() => {})
+    const onCancel = vi.fn(() => {})
     const scene = makeSpyScene()
     const session = createDragSession(makeAction(), scene, { onCommit, onCancel })
     session.start({ point: [0, 0] })
@@ -191,8 +191,8 @@ describe('createDragSession', () => {
   })
 
   test('onCancel callback fires on explicit cancel', () => {
-    const onCommit = mock(() => {})
-    const onCancel = mock(() => {})
+    const onCommit = vi.fn(() => {})
+    const onCancel = vi.fn(() => {})
     const scene = makeSpyScene()
     const session = createDragSession(makeAction(), scene, { onCommit, onCancel })
     session.start({ point: [0, 0] })
@@ -202,8 +202,8 @@ describe('createDragSession', () => {
   })
 
   test('dispose does NOT fire onCancel (silent cleanup)', () => {
-    const onCommit = mock(() => {})
-    const onCancel = mock(() => {})
+    const onCommit = vi.fn(() => {})
+    const onCancel = vi.fn(() => {})
     const scene = makeSpyScene()
     const session = createDragSession(makeAction(), scene, { onCommit, onCancel })
     session.start({ point: [0, 0] })

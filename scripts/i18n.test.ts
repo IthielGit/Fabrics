@@ -1,4 +1,5 @@
-import { expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { expect, test } from 'vitest'
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -306,7 +307,7 @@ test('AI translation rejects broken placeholders from a provider', async () => {
     },
   }
 
-  expect(refreshTranslations('fr', sources, {}, provider)).rejects.toThrow(
+  await expect(refreshTranslations('fr', sources, {}, provider)).rejects.toThrow(
     'placeholder names differ from English',
   )
 })

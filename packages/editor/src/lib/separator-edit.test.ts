@@ -1,4 +1,4 @@
-import { afterAll, afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
+import { afterAll, afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   type AnyNodeId,
@@ -150,7 +150,7 @@ beforeEach(() => {
   // The nodes package that registers walls and invisible walls is not loaded
   // here: answer their snap context lookup as their definitions do.
   const get = nodeRegistry.get.bind(nodeRegistry)
-  registry = spyOn(nodeRegistry, 'get').mockImplementation(((kind: string) =>
+  registry = vi.spyOn(nodeRegistry, 'get').mockImplementation(((kind: string) =>
     kind === 'wall' || kind === 'separator'
       ? { snapProfile: 'structural' }
       : get(kind)) as typeof nodeRegistry.get)

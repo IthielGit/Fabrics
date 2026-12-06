@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { authorScenePayload } from '../agent-tools/author-scene'
 import { authorSceneChecks } from './index'
 

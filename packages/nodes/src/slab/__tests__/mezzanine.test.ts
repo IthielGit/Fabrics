@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import type { AnyNode, GeometryContext } from '@fabrics/core'
 import { type Mesh, Raycaster, Vector3 } from 'three'
 import { mezzanineFixture } from '../../../../core/src/lib/__fixtures__/mezzanine'

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { LevelNode, PipeSegmentNode, PipeFittingNode, registerNode, useScene, type AnyNode, type AnyNodeDefinition } from '@fabrics/core'
 import { PoolPumpNode } from '../pump/core/schema'
 import { PoolFilterNode } from '../filter/core/schema'

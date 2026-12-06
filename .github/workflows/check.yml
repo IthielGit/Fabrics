@@ -21,12 +21,7 @@ jobs:
           node-version: 26.13.1
           cache: npm
 
-      # Bun : seulement pour les tests de Pascal (`npm run test:pascal`), jusqu'au lot U3.
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 1.4.4
-
-      # Une seule installation (M24 bis, U2a) : Fabrics et les paquets de Pascal (workspaces npm),
+      # Une seule installation (M24 bis, U2a) : l'application et ses modules (workspaces npm),
       # correctifs appliqués par `postinstall`. `check:all` compile les paquets (`tsc -b` du build).
       - name: Installation
         run: npm ci

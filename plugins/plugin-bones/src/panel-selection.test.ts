@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { WallSlice } from './core/types'
 import { COURSE_HEIGHT, snapCmuHeight } from './engines/cmu'
 import { computeLevel, resolveWallConstruction } from './framing/compute'

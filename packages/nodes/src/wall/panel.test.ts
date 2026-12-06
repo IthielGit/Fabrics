@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { createI18n, FRAMING_SPACINGS } from '@fabrics/core'
 import { formatSpacing } from '../shared/build-up-controls'
 import { studSpacingChoices } from './panel'

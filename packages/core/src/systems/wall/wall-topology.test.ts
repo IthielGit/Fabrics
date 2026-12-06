@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { GROUND_SUPPORT_ID } from '../../hooks/spatial-grid/support-host-id'
 import {
   checkOpeningWithinWall,

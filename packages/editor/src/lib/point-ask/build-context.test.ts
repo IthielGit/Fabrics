@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { AnyNode, PointContext } from '@fabrics/core'
 import { house, LEVEL_ID } from './__fixtures__/house'
 import { type BuildPointContextInput, buildPointContext } from './build-context'

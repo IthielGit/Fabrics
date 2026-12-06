@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import { LevelNode, useScene, WallNode } from '@fabrics/core'
 import { BoxGeometry, Mesh, MeshBasicMaterial } from 'three'
 import { hasMaterialsForGroups } from '../../lib/pointer-events'

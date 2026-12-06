@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, type AnyNodeId, PipeFittingNode, PipeSegmentNode } from '@fabrics/core'
 import { pipeFittingParametrics } from './parametrics'
 import { getPipeFittingPorts } from './ports'

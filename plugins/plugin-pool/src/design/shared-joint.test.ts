@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { PoolNode } from '../core/schema'
 import { buildSharedJointGeometry } from '../shared-joint/core/geometry'
 import { PoolSharedJointNode } from '../shared-joint/core/schema'

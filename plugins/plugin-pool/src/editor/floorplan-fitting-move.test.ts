@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { createSceneApi, type AnyNode, type AnyNodeId, useLiveNodeOverrides } from '@fabrics/core'
 import { PoolNode } from '../core/schema'
 import { PoolDrainNode } from '../drain/core/schema'

@@ -1,4 +1,4 @@
-import {expect,test} from 'bun:test'
+import { expect, test } from 'vitest'
 import {CountertopBasinNode,WallHungBasinNode,UndermountBasinNode,DropInBasinNode,SemiRecessedBasinNode,FullPedestalBasinNode,HalfPedestalBasinNode,BasinNode} from './schema'
 import {basinSizeOptions} from './size-options'
 import {basinSection} from '../section/basin-section'

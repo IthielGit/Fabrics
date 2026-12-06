@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { DoorNode, WallNode, WindowNode } from '@fabrics/core'
 import { buildCurtainWallFloorplan } from './curtain-wall-floorplan'
 import { buildWallFloorplan } from './floorplan'

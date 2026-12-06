@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { resolveRunDirectionCandidates, run3DDirectionCandidates } from './run-direction-feedback'
 
 describe('distribution run direction feedback', () => {

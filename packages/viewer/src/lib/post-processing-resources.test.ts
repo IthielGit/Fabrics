@@ -1,4 +1,4 @@
-import { expect, mock, test } from 'bun:test'
+import { expect, test, vi } from 'vitest'
 import { Layers, Mesh, PerspectiveCamera, Scene } from 'three'
 import { NodeFrame, PassNode, RenderPipeline } from 'three/webgpu'
 import { LayerPassIndex, LayerPassNode } from './layer-pass'
@@ -24,7 +24,7 @@ function fixture() {
     return pass
   })
   const targetDisposals = resources.passes.map((pass) => {
-    const dispose = mock(() => {})
+    const dispose = vi.fn(() => {})
     pass.renderTarget.addEventListener('dispose', dispose)
     return dispose
   })
@@ -35,9 +35,9 @@ test('runtime disposal releases targets, observers and retained roots; later tea
   const f = fixture()
   const pipeline = new RenderPipeline({} as never)
   f.resources.pipeline = pipeline
-  const pipelineDispose = mock(pipeline.dispose.bind(pipeline))
+  const pipelineDispose = vi.fn(pipeline.dispose.bind(pipeline))
   pipeline.dispose = pipelineDispose
-  const outlineDispose = mock(() => {})
+  const outlineDispose = vi.fn(() => {})
   f.resources.outline = { dispose: outlineDispose }
   const frame = new NodeFrame()
   f.main.updateBefore = () => undefined

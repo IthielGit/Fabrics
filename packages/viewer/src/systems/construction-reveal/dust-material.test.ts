@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { InstancedBufferAttribute } from 'three'
 import { createDustMaterial } from './dust-material'
 

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it } from 'vitest'
 import type { AnyNode } from '@fabrics/core'
 import { simplifyConvertedSceneGraph } from '../src/cleanup'
 

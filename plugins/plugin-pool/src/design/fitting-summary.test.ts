@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { PoolNode } from '../core/schema'
 import { createPoolShapePolygon } from './shapes'
 import { getPoolFittingSummary, placedPoolFittingIssues, planPoolFittings } from './pool-fitting-layout'

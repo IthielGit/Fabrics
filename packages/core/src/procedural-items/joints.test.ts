@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import cabinetJson from './__fixtures__/cabinet_two_doors_drawer.json'
 import downlightJson from './__fixtures__/recessed_downlight.json'
 import { ProceduralMotionController } from './motion-controller'

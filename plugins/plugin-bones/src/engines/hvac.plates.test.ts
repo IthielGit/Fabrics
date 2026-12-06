@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import mepRules from '../../data/mep-rules.json'
 import { DEFAULT_SPEC } from '../core/spec'
 import type { Fixture, Member, RoomSlice, WallSlice } from '../core/types'

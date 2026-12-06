@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { graph } from '../coherence/__fixtures__/enclosure-scenes'
 import { type AnyNode, WallNode } from '../schema'
 import {

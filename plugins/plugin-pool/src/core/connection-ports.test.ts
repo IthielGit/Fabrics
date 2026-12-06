@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Euler, Vector3 } from 'three'
 import { connectionPorts, rotateVectorXYZ } from './connection-ports'
 

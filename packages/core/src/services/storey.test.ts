@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { BuildingNode, LevelNode, SlabNode, type WallNode } from '../schema'
 import type { AnyNode, AnyNodeId } from '../schema/types'
 import { wallPlaneTopBoundaryRepro as reproFixture } from './__fixtures__/wall-plane-top-boundary-repro'

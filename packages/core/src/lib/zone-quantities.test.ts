@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, CeilingNode, SlabNode, WallNode, ZoneNode } from '../schema'
 import { floorStepFixture } from '../systems/slab/__fixtures__/floor-step'
 import { reconcileStructureOnLoad } from '../utils/reconcile-structure-on-load'

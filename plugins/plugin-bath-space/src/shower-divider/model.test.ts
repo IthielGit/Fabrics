@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { Box3, Mesh, type Material } from 'three'
 import {
   dividerLayout,

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import { area, containsPoint } from '../../lib/polygon-boolean'
 import { initSpaceDetectionSync } from '../../lib/space-detection'
 import { reconcileLevelStructure } from '../../lib/structure-kernel'

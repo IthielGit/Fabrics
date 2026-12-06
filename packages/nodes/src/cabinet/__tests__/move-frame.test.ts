@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, type AnyNodeId, DoorNode, LevelNode, WallNode } from '@fabrics/core'
 import { cabinetModuleParentFrame } from '../move-frame'
 import { CabinetModuleNode, CabinetNode } from '../schema'

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { CornerVanityNode, FreestandingVanityNode, WallMountedVanityNode, VanityNode } from './schema'
 import { vanityPresets } from './presets'
 import { vanitySizeOptions } from './size-options'

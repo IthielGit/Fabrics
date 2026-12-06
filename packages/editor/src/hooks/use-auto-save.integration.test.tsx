@@ -1,4 +1,5 @@
-import { afterEach, expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { afterEach, expect, test } from 'vitest'
 import {
   BuildingNode,
   beginScenePreview,

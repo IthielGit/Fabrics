@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { CODE_PROFILES, codeProfileOf, IRC_2021, ircValue, thresholdOf } from './code-profile'
 
 describe('the code profile table', () => {

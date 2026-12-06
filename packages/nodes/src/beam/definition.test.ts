@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { type BeamNode, createBeam, createSceneApi, useScene } from '@fabrics/core'
 import { beamDefinition } from './definition'
 import { beamToolOptions, useBeamDraft } from './draft-settings'

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { sceneRegistry, useRegistry } from '@fabrics/core'
 import { act, create } from '@react-three/test-renderer'
 import { type ReactNode, useRef } from 'react'

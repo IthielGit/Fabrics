@@ -1,4 +1,5 @@
-import { describe, expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { describe, expect, test } from 'vitest'
 
 describe('plugin-owned XR wand', () => {
   test('does not depend on Pascal editor modules', async () => {

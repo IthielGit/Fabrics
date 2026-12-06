@@ -1,4 +1,4 @@
-import { expect, test, spyOn } from "bun:test";
+import { expect, test, vi } from 'vitest';
 import {
 	BoxGeometry,
 	Group,
@@ -14,7 +14,7 @@ test("idle tracking skips frame scans and moving objects resume frame-rate updat
 		mesh = new Mesh(new BoxGeometry(), new MeshBasicMaterial()),
 		tracker = new ReflectionSceneTracker();
 	scene.add(mesh);
-	const traverse = spyOn(scene, "traverseVisible");
+	const traverse = vi.spyOn(scene, "traverseVisible");
 	expect(tracker.poll(scene, 0)).toBe(true);
 	expect(tracker.poll(scene, 1)).toBe(false);
 	const count = traverse.mock.calls.length;

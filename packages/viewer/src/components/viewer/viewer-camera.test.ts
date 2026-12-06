@@ -1,5 +1,5 @@
 // @ts-expect-error Bun provides this module only to the test runtime.
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Frustum, Layers, Matrix4, PerspectiveCamera, Vector3 } from 'three'
 import {
   applyWalkthroughCameraClipping,

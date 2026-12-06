@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { CeilingNode, LevelNode, SlabNode, WallNode } from '../schema'
 import { computeWallSlabSupport } from '../systems/slab/slab-support'
 import { migrateVerticalSceneNodes } from '../utils/vertical-scene-migration'

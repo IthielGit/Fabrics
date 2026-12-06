@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   type AnyNodeDefinition,
@@ -100,7 +100,7 @@ const savedEditor = useEditor.getState()
 function plan(): string {
   // Server rendering reads Zustand's startup state; render the current scene instead.
   const useSyncExternalStore = React.useSyncExternalStore
-  const serverSnapshot = spyOn(React, 'useSyncExternalStore').mockImplementation(
+  const serverSnapshot = vi.spyOn(React, 'useSyncExternalStore').mockImplementation(
     (subscribe, getSnapshot) => useSyncExternalStore(subscribe, getSnapshot, getSnapshot),
   )
   try {

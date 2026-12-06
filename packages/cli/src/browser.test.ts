@@ -1,11 +1,11 @@
-import { afterEach, describe, expect, mock, test } from 'bun:test'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 import type { spawn } from 'node:child_process'
 import { EventEmitter } from 'node:events'
 import { openBrowser } from './browser.js'
 
-const spawnMock = mock(() => {
+const spawnMock = vi.fn(() => {
   const child = new EventEmitter() as EventEmitter & { unref: () => void }
-  child.unref = mock(() => {})
+  child.unref = vi.fn(() => {})
   return child
 }) as unknown as typeof spawn
 

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { spatialGridManager } from '../../hooks/spatial-grid/spatial-grid-manager'
 import { initSpatialGridSync } from '../../hooks/spatial-grid/spatial-grid-sync'
 import { registerRoofPlanes, roofPlane } from '../../registry/__fixtures__/roof-planes'

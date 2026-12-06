@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { LevelNode, WallNode, useScene, useLiveNodeOverrides, type AnyNode, type AnyNodeId } from '@fabrics/core'
 import { MirrorNode } from './schema'
 import { createMirrorPlanMove } from './move-session'

@@ -1,4 +1,4 @@
-import { describe, expect, spyOn, test } from 'bun:test'
+import { describe, expect, test, vi } from 'vitest'
 import { Group, InstancedMesh, Matrix4, Vector3 } from 'three'
 import {
   deriveSurroundingsLayout,

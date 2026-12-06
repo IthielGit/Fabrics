@@ -1,4 +1,4 @@
-import { expect, spyOn, test } from 'bun:test'
+import { expect, test, vi } from 'vitest'
 import { readdirSync, readFileSync } from 'node:fs'
 import { slabFootprint } from '../lib/floor-plates'
 import * as footprints from '../lib/level-footprints'
@@ -449,8 +449,8 @@ test('M4 rolls back a failing level, warns once, and leaves its legacy slabs and
     ]),
   )
   const bytes = JSON.stringify(failing)
-  const warning = spyOn(console, 'warn').mockImplementation(() => {})
-  const clip = spyOn(footprints, 'plateFootprint').mockImplementation(() => {
+  const warning = vi.spyOn(console, 'warn').mockImplementation(() => {})
+  const clip = vi.spyOn(footprints, 'plateFootprint').mockImplementation(() => {
     throw new Error('fixture union failure')
   })
   try {
@@ -586,7 +586,7 @@ test('M4 preserves sources and records a reason when coverage normalization fail
   const { nodes } = twoRooms()
   const sources = slabs(nodes)
   const original = polygons.difference
-  const clipping = spyOn(polygons, 'difference').mockImplementation((a, b, options) => {
+  const clipping = vi.spyOn(polygons, 'difference').mockImplementation((a, b, options) => {
     if (options?.throwOnError && Array.isArray(b) && b.length === 0)
       throw new Error('fixture coverage failure')
     return original(a, b, options)

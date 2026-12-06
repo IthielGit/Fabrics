@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Mesh } from 'three'
 import type { Fixture, Member, MemberMaterial, MemberRole } from '../core/types'
 import {
@@ -9,6 +9,7 @@ import {
   SLAB_FIELD_OPACITY,
   THROUGH_RENDER_ORDER,
 } from './renderer'
+import * as __required0 from './renderer'
 
 /**
  * The rubric's rendering gate: draw calls stay O(color buckets), never
@@ -506,7 +507,7 @@ describe('view modes — per-stratum treatment (round 2026-08-20 tri-state)', ()
 
 describe('buildGroups — cross-level members split into foreign level groups', () => {
   test('tagged members land in a per-level group, untagged in the main group', () => {
-    const { buildGroups } = require('./renderer') as typeof import('./renderer')
+    const { buildGroups } = __required0
     const stud = {
       system: 'wall-framing' as const,
       role: 'stud' as const,
@@ -529,7 +530,7 @@ describe('buildGroups — cross-level members split into foreign level groups', 
 
 describe('exploded roof stratum (day board A, 2026-08-16 + F1 verify round)', () => {
   test('explodedRoofOffset: half an exploded slot (EXPLODED_GAP 5 → 2.5) for ABOVE-owner groups in exploded mode only', () => {
-    const { explodedRoofOffset } = require('./renderer') as typeof import('./renderer')
+    const { explodedRoofOffset } = __required0
     // above-owner roof group: drops in exploded mode
     expect(explodedRoofOffset('exploded', true)).toBe(-2.5)
     expect(explodedRoofOffset('stacked', true)).toBe(0)
@@ -544,7 +545,7 @@ describe('exploded roof stratum (day board A, 2026-08-16 + F1 verify round)', ()
   })
 
   test('buildGroups propagates the strataAbove tag per foreign group (F1)', () => {
-    const { buildGroups } = require('./renderer') as typeof import('./renderer')
+    const { buildGroups } = __required0
     const rafter = {
       system: 'roof-framing' as const,
       role: 'rafter' as const,
@@ -563,7 +564,7 @@ describe('exploded roof stratum (day board A, 2026-08-16 + F1 verify round)', ()
   })
 
   test('buildGroups foreign groups start flush at y 0 — the offset is frame-loop applied', () => {
-    const { buildGroups } = require('./renderer') as typeof import('./renderer')
+    const { buildGroups } = __required0
     const rafter = {
       system: 'roof-framing' as const,
       role: 'rafter' as const,
@@ -583,7 +584,7 @@ describe('exploded roof stratum (day board A, 2026-08-16 + F1 verify round)', ()
 
 describe('mountLevelId — render-only mount grouping (F1b closing nit)', () => {
   test('a mountLevelId-only member lands in a foreign group with strataAbove userData', () => {
-    const { buildGroups } = require('./renderer') as typeof import('./renderer')
+    const { buildGroups } = __required0
     const rafter = {
       system: 'roof-framing' as const,
       role: 'rafter' as const,

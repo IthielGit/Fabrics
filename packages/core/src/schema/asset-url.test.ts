@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import {
   __resetAllowedOriginsCacheForTests,
   ALLOWED_ORIGINS_ENV,
@@ -178,7 +178,7 @@ describe('AssetUrl', () => {
 
     test('a whitespace-only or all-invalid allowlist admits no https origin', () => {
       if (!g.process?.env) return
-      const warn = spyOn(console, 'warn').mockImplementation(() => {})
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
       try {
         for (const value of ['   ', ' , ', 'cdn.pascal.app']) {
           g.process.env[ALLOWED_ORIGINS_ENV] = value
@@ -273,7 +273,7 @@ describe('parseAllowedOrigins: credentials and wildcards', () => {
 
 describe('allowedOriginsFrom', () => {
   test('logs dropped credentials and wildcard entries by index, never the entry', () => {
-    const warn = spyOn(console, 'warn').mockImplementation(() => {})
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     try {
       const raw = 'https://user:hunter2@cdn.example.com, https://*.hunter2.example'
       expect([...(allowedOriginsFrom(raw) ?? [])]).toEqual(['https://cdn.example.com'])
@@ -289,7 +289,7 @@ describe('allowedOriginsFrom', () => {
   })
 
   test('warns once while the value is unchanged, without the entry text', () => {
-    const warn = spyOn(console, 'warn').mockImplementation(() => {})
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     try {
       const raw = 'https://ok.example,user:secret@cdn.example.com, ftp://user:secret@files.example'
       expect([...(allowedOriginsFrom(raw) ?? [])]).toEqual(['https://ok.example'])
@@ -310,7 +310,7 @@ describe('allowedOriginsFrom', () => {
   })
 
   test('unset or empty means no allowlist; whitespace-only means an empty one', () => {
-    const warn = spyOn(console, 'warn').mockImplementation(() => {})
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     try {
       expect(allowedOriginsFrom(undefined)).toBeUndefined()
       expect(allowedOriginsFrom('')).toBeUndefined()
@@ -327,7 +327,7 @@ describe('allowedOriginsFrom', () => {
     const g = globalThis as { process?: { env?: Record<string, string | undefined> } }
     if (!g.process?.env) return
     const original = g.process.env[ALLOWED_ORIGINS_ENV]
-    const warn = spyOn(console, 'warn').mockImplementation(() => {})
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     try {
       g.process.env[ALLOWED_ORIGINS_ENV] = 'http://cdn.pascal.app, http://assets.pascal.app'
       expect(isValid('https://cdn.pascal.app/a.glb')).toBe(false)

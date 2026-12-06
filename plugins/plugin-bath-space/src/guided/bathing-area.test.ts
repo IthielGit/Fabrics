@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { expect, test } from 'vitest';
 import type { AnyNode } from "@fabrics/core";
 import { TapNode } from "../taps/schema";
 import { bathingFixtures } from "./bathing-area";

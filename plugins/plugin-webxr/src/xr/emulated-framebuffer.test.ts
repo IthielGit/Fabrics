@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { supportEmulatedDefaultFramebuffer } from './emulated-framebuffer'
 
 test('routes IWER canvas frames to BACK, preserves native framebuffers, and restores on exit', () => {

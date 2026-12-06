@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { type AnyNode, LevelNode, type SlabNode, WallNode, ZoneNode } from '../schema'
 import { reconcileStructureOnLoad } from './reconcile-structure-on-load'
 

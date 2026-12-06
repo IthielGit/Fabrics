@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { createSceneApi } from '../registry/scene-api'
 import type { AnyNode, AnyNodeId } from '../schema/types'
 import useScene from '../store/use-scene'

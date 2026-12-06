@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { createRoadGradedTerrain } from './road-elevation'
 import { deriveRuntimeRoadNetwork } from './runtime-road-graph'
 import type { ExteriorTerrainSampler } from './exterior-terrain'

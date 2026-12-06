@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { layoutNaturalCopingStones } from './coping-layout'
 
 describe('rock coping layout', () => {

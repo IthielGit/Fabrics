@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test } from 'vitest'
 import { useFrame } from '@react-three/fiber'
 import { create } from '@react-three/test-renderer'
 import FrameLimiter from './frame-limiter'

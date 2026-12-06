@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, LevelNode } from '@fabrics/core'
 import { createLeanToAssembly } from './assembly'
 import { resolveLeanToFreestandingRunPlacement } from './placement'

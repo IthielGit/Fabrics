@@ -1,5 +1,5 @@
 import { Group } from 'three'
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { LevelNode, WallNode, type AnyNode, type AnyNodeId } from '@fabrics/core'
 import { Box3, Mesh, Raycaster, Vector3 } from 'three'
 import { FullPedestalBasinNode, fullPedestalBasinPresets } from '../countertop-basin/schema'

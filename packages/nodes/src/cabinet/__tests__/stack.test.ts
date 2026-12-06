@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNodeId, LevelNode, SiteNode, WallNode } from '@fabrics/core'
 import { cabinetPresetById } from '../presets'
 import { runWallConstraints } from '../run-layout'

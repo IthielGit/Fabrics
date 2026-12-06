@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { SlabNode, WallNode, ZoneNode } from '@fabrics/core'
 import { resolveSmartMeasurementSurfaceHit } from './smart-surface'
 import type { LocalSurfaceHit } from './surface-query'

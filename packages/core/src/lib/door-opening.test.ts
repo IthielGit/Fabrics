@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { DoorNode, doorPositionForFacing, getDoorOpeningSize, openingHostFacing } from '../index'
 
 for (const doorType of ['hinged', 'double', 'french'] as const) {

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import type { AnyNode, GeometryContext } from '@fabrics/core'
 import { BathDeckNode } from '../bath-deck/schema'
 import { bathDeckSection } from '../bath-deck/section'

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { WindowNode } from '../schema'
 import { windowTypeChange } from './window-types'
 

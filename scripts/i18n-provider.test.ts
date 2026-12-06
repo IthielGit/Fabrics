@@ -1,4 +1,5 @@
-import { afterAll, beforeEach, expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { afterAll, beforeEach, expect, test } from 'vitest'
 import {
   configuredProvider,
   hashSource,

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNodeId, getWallCurveLength, WallNode } from '@fabrics/core'
 import { readHostWallCeiling, readHostWallCeilingMaxWidth } from './wall-opening-ceiling'
 

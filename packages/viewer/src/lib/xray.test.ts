@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { type AnyNode, nodeRegistry } from '@fabrics/core'
 import { BoxGeometry, Group, Mesh, MeshBasicMaterial, Vector3 } from 'three'
 import { resolveGlbPick, xrayActive } from '../index'
@@ -136,7 +136,7 @@ test('the main viewer entry exposes host taxonomy without internal resolvers or 
 })
 
 test('default shadow family signature does not serialize per frame', () => {
-  const serialize = spyOn(JSON, 'stringify')
+  const serialize = vi.spyOn(JSON, 'stringify')
   try {
     xrayShadowSignature({ xrayFamily: null })
     xrayShadowSignature({ xrayFamily: null })

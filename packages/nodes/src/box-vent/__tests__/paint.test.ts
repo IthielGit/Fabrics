@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Group, Mesh, MeshBasicMaterial } from 'three'
 import { boxVentPaint, resolveBoxVentMaterialRole } from '../paint'
 import { BoxVentNode } from '../schema'

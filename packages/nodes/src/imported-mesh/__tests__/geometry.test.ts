@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { ImportedMeshNode } from '@fabrics/core'
 import { disposeObject3DResources } from '@fabrics/viewer'
 import type { Mesh, MeshStandardMaterial } from 'three'

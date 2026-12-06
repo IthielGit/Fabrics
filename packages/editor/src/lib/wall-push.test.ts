@@ -1,4 +1,4 @@
-import { afterAll, afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
+import { afterAll, afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import {
   type AnyNodeId,
   BuildingNode,
@@ -99,7 +99,7 @@ beforeEach(() => {
   // Walls are 'structural' kinds; the nodes package that registers them is not
   // loaded here, so answer the snap context lookup for them.
   const get = nodeRegistry.get.bind(nodeRegistry)
-  registry = spyOn(nodeRegistry, 'get').mockImplementation(((kind: string) =>
+  registry = vi.spyOn(nodeRegistry, 'get').mockImplementation(((kind: string) =>
     kind === 'wall' ? { snapProfile: 'structural' } : get(kind)) as typeof nodeRegistry.get)
   cancelGestures('cancel')
   useInteractionScope.getState().end()

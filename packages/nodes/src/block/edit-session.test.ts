@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { createBoxBlockTopology } from '@fabrics/core'
 import useBlockEditSession from './edit-session'
 import type { BlockLastOperation } from './last-operation'

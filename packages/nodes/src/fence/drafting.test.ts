@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, jest, test } from 'bun:test'
+import { beforeEach, describe, expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   type AnyNodeDefinition,
@@ -156,7 +156,7 @@ test('focus completion: ready spline fence ignores fields and commits outside En
   }
   const settle = async () => {
     await act(async () => {
-      jest.advanceTimersByTime(20)
+      vi.advanceTimersByTime(20)
       flush()
     })
   }
@@ -168,7 +168,7 @@ test('focus completion: ready spline fence ignores fields and commits outside En
     querySelector: () => null,
   })
   let root: ReturnType<typeof createRoot> | undefined
-  jest.useFakeTimers()
+  vi.useFakeTimers()
   try {
     Object.defineProperties(globalThis, {
       document: { configurable: true, value: documentTarget },
@@ -342,7 +342,7 @@ test('focus completion: ready spline fence ignores fields and commits outside En
       await act(async () => {
         root!.unmount()
       })
-    jest.runOnlyPendingTimers()
+    vi.runOnlyPendingTimers()
     frames.clear()
     restoreRegistry()
     core.sceneRegistry.nodes.clear()
@@ -350,7 +350,7 @@ test('focus completion: ready spline fence ignores fields and commits outside En
     stores.forEach((store, index) => {
       store.setState(saved[index], true)
     })
-    jest.useRealTimers()
+    vi.useRealTimers()
     keys.forEach((key, index) => {
       const descriptor = globals[index]
       if (descriptor) Object.defineProperty(globalThis, key, descriptor)

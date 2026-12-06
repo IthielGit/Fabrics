@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import type { AnyNode, AnyNodeId, SceneApi } from '@fabrics/core'
 import { applyCabinetModuleFrontPatch } from '../run-ops'
 import { CabinetModuleNode, CabinetNode } from '../schema'

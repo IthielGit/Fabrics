@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { edgeLength } from '@fabrics/core'
 import {
   DEFAULT_SETBACKS_M,

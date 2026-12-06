@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { ItemNode, LevelNode, WallNode } from '../schema'
 import type { AnyNodeId } from '../schema/types'
 import {

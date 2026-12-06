@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Color, type Mesh } from 'three'
 import type { MeshBasicNodeMaterial } from 'three/webgpu'
 import { PoolSpilloverNode } from './schema'

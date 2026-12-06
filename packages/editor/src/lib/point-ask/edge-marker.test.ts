@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { edgeMarker } from './edge-marker'
 
 // A pin whose element is out of view (spec 2.6, "work outside the view shows an edge marker"):

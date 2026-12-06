@@ -46,7 +46,7 @@ apportent les outils de Pascal.
 |---|---|
 | Métrés JSON, tableaux Client / Exécution, CSV (tableaux et à plat), XLSX, IFC et planche SVG (sans cotes, Client, Exécution) du plan d'exemple et de la grande maison | Auto : `baseline/fabricsBaseline.test.tsx` → `baseline/fabrics/` |
 | Tests Fabrics (151 fichiers, 2 978 tests au 2026-11-17) | Auto : `npm test` |
-| Tests Pascal identiques à ceux de son propre dossier | Auto : `npm run test:pascal` (référence : `docs/phases/M17-pascal-baseline.md`) |
+| Tests Pascal identiques à ceux de son propre dossier | Auto : `npm run test:modules` (référence : `docs/phases/M17-pascal-baseline.md`) |
 | Valeurs calculées à la main HOUSE-01, HOUSE-02, EDGE-01 | Auto à partir de M18 (`fixtures/*/spec.json`) |
 
 ## 1. Fabrics — critères M0 à M16
@@ -242,8 +242,8 @@ apportent les outils de Pascal.
 
 ## 2. Pascal — fonctions natives
 
-Chemins relatifs à la racine (même disposition qu’à l’origine depuis M24 bis U2). **Auto** = `npm run test:pascal` (résultats comparés à
-`baseline/bun-tests/known-failures-<système>.json`). **Nav.** = geste dans l'éditeur de Pascal
+Chemins relatifs à la racine (même disposition qu’à l’origine depuis M24 bis U2). **Auto** = `npm run test:modules` (résultats comparés à
+`baseline/module-tests/known-failures.json`). **Nav.** = geste dans l'éditeur de Pascal
 (en M17 : Pascal lancé seul dans son ancien dossier ; à partir de M19 : dans Fabrics,
 comparaison côte à côte, D81).
 
@@ -255,7 +255,7 @@ comparaison côte à côte, D81).
 | Annuler / rétablir, un geste = une étape (E-007) | Auto : `core/src/store/*`, `packages/editor` (historique) ; Nav. |
 | Copie détachée de la scène, mêmes résultats (E-018) | Auto : `core/src/runtime/fixture-parity.test.ts`, `detached-scene.test.ts` |
 | Pièces d'abord : murs et dalles dérivés des pièces (E-012) | Auto : `core/src/store/derived-writer-allowlist.test.ts` |
-| Dépendances entre paquets (E-001) | Auto : `core/src/architecture.test.ts` ; `npm run lint:pascal` (Biome `noRestrictedImports`) |
+| Dépendances entre paquets (E-001) | Auto : `core/src/architecture.test.ts` ; `npm run lint` (oxlint `no-restricted-imports`) ; `tooling/architecture/module-rules.test.ts` |
 | Contrat des greffons v1 (E-014) | Auto : `core/src/registry/plugin-v1-conformance.test.ts` |
 
 ### 2.2 Édition
@@ -452,7 +452,7 @@ Cochée le 2026-11-27 : l'utilisateur confirme que chaque effet fonctionne comme
 | Vue 3D de la maison d'exemple | Manuel : `npm run check:visual` (référence `baseline/visual/example-3d.png`, tolérance 3 %) |
 | Croissance du temps de calcul (500 → 1 000 éléments ≤ × 3,5) | Auto : `check:all` (`PERF_QUICK=1 npm run check:perf`) |
 | Accueil léger : ni Pascal ni three.js importés sans `import()` ; JavaScript de l'accueil ≤ 1,5 Mo (lot Performance 2) | Auto : `architecture.test.ts`, `npm run check:weight` (dans `check:all`) ; mesure indicative `npm run measure:load` |
-| Système d'un module de Pascal monté au premier élément de ce module (lot Performance 2) | Auto : `viewer/.../registered-systems.test.tsx` (`test:pascal`) ; Nav. : poser un arbre dans un plan vide, il s'affiche |
+| Système d'un module de Pascal monté au premier élément de ce module (lot Performance 2) | Auto : `viewer/.../registered-systems.test.tsx` (`test:modules`) ; Nav. : poser un arbre dans un plan vide, il s'affiche |
 | Seuils D24-1 sur 1 000 / 5 000 / 10 000 éléments | Manuel, PC branché : `npm run check:perf` (rapport `tmp/perf/perf.md`) |
 | Barre de progression des exports, métrés et DQE sans bloquer la saisie ; PDF des métrés par niveau (zip) | Auto : `features/export/metresPdf.test.ts`, `components/editor/exportMetres.test.ts`, `export/levelFiles.test.ts` ; Nav. (Exporter → métrés PDF d'un grand plan) |
 | Dossier de revue G3 / G4 / G7 | Manuel : `npm run review:dossier` (fichiers dans `tmp/review-M24/`), grille `docs/phases/M24-review.md` |

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import type { CameraPose } from '@fabrics/core'
 import { cameraPoseStore, publishCameraPose, subscribeCameraPose } from './camera-pose-store'
 

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { lockOutsideFaces } from '../../commands/structure/lock-outside-faces'
 import { setWallGeometry } from '../../commands/structure/set-wall-geometry'
 import { applyToScratch, structureChangeBatch } from '../../commands/structure/shared'

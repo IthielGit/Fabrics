@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import { createHash } from 'node:crypto'
 import { createWriteStream } from 'node:fs'
 import {

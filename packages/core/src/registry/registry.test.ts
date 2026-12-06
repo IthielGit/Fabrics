@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test, vi } from 'vitest'
 import { z } from 'zod'
 import {
   getHostRefFields,
@@ -18,15 +18,17 @@ import {
 import type { AnyNodeDefinition, InspectorExtension, Plugin } from './types'
 
 // Re-registering a kind warns + replaces in dev (HMR) but throws in
-// production — see `registry._register`. `bun test` runs with
-// NODE_ENV=test (dev path), so the throw-path tests pin NODE_ENV to
-// 'production' for the duration of the call.
+// production — see `registry._register`. The test runner is in dev mode
+// (`import.meta.env.DEV`, NODE_ENV=test), so the throw-path tests switch
+// both to production for the duration of the call.
 async function inProduction<T>(fn: () => T | Promise<T>): Promise<T> {
   const prev = process.env.NODE_ENV
   process.env.NODE_ENV = 'production'
+  vi.stubEnv('DEV', false)
   try {
     return await fn()
   } finally {
+    vi.unstubAllEnvs()
     process.env.NODE_ENV = prev
   }
 }

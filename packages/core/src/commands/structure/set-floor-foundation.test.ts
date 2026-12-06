@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { getOpeningFloorDatum, wallSupportForNodes } from '../../lib/opening-floor-datum'
 import { type AnyNode, BuildingNode, LevelNode, type SlabNode, type ZoneNode } from '../../schema'
 import { filterDerivedNodeWrites } from '../../store/derived-node-guard'

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { buildCatalogLampFloorplan } from './catalog-lamp-floorplan'
 import {
   FLOODLIGHT_HOUSING_PLAN_PROFILE,

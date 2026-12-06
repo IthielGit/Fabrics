@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { WallSlice } from '../core/types'
 import { extractServiceOverrides } from '../core/wall-model'
 import { computeTakeoff } from '../engines/takeoff'

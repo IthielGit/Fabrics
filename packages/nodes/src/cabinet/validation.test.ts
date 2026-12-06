@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { type AnyNode, CabinetModuleNode, CabinetNode, LevelNode } from '@fabrics/core'
 import { validateCabinetRun } from './validation'
 

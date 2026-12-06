@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { Euler, Vector3 } from 'three'
 import { rotatePlanPoint } from './placement-rotation'
 

@@ -76,7 +76,6 @@ Depuis M17, le dépôt contient le code venu de Pascal Editor (modules `packages
 | Outil | Version | Installation (terminal de VS Code, PowerShell) | Vérifier |
 |---|---|---|---|
 | Node.js | **≥ 26.12.1** (ou 24.22.1) : Pascal refuse les versions plus anciennes | `winget upgrade --id OpenJS.NodeJS.LTS` | `node -v` → `v26.13.1` |
-| Bun | **1.4.4** (sert seulement aux tests des modules, `npm run test:pascal`, jusqu'au lot U3) | `powershell -c "irm bun.sh/install.ps1 \| iex"` | `bun --version` → `1.4.4` |
 | Python | 3.11 ou plus (contrôle des fichiers IFC) | https://www.python.org/downloads/ | `python --version` |
 
 Après une installation, **fermer puis rouvrir VS Code** pour que les nouvelles commandes soient
@@ -84,7 +83,13 @@ reconnues. Ensuite, à la racine du projet :
 
 ```bash
 npm install              # tout : l'application et ses modules (workspaces npm), puis les correctifs (patches/)
-npm run check:all        # tout vérifier : build, lint, tests Vitest et bun, Biome, gardes et doublons
+npm run check:all        # tout vérifier : build, lint, tests Vitest (application et modules), gardes et doublons
+```
+
+Depuis le lot U3 de M24 bis (2026-12-06), **Bun n'est plus nécessaire** du tout : les tests des modules
+tournent sous Vitest (`npm run test:modules`) et le lint sous oxlint.
+
+```bash
 ```
 
 Depuis le 2026-12-05 (M24 bis, lot U2a), **une seule installation** suffit : `npm install` installe

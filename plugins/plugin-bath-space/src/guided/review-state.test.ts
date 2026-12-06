@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import type { AnyNode } from '@fabrics/core'
 import { reconcileBathingArea, type BathingFlow } from './bathing-area'
 import { bathroomReviewFix, bathroomReviewState } from './review-state'

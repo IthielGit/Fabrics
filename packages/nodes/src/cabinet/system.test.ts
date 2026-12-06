@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Group, Mesh } from 'three'
 import { collectCabinetFlameObjects } from './flame-index'
 import { animateCabinetFlames } from './system'

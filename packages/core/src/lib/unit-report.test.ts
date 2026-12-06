@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, type AnyNodeId, LevelNode, UnitNode, WallNode, ZoneNode } from '../schema'
 import { buildUnitReport } from './unit-report'
 

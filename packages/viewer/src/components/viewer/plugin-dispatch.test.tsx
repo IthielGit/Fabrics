@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
+// oxlint-disable react/rules-of-hooks -- composants de test anonymes (modules simulés).
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   type AnyNodeDefinition,
@@ -433,7 +434,7 @@ test('GlbScene filters registered stripped plugin geometry against supplied node
     expect(body).toBeDefined()
     expect(body.layers.isEnabled(0)).toBe(false)
     // The next unchanged frame must not traverse the baked geometry either.
-    const classify = spyOn(nodeRegistry, 'get')
+    const classify = vi.spyOn(nodeRegistry, 'get')
     await renderer.advanceFrames(1, 1 / 60)
     expect(classify.mock.calls.filter(([kind]) => kind === 'fixture:overlay')).toHaveLength(0)
     classify.mockRestore()

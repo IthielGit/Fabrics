@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { fieldCoverage } from './field-coverage'
 import { deriveThirdRingPlan, type FieldPatch } from './third-ring'
 

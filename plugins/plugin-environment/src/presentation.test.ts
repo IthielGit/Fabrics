@@ -1,5 +1,5 @@
 import { type AnyNode, SiteNode } from '@fabrics/core'
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { exportEnvironmentConfiguration, importEnvironmentConfiguration } from './presentation-configuration'
 import { environmentPresentation } from './presentation'
 import { useEnvironmentStore } from './store'

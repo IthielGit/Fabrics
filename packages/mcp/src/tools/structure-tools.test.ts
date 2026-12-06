@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
 import { DoorNode, ItemNode, WallNode } from '@fabrics/core'
 import { SceneBridge } from '../bridge/scene-bridge'

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { advanceFreehandPoolStroke, buildFreehandPoolOutline } from './freehand-outline'
 import { getPoolPolygonDimensions, isPoolPolygonPlaceable } from './shapes'
 

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 
@@ -9,7 +9,7 @@ import { join, relative, resolve } from 'node:path'
  * Next.js route handlers under the RSC server condition (capture uploads
  * 500'd this way once). Type-only imports are erased at build and allowed.
  */
-const SRC = resolve(import.meta.dir)
+const SRC = resolve(import.meta.dirname)
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

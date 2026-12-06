@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { InstancedMesh } from 'three'
 import type { Group } from 'three'
 import { buildDistantTreeInstances } from './distant-trees'

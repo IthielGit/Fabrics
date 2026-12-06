@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { emitter, type GridEvent, type NodeEvent, ShelfNode, sceneRegistry } from '@fabrics/core'
 import { Object3D } from 'three'
 import {

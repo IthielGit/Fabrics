@@ -3,7 +3,7 @@
  * Endpoints = position ± axis·length/2 where axis = Euler[0,ψ,θ]·(1,0,0)
  * (three.js 'XYZ': Rz(θ) then Ry(ψ)).
  */
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Euler, Vector3 } from 'three'
 import { DEFAULT_SPEC } from '../core/spec'
 import type { Member } from '../core/types'

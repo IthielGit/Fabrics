@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import * as core from '@fabrics/core'
 import { type ItemEvent, ItemNode, nodeRegistry, sceneRegistry, useScene } from '@fabrics/core'
 import { Group, Vector3 } from 'three'
@@ -53,7 +53,7 @@ beforeEach(() => {
   mesh.scale.set(2, 1, 0.5)
   mesh.updateMatrixWorld(true)
   sceneRegistry.nodes.set(host.id, mesh)
-  resolver = spyOn(core, 'resolveSurfacePlacement')
+  resolver = vi.spyOn(core, 'resolveSurfacePlacement')
 })
 
 afterEach(() => {

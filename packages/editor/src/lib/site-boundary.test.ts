@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { Mode, Phase } from '../store/use-editor'
 import { siteBoundaryHandlesEnabled } from './site-boundary'
 

@@ -8,7 +8,7 @@ import {
   type SceneStoreLike,
 } from '@fabrics/core'
 import { act, create, type ReactThreeTest } from '@react-three/test-renderer'
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { useEffect } from 'react'
 import { createStore } from 'zustand/vanilla'
 import { useSceneApiNodes } from './use-scene-api-nodes'

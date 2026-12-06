@@ -7,7 +7,7 @@
  * cut source produces onto the intent; DT-03b (walls, ceilings, slabs) and
  * RL-02 (roofs) must reproduce these numbers when they consume intents.
  */
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import type { Capabilities, CuttableConfig } from '../registry'
@@ -250,7 +250,7 @@ describe('publishers declare capabilities.cuts', () => {
     const legacy: Capabilities = { cuttable: config }
     expect(legacy.cuttable?.hostKinds).toEqual(['wall'])
 
-    const packages = path.resolve(import.meta.dir, '../../..')
+    const packages = path.resolve(import.meta.dirname, '../../..')
     const readers: string[] = []
     for (const pkg of readdirSync(packages)) {
       const src = path.join(packages, pkg, 'src')

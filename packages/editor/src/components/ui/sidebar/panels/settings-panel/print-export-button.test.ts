@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { PrintLevelBundleReport } from '../../../../../lib/level-print-export'
 import type { ModelExport, ModelExportOptions } from '../../../../../lib/model-export'
 import type { PrintExportReport } from '../../../../../lib/print-export'

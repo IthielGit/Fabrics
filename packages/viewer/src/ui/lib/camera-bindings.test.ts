@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { CameraControlsImpl } from '@react-three/drei'
 import { cameraBindings } from './camera-bindings'
 

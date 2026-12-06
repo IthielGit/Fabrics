@@ -1,4 +1,4 @@
-import { expect, jest, spyOn, test } from 'bun:test'
+import { expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   type BlockNode,
@@ -365,7 +365,7 @@ function snapshot() {
 function plan(childId: string) {
   // SSR normally reads Zustand's empty startup state; render the current committed scene instead.
   const useSyncExternalStore = React.useSyncExternalStore
-  const serverSnapshot = spyOn(React, 'useSyncExternalStore').mockImplementation(
+  const serverSnapshot = vi.spyOn(React, 'useSyncExternalStore').mockImplementation(
     (subscribe, getSnapshot) => useSyncExternalStore(subscribe, getSnapshot, getSnapshot),
   )
   try {
@@ -1384,7 +1384,7 @@ for (const mover of ['registry', 'catalog'] as const)
         })
         const keys: EventListener[] = []
         const addListener = window.addEventListener.bind(window)
-        const listen = spyOn(window, 'addEventListener').mockImplementation(
+        const listen = vi.spyOn(window, 'addEventListener').mockImplementation(
           (type, listener, options) => {
             if (type === 'keydown') keys.push(listener as EventListener)
             addListener(type, listener, options)
@@ -1533,7 +1533,7 @@ for (const mover of ['catalog', 'registry'] as const)
                 )
               }
               emitter.emit('grid:move', event as never)
-              jest.advanceTimersByTime(1)
+              vi.advanceTimersByTime(1)
             })
             await settle(renderer)
             await act(async () => emitter.emit('grid:click', event as never))

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { createModeTransition } from './mode-transition'
 import { isGamepadNeutral } from './neutral-input'
 

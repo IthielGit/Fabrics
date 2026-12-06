@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   type AnyNodeId,
@@ -514,7 +514,7 @@ describe('2D item move history', () => {
       useScene.getState().createNode(node, LEVEL_ID)
       clearSceneHistory()
       const before = useScene.getState().nodes
-      const listeners = spyOn(window, 'addEventListener')
+      const listeners = vi.spyOn(window, 'addEventListener')
       useEditor.getState().setMovingNode(node)
       await act(async () => {
         renderer = await create(<FloorplanRegistryMoveOverlay />)
@@ -528,7 +528,7 @@ describe('2D item move history', () => {
 
       const updateNodes = useScene.getState().updateNodes
       const fault = new Error('Commit write rejected before publication')
-      const writes = spyOn(useScene.getState(), 'updateNodes').mockImplementation((updates) => {
+      const writes = vi.spyOn(useScene.getState(), 'updateNodes').mockImplementation((updates) => {
         if (useScene.temporal.getState().isTracking && updates.some(({ id }) => id === node.id)) {
           throw fault
         }

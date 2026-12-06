@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, spyOn, test } from 'bun:test'
+import { beforeEach, describe, expect, test, vi } from 'vitest'
 import {
   type AnyNodeId,
   applySceneSnapshot,
@@ -248,7 +248,7 @@ describe('useDraftNode block face commit', () => {
   })
 
   test('a failed create releases its history draft so host snapshots still load', () => {
-    const createNode = spyOn(useScene.getState(), 'createNode').mockImplementation(() => {
+    const createNode = vi.spyOn(useScene.getState(), 'createNode').mockImplementation(() => {
       throw new Error('create rejected')
     })
     try {

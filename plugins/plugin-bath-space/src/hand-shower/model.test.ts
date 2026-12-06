@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { Box3 } from 'three'
 import { HandShowerNode } from './schema'
 import { buildHandShowerGeometry, handShowerDimensions, handShowerHoseTarget } from './geometry'

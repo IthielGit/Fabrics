@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type SlabNode, type WallNode, ZoneNode } from '@fabrics/core'
 import { slabQuickMeasurement } from '../slab/quick-measurement'
 import { wallQuickMeasurement } from '../wall/quick-measurement'

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { BaseNode } from './base'
 import { ZoneNode } from './nodes/zone'
 

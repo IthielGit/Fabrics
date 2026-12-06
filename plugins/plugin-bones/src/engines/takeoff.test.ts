@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { Fixture, FixtureKind, Member } from '../core/types'
 import { feet } from '../core/units'
 import type { LumberSize } from '../lumber'

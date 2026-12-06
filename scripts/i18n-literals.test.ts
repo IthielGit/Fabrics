@@ -1,4 +1,5 @@
-import { afterEach, expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { afterEach, expect, test } from 'vitest'
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'

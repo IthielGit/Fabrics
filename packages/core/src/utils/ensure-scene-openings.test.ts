@@ -1,11 +1,11 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import * as Bun from 'bun'
 
 test('scene migrations import in Node without stores, React, Three.js or Zustand', async () => {
-  const cache = join(import.meta.dir, '.turbo')
+  const cache = join(import.meta.dirname, '.turbo')
   mkdirSync(cache, { recursive: true })
   const directory = mkdtempSync(join(cache, 'opening-import-'))
   try {
@@ -13,7 +13,7 @@ test('scene migrations import in Node without stores, React, Three.js or Zustand
     const build = Bun.spawnSync([
       'bun',
       'build',
-      join(import.meta.dir, 'scene-migrations.ts'),
+      join(import.meta.dirname, 'scene-migrations.ts'),
       '--target=node',
       '--packages=external',
       `--outfile=${bundle}`,

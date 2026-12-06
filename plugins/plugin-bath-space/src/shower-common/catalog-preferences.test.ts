@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { parseCatalogPreferences } from './catalog-preferences'
 
 test('catalog preferences tolerate corrupt or unsupported persisted data', () => {

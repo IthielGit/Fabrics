@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { POOL_STAIR_CATALOG, POOL_STAIR_VARIANTS } from './catalog'
 
 describe('pool stair catalog', () => {

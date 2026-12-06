@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import type { AnyNode, AnyNodeId } from '@fabrics/core'
 import { cabinetModulePanelContext } from '../panel-context'
 import { CabinetModuleNode, CabinetNode } from '../schema'

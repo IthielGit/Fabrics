@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test } from 'vitest'
 import { LevelNode, useScene, WallNode, WindowNode } from '@fabrics/core'
 import { getActiveSnapContext, useInteractionScope } from '@fabrics/editor'
 import {

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { readRooms } from '../agent-operations'
 import { LevelNode, roomCounts, type SceneGraph, ZoneNode } from '../index'
 

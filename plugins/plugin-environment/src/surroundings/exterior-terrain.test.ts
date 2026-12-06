@@ -1,5 +1,5 @@
 import { createTerrainField, surfaceHeightAt, type TerrainField } from '@fabrics/core'
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { BufferAttribute, BufferGeometry, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three'
 import {
   deriveSurroundingsLayout,

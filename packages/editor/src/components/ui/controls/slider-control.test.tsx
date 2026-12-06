@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { createI18n, getLocale, PascalI18nProvider, setLocale } from '@fabrics/core'
 import { renderToString } from 'react-dom/server'
 import { parseSliderBareValue, SliderControl } from './slider-control'

@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest'
 import { wallSlots } from '../../node-slots/wall'
 import {
   DEFAULT_RAILING_WALL,

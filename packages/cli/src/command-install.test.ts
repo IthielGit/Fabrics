@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { installGlobalPascalCommand, isNpxInvocation } from './command-install.js'
 
 describe('short command installation', () => {

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { DuctSegmentNode, LevelNode, nodeRegistry, registerNode } from '@fabrics/core'
 import { ductFittingDefinition } from '../duct-fitting/definition'
 import * as autoFitting from '../shared/auto-fitting'
@@ -28,7 +28,7 @@ const offset = { nodeId: duct.id, action: 'offset' as const, from: 1, to: 4, off
 test('an obstacle offset whose bends cannot be planned refuses without partial edits', () => {
   const nodes = { [level.id]: level, [duct.id]: duct }
   const before = JSON.stringify(nodes)
-  const plan = spyOn(autoFitting, 'planElbowAtPort').mockReturnValue(null)
+  const plan = vi.spyOn(autoFitting, 'planElbowAtPort').mockReturnValue(null)
   let error: unknown
   let planned = 0
   try {

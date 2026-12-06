@@ -10,7 +10,7 @@
  * real fix (purlin row + 2x4 struts ≤4 ft o.c. to the ceiling joists);
  * compact roofs stay byte-equal.
  */
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import {
   CEILING_JOIST_SPANS,
   DEFAULT_SPEC,

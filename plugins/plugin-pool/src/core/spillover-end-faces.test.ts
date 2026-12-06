@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { Mesh, Raycaster, Vector3, type Group } from 'three'
 import { PoolNode } from './schema'
 import { buildPoolGeometry } from './geometry'

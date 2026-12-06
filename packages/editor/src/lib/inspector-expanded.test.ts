@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test, vi } from 'vitest'
 
 const saved = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
 afterEach(() => {
@@ -10,9 +10,12 @@ function stubStorage(storage: Partial<Storage>) {
   Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: storage })
 }
 
-let fresh = 0
 /** A new instance of the module, reading storage as a page load would. */
-const load = () => import(`./inspector-expanded.ts?load=${++fresh}`)
+// Une copie neuve du module à chaque chargement : `vi.resetModules()` (Vitest), au lieu de `?load=n` (bun).
+const load = () => {
+  vi.resetModules()
+  return import('./inspector-expanded.ts')
+}
 
 test('expanding once opens every later panel expanded, across a reload, until folded', async () => {
   const values = new Map<string, string>()

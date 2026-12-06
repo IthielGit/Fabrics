@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { windowSurface } from './night-lighting'
 
 test('produces stable mixed panes alongside completely unlit households', () => {

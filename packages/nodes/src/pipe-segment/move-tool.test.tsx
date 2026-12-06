@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   type AnyNodeId,
@@ -128,7 +128,7 @@ beforeEach(() => {
   } as never)
   notices = []
   // The refusal notice is a DOM label; there is no DOM here.
-  html = spyOn(
+  html = vi.spyOn(
     Html as unknown as { render: (props: { children: ReactNode }) => ReactNode },
     'render',
   ).mockImplementation((props) => {
@@ -170,7 +170,7 @@ async function moveTo(x: number, z: number) {
 }
 
 async function click() {
-  const stopPropagation = mock(() => {})
+  const stopPropagation = vi.fn(() => {})
   await act(async () => {
     emitter.emit('grid:click', {
       position: [0, 0, 0],

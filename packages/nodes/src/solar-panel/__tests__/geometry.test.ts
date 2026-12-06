@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { getActiveRoofHeight, type RoofSegmentNode } from '@fabrics/core'
 import { getAnalyticalNormal, getSurfaceY } from '../../shared/roof-surface'
 import { buildSolarPanelGeometry, computeAutoFit, flippedPanelDims } from '../geometry'

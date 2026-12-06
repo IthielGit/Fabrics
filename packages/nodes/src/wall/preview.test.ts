@@ -1,6 +1,4 @@
-// @ts-expect-error — bun:test is provided by the Bun runtime; nodes does not
-// include Bun ambient types in its production declaration build.
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { buildWallPreviewGeometry } from './preview'
 
 describe('wall placement preview', () => {

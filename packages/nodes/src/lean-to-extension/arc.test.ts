@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { bendLocalPoint, bendRotationYAtLocalX, isCurvedLeanTo, leanToArcRadius } from './arc'
 
 // Distance of a bent point from the stored arc center O = (0, spanArcCenterZ).

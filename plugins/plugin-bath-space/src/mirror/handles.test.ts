@@ -1,4 +1,4 @@
-import {expect,test} from 'bun:test'
+import { expect, test } from 'vitest'
 import {LevelNode,WallNode} from '@fabrics/core'
 import {MirrorNode} from './schema'
 import {mirrorEdit,mirrorHandles} from './handles'

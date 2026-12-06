@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, expect, test } from 'bun:test'
+import { afterAll, beforeAll, expect, test } from 'vitest'
 import { nodeRegistry, registerNode } from '../registry/registry'
 import { ItemNode } from '../schema/nodes/item'
 import useScene from '../store/use-scene'

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import {
   CABINET_WALL_HEIGHT_PRESETS,
   cabinetWallHeightPresetById,

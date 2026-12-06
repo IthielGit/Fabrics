@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { CaptureSessionDescriptor } from '@fabrics/core/capture'
 import { Vector3 } from 'three'
 import { resolveCaptureFrameMatrix } from './frame'

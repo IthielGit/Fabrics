@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { useScene, ZoneNode } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'

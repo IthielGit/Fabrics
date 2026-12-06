@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { createZone, setZoneIntent, structureChangeBatch } from '../commands/structure'
 import type { StructurePlan } from '../commands/structure/types'
 import { type AnyNode, BuildingNode, DoorNode, LevelNode, type WallNode } from '../schema'

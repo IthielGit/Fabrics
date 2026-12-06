@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { PoolFilterNode } from '../core/schema'
 import { getPoolFilterData, POOL_FILTER_CATALOG } from './catalog'
 

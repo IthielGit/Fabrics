@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { type AnyNode, type RoofSegmentNode, useScene } from '@fabrics/core'
 import { getRoofSurfaceFaceBoundsAt } from './roof-surface'
 import {

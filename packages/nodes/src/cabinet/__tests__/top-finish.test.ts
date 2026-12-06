@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { CabinetModuleNode } from '@fabrics/core'
 import type { Mesh } from 'three'
 import { Vector3 } from 'three'

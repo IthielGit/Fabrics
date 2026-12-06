@@ -1,4 +1,4 @@
-import { test, expect } from 'bun:test'
+import { test, expect } from 'vitest'
 import { type AnyNode } from '@fabrics/core'
 import { Group, Mesh, Vector3 } from 'three'
 import { ShowerHeadNode, showerHeadPresets } from './schema'

@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import {
   PLACEMENT_TYPING_LENGTH_ANGLE,
   usePlacementTyping,

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { Member } from './core/types'
 import { groupWarnings, warningCount } from './panel-warnings'
 import { buildPlanSet } from './plans/plan-set'

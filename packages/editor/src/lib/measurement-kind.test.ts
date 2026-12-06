@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import {
   CREATABLE_MEASUREMENT_KINDS,
   DEFAULT_CREATABLE_MEASUREMENT_KIND,

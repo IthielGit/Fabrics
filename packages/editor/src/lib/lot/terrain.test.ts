@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { decodeTerrainField, heightAt } from '@fabrics/core'
 import type { ParcelProvider } from './parcel-provider'
 import {

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { FenceNode, resolveFenceConstructionSupport } from '@fabrics/core'
 import type { AnyNode, SlabNode } from '../../schema'
 import useScene from '../../store/use-scene'

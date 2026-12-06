@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import useFenceCurveDraft from './use-fence-curve-draft'
 import { useFloorplanDraftPreview } from './use-floorplan-draft-preview'
 import { usePathDraftPreview } from './use-path-draft-preview'

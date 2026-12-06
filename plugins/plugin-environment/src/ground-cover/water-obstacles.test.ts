@@ -1,5 +1,5 @@
 import { type AnyNode, createTerrainField, encodeTerrainField, SiteNode } from '@fabrics/core'
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { PondNode } from '../pond/schema'
 import { RiverNode } from '../river/schema'
 import { rebuildRiverTerrain } from '../river/terrain'

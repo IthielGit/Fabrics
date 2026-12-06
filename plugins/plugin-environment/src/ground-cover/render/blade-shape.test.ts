@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { evaluateGrassBladeCurve } from './blade-shape'
 
 test('rest bend follows a fixed-root circular arc', () => {

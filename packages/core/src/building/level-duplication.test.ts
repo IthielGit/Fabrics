@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import { spatialGridManager } from '../hooks/spatial-grid/spatial-grid-manager'
 import { getLevelElevations, getWallPlaneTop, setFloorFoundation, useScene } from '../index'
 import { getLevelDisplayName } from '../lib/level-name'

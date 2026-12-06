@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import { BuildingNode, LevelNode, snapWorldXZToBuildingLocal, useScene } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import useEditor from '../store/use-editor'

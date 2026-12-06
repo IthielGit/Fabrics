@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { AnyNode } from '../types'
 import { CeilingNode } from './ceiling'
 import { SlabNode } from './slab'

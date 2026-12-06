@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { pipeSegmentDefinition } from './definition'
 import { buildPipeSegmentFloorplan } from './floorplan'
 import { PipeSegmentNode } from './schema'

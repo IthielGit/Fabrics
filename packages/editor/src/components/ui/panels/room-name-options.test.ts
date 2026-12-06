@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { RoomNameSection } from '../../../lib/room-name-catalog'
 import { roomNameOptions } from './room-name-options'
 

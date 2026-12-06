@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { catalogFamilies } from './catalog-families'
 
 test('variant searches show one family and do not change the chosen placement variant', () => {

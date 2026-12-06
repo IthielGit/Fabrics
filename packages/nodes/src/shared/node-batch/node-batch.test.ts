@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   type BatchableConfig,
@@ -87,7 +87,7 @@ function registerBatchable(kinds: Record<string, BatchableConfig>) {
 beforeEach(() => {
   now = 0
   registerBatchable(BATCHABLE_KINDS)
-  const clock = spyOn(performance, 'now').mockImplementation(() => now)
+  const clock = vi.spyOn(performance, 'now').mockImplementation(() => now)
   restoreClock = () => clock.mockRestore()
   sceneRegistry.clear()
   useScene.setState({ nodes: {}, dirtyNodes: new Set(), materials: {}, rootNodeIds: [] } as never)
@@ -334,7 +334,7 @@ test('external selection releases sources for outline masks and reoffers after c
 test('a node still revealing draws itself, then joins once the reveal ends', () => {
   const { meshes } = setup('item', 4)
   let rising = true
-  const revealing = spyOn(viewerExports, 'isNodeRevealing').mockImplementation(
+  const revealing = vi.spyOn(viewerExports, 'isNodeRevealing').mockImplementation(
     (id) => rising && id === 'item_3',
   )
   try {
@@ -378,7 +378,7 @@ test.each(['item', 'door', 'window', 'ceiling', 'slab', 'column'])(
     expect(meshes[0]!.layers.isEnabled(SCENE_LAYER)).toBe(false)
     expect(meshes[1]!.layers.isEnabled(SCENE_LAYER)).toBe(false)
     let going = true
-    const revealing = spyOn(viewerExports, 'isNodeRevealing').mockImplementation(
+    const revealing = vi.spyOn(viewerExports, 'isNodeRevealing').mockImplementation(
       (id) => going && id === `${kind}_0`,
     )
     try {
@@ -512,7 +512,7 @@ test('same-size surface rebuild replaces its reserved slot without growing used 
   ).batches
   const used = { ...records.values().next().value!.used }
   const range = { ...batch.getGeometryRangeAt(0)! }
-  const replace = spyOn(batch, 'setGeometryAt')
+  const replace = vi.spyOn(batch, 'setGeometryAt')
   const bytes = store.stats().geometryBytesCopied
   store.release('slab_0')
   meshes[0]!.geometry = new BoxGeometry(2, 1, 1)
@@ -552,9 +552,9 @@ test('N releases in a frame delete once per instance and publish stats once', ()
   const { root } = setup('slab', 20)
   settle()
   const batch = batches(root)[0]!
-  const deletion = spyOn(batch, 'deleteInstance')
-  const publish = spyOn(viewerExports, 'publishPerfBatchStats')
-  const flush = spyOn(NodeBatchStore.prototype, 'flushReleases')
+  const deletion = vi.spyOn(batch, 'deleteInstance')
+  const publish = vi.spyOn(viewerExports, 'publishPerfBatchStats')
+  const flush = vi.spyOn(NodeBatchStore.prototype, 'flushReleases')
   useLiveTransforms.getState().set('slab_0', { position: [1, 0, 0], rotation: 0 })
   for (let i = 0; i < 15; i++) useScene.getState().dirtyNodes.add(`slab_${i}` as never)
   captureChangedNodes()
@@ -609,9 +609,9 @@ test('level surfaces wait through wall override, wall queue drain and quiet, the
   }
   useScene.setState({ nodes } as never)
   settle()
-  const join = spyOn(NodeBatchStore.prototype, 'join')
+  const join = vi.spyOn(NodeBatchStore.prototype, 'join')
   let pending = 0
-  const queue = spyOn(viewerExports, 'getPendingWallRebuildCount').mockImplementation(() => pending)
+  const queue = vi.spyOn(viewerExports, 'getPendingWallRebuildCount').mockImplementation(() => pending)
   useLiveNodeOverrides.getState().set('wall_drag', { visible: true } as Partial<AnyNode>)
   for (const id of ['slab_0', 'slab_1', 'slab_3']) useScene.getState().dirtyNodes.add(id as never)
   captureChangedNodes()
@@ -957,7 +957,7 @@ test('two families in one material batch retain only the selected family without
   const geometry = batch.geometry
   useViewer.getState().setXrayFamily('items')
   expect([0, 1, 2, 3].map((id) => batch.getVisibleAt(id))).toEqual([true, true, false, false])
-  const writes = spyOn(batch, 'setVisibleAt')
+  const writes = vi.spyOn(batch, 'setVisibleAt')
   frame()
   frame()
   expect(writes).not.toHaveBeenCalled()

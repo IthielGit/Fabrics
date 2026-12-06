@@ -1,4 +1,4 @@
-import { beforeEach, expect, spyOn, test } from 'bun:test'
+import { beforeEach, expect, test, vi } from 'vitest'
 import {
   type AnyNodeId,
   BlockNode,
@@ -285,8 +285,8 @@ for (const entry of [
   test(`childless inset typed as ${entry.name}: the preview is what commits, as at most one undo step`, async () => {
     const { host } = seed('none')
     const renderer = await create(<Scene id={host.id} />)
-    const write = spyOn(api.sceneApi, 'update'),
-      batch = spyOn(api.sceneApi, 'applyChanges')
+    const write = vi.spyOn(api.sceneApi, 'update'),
+      batch = vi.spyOn(api.sceneApi, 'applyChanges')
     try {
       await settle(renderer)
       write.mockClear()
@@ -329,8 +329,8 @@ for (const operation of ['rotate', 'translate', 'scale'])
           activeId: 'f-right',
         })
       const renderer = await create(<Scene id={host.id} />)
-      const write = spyOn(api.sceneApi, 'update'),
-        batch = spyOn(api.sceneApi, 'applyChanges')
+      const write = vi.spyOn(api.sceneApi, 'update'),
+        batch = vi.spyOn(api.sceneApi, 'applyChanges')
       try {
         await settle(renderer)
         write.mockClear()

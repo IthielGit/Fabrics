@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { type AnyNode, SlabNode, ZoneNode } from '../schema'
 import { floorFootprintName, floorFootprintNaming } from './floor-footprint-name'
 

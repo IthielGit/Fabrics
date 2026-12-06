@@ -2,7 +2,7 @@
  * Adversarial verification for src/engines/electrical.ts and the
  * src/framing/compute.ts seam. Property tests + degenerate inputs.
  */
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Euler, Vector3 } from 'three'
 import type { Fixture, OpeningSlice, RoomSlice, WallSlice } from '../core/types'
 import { feet, inches } from '../core/units'

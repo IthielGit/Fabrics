@@ -1,8 +1,9 @@
-import { expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { expect, test } from 'vitest'
 
 test('shape choices configure a draft or edit the selected pool; placement requires its own action', async () => {
   const script = `
-    import { mock } from 'bun:test'
+    import { vi } from 'vitest'
     import * as React from 'react'
     import * as Core from '@fabrics/core'
     import { DEFAULT_POOL, PoolNode } from ${JSON.stringify(import.meta.resolve('../core/schema'))}
@@ -11,15 +12,15 @@ test('shape choices configure a draft or edit the selected pool; placement requi
     const scene = { nodes: { [pool.id]: pool }, readOnly: false, updateNode: (id, patch) => { scene.nodes[id] = { ...scene.nodes[id], ...patch } } }
     const editor = { mode: 'select', tool: null, setTool: tool => { editor.tool = tool; editor.mode = 'build' } }
     let draft = { ...DEFAULT_POOL }
-    mock.module('react', () => ({ ...React, useState: () => [true, () => {}], useRef: value => ({ current: value }) }))
-    mock.module('zustand/react/shallow', () => ({ useShallow: selector => selector }))
-    mock.module('@fabrics/core', () => ({ ...Core, useScene: Object.assign(selector => selector(scene), { getState: () => scene }) }))
-    mock.module('@fabrics/viewer', () => ({ useViewer: selector => selector({ selection: { selectedIds, levelId: 'level_test' } }) }))
-    mock.module('@fabrics/editor', () => ({ ActionButton() {}, ActionGroup() {}, SliderControl() {}, ToggleControl() {}, useEditor: Object.assign(selector => selector(editor), { getState: () => editor }) }))
-    mock.module(${JSON.stringify(import.meta.resolve('./store'))}, () => ({ usePoolStore: Object.assign(selector => selector(draft), { getState: () => draft, setState: patch => { draft = { ...draft, ...patch } } }) }))
-    mock.module(${JSON.stringify(import.meta.resolve('./use-settings-edit'))}, () => ({ usePoolSettingsEdit: () => ({ patch: {}, previewing: { current: false } }) }))
-    mock.module(${JSON.stringify(import.meta.resolve('./finish-setting'))}, () => ({ FinishSetting() {}, PoolFinishInspectorControl() {} }))
-    mock.module(${JSON.stringify(import.meta.resolve('./water-preset-setting'))}, () => ({ WaterPresetSetting() {}, PoolWaterPresetInspectorControl() {} }))
+    vi.mock('react', () => ({ ...React, useState: () => [true, () => {}], useRef: value => ({ current: value }) }))
+    vi.mock('zustand/react/shallow', () => ({ useShallow: selector => selector }))
+    vi.mock('@fabrics/core', () => ({ ...Core, useScene: Object.assign(selector => selector(scene), { getState: () => scene }) }))
+    vi.mock('@fabrics/viewer', () => ({ useViewer: selector => selector({ selection: { selectedIds, levelId: 'level_test' } }) }))
+    vi.mock('@fabrics/editor', () => ({ ActionButton() {}, ActionGroup() {}, SliderControl() {}, ToggleControl() {}, useEditor: Object.assign(selector => selector(editor), { getState: () => editor }) }))
+    vi.mock(${JSON.stringify(import.meta.resolve('./store'))}, () => ({ usePoolStore: Object.assign(selector => selector(draft), { getState: () => draft, setState: patch => { draft = { ...draft, ...patch } } }) }))
+    vi.mock(${JSON.stringify(import.meta.resolve('./use-settings-edit'))}, () => ({ usePoolSettingsEdit: () => ({ patch: {}, previewing: { current: false } }) }))
+    vi.mock(${JSON.stringify(import.meta.resolve('./finish-setting'))}, () => ({ FinishSetting() {}, PoolFinishInspectorControl() {} }))
+    vi.mock(${JSON.stringify(import.meta.resolve('./water-preset-setting'))}, () => ({ WaterPresetSetting() {}, PoolWaterPresetInspectorControl() {} }))
     const { PoolShellSettings } = await import(${JSON.stringify(import.meta.resolve('./shell-settings'))})
     function find(element, predicate) {
       if (!element || typeof element !== 'object') return undefined

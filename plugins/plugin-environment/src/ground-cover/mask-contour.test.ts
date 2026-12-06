@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { buildSmoothMaskPath, erodeMask } from './mask-contour'
 
   test('softly erodes the mask before smoothing the boundary', () => {

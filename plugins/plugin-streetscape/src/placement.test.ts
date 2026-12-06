@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { advancePlacementRotation, PLACEMENT_ROTATION_STEP } from './placement'
 import { resolvePlacementPosition } from './placement-position'
 

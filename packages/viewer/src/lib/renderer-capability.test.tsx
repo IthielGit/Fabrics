@@ -1,6 +1,4 @@
-// @ts-expect-error — bun:test is provided by the Bun runtime; viewer does not
-// include Bun ambient types in its production declaration build.
-import { describe, expect, mock, test } from 'bun:test'
+import { describe, expect, test, vi } from 'vitest'
 import {
   initializeGpuRenderer,
   type RendererBackendParameters,
@@ -15,8 +13,8 @@ function canvasWithContexts(contexts: Partial<Record<'webgl2', unknown>>) {
 
 describe('GPU renderer capability and initialization', () => {
   test('forces WebGL without requesting a WebGPU adapter', async () => {
-    const requestAdapter = mock(async () => ({ requestDevice: async () => ({}) }))
-    const createRenderer = mock(() => ({ init: async () => undefined }))
+    const requestAdapter = vi.fn(async () => ({ requestDevice: async () => ({}) }))
+    const createRenderer = vi.fn(() => ({ init: async () => undefined }))
     const result = await initializeGpuRenderer({
       createRenderer,
       forceWebGL: true,
@@ -31,7 +29,7 @@ describe('GPU renderer capability and initialization', () => {
 
   test('uses a working WebGPU device without requiring WebGL', async () => {
     const device = {}
-    const createRenderer = mock(() => ({ init: async () => undefined }))
+    const createRenderer = vi.fn(() => ({ init: async () => undefined }))
 
     const result = await initializeGpuRenderer({
       createRenderer,
@@ -47,7 +45,7 @@ describe('GPU renderer capability and initialization', () => {
   })
 
   test('reports unsupported when neither WebGPU nor WebGL is available', async () => {
-    const createRenderer = mock(() => ({ init: async () => undefined }))
+    const createRenderer = vi.fn(() => ({ init: async () => undefined }))
 
     const result = await initializeGpuRenderer({
       createRenderer,
@@ -61,8 +59,8 @@ describe('GPU renderer capability and initialization', () => {
 
   test('falls back to WebGL when WebGPU cannot provide a device', async () => {
     const webglContext = {}
-    const init = mock(async () => undefined)
-    const createRenderer = mock(() => ({ init }))
+    const init = vi.fn(async () => undefined)
+    const createRenderer = vi.fn(() => ({ init }))
 
     const result = await initializeGpuRenderer({
       createRenderer,
@@ -84,11 +82,11 @@ describe('GPU renderer capability and initialization', () => {
   test('falls back to WebGL when WebGPU renderer initialization fails', async () => {
     const device = {}
     const webglContext = {}
-    const displayGetContext = mock((_contextId: 'webgl2', attributes?: { antialias?: boolean }) =>
+    const displayGetContext = vi.fn((_contextId: 'webgl2', attributes?: { antialias?: boolean }) =>
       attributes?.antialias ? webglContext : null,
     )
-    const webgpuDispose = mock(() => undefined)
-    const webglInit = mock(async () => undefined)
+    const webgpuDispose = vi.fn(() => undefined)
+    const webglInit = vi.fn(async () => undefined)
     const parameters: RendererBackendParameters[] = []
 
     const result = await initializeGpuRenderer({
@@ -129,8 +127,8 @@ describe('GPU renderer capability and initialization', () => {
   test('isolates WebGL capability probing from the display canvas', async () => {
     const probeContext = {}
     const displayContext = {}
-    const probeGetContext = mock(() => probeContext)
-    const displayGetContext = mock((_contextId: 'webgl2', attributes?: { antialias?: boolean }) =>
+    const probeGetContext = vi.fn(() => probeContext)
+    const displayGetContext = vi.fn((_contextId: 'webgl2', attributes?: { antialias?: boolean }) =>
       attributes?.antialias ? displayContext : null,
     )
 
@@ -153,7 +151,7 @@ describe('GPU renderer capability and initialization', () => {
   })
 
   test('times out a hung WebGPU adapter request and falls back to WebGL', async () => {
-    const createRenderer = mock(() => ({ init: async () => undefined }))
+    const createRenderer = vi.fn(() => ({ init: async () => undefined }))
 
     const result = await initializeGpuRenderer({
       createRenderer,
@@ -184,7 +182,7 @@ describe('GPU renderer capability and initialization', () => {
 
   test('times out hung WebGPU renderer initialization and falls back to WebGL', async () => {
     const device = {}
-    const webgpuDispose = mock(() => undefined)
+    const webgpuDispose = vi.fn(() => undefined)
     const parameters: RendererBackendParameters[] = []
 
     const result = await initializeGpuRenderer({
@@ -222,7 +220,7 @@ describe('GPU renderer capability and initialization', () => {
   })
 
   test('catches renderer initialization failure and selects the fallback UI', async () => {
-    const dispose = mock(() => undefined)
+    const dispose = vi.fn(() => undefined)
 
     const result = await initializeGpuRenderer({
       createRenderer: () => ({
@@ -240,7 +238,7 @@ describe('GPU renderer capability and initialization', () => {
   })
 
   test('forwards powerPreference to the adapter request', async () => {
-    const requestAdapter = mock(async () => ({ requestDevice: async () => ({}) }))
+    const requestAdapter = vi.fn(async () => ({ requestDevice: async () => ({}) }))
 
     const result = await initializeGpuRenderer({
       createRenderer: () => ({ init: async () => undefined }),
@@ -258,7 +256,7 @@ describe('GPU renderer capability and initialization', () => {
   })
 
   test('omits powerPreference when the caller does not supply one', async () => {
-    const requestAdapter = mock(async () => ({ requestDevice: async () => ({}) }))
+    const requestAdapter = vi.fn(async () => ({ requestDevice: async () => ({}) }))
 
     await initializeGpuRenderer({
       createRenderer: () => ({ init: async () => undefined }),
@@ -269,7 +267,7 @@ describe('GPU renderer capability and initialization', () => {
   })
 
   test('destroys the owned device when the WebGPU renderer falls back to WebGL', async () => {
-    const destroy = mock(() => undefined)
+    const destroy = vi.fn(() => undefined)
     const device = { destroy }
 
     const result = await initializeGpuRenderer({
@@ -292,7 +290,7 @@ describe('GPU renderer capability and initialization', () => {
   })
 
   test('destroys a device that resolves after the request timed out', async () => {
-    const destroy = mock(() => undefined)
+    const destroy = vi.fn(() => undefined)
     let resolveDevice: (device: unknown) => void = () => undefined
 
     const result = await initializeGpuRenderer({
@@ -318,7 +316,7 @@ describe('GPU renderer capability and initialization', () => {
   })
 
   test('reports unsupported when the probe canvas has a context but the display canvas does not', async () => {
-    const dispose = mock(() => undefined)
+    const dispose = vi.fn(() => undefined)
 
     const result = await initializeGpuRenderer({
       createRenderer: () => ({

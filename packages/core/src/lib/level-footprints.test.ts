@@ -1,4 +1,4 @@
-import { describe, expect, spyOn, test } from 'bun:test'
+import { describe, expect, test, vi } from 'vitest'
 import clipping from 'polygon-clipping'
 import { LevelNode, SeparatorNode, SlabNode, WallNode } from '../schema'
 import { computeWallSlabSupport } from '../systems/slab/slab-support'
@@ -527,7 +527,7 @@ describe('curved boundary junctions and exposure caching', () => {
     index.applyWallDelta(levelId, new Set([walls[0]!.id]), scene(walls), scene(changed))
     const next = index.getLevelTopology(levelId)!
     const nextPlate = plateFootprint(next.rooms)
-    const clip = spyOn(clipping, 'union')
+    const clip = vi.spyOn(clipping, 'union')
     try {
       expect(exposedIntervals(plate, walls)).toEqual([])
       const calls = clip.mock.calls.length

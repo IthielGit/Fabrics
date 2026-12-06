@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { CurtainGrid, CurtainWallConfig, curtainGridPositions, WallNode } from '@fabrics/core'
 import { buildCurtainWallLayout, curtainPanelType } from './curtain-wall-layout'
 

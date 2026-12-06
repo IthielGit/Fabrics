@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { createRoomTool } from './create-room'
 import { deleteZoneTool, divideZoneTool, mergeZonesTool } from './room-structure'
 

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test } from 'vitest'
 import { nodeRegistry } from '../registry/registry'
 import type { SceneApi } from '../registry/types'
 import { ShelfNode } from '../schema/nodes/shelf'

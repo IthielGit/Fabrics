@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { baselineConfig, baselineScene } from './baseline-scene'
 import { computeTakeoff } from '../engines/takeoff'
 import { extractLevels, extractWalls } from '../core/wall-model'

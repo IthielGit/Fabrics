@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { CabinetModuleNode, CabinetNode, WallNode } from '@fabrics/core/schema'
 import { apiGraphSchema } from './graph-schema'
 

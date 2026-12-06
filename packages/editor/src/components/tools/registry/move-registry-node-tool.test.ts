@@ -1,4 +1,4 @@
-import { expect, jest, test } from 'bun:test'
+import { expect, test, vi } from 'vitest'
 import type {
   AnyNode,
   AnyNodeDefinition,
@@ -85,7 +85,7 @@ test('focus completion: mounted registry mover owns only outside R T and Alt', a
     position: [2, 0, 3],
     rotation: 0.25,
   } as unknown as AnyNode
-  jest.useFakeTimers()
+  vi.useFakeTimers()
   try {
     const target = new EventTarget()
     const documentFixture = { body: { style: { cursor: '' } }, querySelector: () => null }
@@ -298,7 +298,7 @@ test('focus completion: mounted registry mover owns only outside R T and Alt', a
         root!.unmount()
       })
     // R3F's delayed disposal is advanced, not slept through, before globals go.
-    jest.runOnlyPendingTimers()
+    vi.runOnlyPendingTimers()
     frames.clear()
     restoreRegistry()
     core.sceneRegistry.nodes.clear()
@@ -308,7 +308,7 @@ test('focus completion: mounted registry mover owns only outside R T and Alt', a
     })
     mesh.geometry.dispose()
     mesh.material.dispose()
-    jest.useRealTimers()
+    vi.useRealTimers()
     globals.forEach((key, index) => {
       const descriptor = descriptors[index]
       if (descriptor) Object.defineProperty(globalThis, key, descriptor)

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { extractDeviceOverrides, isMovedDeviceNode } from './overrides'
 import { DEVICE_KINDS, DeviceNode } from './schema'
 

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { LevelNode, SlabNode, WallNode, ZoneNode } from '../schema'
 import { computeWallSlabSupport } from '../systems/slab/slab-support'
 import { migrateFloorPlates } from '../utils/floor-plate-migration'

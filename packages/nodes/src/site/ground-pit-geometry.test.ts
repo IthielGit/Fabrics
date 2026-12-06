@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { buildPitWalls, PIT_WALL_ROWS, type PitContourSource } from './ground-pit-geometry'
 
 // The pit's walls are the hole's threshold walked on a grid: every piece of the contour becomes a

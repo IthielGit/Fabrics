@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { DEFAULT_SPEC } from '../core/spec'
 import type { Fixture, Member, OpeningSlice, RoomSlice, SlabSlice, WallSlice } from '../core/types'
 import { feet, formatFtIn, inches } from '../core/units'
@@ -104,7 +104,7 @@ describe('buildPlanSet', () => {
     expect(elec).toContain('>R</text>')
     expect(elec).toContain('>S</text>')
     // wires carry their CIRCUIT color + the zone legend
-    const { circuitColor } = require('./circuit-colors') as typeof import('./circuit-colors')
+    const { circuitColor } = __required0
     expect(elec).toContain(circuitColor('SA-1'))
     expect(elec).toContain('SA-1')
     expect(elec).toContain('kitchen small-appliance')
@@ -196,7 +196,7 @@ describe('MEP sheet — plumbing system colors + slope note (plumbing rebuild)',
         sourceId: 'w_s',
       }),
     ]
-    const { PLUMBING_COLORS } = require('./circuit-colors') as typeof import('./circuit-colors')
+    const { PLUMBING_COLORS } = __required0
     const mep = buildPlanSet(members, fixtures, {}).find((s) => s.title.startsWith('Plumbing'))
     expect(mep).toBeDefined()
     const svg = mep?.svg ?? ''
@@ -409,7 +409,7 @@ describe('MEP sheet — return duct prints in its own tone + legend row (B19c / 
   const ret = duct('return-trunk', 'Return trunk 14"×8" — 800 cfm (M1602)', 2)
 
   test('return runs carry the darker tone; supply keeps the base duct fill; both legend rows print', () => {
-    const { DUCT_COLORS } = require('./circuit-colors') as typeof import('./circuit-colors')
+    const { DUCT_COLORS } = __required0
     const mep = buildPlanSet([supply, ret], [], {}).find((s) => s.title.startsWith('Plumbing'))
     expect(mep).toBeDefined()
     const svg = mep?.svg ?? ''
@@ -422,7 +422,7 @@ describe('MEP sheet — return duct prints in its own tone + legend row (B19c / 
   })
 
   test('supply-only sheet shows no return legend row (and vice versa)', () => {
-    const { DUCT_COLORS } = require('./circuit-colors') as typeof import('./circuit-colors')
+    const { DUCT_COLORS } = __required0
     const supplyOnly = buildPlanSet([supply], [], {}).find((s) => s.title.startsWith('Plumbing'))
     expect(supplyOnly?.svg ?? '').not.toContain('duct — return air')
     const returnOnly = buildPlanSet([ret], [], {}).find((s) => s.title.startsWith('Plumbing'))
@@ -646,7 +646,7 @@ describe('round-3 fixCheck2 — EM symbol, SE legend row, notes wrap', () => {
   })
 
   test('GES legend rows (B12): named like the takeoff, never the dash pattern', () => {
-    const { circuitColor } = require('./circuit-colors') as typeof import('./circuit-colors')
+    const { circuitColor } = __required0
     const wire = (sourceId: string, label: string, z: number) =>
       member({
         system: 'electrical',
@@ -2868,8 +2868,8 @@ describe('door + window schedule (LOD-400 B21d)', () => {
   })
 
   test('F4: CMU openings through computeLevel — precast lintel + bond-beam-as-lintel cells', () => {
-    const { computeLevel } = require('../framing/compute') as typeof import('../framing/compute')
-    const { FramingNode } = require('../framing/schema') as typeof import('../framing/schema')
+    const { computeLevel } = __required1
+    const { FramingNode } = __required2
     const nodesFor = (doorHeight: number): Record<string, Record<string, unknown>> => ({
       level_1: { id: 'level_1', type: 'level', level: 0, height: 2.7 },
       wall_cmu: {
@@ -3512,7 +3512,7 @@ describe('B14 device tags — counter/basin/outdoor boxes read distinctly on pap
     ]
     const elec =
       buildPlanSet([extWire], fixtures, {}).find((s) => s.title.startsWith('Electrical'))?.svg ?? ''
-    const { circuitColor } = require('./circuit-colors') as typeof import('./circuit-colors')
+    const { circuitColor } = __required0
     expect(elec).toContain('outdoor receptacles (WR GFCI, 210.52(E))')
     expect(elec).not.toContain('ext-1')
     expect(elec).toContain(circuitColor('EXT-1'))
@@ -3525,6 +3525,10 @@ describe('B14 device tags — counter/basin/outdoor boxes read distinctly on pap
 // ---------------------------------------------------------------------------
 
 import { frameRoofs, type RoofSegmentSlice } from '../engines/roof-framing'
+import * as __required0 from './circuit-colors'
+import * as __required1 from '../framing/compute'
+import * as __required2 from '../framing/schema'
+import * as __required3 from '../engines/takeoff'
 
 describe('B6 fix F1 — rolled plates foreshorten on plan; deck is layer-0 translucent; roof legend rows', () => {
   const at400 = { ...DEFAULT_SPEC, detail: '400' as const }
@@ -4054,8 +4058,8 @@ describe('NIGHT-10 — LOD-200 paper books the areas-fallback takeoff rows (C5, 
     },
   })
   const compute200 = () => {
-    const { computeLevel } = require('../framing/compute') as typeof import('../framing/compute')
-    const { FramingNode } = require('../framing/schema') as typeof import('../framing/schema')
+    const { computeLevel } = __required1
+    const { FramingNode } = __required2
     const config = {
       ...FramingNode.parse({ jurisdiction: 'INTL', detail: '200' }),
       parentId: 'level_1',
@@ -4071,7 +4075,7 @@ describe('NIGHT-10 — LOD-200 paper books the areas-fallback takeoff rows (C5, 
       .join(' ')
 
   test('the sheet books the SAME rows as the panel call — one source of truth', () => {
-    const { computeTakeoff } = require('../engines/takeoff') as typeof import('../engines/takeoff')
+    const { computeTakeoff } = __required3
     const r = compute200()
     // the fallback is live: LOD-200 frames no wall layers, areas are real
     expect((r.areas.wallSheathingM2 ?? 0)).toBeGreaterThan(0)

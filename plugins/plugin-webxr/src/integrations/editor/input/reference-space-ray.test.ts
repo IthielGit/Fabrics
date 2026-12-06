@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Euler, Matrix4, Plane, Quaternion, Ray, Vector3 } from 'three'
 import { applyXRReferenceSpaceRayToWorld, setObjectFloorPlane } from './reference-space-ray'
 

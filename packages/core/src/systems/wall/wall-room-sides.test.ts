@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, LevelNode, WallNode } from '../../schema'
 import { roomFaceCover } from './wall-room-sides'
 

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test } from 'vitest'
 import { readdirSync, readFileSync } from 'node:fs'
 import {
   type AnyNode,

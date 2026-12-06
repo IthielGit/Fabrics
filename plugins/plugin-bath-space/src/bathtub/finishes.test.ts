@@ -1,4 +1,4 @@
-import {expect,test} from 'bun:test'
+import { expect, test } from 'vitest'
 import {Mesh,MeshStandardMaterial,Raycaster,Vector3} from 'three'
 import {BathtubNode,bathtubPresets} from './schema'
 import {buildBathtubGeometry} from './geometry'

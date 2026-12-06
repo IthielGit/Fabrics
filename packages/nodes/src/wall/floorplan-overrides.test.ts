@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, DoorNode, ItemNode, WallNode } from '@fabrics/core'
 import { wallFloorplanSiblingOverrides } from './floorplan-overrides'
 

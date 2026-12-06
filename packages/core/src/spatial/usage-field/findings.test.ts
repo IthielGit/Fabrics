@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import { verifyScene } from '../../agent-operations'
 import { verifySceneModelResult } from '../../agent-tools/verify-scene'
 import { distanceToBoundary } from '../../lib/polygon-boolean'

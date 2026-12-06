@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { reconcileLevelStructure } from '../../lib/structure-kernel'
 import { DoorNode, ItemNode, LevelNode, WallNode } from '../../schema'
 import { getWallFaceLine } from '../../systems/wall/wall-frame'

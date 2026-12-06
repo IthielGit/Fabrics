@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { BuildingNode, LevelNode, useScene } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import useEditor, { type CaptureMode } from '../store/use-editor'

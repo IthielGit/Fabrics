@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { selectionCue } from './use-viewer-ui-sounds'
 
 type Selection = Parameters<typeof selectionCue>[0]

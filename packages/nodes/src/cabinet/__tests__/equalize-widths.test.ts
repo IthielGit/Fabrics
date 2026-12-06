@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { AnyNode, AnyNodeId, SceneApi } from '@fabrics/core'
 import { planRunModuleWidthEqualization } from '../run-layout'
 import { cabinetRunWidthEqualizationPlan, equalizeCabinetRunWidths } from '../run-ops'

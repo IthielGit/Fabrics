@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { weightAt } from '@fabrics/core'
 import { createGrassObstacleField } from './obstacle-field'
 import { type GrassPaintField } from './paint-field'

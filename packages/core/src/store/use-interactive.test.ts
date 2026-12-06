@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { scriptInteractive } from '../lib/geometry-script-node'
 import type { AnyNodeId } from '../schema/types'
 import { itemPrompt, operateItem } from './item-interaction'

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import {
   type AnyNode,
   type AnyNodeDefinition,
@@ -136,8 +136,8 @@ describe('prepareSceneForExport', () => {
   })
 
   test('exports procedural bulb emission on detached materials regardless of live state', async () => {
-    const definitionModule = '../../../nodes/src/procedural-item/definition'
-    const { proceduralItemDefinition } = await import(definitionModule)
+    // oxlint-disable-next-line no-restricted-imports -- test d'export : il lui faut la vraie définition de l'objet procédural
+    const { proceduralItemDefinition } = await import('../../../nodes/src/procedural-item/definition')
     registerNode(proceduralItemDefinition as AnyNodeDefinition)
     const node = ProceduralItemNode.parse({
       id: 'procedural-item_pendant_export',
@@ -165,8 +165,8 @@ describe('prepareSceneForExport', () => {
     result.dispose()
   })
   test('exports procedural door, drawer, and fan clips from rest-pose motion groups', async () => {
-    const definitionModule = '../../../nodes/src/procedural-item/definition'
-    const { proceduralItemDefinition } = await import(definitionModule)
+    // oxlint-disable-next-line no-restricted-imports -- test d'export : il lui faut la vraie définition de l'objet procédural
+    const { proceduralItemDefinition } = await import('../../../nodes/src/procedural-item/definition')
     registerNode(proceduralItemDefinition as AnyNodeDefinition)
     const root = new THREE.Group()
     const nodes: Record<string, AnyNode> = {}

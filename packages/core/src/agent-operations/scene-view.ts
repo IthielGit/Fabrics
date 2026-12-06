@@ -164,7 +164,7 @@ export function sceneViewInterior(
         target: node.id,
       })
   }
-  // biome-ignore lint/plugin: a view hides every level but its own, and what covers it
+  // scene-read-all: a view hides every level but its own, and what covers it
   const hiddenIds = Object.values(nodes)
     .filter((node) =>
       node.type === 'level'
@@ -703,7 +703,7 @@ export function sceneViewBounds(
     const storey = elevations.get(levelId)
     if (storey) pluginTop = Math.max(pluginTop, baseOf(levelId) + storey.height + at.y)
   }
-  // biome-ignore lint/plugin: a view frames whatever the level holds
+  // scene-read-all: a view frames whatever the level holds
   for (const node of Object.values(nodes)) {
     const level = levelOf(node)
     if (level?.type !== 'level') continue

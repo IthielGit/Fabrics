@@ -1,4 +1,4 @@
-import { expect } from 'bun:test'
+import { expect } from 'vitest'
 
 // IFC4 ADD2 TC1 explicit attribute counts for every entity the writer emits.
 const ATTRIBUTE_COUNTS: Record<string, number> = {

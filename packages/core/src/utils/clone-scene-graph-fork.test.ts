@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { mezzanineFixture } from '../lib/__fixtures__/mezzanine'
 import { reconcileSceneStructure } from '../lib/structure-reconcile'
 import {

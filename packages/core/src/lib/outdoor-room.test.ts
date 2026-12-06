@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { setZoneIntent } from '../commands/structure/set-zone-intent'
 import { applyToScratch, structureChangeBatch } from '../commands/structure/shared'
 import { enclosed } from '../commands/structure/structure.test'

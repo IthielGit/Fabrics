@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { createDefaultRidgeVentsForSegment, RidgeVentNode } from '../../schema/nodes/ridge-vent'
 import { RoofNode } from '../../schema/nodes/roof'
 import { RoofSegmentNode } from '../../schema/nodes/roof-segment'

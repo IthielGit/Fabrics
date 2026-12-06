@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { createFloorplanRenderScaleReference } from './floorplan-render-context'
 
 describe('floorplan render context', () => {

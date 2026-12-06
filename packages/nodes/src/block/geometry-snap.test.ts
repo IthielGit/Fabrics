@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type BlockTopology, createBoxBlockTopology } from '@fabrics/core'
 import { PerspectiveCamera, Vector3 } from 'three'
 import { blockGeometrySnapThreshold, resolveBlockGeometrySnap } from './geometry-snap'

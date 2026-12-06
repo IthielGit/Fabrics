@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { AnyNode, WallNode } from '../../schema'
 import { SiteNode } from '../../schema/nodes/site'
 import { newWallTypeId, WallTypeDefinition } from '../../schema/wall-type'

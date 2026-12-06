@@ -1,6 +1,5 @@
-// @ts-expect-error — bun:test is provided by the Bun runtime; viewer does not
-// depend on @types/bun so the import type is unresolved at compile time.
-import { describe, expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { describe, expect, test } from 'vitest'
 import { DoorNode, MaterialProperties, type MaterialSchema, WindowNode } from '@fabrics/core'
 import { doorStyleLook } from '@fabrics/core/building'
 import {

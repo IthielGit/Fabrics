@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { groundOverPart } from './ground-over-part'
 import { area, containsPoint } from './polygon-boolean'
 import type { Point2D } from './polygon-union'

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import type { AnyNodeId, Interactive, InteractiveState } from '@fabrics/core'
 import type { ProceduralItemNode } from '@fabrics/core/procedural-items'
 import { calloutSubtitle, interactiveActions, proceduralActions } from './callout-actions'

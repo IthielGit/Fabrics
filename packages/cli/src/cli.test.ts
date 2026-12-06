@@ -1,9 +1,10 @@
-import { afterAll, describe, expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { afterAll, describe, expect, test } from 'vitest'
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 
-const executable = path.join(import.meta.dir, 'bin/pascal.ts')
+const executable = path.join(import.meta.dirname, 'bin/pascal.ts')
 const testRoot = await mkdtemp(path.join(os.tmpdir(), 'pascal-cli-command-test-'))
 const testHome = path.join(testRoot, 'home')
 const claimFetchPreload = path.join(testRoot, 'claim-fetch-preload.mjs')

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import { sceneRegistry, useScene } from '@fabrics/core'
 import { _roots, createRoot, type Instance } from '@react-three/fiber'
 import {

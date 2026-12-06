@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import * as core from '@fabrics/core'
 import {
   type AnyNodeId,
@@ -293,8 +293,8 @@ for (const finish of ['Escape', 'correct'])
 test('BlockEditor: a childless extrude preview cancelled with Escape writes nothing', async () => {
   const { host } = seed('none')
   const renderer = await mount(<Scene id={host.id} />)
-  const write = spyOn(api.sceneApi, 'update'),
-    batch = spyOn(api.sceneApi, 'applyChanges')
+  const write = vi.spyOn(api.sceneApi, 'update'),
+    batch = vi.spyOn(api.sceneApi, 'applyChanges')
   try {
     await settle(renderer)
     write.mockClear()
@@ -371,9 +371,9 @@ for (const kind of ['none', 'catalog', 'generated'] as const)
   test(`BlockEditor ${kind}: commit, undo, redo and repeat are single writes/history steps`, async () => {
     const { host, child } = seed(kind)
     let renderer = await mount(<Scene id={host.id} />)
-    const dirty = spyOn(api.sceneApi, 'markDirty'),
-      write = spyOn(api.sceneApi, 'update'),
-      batch = spyOn(api.sceneApi, 'applyChanges')
+    const dirty = vi.spyOn(api.sceneApi, 'markDirty'),
+      write = vi.spyOn(api.sceneApi, 'update'),
+      batch = vi.spyOn(api.sceneApi, 'applyChanges')
     let storeWrites = 0
     const unsub = useScene.subscribe((next, prev) => {
       if (next.nodes !== prev.nodes) storeWrites++
@@ -523,14 +523,14 @@ test('BlockEditor: translating a surviving catalog face does not rehome onto its
   }
 })
 function workCounters(topologies: BlockTopology[]) {
-  const frames = ownSpy(spyOn(core, 'getBlockFaceNormal'))
-  const centroids = ownSpy(spyOn(core, 'getBlockFaceCentroid'))
-  const polygons = ownSpy(spyOn(core, 'pointInPolygon2D'))
+  const frames = ownSpy(vi.spyOn(core, 'getBlockFaceNormal'))
+  const centroids = ownSpy(vi.spyOn(core, 'getBlockFaceCentroid'))
+  const polygons = ownSpy(vi.spyOn(core, 'pointInPolygon2D'))
   const extractions = [...new Set(topologies.map((topology) => topology.faces))].map((faces) =>
-    ownSpy(spyOn(faces, 'flatMap')),
+    ownSpy(vi.spyOn(faces, 'flatMap')),
   )
   const indices = [...new Set(topologies.map((topology) => topology.vertices))].map((vertices) =>
-    ownSpy(spyOn(vertices, 'map')),
+    ownSpy(vi.spyOn(vertices, 'map')),
   )
   const spies = [frames, centroids, polygons, ...extractions, ...indices]
   const reset = () => {

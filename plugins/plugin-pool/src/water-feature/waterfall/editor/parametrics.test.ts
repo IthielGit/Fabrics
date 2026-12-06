@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { PoolWaterfallNode } from '../core/schema'
 import { poolWaterfallParametrics } from './parametrics'
 

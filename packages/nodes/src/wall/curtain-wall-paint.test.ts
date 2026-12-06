@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { sceneRegistry, useScene, WallNode } from '@fabrics/core'
 import { getVisibleWallMaterials } from '@fabrics/viewer'
 import { BoxGeometry, Mesh, Ray, Vector3 } from 'three'

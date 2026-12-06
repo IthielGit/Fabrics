@@ -1,4 +1,4 @@
-import { expect, spyOn, test } from 'bun:test'
+import { expect, test, vi } from 'vitest'
 import * as core from '@fabrics/core'
 import {
   type AnyNode,
@@ -17,7 +17,7 @@ test('a surface-local provider writes full rotation even when the original rotat
   const savedNodes = useScene.getState().nodes
   const savedRaf = globalThis.requestAnimationFrame
   const savedCancelRaf = globalThis.cancelAnimationFrame
-  const resolver = spyOn(core, 'resolveSurfacePlacement')
+  const resolver = vi.spyOn(core, 'resolveSurfacePlacement')
   const asset = {
     id: 'host',
     name: 'Host',

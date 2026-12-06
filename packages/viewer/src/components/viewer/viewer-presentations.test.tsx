@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, mock, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { useScene } from '@fabrics/core'
 import { act, create } from '@react-three/test-renderer'
 import {
@@ -66,9 +66,9 @@ test('plugin install state independently mounts, releases, and remounts each vie
 
 test('a crashing lazy presentation does not remove healthy contributions', async () => {
   const originalConsoleError = console.error
-  console.error = mock(() => {})
+  console.error = vi.fn(() => {})
   const reportedErrors: unknown[] = []
-  const report = spyOn(globalThis, 'reportError').mockImplementation((error) => {
+  const report = vi.spyOn(globalThis, 'reportError').mockImplementation((error) => {
     reportedErrors.push(error)
   })
   registerViewerPresentation({

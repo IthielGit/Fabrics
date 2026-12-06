@@ -1,4 +1,4 @@
-import { beforeEach, expect, test } from 'bun:test'
+import { beforeEach, expect, test } from 'vitest'
 import { emitter } from '@fabrics/core'
 import { cancelActiveTool, useKeyboard } from '../../hooks/use-keyboard'
 import useEditor from '../../store/use-editor'

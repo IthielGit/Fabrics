@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, spyOn } from 'bun:test'
+import * as Bun from 'bun'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import * as WebIFC from 'web-ifc'
@@ -36,7 +37,7 @@ describe('IFC opening emission', () => {
   beforeEach(() => {
     const wasmPath = `${dirname(fileURLToPath(import.meta.resolve('web-ifc')))}/`
     spies.push(
-      spyOn(WebIFC.IfcAPI.prototype, 'SetWasmPath').mockImplementation(function (
+      vi.spyOn(WebIFC.IfcAPI.prototype, 'SetWasmPath').mockImplementation(function (
         this: WebIFC.IfcAPI,
       ) {
         originalSetWasmPath.call(this, wasmPath, true)
@@ -63,7 +64,7 @@ describe('IFC opening emission', () => {
   ] as const) {
     it(`emits one ${kind} when void, fill, and containment records repeat`, async () => {
       spies.push(
-        spyOn(WebIFC.IfcAPI.prototype, 'GetLineIDsWithType').mockImplementation(function (
+        vi.spyOn(WebIFC.IfcAPI.prototype, 'GetLineIDsWithType').mockImplementation(function (
           this: WebIFC.IfcAPI,
           modelID,
           type,
@@ -87,7 +88,7 @@ describe('IFC opening emission', () => {
             [Symbol.iterator]: () => repeatedIds.values(),
           }
         }),
-        spyOn(WebIFC.IfcAPI.prototype, 'GetLine').mockImplementation(function (
+        vi.spyOn(WebIFC.IfcAPI.prototype, 'GetLine').mockImplementation(function (
           this: WebIFC.IfcAPI,
           modelID,
           expressID,
@@ -114,7 +115,7 @@ describe('IFC opening emission', () => {
 
   it('emits a shared fill only on the first converted host wall', async () => {
     spies.push(
-      spyOn(WebIFC.IfcAPI.prototype, 'GetLine').mockImplementation(function (
+      vi.spyOn(WebIFC.IfcAPI.prototype, 'GetLine').mockImplementation(function (
         this: WebIFC.IfcAPI,
         modelID,
         expressID,

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { initSpaceDetectionSync, type Space } from '../lib/space-detection'
 import { createSceneApi } from '../registry/scene-api'
 import {
@@ -328,7 +328,7 @@ test('construction arriving with the room it stands for stays derived on a level
 
 test('warnings are once per node and field in dev and silent in tests and production', () => {
   const node = SlabNode.parse({ id: 'slab_warning', polygon, boundary: 'auto' })
-  const warn = spyOn(console, 'warn').mockImplementation(() => {})
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
   const env = process.env.NODE_ENV
   const apply = (data: Partial<AnyNode>) =>
     filterDerivedNodeWrites({ [node.id]: node }, { update: [{ id: node.id, data }] })

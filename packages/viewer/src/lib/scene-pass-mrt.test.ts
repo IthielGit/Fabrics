@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { MaterialBlending, NoBlending } from 'three'
 import { diffuseColor, normalView, output } from 'three/tsl'
 import { sceneLightingMask, scenePassMrt } from './scene-pass-mrt'

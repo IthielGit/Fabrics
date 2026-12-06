@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { BlockNode, generateSceneMaterialId, toSceneMaterialRef, useScene } from '@fabrics/core'
 import { blockPaint } from './paint'
 

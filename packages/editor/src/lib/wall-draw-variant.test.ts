@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import { emitter } from '@fabrics/core'
 import useEditor from '../store/use-editor'
 import { CONTINUATION_PROFILES } from './continuation'

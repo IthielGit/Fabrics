@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { DoorNode, useScene, WallNode } from '@fabrics/core'
 import * as THREE from 'three'
 import { OPENING_CASING_MESH_NAME } from '../wall/opening-casing-geometry'

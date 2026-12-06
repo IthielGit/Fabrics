@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { createHash } from 'node:crypto'
 import { mkdtemp, readdir, rm, stat } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -15,7 +15,7 @@ test('artifacts survive reopening, verify content, and never replace an existing
     await Promise.all([first.put(sha, bytes), first.put(sha, bytes)])
     const original = await stat(join(first.directory, sha))
     const reopened = new DiskArtifactStore(project)
-    expect(await reopened.read(sha)).toEqual(bytes)
+    expect(new Uint8Array((await reopened.read(sha))!)).toEqual(bytes)
     await reopened.put(sha, bytes)
     expect((await stat(join(first.directory, sha))).ino).toBe(original.ino)
     expect(await readdir(first.directory)).toEqual([sha])

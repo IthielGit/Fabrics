@@ -1,14 +1,14 @@
-import { expect, mock, test } from 'bun:test'
+import { expect, test, vi } from 'vitest'
 import * as core from '@fabrics/core'
 
-const saveAsset = mock(async () => 'asset://stored-scan')
+const saveAsset = vi.fn(async () => 'asset://stored-scan')
 
-mock.module('@fabrics/core', () => ({ ...core, saveAsset }))
+vi.doMock('@fabrics/core', () => ({ ...core, saveAsset }))
 
 const { createLocalScan } = await import('./local-guide-image')
 
 test('createLocalScan stores and attaches a scan asset to its level', async () => {
-  const createNode = mock()
+  const createNode = vi.fn()
   const file = new File(['scan data'], 'living-room.glb', { type: 'model/gltf-binary' })
 
   const { scan, url } = await createLocalScan({ createNode, file, levelId: 'level_ground' })

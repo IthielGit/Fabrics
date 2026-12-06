@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { Group, PerspectiveCamera, Vector2, Vector3 } from 'three'
 import { vanityPointerPreviewEvent } from './pointer-preview'
 

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import {
   isPlacementTypingKey,
   PLACEMENT_TYPING_DISTANCE_OFFSET,

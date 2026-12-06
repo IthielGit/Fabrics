@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { clearSceneHistory, emitter, type GridEvent, LevelNode, useScene } from '@fabrics/core'
 import { useEditor, usePlacementPreview } from '@fabrics/editor'
 import { useViewer } from '@fabrics/viewer'

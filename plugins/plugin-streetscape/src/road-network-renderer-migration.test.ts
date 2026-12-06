@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from 'vitest';
 import { roadRuntimeDefaultsPatch } from "./road-network-runtime-defaults";
 import { createEmptyRoadGraph } from "./road-network-topology";
 import { RoadNetworkNode } from "./schema";

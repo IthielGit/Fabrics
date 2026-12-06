@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it } from 'vitest'
 import { type AnyNode, LevelNode, StairNode, StairSegmentNode } from '@fabrics/core'
 import { getStairTypeChange } from './stair-type'
 

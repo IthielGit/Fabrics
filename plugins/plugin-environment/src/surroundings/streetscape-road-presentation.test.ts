@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import {
   deriveSurroundingsLayout,
   STREETSCAPE_SURROUNDINGS_CORRIDOR_DIMENSIONS,

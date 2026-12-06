@@ -1,4 +1,4 @@
-import { afterAll, beforeEach, describe, expect, test } from 'bun:test'
+import { afterAll, beforeEach, describe, expect, test } from 'vitest'
 import {
   AUDIO_MUTED_STORAGE_KEY,
   AUDIO_SETTINGS_STORAGE_KEY,
@@ -38,6 +38,7 @@ function savedInAnotherTab(state: Record<string, unknown>) {
 
 /** The editor loading in a tab: a new one, or the same one reloaded (its session kept). */
 async function loadIn(tab: ReturnType<typeof memoryStorage>) {
+  // oxlint-disable-next-line react/rules-of-hooks -- `use` est l'aide de stockage du test, pas le hook React.
   use('sessionStorage', tab)
   await useAudio.persist.rehydrate()
   return useAudio.getState()

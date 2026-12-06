@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { z } from 'zod'
 import { AGENT_OPERATIONS } from '../agent-operations'
 import { createRoomTool } from '../agent-tools/create-room'

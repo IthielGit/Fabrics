@@ -1,4 +1,5 @@
-import { afterAll, describe, expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { afterAll, describe, expect, test } from 'vitest'
 import { z } from 'zod'
 import {
   AGENT_OPERATIONS,

@@ -1,4 +1,4 @@
-import { describe, expect, mock, test } from 'bun:test'
+import { describe, expect, test, vi } from 'vitest'
 import type { AnyNodeId } from '@fabrics/core'
 import { replacePreviewOverrideIds } from './preview-overrides'
 
@@ -8,7 +8,7 @@ const THIRD_ID = 'cabinet_third' as AnyNodeId
 
 describe('replacePreviewOverrideIds', () => {
   test('clears companion overrides that leave the active preview', () => {
-    const clear = mock(() => {})
+    const clear = vi.fn(() => {})
 
     const nextIds = replacePreviewOverrideIds(
       new Set([FIRST_ID, SECOND_ID]),

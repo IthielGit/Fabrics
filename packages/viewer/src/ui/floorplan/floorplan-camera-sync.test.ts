@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { CameraPose } from '@fabrics/core'
 import { publishInitialCameraPose } from '../lib/camera-pose'
 import type { NavigationSyncPose } from '../store/navigation-sync-pose-store'

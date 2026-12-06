@@ -12,7 +12,7 @@ import {
   SlabNode,
   WallNode,
 } from '@fabrics/core'
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import {
   changedGrassObstacleSiteIds,
   collectGrassObstacleShapes,

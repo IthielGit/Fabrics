@@ -1,4 +1,4 @@
-import { describe, expect, spyOn, test } from 'bun:test'
+import { describe, expect, test, vi } from 'vitest'
 import clipping from 'polygon-clipping'
 import {
   area,
@@ -122,7 +122,7 @@ describe('polygon boolean kernel', () => {
   })
 
   test('all operations reject non-finite outer and hole coordinates without throwing', () => {
-    const warn = spyOn(console, 'warn').mockImplementation(() => {})
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     try {
       for (const invalid of [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY]) {
         const ring: Ring = [
@@ -144,9 +144,9 @@ describe('polygon boolean kernel', () => {
   })
 
   test('clipping exceptions return empty polygons in all operations', () => {
-    const warn = spyOn(console, 'warn').mockImplementation(() => {})
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     const mocks = (['union', 'difference', 'intersection'] as const).map((operation) =>
-      spyOn(clipping, operation).mockImplementation(() => {
+      vi.spyOn(clipping, operation).mockImplementation(() => {
         throw new Error('clipping failed')
       }),
     )
@@ -163,7 +163,7 @@ describe('polygon boolean kernel', () => {
 
   test('development warns once per failing caller and production stays quiet', () => {
     const environment = process.env.NODE_ENV
-    const warn = spyOn(console, 'warn').mockImplementation(() => {})
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     const invalid: Ring = [
       [0, 0],
       [Number.NaN, 1],

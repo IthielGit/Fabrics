@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { Mesh } from 'three'
 import { buildPoolSpilloverGeometry } from './geometry'
 import { poolSpilloverFloorplan } from './definition'

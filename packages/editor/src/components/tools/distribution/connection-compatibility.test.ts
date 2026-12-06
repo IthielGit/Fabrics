@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { connectionCompatibility } from './connection-compatibility'
 
 const supply = { system: 'supply', diameter: 6 }

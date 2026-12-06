@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import { initSpaceDetectionSync } from '../../lib/space-detection'
 import { BuildingNode, ItemNode, LevelNode, WallNode, type ZoneNode } from '../../schema'
 import { type SceneCommit, subscribeSceneCommits } from '../../store/history-control'

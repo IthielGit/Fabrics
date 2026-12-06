@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { extractRooms } from '../../lib/room-graph'
 import { getMaterialPresetByRef, MATERIAL_CATALOG } from '../../material-library'
 import { wallSlots } from '../../node-slots/wall'

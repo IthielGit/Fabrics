@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { beforeEach, describe, expect, test } from 'vitest'
 import { SlabNode } from '../schema'
 import type { AnyNode, AnyNodeId } from '../schema/types'
 import { resetSceneHistoryPauseDepth } from '../store/history-control'

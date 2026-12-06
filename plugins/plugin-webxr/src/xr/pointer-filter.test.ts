@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Group, Mesh } from 'three'
 import { isDirectR3FPointerTarget, isR3FPointerTarget } from './pointer-filter'
 import { useXRPlayerMode } from './mode-switching/store/player-mode'

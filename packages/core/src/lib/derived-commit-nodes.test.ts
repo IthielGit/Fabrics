@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { type AnyNode, type AnyNodeId, LevelNode, WallNode } from '../schema'
 import { DERIVED_WRITER_TOKEN } from '../store/derived-node-guard'
 import {

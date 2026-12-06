@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { ZoneNode } from './zone'
 
 describe('ZoneNode architectural room data', () => {

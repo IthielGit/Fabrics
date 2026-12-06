@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { FURNISH_ROOM_SETS, FURNISHED_ROOM_TYPES } from '../agent-tools/furnish-room'
 import { type AssetInput, BuildingNode, LevelNode, ZoneNode } from '../schema'
 import { FURNISH_ROOM_ASSETS, furnishRoom } from './furnish-room'

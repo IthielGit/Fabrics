@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   type AnyNodeId,
@@ -132,14 +132,14 @@ beforeEach(() => {
     cancelAnimationFrame: () => {},
   })
   menu = null
-  html = spyOn(
+  html = vi.spyOn(
     Html as unknown as { render: (props: { children: ReactNode }) => ReactNode },
     'render',
   ).mockImplementation((props) => {
     menu = props.children
     return null
   })
-  portal = spyOn(ReactDOM, 'createPortal').mockImplementation((children) => {
+  portal = vi.mocked(ReactDOM.createPortal).mockImplementation((children) => {
     menu = children
     return null as never
   })
@@ -490,7 +490,7 @@ test('fresh item survives effect cleanup/setup without losing its hosted subtree
 test('40 hosted items are inserted once and excluded with their draft root from collision queries', async () => {
   const root = fixture('bookshelf40')
   const unsubscribe = initSpatialGridSync()
-  const created = spyOn(spatialGridManager, 'handleNodeCreated')
+  const created = vi.spyOn(spatialGridManager, 'handleNodeCreated')
   try {
     const copy = await duplicate(root, '3d')
     const copied = assertCopy(root, copy)

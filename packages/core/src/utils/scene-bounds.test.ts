@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { computeSceneBoundsXZ } from '@fabrics/core'
 import type { AnyNode } from '@fabrics/core/schema'
 

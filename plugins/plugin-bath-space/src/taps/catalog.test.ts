@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 import { Box3, Mesh, Vector3 } from 'three'

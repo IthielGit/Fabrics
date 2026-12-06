@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { type AnyNode, SeparatorNode, type SlabNode } from '../schema'
 import { floorStepFixture } from '../systems/slab/__fixtures__/floor-step'
 import { reconcileStructureWithStableIds } from '../utils/structure-id'

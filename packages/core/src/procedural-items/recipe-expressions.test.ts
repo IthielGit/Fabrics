@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import gridTable from './__fixtures__/grid-table.json'
 import { ProceduralItemNode } from './node'
 import { type Expr, evaluateRecipe, parseRecipe, RecipeSchema, sweepRecipe } from './recipe'

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { Assembly, WallNode } from '../../schema'
 import { getWallArcData } from './wall-curve'
 import { getWallPlanFootprint } from './wall-footprint'

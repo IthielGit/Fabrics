@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { ExteriorTerrainSampler } from './exterior-terrain'
 import { createRiverBridges, MAXIMUM_BRIDGE_WET_RUN, RIVER_BRIDGE_CLEARANCE } from './river-bridges'
 import { deriveRuntimeRoadNetwork } from './runtime-road-graph'

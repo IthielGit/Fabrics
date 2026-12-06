@@ -1,4 +1,4 @@
-import { test } from 'bun:test'
+import { test } from 'vitest'
 import assert from 'node:assert/strict'
 import type { AnyNode } from '@fabrics/core'
 import { cabinetStack, nestedSettingsRows, redistributeRatios, type NestedSettingsAPI } from './nested-settings'

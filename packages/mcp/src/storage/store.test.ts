@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { generateSlug, isValidSlug, sanitizeSlug } from './slug'
 
 describe('sanitizeSlug', () => {

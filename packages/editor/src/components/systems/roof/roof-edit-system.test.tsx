@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { RoofSegmentNode, sceneRegistry, useLiveNodeOverrides, useScene } from '@fabrics/core'
 import { hideFromScene, showInScene, useViewer } from '@fabrics/viewer'
 import { _roots, act, createRoot, extend, type Instance, type ThreeEvent } from '@react-three/fiber'

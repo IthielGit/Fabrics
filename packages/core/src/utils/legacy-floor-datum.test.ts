@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { setRoomFloorConstruction } from '../commands/structure/set-room-floor-construction'
 import { automaticFloorHeight, footprintLift } from '../lib/floor-foundation-datum'

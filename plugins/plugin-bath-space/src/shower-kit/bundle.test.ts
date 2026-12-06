@@ -1,6 +1,6 @@
 import { Mesh } from 'three'
 import { buildKitPreview } from './geometry'
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { LevelNode, WallNode, type AnyNode } from '@fabrics/core'
 import { showerKitPresets, kitAnchor, fitKitPlacement, createKitChanges } from './bundle'
 import { showerArmPlacement } from '../shower-arm/placement'

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import {
   type AnyNode,
   type AnyNodeId,
@@ -454,7 +454,7 @@ describe('cabinet hosting surfaces', () => {
         expect(unsnapped!.surfaceLocal!.position[0]).toBe(2.123)
         expect(unsnapped!.surfaceLocal!.position[1]).toBeCloseTo(0)
         expect(unsnapped!.surfaceLocal!.position[2]).toBe(z)
-        const snapScalar = mock(
+        const snapScalar = vi.fn(
           (value: number, dimension: number) =>
             Math.round((value - dimension / 2) / 0.05) * 0.05 + dimension / 2,
         )
@@ -522,7 +522,7 @@ describe('cabinet hosting surfaces', () => {
 
     test('accepts overhang at span edges but rejects centres in holes and gaps', () => {
       const f = fixture([moduleAt(0, { stack: [{ id: 'sink', type: 'sink' }] }), moduleAt(2)])
-      const onReject = mock()
+      const onReject = vi.fn()
       const args = {
         host: f.run,
         childKind: 'item',

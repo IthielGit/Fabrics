@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, type MessageDescriptor, ZoneNode } from '@fabrics/core'
 import { displayRoomName, editedRoomName } from '@fabrics/viewer/ui'
 import { roomNameOptions } from '../components/ui/panels/room-name-options'

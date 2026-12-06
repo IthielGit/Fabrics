@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { Color, Vector3 } from 'three/webgpu'
 import { vec3 } from 'three/tsl'
 import type { SceneAtmosphereSource } from '@fabrics/viewer'

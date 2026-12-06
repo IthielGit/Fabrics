@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { buildFloorPlates, type PlateRoom } from '../../lib/floor-plates'
 import { type AnyNode, LevelNode, SlabNode, ZoneNode } from '../../schema'
 import { getLevelElevations } from '../../services/storey'

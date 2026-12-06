@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, BuildingNode, DoorNode, LevelNode, SlabNode, WallNode } from '../../schema'
 import { BucketIndex, bakeGrid, cellOf, cellX, cellZ, makeGrid } from './field'
 import { BODY_BAND, buildField, floorGroups } from './level-field'

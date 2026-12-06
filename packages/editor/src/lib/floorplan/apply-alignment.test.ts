@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test } from 'vitest'
 import { LevelNode, useScene, WallNode } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import useAlignmentGuides from '../../store/use-alignment-guides'

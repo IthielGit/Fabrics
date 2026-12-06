@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { afterEach, beforeEach, expect, test } from 'vitest'
 import {
   DoorNode,
   nodeRegistry,
@@ -882,7 +883,7 @@ test('shutters button and desktop F activate the same toggle and show only usabl
         'test',
         '--preload',
         new URL('./__tests__/walkthrough-chrome.tsx', import.meta.url).pathname,
-        import.meta.path,
+        import.meta.filename,
         '--test-name-pattern',
         'shutters button and desktop F',
       ],

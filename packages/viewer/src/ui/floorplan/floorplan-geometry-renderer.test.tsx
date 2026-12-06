@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { FloorplanGeometry } from '@fabrics/core'
 import { floorplanGeometryMetadata } from '@fabrics/core'
 import { renderToStaticMarkup } from 'react-dom/server'

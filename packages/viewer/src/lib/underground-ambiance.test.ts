@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { AmbientLight, Color, DirectionalLight, HemisphereLight } from 'three'
 import { vec3 } from 'three/tsl'
 import { UNDERGROUND_PALETTE } from './scene-themes'

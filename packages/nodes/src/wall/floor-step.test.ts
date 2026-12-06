@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import {
   computeWallSlabSupport,
   spatialGridManager,
@@ -90,7 +90,8 @@ test('moving and raising a door invalidate plate exposure even when the wall is 
 })
 
 test('unrelated live transforms and scene edits do not recompute wall support', async () => {
-  const { spyOn } = await import('bun:test')
+  const { vi } = await import('vitest')
+  const spyOn = vi.spyOn
   const { useLiveTransforms } = await import('@fabrics/core')
   const { walls, nodes } = floorStepFixture()
   useScene.setState({ nodes, dirtyNodes: new Set(walls.map((wall) => wall.id)) })

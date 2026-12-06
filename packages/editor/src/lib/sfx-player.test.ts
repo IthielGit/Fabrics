@@ -1,4 +1,4 @@
-import { afterAll, beforeEach, describe, expect, mock, test } from 'bun:test'
+import { afterAll, beforeEach, describe, expect, test, vi } from 'vitest'
 import { emitter } from '@fabrics/core'
 import { configureViewer } from '@fabrics/viewer'
 
@@ -92,7 +92,7 @@ const fakeHowler = {
   },
 }
 
-mock.module('howler', () => ({ Howl: FakeHowl, Howler: fakeHowler }))
+vi.doMock('howler', () => ({ Howl: FakeHowl, Howler: fakeHowler }))
 
 const sharedSounds = await import('@fabrics/viewer/sfx')
 const howlsOnImport = instances.length
@@ -116,7 +116,7 @@ beforeEach(() => {
 afterAll(() => {
   disposeSFXBus()
   configureViewer({})
-  mock.restore()
+  vi.restoreAllMocks()
 })
 
 describe('SFX audio context lifecycle', () => {

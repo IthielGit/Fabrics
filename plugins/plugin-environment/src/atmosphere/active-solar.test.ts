@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { Color, Scene, Vector3 } from 'three'
 import { getActiveSolarUniforms, registerActiveSolar } from './active-solar'
 

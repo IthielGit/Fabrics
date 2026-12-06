@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, type LeanToExtensionNode, LevelNode } from '@fabrics/core'
 import { generateRoofSegmentGeometry } from '@fabrics/viewer'
 import { Matrix4, Mesh, Quaternion, Raycaster, Vector3 } from 'three'

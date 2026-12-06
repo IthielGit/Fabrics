@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { GeometryContext } from '@fabrics/core'
 import { poolFloorplan } from './definition'
 import { PoolNode } from './schema'

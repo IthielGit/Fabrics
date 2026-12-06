@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { guardSceneApiRequest, sceneApiPreflight } from './scene-api-security'
 import { issueSession, SESSION_COOKIE } from './self-host-auth'
 

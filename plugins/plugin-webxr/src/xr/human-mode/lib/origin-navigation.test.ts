@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { Object3D, Vector3 } from 'three'
 import { translateOrigin } from './origin-navigation'
 

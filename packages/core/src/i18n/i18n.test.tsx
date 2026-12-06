@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, spyOn, test } from 'bun:test'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 import { renderToString } from 'react-dom/server'
 import {
   BuildingNode,
@@ -219,7 +219,7 @@ describe('message registry', () => {
   test('warns once in development and never exposes the missing key', () => {
     const previous = process.env.NODE_ENV
     process.env.NODE_ENV = 'development'
-    const warn = spyOn(console, 'warn').mockImplementation(() => {})
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     setLocale('ja')
 
     expect(translate('viewer.test.missing-warning', 'Visible fallback')).toBe('Visible fallback')

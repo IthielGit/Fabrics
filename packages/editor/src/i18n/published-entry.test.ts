@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { createI18n } from '@fabrics/editor'
 
 test('the published editor entry registers compiled English messages', () => {

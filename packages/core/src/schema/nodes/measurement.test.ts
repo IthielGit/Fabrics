@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { MeasurementNode } from './measurement'
 
 const parseMeasurement = (measurement: unknown) =>

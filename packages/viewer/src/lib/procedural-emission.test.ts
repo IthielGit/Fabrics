@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { BoxGeometry, Color, Group, Mesh, MeshStandardMaterial } from 'three'
 import { cloneWithProceduralEmission, decorateProceduralEmission } from './procedural-emission'
 

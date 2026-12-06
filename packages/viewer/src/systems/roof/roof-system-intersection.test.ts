@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { LevelNode, RoofNode, RoofSegmentNode } from '@fabrics/core'
 import * as THREE from 'three'
 import { Brush, Evaluator } from 'three-bvh-csg'

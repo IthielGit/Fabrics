@@ -1,4 +1,4 @@
-import { expect, spyOn, test } from 'bun:test'
+import { expect, test, vi } from 'vitest'
 import clipping from 'polygon-clipping'
 import { WallNode } from '../schema'
 import { getWallFaceLine } from '../systems/wall/wall-frame'
@@ -45,12 +45,12 @@ test.each([
   const { room, wall, polygon } = fixture(justification)
   const originalUnion = clipping.union
   let calls = 0
-  const clip = spyOn(clipping, 'union').mockImplementation((...inputs) => {
+  const clip = vi.spyOn(clipping, 'union').mockImplementation((...inputs) => {
     calls += 1
     if (failures.includes(calls)) throw new Error('Clipping failure')
     return originalUnion(...inputs)
   })
-  const warn = spyOn(console, 'warn').mockImplementation(() => {})
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
   try {
     const plate = plateFootprint([room])
     expect(area(difference(polygon, plate, { throwOnError: true }))).toBeLessThan(1e-6)
@@ -70,7 +70,7 @@ test('an unverifiable footprint cannot cache an incomplete plate', () => {
     [1, 1],
   ]
   footprints.set(wall.id, invalid)
-  const warn = spyOn(console, 'warn').mockImplementation(() => {})
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
   try {
     expect(() => plateFootprint([room])).toThrow('wall_recovery on level level_recovery')
     footprints.set(wall.id, polygon)

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { SlabNode } from '@fabrics/core'
 import { resolvePaintScopeTargets } from './paint-scope'
 

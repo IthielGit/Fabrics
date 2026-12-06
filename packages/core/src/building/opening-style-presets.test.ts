@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { DoorNode, WindowNode } from '../schema'
 import {
   DOOR_STYLE_LABELS,

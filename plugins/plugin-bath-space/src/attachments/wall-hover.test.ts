@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import type { WallEvent } from '@fabrics/core'
 import { createWallHoverHandlers } from './wall-hover'
 

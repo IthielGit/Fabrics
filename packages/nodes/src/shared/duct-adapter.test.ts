@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { DuctSegmentNode, useScene } from '@fabrics/core'
 import { Vector3 } from 'three'
 import { buildDuctFittingGeometry } from '../duct-fitting/geometry'

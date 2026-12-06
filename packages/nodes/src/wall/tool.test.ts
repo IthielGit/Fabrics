@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { BuildingNode, LevelNode, useScene, WallNode } from '@fabrics/core'
 import { snapWallDraftPointDetailed } from '@fabrics/editor'
 import { useViewer } from '@fabrics/viewer'

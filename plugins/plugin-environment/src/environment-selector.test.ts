@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { ENVIRONMENT_TOOL_LABELS, ENVIRONMENT_TOOLS } from './environment-selector'
 
 describe('Environment selector catalogue', () => {

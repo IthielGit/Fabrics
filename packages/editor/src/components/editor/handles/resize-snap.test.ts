@@ -1,9 +1,9 @@
-import { describe, expect, it, mock } from 'bun:test'
+import { describe, expect, it, vi } from 'vitest'
 import { resolveResizeSnapValue } from './resize-snap'
 
 describe('resolveResizeSnapValue', () => {
   it('applies only magnetic snapping in lines mode', () => {
-    const magneticSnap = mock(() => 0.6)
+    const magneticSnap = vi.fn(() => 0.6)
 
     expect(
       resolveResizeSnapValue({
@@ -19,7 +19,7 @@ describe('resolveResizeSnapValue', () => {
   })
 
   it('applies only grid snapping in grid mode', () => {
-    const magneticSnap = mock(() => 0.6)
+    const magneticSnap = vi.fn(() => 0.6)
 
     expect(
       resolveResizeSnapValue({
@@ -35,7 +35,7 @@ describe('resolveResizeSnapValue', () => {
   })
 
   it('keeps the raw value in off mode', () => {
-    const magneticSnap = mock(() => 0.6)
+    const magneticSnap = vi.fn(() => 0.6)
 
     expect(
       resolveResizeSnapValue({
@@ -51,7 +51,7 @@ describe('resolveResizeSnapValue', () => {
   })
 
   it('applies a structural connection snap independently of the active mode', () => {
-    const connectionSnap = mock(() => 0.6)
+    const connectionSnap = vi.fn(() => 0.6)
 
     expect(
       resolveResizeSnapValue({
@@ -67,7 +67,7 @@ describe('resolveResizeSnapValue', () => {
   })
 
   it('bypasses a structural connection snap while force-moving', () => {
-    const connectionSnap = mock(() => 0.6)
+    const connectionSnap = vi.fn(() => 0.6)
 
     expect(
       resolveResizeSnapValue({

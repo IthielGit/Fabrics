@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import type { WebGPURenderer } from 'three/webgpu'
 import { PoolWaterEffect } from './water-effect'
 import { PoolNode } from '../core/schema'

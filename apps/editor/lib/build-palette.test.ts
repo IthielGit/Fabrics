@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { registerNode } from '@fabrics/core'
 import { beamDefinition, columnDefinition } from '@fabrics/nodes'
 import { collectBuildTypes } from './build-palette'

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { Mesh } from 'three'
 import { buildShelfGeometry, shelfRowSurfaceYs } from '../geometry'
 import { ShelfNode } from '../schema'

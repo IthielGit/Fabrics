@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { AnyNodeId } from '../../schema'
 import { BuildingNode, ElevatorNode, LevelNode } from '../../schema'
 import { useInteractive } from '../../store/use-interactive'

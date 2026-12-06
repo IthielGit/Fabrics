@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 import { createElement } from 'react'
 import type { SidebarTab } from '../components/ui/sidebar/tab-bar'
 import { useShownSidebarPanel } from '../lib/sidebar-panel'
@@ -116,14 +116,15 @@ function stubStorage(stored: Record<string, unknown> = {}) {
     setItem: (key, value) => void values.set(key, value),
     removeItem: (key) => void values.delete(key),
   }
-  Object.defineProperty(globalThis, 'window', { configurable: true, value: { localStorage } })
+  Object.defineProperty(globalThis, 'window', { configurable: true, value: { localStorage, location: { search: '' } } })
   return { read: (key: string) => JSON.parse(values.get(key) ?? 'null') }
 }
 
-let fresh = 0
 /** The editor store as a page load creates it: not yet rehydrated (`skipHydration`). */
 async function loadEditorStore() {
-  const { default: useEditor } = await import(`./use-editor.tsx?load=${++fresh}`)
+  // Une copie neuve du module à chaque chargement : `vi.resetModules()` (Vitest), au lieu de `?load=n` (bun).
+  vi.resetModules()
+  const { default: useEditor } = await import('./use-editor.tsx')
   return useEditor as typeof import('./use-editor').default
 }
 

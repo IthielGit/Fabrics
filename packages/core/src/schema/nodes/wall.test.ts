@@ -1,3 +1,4 @@
+import { describe, expect, test } from 'vitest'
 import {
   WALL_CHAIR_RAIL_DEFAULT,
   WALL_CHAIR_RAIL_SLOT_DEFAULT,

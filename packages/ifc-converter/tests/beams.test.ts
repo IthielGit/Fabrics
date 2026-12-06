@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, spyOn } from 'bun:test'
+import * as Bun from 'bun'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { AnyNode, type BlockNode, BlockTopology } from '@fabrics/core'
@@ -71,7 +72,7 @@ describe('IFC beam import', () => {
   beforeEach(() => {
     const wasmPath = `${dirname(fileURLToPath(import.meta.resolve('web-ifc')))}/`
     spies.push(
-      spyOn(WebIFC.IfcAPI.prototype, 'SetWasmPath').mockImplementation(function (
+      vi.spyOn(WebIFC.IfcAPI.prototype, 'SetWasmPath').mockImplementation(function (
         this: WebIFC.IfcAPI,
       ) {
         originalSetWasmPath.call(this, wasmPath, true)
@@ -154,7 +155,7 @@ describe('IFC beam import', () => {
 
   it('emits each beam once when type queries return repeated IDs', async () => {
     spies.push(
-      spyOn(WebIFC.IfcAPI.prototype, 'GetLineIDsWithType').mockImplementation(function (
+      vi.spyOn(WebIFC.IfcAPI.prototype, 'GetLineIDsWithType').mockImplementation(function (
         this: WebIFC.IfcAPI,
         modelID,
         type,
@@ -218,7 +219,7 @@ END-ISO`,
   })
 
   it('reports a missing representation and continues importing other beams', async () => {
-    const warn = spyOn(console, 'warn').mockImplementation(() => {})
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     spies.push(warn)
     const data = (await Bun.file(fixture).text()).replace('#92,#97,', '#92,$,')
     const graph = await convertIfcToPascal(new TextEncoder().encode(data))

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { useScene, WallNode, WindowNode, WindowType } from '@fabrics/core'
 import * as THREE from 'three'
 import { poseWindowMovingParts } from './window-animation-system'

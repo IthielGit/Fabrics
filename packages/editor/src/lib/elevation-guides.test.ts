@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from 'bun:test'
+import { afterEach, describe, expect, test } from 'vitest'
 import { type AnyNode, CeilingNode, LevelNode, SlabNode } from '@fabrics/core'
 import useElevationGuides from '../store/use-elevation-guides'
 import {

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { BufferAttribute, BufferGeometry, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three'
 import { buildSeaGeometry, type SeaGeometryBuffers } from './coastal-sea-geometry'
 import { createExteriorTerrainSampler, deriveExteriorTerrainSectionAddresses, polygonCentroid } from './exterior-terrain'

@@ -1,4 +1,4 @@
-import { describe, expect, spyOn, test } from 'bun:test'
+import { describe, expect, test, vi } from 'vitest'
 import clipping from 'polygon-clipping'
 import { zoneColorForSeed } from '../index'
 import type { AnyNode } from '../schema'
@@ -957,8 +957,8 @@ test('kernel does not adopt legacy elevation intent; migration owns that convers
 test('a failing plate union leaves existing level construction unchanged and warns once', () => {
   const original = run(fixture()).nodes
   clearLevelFootprintCaches()
-  const warning = spyOn(console, 'warn').mockImplementation(() => {})
-  const clip = spyOn(clipping, 'union').mockImplementation(() => {
+  const warning = vi.spyOn(console, 'warn').mockImplementation(() => {})
+  const clip = vi.spyOn(clipping, 'union').mockImplementation(() => {
     throw new Error('fixture union failure')
   })
   try {

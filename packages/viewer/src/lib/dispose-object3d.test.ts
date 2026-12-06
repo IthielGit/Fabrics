@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { BoxGeometry, Group, Mesh, MeshBasicMaterial } from 'three'
 import { MeshBasicNodeMaterial } from 'three/webgpu'
 import { disposeObject3DResources } from './dispose-object3d'

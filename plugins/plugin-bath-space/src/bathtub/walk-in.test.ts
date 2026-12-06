@@ -1,5 +1,5 @@
 import {bathDrainPosition} from './drain'
-import {expect,test} from 'bun:test'
+import { expect, test } from 'vitest'
 import {LevelNode,nodeRegistry,registerNode,useScene,type AnyNode,type AnyNodeDefinition,type AnyNodeId} from '@fabrics/core'
 import {bathtubDefinition} from './definition'
 import {Box3,Mesh,Raycaster,Vector3} from 'three'

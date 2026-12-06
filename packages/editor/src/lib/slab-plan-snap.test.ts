@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { type AnyNode, WallNode } from '@fabrics/core'
 import useWallSnapIndicator from '../store/use-wall-snap-indicator'
 import { resolveSlabEdgeBandSnap } from './slab-plan-snap'

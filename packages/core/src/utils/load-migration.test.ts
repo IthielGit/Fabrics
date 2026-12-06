@@ -1,4 +1,4 @@
-import { expect, spyOn, test } from 'bun:test'
+import { expect, test, vi } from 'vitest'
 import { loadMigration, loadNodeView } from './load-migration'
 
 const raw = () => ({
@@ -67,7 +67,7 @@ test('a fill a migration grew in place is its output and stays', () => {
 })
 
 test('a migration that throws is reported and the scene loads without it', () => {
-  const error = spyOn(console, 'error').mockImplementation(() => {})
+  const error = vi.spyOn(console, 'error').mockImplementation(() => {})
   try {
     const source = raw()
     const migrate = loadMigration(

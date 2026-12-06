@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { createTerrainField, quantize, terrainContours } from '@fabrics/core'
 
 /** A 20 × 20 m field at 1 m spacing rising 2 m from x = −10 to x = +10 (a plane). */

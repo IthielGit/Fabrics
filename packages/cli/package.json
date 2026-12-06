@@ -22,12 +22,7 @@
   ],
   "scripts": {
     "build": "tsc --build",
-    "build-runtime": "cd ../../apps/editor && PASCAL_PORTABLE_BUILD=1 bun run build",
-    "check-types": "tsc --build --pretty false && tsc --project tsconfig.scripts.json --pretty false",
-    "stage-runtime": "bun run scripts/stage-runtime.ts",
-    "smoke-runtime": "bun run scripts/smoke-packed-runtime.ts",
-    "test": "bun test src",
-    "prepublishOnly": "bun run check-types && bun run build && bun run test && bun run build-runtime && bun run stage-runtime && bun run smoke-runtime"
+    "check-types": "tsc --build --pretty false && tsc --project tsconfig.scripts.json --pretty false"
   },
   "devDependencies": {
     "@fabrics/typescript-config": "*",

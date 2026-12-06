@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { AgentRefusal, isAgentRefusal } from '../agent-tools/refusal'
 import { getCatalogMaterialById } from '../material-library'
 import { ColumnNode, DoorNode, SlabNode, WallNode } from '../schema'

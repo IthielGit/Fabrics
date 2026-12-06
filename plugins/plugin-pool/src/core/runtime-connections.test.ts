@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { runtimeConnections, type ConnectionNode } from './runtime-connections'
 
 const port = (id: string, x: number, y = 0) => ({ id, position: [x, y, 0] as [number, number, number], direction: [1, 0, 0] as [number, number, number], diameter: 2, system: 'waste' })

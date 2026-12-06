@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { useViewer } from '@fabrics/viewer'
 import { renderCurrentMarkup } from '../../../test-utils/render-current-markup'
 import { GroundModeToggle } from './view-bar'

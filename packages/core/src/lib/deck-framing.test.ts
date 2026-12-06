@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { DECK_BOARD_STOCK } from './deck-boards'
 import {
   DECK_BEAM_INSET,

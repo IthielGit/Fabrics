@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'vitest'
 import { mezzanineFixture } from '../../lib/__fixtures__/mezzanine'
 import { initSpaceDetectionSync } from '../../lib/space-detection'
 import { ItemNode, type SlabNode, StairNode, StairSegmentNode, type ZoneNode } from '../../schema'

@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import baseline from './master-baseline.json'
 import type { Fixture } from '../core/types'
 import { DEVICE_TOL, endpointsOf, unreachableDevices } from '../engines/electrical.test-helpers'

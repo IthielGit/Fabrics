@@ -1,4 +1,5 @@
-import { expect, test } from 'bun:test'
+import * as Bun from 'bun'
+import { expect, test } from 'vitest'
 
 test('pool design steps navigate without changing the active editor tool', async () => {
   // Isolate hook mocks so other tests retain the real React and editor stores.
@@ -11,29 +12,29 @@ test('pool design steps navigate without changing the active editor tool', async
   const outlinePath = import.meta.resolve('./outline-control-state')
   const sectionPath = import.meta.resolve('./pool-section-bar')
   const process = Bun.spawn([Bun.which('bun')!, '-e', `
-    import { mock } from 'bun:test'
+    import { vi } from 'vitest'
     import * as React from 'react'
     let step = 'shell'
     let pool = null
     const editor = { mode: 'select', tool: null, cycleRotationAxis() {}, setTool: tool => { editor.tool = tool }, setMode: mode => { editor.mode = mode } }
     const useEditor = Object.assign(selector => selector(editor), { getState: () => editor })
-    mock.module('react', () => ({
+    vi.mock('react', () => ({
       ...React,
       useEffect() {},
       useMemo: callback => callback(),
       useState: () => [step, next => { step = next }],
     }))
-    mock.module('@fabrics/core', () => ({ useScene: selector => selector({ nodes: {} }) }))
+    vi.mock('@fabrics/core', () => ({ useScene: selector => selector({ nodes: {} }) }))
     const viewer = { selection: { selectedIds: [], levelId: null }, setSelection: () => { pool = null } }
-    mock.module('@fabrics/viewer', () => ({ useViewer: Object.assign(selector => selector(viewer), { getState: () => viewer }) }))
-    mock.module('@fabrics/editor', () => ({ useEditor }))
-    mock.module(${JSON.stringify(outlinePath)}, () => ({ usePoolOutlineControls: () => ({ nodeId: null, showAll: false }) }))
-    mock.module(${JSON.stringify(shellPath)}, () => ({ PoolShellSettings() {} }))
-    mock.module(${JSON.stringify(systemsPath)}, () => ({ PoolSystemsPanel() {} }))
-    mock.module(${JSON.stringify(reviewPath)}, () => ({ PoolReviewPanel() {} }))
-    mock.module(${JSON.stringify(selectionPath)}, () => ({ getExplicitlySelectedPool: () => pool }))
-    mock.module(${JSON.stringify(fittingPath)}, () => ({ planPoolFittings: () => null }))
-    mock.module(${JSON.stringify(sectionPath)}, () => ({ PoolSectionBarPortal() {} }))
+    vi.mock('@fabrics/viewer', () => ({ useViewer: Object.assign(selector => selector(viewer), { getState: () => viewer }) }))
+    vi.mock('@fabrics/editor', () => ({ useEditor }))
+    vi.mock(${JSON.stringify(outlinePath)}, () => ({ usePoolOutlineControls: () => ({ nodeId: null, showAll: false }) }))
+    vi.mock(${JSON.stringify(shellPath)}, () => ({ PoolShellSettings() {} }))
+    vi.mock(${JSON.stringify(systemsPath)}, () => ({ PoolSystemsPanel() {} }))
+    vi.mock(${JSON.stringify(reviewPath)}, () => ({ PoolReviewPanel() {} }))
+    vi.mock(${JSON.stringify(selectionPath)}, () => ({ getExplicitlySelectedPool: () => pool }))
+    vi.mock(${JSON.stringify(fittingPath)}, () => ({ planPoolFittings: () => null }))
+    vi.mock(${JSON.stringify(sectionPath)}, () => ({ PoolSectionBarPortal() {} }))
     const { default: Panel } = await import(${JSON.stringify(panelPath)})
     function findAll(element, predicate) {
       if (!element || typeof element !== 'object') return []

@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import type { Recipe } from '../procedural-items/recipe'
 
 type Shape = Recipe['parts'][number]['shapes'][number]

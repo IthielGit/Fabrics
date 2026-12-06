@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { createSnapEaser, prefersReducedMotion, SNAP_EASE_MS } from './snap-ease'
 
 // The ghost window snapping to a corner is a short, eased move, never a jump or a bounce: it covers

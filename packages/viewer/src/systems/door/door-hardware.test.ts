@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { DoorNode, sceneRegistry, useScene } from '@fabrics/core'
 import { act, create } from '@react-three/test-renderer'
 import { createElement } from 'react'

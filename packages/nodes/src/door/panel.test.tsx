@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { type AnyNode, type AnyNodeId, DoorNode, useScene } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { control, renderPanelControls, sections } from '../__tests__/panel-controls'

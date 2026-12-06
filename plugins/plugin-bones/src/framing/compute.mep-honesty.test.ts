@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { baselineConfig, baselineScene } from './baseline-scene'
 import { buildPlanSet } from '../plans/plan-set'
 import { FramingNode } from './schema'

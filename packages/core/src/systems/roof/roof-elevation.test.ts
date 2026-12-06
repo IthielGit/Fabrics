@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { spatialGridManager } from '../../hooks/spatial-grid/spatial-grid-manager'
 import {
   type AnyNode,
@@ -54,7 +54,7 @@ function scene(heights: Array<number | undefined>) {
 describe('resolveRoofElevation', () => {
   test('resolves a saved scene without reading the browser scene store', () => {
     const { roof, nodes } = scene([4.5])
-    const browserStore = spyOn(useScene, 'getState').mockImplementation(() => {
+    const browserStore = vi.spyOn(useScene, 'getState').mockImplementation(() => {
       throw new Error('No browser store in the hosted MCP')
     })
     try {

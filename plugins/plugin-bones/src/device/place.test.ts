@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { Fixture, WallSlice } from '../core/types'
 import { layoutElectrical } from '../engines/electrical'
 import { deriveWallDevices } from './derive'

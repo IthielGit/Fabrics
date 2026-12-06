@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { containsPoint, polygonInteriorPoint, type Ring } from '@fabrics/core'
 import { DoubleSide, Mesh, MeshBasicMaterial, Raycaster, ShapeGeometry, Vector3 } from 'three'
 import { createZoneShape, createZoneWallGeometry } from './zone-geometry'

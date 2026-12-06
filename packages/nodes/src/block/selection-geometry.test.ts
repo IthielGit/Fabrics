@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { BlockTopology } from '@fabrics/core'
 import { Object3D, PerspectiveCamera } from 'three'
 import { blockTopologyClientExtent } from './selection-geometry'

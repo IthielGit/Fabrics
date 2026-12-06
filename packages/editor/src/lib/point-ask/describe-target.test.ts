@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import type { AnyNode } from '@fabrics/core'
 import { house } from './__fixtures__/house'
 import { describeTarget } from './describe-target'

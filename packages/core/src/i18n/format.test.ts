@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { formatFixed, formatList } from './format'
 
 test('English lists keep the plain comma list; other locales use their own separators', () => {

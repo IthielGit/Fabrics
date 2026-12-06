@@ -1,5 +1,6 @@
-import { describe, expect, test } from 'bun:test'
+import { describe, expect, test } from 'vitest'
 import { classifyRoom, extractLevels, extractRooms, extractSlabs, extractWalls } from './wall-model'
+import * as __required0 from './wall-model'
 
 /** Synthetic scene records shaped exactly like the host stores them. */
 const nodes: Record<string, Record<string, unknown>> = {
@@ -241,7 +242,7 @@ describe('classifyRoom', () => {
 })
 
 describe('extractPlacedFixtures — placed items are the plumbing demand points', () => {
-  const { extractPlacedFixtures } = require('./wall-model') as typeof import('./wall-model')
+  const { extractPlacedFixtures } = __required0
   test('maps catalog asset ids to sanitary profiles (IRC P3004.1 / P3201.7)', () => {
     const nodes = {
       lvl: { id: 'lvl', type: 'level', level: 0, height: 2.5 },

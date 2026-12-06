@@ -1,4 +1,4 @@
-import { spyOn } from 'bun:test'
+import { vi } from 'vitest'
 import * as editor from '@fabrics/editor'
 import React, { type ReactElement, type ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
@@ -18,10 +18,10 @@ export function renderPanelControls(panel: ReactElement): PanelControl[] {
   // is the one a control sits in.
   let section = ''
   const spies = [
-    spyOn(editor, 'PanelWrapper').mockImplementation((({ children }: { children: ReactNode }) => (
+    vi.spyOn(editor, 'PanelWrapper').mockImplementation((({ children }: { children: ReactNode }) => (
       <>{children}</>
     )) as never),
-    spyOn(editor, 'PanelSection').mockImplementation((({
+    vi.spyOn(editor, 'PanelSection').mockImplementation((({
       title,
       children,
     }: {
@@ -33,7 +33,7 @@ export function renderPanelControls(panel: ReactElement): PanelControl[] {
     }) as never),
     ...(['FinishSwatch', 'SegmentedControl', 'SliderControl', 'ToggleControl'] as const).map(
       (kind) =>
-        spyOn(editor, kind).mockImplementation(((props: ControlProps) => {
+        vi.spyOn(editor, kind).mockImplementation(((props: ControlProps) => {
           controls.push({ kind, section, props })
           return null
         }) as never),
@@ -42,7 +42,7 @@ export function renderPanelControls(panel: ReactElement): PanelControl[] {
   // A server render reads a store's startup state; read the current one instead.
   const useSyncExternalStore = React.useSyncExternalStore
   spies.push(
-    spyOn(React, 'useSyncExternalStore').mockImplementation((subscribe, getSnapshot) =>
+    vi.spyOn(React, 'useSyncExternalStore').mockImplementation((subscribe, getSnapshot) =>
       useSyncExternalStore(subscribe, getSnapshot, getSnapshot),
     ),
   )

@@ -1,4 +1,4 @@
-import { expect, spyOn, test } from 'bun:test'
+import { expect, test, vi } from 'vitest'
 import { sceneRegistry } from '@fabrics/core'
 import { BoxGeometry, BoxHelper, Group, InstancedMesh, Matrix4, Mesh } from 'three'
 import { sectionBounds } from '../index'
@@ -26,7 +26,7 @@ function model() {
 
 test('baked bounds exclude site and helper outliers, cache, and refresh after geometry edits', () => {
   const m = model()
-  const compute = spyOn(m.mesh.geometry, 'computeBoundingBox')
+  const compute = vi.spyOn(m.mesh.geometry, 'computeBoundingBox')
   try {
     const bounds = sectionBounds(m.site)!
     expect(bounds.min.toArray()).toEqual([9, 1, -8])

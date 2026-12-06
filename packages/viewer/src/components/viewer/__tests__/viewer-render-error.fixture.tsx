@@ -1,9 +1,9 @@
-import { afterAll, beforeAll, expect, mock, test } from 'bun:test'
+import { afterAll, beforeAll, expect, test, vi } from 'vitest'
 
 // The real <Viewer>, with R3F's DOM <Canvas> replaced by its children: the test
 // renderer already provides the R3F root, and no GPU is needed.
 const fiber = await import('@react-three/fiber')
-mock.module('@react-three/fiber', () => ({
+vi.mock('@react-three/fiber', () => ({
   ...fiber,
   Canvas: ({ children }: { children?: React.ReactNode }) => <>{children}</>,
 }))

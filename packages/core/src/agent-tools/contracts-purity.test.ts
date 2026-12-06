@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test'
+import { expect, test } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
 import {
@@ -12,7 +12,7 @@ import {
 // them). So the contracts may import zod, the dependency-free unit parser, and their own
 // dependency-free files.
 const ALLOWED_PACKAGES = new Set(['zod', '@pascal-app/lingo'])
-const ENTRY = resolve(import.meta.dir, 'index.ts')
+const ENTRY = resolve(import.meta.dirname, 'index.ts')
 
 function runtimeImports(file: string): string[] {
   const source = readFileSync(file, 'utf8')
@@ -32,7 +32,7 @@ test('agent tool contracts reach only zod and dependency-free files', () => {
     for (const specifier of runtimeImports(file)) {
       if (!specifier.startsWith('.')) {
         if (!ALLOWED_PACKAGES.has(specifier))
-          offenders.push(`${relative(import.meta.dir, file)} imports ${specifier}`)
+          offenders.push(`${relative(import.meta.dirname, file)} imports ${specifier}`)
         continue
       }
       const base = resolve(dirname(file), specifier)
