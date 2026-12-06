@@ -25,6 +25,12 @@
     },
     {
       "path": "../viewer"
+    },
+    {
+      "path": "../ifc-converter"
+    },
+    {
+      "path": "../geometry-script"
     }
   ]
 }

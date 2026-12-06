@@ -10,3 +10,5 @@ tooling/** text=auto eol=lf
 i18n/** text=auto eol=lf
 # CSV des métrés : fins de ligne CRLF voulues (Excel) ; gardés octet pour octet, sans conversion.
 baseline/**/*.csv -text
+# Correctifs de dépendances : appliqués par git apply, ils doivent garder leurs fins de ligne LF.
+patches/** text eol=lf
