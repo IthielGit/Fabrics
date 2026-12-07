@@ -4,7 +4,7 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## État actuel
 
-- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes), U1 (doublons visibles), U2 (une seule installation npm, déménagement, `@fabrics/*`), U3 (Vitest + oxlint pour tout le code, bun et Biome retirés), U4 (une seule mise en forme des unités), U5a (écriture directe dans la scène). Suite : U5b à U10 enchaînés, essai à la fin (demande de l'utilisateur) ; mise en ligne à préparer avant l'essai final (commande de build Cloudflare).
+- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes), U1 (doublons visibles), U2 (une seule installation npm, déménagement, `@fabrics/*`), U3 (Vitest + oxlint pour tout le code, bun et Biome retirés), U4 (une seule mise en forme des unités), U5a (écriture directe dans la scène), U5b (objets natifs). Suite : U5c à U10 enchaînés, essai à la fin (demande de l'utilisateur) ; mise en ligne à préparer avant l'essai final (commande de build Cloudflare).
 - **Jalon précédent :** M24 Contrôles qualité, performance et sécurité (gate G7), en cours depuis le 2026-11-28 (plan replanifié : `docs/phases/M24-plan.md`, décisions `M24-decisions.md`). Fait : contrôles (24.1), imports et exports sûrs (24.2), ne rien perdre (24.3, sauvegarde, journal d'audit). **Reste** (plan à six sous-lots, `docs/03-ROADMAP.md`) : 24.4 plans d'essai et anti-régression, 24.5 performance (seuils D24-1), 24.6 revue et gate G7. **À faire de l'utilisateur** : lancer `supabase/m24-audit.sql` dans Supabase ; valider D24-1 à D24-9. M23 Bibliothèque de prix et DQE **terminé et validé par l'utilisateur le 2026-11-27 : gate G6 validé** ; contrôle des scripts SQL ajouté à `npm run check:all` (PGlite). M22 Échanges IFC **terminé et validé par l'utilisateur le 2026-11-24** (essai dans le navigateur et HOUSE-01 dans 2 visionneuses : **gate G5 validé**). M21 : sous-lots faits, essai de l'utilisateur OK le 2026-11-24 ; **gate G4 encore ouvert** (revue d'un métreur à faire). M20 : tous les sous-lots faits, essai de l'utilisateur OK le 2026-11-23 ; **gate G3 encore ouvert** (mesure à la règle confirmée et revue d'un professionnel à faire). M19 terminé, **gate G2 validé PASS par l'utilisateur le 2026-11-21**.
 - **Branche :** tout le travail se fait sur la branche `pascal` (commit + push sur `pascal`). `main` est la version en ligne : chaque push la redéploie. On fusionne `pascal` dans `main` seulement avec l'accord explicite de l'utilisateur, après un `npm run check:all` réussi (mises à jour M17 → M24 mises en production le 2026-12-04, correctifs le 2026-12-05).
 - **Lot Performance :** lots 1 et 2 faits (lot 2 le 2026-12-04, essai de l'utilisateur à faire) ; lot 3 remis à plus tard (voir « Idées »).
@@ -54,6 +54,18 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 | M25 Assistant IA (G8) | à faire | |
 
 ## Journal
+
+### 2026-12-07 — M24 bis · U5b Objets natifs : fait
+
+- Toitures rectangulaires et escaliers sont des nœuds natifs depuis M19 B6 (conversion au chargement déjà en place).
+- **D89** (choix de l'utilisateur) : cheminées, plateformes et toitures à contour libre restent des nœuds Fabrics.
+  Une cheminée native est portée par un pan de toiture (invisible sans lui) ; une dalle native surélèverait les murs,
+  portes et objets posés sur une terrasse ; aucune toiture native n'a un contour quelconque. Registre des capacités à jour.
+- **Corrigé** : l'écran « Vues » (façades, coupes) et les jeux de feuilles ne recevaient pas les toitures dessinées
+  dans l'éditeur de plan (seul l'export des métrés les avait). Garde ajoutée : tout appel détaillé du modèle du
+  bâtiment passe ces toitures (`src/features/building/modelCallers.test.ts`).
+- Moteurs de calcul : pas de doublon réel (celui de Fabrics mesure les objets venus de Fabrics, celui de la scène
+  les objets dessinés dans l'éditeur). Références des métrés, du DQE, des feuilles et de l'IFC inchangées.
 
 ### 2026-12-07 — M24 bis · U5a Écriture directe dans la scène : fait
 
@@ -2631,6 +2643,7 @@ Docs mises à jour : `CLAUDE.md`, `docs/01-PRODUIT.md`, `docs/02-ARCHITECTURE.md
 | D84 | Rupture avec Pascal | **Choix de l'utilisateur le 2026-12-05** : plus de distinction Fabrics / Pascal ; tout le code devient du code Fabrics, sans reprise automatique des mises à jour de Pascal. Seule la notice MIT reste (`THIRD_PARTY_NOTICES.md`). Remplace D78 et l'ADR 0002, précise D75. | Les doublons entre les deux codes laissent des restes (ex. « 8.02m » en cm). |
 | D85 | Modules Fabrics | **Choix de l'utilisateur le 2026-12-05** : le code est rangé en modules `@fabrics/*` (`packages/core`, `editor`, `nodes`, `viewer`…) ; `src/` reste l'application. | Découpage propre, déménagement par étapes vérifiables. |
 | D86 | Un seul jeu d'outils | **Choix de l'utilisateur le 2026-12-05** : Vitest + oxlint pour tout le code (Biome et `bun test` retirés) ; Lingui seul système de textes. | Une seule façon de tester, de vérifier et de traduire. |
+| D89 | Objets Fabrics gardés | **Choix de l'utilisateur le 2026-12-07** : cheminées, plateformes et toitures à contour libre restent des nœuds de scène propres à Fabrics (`fabrics:chimney`, `fabrics:platform`, `fabrics:roof`), un seul propriétaire chacun. | Aucun nœud natif équivalent exact : la cheminée native est un accessoire de toiture, une dalle native surélèverait murs et portes, aucune toiture native de forme quelconque. Les métrés ne bougent pas. |
 | D88 | U5 « lecture seule » | **Choix de l'utilisateur le 2026-12-07** : la scène reste la seule source et la seule chose qu'on écrit. La conversion de la scène au format des métrés (`toFabricsView`) reste, à sens unique et à un seul endroit, protégée par une garde ; le chemin retour (ancien format → scène) disparaît. Remplace le critère « `toFabricsView.ts` disparaît » de l'ADR 0008. | Réécrire ~100 fichiers et 45 fichiers de tests sur les nœuds coûterait plusieurs séances avec un risque d'écart de métrés à chaque module, pour un gain nul pour l'utilisateur. |
 | D87 | Jalon M24 bis | **Choix de l'utilisateur le 2026-12-05** : jalon « M24 bis — Fabrics unifié » placé avant M25. | L'assistant IA sera bâti sur un code sans doublon. |
 | D67 | Miniature dans le cloud | La miniature (image encodée en texte) est stockée telle quelle dans la colonne `thumbnail_path` de `projects`, sans fichier Storage. | Évite une URL signée par carte de l'accueil ; le nom de la colonne est trompeur mais le schéma reste inchangé. À revoir si la base grossit trop. |

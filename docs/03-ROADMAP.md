@@ -1537,8 +1537,10 @@ du jalon, à verser dans `docs/capabilities.md` et l'ADR 0008 au lot U0).
         des contrôles, reprise d'une copie de secours et restauration d'une version écrits dans la scène ; nord
         rangé sur le site (`site.northRotation`, B6) — fait le 2026-12-07. Le chemin retour (`planToScene`,
         `rebuildScene`, `nativeNodes.ts`) ne sert plus qu'à l'ancien éditeur Konva des plans : retiré avec lui en U6
-  - [ ] **U5b** Objets natifs : toitures, escaliers, cheminées, plateformes `fabrics:*` → nœuds de la scène, migration
-        au chargement (B2)
+  - [x] **U5b** Objets natifs (B2) — fait le 2026-12-07. Toitures rectangulaires et escaliers : déjà natifs (M19 B6).
+        D89 (choix de l'utilisateur) : cheminées, plateformes et toitures à contour libre restent des nœuds Fabrics,
+        un seul propriétaire chacun (aucun nœud natif équivalent exact). Façades, coupes et feuilles reçoivent les
+        toitures dessinées dans l'éditeur (garde `building/modelCallers.test.ts`)
   - [ ] **U5c** Géométrie en double : angles de murs (A2), booléens et petites fonctions (B3, B4), dalle de niveau
         (B5), valeurs par défaut (B7), couches de mur (B8)
   - [ ] **U5d** Pièces et contrôles : surface utile (B9), quantités de pièce (B10), seuils des contrôles (B12),

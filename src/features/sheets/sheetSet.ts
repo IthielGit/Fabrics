@@ -149,7 +149,8 @@ export function sheetSnapshotsOf(document: FabricsDocument, scene: PlanScene | n
     .sort((a, b) => a.label.localeCompare(b.label, 'fr', { numeric: true }))
   return sheetSnapshots(
     {
-      model: buildBuildingModel({ elements: document.elements, levels: document.levels, plan: document.plan }),
+      // Toitures dessinées dans l'éditeur de plan comprises (U5b), comme l'export des métrés.
+      model: buildBuildingModel({ elements: document.elements, levels: document.levels, plan: document.plan, nativeRoofs: document.nativeRoofs }),
       document,
       sections,
       levelSymbols: (levelId) => (nodes ? pascalLevelSymbols(nodes, levelId) : null),
