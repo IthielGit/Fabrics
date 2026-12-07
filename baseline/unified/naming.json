@@ -1,5 +1,5 @@
 {
-  "total": 3076,
+  "total": 3069,
   "deviations": {
     "src/App.tsx": 6,
     "src/components/auth/AuthLayout.tsx": 1,
@@ -87,7 +87,6 @@
     "src/features/scene/yScene.ts": 1,
     "src/features/sheets/sheetSet.ts": 9,
     "src/features/sheets/sheetViews.ts": 9,
-    "src/features/units/format.ts": 3,
     "src/features/versions/versionsApi.ts": 1,
     "src/i18n/fabricsMessages.ts": 25,
     "src/i18n/fr.ts": 5,
@@ -109,7 +108,7 @@
     "src/pascal/editor-types.d.ts": 1,
     "src/pascal/host-types.d.ts": 4,
     "src/pascal/ifcExportHost.ts": 2,
-    "src/pascal/lengthUnits.ts": 6,
+    "src/pascal/lengthUnits.ts": 3,
     "src/pascal/NextImageShim.tsx": 1,
     "src/pascal/NextInternalsShim.ts": 1,
     "src/pascal/PaintPanel.tsx": 1,
@@ -191,7 +190,6 @@
     "packages/core/src/services/roof-bearing.ts": 1,
     "packages/core/src/spatial/usage-field/flag.ts": 2,
     "packages/core/src/store/derived-node-guard.ts": 2,
-    "packages/core/src/utils/measurement-format.ts": 1,
     "packages/editor/src/components/editor/action-menu-button.tsx": 2,
     "packages/editor/src/components/editor/capture-level-picker.tsx": 2,
     "packages/editor/src/components/editor/custom-camera-controls.tsx": 9,

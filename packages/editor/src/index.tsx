@@ -52,7 +52,6 @@ export {
   floorplanGeometryMetadata,
   formatAngleRadians,
   formatAreaLabel,
-  formatLength,
   formatLinearMeasurement,
   formatNumber,
   formatVolumeLabel,

@@ -18,7 +18,7 @@ import { parseMetricInput } from '../ui/controls/metric-control'
 export function FloorplanAlignedWallsMove({ group }: { group: AlignedWallGroup }) {
   const i18n = usePascalI18n()
   const locale = useLocale()
-  const { isImperial, displayUnit, parseUnit } = useLinearDisplay('m', 3)
+  const { displayUnit, parseUnit } = useLinearDisplay('m', 3)
   const [text, setText] = useState('')
   const [error, setError] = useState(false)
 
@@ -26,7 +26,7 @@ export function FloorplanAlignedWallsMove({ group }: { group: AlignedWallGroup }
   const angle = plus ? (Math.atan2(plus[1], plus[0]) * 180) / Math.PI : 0
 
   const push = (sign: 1 | -1) => {
-    const meters = parseMetricInput(text, 'm', { isImperial, locale, parseUnit })
+    const meters = parseMetricInput(text, 'm', { isImperial: false, locale, parseUnit })
     if (meters === null || !Number.isFinite(meters) || Math.abs(meters) < 1e-6) {
       setError(true)
       return

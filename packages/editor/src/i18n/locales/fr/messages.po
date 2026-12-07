@@ -22134,15 +22134,15 @@ msgstr "Style de fenêtre — cliquez ou appuyez sur L pour changer"
 msgid "editor.toolHint.windowTypeClickOrPressO.wv4x35"
 msgstr "Type de fenêtre — cliquez ou appuyez sur O pour changer"
 
-# Source-Hash: a48c4b2e4d71b08d
+# Source-Hash: b858ee37473552a5
 # Review: required
 # AI-Provider: claude-code
 # AI-Model: claude-sonnet-5-5
-# English: "Length: {field} m"
+# English: "Length (cm): {field}"
 #: packages/editor/src/components/tools/distribution/distribution-run-tool.tsx
 #, fuzzy
 msgid "editor.tools.distribution.distributionRunTool.lengthField"
-msgstr "Longueur : {field} m"
+msgstr "Longueur (cm) : {field}"
 
 # Source-Hash: e53695d6669245c7
 # Review: required
@@ -22154,15 +22154,15 @@ msgstr "Longueur : {field} m"
 msgid "editor.tools.distribution.distributionRunTool.tabDirection"
 msgstr "Tab : direction"
 
-# Source-Hash: adbe2d112b739871
+# Source-Hash: f672c3f801139e92
 # Review: required
 # AI-Provider: claude-code
 # AI-Model: claude-sonnet-5-5
-# English: "Target elevation: {elevation} m · click or Enter to place"
+# English: "Target elevation: {elevation} · click or Enter to place"
 #: packages/editor/src/components/tools/distribution/distribution-run-tool.tsx
 #, fuzzy
 msgid "editor.tools.distribution.distributionRunTool.targetElevation"
-msgstr "Altitude cible : {elevation} m · cliquez ou appuyez sur Entrée pour placer"
+msgstr "Altitude cible : {elevation} · cliquez ou appuyez sur Entrée pour placer"
 
 # Source-Hash: abb1d8c8bfb41acf
 # Review: required
@@ -31116,15 +31116,15 @@ msgstr "Fenêtre {number}"
 msgid "node.dormer.panelWindowsSection.windowsLength"
 msgstr "Fenêtres ({length})"
 
-# Source-Hash: f975c4759607806a
+# Source-Hash: 19f37a6699f86d35
 # Review: required
 # AI-Provider: claude-code
 # AI-Model: claude-sonnet-5-5
-# English: "{face, select, back {Back} left {Left} right {Right} other {Front}} · {width} × {height} m"
+# English: "{face, select, back {Back} left {Left} right {Right} other {Front}} · {width} × {height}"
 #: packages/nodes/src/dormer/panel-windows-section.tsx
 #, fuzzy
 msgid "node.dormer.panelWindowsSection.windowSummary"
-msgstr "{face, select, back {Arrière} left {Gauche} right {Droite} other {Avant}} · {width} × {height} m"
+msgstr "{face, select, back {Arrière} left {Gauche} right {Droite} other {Avant}} · {width} × {height}"
 
 # Source-Hash: b46392d2ea865760
 # Review: required
@@ -32607,15 +32607,15 @@ msgstr "Joindre"
 msgid "node.fence.inspectorEditors.length"
 msgstr "Longueur"
 
-# Source-Hash: 1fedc8a2f2ea6887
+# Source-Hash: 9bfc760bb43a3e49
 # Review: required
 # AI-Provider: claude-code
 # AI-Model: claude-sonnet-5-5
-# English: "{count, plural, one {{number} point} other {{number} points}} · {length} m"
+# English: "{count, plural, one {{number} point} other {{number} points}} · {length}"
 #: packages/nodes/src/fence/inspector-editors.tsx
 #, fuzzy
 msgid "node.fence.inspectorEditors.pathSummary"
-msgstr "{count, plural, one {{number} point} many {{number} points} other {{number} points}} · {length} m"
+msgstr "{count, plural, one {{number} point} many {{number} points} other {{number} points}} · {length}"
 
 # Source-Hash: c96d499e11181429
 # Review: required
@@ -33894,15 +33894,15 @@ msgstr "Appliquer la pente aux tronçons horizontaux"
 msgid "node.pipeSegment.gradeInspector.arrowsShowDownhillDirectionLevelRuns"
 msgstr "Les flèches indiquent le sens de la pente. Les tronçons à plat n’ont pas d’écoulement gravitaire. Modifier un point du tracé conserve la pente de chaque tronçon."
 
-# Source-Hash: 3c2d7360f5b0ec0f
+# Source-Hash: 1fc4ddf920ce4a78
 # Review: required
 # AI-Provider: claude-code
 # AI-Model: claude-sonnet-5-5
-# English: "Centerline elevations above level: start {start} m · end {end} m"
+# English: "Centerline elevations above level: start {start} · end {end}"
 #: packages/nodes/src/pipe-segment/grade-inspector.tsx
 #, fuzzy
 msgid "node.pipeSegment.gradeInspector.centerlineElevations"
-msgstr "Altitudes de l’axe au-dessus du niveau : début {start} m · fin {end} m"
+msgstr "Altitudes de l’axe au-dessus du niveau : début {start} · fin {end}"
 
 # Source-Hash: 13a82ce00378a76a
 # Review: required
@@ -34334,15 +34334,15 @@ msgstr "Ce tronçon"
 msgid "node.pipeSegment.resizeInspector.unableToResize"
 msgstr "Impossible de redimensionner le tuyau."
 
-# Source-Hash: 4019007983696a57
+# Source-Hash: 663589462748d7a9
 # Review: required
 # AI-Provider: claude-code
 # AI-Model: claude-sonnet-5-5
-# English: "{grade} · Start {start} m · End {end} m above level"
+# English: "{grade} · Start {start} · End {end} above level"
 #: packages/nodes/src/pipe-segment/tool.tsx
 #, fuzzy
 msgid "node.pipeSegment.tool.gradeDetail"
-msgstr "{grade} · Début {start} m · Fin {end} m au-dessus du niveau"
+msgstr "{grade} · Début {start} · Fin {end} au-dessus du niveau"
 
 # Source-Hash: 6d0cdd14d0675e05
 # Review: required
@@ -36867,15 +36867,15 @@ msgstr "Largeur"
 msgid "node.shared.openingDepthPosition.depthPosition"
 msgstr "Position en profondeur"
 
-# Source-Hash: dde1a07755fd0e6e
+# Source-Hash: c0b6489ae815caef
 # Review: required
 # AI-Provider: claude-code
 # AI-Model: claude-sonnet-5-5
-# English: "{port, select, inlet {Inlet} outlet {Outlet} branch {Branch} branch2 {Second branch} other {Collar {number}}} · {diameter} in · {elevation} m · {state, select, connected {Connected} other {Draw from collar}}"
+# English: "{port, select, inlet {Inlet} outlet {Outlet} branch {Branch} branch2 {Second branch} other {Collar {number}}} · {diameter} in · {elevation} · {state, select, connected {Connected} other {Draw from collar}}"
 #: packages/nodes/src/shared/pipe-collar-inspector.tsx
 #, fuzzy
 msgid "node.shared.pipeCollarInspector.collarButton"
-msgstr "{port, select, inlet {Entrée} outlet {Sortie} branch {Piquage} branch2 {Second piquage} other {Collier {number}}} · {diameter} in · {elevation} m · {state, select, connected {Raccordé} other {Tracer depuis le collier}}"
+msgstr "{port, select, inlet {Entrée} outlet {Sortie} branch {Piquage} branch2 {Second piquage} other {Collier {number}}} · {diameter} in · {elevation} · {state, select, connected {Raccordé} other {Tracer depuis le collier}}"
 
 # Source-Hash: 88a982140de95dcc
 # Review: required
@@ -37167,15 +37167,15 @@ msgstr "Les extrémités ouvertes et les branches séparées peuvent être voulu
 msgid "node.shared.systemCheckPanel.selectedConnectedSystem"
 msgstr "Réseau connecté sélectionné"
 
-# Source-Hash: 68355a98439229e2
+# Source-Hash: 39b4ebf641bc8659
 # Review: required
 # AI-Provider: claude-code
 # AI-Model: claude-sonnet-5-5
-# English: "Selected: {count, plural, one {{number} run} other {{number} runs}} · {length} m"
+# English: "Selected: {count, plural, one {{number} run} other {{number} runs}} · {length}"
 #: packages/nodes/src/shared/system-check-panel.tsx
 #, fuzzy
 msgid "node.shared.systemCheckPanel.selectedRuns"
-msgstr "Sélection : {count, plural, one {{number} tronçon} many {{number} tronçons} other {{number} tronçons}} · {length} m"
+msgstr "Sélection : {count, plural, one {{number} tronçon} many {{number} tronçons} other {{number} tronçons}} · {length}"
 
 # Source-Hash: e7a352627f8fcd45
 # Review: required

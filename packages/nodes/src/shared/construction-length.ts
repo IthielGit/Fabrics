@@ -1,4 +1,4 @@
-import { formatNumber, getMeasurementDisplayDefaults } from '@fabrics/core'
+import { formatCmValue, mToMm } from '@fabrics/core/units'
 
 const INCHES_PER_METER = 1 / 0.0254
 const IMPERIAL_FRACTION_DENOMINATOR = 16
@@ -16,28 +16,15 @@ export type ConstructionLengthFormatOptions = {
 export function formatConstructionLength(
   meters: number,
   unit: ConstructionLinearUnit,
-  profile: ConstructionLengthProfile = 'editor',
+  _profile: ConstructionLengthProfile = 'editor',
   options: ConstructionLengthFormatOptions = {},
 ): string {
   if (!Number.isFinite(meters)) return '--'
 
   if (unit === 'metric') {
-    // Fabrics pins centimetres: document and editor strings then read in cm (`280`, `280,5`).
-    // A host-locked notation (Fabrics: cm) wins over the one each dimension stores (`meters` by default).
-    const defaults = getMeasurementDisplayDefaults()
-    const notation = defaults.locked
-      ? defaults.metricNotation
-      : (options.metricNotation ?? defaults.metricNotation)
-    if (notation === 'centimeters') {
-      return formatNumber(Math.round(meters * 1000) / 10, { max: 1 })
-    }
-    if (profile === 'document' || notation === 'millimeters') {
-      return `${Math.round(meters * 1000)}`
-    }
-
-    const rounded = Number.parseFloat(Math.abs(meters).toFixed(2))
-    const sign = meters < 0 && rounded !== 0 ? '-' : ''
-    return `${sign}${rounded}m`
+    // Fabrics : la valeur en cm, sans unité (`802`, `280,5`), quelle que soit la notation enregistrée
+    // dans la cote (`meters` par défaut dans les anciens documents). M24 bis, U4.
+    return formatCmValue(mToMm(meters))
   }
 
   const sign = meters < 0 ? '-' : ''

@@ -4,7 +4,6 @@ import {
   BuildingNode,
   createI18n,
   defaultI18n,
-  formatLength,
   formatNumber,
   getLocale,
   LevelNode,
@@ -233,16 +232,12 @@ describe('message registry', () => {
 })
 
 describe('locale formatting', () => {
-  test('formats numbers and lengths without coupling locale to the unit', () => {
+  test('formats numbers in the locale', () => {
     expect(formatNumber(2.75, { locale: 'fr', max: 2 })).toBe('2,75')
-    expect(formatLength(2.75, 'm', { locale: 'fr' })).toBe('2,75\u00a0m')
-    expect(formatLength(2.75, 'mm', { locale: 'fr' })).toBe('2750\u00a0mm')
-    expect(formatLength(2.75, 'm', { locale: 'en' })).toBe('2.75\u00a0m')
   })
 
   test('falls back to English formatting for an unsupported locale', () => {
     expect(formatNumber(2.75, { locale: 'zz', max: 2 })).toBe('2.75')
-    expect(formatLength(2.75, 'm', { locale: 'zz' })).toBe('2.75\u00a0m')
   })
 
   test('accepts the locale decimal separator as well as a dot', () => {

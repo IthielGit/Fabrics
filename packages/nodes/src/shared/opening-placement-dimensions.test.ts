@@ -54,7 +54,7 @@ describe('buildOpeningPlacementDimensions', () => {
   test('formats temporary placement clearances using the live metric preference', () => {
     const { door, ctx } = context('metric')
 
-    expect(dimensionTexts(buildOpeningPlacementDimensions(door, ctx))).toEqual(['1.52m', '1.52m'])
+    expect(dimensionTexts(buildOpeningPlacementDimensions(door, ctx))).toEqual(['152,4', '152,4'])
   })
 
   test('formats temporary placement clearances using the live imperial preference', () => {

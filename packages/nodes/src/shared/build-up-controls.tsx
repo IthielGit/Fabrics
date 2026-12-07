@@ -15,6 +15,7 @@ import {
   usePascalI18n,
   WOOD_PLANK_THICKNESS,
 } from '@fabrics/core'
+import { formatSceneLength } from '@fabrics/core/units'
 import { SelectControl } from '@fabrics/editor'
 import { useState } from 'react'
 import { formatLayerThickness, parseLayerThickness } from './layer-thickness'
@@ -111,7 +112,7 @@ export function BuildUpReadout({ label, value }: { label: string; value: string 
 /** A spacing on centre, as the viewer's unit names it: `16" o.c.` or `406 mm o.c.`. */
 export function formatSpacing(metres: number, unit: LinearUnit, i18n: PascalI18n): string {
   const spacing =
-    unit === 'imperial' ? formatLayerThickness(metres, unit) : `${Math.round(metres * 1000)} mm`
+    unit === 'imperial' ? formatLayerThickness(metres, unit) : formatSceneLength(metres)
   return i18n._({
     id: 'node.shared.buildUpControls.spacingOC',
     message: '{spacing} o.c.',

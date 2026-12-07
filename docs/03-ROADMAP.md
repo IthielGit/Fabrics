@@ -1529,7 +1529,7 @@ du jalon, à verser dans `docs/capabilities.md` et l'ADR 0008 au lot U0).
       — fait le 2026-12-06 (U2a : une seule installation npm ; U2b : déménagement, 8 extensions dans `plugins/`,
       renommage, suppression). `apps/editor` reste en place : ses composants rejoignent `src/` au lot U9 (C11)
 - [x] **U3** Outils : Vitest + oxlint pour tout le code (Biome et `bun test` retirés)
-- [ ] **U4** Unités : une seule fonction de mise en forme et de saisie ; garde unités et test d'affichage bloquants
+- [x] **U4** Unités : une seule fonction de mise en forme et de saisie ; garde unités et test d'affichage bloquants
 - [ ] **U5** Modèle : métrés, DQE, IFC, DXF, vues lus directement sur la scène ; `toFabricsView.ts` supprimé
 - [ ] **U6** Éditeur de plan unique : exports depuis la 2D, un seul moteur de cotes, Konva réservé aux Visuels
 - [ ] **U7** Un seul historique d'annulation et une seule sauvegarde automatique

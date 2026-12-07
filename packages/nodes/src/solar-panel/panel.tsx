@@ -3,7 +3,6 @@
 import {
   type AnyNode,
   type AnyNodeId,
-  formatFixed,
   type MessageDescriptor,
   type RoofSegmentNode,
   SOLAR_PANEL_PRESETS,
@@ -13,6 +12,7 @@ import {
   usePascalI18n,
   useScene,
 } from '@fabrics/core'
+import { formatLengthPair, mToMm } from '@fabrics/core/units'
 import {
   ActionButton,
   ActionGroup,
@@ -201,8 +201,7 @@ export default function SolarPanelPanel() {
   if (!(node && node.type === 'solar-panel' && selectedId)) return null
 
   const activePreset = node.panelTypePreset
-  const formatDims = (w: number, h: number) =>
-    `${formatFixed(w, 2, i18n.getLocale())} × ${formatFixed(h, 2, i18n.getLocale())} m`
+  const formatDims = (w: number, h: number) => formatLengthPair(mToMm(w), mToMm(h))
 
   return (
     <PanelWrapper

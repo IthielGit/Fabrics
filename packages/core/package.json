@@ -140,6 +140,11 @@
       "types": "./dist/runtime/index.d.ts",
       "import": "./dist/runtime/index.js",
       "default": "./dist/runtime/index.js"
+    },
+    "./units": {
+      "types": "./dist/units/format.d.ts",
+      "import": "./dist/units/format.js",
+      "default": "./dist/units/format.js"
     }
   },
   "files": [

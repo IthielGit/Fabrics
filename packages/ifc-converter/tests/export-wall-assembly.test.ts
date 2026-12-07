@@ -142,7 +142,7 @@ describe('wall assemblies in IFC', () => {
     for (const { setName, layers } of wallLayers(ifc).values()) {
       expect(layers).toHaveLength(1)
       expect(layers[0]!.material).toBe('Wall')
-      expect(setName).toMatch(/^Wall \d+ mm$/)
+      expect(setName).toMatch(/^Wall \d+(,\d)? cm$/)
     }
   })
 })

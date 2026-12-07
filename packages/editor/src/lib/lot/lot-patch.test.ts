@@ -302,7 +302,7 @@ describe('the front among the parcel fabric’s frontage', () => {
     expect(out.patch.frontEdge).toBe(0)
     expect(out.summary.frontStreet).toBe('Main Street')
     expect(frontNote(out.summary.notes)).toBe(
-      "Front edge: edge 1 of the parcel fabric's frontage (2 fronting edges, Main Street) — the longest frontage — the addressed street's edge 2 is 12.0 m, under half the longest 30.0 m (Pascal Map).",
+      "Front edge: edge 1 of the parcel fabric's frontage (2 fronting edges, Main Street) — the longest frontage — the addressed street's edge 2 is 1200 cm, under half the longest 3000 cm (Pascal Map).",
     )
   })
 

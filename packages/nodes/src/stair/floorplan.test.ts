@@ -72,7 +72,7 @@ describe('buildStairFloorplan documentation', () => {
     } satisfies GeometryContext)
 
     expect(textValues(geometry)[0]).toBe('UP')
-    expect(textValues(geometry)).toContain('10 R @ 0.25m · T 0.3m · CLR W 1.2m')
+    expect(textValues(geometry)).toContain('10 R @ 25 · T 30 · CLR W 120')
     expect(geometry?.kind).toBe('group')
     if (geometry?.kind !== 'group') return
     expect(
@@ -107,7 +107,7 @@ describe('buildStairFloorplan documentation', () => {
       siblings: [],
       parent: LevelNode.parse({ id: 'level_ground' }),
     } satisfies GeometryContext)
-    expect(textValues(geometry)).toContain('3 R @ 0.16m · T 0.28m · CLR W 1m')
+    expect(textValues(geometry)).toContain('3 R @ 16 · T 28 · CLR W 100')
   })
 
   test('draws a surface child at the same level position as its unparented stair', () => {
@@ -167,7 +167,7 @@ test('arc plans use the rendered two-step layout and preserve signed multi-turn 
     } satisfies GeometryContext)
     expect(geometry?.kind).toBe('group')
     if (geometry?.kind !== 'group') continue
-    expect(textValues(geometry).some((text) => text.startsWith('2 R @ 1.5m'))).toBe(true)
+    expect(textValues(geometry).some((text) => text.startsWith('2 R @ 150'))).toBe(true)
     const spokes = geometry.children.filter((child) => child.kind === 'line')
     const end = spokes.at(-1)!
     if (end.kind !== 'line') continue

@@ -71,18 +71,16 @@ describe('angle arc presentation', () => {
 })
 
 describe('linear measurements', () => {
-  test('formats metric measurements in meters', () => {
-    expect(formatLinearMeasurement(3, 'metric')).toBe('3m')
-    expect(formatLinearMeasurement(3.456, 'metric')).toBe('3.46m')
+  test('formats metric measurements in centimetres (M24 bis, U4)', () => {
+    expect(formatLinearMeasurement(3, 'metric')).toBe('300 cm')
+    expect(formatLinearMeasurement(3.456, 'metric')).toBe('345,6 cm')
   })
 
-  test('formats metric measurements in whole millimeters', () => {
-    expect(formatLinearMeasurement(3.456, 'metric', 'millimeters')).toBe('3456mm')
-    expect(formatLinearMeasurement(-0.1524, 'metric', 'millimeters')).toBe('-152mm')
-    expect(formatLinearMeasurement(0.2, 'metric', 'millimeters')).toBe('200mm')
-    expect(formatLinearMeasurement(18.4, 'metric', 'millimeters')).toBe('18400mm')
-    expect(formatLinearMeasurement(0.0005, 'metric', 'millimeters')).toBe('1mm')
-    expect(formatLinearMeasurement(-0.0005, 'metric', 'millimeters')).toBe('-1mm')
+  test('ignores a stored millimetre notation: centimetres to the millimetre', () => {
+    expect(formatLinearMeasurement(3.456, 'metric', 'millimeters')).toBe('345,6 cm')
+    expect(formatLinearMeasurement(-0.1524, 'metric', 'millimeters')).toBe('-15,2 cm')
+    expect(formatLinearMeasurement(0.2, 'metric', 'millimeters')).toBe('20 cm')
+    expect(formatLinearMeasurement(18.4, 'metric', 'millimeters')).toBe('1840 cm')
   })
 
   test('formats imperial measurements as feet and inches', () => {
@@ -102,7 +100,7 @@ describe('linear measurements', () => {
 
   test('formats zero measurements', () => {
     expect(formatLinearMeasurement(0, 'imperial')).toBe(`0'0"`)
-    expect(formatLinearMeasurement(0, 'metric')).toBe('0m')
+    expect(formatLinearMeasurement(0, 'metric')).toBe('0 cm')
   })
 
   test('formats sub-foot imperial measurements', () => {
@@ -111,7 +109,7 @@ describe('linear measurements', () => {
 
   test('formats negative measurements with a sign', () => {
     expect(formatLinearMeasurement(-0.1524, 'imperial')).toBe(`-0'6"`)
-    expect(formatLinearMeasurement(-0.1524, 'metric')).toBe('-0.15m')
+    expect(formatLinearMeasurement(-0.1524, 'metric')).toBe('-15,2 cm')
   })
 
   test('converts between meters and the active linear unit', () => {
@@ -164,9 +162,9 @@ describe('area measurements', () => {
   })
 
   test('formats an area label with value and unit', () => {
-    expect(formatAreaLabel(12.34, 'metric')).toBe('12.3m²')
-    expect(formatAreaLabel(1, 'imperial')).toBe('10.8ft²')
-    expect(formatAreaLabel(12.34, 'metric', 2)).toBe('12.34m²')
+    expect(formatAreaLabel(12.34, 'metric')).toBe('12,34 m²')
+    expect(formatAreaLabel(1, 'imperial')).toBe('10.76ft²')
+    expect(formatAreaLabel(12.34, 'metric', 2)).toBe('12,34 m²')
   })
 
   test('returns a placeholder for non-finite areas', () => {
@@ -188,9 +186,9 @@ describe('volume measurements', () => {
   })
 
   test('formats a volume label with value and unit', () => {
-    expect(formatVolumeLabel(12.34, 'metric')).toBe('12.3m³')
+    expect(formatVolumeLabel(12.34, 'metric')).toBe('12,34 m³')
     expect(formatVolumeLabel(1, 'imperial')).toBe('35.3ft³')
-    expect(formatVolumeLabel(12.34, 'metric', 2)).toBe('12.34m³')
+    expect(formatVolumeLabel(12.34, 'metric', 2)).toBe('12,34 m³')
   })
 
   test('returns a placeholder for non-finite volumes', () => {

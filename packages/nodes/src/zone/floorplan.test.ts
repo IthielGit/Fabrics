@@ -64,7 +64,7 @@ describe('buildZoneFloorplan room documentation', () => {
       'Office',
       '101',
       'FL: Timber · WL: Paint · CL: ACT',
-      'CH: 2.7m · Business',
+      'CH: 270 · Business',
     ])
     expect(labels.every((label) => label.kind === 'text' && label.upright)).toBe(true)
     expect(
@@ -198,8 +198,8 @@ describe('buildZoneFloorplan floor lift chip', () => {
     )
 
   test('a raised or sunken room shows its lift above its name', () => {
-    expect(texts(room(0.2))[0]).toBe('+0.15m')
-    expect(texts(room(-0.25))[0]).toBe('−0.3m')
+    expect(texts(room(0.2))[0]).toBe('+15')
+    expect(texts(room(-0.25))[0]).toBe('−30')
   })
 
   test('a room at its footprint floor shows none', () => {

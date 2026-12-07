@@ -100,7 +100,7 @@ describe('buildConstructionDimensionFloorplan', () => {
       end: [4, 2],
       dimensionStart: [1, 5],
       dimensionEnd: [4, 5],
-      text: '3m',
+      text: '300',
     })
   })
 
@@ -126,11 +126,11 @@ describe('buildConstructionDimensionFloorplan', () => {
     const movedDimension = dimensionSegments(moved)[0]
     const danglingDimension = dimensionSegments(dangling)[0]
 
-    expect(linkedDimension).toMatchObject({ start: [1, 0], text: '3m' })
-    expect(movedDimension).toMatchObject({ start: [3, 0], text: '1m' })
+    expect(linkedDimension).toMatchObject({ start: [1, 0], text: '300' })
+    expect(movedDimension).toMatchObject({ start: [3, 0], text: '100' })
     expect(danglingDimension).toMatchObject({
       start: [1, 0],
-      text: 'UNLINKED · 3m',
+      text: 'UNLINKED · 300',
       stroke: '#dc2626',
     })
   })
@@ -223,7 +223,7 @@ describe('buildConstructionDimensionFloorplan', () => {
     expect(dimensionSegments(geometry)[0]?.end).toEqual([4.1, 0.1])
   })
 
-  test('uses millimetre notation in document output', () => {
+  test('uses centimetre notation in document output', () => {
     const node = ConstructionDimensionNode.parse({
       anchors: [
         [0, 0, 0],
@@ -236,7 +236,7 @@ describe('buildConstructionDimensionFloorplan', () => {
       dimensionSegments(
         buildConstructionDimensionFloorplan(node, context({}, false, 'document')),
       )[0]?.text,
-    ).toBe('3000')
+    ).toBe('300')
   })
 
   test('renders a continuous string as adjacent associative segments', () => {
@@ -255,7 +255,7 @@ describe('buildConstructionDimensionFloorplan', () => {
     const dimensions = dimensionSegments(geometry)
 
     expect(dimensions).toHaveLength(3)
-    expect(dimensions.map((dimension) => dimension.text)).toEqual(['2m', '3m', '4m'])
+    expect(dimensions.map((dimension) => dimension.text)).toEqual(['200', '300', '400'])
     expect(dimensions[1]).toMatchObject({
       start: [2, 0],
       end: [5, 0],
@@ -280,7 +280,7 @@ describe('buildConstructionDimensionFloorplan', () => {
     const dimensions = dimensionSegments(geometry)
 
     expect(dimensions).toHaveLength(2)
-    expect(dimensions.map((dimension) => dimension.text)).toEqual(['2m', '4m'])
+    expect(dimensions.map((dimension) => dimension.text)).toEqual(['200', '400'])
     expect(dimensions[1]).toMatchObject({
       start: [5, 0],
       end: [9, 0],
@@ -307,7 +307,7 @@ describe('buildConstructionDimensionFloorplan', () => {
 
     expect(node.anchors).toHaveLength(4)
     expect(dimensions).toHaveLength(2)
-    expect(dimensions.map((dimension) => dimension.text)).toEqual(['2m', '4m'])
+    expect(dimensions.map((dimension) => dimension.text)).toEqual(['200', '400'])
   })
 
   test('passes persistent dimension standards to linear dimension strings', () => {
@@ -336,7 +336,7 @@ describe('buildConstructionDimensionFloorplan', () => {
       extensionStartGap: 0.025,
       extensionOvershoot: 0.08,
     })
-    expect(dimensionSegments(geometry)[0]?.text).toBe('2000')
+    expect(dimensionSegments(geometry)[0]?.text).toBe('200')
   })
 
   test('uses the live metric notation for manual dimensions in edit mode', () => {
@@ -352,7 +352,7 @@ describe('buildConstructionDimensionFloorplan', () => {
       node,
       context({}, false, 'edit', 'millimeters'),
     )
-    expect(dimensionSegments(geometry)[0]?.text).toBe('2000')
+    expect(dimensionSegments(geometry)[0]?.text).toBe('200')
   })
 
   test('shows witness and baseline handles only while selected', () => {
@@ -407,7 +407,7 @@ describe('buildConstructionDimensionFloorplan', () => {
     const entries = geometry ? flatten(geometry) : []
 
     expect(dimensionSegments(geometry)[0]).toMatchObject({
-      text: 'R 1m',
+      text: 'R 100',
       start: [0, 0],
       end: [2, 0],
     })
@@ -429,7 +429,7 @@ describe('buildConstructionDimensionFloorplan', () => {
     const entries = geometry ? flatten(geometry) : []
 
     expect(dimensionSegments(geometry)[0]).toMatchObject({
-      text: 'TYP · 6 x Ø 2m CLR',
+      text: 'TYP · 6 x Ø 200 CLR',
       start: [-1, 0],
       end: [1, 0],
     })
@@ -476,11 +476,11 @@ describe('buildConstructionDimensionFloorplan', () => {
     const arcEntries = arcGeometry ? flatten(arcGeometry) : []
 
     expect(dimensionSegments(chordGeometry)[0]).toMatchObject({
-      text: 'CH 2m',
+      text: 'CH 200',
     })
     expect(arcEntries.some((entry) => entry.kind === 'path')).toBe(true)
     expect(arcEntries.find((entry) => entry.kind === 'dimension-label')).toMatchObject({
-      text: 'ARC 3.14m',
+      text: 'ARC 314,2',
     })
   })
 
@@ -523,6 +523,6 @@ describe('buildConstructionDimensionFloorplan', () => {
           .map((entry) => entry.text)
       : []
 
-    expect(labels).toEqual(['P1 · X 2m · Y 3m', 'P2 · X -1m · Y 4m'])
+    expect(labels).toEqual(['P1 · X 200 · Y 300', 'P2 · X -100 · Y 400'])
   })
 })

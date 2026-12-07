@@ -95,7 +95,7 @@ test('selected, it shows its end handles, a move arrow either side and its lengt
     flat(buildBeamFloorplan(BEAM, view(true, 'metric'))).flatMap((part) =>
       part.kind === 'dimension-label' ? [part.text] : [],
     ),
-  ).toContain('3.66m')
+  ).toContain('365,8 cm')
 })
 
 test('a beam of no length draws nothing', () => {

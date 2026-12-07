@@ -1,11 +1,11 @@
 'use client'
 import {
   type AnyNodeId,
-  formatFixed,
   type PipeSegmentNode,
   usePascalI18n,
   useScene,
 } from '@fabrics/core'
+import { formatSceneLength } from '@fabrics/core/units'
 import { useState } from 'react'
 import RunHangerInspector from '../shared/run-hanger-inspector'
 import { pipeGradeLabel } from './grade-label'
@@ -58,10 +58,10 @@ function GradeForm({ node }: { node: PipeSegmentNode }) {
       <p>
         {i18n._({
           id: 'node.pipeSegment.gradeInspector.centerlineElevations',
-          message: 'Centerline elevations above level: start {start} m · end {end} m',
+          message: 'Centerline elevations above level: start {start} · end {end}',
           values: {
-            start: formatFixed(node.path[0]![1], 3, i18n.getLocale()),
-            end: formatFixed(node.path.at(-1)![1], 3, i18n.getLocale()),
+            start: formatSceneLength(node.path[0]![1]),
+            end: formatSceneLength(node.path.at(-1)![1]),
           },
         })}
       </p>

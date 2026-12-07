@@ -301,9 +301,14 @@ du papier (voir « Export »).
   longueurs en **centimètres**, arrondies au mm, avec une décimale seulement au besoin (`280 cm`,
   `280,5 cm`, jamais `2800 mm` ni `2,80 m`) ; surfaces en `m²` avec 2 décimales (`12,40 m²`) ;
   volumes en `m³` ; séparateur décimal virgule. Cela vaut pour l'interface, les champs de saisie,
-  les cotes, les exports (PDF, CSV, XLSX, textes DXF) et la grille. Fonctions dans
-  `src/features/units/` (`formatLength`, `formatCmValue`, `parseLength`, `parseLengthInput`) ;
-  l'éditeur Pascal est réglé en `centimeters` par `src/pascal/lengthUnits.ts`.
+  les cotes, les exports (PDF, CSV, XLSX, textes DXF, IFC) et la grille. **Une seule source**
+  (M24 bis, U4) : `packages/core/src/units/format.ts`, importé par `@fabrics/core/units`
+  (`formatLength`, `formatLengthPair`, `formatCmValue`, `formatArea`, `formatSceneLength`,
+  `formatSceneArea`, `parseLength`, `parseLengthInput`, `parseSceneLengthInput`) ;
+  `src/features/units/format.ts` le réexporte. La garde 1 de `npm run check:unified` refuse toute
+  mise en forme d'unité écrite à la main (0 écart, bloquante). Exception jusqu'à M25 : les messages
+  écrits pour l'assistant IA (outils, refus, constats) restent en mètres, liste commentée dans
+  `scripts/check-unified.mjs`.
 - Saisie : un nombre sans unité est en cm. `mm` et `m` restent acceptés si l'utilisateur les écrit.
 - Stockage inchangé : mm dans les documents Fabrics, mètres dans la scène Pascal. La géométrie DXF
   exportée reste en mm (unité déclarée du fichier) ; seuls ses textes de cotes sont en cm.

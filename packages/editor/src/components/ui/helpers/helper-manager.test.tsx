@@ -33,14 +33,14 @@ describe('Divide HUD', () => {
 
   test('shows snapping controls and the primary gesture with expandable secondary shortcuts', () => {
     // Server rendering reads each store's initial state: the wall context starts
-    // on Grid with a 0.5 m step.
+    // on Grid with a 50 cm step.
     const html = renderToStaticMarkup(
       <TooltipProvider>
         <ContextualHelperPanel hints={ROOM_DIVIDE_HINTS} snapContext="wall" />
       </TooltipProvider>,
     )
     expect(html).toContain('Snapping: Grid')
-    expect(html).toContain('Grid: 0.50\u00a0m')
+    expect(html).toContain('Grid: 50 cm')
     for (const label of ['Add point', 'More shortcuts', 'Cancel'])
       expect(html).toContain(label)
     expect(html).toContain('aria-expanded="false"')

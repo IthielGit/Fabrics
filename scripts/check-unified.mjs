@@ -7,7 +7,7 @@
 // sont donc tolérés le temps de leur lot, mais aucun nouveau ne peut entrer.
 //
 //   1. unités       : longueur mise en forme à la main (`toFixed(…) + ' m'`, `${x} cm`…) hors de la
-//                     fonction unique `src/features/units/format.ts` ;
+//                     fonction unique `packages/core/src/units/format.ts` (bloquante dès U4 : 0 écart) ;
 //   3. nommage      : « pascal » dans le code, les noms de fichiers et les textes d'interface ;
 //   5. doublons     : jscpd sur `src/` et tous les modules (`fail-on-new-clones`) ;
 //   6. capacités    : `docs/capabilities.md`, un seul propriétaire par ligne, sans « à décider », fichiers
@@ -63,19 +63,42 @@ function countMatches(text, patterns) {
 
 const UNIT_PATTERNS = [
   /toFixed\([^)]*\)[^;\n]{0,12}['`"] ?(m|cm|mm)\b/g, // `x.toFixed(2) + ' m'`, `${x.toFixed(2)} m`
-  /\}\s?(m|cm|mm)['`"]/g, // `${x} m`, `${x}cm`
-  /['"] ?(m|mm)['"]\s*[,)+]/g, // unité passée seule : `' m',`, `'mm')`
+  /\}\s?(m|cm|mm)['`"]/g, // `${x} m`, `${x}cm`, message Lingui `'Longueur : {length} m'`
+  /\}\s?(m|mm)\s+[·,;–-]/g, // `'{start} m · {end} m'`
+  /['"] (m|cm|mm)['"]/g, // suffixe affiché : `' m'`
+  /\+\s*['"](m|cm|mm)['"]/g, // unité collée : `x + 'm'`
+  /toFixed\([^)]*\)\}?\s?(m²|m³)/g, // surface ou volume à la main : `${x.toFixed(2)} m²` (point au lieu de virgule)
 ]
-/** Exceptions permanentes, chacune justifiée (le reste se corrige en U4). */
+// Une unité de stockage déclarée (`unit: 'm'`, `useLinearDisplay('m', 2)`, `['mm', 'cm', 'm']`) n'est
+// pas un affichage : elle n'est plus comptée (M24 bis, U4).
+
+/** Exceptions permanentes, chacune justifiée. */
 const UNIT_EXCEPTIONS = new Map([
-  ['src/features/units/format.ts', 'la fonction unique de mise en forme et de saisie'],
+  ['packages/core/src/units/format.ts', 'la fonction unique de mise en forme et de saisie'],
   ['src/features/export/svg.ts', "taille physique de la page SVG en mm (unité d'impression, pas un affichage)"],
 ])
+/**
+ * Textes écrits pour l'IA (outils de l'assistant, serveur MCP) : l'IA lit et écrit la scène en mètres.
+ * Exception jusqu'à M25, où l'assistant parlera en cm à l'utilisateur.
+ */
+const UNIT_EXCEPTION_DIRS = [
+  'packages/core/src/agent-tools/',
+  'packages/core/src/agent-operations/',
+  'packages/nodes/src/agent-tools/',
+  'packages/mcp/src/',
+  // Lus seulement par ces outils de l'IA (agent-operations, MCP, scripts de géométrie) :
+  'packages/core/src/lib/site-placement.ts', // résumé d'implantation sur la parcelle
+  'packages/core/src/procedural-items/design.ts', // diagnostics des recettes d'objets
+  'packages/core/src/spatial/usage-field/', // constats d'usage (cercle de giration, passages)
+  'packages/core/src/building/merge-windows.ts', // refus renvoyés à l'IA
+  'packages/core/src/building/wall-openings.ts', // refus renvoyés à l'IA
+  'packages/core/src/validation/opening-bounds.ts', // contrôle du JSON de construction de l'IA
+]
 
 function unitsGuard() {
   const counts = {}
   for (const file of CODE_FILES) {
-    if (UNIT_EXCEPTIONS.has(file)) continue
+    if (UNIT_EXCEPTIONS.has(file) || UNIT_EXCEPTION_DIRS.some((dir) => file.startsWith(dir))) continue
     const n = countMatches(read(file), UNIT_PATTERNS)
     if (n) counts[file] = n
   }
@@ -218,9 +241,21 @@ function ratchet(name, file, current) {
   return true
 }
 
+/** Garde sans référence : zéro écart exigé, `--update` n'y change rien (garde 1 depuis U4). */
+function strict(name, current) {
+  const found = Object.entries(current)
+  if (!found.length) {
+    console.log(`✓ ${name} : aucun écart (bloquante)`)
+    return true
+  }
+  console.log(`✗ ${name} : ${found.length} fichier(s) en écart (passer par la fonction unique ou justifier une exception) :`)
+  for (const [key, n] of found) console.log(`    - ${key} : ${n}`)
+  return false
+}
+
 mkdirSync(REF_DIR, { recursive: true })
 const results = [
-  ratchet('Garde 1, unités', 'units.json', unitsGuard()),
+  strict('Garde 1, unités', unitsGuard()),
   ratchet('Garde 3, nommage', 'naming.json', namingGuard()),
   ratchet('Garde 6, capacités', 'capabilities.json', capabilitiesGuard()),
   ratchet('Garde 7, valeurs par défaut', 'defaults.json', defaultsGuard()),

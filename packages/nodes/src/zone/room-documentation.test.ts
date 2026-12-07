@@ -70,11 +70,11 @@ describe('buildRoomFloorplanSchedule', () => {
     expect(schedule?.rows[0]?.cells).toMatchObject({
       number: '101',
       name: 'Lobby',
-      area: '10.00 m²',
+      area: '10,00 m²',
       floorFinish: '—',
       wallFinish: 'Paint',
       ceilingFinish: 'ACT',
-      ceilingHeight: '2700',
+      ceilingHeight: '270',
       occupancy: 'Business',
       enclosure: 'Open',
     })

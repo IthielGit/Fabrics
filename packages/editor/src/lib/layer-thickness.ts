@@ -1,4 +1,5 @@
 import type { LinearUnit } from '@fabrics/core'
+import { formatSceneLength } from '@fabrics/core/units'
 
 const METRES_PER_INCH = 0.0254
 
@@ -50,7 +51,7 @@ export function parseLayerThickness(raw: string, unit: LinearUnit): number | nul
  * other value as decimal inches (0.0111 m is `0.437"`).
  */
 export function formatLayerThickness(metres: number, unit: LinearUnit): string {
-  if (unit !== 'imperial') return `${Math.round(metres * 1000 * 10) / 10} mm`
+  if (unit !== 'imperial') return formatSceneLength(metres)
   const inchValue = metres / METRES_PER_INCH
   const parts = Math.round(inchValue * 32)
   if (Math.abs(inchValue * 32 - parts) > 1e-6) return `${Math.round(inchValue * 1000) / 1000}"`

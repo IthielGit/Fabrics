@@ -66,7 +66,7 @@ describe('block toolbar state', () => {
         bevelSegments: 6,
         bevelWidth: 0.2,
       }),
-    ).toBe('Bevel · width 0.2 m · 6 segments · drag changes width · wheel changes segments')
+    ).toBe('Bevel · width 20 cm · 6 segments · drag changes width · wheel changes segments')
   })
 
   test('builds uniform and axis-specific scale factors', () => {

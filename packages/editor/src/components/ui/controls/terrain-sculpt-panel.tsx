@@ -8,6 +8,7 @@ import {
   type TerrainVerb,
   useScene, usePascalI18n,
 } from '@fabrics/core'
+import { formatSceneLength } from '@fabrics/core/units'
 import { Mountain, Pipette } from 'lucide-react'
 import { brushRadiusRange, flattenSite, resetSiteTerrain } from '../../../lib/terrain-sculpt'
 import useEditor from '../../../store/use-editor'
@@ -96,7 +97,7 @@ export function TerrainSculptPanel() {
           }))}
           value={verb}
         />
-        <p className="px-0.5 text-muted-foreground text-xs">{i18n._({ ...VERB_HINTS[verb], values: { distance: `${Math.round(RAISE_METRES_PER_STROKE * 1000)} mm` } })}</p>
+        <p className="px-0.5 text-muted-foreground text-xs">{i18n._({ ...VERB_HINTS[verb], values: { distance: formatSceneLength(RAISE_METRES_PER_STROKE) } })}</p>
       </div>
 
       <div className="flex flex-col gap-1.5">

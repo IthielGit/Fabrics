@@ -1,45 +1,26 @@
-import {
-  fineMetricUnit,
-  getLinearUnitLabel,
-  type LinearUnit,
-  linearUnitToMeters,
-  type MetricNotation,
-  metersToLinearUnit,
-} from '@fabrics/core'
+// Champs de longueur de l'éditeur : la scène stocke des mètres, l'utilisateur voit et tape des
+// centimètres (M24 bis, U4 : plus de mètres, de mm ni de pieds). Les autres champs (°, %, …) restent
+// dans leur unité.
+const CM_PER_M = 100
+/** Le cm garde une décimale (au mm près). */
+const CM_FRACTION_DIGITS = 1
 
-export function getLinearDisplay(
-  unit: string,
-  viewerUnit: LinearUnit,
-  metricNotation: MetricNotation,
-  precision: number,
-  step: number,
-) {
-  const isImperial = unit === 'm' && viewerUnit === 'imperial'
-  // Host-pinned centimetres or millimetres (Fabrics): shown to the millimetre at most.
-  const fine = unit === 'm' && viewerUnit === 'metric' ? fineMetricUnit(metricNotation) : null
-  const displayUnit = isImperial ? getLinearUnitLabel('imperial') : fine ? fine.label : unit
-  // cm keeps one decimal (to the millimetre) but drops a useless `,0`: `280`, `280,5`. A field
-  // finer than the millimetre keeps its extra digits (precision 4 in m → 0.1 mm).
-  const displayPrecision = fine
-    ? Math.max(fine.fractionDigits, precision - Math.round(Math.log10(fine.factor)))
-    : precision
-  const minPrecision = fine ? 0 : displayPrecision
-  const displayStep = fine ? step * fine.factor : step
-  const parseUnit = isImperial ? 'ft' : fine ? fine.label : undefined
-  const toDisplay = (stored: number) =>
-    isImperial ? metersToLinearUnit(stored, 'imperial') : fine ? stored * fine.factor : stored
-  const toStored = (display: number) =>
-    isImperial ? linearUnitToMeters(display, 'imperial') : fine ? display / fine.factor : display
+export function getLinearDisplay(unit: string, precision: number, step: number) {
+  const isLength = unit === 'm'
+  // Un champ plus fin que le mm garde ses chiffres en plus (précision 4 en m → 0,1 mm).
+  const displayPrecision = isLength ? Math.max(CM_FRACTION_DIGITS, precision - 2) : precision
+  const toDisplay = (stored: number) => (isLength ? stored * CM_PER_M : stored)
+  const toStored = (display: number) => (isLength ? display / CM_PER_M : display)
   const roundStored = (stored: number) =>
     toStored(Number.parseFloat(toDisplay(stored).toFixed(displayPrecision)))
 
   return {
-    isImperial,
-    displayUnit,
-    parseUnit,
+    displayUnit: isLength ? 'cm' : unit,
+    parseUnit: isLength ? 'cm' : undefined,
     precision: displayPrecision,
-    minPrecision,
-    step: displayStep,
+    // `280`, `280,5` : pas de `,0` inutile en cm.
+    minPrecision: isLength ? 0 : displayPrecision,
+    step: isLength ? step * CM_PER_M : step,
     toDisplay,
     toStored,
     roundStored,

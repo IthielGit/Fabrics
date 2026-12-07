@@ -42,6 +42,7 @@ import {
   wallSupportForNodes,
   type ZoneNode,
 } from '@fabrics/core'
+import { formatSceneLength } from '@fabrics/core/units'
 import { doorGlazingFraction, doorOperationForIfc } from './door-operation'
 import { type IfcExportExtensions, writeExtensions } from './extensions'
 import {
@@ -1043,7 +1044,7 @@ export function buildIfcExport(input: IfcExportInput): IfcExportResult {
         const layerSet = step.add(
           'IFCMATERIALLAYERSET',
           layers,
-          stack?.name ?? `Wall ${Math.round(thickness * 1000)} mm`,
+          stack?.name ?? `Wall ${formatSceneLength(thickness)}`,
           null,
         )
         usage = {

@@ -1,3 +1,5 @@
+import { LENGTH_INPUT_UNIT } from '@fabrics/core/units'
+
 export type BlockTransformAxis = 'x' | 'y' | 'z'
 export type BlockTransformPlane = 'xy' | 'xz' | 'yz'
 export type BlockTransformOperation = 'translate' | 'rotate' | 'scale'
@@ -62,14 +64,16 @@ export function blockTransformNumericValue(
   if (input === '' || input === '-' || input === '.' || input === '-.') return null
   const value = Number(input)
   if (!Number.isFinite(value)) return null
-  return operation === 'rotate' ? (value * Math.PI) / 180 : value
+  // Un déplacement tapé est en cm (règle des unités), la scène est en mètres.
+  return operation === 'rotate' ? (value * Math.PI) / 180 : operation === 'translate' ? value / 100 : value
 }
 
 export function blockTransformDisplayValue(
   operation: BlockTransformOperation,
   value: number,
 ): string {
-  const displayed = operation === 'rotate' ? (value * 180) / Math.PI : value
+  const displayed =
+    operation === 'rotate' ? (value * 180) / Math.PI : operation === 'translate' ? value * 100 : value
   return String(Math.round(displayed * 1000) / 1000)
 }
 
@@ -193,7 +197,7 @@ export function blockModalTransformStatus(
   const typedValue = typedInput
     ? ` · ${typedInput}${
         activeTransform.operation === 'translate'
-          ? ' m'
+          ? ` ${LENGTH_INPUT_UNIT}`
           : activeTransform.operation === 'rotate'
             ? '°'
             : '×'

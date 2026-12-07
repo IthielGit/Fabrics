@@ -1,5 +1,6 @@
 import { formatNumber, parseLocalizedNumber } from '../i18n/format'
 import type { MeasurementPoint } from '../schema'
+import { formatSceneArea, formatSceneLength, formatSceneVolume } from '../units/format'
 
 export type LinearUnit = 'metric' | 'imperial'
 export type MetricNotation = 'meters' | 'centimeters' | 'millimeters'
@@ -8,7 +9,7 @@ export function isMetricNotation(value: unknown): value is MetricNotation {
   return value === 'meters' || value === 'centimeters' || value === 'millimeters'
 }
 
-/** Unknown values fall back to metres (Pascal's original default). */
+/** Unknown values fall back to metres (the original default). */
 export function normalizeMetricNotation(value: unknown): MetricNotation {
   return isMetricNotation(value) ? value : 'meters'
 }
@@ -27,8 +28,8 @@ export function fineMetricUnit(
 }
 
 /**
- * Display defaults a host app can pin (Fabrics: always centimetres, areas to 2 decimals). Used when
- * a caller passes no explicit notation / precision. `locked` asks UIs to hide the unit picker.
+ * Réglages d'affichage de Fabrics (M24 bis, U4) : centimètres, surfaces à 2 décimales, et `locked`
+ * qui masque les anciens menus d'unités (retirés en U9). Fixes : plus de réglage par l'hôte.
  */
 export type MeasurementDisplayDefaults = {
   metricNotation: MetricNotation
@@ -36,15 +37,11 @@ export type MeasurementDisplayDefaults = {
   locked: boolean
 }
 
-let measurementDisplayDefaults: MeasurementDisplayDefaults = {
-  metricNotation: 'meters',
-  areaFractionDigits: 1,
-  locked: false,
-}
-
-export function configureMeasurementDisplay(defaults: Partial<MeasurementDisplayDefaults>): void {
-  measurementDisplayDefaults = { ...measurementDisplayDefaults, ...defaults }
-}
+const measurementDisplayDefaults: MeasurementDisplayDefaults = Object.freeze({
+  metricNotation: 'centimeters',
+  areaFractionDigits: 2,
+  locked: true,
+})
 
 export function getMeasurementDisplayDefaults(): MeasurementDisplayDefaults {
   return measurementDisplayDefaults
@@ -193,6 +190,8 @@ export function formatAreaLabel(
   fractionDigits = measurementDisplayDefaults.areaFractionDigits,
 ): string {
   if (!Number.isFinite(squareMeters)) return '--'
+  // Fabrics : toujours `12,40 m²`, par la mise en forme unique (M24 bis, U4).
+  if (unit === 'metric') return formatSceneArea(squareMeters)
 
   return `${formatNumber(squareMetersToAreaUnit(squareMeters, unit), {
     min: fractionDigits,
@@ -214,6 +213,7 @@ export function formatVolumeLabel(
   fractionDigits = 1,
 ): string {
   if (!Number.isFinite(cubicMeters)) return '--'
+  if (unit === 'metric') return formatSceneVolume(cubicMeters)
 
   return `${formatNumber(cubicMetersToVolumeUnit(cubicMeters, unit), {
     min: fractionDigits,
@@ -224,7 +224,7 @@ export function formatVolumeLabel(
 export function formatLinearMeasurement(
   meters: number,
   unit: LinearUnit,
-  metricNotation: MetricNotation = measurementDisplayDefaults.metricNotation,
+  _metricNotation?: MetricNotation,
 ): string {
   if (!Number.isFinite(meters)) return '--'
 
@@ -244,22 +244,9 @@ export function formatLinearMeasurement(
     return `${sign}${wholeFeet}'${inches}"`
   }
 
-  // A host-locked notation (Fabrics: cm) wins over a stored or passed one (old documents saved `meters`).
-  const fine = fineMetricUnit(
-    measurementDisplayDefaults.locked ? measurementDisplayDefaults.metricNotation : metricNotation,
-  )
-  if (fine) {
-    // Rounded to the millimetre in both notations (`280,5cm`, `2805mm`).
-    const step = 10 ** fine.fractionDigits
-    const rounded = Math.round(absoluteMeters * fine.factor * step) / step
-    const sign = meters < 0 && rounded !== 0 ? '-' : ''
-    return `${sign}${formatNumber(rounded, { max: fine.fractionDigits })}${fine.label}`
-  }
-
-  const roundedMeters = Number.parseFloat(absoluteMeters.toFixed(2))
-  const sign = meters < 0 && roundedMeters !== 0 ? '-' : ''
-
-  return `${sign}${formatNumber(roundedMeters, { max: 2 })}m`
+  // Fabrics : toujours en cm avec une espace (`280 cm`, `280,5 cm`), par la mise en forme unique
+  // (M24 bis, U4). La notation passée (anciens documents en `meters`) est ignorée.
+  return formatSceneLength(meters)
 }
 
 export function formatAngleRadians(angle: number) {

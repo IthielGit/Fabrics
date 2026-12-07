@@ -69,7 +69,7 @@ describe('formatConstructionLength', () => {
   })
 
   test('keeps metric output concise', () => {
-    expect(formatConstructionLength(3.456, 'metric')).toBe('3.46m')
+    expect(formatConstructionLength(3.456, 'metric')).toBe('345,6')
     expect(formatConstructionLength(Number.NaN, 'metric')).toBe('--')
   })
 })
@@ -89,7 +89,7 @@ describe('buildWallConstructionDimensions', () => {
       segments: [
         {
           end: [10, -0.1],
-          text: '1m',
+          text: '100',
         },
       ],
     })
@@ -121,7 +121,7 @@ describe('buildWallConstructionDimensions', () => {
 
     expect(dimensions).toHaveLength(6)
     expect(dimensions.map((entry) => entry.kind)).toEqual(Array(6).fill('dimension-string'))
-    expect(dimensionTexts(dimensions)).toEqual(['1.5m', '1m', '2.5m', '2m', '3m', '10m'])
+    expect(dimensionTexts(dimensions)).toEqual(['150', '100', '250', '200', '300', '1000'])
     expect(dimensions.at(-1)).toMatchObject({
       kind: 'dimension-string',
       offsetNormal: [0, 1],
@@ -151,7 +151,7 @@ describe('buildWallConstructionDimensions', () => {
       standard,
     })
 
-    expect(dimensionTexts(dimensions)).toEqual(['1500', '1000', '7500', '10000'])
+    expect(dimensionTexts(dimensions)).toEqual(['150', '100', '750', '1000'])
     expect(dimensions[0]).toMatchObject({
       kind: 'dimension-string',
       offsetDistance: 0.7,
@@ -262,10 +262,10 @@ describe('buildLevelWallConstructionDimensionPlan', () => {
 
     expect(leftFacade.map((entry) => entry.tier)).toEqual(['jogs', 'jogs', 'jogs', 'overall'])
     expect(dimensionTexts(renderPlannedConstructionDimensions(leftFacade, 'metric'))).toEqual([
-      '6m',
-      '12m',
-      '6m',
-      '24.2m',
+      '600',
+      '1200',
+      '600',
+      '2420',
     ])
     const jogs = leftFacade.filter((entry) => entry.tier === 'jogs')
     const overall = leftFacade.find((entry) => entry.tier === 'overall')
@@ -320,14 +320,14 @@ describe('buildLevelWallConstructionDimensionPlan', () => {
       0.62, 0.62, 1.24, 1.24, 1.24, 1.86, 1.86, 2.48,
     ])
     expect(dimensionTexts(renderPlannedConstructionDimensions(exteriorPlanned, 'metric'))).toEqual([
-      '1m',
-      '2m',
-      '2m',
-      '4m',
-      '4m',
-      '3.9m',
-      '6.1m',
-      '10m',
+      '100',
+      '200',
+      '200',
+      '400',
+      '400',
+      '390',
+      '610',
+      '1000',
     ])
     expect(exteriorPlanned.at(-1)).toMatchObject({
       start: [0, 0.1],
@@ -363,7 +363,7 @@ describe('buildLevelWallConstructionDimensionPlan', () => {
     expect(exteriorPlanned.map((entry) => entry.tier)).toEqual(['overall'])
     expect(Number(exteriorPlanned[0]?.offsetDistance.toFixed(2))).toBe(0.55)
     expect(dimensionTexts(renderPlannedConstructionDimensions(exteriorPlanned, 'metric'))).toEqual([
-      '10m',
+      '1000',
     ])
     expect(
       (plan.get(partition.id) ?? []).every((entry) => entry.tier === 'interior-overall'),
@@ -417,10 +417,10 @@ describe('buildLevelWallConstructionDimensionPlan', () => {
       'overall',
     ])
     expect(dimensionTexts(renderPlannedConstructionDimensions(planned, 'metric'))).toEqual([
-      'RO 1.2m',
-      '2m',
-      '8m',
-      '10m',
+      'RO 120',
+      '200',
+      '800',
+      '1000',
     ])
   })
 
@@ -443,8 +443,8 @@ describe('buildLevelWallConstructionDimensionPlan', () => {
 
     expect(planned.map((entry) => entry.tier)).toEqual(['opening-widths', 'overall'])
     expect(dimensionTexts(renderPlannedConstructionDimensions(planned, 'metric'))).toEqual([
-      'MO 1.4m',
-      '10m',
+      'MO 140',
+      '1000',
     ])
   })
 
@@ -464,9 +464,9 @@ describe('buildLevelWallConstructionDimensionPlan', () => {
 
     expect(planned.map((entry) => entry.tier)).toEqual(['openings', 'openings', 'overall'])
     expect(dimensionTexts(renderPlannedConstructionDimensions(planned, 'metric'))).toEqual([
-      '2m',
-      '8m',
-      '10m',
+      '200',
+      '800',
+      '1000',
     ])
   })
 
@@ -494,10 +494,10 @@ describe('buildLevelWallConstructionDimensionPlan', () => {
       'overall',
     ])
     expect(dimensionTexts(renderPlannedConstructionDimensions(planned, 'metric'))).toEqual([
-      'FO 0.95m',
-      '5m',
-      '5m',
-      '10m',
+      'FO 95',
+      '500',
+      '500',
+      '1000',
     ])
   })
 
@@ -563,10 +563,10 @@ describe('buildLevelWallConstructionDimensionPlan', () => {
 
     expect([...plan.keys()]).toEqual([first.id])
     expect(dimensionTexts(renderPlannedConstructionDimensions(exteriorPlanned, 'metric'))).toEqual([
-      '1m',
-      '7m',
-      '3m',
-      '10m',
+      '100',
+      '700',
+      '300',
+      '1000',
     ])
   })
 
@@ -638,12 +638,12 @@ describe('buildLevelWallConstructionDimensionPlan', () => {
       'interior-overall',
     ])
     expect(dimensionTexts(renderPlannedConstructionDimensions(planned, 'metric'))).toEqual([
-      '1.5m',
-      '1m',
-      '2.5m',
-      '2m',
-      '3m',
-      '10m',
+      '150',
+      '100',
+      '250',
+      '200',
+      '300',
+      '1000',
     ])
     expect(planned[0]).toMatchObject({
       start: [0, 4.1],
@@ -721,7 +721,7 @@ describe('buildLevelWallConstructionDimensionPlan', () => {
       expect(roomSideDimensions.length).toBeGreaterThan(0)
       expect(
         dimensionTexts(renderPlannedConstructionDimensions(roomSideDimensions, 'metric')),
-      ).toContain(`${width}m`)
+      ).toContain(String(Math.round(width * 100)))
     }
   })
 
@@ -777,9 +777,9 @@ describe('buildLevelWallConstructionDimensionPlan', () => {
       return dimensionTexts(renderPlannedConstructionDimensions(roomSideDimensions, 'metric'))
     }
 
-    expect(roomSideTexts(straight)).toEqual(expect.arrayContaining(['1.2m', '1.5m']))
-    expect(roomSideTexts(curved)).toEqual(expect.arrayContaining(['1.2m', '1.5m']))
-    expect(roomSideTexts(reverseCurve)).toEqual(expect.arrayContaining(['1.2m', '1.5m']))
+    expect(roomSideTexts(straight)).toEqual(expect.arrayContaining(['120', '150']))
+    expect(roomSideTexts(curved)).toEqual(expect.arrayContaining(['120', '150']))
+    expect(roomSideTexts(reverseCurve)).toEqual(expect.arrayContaining(['120', '150']))
   })
 
   test('starts and ends an interior opening chain at the adjacent wall faces', () => {
@@ -829,12 +829,12 @@ describe('buildLevelWallConstructionDimensionPlan', () => {
       end: [9.9, 4.1],
     })
     expect(dimensionTexts(renderPlannedConstructionDimensions(planned, 'metric'))).toEqual([
-      '1.3m',
-      '1m',
-      '2.5m',
-      '2m',
-      '2.9m',
-      '9.7m',
+      '130',
+      '100',
+      '250',
+      '200',
+      '290',
+      '970',
     ])
   })
 
@@ -877,12 +877,12 @@ describe('buildLevelWallConstructionDimensionPlan', () => {
       'interior-overall',
     ])
     expect(dimensionTexts(renderPlannedConstructionDimensions(planned, 'metric'))).toEqual([
-      '1.5m',
-      '1m',
-      '2.5m',
-      '2m',
-      '3m',
-      '10m',
+      '150',
+      '100',
+      '250',
+      '200',
+      '300',
+      '1000',
     ])
   })
 
@@ -944,12 +944,12 @@ describe('buildLevelWallConstructionDimensionPlan', () => {
       'interior-overall',
     ])
     expect(dimensionTexts(renderPlannedConstructionDimensions(planned, 'metric'))).toEqual([
-      '1.4m',
-      '1m',
-      '2.5m',
-      '2m',
-      '2.9m',
-      '9.8m',
+      '140',
+      '100',
+      '250',
+      '200',
+      '290',
+      '980',
     ])
   })
 
@@ -1002,7 +1002,7 @@ describe('buildLevelWallConstructionDimensionPlan', () => {
           'metric',
         ),
       ),
-    ).toEqual(['2.95m', '3.85m', '3.2m'])
+    ).toEqual(['295', '385', '320'])
   })
 
   test('chains stepped facade projections on one exterior baseline', () => {
@@ -1021,7 +1021,7 @@ describe('buildLevelWallConstructionDimensionPlan', () => {
     const rendered = renderPlannedConstructionDimensions(planned, 'metric')
 
     expect(planned.map((entry) => entry.tier)).toEqual(['jogs', 'jogs', 'overall'])
-    expect(dimensionTexts(rendered)).toEqual(['4m', '6m', '10m'])
+    expect(dimensionTexts(rendered)).toEqual(['400', '600', '1000'])
     const jogs = planned.filter((entry) => entry.tier === 'jogs')
     expect(jogs).toEqual([
       expect.objectContaining({
@@ -1083,10 +1083,10 @@ describe('buildLevelWallConstructionDimensionPlan', () => {
       'structural-overall',
     ])
     expect(dimensionTexts(renderPlannedConstructionDimensions(planned, 'metric'))).toEqual([
-      '6m',
-      '6m',
-      '10.2m',
-      '12m',
+      '600',
+      '600',
+      '1020',
+      '1200',
     ])
     expect(planned[0]).toMatchObject({
       start: [-1, 2],
@@ -1198,7 +1198,7 @@ describe('buildLevelWallConstructionDimensionPlan', () => {
     ])
     expect(
       dimensionTexts(renderPlannedConstructionDimensions(interiorDimensions, 'metric')),
-    ).toEqual(['1m', '1m', '0.5m', '1m', '2.4m', '5.9m'])
+    ).toEqual(['100', '100', '50', '100', '240', '590'])
   })
 
   test('keeps disconnected collinear facade runs independent', () => {

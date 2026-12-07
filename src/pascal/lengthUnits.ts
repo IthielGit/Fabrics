@@ -1,8 +1,6 @@
-// Unités de l'éditeur de Pascal : longueurs en cm (une décimale au besoin, `280`, `280,5`), surfaces
-// en m² à 2 décimales, partout (étiquettes, cotes, panneaux, saisie au clavier). Choix de
-// l'utilisateur du 2026-12-05 (avant : mm entiers, M19 B1). Pascal stocke en mètres (D79) ; seule
-// sa notation d'affichage est réglée ici.
-import { configureMeasurementDisplay } from '@fabrics/core'
+// Unités de l'éditeur : longueurs en cm, surfaces en m² (choix de l'utilisateur du 2026-12-05). La mise
+// en forme est faite par la fonction unique de `@fabrics/core/units` (M24 bis, U4) ; ici, on garde
+// seulement le réglage d'unités de la vue en cm, pour la saisie au clavier (un nombre seul = des cm).
 import { useViewer } from '@fabrics/viewer'
 
 interface UnitState {
@@ -22,12 +20,10 @@ export function centimetrePatch(state: UnitState): Partial<UnitState> | null {
 
 let pinned = false
 
-/** Verrouille Pascal en cm : réglages par défaut du moteur et réglage d'unités de la vue. */
+/** Garde le réglage d'unités de la vue en cm. */
 export function pinCentimetres(): void {
   if (pinned) return
   pinned = true
-  // Formatage par défaut (étiquettes sans notation explicite) et menu d'unités masqué.
-  configureMeasurementDisplay({ metricNotation: 'centimeters', areaFractionDigits: 2, locked: true })
   const enforce = (state: UnitState) => {
     const patch = centimetrePatch(state)
     if (patch) useViewer.setState(patch)

@@ -1,3 +1,4 @@
+import { formatSceneArea } from '@fabrics/core/units'
 import {
   type AnyNode,
   deriveZoneQuantityReport,
@@ -76,7 +77,7 @@ function valueOrDash(value: string): string {
 
 function formatRoomArea(squareMeters: number, unit: ConstructionLinearUnit): string {
   if (!Number.isFinite(squareMeters)) return '—'
-  if (unit === 'metric') return `${squareMeters.toFixed(2)} m²`
+  if (unit === 'metric') return formatSceneArea(squareMeters)
   return `${(squareMeters * SQUARE_FEET_PER_SQUARE_METER).toFixed(1)} ft²`
 }
 

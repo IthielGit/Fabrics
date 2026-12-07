@@ -82,7 +82,8 @@ describe('block modal transform', () => {
   })
 
   test('formats live values in the operation user-facing unit', () => {
-    expect(blockTransformDisplayValue('translate', 1.23456)).toBe('1.235')
+    // Un déplacement se lit et se tape en cm (M24 bis, U4).
+    expect(blockTransformDisplayValue('translate', 1.23456)).toBe('123.456')
     expect(blockTransformDisplayValue('rotate', Math.PI / 2)).toBe('90')
     expect(blockTransformDisplayValue('scale', 1.25)).toBe('1.25')
   })
@@ -106,7 +107,7 @@ describe('block modal transform', () => {
   })
 
   test('interprets typed distance, angle, and scale values in their user-facing units', () => {
-    expect(blockTransformNumericValue('2.5', 'translate')).toBe(2.5)
+    expect(blockTransformNumericValue('250', 'translate')).toBe(2.5)
     expect(blockTransformNumericValue('-45', 'rotate')).toBeCloseTo(-Math.PI / 4)
     expect(blockTransformNumericValue('1.25', 'scale')).toBe(1.25)
     expect(blockTransformNumericValue('-', 'translate')).toBeNull()
@@ -115,7 +116,7 @@ describe('block modal transform', () => {
   test('includes the typed value in modal feedback', () => {
     expect(
       blockModalTransformStatus({ operation: 'translate', constraint: 'z' }, '-1.25', 'exact'),
-    ).toBe('Move · Z axis · -1.25 m · Exact · X/Y/Z constrains · click applies · Esc cancels')
+    ).toBe('Move · Z axis · -1.25 cm · Exact · X/Y/Z constrains · click applies · Esc cancels')
     expect(blockModalTransformStatus({ operation: 'rotate', constraint: 'y' }, '45', 'angle')).toBe(
       'Rotate · Y axis · 45° · Angle snap · X/Y/Z constrains · click applies · Esc cancels',
     )

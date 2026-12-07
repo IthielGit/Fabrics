@@ -29,7 +29,7 @@ const end = (overrides: Partial<OpenWallEnd>): OpenWallEnd => ({
 describe('open wall end labels', () => {
   test('name the problem with the distance a person would say', () => {
     expect(openWallEndLabel(end({ reason: 'gap', gap: 0.04 }), 'metric')).toBe('4 cm gap')
-    expect(openWallEndLabel(end({ reason: 'gap', gap: 0.004 }), 'metric')).toBe('4 mm gap')
+    expect(openWallEndLabel(end({ reason: 'gap', gap: 0.004 }), 'metric')).toBe('0,4 cm gap')
     expect(
       openWallEndLabel(
         end({
@@ -58,7 +58,7 @@ describe('open wall end labels', () => {
   test('imperial distances read in inches below a foot', () => {
     expect(formatOpenWallEndDistance(0.0381, 'imperial')).toBe('1.5"')
     expect(formatOpenWallEndDistance(0.2, 'imperial')).toBe('7.9"')
-    expect(formatOpenWallEndDistance(1.2, 'metric')).toBe('1.2m')
+    expect(formatOpenWallEndDistance(1.2, 'metric')).toBe('120 cm')
   })
 })
 

@@ -525,7 +525,8 @@ for (const finish of ['Escape', 'Enter'])
       await act(async () => {
         expect(beginFaceOperation('extrude')).toBe(true)
       })
-      for (const key of ['0', '.', '5'])
+      // 50 cm : une saisie sans unité est en cm.
+      for (const key of ['5', '0'])
         await act(async () =>
           window.dispatchEvent(Object.assign(new Event('keydown', { cancelable: true }), { key })),
         )

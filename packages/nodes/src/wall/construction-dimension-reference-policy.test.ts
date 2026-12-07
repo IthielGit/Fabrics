@@ -151,10 +151,10 @@ describe('automatic wall dimension reference policy', () => {
 
     // Outside: the facade strings (top and bottom: the partition located on
     // the facade, then the overall size; left and right: the overall size).
-    const facade = ['4.04m', '0.12m', '6.04m', '10.2m']
-    const outside = [...facade, '6.2m', ...facade, '6.2m']
+    const facade = ['404', '12', '604', '1020']
+    const outside = [...facade, '620', ...facade, '620']
     // Inside: the partition's clear span, inside face to inside face.
-    const inside = ['5.8m']
+    const inside = ['580']
 
     expect(texts('exterior').sort()).toEqual(outside.sort())
     expect(texts('interior')).toEqual(inside)
@@ -197,7 +197,7 @@ describe('automatic wall dimension reference policy', () => {
     expect(dimensionString?.kind).toBe('dimension-string')
     if (dimensionString?.kind !== 'dimension-string') return
     expect(dimensionString.segments).toHaveLength(2)
-    expect(dimensionString.segments.map((segment) => segment.text)).not.toContain('0.12m')
+    expect(dimensionString.segments.map((segment) => segment.text)).not.toContain('12')
   })
 
   test('uses the same left or top stud face from opposing sides of the plan', () => {

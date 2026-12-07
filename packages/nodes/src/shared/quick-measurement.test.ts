@@ -104,7 +104,7 @@ describe('quick measurement reports', () => {
         children: [],
         parent: null,
       }),
-    ).toMatchObject({ text: '15.0m²' })
+    ).toMatchObject({ text: '15,00 m²' })
     const open = { ...room, enclosureStatus: 'open' as const }
     expect(zoneQuickMeasurement(open)).toBeNull()
     expect(

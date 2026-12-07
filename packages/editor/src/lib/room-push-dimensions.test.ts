@@ -341,8 +341,8 @@ describe('units', () => {
       ]),
     )
     const [dimension] = measure(room, wallAt(room, [6, 0], [6, 4]), [1, 0], 0)
-    expect(formatLinearMeasurement(dimension!.distance, 'metric')).toBe('5.8m')
-    expect(formatLinearMeasurement(dimension!.distance, 'metric', 'millimeters')).toBe('5800mm')
+    expect(formatLinearMeasurement(dimension!.distance, 'metric')).toBe('580 cm')
+    expect(formatLinearMeasurement(dimension!.distance, 'metric', 'millimeters')).toBe('580 cm')
     expect(formatLinearMeasurement(dimension!.distance, 'imperial')).toBe(`19'0"`)
   })
 })

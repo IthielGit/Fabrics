@@ -1,4 +1,5 @@
 import { formatLinearMeasurement } from '@fabrics/core'
+import { formatLengthPair, mToMm } from '@fabrics/core/units'
 import type { Rect, ScreenPoint } from './types'
 
 // A region is a view, not a selection (spec 2.3, "A region is a view, not a selection"): a
@@ -80,7 +81,7 @@ export function formatRegionSize(
 ): string {
   if (unit === 'imperial')
     return `${formatLinearMeasurement(size.width, 'imperial')} × ${formatLinearMeasurement(size.depth, 'imperial')}`
-  return `${size.width.toFixed(1)} × ${size.depth.toFixed(1)} m`
+  return formatLengthPair(mToMm(size.width), mToMm(size.depth))
 }
 
 const overlapArea = (a: Rect, b: Rect) =>

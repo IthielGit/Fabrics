@@ -1,3 +1,5 @@
+import { formatSceneLength } from '@fabrics/core/units'
+
 export type BlockToolbarMode = 'vertex' | 'edge' | 'face'
 export type BlockScaleAxis = 'uniform' | 'x' | 'y' | 'z'
 export type BlockTransformTool = 'transform' | 'loop-cut' | 'bevel'
@@ -74,8 +76,7 @@ export function blockComponentStatus({
     return `Loop Cut · ${loopCutCount} cut${loopCutCount === 1 ? '' : 's'} · factor ${loopCutFactor.toFixed(2)} · click or drag an edge · release applies · wheel changes count`
   }
   if (tool === 'bevel') {
-    const width = String(Math.round(bevelWidth * 1000) / 1000)
-    return `Bevel · width ${width} m · ${bevelSegments} segments · drag changes width · wheel changes segments`
+    return `Bevel · width ${formatSceneLength(bevelWidth)} · ${bevelSegments} segments · drag changes width · wheel changes segments`
   }
   return selectedCount === 0 ? `Click a ${mode} to select it` : null
 }

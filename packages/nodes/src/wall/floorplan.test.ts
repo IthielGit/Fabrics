@@ -154,11 +154,11 @@ describe('buildWallFloorplan render purpose', () => {
           )
         : []
 
-    expect(texts(edit)).toContain('4m')
-    expect(texts(document)).toContain('4000')
+    expect(texts(edit)).toContain('400')
+    expect(texts(document)).toContain('400')
   })
 
-  test('uses the live millimeter notation in edit mode', () => {
+  test('uses the live centimetre notation in edit mode', () => {
     const edit = buildWallFloorplan(wall, context('edit', false, 'millimeters'))
     const texts = edit
       ? flatten(edit).flatMap((entry) =>
@@ -166,7 +166,7 @@ describe('buildWallFloorplan render purpose', () => {
         )
       : []
 
-    expect(texts).toContain('4000')
+    expect(texts).toContain('400')
   })
 
   test('does not construct automatic wall dimensions when presentation disables them', () => {
@@ -210,7 +210,7 @@ describe('buildWallFloorplan render purpose', () => {
     expect(entries.find((entry) => entry.kind === 'dimension-label')).toBeUndefined()
     expect(entries.find((entry) => entry.kind === 'dimension-string')).toMatchObject({
       kind: 'dimension-string',
-      segments: [{ text: '1m' }],
+      segments: [{ text: '100' }],
     })
   })
 

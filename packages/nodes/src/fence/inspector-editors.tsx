@@ -5,7 +5,6 @@ import {
   clampFencePicketRailProjection,
   type FenceNode,
   findLevelAncestorId,
-  formatFixed,
   getClampedWallCurveOffset,
   getFenceCenterlineLength,
   getFenceControlHandle,
@@ -22,6 +21,7 @@ import {
   usePascalI18n,
   useScene,
 } from '@fabrics/core'
+import { formatSceneLength } from '@fabrics/core/units'
 import { SliderControl } from '@fabrics/editor'
 
 export function FencePatternInfo({ node }: { node: FenceNode }) {
@@ -304,11 +304,11 @@ export function FencePathEditor({
       <p>
         {i18n._({
           id: 'node.fence.inspectorEditors.pathSummary',
-          message: '{count, plural, one {{number} point} other {{number} points}} · {length} m',
+          message: '{count, plural, one {{number} point} other {{number} points}} · {length}',
           values: {
             count: path.length,
             number: String(path.length),
-            length: formatFixed(getFenceCenterlineLength(node), 2, i18n.getLocale()),
+            length: formatSceneLength(getFenceCenterlineLength(node)),
           },
         })}
       </p>

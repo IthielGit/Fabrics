@@ -78,7 +78,7 @@ describe('buildRoomClearDimensions', () => {
     const result = dimensions(buildRoomClearDimensions(zone, context))
 
     expect(result).toHaveLength(2)
-    expect(result.map((entry) => entry.text).sort()).toEqual(['2.8m', '3.8m'])
+    expect(result.map((entry) => entry.text).sort()).toEqual(['280', '380'])
     expect(result.every((entry) => entry.stroke === '#123456')).toBe(true)
     expect(result[0]?.start[0]).toBeCloseTo(1.316)
     expect(result[0]?.start[1]).toBeCloseTo(0.1)
@@ -105,7 +105,7 @@ describe('buildRoomClearDimensions', () => {
       dimensions(buildRoomClearDimensions(zone, context))
         .map((entry) => entry.text)
         .sort(),
-    ).toEqual(['2.8m', '3.8m'])
+    ).toEqual(['280', '380'])
   })
 
   test('consolidates collinear wall segments before proving the clear rectangle', () => {
@@ -121,7 +121,7 @@ describe('buildRoomClearDimensions', () => {
       dimensions(buildRoomClearDimensions(zone, context))
         .map((entry) => entry.text)
         .sort(),
-    ).toEqual(['2.8m', '3.8m'])
+    ).toEqual(['280', '380'])
   })
 
   test('dimensions finish faces using each boundary wall thickness', () => {
@@ -146,7 +146,7 @@ describe('buildRoomClearDimensions', () => {
     )
 
     expect(result).toHaveLength(2)
-    expect(result.map((entry) => entry.text).sort()).toEqual(['2.76m', '3.76m'])
+    expect(result.map((entry) => entry.text).sort()).toEqual(['276', '376'])
   })
 
   test('adds a room-to-room finish-face dimension for adjacent rectangular rooms', () => {
@@ -212,8 +212,8 @@ describe('buildRoomClearDimensions', () => {
 
     const result = dimensions(buildRoomClearDimensions(zoneA, context))
 
-    expect(result.map((entry) => entry.text).sort()).toEqual(['2.76m', '3.76m', 'R-R 0.24m'])
-    expect(result.find((entry) => entry.text.startsWith('R-R'))?.text).toBe('R-R 0.24m')
+    expect(result.map((entry) => entry.text).sort()).toEqual(['276', '376', 'R-R 24'])
+    expect(result.find((entry) => entry.text.startsWith('R-R'))?.text).toBe('R-R 24')
   })
 
   test('dimensions proven rectilinear room bays beyond simple rectangles', () => {
@@ -228,7 +228,7 @@ describe('buildRoomClearDimensions', () => {
 
     const result = dimensions(buildRoomClearDimensions(zone, context))
 
-    expect(result.map((entry) => entry.text).sort()).toEqual(['1.8m', '1.8m', '3.8m', '3.8m'])
+    expect(result.map((entry) => entry.text).sort()).toEqual(['180', '180', '380', '380'])
   })
 
   test('suppresses dimensions when the room or requested policy is invalid', () => {

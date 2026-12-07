@@ -3,7 +3,6 @@
 import {
   type AnyNodeId,
   emitter,
-  formatFixed,
   type GridEvent,
   sceneRegistry,
   usePascalI18n,
@@ -26,6 +25,7 @@ import {
   useEditor,
   useInteractionScope,
 } from '@fabrics/editor'
+import { formatSceneLength, parseSceneLengthInput } from '@fabrics/core/units'
 import { LocalizedHtml as Html } from '@fabrics/viewer/ui'
 import { useThree } from '@react-three/fiber'
 import { type RefObject, useCallback, useEffect, useRef, useState } from 'react'
@@ -598,7 +598,7 @@ export function useDistributionRunTool(config: DistributionRunToolConfig) {
 
     const applyTypedLength = (resolved: ResolvedRunPoint): ResolvedRunPoint => {
       const currentStart = startRef.current
-      const typed = Number.parseFloat(lengthInputRef.current)
+      const typed = parseSceneLengthInput(lengthInputRef.current) ?? Number.NaN
       if (
         !currentStart ||
         configRef.current.routingMode === 'vertical' ||
@@ -919,10 +919,10 @@ export function useDistributionRunTool(config: DistributionRunToolConfig) {
       setValidationMessage(
         currentStart &&
           typed &&
-          (!Number.isFinite(Number.parseFloat(typed)) || Number.parseFloat(typed) <= 0)
+          ((parseSceneLengthInput(typed) ?? 0) <= 0)
           ? 'Enter a positive length'
           : currentStart && length < minimumLength
-            ? `Run must be at least ${minimumLength.toFixed(2)} m`
+            ? `Run must be at least ${formatSceneLength(minimumLength)}`
             : null,
       )
       setCursor(resolved.point)
@@ -1405,8 +1405,8 @@ export function DistributionRunCursor({
               <div className="rounded-full border border-border/60 bg-background/90 px-3 py-1 text-xs shadow-sm">
                 {i18n._({
                   id: 'editor.tools.distribution.distributionRunTool.targetElevation',
-                  message: 'Target elevation: {elevation} m · click or Enter to place',
-                  values: { elevation: formatFixed(cursor[1], 2, i18n.getLocale()) },
+                  message: 'Target elevation: {elevation} · click or Enter to place',
+                  values: { elevation: formatSceneLength(cursor[1]) },
                 })}
               </div>
             ) : start ? (
@@ -1415,7 +1415,7 @@ export function DistributionRunCursor({
                   i18n,
                   /* i18n */ {
                     id: 'editor.tools.distribution.distributionRunTool.lengthField',
-                    message: 'Length: {field} m',
+                    message: 'Length (cm): {field}',
                   },
                   'field',
                   <input

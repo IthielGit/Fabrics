@@ -2,12 +2,12 @@
 
 import {
   type AnyNode,
-  formatFixed,
   formatNumber,
   nodeRegistry,
   usePascalI18n,
   useScene,
 } from '@fabrics/core'
+import { formatSceneLength } from '@fabrics/core/units'
 import { pipeCollarOccupied } from '../pipe-segment/collar-connection'
 import { activatePipeCollarContinuation } from '../pipe-segment/continuation'
 
@@ -35,12 +35,12 @@ export default function PipeCollarInspector({ node }: { node: AnyNode }) {
             {i18n._({
               id: 'node.shared.pipeCollarInspector.collarButton',
               message:
-                '{port, select, inlet {Inlet} outlet {Outlet} branch {Branch} branch2 {Second branch} other {Collar {number}}} · {diameter} in · {elevation} m · {state, select, connected {Connected} other {Draw from collar}}',
+                '{port, select, inlet {Inlet} outlet {Outlet} branch {Branch} branch2 {Second branch} other {Collar {number}}} · {diameter} in · {elevation} · {state, select, connected {Connected} other {Draw from collar}}',
               values: {
                 port: port.id,
                 number: String(index + 1),
                 diameter: formatNumber(port.diameter, { locale: i18n.getLocale() }),
-                elevation: formatFixed(port.position[1], 3, i18n.getLocale()),
+                elevation: formatSceneLength(port.position[1]),
                 state: occupied ? 'connected' : 'open',
               },
             })}

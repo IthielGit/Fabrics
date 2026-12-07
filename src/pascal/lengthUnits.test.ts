@@ -20,10 +20,10 @@ describe('centimetrePatch', () => {
 describe('pinCentimetres', () => {
   it('affiche les longueurs en cm (une décimale au besoin) et les surfaces en m² à 2 décimales', () => {
     pinCentimetres()
-    expect(formatLinearMeasurement(2.8, 'metric')).toBe('280cm')
-    expect(formatLinearMeasurement(2.805, 'metric')).toMatch(/^280[.,]5cm$/)
-    expect(formatLinearMeasurement(40, 'metric')).toMatch(/^4\s?000cm$/)
-    expect(formatAreaLabel(31.85, 'metric')).toMatch(/^31[.,]85m²$/)
+    expect(formatLinearMeasurement(2.8, 'metric')).toBe('280 cm')
+    expect(formatLinearMeasurement(2.805, 'metric')).toBe('280,5 cm')
+    expect(formatLinearMeasurement(40, 'metric')).toBe('4000 cm')
+    expect(formatAreaLabel(31.85, 'metric')).toBe('31,85 m²')
   })
 
   it('remet la vue en cm si quelqu’un choisit les mètres ou les mm', () => {

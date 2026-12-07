@@ -75,8 +75,8 @@ describe('stair construction documentation', () => {
 
     expect(annotationTexts(geometry)).toEqual([
       'UP',
-      '10 R @ 0.25m · T 0.3m · CLR W 1.2m',
-      'RAIL BOTH @ 0.92m',
+      '10 R @ 25 · T 30 · CLR W 120',
+      'RAIL BOTH @ 92',
     ])
     expect(
       geometry.some(
@@ -116,9 +116,9 @@ describe('stair construction documentation', () => {
     const entry = buildFloorplanStairEntry(stair, [])!
 
     expect(annotationTexts(buildStairDocumentation(stair, entry, context()))).toEqual([
-      '12 R @ 0.25m · T(CL) 0.2m · CLR W 1.2m',
+      '12 R @ 25 · T(CL) 19,6 · CLR W 120',
       'UP',
-      'RAIL LEFT @ 1m',
+      'RAIL LEFT @ 100',
     ])
   })
 

@@ -75,7 +75,6 @@ export function MetricControl({
 }: MetricControlProps) {
   const locale = useLocale()
   const {
-    isImperial,
     displayUnit,
     parseUnit,
     precision,
@@ -276,7 +275,7 @@ export function MetricControl({
 
   const submitValue = useCallback(() => {
     const spec = lingoUnitSpec(unit)
-    const parsed = parseMetricInput(inputValue, unit, { isImperial, locale, parseUnit })
+    const parsed = parseMetricInput(inputValue, unit, { isImperial: false, locale, parseUnit })
     const stored = parsed === null ? null : spec ? parsed : toStoredValue(parsed)
     if (stored === null) {
       setInputValue(formatDisplayValue(toDisplayValue(value)))
@@ -288,7 +287,6 @@ export function MetricControl({
     inputValue,
     unit,
     locale,
-    isImperial,
     parseUnit,
     applyCommittedValue,
     clamp,
@@ -303,7 +301,7 @@ export function MetricControl({
     isEditing && spec
       ? measurementHint(inputValue, spec, {
           bareUnit: parseUnit ?? spec.unitId,
-          system: isImperial ? 'us' : 'metric',
+          system: 'metric',
           locale,
           displayUnit: parseUnit ?? spec.unitId,
           precision,

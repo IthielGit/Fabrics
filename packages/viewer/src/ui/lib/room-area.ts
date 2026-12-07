@@ -1,17 +1,6 @@
-import {
-  formatNumber,
-  getAreaUnitLabel,
-  getMeasurementDisplayDefaults,
-  type LinearUnit,
-  squareMetersToAreaUnit,
-} from '@fabrics/core'
+import { formatAreaLabel, type LinearUnit } from '@fabrics/core'
 
-export function formatRoomArea(squareMeters: number, unit: LinearUnit, locale?: string): string {
-  // Host-pinned precision (Fabrics: 2 decimals); 1 decimal by default.
-  const digits = getMeasurementDisplayDefaults().areaFractionDigits
-  return `${formatNumber(squareMetersToAreaUnit(squareMeters, unit), {
-    min: digits,
-    max: digits,
-    locale,
-  })} ${getAreaUnitLabel(unit)}`
+/** Surface d'une pièce : `12,40 m²`, par la mise en forme unique (M24 bis, U4). */
+export function formatRoomArea(squareMeters: number, unit: LinearUnit, _locale?: string): string {
+  return formatAreaLabel(squareMeters, unit)
 }

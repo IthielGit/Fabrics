@@ -4,7 +4,7 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## État actuel
 
-- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes), U1 (doublons visibles), U2 (une seule installation npm, déménagement, `@fabrics/*`), U3 (Vitest + oxlint pour tout le code, bun et Biome retirés). Suite : U4 à U10 enchaînés, essai à la fin (demande de l'utilisateur) ; mise en ligne à préparer avant l'essai final (commande de build Cloudflare).
+- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes), U1 (doublons visibles), U2 (une seule installation npm, déménagement, `@fabrics/*`), U3 (Vitest + oxlint pour tout le code, bun et Biome retirés), U4 (une seule mise en forme des unités). Suite : U5 à U10 enchaînés, essai à la fin (demande de l'utilisateur) ; mise en ligne à préparer avant l'essai final (commande de build Cloudflare).
 - **Jalon précédent :** M24 Contrôles qualité, performance et sécurité (gate G7), en cours depuis le 2026-11-28 (plan replanifié : `docs/phases/M24-plan.md`, décisions `M24-decisions.md`). Fait : contrôles (24.1), imports et exports sûrs (24.2), ne rien perdre (24.3, sauvegarde, journal d'audit). **Reste** (plan à six sous-lots, `docs/03-ROADMAP.md`) : 24.4 plans d'essai et anti-régression, 24.5 performance (seuils D24-1), 24.6 revue et gate G7. **À faire de l'utilisateur** : lancer `supabase/m24-audit.sql` dans Supabase ; valider D24-1 à D24-9. M23 Bibliothèque de prix et DQE **terminé et validé par l'utilisateur le 2026-11-27 : gate G6 validé** ; contrôle des scripts SQL ajouté à `npm run check:all` (PGlite). M22 Échanges IFC **terminé et validé par l'utilisateur le 2026-11-24** (essai dans le navigateur et HOUSE-01 dans 2 visionneuses : **gate G5 validé**). M21 : sous-lots faits, essai de l'utilisateur OK le 2026-11-24 ; **gate G4 encore ouvert** (revue d'un métreur à faire). M20 : tous les sous-lots faits, essai de l'utilisateur OK le 2026-11-23 ; **gate G3 encore ouvert** (mesure à la règle confirmée et revue d'un professionnel à faire). M19 terminé, **gate G2 validé PASS par l'utilisateur le 2026-11-21**.
 - **Branche :** tout le travail se fait sur la branche `pascal` (commit + push sur `pascal`). `main` est la version en ligne : chaque push la redéploie. On fusionne `pascal` dans `main` seulement avec l'accord explicite de l'utilisateur, après un `npm run check:all` réussi (mises à jour M17 → M24 mises en production le 2026-12-04, correctifs le 2026-12-05).
 - **Lot Performance :** lots 1 et 2 faits (lot 2 le 2026-12-04, essai de l'utilisateur à faire) ; lot 3 remis à plus tard (voir « Idées »).
@@ -54,6 +54,33 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 | M25 Assistant IA (G8) | à faire | |
 
 ## Journal
+
+### 2026-12-07 — M24 bis · U4 Unités : fait
+
+- **Une seule mise en forme et une seule saisie des unités (C5)** : `packages/core/src/units/format.ts`
+  (`@fabrics/core/units`). L'application (`src/features/units/format.ts` le réexporte), l'éditeur 2D/3D,
+  les panneaux, l'export IFC et les messages passent par lui. `measurement-format.ts` et `linear-display.ts`
+  y délèguent ; le doublon `formatLength` de l'i18n est retiré.
+- **Ce qui change à l'écran** : les derniers textes en mètres passent en cm (longueur d'un réseau,
+  altitude cible, clôture, pente et longueur des tuyaux, colliers, panneaux solaires, épaisseurs de
+  couche, mur rideau, hauteur de mur, façade de parcelle, biseau des blocs, noms des murs dans l'IFC).
+  Les distances tapées dans l'outil réseau et dans le déplacement des blocs se lisent en cm.
+  Catalogue français mis à jour (8 messages) et `pascalTexts.ts` recompilé.
+- **Garde 1 (unités) bloquante** : 0 écart exigé, sans fichier de référence (`baseline/unified/units.json`
+  supprimé, `--update` sans effet). **Exceptions jusqu'à M25** (commentées dans `scripts/check-unified.mjs`) :
+  textes destinés à l'assistant IA (outils de l'agent, refus de fusion de fenêtres, contrôles d'ouvertures,
+  implantation sur le terrain, objets procéduraux, champ d'usage) ; ils restent en mètres.
+- Catalogue anglais compilé (`messages.ts`) : seuls les 8 messages modifiés sont recompilés (sinon « 208 cm m ») ;
+  le reste et le repli `english-formatting-fallback.ts` ne sont pas régénérés (l'outil demande Bun, retiré en
+  U3 ; nettoyage en U8).
+- Tests mis à jour vers le nouveau format (cotes, mesures, épaisseurs, blocs, parcelle…).
+- La garde 1 attrape aussi les surfaces et volumes écrits à la main (`toFixed(2)} m²`, point au lieu de
+  virgule) : corrigés dans la nomenclature des pièces et `schedules.ts`. Référence IFC mise à jour : seul le
+  nom des couches change (`Wall 200 mm` → `Wall 20 cm`).
+- Fichiers : `packages/core/src/units/format.ts`, `packages/core/package.json`, `src/features/units/format.ts`,
+  `packages/core/src/utils/measurement-format.ts`, `packages/editor/src/lib/*`, `packages/nodes/src/*`,
+  `packages/ifc-converter/src/export/scene-to-ifc.ts`, catalogues Lingui, `scripts/check-unified.mjs`,
+  `baseline/unified/*`, `docs/{02-ARCHITECTURE,03-ROADMAP,capabilities,PROGRESS}.md`.
 
 ### 2026-12-06 — M24 bis · U3 Outils : fait
 

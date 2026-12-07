@@ -1,8 +1,6 @@
 import { noticeText } from '../../../lib/floor-region-session'
 import {
-  formatLength,
   formatLinearMeasurement,
-  getMeasurementDisplayDefaults,
   type MessageDescriptor,
   usePascalI18n,
 } from '@fabrics/core'
@@ -201,11 +199,7 @@ function SnappingChips({ context }: { context: SnapContext }) {
   const setGridSnapStep = useEditor((s) => s.setGridSnapStep)
 
   const gridActive = resolveSnapFlags(snappingMode).grid
-  // Host pinned centimetres or millimetres (Fabrics): "50cm" instead of "0.50 m".
-  const gridLengthLabel =
-    getMeasurementDisplayDefaults().metricNotation !== 'meters'
-      ? formatLinearMeasurement(gridSnapStep, 'metric')
-      : formatLength(gridSnapStep, 'm', { locale: i18n.getLocale(), min: 2, max: 2 })
+  const gridLengthLabel = formatLinearMeasurement(gridSnapStep, 'metric')
 
   return (
     <>

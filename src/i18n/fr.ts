@@ -1,7 +1,7 @@
 // Tous les textes d'interface de Fabrics (français).
 // Aucun texte affiché à l'utilisateur ne doit être écrit directement dans un composant.
 
-import { formatCmValue } from '../features/units/format'
+import { formatCmValue, formatLength, formatLengthPair } from '../features/units/format'
 import type { OpeningStyle } from '../types/document'
 import { LIBRARY_PREFAB_TEXTS, LIBRARY_SET_TEXTS, LIBRARY_SYMBOL_TEXTS } from './libraryTexts'
 
@@ -404,7 +404,7 @@ export const fr = {
     unitDeclared: (unit: string) => `Le fichier indique : ${unit}. Changez-la seulement si les dimensions ci-dessous sont fausses.`,
     unitMissing: 'Le fichier n’indique pas son unité : millimètres par défaut. Vérifiez les dimensions ci-dessous.',
     size: 'Dimensions',
-    sizeValue: (width: string, height: string) => `${width} × ${height} cm`,
+    sizeValue: (width: number, height: number) => formatLengthPair(width, height),
     count: 'Traits',
     textCount: 'Textes',
     level: 'Niveau',
@@ -909,7 +909,7 @@ export const fr = {
         treads: 'Nombre de girons',
         treadDepth: 'Giron (cm)',
         remark: 'Remarque',
-        tooShort: (millimeters: number) => `Trop court : ${formatCmValue(millimeters)} cm nécessaires`,
+        tooShort: (millimeters: number) => `Trop court : ${formatLength(millimeters)} nécessaires`,
         noLevelAbove: 'Aucun niveau au-dessus',
       },
       platforms: {
@@ -1295,7 +1295,7 @@ export const fr = {
     removedSet: 'Ensemble supprimé.',
     prefabBadge: 'Pièce',
     noResult: 'Aucun objet ne correspond à cette recherche.',
-    size: (width: number, depth: number) => `${formatCmValue(width)} × ${formatCmValue(depth)} cm`,
+    size: (width: number, depth: number) => formatLengthPair(width, depth),
     categories: {
       living: 'Séjour et salon',
       dining: 'Salle à manger',
@@ -1791,7 +1791,7 @@ export const fr = {
     shapes: { straight: 'Droit', l: 'En L', u: 'En U', curved: 'Balancé', spiral: 'Hélicoïdal' },
     shape: 'Forme',
     noLevelAbove: 'Aucun niveau au-dessus',
-    tooShort: (millimeters: number) => `Trop court : ${formatCmValue(millimeters)} cm nécessaires`,
+    tooShort: (millimeters: number) => `Trop court : ${formatLength(millimeters)} nécessaires`,
     lastLevelRefused: 'Impossible de poser un escalier ici : il n’y a pas de niveau au-dessus. Ajoutez d’abord un niveau.',
     width: 'Emmarchement',
     length: 'Longueur de la volée',
@@ -1815,7 +1815,7 @@ export const fr = {
     elevation: 'Hauteur du dessus',
     thickness: 'Épaisseur',
     thicknessHint: 'L’épaisseur ne dépasse jamais la hauteur du dessus.',
-    label: (elevation: number) => `+${formatCmValue(elevation)} cm`,
+    label: (elevation: number) => `+${formatLength(elevation)}`,
     area: 'Surface',
     volume: 'Volume',
   },
@@ -1881,7 +1881,7 @@ export const fr = {
     house: 'Maison',
     building: 'Grand bâtiment',
     plot: 'Terrain',
-    sizeCm: (width: number, height: number) => `${formatCmValue(width)} × ${formatCmValue(height)} cm`,
+    sizeCm: (width: number, height: number) => formatLengthPair(width, height),
     sizePx: (width: number, height: number) => `${width} × ${height} px`,
     unitPx: 'px',
   },
@@ -1890,7 +1890,7 @@ export const fr = {
     printScale: 'Échelle d’impression',
     printScaleOption: (scale: number) => `1:${scale}`,
     gridSize: 'Grille',
-    gridSizeOption: (millimeters: number) => `${formatCmValue(millimeters)} cm`,
+    gridSizeOption: (millimeters: number) => formatLength(millimeters),
     snapToGrid: 'Aimanter sur la grille',
     wallThickness: 'Épaisseur des murs',
     northAngle: 'Nord (sens horaire depuis le haut)',
@@ -2095,7 +2095,7 @@ export const fr = {
     furnitureSizes: 'Tailles courantes',
     furnitureFlip: 'Retourner (gauche / droite)',
     furnitureFixedSize: 'La taille de cet objet est fixe.',
-    furnitureLimits: (min: number, max: number) => `Entre ${formatCmValue(min)} et ${formatCmValue(max)} cm`,
+    furnitureLimits: (min: number, max: number) => `Entre ${formatLength(min)} et ${formatLength(max)}`,
     sectionLabel: 'Repère de la coupe',
     sectionFlip: 'Inverser le sens de vue',
     sectionHint: 'Les flèches montrent le sens de vue. Les lignes de coupe valent pour tous les niveaux ; la coupe se lit dans Vues.',

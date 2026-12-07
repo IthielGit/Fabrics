@@ -2,11 +2,11 @@
 
 import {
   type AnyNode,
-  formatFixed,
   type PipeFittingNode,
   PipeSegmentNode,
   usePascalI18n,
 } from '@fabrics/core'
+import { formatSceneLength } from '@fabrics/core/units'
 import {
   EDITOR_LAYER,
   triggerSFX,
@@ -595,11 +595,11 @@ const PipeSegmentTool = () => {
           displayStart && run.cursor
             ? i18n._({
                 id: 'node.pipeSegment.tool.gradeDetail',
-                message: '{grade} · Start {start} m · End {end} m above level',
+                message: '{grade} · Start {start} · End {end} above level',
                 values: {
                   grade: pipeGradeLabel(displayStart, run.cursor, i18n),
-                  start: formatFixed(displayStart[1], 3, i18n.getLocale()),
-                  end: formatFixed(run.cursor[1], 3, i18n.getLocale()),
+                  start: formatSceneLength(displayStart[1]),
+                  end: formatSceneLength(run.cursor[1]),
                 },
               })
             : undefined

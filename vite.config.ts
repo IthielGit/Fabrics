@@ -165,7 +165,7 @@ export default defineConfig({
     dedupe: ['react', 'react-dom', 'three', '@react-three/fiber'],
   },
   // collab-server/ a ses propres dépendances et ses propres tests (npm test dans ce dossier).
-  // packages/, apps/, plugins/, tooling/ et scripts/i18n* : tests sous bun (npm run test:pascal) jusqu'au lot U3.
+  // packages/, apps/, plugins/, tooling/ et scripts/i18n* : leurs tests tournent avec `npm run test:modules` (vitest.modules.config.ts).
   // `tmp/` : brouillons hors de Git (jamais lancés par la CI).
   test: { exclude: [...configDefaults.exclude, 'collab-server/**', 'packages/**', 'apps/**', 'plugins/**', 'tooling/**', 'scripts/i18n*.test.ts', 'tmp/**'] },
 })

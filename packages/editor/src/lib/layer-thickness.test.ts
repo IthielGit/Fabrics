@@ -13,7 +13,7 @@ test('summed depths read as fractions to the 1/16", like the deck beside them', 
     for (const depth of [deck, covering])
       expect(formatLayerDepth(depth, 'imperial')).toMatch(/^(\d+|\d+\/\d+|\d+-\d+\/\d+)"$/)
   }
-  expect(formatLayerDepth(0.0137, 'metric')).toBe('13.7 mm')
+  expect(formatLayerDepth(0.0137, 'metric')).toBe('1,4 cm')
 })
 
 test('a typed thickness still reads back as typed', () => {

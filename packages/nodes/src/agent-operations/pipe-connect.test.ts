@@ -116,7 +116,7 @@ test('the inspector names each collar and exposes its size and elevation', () =>
   expect(html).toContain('Draw from collar')
   expect(html).toContain('Inlet · 1.5 in')
   expect(html).toContain('Outlet · 1.5 in')
-  expect(html).toContain('2.030 m')
+  expect(html).toContain('203 cm')
 })
 
 test('collar connection works through MCP and undoes as one edit', async () => {

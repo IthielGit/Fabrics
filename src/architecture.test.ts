@@ -51,10 +51,11 @@ describe('architecture de Fabrics', () => {
 
   // M18 (ADR 0004) : un seul point d'entrée vers la scène Pascal, `src/features/scene/`.
   // M19 : `src/i18n/` (système de traduction de Pascal, A1) et `src/pascal/` (branchement de l'éditeur, A2).
+  // M24 bis (U4) : sauf `@fabrics/core/units`, la mise en forme unique des unités, permise partout.
   it("n'importe @fabrics/core que depuis src/features/scene/, src/i18n/ et src/pascal/", () => {
     const offenders = files.flatMap(([file, text]) =>
       importsOf(text)
-        .filter((spec) => spec.startsWith('@fabrics/core') && !file.startsWith('./features/scene/') && !file.startsWith('./i18n/') && !file.startsWith('./pascal/'))
+        .filter((spec) => spec.startsWith('@fabrics/core') && spec !== '@fabrics/core/units' && !file.startsWith('./features/scene/') && !file.startsWith('./i18n/') && !file.startsWith('./pascal/'))
         .map((spec) => `${file} → ${spec}`),
     )
     expect(offenders).toEqual([])

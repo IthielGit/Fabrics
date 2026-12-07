@@ -55,7 +55,7 @@ describe('contextual floor-plan dimensions', () => {
       kind: 'dimension',
       start: [0, 0.05],
       end: [4, 0.05],
-      text: '4m',
+      text: '400 cm',
     })
   })
 
@@ -90,8 +90,8 @@ describe('contextual floor-plan dimensions', () => {
     expect(buildWallContextualDimensions(wall, context(null, siblings))).toMatchObject({
       kind: 'group',
       children: [
-        { kind: 'dimension', offsetNormal: [-1, 0], start: [3.95, 0.05], text: '5.9m' },
-        { kind: 'dimension', offsetNormal: [1, 0], start: [4.05, -0.05], text: '6.1m' },
+        { kind: 'dimension', offsetNormal: [-1, 0], start: [3.95, 0.05], text: '590 cm' },
+        { kind: 'dimension', offsetNormal: [1, 0], start: [4.05, -0.05], text: '610 cm' },
       ],
     })
   })
@@ -105,10 +105,10 @@ describe('contextual floor-plan dimensions', () => {
     ]
     expect(
       buildWallContextualDimensions(wall, context(null, siblings, false, 'interior')),
-    ).toMatchObject({ kind: 'dimension', offsetNormal: [-1, 0], text: '5.9m' })
+    ).toMatchObject({ kind: 'dimension', offsetNormal: [-1, 0], text: '590 cm' })
     expect(
       buildWallContextualDimensions(wall, context(null, siblings, false, 'exterior')),
-    ).toMatchObject({ kind: 'dimension', offsetNormal: [1, 0], text: '6.1m' })
+    ).toMatchObject({ kind: 'dimension', offsetNormal: [1, 0], text: '610 cm' })
   })
 
   test('shows one internal-wall dimension between the connected stud faces', () => {
@@ -139,7 +139,7 @@ describe('contextual floor-plan dimensions', () => {
         start: [0, 0.1],
         end: [0, 3.9],
         offsetNormal: [-1, 0],
-        text: '3.8m',
+        text: '380 cm',
       }),
     )
   })
@@ -170,7 +170,7 @@ describe('contextual floor-plan dimensions', () => {
       start: [0.05, 0.1],
       end: [0.05, 3.9],
       offsetNormal: [1, 0],
-      text: '3.8m',
+      text: '380 cm',
     })
   })
 
@@ -205,7 +205,7 @@ describe('contextual floor-plan dimensions', () => {
       kind: 'dimension',
       start: [1.55, 0],
       end: [2.45, 0],
-      text: '0.9m',
+      text: '90 cm',
     })
   })
 
@@ -244,7 +244,7 @@ describe('contextual floor-plan dimensions', () => {
       offsetNormal: [0, -1],
       start: [1.5, 0],
       end: [2.5, 0],
-      text: '1m',
+      text: '100 cm',
     })
   })
 
@@ -282,7 +282,7 @@ describe('contextual floor-plan dimensions', () => {
 
     expect(
       geometry?.kind === 'dimension-string' ? geometry.segments.map((segment) => segment.text) : [],
-    ).toEqual(['2.4m', '1m', '2.4m'])
+    ).toEqual(['240 cm', '100 cm', '240 cm'])
   })
 
   test('shows room area at the polygon centroid', () => {
@@ -302,7 +302,7 @@ describe('contextual floor-plan dimensions', () => {
       kind: 'dimension-label',
       cx: 2,
       cy: 1.5,
-      text: '12.0m²',
+      text: '12,00 m²',
     })
   })
 
@@ -327,6 +327,6 @@ describe('contextual floor-plan dimensions', () => {
       geometry?.kind === 'group'
         ? geometry.children.map((child) => ('text' in child ? child.text : null))
         : [],
-    ).toEqual(['2.4m', '0.6m'])
+    ).toEqual(['240 cm', '60 cm'])
   })
 })

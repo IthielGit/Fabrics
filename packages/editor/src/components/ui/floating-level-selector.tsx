@@ -55,7 +55,6 @@ import {
   type LevelDuplicatePreset,
 } from '@fabrics/core/building'
 import {
-  formatNumber,
   roofLevelOrderBreach,
   servesAsRoofLevel,
   useLocale,
@@ -66,7 +65,7 @@ import { messageWithSlot } from '../../i18n/message-slot'
 import { addStoreyBelow, addStoreyOnTop, setGroundFloor } from '../../lib/add-storey'
 import { deleteLevelWithFallbackSelection } from '../../lib/level-selection'
 import { unitMemberLevels, leaveUnitFocus } from '../../lib/units'
-import { useLinearDisplay } from '../../lib/use-linear-display'
+import { formatCmValue, formatSceneLength, mToMm } from '@fabrics/core/units'
 import { cn } from '../../lib/utils'
 import { useIsMobile } from '@fabrics/viewer/ui'
 import { ActionButton } from './controls/action-button'
@@ -182,34 +181,16 @@ function LevelRow({
   const updateNode = useScene((s) => s.updateNode)
   const i18n = usePascalI18n()
   const locale = useLocale()
-  const { isImperial, toDisplay, displayUnit, precision: displayPrecision } = useLinearDisplay('m', 2)
 
   const storeyHeight = getStoredLevelHeight(level)
-  // Decimal units keep the compact readout; integer millimeters must retain trailing zeroes.
-  const formattedStoreyHeight = formatNumber(toDisplay(storeyHeight), {
-    locale,
-    min: Math.max(0, displayPrecision - 1),
-    max: displayPrecision,
-  })
-  const storeyHeightLabel = `${formattedStoreyHeight} ${displayUnit}`
+  const storeyHeightLabel = formatSceneLength(storeyHeight)
   const levelName = localizedLevelName(level, i18n, locale)
   // Same rule as the site panel and command palette: the ordinal-0 ground
   // floor is the vertical model's zero anchor and must never be deletable.
   const canDeleteLevel = level.level !== 0
 
-  // Clean preset values per display system; imperial stores exact meters
-  // for whole-foot storey heights.
-  const heightPresets = isImperial
-    ? [
-        { label: i18n._({ id: 'editor.floatingLevelSelector.n8Ft', message: '8 ft' }), height: 2.4384 },
-        { label: i18n._({ id: 'editor.floatingLevelSelector.n9Ft', message: '9 ft' }), height: 2.7432 },
-        { label: i18n._({ id: 'editor.floatingLevelSelector.n10Ft', message: '10 ft' }), height: 3.048 },
-      ]
-    : [2.5, 3.0, 3.5].map((height) => ({
-        // Written in the display unit (Fabrics: `250 cm`).
-        label: `${formatNumber(toDisplay(height), { locale, min: Math.max(0, displayPrecision - 1), max: displayPrecision })} ${displayUnit}`,
-        height,
-      }))
+  // Hauteurs proposées, écrites en cm (`250 cm`) par la mise en forme unique.
+  const heightPresets = [2.5, 3.0, 3.5].map((height) => ({ label: formatSceneLength(height), height }))
 
   return (
     <div className="group/level">
@@ -483,17 +464,15 @@ type GroundLineState = {
  */
 function GroundLine({ ground, onSeat }: { ground: GroundLineState; onSeat: () => void }) {
   const i18n = usePascalI18n()
-  const locale = useLocale()
-  const { toDisplay, displayUnit, precision, minPrecision } = useLinearDisplay('m', 2)
-  const over = toDisplay(ground.offset)
-  // Locale-formatted; centimetres drop a useless `,0` (`Ground · +20`, `20 cm`).
-  const format = (value: number) => formatNumber(value, { locale, min: minPrecision, max: precision })
+  const over = ground.offset
+  // En cm, sans `,0` inutile (`Ground · +20`, `20 cm`).
+  const format = (meters: number) => formatCmValue(mToMm(meters))
   const label = i18n._({
     id: 'editor.floatingLevelSelector.groundOffset',
     message: 'Ground · {offset}',
     values: { offset: `${over > 0 ? '+' : ''}${format(over)}` },
   })
-  const distance = `${format(Math.abs(over))} ${displayUnit}`
+  const distance = formatSceneLength(Math.abs(over))
   return (
     <div
       className="relative flex items-center gap-1.5 px-2 py-0.5"

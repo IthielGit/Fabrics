@@ -13,24 +13,6 @@ export interface NumberFormatOptions {
   locale?: string
 }
 
-export type LengthUnit = 'm' | 'cm' | 'mm' | 'ft' | 'in'
-
-const UNIT_SCALE: Record<LengthUnit, number> = {
-  m: 1,
-  cm: 100,
-  mm: 1000,
-  ft: 1 / 0.3048,
-  in: 1 / 0.0254,
-}
-
-const DEFAULT_UNIT_DIGITS: Record<LengthUnit, number> = {
-  m: 2,
-  cm: 1,
-  mm: 0,
-  ft: 2,
-  in: 1,
-}
-
 function fractionDigits(value: number | undefined, fallback: number): number {
   if (!(typeof value === 'number' && Number.isFinite(value))) return fallback
   return Math.max(0, Math.min(20, Math.round(value)))
@@ -116,18 +98,6 @@ export function formatList(items: readonly string[], locale = 'en'): string {
   } catch {
     return items.join(', ')
   }
-}
-
-export function formatLength(
-  meters: number,
-  unit: LengthUnit,
-  options: NumberFormatOptions = {},
-): string {
-  if (!Number.isFinite(meters)) return '--'
-  return `${formatNumber(meters * UNIT_SCALE[unit], {
-    ...options,
-    max: options.max ?? DEFAULT_UNIT_DIGITS[unit],
-  })}\u00a0${unit}`
 }
 
 /**

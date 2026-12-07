@@ -35,6 +35,7 @@ import {
   wallAssemblyToLegacy,
   wallTrimPatch,
 } from '@fabrics/core'
+import { formatSceneLength } from '@fabrics/core/units'
 import {
   curveReshapeScope,
   type MultiPanelControl,
@@ -231,7 +232,7 @@ export function wallSettings(
         ),
     )
     if (node.height == null)
-      choice('Dimensions', 'wall-height-auto', 'Current height', `${Number(height.toFixed(3))} m`)
+      choice('Dimensions', 'wall-height-auto', 'Current height', formatSceneLength(height))
     else
       number('Dimensions', 'height', 'Height', node.height, 0.1, 1000, 0.05, (height) =>
         update({ height }),

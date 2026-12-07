@@ -409,7 +409,7 @@ export const fabricsFr = {
   'pricing.rules.unit.volume': ['m³'],
   'pricing.rules.unit.length': ['ml ou m'],
   'pricing.rules.unit.count': ['U, FFT, Lot, Ferme ou Paire'],
-  'pricing.rules.thickness': ['épaisseur ', ['range'], ' cm'],
+  'pricing.rules.thickness': ['épaisseur ', ['range']],
 
   // M23 · Panneau DQE (23.6).
   'pascalEditor.tabDqe': ['DQE'],

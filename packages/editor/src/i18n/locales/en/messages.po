@@ -8888,7 +8888,7 @@ msgstr "Window type — click or press O to cycle"
 
 #: packages/editor/src/components/tools/distribution/distribution-run-tool.tsx
 msgid "editor.tools.distribution.distributionRunTool.lengthField"
-msgstr "Length: {field} m"
+msgstr "Length (cm): {field}"
 
 #: packages/editor/src/components/tools/distribution/distribution-run-tool.tsx
 msgid "editor.tools.distribution.distributionRunTool.tabDirection"
@@ -8896,7 +8896,7 @@ msgstr "Tab: direction"
 
 #: packages/editor/src/components/tools/distribution/distribution-run-tool.tsx
 msgid "editor.tools.distribution.distributionRunTool.targetElevation"
-msgstr "Target elevation: {elevation} m · click or Enter to place"
+msgstr "Target elevation: {elevation} · click or Enter to place"
 
 #: packages/editor/src/components/tools/distribution/distribution-run-tool.tsx
 msgid "editor.tools.distribution.distributionRunTool.typeALength"
@@ -12488,7 +12488,7 @@ msgstr "Windows ({length})"
 
 #: packages/nodes/src/dormer/panel-windows-section.tsx
 msgid "node.dormer.panelWindowsSection.windowSummary"
-msgstr "{face, select, back {Back} left {Left} right {Right} other {Front}} · {width} × {height} m"
+msgstr "{face, select, back {Back} left {Left} right {Right} other {Front}} · {width} × {height}"
 
 #: packages/nodes/src/i18n/definition-messages.ts
 msgid "node.downspout.description"
@@ -13085,7 +13085,7 @@ msgstr "Length"
 
 #: packages/nodes/src/fence/inspector-editors.tsx
 msgid "node.fence.inspectorEditors.pathSummary"
-msgstr "{count, plural, one {{number} point} other {{number} points}} · {length} m"
+msgstr "{count, plural, one {{number} point} other {{number} points}} · {length}"
 
 #: packages/nodes/src/fence/inspector-editors.tsx
 msgid "node.fence.inspectorEditors.picketRailProjection"
@@ -13604,7 +13604,7 @@ msgstr "Arrows show downhill direction. Level runs have no gravity fall. Editing
 
 #: packages/nodes/src/pipe-segment/grade-inspector.tsx
 msgid "node.pipeSegment.gradeInspector.centerlineElevations"
-msgstr "Centerline elevations above level: start {start} m · end {end} m"
+msgstr "Centerline elevations above level: start {start} · end {end}"
 
 #: packages/nodes/src/pipe-segment/grade-inspector.tsx
 msgid "node.pipeSegment.gradeInspector.endElevation"
@@ -13780,7 +13780,7 @@ msgstr "Unable to resize pipe."
 
 #: packages/nodes/src/pipe-segment/tool.tsx
 msgid "node.pipeSegment.tool.gradeDetail"
-msgstr "{grade} · Start {start} m · End {end} m above level"
+msgstr "{grade} · Start {start} · End {end} above level"
 
 #: packages/nodes/src/i18n/definition-messages.ts
 msgid "node.pipeTrap.description"
@@ -14795,7 +14795,7 @@ msgstr "Depth position"
 
 #: packages/nodes/src/shared/pipe-collar-inspector.tsx
 msgid "node.shared.pipeCollarInspector.collarButton"
-msgstr "{port, select, inlet {Inlet} outlet {Outlet} branch {Branch} branch2 {Second branch} other {Collar {number}}} · {diameter} in · {elevation} m · {state, select, connected {Connected} other {Draw from collar}}"
+msgstr "{port, select, inlet {Inlet} outlet {Outlet} branch {Branch} branch2 {Second branch} other {Collar {number}}} · {diameter} in · {elevation} · {state, select, connected {Connected} other {Draw from collar}}"
 
 #: packages/nodes/src/shared/pipe-collar-inspector.tsx
 msgid "node.shared.pipeCollarInspector.connectPipe"
@@ -14915,7 +14915,7 @@ msgstr "Selected connected system"
 
 #: packages/nodes/src/shared/system-check-panel.tsx
 msgid "node.shared.systemCheckPanel.selectedRuns"
-msgstr "Selected: {count, plural, one {{number} run} other {{number} runs}} · {length} m"
+msgstr "Selected: {count, plural, one {{number} run} other {{number} runs}} · {length}"
 
 #: packages/nodes/src/shared/system-check-panel.tsx
 msgid "node.shared.systemCheckPanel.separateBranches"

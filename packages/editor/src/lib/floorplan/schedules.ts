@@ -1,3 +1,4 @@
+import { formatSceneArea } from '@fabrics/core/units'
 import type { AnyNode, AnyNodeId, DoorNode, WallNode, WindowNode, ZoneNode } from '@fabrics/core'
 import {
   deriveZoneQuantityReport,
@@ -298,7 +299,7 @@ export function formatScheduleLength(metres: number, unit: ScheduleUnit): string
 function formatArea(squareMetres: number, unit: ScheduleUnit): string {
   if (!Number.isFinite(squareMetres)) return '—'
   return unit === 'metric'
-    ? `${squareMetres.toFixed(2)} m²`
+    ? formatSceneArea(squareMetres)
     : `${(squareMetres * SQUARE_FEET_PER_SQUARE_METER).toFixed(1)} ft²`
 }
 

@@ -4,11 +4,11 @@ import {
   type AnyNode,
   type AnyNodeId,
   emitter,
-  formatFixed,
   getLevelElevations,
   summarizeSystemFor,
   usePascalI18n,
 } from '@fabrics/core'
+import { formatSceneLength } from '@fabrics/core/units'
 import { useViewer } from '@fabrics/viewer'
 import {
   AlertTriangle,
@@ -144,11 +144,11 @@ export default function SystemCheckPanel({
                 {i18n._({
                   id: 'node.shared.systemCheckPanel.selectedRuns',
                   message:
-                    'Selected: {count, plural, one {{number} run} other {{number} runs}} · {length} m',
+                    'Selected: {count, plural, one {{number} run} other {{number} runs}} · {length}',
                   values: {
                     count: summary.runCount,
                     number: String(summary.runCount),
-                    length: formatFixed(summary.runLengthM, 1, i18n.getLocale()),
+                    length: formatSceneLength(summary.runLengthM),
                   },
                 })}
               </span>

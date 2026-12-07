@@ -1,6 +1,5 @@
 import {
   formatLinearMeasurement,
-  getMeasurementDisplayDefaults,
   type LinearUnit,
   type OpenWallEnd,
   planJoinOpenWallEnd,
@@ -42,13 +41,7 @@ export function formatOpenWallEndDistance(meters: number, unit: LinearUnit): str
     if (inches >= 12) return formatLinearMeasurement(value, unit)
     return `${Number.parseFloat(inches.toFixed(inches < 1 ? 2 : 1))}"`
   }
-  if (value >= 1) return formatLinearMeasurement(value, unit)
-  // Host pinned centimetres or millimetres (Fabrics): one unit everywhere.
-  if (getMeasurementDisplayDefaults().metricNotation !== 'meters') {
-    return formatLinearMeasurement(value, unit)
-  }
-  if (value < 0.01) return `${Math.max(1, Math.round(value * 1000))} mm`
-  return `${Math.round(value * 100)} cm`
+  return formatLinearMeasurement(value, unit)
 }
 
 function candidateDistance(end: OpenWallEnd): number | null {

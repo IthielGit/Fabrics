@@ -1,7 +1,8 @@
 'use client'
 
 import type { WindowNode } from '@fabrics/core'
-import { formatFixed, usePascalI18n } from '@fabrics/core'
+import { usePascalI18n } from '@fabrics/core'
+import { formatSceneLength } from '@fabrics/core/units'
 import { ActionButton, PanelSection } from '@fabrics/editor'
 import { Move, Pencil, Plus } from 'lucide-react'
 
@@ -53,11 +54,11 @@ export function DormerWindowsSection({
                   {i18n._({
                     id: 'node.dormer.panelWindowsSection.windowSummary',
                     message:
-                      '{face, select, back {Back} left {Left} right {Right} other {Front}} · {width} × {height} m',
+                      '{face, select, back {Back} left {Left} right {Right} other {Front}} · {width} × {height}',
                     values: {
                       face: window.dormerFace ?? 'front',
-                      width: formatFixed(window.width, 2, i18n.getLocale()),
-                      height: formatFixed(window.height, 2, i18n.getLocale()),
+                      width: formatSceneLength(window.width),
+                      height: formatSceneLength(window.height),
                     },
                   })}
                 </span>

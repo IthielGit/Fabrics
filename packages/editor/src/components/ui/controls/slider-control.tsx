@@ -74,7 +74,7 @@ export function SliderControl({
   const i18n = usePascalI18n()
   const locale = useLocale()
   // Values and bounds stay in meters; gestures and input use the displayed unit.
-  const { isImperial, displayUnit, parseUnit, precision, minPrecision, step, toDisplay, toStored } =
+  const { displayUnit, parseUnit, precision, minPrecision, step, toDisplay, toStored } =
     useLinearDisplay(unit, storedPrecision, storedStep)
   const formatDisplay = useCallback(
     (displayValue: number) =>
@@ -289,7 +289,7 @@ export function SliderControl({
         ? parseMeasurement(text, spec, {
             bareUnit: parseUnit ?? spec.unitId,
             locale,
-            system: isImperial ? 'us' : 'metric',
+            system: 'metric',
           })
         : null
       const bare = parseSliderBareValue(text, locale)
@@ -298,7 +298,7 @@ export function SliderControl({
         ? null
         : clamp(toStored(Number.parseFloat(toDisplay(stored).toFixed(precision))))
     },
-    [unit, parseUnit, locale, isImperial, toStored, clamp, toDisplay, precision],
+    [unit, parseUnit, locale, toStored, clamp, toDisplay, precision],
   )
 
   const submitValue = useCallback(() => {
@@ -320,7 +320,7 @@ export function SliderControl({
     isEditing && spec
       ? measurementHint(inputValue, spec, {
           bareUnit: parseUnit ?? spec.unitId,
-          system: isImperial ? 'us' : 'metric',
+          system: 'metric',
           locale,
           displayUnit: parseUnit ?? spec.unitId,
           precision,

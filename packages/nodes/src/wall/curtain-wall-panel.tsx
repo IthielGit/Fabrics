@@ -16,6 +16,7 @@ import {
   usePascalI18n,
   type WallNode,
 } from '@fabrics/core'
+import { formatSceneLength } from '@fabrics/core/units'
 import { PanelSection, SegmentedControl, SliderControl, ToggleControl } from '@fabrics/editor'
 import { useState } from 'react'
 import { useCurtainPanelHighlight } from './curtain-panel-highlight'
@@ -557,7 +558,7 @@ export function CurtainWallPanel({
               values: {
                 thickness:
                   unit === 'metric'
-                    ? `${formatFixed(effectiveThickness * 1000, 1, i18n.getLocale())} mm`
+                    ? formatSceneLength(effectiveThickness)
                     : `${formatFixed(metersToLinearUnit(effectiveThickness, unit), 3, i18n.getLocale())} ${getLinearUnitLabel(unit)}`,
               },
             })}

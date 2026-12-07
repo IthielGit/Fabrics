@@ -22,6 +22,7 @@
  * - `northRotation` is 0: the parcel frame is x east / z south, so plan up
  *   is true north.
  */
+import { formatSceneLength } from '@fabrics/core/units'
 import { edgeLength, type SiteNode, type SiteSetbacks } from '@fabrics/core'
 import {
   detectFrontEdgeFromRoads,
@@ -212,7 +213,7 @@ export function frontageFront(
     }
   const rule =
     addressed !== undefined
-      ? `the longest frontage — the addressed street's edge ${addressed + 1} is ${edgeLength(ring, addressed).toFixed(1)} m, under half the longest ${frontage.lengthM.toFixed(1)} m`
+      ? `the longest frontage — the addressed street's edge ${addressed + 1} is ${formatSceneLength(edgeLength(ring, addressed))}, under half the longest ${formatSceneLength(frontage.lengthM)}`
       : frontage.edges.length === 1
         ? 'the only frontage'
         : frontage.edges.some((i) => nameOf(i))
