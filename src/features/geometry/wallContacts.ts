@@ -3,22 +3,15 @@ import { toPoints } from './polygon'
 import type { Point } from './viewport'
 
 /**
- * Contacts entre les murs d'un niveau : raccords en T (corrigés dans les métrés) et irrégularités de
- * dessin (écart entre deux murs, murs superposés), signalées à l'utilisateur avec une correction.
- * Fonctions pures, en mm.
- *
- * Un mur se dessine sur son axe. À un angle en L (deux murs qui se terminent au même point), le coin
- * extérieur manque et le coin intérieur est compté deux fois : les deux s'annulent. À un T (un mur
- * qui se termine sur l'axe d'un autre), le bout du premier mur est compté dans l'épaisseur du second :
- * `tJunctionAdjustments` donne ce qu'il faut retirer.
+ * Irrégularités de dessin entre les murs d'un niveau (écart entre deux murs, murs superposés),
+ * signalées à l'utilisateur avec une correction. Fonctions pures, en mm. Les angles et raccords en T
+ * des métrés viennent du moteur (`wallOutlines.ts`, U5c).
  */
 
 /** Deux points à moins de cet écart (mm) se touchent. */
 const TOUCH = 1
 /** Un bout de mur à moins de cet écart (mm) d'un autre mur, sans le toucher, est un écart à corriger. */
 export const GAP_MAX = 50
-/** Un T ou un écart ne se corrige que si les deux murs sont à peu près perpendiculaires : |cos| ≤ sin 3°. */
-const PERPENDICULAR_COS = Math.sin((3 * Math.PI) / 180)
 /** Un écart n'est cherché qu'avec un mur assez en travers : |sin| ≥ 0,5 (30°). Sinon : murs parallèles voisins. */
 const MIN_CROSS_SIN = 0.5
 /** Deux murs sont parallèles si |sin| de leur angle ≤ sin 1°. */
@@ -146,59 +139,6 @@ function isConnected(end: WallEnd, analysis: Analysis): boolean {
     if (distance(end.point, segment.a) <= TOUCH || distance(end.point, segment.b) <= TOUCH) return true
   }
   return false
-}
-
-/** Ce que les raccords en T changent pour un mur, en mm (voir `tJunctionAdjustments`). */
-export interface TAdjustment {
-  /** Surface du mur comptée à tort dans l'épaisseur d'un autre mur, en mm² (à multiplier par la hauteur). */
-  overlapArea: number
-  /** Part de `overlapArea` due au dernier bout du tracé (le reste vient du premier bout), en mm². */
-  overlapAtEnd: number
-  /** Longueur des faces cachée dans un autre mur, en mm (deux faces de chaque bout qui y entre). */
-  hiddenFaces: number
-  /** Longueur de face recouverte par un mur qui s'y raccorde, en mm. */
-  coveredFace: number
-}
-
-/**
- * Raccords en T : un mur qui se termine contre un autre (sur son axe, ou entre son axe et sa face).
- * Son bout entre dans l'épaisseur de l'autre mur : `overlapArea` est comptée deux fois dans le
- * volume, `hiddenFaces` n'est pas visible, et le mur touché perd `coveredFace` de face. Les angles en
- * L ne sont pas touchés (leurs erreurs s'annulent) ; seuls les murs à peu près perpendiculaires sont
- * corrigés, et un bout posé sur un sommet d'un tracé à plusieurs côtés est laissé tel quel.
- */
-export function tJunctionAdjustments(walls: readonly WallElement[]): Map<string, TAdjustment> {
-  const analysis = analyse(walls)
-  const result = new Map<string, TAdjustment>()
-  const entry = (id: string): TAdjustment => {
-    const found = result.get(id)
-    if (found) return found
-    const created = { overlapArea: 0, overlapAtEnd: 0, hiddenFaces: 0, coveredFace: 0 }
-    result.set(id, created)
-    return created
-  }
-
-  for (const end of analysis.ends) {
-    for (const target of analysis.segments) {
-      if (target.wall.id === end.wall.id) continue
-      if (Math.abs(dot(end.out, target.dir)) > PERPENDICULAR_COS) continue
-      const { t, side } = locate(end.point, target)
-      // Au milieu du segment seulement : près d'un sommet, le raccord est un angle.
-      if (t <= TOUCH || t >= target.length - TOUCH) continue
-      const half = target.wall.thickness / 2
-      // Distance parcourue par le bout au-delà de l'axe du mur touché (négative : il s'arrête avant).
-      const normal = { x: -target.dir.y, y: target.dir.x }
-      const beyond = side * dot(normal, end.out)
-      if (Math.abs(side) > half + TOUCH) continue // le bout n'est pas dans l'épaisseur du mur touché
-      const depth = Math.min(Math.max(beyond + half, 0), target.wall.thickness)
-      const own = entry(end.wall.id)
-      own.overlapArea += end.wall.thickness * depth
-      if (end.pointIndex > 0) own.overlapAtEnd += end.wall.thickness * depth
-      own.hiddenFaces += 2 * depth
-      entry(target.wall.id).coveredFace += end.wall.thickness
-    }
-  }
-  return result
 }
 
 /** Intersection de la droite du bout (`end.point + s·end.out`) avec la droite du segment. */

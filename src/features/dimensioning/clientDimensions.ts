@@ -1,6 +1,6 @@
 import type { CanvasElement, RoomElement, WallElement } from '../../types/document'
 import { polygonCentroid } from '../geometry/polygon'
-import { wallFaces } from '../geometry/walls'
+import { wallOutlines } from '../scene/wallOutlines'
 import type { RoomMeasure } from '../measurements/measurements'
 import { roomDimensionsText } from '../measurements/clientView'
 import { formatArea } from '../units/format'
@@ -36,9 +36,8 @@ interface Box {
 /** Rectangle qui englobe les faces des murs, ou `null` sans mur. */
 export function wallsOuterBox(walls: readonly WallElement[]): Box | null {
   let box: Box | null = null
-  for (const wall of walls) {
-    const { left, right } = wallFaces(wall.points, wall.thickness)
-    for (const p of [...left, ...right]) {
+  for (const outline of wallOutlines(walls).values()) {
+    for (const p of outline.sides.flatMap((side) => side.polygon)) {
       if (!box) box = { minX: p.x, minY: p.y, maxX: p.x, maxY: p.y }
       else {
         box.minX = Math.min(box.minX, p.x)

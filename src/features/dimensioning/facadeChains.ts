@@ -1,7 +1,7 @@
 import type { AxisElement, CanvasElement, OpeningElement, WallElement } from '../../types/document'
 import { toPoints } from '../geometry/polygon'
 import type { Point } from '../geometry/viewport'
-import { wallFaces } from '../geometry/walls'
+import { wallOutlines } from '../scene/wallOutlines'
 import { outerBoxDimensions, wallsOuterBox } from './clientDimensions'
 import type { AutoDimension } from './types'
 
@@ -62,18 +62,18 @@ interface FacePiece {
 /** Faces des murs parallèles au côté, tournées vers lui. */
 function facePieces(walls: readonly WallElement[], side: Side): FacePiece[] {
   const pieces: FacePiece[] = []
+  const outlines = wallOutlines(walls)
   for (const wall of walls) {
     const axis = toPoints(wall.points)
-    const { left, right } = wallFaces(wall.points, wall.thickness)
-    // `wallFaces` retire les points doublés : on ne garde que les tracés sans doublon (cas courant).
-    if (left.length !== axis.length) continue
-    for (let i = 0; i + 1 < axis.length; i++) {
+    // Faces du contour du moteur (U5c, A2), côté par côté.
+    for (const outline of outlines.get(wall.id)?.sides ?? []) {
+      const i = outline.index
       const a = toLocal(side, axis[i])
       const b = toLocal(side, axis[i + 1])
       if (Math.abs(a.v - b.v) > ALIGN_TOLERANCE || Math.abs(a.u - b.u) < ALIGN_TOLERANCE) continue
-      for (const face of [left, right]) {
-        const fa = toLocal(side, face[i])
-        const fb = toLocal(side, face[i + 1])
+      for (const face of [outline.left, outline.right]) {
+        const fa = toLocal(side, face[0])
+        const fb = toLocal(side, face[1])
         if (fa.v <= a.v) continue // face tournée vers l'intérieur
         pieces.push({
           wallId: wall.id,

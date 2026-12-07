@@ -133,10 +133,10 @@
             "wallArea": 108000000,
             "openingsArea": 16500000,
             "netArea": 91500000,
-            "facesLength": 84800,
-            "facesArea": 212000000,
-            "facesNetArea": 179000000,
-            "volume": 18300000000
+            "facesLength": 84200,
+            "facesArea": 210500000,
+            "facesNetArea": 177500000,
+            "volume": 18225000000
           },
           {
             "id": "00000000-0000-4000-8000-000000000007",
@@ -203,10 +203,10 @@
             "wallArea": 46500000,
             "openingsArea": 11000000,
             "netArea": 35500000,
-            "facesLength": 37000,
-            "facesArea": 92500000,
-            "facesNetArea": 70500000,
-            "volume": 7050000000
+            "facesLength": 36900,
+            "facesArea": 92250000,
+            "facesNetArea": 70250000,
+            "volume": 7037500000
           },
           {
             "id": "00000000-0000-4000-8000-000000000012",
@@ -217,10 +217,10 @@
             "wallArea": 33000000,
             "openingsArea": 22360000,
             "netArea": 10640000,
-            "facesLength": 26200,
-            "facesArea": 65500000,
-            "facesNetArea": 20780000,
-            "volume": 2078000000
+            "facesLength": 26100,
+            "facesArea": 65250000,
+            "facesNetArea": 20530000,
+            "volume": 2065500000
           }
         ],
         "platforms": [
@@ -493,9 +493,9 @@
           "wallArea": 259250000,
           "openingsArea": 57420000,
           "wallNetArea": 201830000,
-          "wallFacesArea": 508500000,
-          "wallFacesNetArea": 393660000,
-          "wallVolume": 39866000000,
+          "wallFacesArea": 506500000,
+          "wallFacesNetArea": 391660000,
+          "wallVolume": 39766000000,
           "chimneys": 0,
           "doors": 7,
           "windows": 7,
@@ -1871,10 +1871,10 @@
         "wallArea": 108000000,
         "openingsArea": 16500000,
         "netArea": 91500000,
-        "facesLength": 84800,
-        "facesArea": 212000000,
-        "facesNetArea": 179000000,
-        "volume": 18300000000
+        "facesLength": 84200,
+        "facesArea": 210500000,
+        "facesNetArea": 177500000,
+        "volume": 18225000000
       },
       {
         "id": "00000000-0000-4000-8000-000000000007",
@@ -1941,10 +1941,10 @@
         "wallArea": 46500000,
         "openingsArea": 11000000,
         "netArea": 35500000,
-        "facesLength": 37000,
-        "facesArea": 92500000,
-        "facesNetArea": 70500000,
-        "volume": 7050000000
+        "facesLength": 36900,
+        "facesArea": 92250000,
+        "facesNetArea": 70250000,
+        "volume": 7037500000
       },
       {
         "id": "00000000-0000-4000-8000-000000000012",
@@ -1955,10 +1955,10 @@
         "wallArea": 33000000,
         "openingsArea": 22360000,
         "netArea": 10640000,
-        "facesLength": 26200,
-        "facesArea": 65500000,
-        "facesNetArea": 20780000,
-        "volume": 2078000000
+        "facesLength": 26100,
+        "facesArea": 65250000,
+        "facesNetArea": 20530000,
+        "volume": 2065500000
       },
       {
         "id": "00000000-0000-4000-8000-000000000090",
@@ -2884,9 +2884,9 @@
       "wallArea": 784750000,
       "openingsArea": 105810000,
       "wallNetArea": 678940000,
-      "wallFacesArea": 1537500000,
-      "wallFacesNetArea": 1325880000,
-      "wallVolume": 134188000000,
+      "wallFacesArea": 1535500000,
+      "wallFacesNetArea": 1323880000,
+      "wallVolume": 134088000000,
       "chimneys": 0,
       "doors": 18,
       "windows": 29,

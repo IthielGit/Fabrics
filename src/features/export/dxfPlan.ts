@@ -19,7 +19,7 @@ import { dimensionGeometry } from '../geometry/dimension'
 import { openingGeometry } from '../geometry/openings'
 import { openingSymbol } from '../geometry/openingSymbol'
 import { polygonArea, polygonCentroid } from '../geometry/polygon'
-import { computeWallJoinsOf } from '../geometry/wallJoins'
+import { wallOutlines } from '../scene/wallOutlines'
 import { stairLayout, stairStatus, stairToWorld } from '../stairs/stairs'
 import { getSymbol } from '../library/catalog'
 import { drawSymbol } from '../library/drawing'
@@ -119,8 +119,28 @@ function wallEntities(elements: readonly CanvasElement[]): DxfEntity[] {
       if (Math.abs(bottom) < 0.5 && Math.abs(top - wall.height) < 0.5) rings.push(boxRing(piece))
     }
   }
-  for (const polygons of computeWallJoinsOf(elements).values()) {
-    for (const polygon of polygons) rings.push(polygon.map((p) => [p.x, p.y]))
+  // Raccords d'angle : la part du contour du moteur (U5c, A2) au-delà du bout droit de chaque côté.
+  const outlines = wallOutlines(walls)
+  for (const wall of walls) {
+    for (const side of outlines.get(wall.id)?.sides ?? []) {
+      const i = side.index * 2
+      const a: Pt = [wall.points[i], wall.points[i + 1]]
+      const b: Pt = [wall.points[i + 2], wall.points[i + 3]]
+      const length = Math.hypot(b[0] - a[0], b[1] - a[1])
+      const half = wall.thickness / 2
+      const n: Pt = [(-(b[1] - a[1]) / length) * half, ((b[0] - a[0]) / length) * half]
+      const butt = (p: Pt, sign: number): Pt => [p[0] + sign * n[0], p[1] + sign * n[1]]
+      const pt = (p: { x: number; y: number }): Pt => [p.x, p.y]
+      // Un triangle par face : du bout de l'axe au coin droit, puis au coin en onglet (rien si bout libre).
+      const cap = (end: Pt, sign: number, corner: { x: number; y: number }) => {
+        const ring: Pt[] = [end, butt(end, sign), pt(corner)]
+        if (polygonArea(ring.flat()) > 1) rings.push(ring)
+      }
+      cap(a, 1, side.left[0])
+      cap(a, -1, side.right[0])
+      cap(b, 1, side.left[1])
+      cap(b, -1, side.right[1])
+    }
   }
   return exposedOutline(
     rings,

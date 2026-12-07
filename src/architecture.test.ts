@@ -70,6 +70,18 @@ describe('architecture de Fabrics', () => {
     expect(offenders).toEqual([])
   })
 
+  // M24 bis (U5c, A2) : angles et raccords des murs calculés par le moteur (`scene/wallOutlines.ts`).
+  // L'ancien calcul ne sert plus qu'à l'éditeur Konva des plans, retiré en U6.
+  it('calcule les angles de murs avec le moteur seulement', () => {
+    const offenders = files.flatMap(([file, text]) =>
+      importsOf(text)
+        .filter((spec) => /geometry\/wallJoins$/.test(spec) && !file.startsWith('./components/editor/'))
+        .map((spec) => `${file} → ${spec}`),
+    )
+    const tJunctions = files.filter(([, text]) => /\btJunctionAdjustments\b/.test(text)).map(([file]) => file)
+    expect([...offenders, ...tJunctions]).toEqual([])
+  })
+
   it("n'utilise pas les exports PDF de Pascal retirés (exportSheetsToPdf, exportFloorplanPdf)", () => {
     const offenders = files.filter(([, text]) => RETIRED_PDF_EXPORTS.test(text)).map(([file]) => file)
     expect(offenders).toEqual([])

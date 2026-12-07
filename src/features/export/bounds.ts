@@ -11,7 +11,7 @@ import { chimneyFootprint } from '../building/chimney'
 import { roofPlanOutline } from '../building/roof'
 import { toPoints } from '../geometry/polygon'
 import type { Point } from '../geometry/viewport'
-import { wallFaces } from '../geometry/walls'
+import { wallOutlines } from '../scene/wallOutlines'
 
 /** Marge ajoutée de chaque côté de l'emprise d'un plan exporté, en mm réels. */
 export const PLAN_EXPORT_MARGIN_MM = 500
@@ -77,8 +77,7 @@ export function elementBounds(element: CanvasElement): Box | null {
     case 'line':
       return boxOfPoints(placed(element, toPoints(element.points)))
     case 'wall': {
-      const { left, right } = wallFaces(element.points, element.thickness)
-      const outline = [...left, ...right]
+      const outline = wallOutlines([element]).get(element.id)?.sides.flatMap((side) => side.polygon) ?? []
       return boxOfPoints(outline.length > 0 ? outline : toPoints(element.points))
     }
     case 'room':

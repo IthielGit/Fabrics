@@ -40,10 +40,10 @@ Rez-de-chaussée;Mur;Mur extérieur;M03;Hauteur;250;cm
 Rez-de-chaussée;Mur;Mur extérieur;M03;Surface 1 face sur l’axe, brute;108,0000;m²
 Rez-de-chaussée;Mur;Mur extérieur;M03;Ouvertures;16,5000;m²
 Rez-de-chaussée;Mur;Mur extérieur;M03;Surface 1 face sur l’axe, nette;91,5000;m²
-Rez-de-chaussée;Mur;Mur extérieur;M03;Longueur des faces;8480;cm
-Rez-de-chaussée;Mur;Mur extérieur;M03;Surface 2 faces, brute;212,0000;m²
-Rez-de-chaussée;Mur;Mur extérieur;M03;Surface 2 faces, nette;179,0000;m²
-Rez-de-chaussée;Mur;Mur extérieur;M03;Volume;18,3000;m³
+Rez-de-chaussée;Mur;Mur extérieur;M03;Longueur des faces;8420;cm
+Rez-de-chaussée;Mur;Mur extérieur;M03;Surface 2 faces, brute;210,5000;m²
+Rez-de-chaussée;Mur;Mur extérieur;M03;Surface 2 faces, nette;177,5000;m²
+Rez-de-chaussée;Mur;Mur extérieur;M03;Volume;18,2250;m³
 Rez-de-chaussée;Mur;Cloison;M02;Longueur de l’axe;980;cm
 Rez-de-chaussée;Mur;Cloison;M02;Épaisseur;20;cm
 Rez-de-chaussée;Mur;Cloison;M02;Hauteur;250;cm
@@ -90,20 +90,20 @@ Rez-de-chaussée;Mur;Mur du garage;M01;Hauteur;250;cm
 Rez-de-chaussée;Mur;Mur du garage;M01;Surface 1 face sur l’axe, brute;46,5000;m²
 Rez-de-chaussée;Mur;Mur du garage;M01;Ouvertures;11,0000;m²
 Rez-de-chaussée;Mur;Mur du garage;M01;Surface 1 face sur l’axe, nette;35,5000;m²
-Rez-de-chaussée;Mur;Mur du garage;M01;Longueur des faces;3700;cm
-Rez-de-chaussée;Mur;Mur du garage;M01;Surface 2 faces, brute;92,5000;m²
-Rez-de-chaussée;Mur;Mur du garage;M01;Surface 2 faces, nette;70,5000;m²
-Rez-de-chaussée;Mur;Mur du garage;M01;Volume;7,0500;m³
+Rez-de-chaussée;Mur;Mur du garage;M01;Longueur des faces;3690;cm
+Rez-de-chaussée;Mur;Mur du garage;M01;Surface 2 faces, brute;92,2500;m²
+Rez-de-chaussée;Mur;Mur du garage;M01;Surface 2 faces, nette;70,2500;m²
+Rez-de-chaussée;Mur;Mur du garage;M01;Volume;7,0375;m³
 Rez-de-chaussée;Mur;Mur de la véranda;M07;Longueur de l’axe;1320;cm
 Rez-de-chaussée;Mur;Mur de la véranda;M07;Épaisseur;20;cm
 Rez-de-chaussée;Mur;Mur de la véranda;M07;Hauteur;250;cm
 Rez-de-chaussée;Mur;Mur de la véranda;M07;Surface 1 face sur l’axe, brute;33,0000;m²
 Rez-de-chaussée;Mur;Mur de la véranda;M07;Ouvertures;22,3600;m²
 Rez-de-chaussée;Mur;Mur de la véranda;M07;Surface 1 face sur l’axe, nette;10,6400;m²
-Rez-de-chaussée;Mur;Mur de la véranda;M07;Longueur des faces;2620;cm
-Rez-de-chaussée;Mur;Mur de la véranda;M07;Surface 2 faces, brute;65,5000;m²
-Rez-de-chaussée;Mur;Mur de la véranda;M07;Surface 2 faces, nette;20,7800;m²
-Rez-de-chaussée;Mur;Mur de la véranda;M07;Volume;2,0780;m³
+Rez-de-chaussée;Mur;Mur de la véranda;M07;Longueur des faces;2610;cm
+Rez-de-chaussée;Mur;Mur de la véranda;M07;Surface 2 faces, brute;65,2500;m²
+Rez-de-chaussée;Mur;Mur de la véranda;M07;Surface 2 faces, nette;20,5300;m²
+Rez-de-chaussée;Mur;Mur de la véranda;M07;Volume;2,0655;m³
 Rez-de-chaussée;Ouverture;Fenêtre Séjour 1;F01;Largeur;120;cm
 Rez-de-chaussée;Ouverture;Fenêtre Séjour 1;F01;Hauteur;100;cm
 Rez-de-chaussée;Ouverture;Fenêtre Séjour 1;F01;Allège;90;cm

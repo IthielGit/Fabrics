@@ -55,6 +55,23 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-07 — M24 bis · U5c Géométrie en double : angles de murs (A2) fait
+
+- Métrés, IFC (quantités par côté), DXF (raccords d'angle), cotes de façade et cadrage des exports lisent les
+  contours de murs du moteur (`calculateLevelMiters`, `getWallPlanFootprint`), le même calcul que la 3D, via
+  `src/features/scene/wallOutlines.ts`. Volume d'un mur = surface de son contour × hauteur − ouvertures ; faces =
+  longueur des deux faces du contour − la part recouverte par les murs raccordés en T.
+- Retirés : `tJunctionAdjustments` (raccords en T propres aux métrés) ; `wallJoins.ts` ne sert plus qu'à l'éditeur
+  Konva des plans (retiré en U6). Garde : `src/architecture.test.ts` (« angles de murs avec le moteur seulement »).
+- **Écarts de métrés (grande maison d'essai seulement, plan d'exemple inchangé)** : là où le mur du garage et celui
+  de la véranda partent d'un angle du mur extérieur, le coin commun était compté deux fois. Volume des murs
+  −0,10 m³ (0,05 m³ par angle, −0,25 % au rez-de-chaussée), faces −0,8 m de longueur (40 cm par angle), donc
+  surfaces de faces −2,00 m² (−0,39 % au rez-de-chaussée). Feuille Exécution : quatre cotes de façade se
+  décalent de 10 cm (le raccord du garage et de la véranda est coté à l'axe du mur extérieur, plus à sa face
+  cachée). IFC : quantités des côtés correspondants. Références mises à jour.
+- Limite connue : un mur arrêté sur la face d'un autre (pas sur son axe) n'est pas vu comme raccordé par le moteur ;
+  la face qu'il recouvre (20 cm environ) reste comptée. Les murs tracés dans l'éditeur se raccordent à l'axe.
+
 ### 2026-12-07 — M24 bis · U5b Objets natifs : fait
 
 - Toitures rectangulaires et escaliers sont des nœuds natifs depuis M19 B6 (conversion au chargement déjà en place).

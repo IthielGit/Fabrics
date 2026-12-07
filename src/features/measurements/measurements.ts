@@ -18,9 +18,8 @@ import { computeRoof, isPitched, type RoofProblem } from '../building/roof'
 import { elementsOfLevel } from '../documents/levels'
 import { openingStyle } from '../openings/styles'
 import { polygonArea, polygonPerimeter, polylineLength } from '../geometry/polygon'
-import { tJunctionAdjustments } from '../geometry/wallContacts'
 import { isOpeningOutside, openingInterval } from '../geometry/openings'
-import { wallFaces } from '../geometry/walls'
+import { visibleFacesLength, wallOutlines } from '../scene/wallOutlines'
 import { habitableArea } from './habitableArea'
 import { buildReferences, type References } from './references'
 import { levelAboveOf, stairStatus } from '../stairs/stairs'
@@ -220,14 +219,6 @@ export interface Measurements {
   }
 }
 
-function pathLength(points: readonly { x: number; y: number }[]): number {
-  let total = 0
-  for (let i = 1; i < points.length; i++) {
-    total += Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y)
-  }
-  return total
-}
-
 /** Quantités d'une toiture (la base n'influe pas sur les surfaces ni les longueurs). */
 function roofMeasure(roof: RoofElement): RoofMeasure {
   const result = computeRoof(roof, 0)
@@ -416,7 +407,8 @@ export function computeMeasurements(
   const wallById = new Map(
     elements.filter((el): el is WallElement => el.type === 'wall').map((wall) => [wall.id, wall]),
   )
-  const tJunctions = tJunctionAdjustments([...wallById.values()])
+  // Contours des murs du moteur (U5c, A2) : angles en onglet, bouts raccordés en T arrêtés à la face.
+  const outlines = wallOutlines([...wallById.values()])
   const measured = measureOpenings(elements, wallById)
   openings.push(...measured.measures)
   const openingsArea = deductedOpeningsArea(measured.rectangles)
@@ -477,14 +469,9 @@ export function computeMeasurements(
       const length = polylineLength(element.points)
       const wallArea = length * element.height
       const deducted = openingsArea.get(element.id) ?? 0
-      const faces = wallFaces(element.points, element.thickness)
-      // Raccords en T : la part de ce mur qui entre dans un autre n'est ni du volume en plus ni une
-      // face visible, et une face recouverte par un mur qui s'y raccorde n'est plus visible.
-      const tJoin = tJunctions.get(element.id)
-      const facesLength = Math.max(
-        0,
-        pathLength(faces.left) + pathLength(faces.right) - (tJoin ? tJoin.hiddenFaces + tJoin.coveredFace : 0),
-      )
+      const outline = outlines.get(element.id)
+      const facesLength = outline ? visibleFacesLength(outline) : 0
+      const footprintArea = outline ? outline.sides.reduce((sum, side) => sum + side.area, 0) : 0
       const facesArea = facesLength * element.height
       walls.push({
         id: element.id,
@@ -499,12 +486,7 @@ export function computeMeasurements(
         facesArea,
         // Une ouverture traverse le mur : elle est déduite sur chacune des deux faces.
         facesNetArea: Math.max(0, facesArea - 2 * deducted),
-        volume: Math.max(
-          0,
-          length * element.thickness * element.height -
-            deducted * element.thickness -
-            (tJoin ? tJoin.overlapArea * element.height : 0),
-        ),
+        volume: Math.max(0, footprintArea * element.height - deducted * element.thickness),
       })
       const measure = walls[walls.length - 1]
       if (element.layers?.length) measure.layers = wallLayerMeasures(element.layers, measure)

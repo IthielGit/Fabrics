@@ -1092,23 +1092,23 @@
           "unit": "m2"
         },
         {
-          "text": "8480",
-          "value": 8480,
+          "text": "8420",
+          "value": 8420,
           "unit": "mm"
         },
         {
-          "text": "212,00",
-          "value": 212,
+          "text": "210,50",
+          "value": 210.5,
           "unit": "m2"
         },
         {
-          "text": "179,00",
-          "value": 179,
+          "text": "177,50",
+          "value": 177.5,
           "unit": "m2"
         },
         {
-          "text": "18,30",
-          "value": 18.3,
+          "text": "18,23",
+          "value": 18.225,
           "unit": "m3"
         }
       ],
@@ -1367,23 +1367,23 @@
           "unit": "m2"
         },
         {
-          "text": "3700",
-          "value": 3700,
+          "text": "3690",
+          "value": 3690,
           "unit": "mm"
         },
         {
-          "text": "92,50",
-          "value": 92.5,
+          "text": "92,25",
+          "value": 92.25,
           "unit": "m2"
         },
         {
-          "text": "70,50",
-          "value": 70.5,
+          "text": "70,25",
+          "value": 70.25,
           "unit": "m2"
         },
         {
-          "text": "7,05",
-          "value": 7.05,
+          "text": "7,04",
+          "value": 7.0375,
           "unit": "m3"
         }
       ],
@@ -1422,23 +1422,23 @@
           "unit": "m2"
         },
         {
-          "text": "2620",
-          "value": 2620,
+          "text": "2610",
+          "value": 2610,
           "unit": "mm"
         },
         {
-          "text": "65,50",
-          "value": 65.5,
+          "text": "65,25",
+          "value": 65.25,
           "unit": "m2"
         },
         {
-          "text": "20,78",
-          "value": 20.78,
+          "text": "20,53",
+          "value": 20.53,
           "unit": "m2"
         },
         {
-          "text": "2,08",
-          "value": 2.078,
+          "text": "2,07",
+          "value": 2.0655,
           "unit": "m3"
         }
       ],
@@ -2240,23 +2240,23 @@
         "unit": "m2"
       },
       {
-        "text": "61500",
-        "value": 61500,
+        "text": "61420",
+        "value": 61420,
         "unit": "mm"
       },
       {
-        "text": "1537,50",
-        "value": 1537.5,
+        "text": "1535,50",
+        "value": 1535.5,
         "unit": "m2"
       },
       {
-        "text": "1325,88",
-        "value": 1325.88,
+        "text": "1323,88",
+        "value": 1323.88,
         "unit": "m2"
       },
       {
-        "text": "134,19",
-        "value": 134.188,
+        "text": "134,09",
+        "value": 134.088,
         "unit": "m3"
       }
     ]
@@ -5433,13 +5433,13 @@
           "unit": "m2"
         },
         {
-          "text": "393,66",
-          "value": 393.66,
+          "text": "391,66",
+          "value": 391.66,
           "unit": "m2"
         },
         {
-          "text": "39,87",
-          "value": 39.866,
+          "text": "39,77",
+          "value": 39.766,
           "unit": "m3"
         },
         {
@@ -5678,13 +5678,13 @@
         "unit": "m2"
       },
       {
-        "text": "1325,88",
-        "value": 1325.88,
+        "text": "1323,88",
+        "value": 1323.88,
         "unit": "m2"
       },
       {
-        "text": "134,19",
-        "value": 134.188,
+        "text": "134,09",
+        "value": 134.088,
         "unit": "m3"
       },
       {
@@ -5836,15 +5836,15 @@
         "Mur extérieur",
         "Longueur des deux faces",
         {
-          "text": "8480",
-          "value": 8480,
+          "text": "8420",
+          "value": 8420,
           "unit": "mm"
         },
         "cm",
         "takeoff.wall.facesLength",
         "fr-2026.1",
         "Mur extérieur",
-        "longueur 4320 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 8480 cm",
+        "longueur 4320 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 8420 cm",
         "longueur des deux faces, onglets compris, sans la part cachée par un mur en T",
         "",
         "Provisoire : raccord de trois murs ou plus : la pointe d’angle peut être comptée deux fois (écart mesuré avec IfcOpenShell jusqu’à 0,6 %)"
@@ -5854,15 +5854,15 @@
         "Mur extérieur",
         "Surface brute des deux faces",
         {
-          "text": "212,00",
-          "value": 212,
+          "text": "210,50",
+          "value": 210.5,
           "unit": "m2"
         },
         "m²",
         "takeoff.wall.facesGrossArea",
         "fr-2026.1",
         "Mur extérieur",
-        "longueur 4320 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 8480 cm",
+        "longueur 4320 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 8420 cm",
         "longueur des faces × hauteur",
         "",
         "Provisoire : raccord de trois murs ou plus : la pointe d’angle peut être comptée deux fois (écart mesuré avec IfcOpenShell jusqu’à 0,6 %)"
@@ -5872,15 +5872,15 @@
         "Mur extérieur",
         "Surface nette des deux faces",
         {
-          "text": "179,00",
-          "value": 179,
+          "text": "177,50",
+          "value": 177.5,
           "unit": "m2"
         },
         "m²",
         "takeoff.wall.facesNetArea",
         "fr-2026.1",
         "Mur extérieur",
-        "longueur 4320 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 8480 cm",
+        "longueur 4320 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 8420 cm",
         "longueur des faces × hauteur − 2 × ouvertures",
         "Fenêtre Séjour 1 1,20 m² ; Fenêtre Cuisine 1 1,20 m² ; Porte Cuisine 1 1,89 m² ; Fenêtre WC 1 0,36 m² ; Fenêtre Séjour 2 1,20 m² ; Fenêtre Séjour 3 1,20 m² ; Baie Séjour 4 5,16 m² ; Porte Hall 3 1,89 m² ; Fenêtre Buanderie 1 1,20 m² ; Fenêtre WC 2 1,20 m²",
         "Provisoire : raccord de trois murs ou plus : la pointe d’angle peut être comptée deux fois (écart mesuré avec IfcOpenShell jusqu’à 0,6 %)"
@@ -5890,15 +5890,15 @@
         "Mur extérieur",
         "Enduits (deux faces)",
         {
-          "text": "179,00",
-          "value": 179,
+          "text": "177,50",
+          "value": 177.5,
           "unit": "m2"
         },
         "m²",
         "takeoff.wall.plasterArea (seuil enduits 0,00 m²)",
         "fr-2026.1",
         "Mur extérieur",
-        "longueur 4320 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 8480 cm",
+        "longueur 4320 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 8420 cm",
         "longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil enduits",
         "Fenêtre Séjour 1 1,20 m² ; Fenêtre Cuisine 1 1,20 m² ; Porte Cuisine 1 1,89 m² ; Fenêtre WC 1 0,36 m² ; Fenêtre Séjour 2 1,20 m² ; Fenêtre Séjour 3 1,20 m² ; Baie Séjour 4 5,16 m² ; Porte Hall 3 1,89 m² ; Fenêtre Buanderie 1 1,20 m² ; Fenêtre WC 2 1,20 m²",
         "Provisoire : raccord de trois murs ou plus : la pointe d’angle peut être comptée deux fois (écart mesuré avec IfcOpenShell jusqu’à 0,6 %)"
@@ -5908,15 +5908,15 @@
         "Mur extérieur",
         "Peinture (deux faces)",
         {
-          "text": "179,00",
-          "value": 179,
+          "text": "177,50",
+          "value": 177.5,
           "unit": "m2"
         },
         "m²",
         "takeoff.wall.paintArea (seuil peinture 0,00 m²)",
         "fr-2026.1",
         "Mur extérieur",
-        "longueur 4320 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 8480 cm",
+        "longueur 4320 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 8420 cm",
         "longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil peinture",
         "Fenêtre Séjour 1 1,20 m² ; Fenêtre Cuisine 1 1,20 m² ; Porte Cuisine 1 1,89 m² ; Fenêtre WC 1 0,36 m² ; Fenêtre Séjour 2 1,20 m² ; Fenêtre Séjour 3 1,20 m² ; Baie Séjour 4 5,16 m² ; Porte Hall 3 1,89 m² ; Fenêtre Buanderie 1 1,20 m² ; Fenêtre WC 2 1,20 m²",
         "Provisoire : raccord de trois murs ou plus : la pointe d’angle peut être comptée deux fois (écart mesuré avec IfcOpenShell jusqu’à 0,6 %)"
@@ -5926,8 +5926,8 @@
         "Mur extérieur",
         "Volume brut",
         {
-          "text": "21,600",
-          "value": 21.6,
+          "text": "21,525",
+          "value": 21.525,
           "unit": "m3p"
         },
         "m³",
@@ -5944,8 +5944,8 @@
         "Mur extérieur",
         "Volume net",
         {
-          "text": "18,300",
-          "value": 18.3,
+          "text": "18,225",
+          "value": 18.225,
           "unit": "m3p"
         },
         "m³",
@@ -6826,15 +6826,15 @@
         "Mur du garage",
         "Longueur des deux faces",
         {
-          "text": "3700",
-          "value": 3700,
+          "text": "3690",
+          "value": 3690,
           "unit": "mm"
         },
         "cm",
         "takeoff.wall.facesLength",
         "fr-2026.1",
         "Mur du garage",
-        "longueur 1860 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 3700 cm",
+        "longueur 1860 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 3690 cm",
         "longueur des deux faces, onglets compris, sans la part cachée par un mur en T",
         "",
         "Provisoire : raccord de trois murs ou plus : la pointe d’angle peut être comptée deux fois (écart mesuré avec IfcOpenShell jusqu’à 0,6 %)"
@@ -6844,15 +6844,15 @@
         "Mur du garage",
         "Surface brute des deux faces",
         {
-          "text": "92,50",
-          "value": 92.5,
+          "text": "92,25",
+          "value": 92.25,
           "unit": "m2"
         },
         "m²",
         "takeoff.wall.facesGrossArea",
         "fr-2026.1",
         "Mur du garage",
-        "longueur 1860 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 3700 cm",
+        "longueur 1860 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 3690 cm",
         "longueur des faces × hauteur",
         "",
         "Provisoire : raccord de trois murs ou plus : la pointe d’angle peut être comptée deux fois (écart mesuré avec IfcOpenShell jusqu’à 0,6 %)"
@@ -6862,15 +6862,15 @@
         "Mur du garage",
         "Surface nette des deux faces",
         {
-          "text": "70,50",
-          "value": 70.5,
+          "text": "70,25",
+          "value": 70.25,
           "unit": "m2"
         },
         "m²",
         "takeoff.wall.facesNetArea",
         "fr-2026.1",
         "Mur du garage",
-        "longueur 1860 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 3700 cm",
+        "longueur 1860 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 3690 cm",
         "longueur des faces × hauteur − 2 × ouvertures",
         "Porte Garage 1 11,00 m²",
         "Provisoire : raccord de trois murs ou plus : la pointe d’angle peut être comptée deux fois (écart mesuré avec IfcOpenShell jusqu’à 0,6 %)"
@@ -6880,15 +6880,15 @@
         "Mur du garage",
         "Enduits (deux faces)",
         {
-          "text": "70,50",
-          "value": 70.5,
+          "text": "70,25",
+          "value": 70.25,
           "unit": "m2"
         },
         "m²",
         "takeoff.wall.plasterArea (seuil enduits 0,00 m²)",
         "fr-2026.1",
         "Mur du garage",
-        "longueur 1860 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 3700 cm",
+        "longueur 1860 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 3690 cm",
         "longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil enduits",
         "Porte Garage 1 11,00 m²",
         "Provisoire : raccord de trois murs ou plus : la pointe d’angle peut être comptée deux fois (écart mesuré avec IfcOpenShell jusqu’à 0,6 %)"
@@ -6898,15 +6898,15 @@
         "Mur du garage",
         "Peinture (deux faces)",
         {
-          "text": "70,50",
-          "value": 70.5,
+          "text": "70,25",
+          "value": 70.25,
           "unit": "m2"
         },
         "m²",
         "takeoff.wall.paintArea (seuil peinture 0,00 m²)",
         "fr-2026.1",
         "Mur du garage",
-        "longueur 1860 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 3700 cm",
+        "longueur 1860 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 3690 cm",
         "longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil peinture",
         "Porte Garage 1 11,00 m²",
         "Provisoire : raccord de trois murs ou plus : la pointe d’angle peut être comptée deux fois (écart mesuré avec IfcOpenShell jusqu’à 0,6 %)"
@@ -6916,8 +6916,8 @@
         "Mur du garage",
         "Volume brut",
         {
-          "text": "9,250",
-          "value": 9.25,
+          "text": "9,238",
+          "value": 9.2375,
           "unit": "m3p"
         },
         "m³",
@@ -6934,8 +6934,8 @@
         "Mur du garage",
         "Volume net",
         {
-          "text": "7,050",
-          "value": 7.05,
+          "text": "7,037",
+          "value": 7.0375,
           "unit": "m3p"
         },
         "m³",
@@ -7024,15 +7024,15 @@
         "Mur de la véranda",
         "Longueur des deux faces",
         {
-          "text": "2620",
-          "value": 2620,
+          "text": "2610",
+          "value": 2610,
           "unit": "mm"
         },
         "cm",
         "takeoff.wall.facesLength",
         "fr-2026.1",
         "Mur de la véranda",
-        "longueur 1320 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 2620 cm",
+        "longueur 1320 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 2610 cm",
         "longueur des deux faces, onglets compris, sans la part cachée par un mur en T",
         "",
         "Provisoire : raccord de trois murs ou plus : la pointe d’angle peut être comptée deux fois (écart mesuré avec IfcOpenShell jusqu’à 0,6 %)"
@@ -7042,15 +7042,15 @@
         "Mur de la véranda",
         "Surface brute des deux faces",
         {
-          "text": "65,50",
-          "value": 65.5,
+          "text": "65,25",
+          "value": 65.25,
           "unit": "m2"
         },
         "m²",
         "takeoff.wall.facesGrossArea",
         "fr-2026.1",
         "Mur de la véranda",
-        "longueur 1320 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 2620 cm",
+        "longueur 1320 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 2610 cm",
         "longueur des faces × hauteur",
         "",
         "Provisoire : raccord de trois murs ou plus : la pointe d’angle peut être comptée deux fois (écart mesuré avec IfcOpenShell jusqu’à 0,6 %)"
@@ -7060,15 +7060,15 @@
         "Mur de la véranda",
         "Surface nette des deux faces",
         {
-          "text": "20,78",
-          "value": 20.78,
+          "text": "20,53",
+          "value": 20.53,
           "unit": "m2"
         },
         "m²",
         "takeoff.wall.facesNetArea",
         "fr-2026.1",
         "Mur de la véranda",
-        "longueur 1320 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 2620 cm",
+        "longueur 1320 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 2610 cm",
         "longueur des faces × hauteur − 2 × ouvertures",
         "Baie Véranda 1 6,45 m² ; Baie Véranda 3 9,46 m² ; Baie Véranda 2 6,45 m²",
         "Provisoire : raccord de trois murs ou plus : la pointe d’angle peut être comptée deux fois (écart mesuré avec IfcOpenShell jusqu’à 0,6 %)"
@@ -7078,15 +7078,15 @@
         "Mur de la véranda",
         "Enduits (deux faces)",
         {
-          "text": "20,78",
-          "value": 20.78,
+          "text": "20,53",
+          "value": 20.53,
           "unit": "m2"
         },
         "m²",
         "takeoff.wall.plasterArea (seuil enduits 0,00 m²)",
         "fr-2026.1",
         "Mur de la véranda",
-        "longueur 1320 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 2620 cm",
+        "longueur 1320 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 2610 cm",
         "longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil enduits",
         "Baie Véranda 1 6,45 m² ; Baie Véranda 3 9,46 m² ; Baie Véranda 2 6,45 m²",
         "Provisoire : raccord de trois murs ou plus : la pointe d’angle peut être comptée deux fois (écart mesuré avec IfcOpenShell jusqu’à 0,6 %)"
@@ -7096,15 +7096,15 @@
         "Mur de la véranda",
         "Peinture (deux faces)",
         {
-          "text": "20,78",
-          "value": 20.78,
+          "text": "20,53",
+          "value": 20.53,
           "unit": "m2"
         },
         "m²",
         "takeoff.wall.paintArea (seuil peinture 0,00 m²)",
         "fr-2026.1",
         "Mur de la véranda",
-        "longueur 1320 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 2620 cm",
+        "longueur 1320 cm ; hauteur 250 cm ; épaisseur 20 cm ; longueur des faces 2610 cm",
         "longueur des faces × hauteur − 2 × ouvertures au-dessus du seuil peinture",
         "Baie Véranda 1 6,45 m² ; Baie Véranda 3 9,46 m² ; Baie Véranda 2 6,45 m²",
         "Provisoire : raccord de trois murs ou plus : la pointe d’angle peut être comptée deux fois (écart mesuré avec IfcOpenShell jusqu’à 0,6 %)"
@@ -7114,8 +7114,8 @@
         "Mur de la véranda",
         "Volume brut",
         {
-          "text": "6,550",
-          "value": 6.55,
+          "text": "6,537",
+          "value": 6.5375,
           "unit": "m3p"
         },
         "m³",
@@ -7132,8 +7132,8 @@
         "Mur de la véranda",
         "Volume net",
         {
-          "text": "2,078",
-          "value": 2.078,
+          "text": "2,066",
+          "value": 2.0655,
           "unit": "m3p"
         },
         "m³",

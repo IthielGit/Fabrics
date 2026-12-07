@@ -1,43 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { createWallElement } from '../documents/elements'
-import { applyWallFix, tJunctionAdjustments, wallIssues } from './wallContacts'
+import { applyWallFix, wallIssues } from './wallContacts'
 
 const wall = (points: number[], thickness = 200) => createWallElement('', points, thickness, 2700)
-
-describe('raccords en T', () => {
-  it('un mur qui se termine sur l’axe d’un autre entre d’une demi-épaisseur dans celui-ci', () => {
-    const through = wall([0, 0, 6000, 0])
-    const branch = wall([3000, 4000, 3000, 0])
-    const adjustments = tJunctionAdjustments([through, branch])
-    expect(adjustments.get(branch.id)).toEqual({ overlapArea: 200 * 100, overlapAtEnd: 200 * 100, hiddenFaces: 200, coveredFace: 0 })
-    expect(adjustments.get(through.id)?.coveredFace).toBe(200)
-  })
-
-  it('un mur qui s’arrête sur la face de l’autre n’entre pas dedans, mais recouvre sa face', () => {
-    const through = wall([0, 0, 6000, 0])
-    const branch = wall([3000, 4000, 3000, 100])
-    const adjustments = tJunctionAdjustments([through, branch])
-    expect(adjustments.get(branch.id)?.overlapArea).toBe(0)
-    expect(adjustments.get(through.id)?.coveredFace).toBe(200)
-  })
-
-  it('un mur qui s’arrête avant la face n’est pas un raccord', () => {
-    const adjustments = tJunctionAdjustments([wall([0, 0, 6000, 0]), wall([3000, 4000, 3000, 130])])
-    expect(adjustments.size).toBe(0)
-  })
-
-  it('un angle en L ne change rien (ses erreurs s’annulent déjà)', () => {
-    expect(tJunctionAdjustments([wall([0, 0, 6000, 0]), wall([6000, 0, 6000, 4000])]).size).toBe(0)
-  })
-
-  it('un mur très éloigné qui s’en va dans l’autre sens n’est pas un raccord', () => {
-    expect(tJunctionAdjustments([wall([0, 0, 6000, 0]), wall([3000, 1000, 3000, 4000])]).size).toBe(0)
-  })
-
-  it('un mur en biais n’est pas corrigé', () => {
-    expect(tJunctionAdjustments([wall([0, 0, 6000, 0]), wall([3000, 3000, 3500, 0])]).size).toBe(0)
-  })
-})
 
 describe('écarts entre murs', () => {
   it('deux murs en L à 5 mm l’un de l’autre : un écart, qui se corrige en joignant les bouts', () => {
