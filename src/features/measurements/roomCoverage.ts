@@ -1,7 +1,7 @@
 import type { RoomElement, WallElement } from '../../types/document'
-import { polygonCentroid, toPoints } from '../geometry/polygon'
-import { polygonDifference, pointInRing } from '../geometry/polygonPieces'
-import { createRegionFinder, type RegionFinder } from '../geometry/regions'
+import { pointInRing, polygonCentroid, toPoints } from '../geometry/polygon'
+import { polygonDifference } from '../scene/polygonOps'
+import { createZoneFinders, type ZoneFinder } from '../scene/wallZones'
 import type { Point } from '../geometry/viewport'
 
 /**
@@ -142,8 +142,7 @@ export function createCoverageChecker(walls: readonly WallShape[]): CoverageChec
   const placed = walls
     .filter((wall) => wall.points.length >= 4)
     .map((wall) => ({ id: wall.id, points: shifted(wall.points, wall.x, wall.y), thickness: wall.thickness }))
-  let faces: RegionFinder | null = null
-  let axes: RegionFinder | null = null
+  let finders: { faces: ZoneFinder; axes: ZoneFinder } | null = null
   const axisLines = placed.map((wall) => ({ id: wall.id, line: toPoints(wall.points) }))
 
   const nearestWall = (piece: Point[][]): string | null => {
@@ -178,14 +177,14 @@ export function createCoverageChecker(walls: readonly WallShape[]): CoverageChec
       if (placed.length === 0) return []
       const polygon = toPoints(shifted(room.points, room.x, room.y))
       if (polygon.length < 3) return []
-      faces ??= createRegionFinder(placed)
-      // Murs réduits à leur axe : la zone qu'ils ferment est bordée par les axes.
-      axes ??= createRegionFinder(placed.map((wall) => ({ points: wall.points, thickness: 0 })))
+      // Zones du moteur (U5c, B3) : contour le long des faces, et le long des axes des murs.
+      finders ??= createZoneFinders(placed)
+      const { faces, axes } = finders
       const candidates = probes(polygon)
-      const inner = candidates.map((p) => faces?.find(p) ?? null).find((r) => r !== null) ?? null
+      const inner = candidates.map((p) => faces.find(p)).find((r) => r !== null) ?? null
       // Pièce sans murs fermés autour : rien à contrôler.
       if (!inner) return []
-      const outer = candidates.map((p) => axes?.find(p) ?? null).find((r) => r !== null) ?? inner
+      const outer = candidates.map((p) => axes.find(p)).find((r) => r !== null) ?? inner
 
       const pieces: CoveragePiece[] = []
       const keep = (kind: CoveragePiece['kind'], list: ReturnType<typeof polygonDifference>): number => {
@@ -216,9 +215,10 @@ export function createCoverageChecker(walls: readonly WallShape[]): CoverageChec
       if (placed.length === 0) return null
       const polygon = toPoints(shifted(room.points, room.x, room.y))
       if (polygon.length < 3) return null
-      faces ??= createRegionFinder(placed)
+      finders ??= createZoneFinders(placed)
+      const { faces } = finders
       const candidates = probes(polygon)
-      const inner = candidates.map((p) => faces?.find(p) ?? null).find((r) => r !== null) ?? null
+      const inner = candidates.map((p) => faces.find(p)).find((r) => r !== null) ?? null
       if (!inner) return null
       // Zone entre les faces, moins les autres pièces qui la partagent.
       let zone: Point[][][] = [[inner]]

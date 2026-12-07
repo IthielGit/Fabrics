@@ -1,4 +1,5 @@
 import type { CanvasElement, RoomElement } from '../../types/document'
+import { pairInRing, signedAreaOfPairs } from './polygon'
 
 type Pt = readonly [number, number]
 
@@ -14,29 +15,6 @@ function absolutePoints(room: RoomElement): Pt[] {
     points.push([room.points[i] + room.x, room.points[i + 1] + room.y])
   }
   return points
-}
-
-function signedArea(points: readonly Pt[]): number {
-  let sum = 0
-  for (let i = 0; i < points.length; i++) {
-    const [ax, ay] = points[i]
-    const [bx, by] = points[(i + 1) % points.length]
-    sum += ax * by - bx * ay
-  }
-  return sum / 2
-}
-
-/** Point dans le polygone (rayon horizontal). Un point exactement sur le bord est indéterminé : voir l'usage. */
-function inside(point: Pt, polygon: readonly Pt[]): boolean {
-  let result = false
-  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
-    const [xi, yi] = polygon[i]
-    const [xj, yj] = polygon[j]
-    if (yi > point[1] !== yj > point[1] && point[0] < ((xj - xi) * (point[1] - yi)) / (yj - yi) + xi) {
-      result = !result
-    }
-  }
-  return result
 }
 
 /** Paramètres t (0..1) de A→B où le segment croise le segment C→D ; vide si parallèles ou sans croisement. */
@@ -59,7 +37,7 @@ function crossingParam(a: Pt, b: Pt, c: Pt, d: Pt): number | null {
  * commun, intérieurs de part et d'autre) ne se recouvrent donc pas.
  */
 function interiorMeetsInterior(a: readonly Pt[], b: readonly Pt[]): boolean {
-  const orientation = signedArea(a) > 0 ? 1 : -1
+  const orientation = signedAreaOfPairs(a) > 0 ? 1 : -1
   for (let i = 0; i < a.length; i++) {
     const p = a[i]
     const q = a[(i + 1) % a.length]
@@ -78,7 +56,7 @@ function interiorMeetsInterior(a: readonly Pt[], b: readonly Pt[]): boolean {
       if ((cuts[k + 1] - cuts[k]) * length < MIN_PIECE_MM) continue
       const mid = (cuts[k] + cuts[k + 1]) / 2
       const probe: Pt = [p[0] + (q[0] - p[0]) * mid + nx * PROBE_MM, p[1] + (q[1] - p[1]) * mid + ny * PROBE_MM]
-      if (inside(probe, a) && inside(probe, b)) return true
+      if (pairInRing(probe[0], probe[1], a) && pairInRing(probe[0], probe[1], b)) return true
     }
   }
   return false

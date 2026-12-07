@@ -9,7 +9,7 @@ import { computeQuantities } from '../measurements/quantities/quantitySet'
 import { house01, house02, planDocument, spec } from '../scene/migrate/fixtureDocuments'
 import { fabricsToScene } from '../scene/migrate/fromFabrics'
 import { settleScene } from '../scene/settle'
-import { polygonAreaM2 } from '../scene/siteMeasures'
+import { pairsArea } from '../geometry/polygon'
 import { sceneToFabricsView } from '../scene/view/toFabricsView'
 import { ifcClassOf } from './classes'
 import { buildFabricsIfc, LEVEL_SLAB_NODE_PREFIX } from './exportIfc'
@@ -61,7 +61,7 @@ describe.each(SETS)('%s', (_name, create) => {
       expect(zone, room.name).toBeDefined()
       const polygon = zone!.polygon as [number, number][]
       const area = computeQuantities({ document, scene }).geometric.find((q) => q.code === 'room.area' && q.elementIds[0] === room.id)!.value
-      expect(polygonAreaM2(polygon) * 1e6, room.name).toBeCloseTo(area, 0)
+      expect(pairsArea(polygon) * 1e6, room.name).toBeCloseTo(area, 0)
     }
     // Les annotations ne sont pas exportées.
     for (const node of Object.values(scene.nodes)) {

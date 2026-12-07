@@ -7,7 +7,8 @@ import { polygonArea } from '../geometry/polygon'
 import { measurementsToCsv } from '../measurements/csv'
 import { computeBuildingMeasurements } from '../measurements/measurements'
 import { formatArea } from '../units/format'
-import { collectStairVoids, overflowingStairIds, pointInPolygon, polygonInside, voidsOfRoom } from './voids'
+import { pointInOrOnRing } from '../geometry/polygon'
+import { collectStairVoids, overflowingStairIds, polygonInside, voidsOfRoom } from './voids'
 
 const GROUND: Level = { id: 'n0', name: 'Rez-de-chaussée', elevation: 0, height: 2700, slabThickness: 200 }
 const UPPER: Level = { id: 'n1', name: 'Étage 1', elevation: 2700, height: 2700, slabThickness: 200 }
@@ -35,9 +36,9 @@ describe('géométrie : un point et un polygone', () => {
     { x: 0, y: 100 },
   ]
   it('dedans, dehors, sur le bord', () => {
-    expect(pointInPolygon({ x: 50, y: 50 }, square)).toBe(true)
-    expect(pointInPolygon({ x: 150, y: 50 }, square)).toBe(false)
-    expect(pointInPolygon({ x: 100, y: 50 }, square)).toBe(true)
+    expect(pointInOrOnRing({ x: 50, y: 50 }, square)).toBe(true)
+    expect(pointInOrOnRing({ x: 150, y: 50 }, square)).toBe(false)
+    expect(pointInOrOnRing({ x: 100, y: 50 }, square)).toBe(true)
   })
 
   it('un polygone tient dedans, ou déborde', () => {

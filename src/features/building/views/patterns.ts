@@ -1,4 +1,5 @@
 import type { FacadeTexture, HatchPattern } from '../materials'
+import { pairInRing } from '../../geometry/polygon'
 
 /**
  * Motifs vectoriels des matières (M10 bis lot C), dessinés pour Fabrics : de simples traits
@@ -11,16 +12,6 @@ export type Segment = [number, number, number, number]
 type Pt = readonly [number, number]
 
 const EPS = 1e-9
-
-function pointInPolygon(x: number, y: number, polygon: readonly Pt[]): boolean {
-  let inside = false
-  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
-    const [xi, yi] = polygon[i]
-    const [xj, yj] = polygon[j]
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside
-  }
-  return inside
-}
 
 /** Morceaux du segment a → b situés dans le polygone (simple, convexe ou non). */
 export function clipSegmentToPolygon(a: Pt, b: Pt, polygon: readonly Pt[]): Segment[] {
@@ -46,7 +37,7 @@ export function clipSegmentToPolygon(a: Pt, b: Pt, polygon: readonly Pt[]): Segm
     const t1 = ts[i + 1]
     if (t1 - t0 < 1e-6) continue
     const tm = (t0 + t1) / 2
-    if (!pointInPolygon(a[0] + dx * tm, a[1] + dy * tm, polygon)) continue
+    if (!pairInRing(a[0] + dx * tm, a[1] + dy * tm, polygon)) continue
     const last = out[out.length - 1]
     const x0 = a[0] + dx * t0
     const y0 = a[1] + dy * t0

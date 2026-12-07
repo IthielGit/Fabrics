@@ -82,6 +82,19 @@ describe('architecture de Fabrics', () => {
     expect([...offenders, ...tJunctions]).toEqual([])
   })
 
+  // M24 bis (U5c, B3-B4) : opérations sur polygones et zones fermées par les murs du moteur
+  // (`scene/polygonOps.ts`, `scene/wallZones.ts`) ; petites fonctions du plan dans `geometry/polygon.ts`.
+  it('garde une seule copie des fonctions de géométrie', () => {
+    const SMALL = /\bfunction (?:signedArea|signedAreaOfPairs|ringArea|pairsArea|pointInRing|pairInRing|pointInPolygon|pointInOrOnRing|inRing|polygonAreaM2|areaOf)\b/
+    const copies = files.filter(([file, text]) => file !== './features/geometry/polygon.ts' && SMALL.test(text)).map(([file]) => file)
+    const zones = files.flatMap(([file, text]) =>
+      importsOf(text)
+        .filter((spec) => /geometry\/(?:regions|planarGraph|polygonClip|polygonPieces)$/.test(spec) && !file.startsWith('./components/editor/'))
+        .map((spec) => `${file} → ${spec}`),
+    )
+    expect([...copies, ...zones]).toEqual([])
+  })
+
   it("n'utilise pas les exports PDF de Pascal retirés (exportSheetsToPdf, exportFloorplanPdf)", () => {
     const offenders = files.filter(([, text]) => RETIRED_PDF_EXPORTS.test(text)).map(([file]) => file)
     expect(offenders).toEqual([])

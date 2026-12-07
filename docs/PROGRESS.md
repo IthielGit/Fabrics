@@ -71,6 +71,15 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
   cachée). IFC : quantités des côtés correspondants. Références mises à jour.
 - Limite connue : un mur arrêté sur la face d'un autre (pas sur son axe) n'est pas vu comme raccordé par le moteur ;
   la face qu'il recouvre (20 cm environ) reste comptée. Les murs tracés dans l'éditeur se raccordent à l'axe.
+- **B3** : différence et intersection de polygones du moteur (`scene/polygonOps.ts`, calcul au dix-millième de mm) ;
+  zones fermées par les murs du contrôle « pièce et murs » = zones détectées par le moteur pour créer les pièces
+  (`extractRooms`, à l'axe), moins les contours des murs pour la zone le long des faces (`scene/wallZones.ts`).
+  Retirés : `polygonPieces.ts`, `polygonClip.ts`. `regions.ts` et `planarGraph.ts` ne servent plus qu'à l'éditeur
+  Konva des plans (retirés en U6).
+- **B4** : petites fonctions du plan (aire, point dans un contour, avec ou sans bord) en un seul exemplaire,
+  `geometry/polygon.ts` ; 9 copies retirées (cotes, contrôles, trémies, hachures, site, IFC, dalles). Le moteur garde
+  les siennes en m (`polygon-relations.ts`) : la page d'accueil ne charge pas le moteur.
+- Garde : `src/architecture.test.ts` (« une seule copie des fonctions de géométrie »). Références inchangées.
 
 ### 2026-12-07 — M24 bis · U5b Objets natifs : fait
 

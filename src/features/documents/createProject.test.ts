@@ -10,7 +10,7 @@ import {
 import { computeBuildingMeasurements } from '../measurements/measurements'
 import { isSurfaceWarning, metresWarnings } from '../measurements/warnings'
 import { toPoints } from '../geometry/polygon'
-import { pointInPolygon } from '../stairs/voids'
+import { pointInOrOnRing } from '../geometry/polygon'
 
 const NOW = new Date('2026-11-10T10:00:00.000Z')
 
@@ -210,7 +210,7 @@ describe('exemples : chaque meuble tient dans une pièce ou sur une terrasse de 
         .filter((item) => {
           const pts = corners(item)
           return !areas.some(
-            (area) => area.levelId === item.levelId && pts.every((p) => pointInPolygon(p, area.polygon)),
+            (area) => area.levelId === item.levelId && pts.every((p) => pointInOrOnRing(p, area.polygon)),
           )
         })
         .map((e) => e.name)

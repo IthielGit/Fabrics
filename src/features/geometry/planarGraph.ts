@@ -1,9 +1,9 @@
+import { pointInRing, signedArea } from './polygon'
 import type { Point } from './viewport'
 import { segmentIntersection, type Segment } from './walls'
 import { createBoxGrid } from './boxGrid'
 
-// Graphe plan partagé par `regions.ts` (zones fermées par les murs) et `polygonPieces.ts`
-// (différence de polygones) : segments découpés à chaque croisement, bouts élagués, faces
+// Graphe plan de `regions.ts` (zones fermées par les murs) : segments découpés à chaque croisement, bouts élagués, faces
 // parcourues en gardant la zone à gauche.
 
 /** Deux points à moins de 0,01 mm l'un de l'autre sont le même point du graphe. */
@@ -12,30 +12,7 @@ const NODE_PRECISION = 0.01
 export const ON_SEGMENT_TOLERANCE = 0.01
 export const EPSILON = 1e-9
 
-/** Aire signée (formule du lacet) : positive quand le contour tourne dans le sens des angles croissants. */
-export function signedArea(polygon: readonly Point[]): number {
-  let sum = 0
-  for (let i = 0; i < polygon.length; i++) {
-    const a = polygon[i]
-    const b = polygon[(i + 1) % polygon.length]
-    sum += a.x * b.y - b.x * a.y
-  }
-  return sum / 2
-}
-
-/** Le point est-il à l'intérieur du contour (règle pair-impair) ? */
-export function pointInRing(point: Point, ring: readonly Point[]): boolean {
-  let inside = false
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const a = ring[i]
-    const b = ring[j]
-    if (a.y > point.y !== b.y > point.y) {
-      const x = ((b.x - a.x) * (point.y - a.y)) / (b.y - a.y) + a.x
-      if (point.x < x) inside = !inside
-    }
-  }
-  return inside
-}
+export { pointInRing, signedArea }
 
 export function distanceToSegment(point: Point, segment: Segment): number {
   const dx = segment.b.x - segment.a.x

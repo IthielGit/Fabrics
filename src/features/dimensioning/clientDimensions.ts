@@ -1,5 +1,5 @@
 import type { CanvasElement, RoomElement, WallElement } from '../../types/document'
-import { polygonCentroid } from '../geometry/polygon'
+import { polygonCentroid, signedArea, toPoints } from '../geometry/polygon'
 import { wallOutlines } from '../scene/wallOutlines'
 import type { RoomMeasure } from '../measurements/measurements'
 import { roomDimensionsText } from '../measurements/clientView'
@@ -63,23 +63,12 @@ export function outerBoxDimensions(box: Box, gap: number, idPrefix: string): Aut
   ]
 }
 
-/** Aire signée (positive : l'intérieur est du côté de la normale gauche de chaque côté). */
-function signedArea(flat: readonly number[]): number {
-  let sum = 0
-  const n = flat.length / 2
-  for (let i = 0; i < n; i++) {
-    const j = (i + 1) % n
-    sum += flat[2 * i] * flat[2 * j + 1] - flat[2 * j] * flat[2 * i + 1]
-  }
-  return sum / 2
-}
-
 /** Une cote par côté du contour, tournée vers l'intérieur de la pièce. */
 function roomSideDimensions(room: RoomElement, inset: number): AutoDimension[] {
   const p = room.points
   const n = Math.floor(p.length / 2)
   if (n < 3) return []
-  const inward = signedArea(p) >= 0 ? 1 : -1
+  const inward = signedArea(toPoints(p)) >= 0 ? 1 : -1
   const result: AutoDimension[] = []
   for (let i = 0; i < n; i++) {
     const j = (i + 1) % n

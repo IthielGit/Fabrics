@@ -9,7 +9,8 @@
 import { difference, intersection, type MultiPolygon, union } from '@fabrics/core'
 import { roundMm } from './migrate/geometry'
 import type { PlanScene } from './sceneTypes'
-import { polygonAreaM2, polygonPerimeterM } from './siteMeasures'
+import { polygonPerimeterM } from './siteMeasures'
+import { pairsArea } from '../geometry/polygon'
 import { mToMm } from './units'
 import { fabricsLevelIdOf } from './sceneLevels'
 
@@ -37,7 +38,7 @@ export interface SlabMeasure {
 }
 
 const areaOf = (shape: MultiPolygon) =>
-  shape.reduce((sum, p) => sum + polygonAreaM2(p.outer) - p.holes.reduce((h, ring) => h + polygonAreaM2(ring), 0), 0)
+  shape.reduce((sum, p) => sum + pairsArea(p.outer) - p.holes.reduce((h, ring) => h + pairsArea(ring), 0), 0)
 const ringOf = (points: readonly Pt[]): [number, number][] => points.map(([x, z]) => [x, z])
 
 /** Dalles de la scène, dans l'ordre de la scène. */
@@ -55,8 +56,8 @@ export function slabMeasures(scene: PlanScene): SlabMeasure[] {
     const polygon = (node.polygon as Pt[] | undefined) ?? []
     if (polygon.length < 3) continue
     const holes = (node.holes as Pt[][] | undefined) ?? []
-    const gross = polygonAreaM2(polygon)
-    const ownHolesM2 = holes.reduce((sum, hole) => sum + (hole.length >= 3 ? polygonAreaM2(hole) : 0), 0)
+    const gross = pairsArea(polygon)
+    const ownHolesM2 = holes.reduce((sum, hole) => sum + (hole.length >= 3 ? pairsArea(hole) : 0), 0)
     const openings = node.parentId ? openingsByLevel.get(node.parentId) : undefined
     // Partie des trémies sur la dalle, hors des trous qu'elle a déjà.
     const openingsM2 = openings

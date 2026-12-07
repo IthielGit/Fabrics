@@ -10,6 +10,7 @@ import { BUILDING_ID, type PlanScene, type SceneNodeData } from './sceneTypes'
 import { roundMm } from './migrate/geometry'
 import { mToMm } from './units'
 import { memoizeRecent } from '../../lib/memoizeRecent'
+import { pairsArea } from '../geometry/polygon'
 
 type Pt = readonly [number, number]
 
@@ -41,16 +42,6 @@ export interface SiteMeasures {
   /** Terrain sculpté (relief) dans Pascal. */
   sculptedTerrain: boolean
   levels: LevelAltitude[]
-}
-
-export function polygonAreaM2(points: readonly Pt[]): number {
-  let twice = 0
-  for (let i = 0; i < points.length; i++) {
-    const [x1, y1] = points[i]
-    const [x2, y2] = points[(i + 1) % points.length]
-    twice += x1 * y2 - x2 * y1
-  }
-  return Math.abs(twice) / 2
 }
 
 /** Périmètre d'un contour fermé, dans l'unité des points (m). */
@@ -124,10 +115,10 @@ export function siteMeasures(scene: PlanScene): SiteMeasures {
     ? levelFootprintLoops(nodes as never, ground.node as never, (building ?? null) as never)
     : []
   const outline = loops.length > 0 ? footprintOutline(loops) : []
-  const footprintM2 = outline.reduce((sum, ring) => sum + polygonAreaM2(ring), 0)
+  const footprintM2 = outline.reduce((sum, ring) => sum + pairsArea(ring), 0)
   const corners = outline.flat()
 
-  const parcelM2 = parcelDefined ? polygonAreaM2(parcel) : 0
+  const parcelM2 = parcelDefined ? pairsArea(parcel) : 0
   const insideParcel = parcelDefined && corners.length > 0 ? corners.every((p) => inside(p, parcel)) : null
   const minSetback =
     parcelDefined && corners.length > 0 ? Math.min(...corners.map((p) => distanceToRing(p, parcel))) : null
@@ -153,7 +144,7 @@ export function siteMeasures(scene: PlanScene): SiteMeasures {
 export function levelFootprintAreas(scene: PlanScene): Map<string, number> {
   const out = new Map<string, number>()
   for (const [levelId, { rings }] of levelFootprintRings(scene)) {
-    out.set(levelId, rings.reduce((sum, ring) => sum + polygonAreaM2(ring), 0) * 1e6)
+    out.set(levelId, rings.reduce((sum, ring) => sum + pairsArea(ring), 0) * 1e6)
   }
   return out
 }

@@ -1,7 +1,7 @@
 import type { Level, RoofElement } from '../../types/document'
 import { computeRoof, type RoofSlope } from '../building/roof'
 import { roofBaseY } from '../building/roofModel'
-import { areaOf, clipToConvex, clipToHalfPlane } from '../geometry/polygonClip'
+import { polygonIntersection } from '../scene/polygonOps'
 import { toPoints } from '../geometry/polygon'
 import type { Point } from '../geometry/viewport'
 
@@ -82,8 +82,37 @@ export function habitableArea(
       // Hauteur sous le versant < minHeight : a·x + b·y + (c − minHeight) < 0.
       const lowPart = clipToHalfPlane(footprint, plane.a, plane.b, plane.c - minHeight)
       if (lowPart.length < 3) continue
-      low += areaOf(clipToConvex(room, lowPart))
+      low += polygonIntersection(room, lowPart).reduce((sum, piece) => sum + piece.area, 0)
     }
   }
   return Math.max(0, netArea - low)
+}
+
+function crossing(p: Point, q: Point, sp: number, sq: number): Point {
+  const t = sp / (sp - sq)
+  return { x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t }
+}
+
+/**
+ * Partie d'un polygone convexe où `a·x + b·y + c < 0`, à l'intérieur du demi-plan. Renvoie les sommets
+ * (vide si le polygone est entièrement de l'autre côté).
+ */
+function clipToHalfPlane(polygon: readonly Point[], a: number, b: number, c: number): Point[] {
+  const value = (p: Point) => a * p.x + b * p.y + c
+  const out: Point[] = []
+  for (let i = 0; i < polygon.length; i++) {
+    const current = polygon[i]
+    const previous = polygon[(i + polygon.length - 1) % polygon.length]
+    const vc = value(current)
+    const vp = value(previous)
+    const currentIn = vc < 0
+    const previousIn = vp < 0
+    if (currentIn) {
+      if (!previousIn) out.push(crossing(previous, current, -vp, -vc))
+      out.push(current)
+    } else if (previousIn) {
+      out.push(crossing(previous, current, -vp, -vc))
+    }
+  }
+  return out
 }

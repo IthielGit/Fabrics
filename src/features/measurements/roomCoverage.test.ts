@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { polygonDifference } from '../geometry/polygonPieces'
+import { polygonDifference } from '../scene/polygonOps'
 import { createCoverageChecker, roomCoverageGaps } from './roomCoverage'
 
 // Pièce de 4000 × 3000 aux axes, murs de 200 mm : faces intérieures de 100 à 3900 et de 100 à 2900.

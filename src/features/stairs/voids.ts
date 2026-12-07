@@ -1,5 +1,5 @@
 import type { CanvasElement, Level, RoomElement, StairElement } from '../../types/document'
-import { polygonArea, toPoints } from '../geometry/polygon'
+import { pointInOrOnRing, polygonArea, toPoints } from '../geometry/polygon'
 import type { Point } from '../geometry/viewport'
 import { levelAboveOf, stairStatus, stairToWorld, stairVoid } from './stairs'
 
@@ -79,31 +79,6 @@ export function collectStairVoids(
 
 // --- Relation entre une trémie et une pièce ------------------------------------------------------
 
-/** Vrai si `point` est dans le polygone (lancer de rayon ; le bord compte comme dedans). */
-export function pointInPolygon(point: Point, polygon: readonly Point[]): boolean {
-  let inside = false
-  const n = polygon.length
-  for (let i = 0, j = n - 1; i < n; j = i++) {
-    const a = polygon[i]
-    const b = polygon[j]
-    // Sur le bord : dedans.
-    const cross = (b.x - a.x) * (point.y - a.y) - (b.y - a.y) * (point.x - a.x)
-    if (
-      Math.abs(cross) < 1e-6 &&
-      point.x >= Math.min(a.x, b.x) - 1e-6 &&
-      point.x <= Math.max(a.x, b.x) + 1e-6 &&
-      point.y >= Math.min(a.y, b.y) - 1e-6 &&
-      point.y <= Math.max(a.y, b.y) + 1e-6
-    ) {
-      return true
-    }
-    if (a.y > point.y !== b.y > point.y && point.x < ((b.x - a.x) * (point.y - a.y)) / (b.y - a.y) + a.x) {
-      inside = !inside
-    }
-  }
-  return inside
-}
-
 /** Vrai si les segments [a, b] et [c, d] se croisent franchement (pas un simple contact). */
 function segmentsCross(a: Point, b: Point, c: Point, d: Point): boolean {
   const orient = (p: Point, q: Point, r: Point) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x)
@@ -117,7 +92,7 @@ function segmentsCross(a: Point, b: Point, c: Point, d: Point): boolean {
 /** Vrai si `inner` tient entièrement dans `outer` (sommets dedans, aucun côté ne traverse le contour). */
 export function polygonInside(inner: readonly Point[], outer: readonly Point[]): boolean {
   if (inner.length < 3 || outer.length < 3) return false
-  if (!inner.every((p) => pointInPolygon(p, outer))) return false
+  if (!inner.every((p) => pointInOrOnRing(p, outer))) return false
   for (let i = 0; i < inner.length; i++) {
     const a = inner[i]
     const b = inner[(i + 1) % inner.length]
@@ -154,7 +129,7 @@ export function voidsOfRoom(room: Pick<RoomElement, 'points'>, voids: readonly S
   const holes: StairVoid[] = []
   const overflowing: StairVoid[] = []
   for (const candidate of voids) {
-    if (!pointInPolygon(boxCenter(candidate.polygon), outline)) continue
+    if (!pointInOrOnRing(boxCenter(candidate.polygon), outline)) continue
     if (polygonInside(candidate.polygon, outline)) holes.push(candidate)
     else overflowing.push(candidate)
   }

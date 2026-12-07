@@ -1,5 +1,6 @@
 import { DEFAULT_FACADE_OPTIONS, type FacadeChainOptions, type Side } from './facadeChains'
 import type { AutoDimension } from './types'
+import { pairInRing } from '../geometry/polygon'
 
 type Pt = [number, number]
 
@@ -22,7 +23,7 @@ export function roofChains(
     minY: Math.min(...all.map((p) => p[1])),
     maxY: Math.max(...all.map((p) => p[1])),
   }
-  const inside = (x: number, y: number) => outlines.some((o) => inRing(o.outer, x, y) && !o.holes.some((h) => inRing(h, x, y)))
+  const inside = (x: number, y: number) => outlines.some((o) => pairInRing(x, y, o.outer) && !o.holes.some((h) => pairInRing(x, y, h)))
   const normals: Record<Side, Pt> = { top: [0, -1], bottom: [0, 1], left: [-1, 0], right: [1, 0] }
   const ticks: Record<Side, number[]> = { top: [], bottom: [], left: [], right: [] }
   const eps = 1
@@ -78,14 +79,4 @@ function closedFree(ring: readonly Pt[]): Pt[] {
 function merge(values: number[]): number[] {
   const sorted = [...values].sort((a, b) => a - b)
   return sorted.filter((v, i) => i === 0 || v - sorted[i - 1] >= 1)
-}
-
-function inRing(ring: readonly Pt[], x: number, y: number): boolean {
-  let hit = false
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i]
-    const [xj, yj] = ring[j]
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit
-  }
-  return hit
 }

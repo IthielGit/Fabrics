@@ -26,7 +26,8 @@ import type { Quantity, QuantityStatus } from '../measurements/quantities/status
 import type { QuantityCode } from '../measurements/quantities/types'
 import type { PlanScene, SceneNodeData } from '../scene/sceneTypes'
 import { levelSlabNode, levelSlabPieces } from '../scene/levelSlabNode'
-import { levelFootprintRings, polygonAreaM2 } from '../scene/siteMeasures'
+import { levelFootprintRings } from '../scene/siteMeasures'
+import { pairsArea } from '../geometry/polygon'
 import { flatToPlanPoints } from '../scene/units'
 import { sceneToFabricsView } from '../scene/view/toFabricsView'
 import { collectStairVoids } from '../stairs/voids'
@@ -185,7 +186,7 @@ export function fabricsIfcAdditions(scene: PlanScene, labels: FabricsIfcLabels, 
       voids: voids.filter((v) => v.levelId === level.id).map((v) => v.polygon.map((p): [number, number] => [p.x * M, p.y * M])),
     })
     const levelNode = nodes[footprint.levelNodeId]
-    const pieceAreas = pieces.map((piece) => polygonAreaM2(piece.outer) - piece.holes.reduce((sum, hole) => sum + polygonAreaM2(hole), 0))
+    const pieceAreas = pieces.map((piece) => pairsArea(piece.outer) - piece.holes.reduce((sum, hole) => sum + pairsArea(hole), 0))
     const totalPieceArea = pieceAreas.reduce((a, b) => a + b, 0) || 1
     pieces.forEach((piece, index) => {
       const id = `${LEVEL_SLAB_NODE_PREFIX}${footprint.levelNodeId}${pieces.length > 1 ? `-${index + 1}` : ''}`

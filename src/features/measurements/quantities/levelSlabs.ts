@@ -11,6 +11,7 @@
  * Fonction pure ; mm, mm², mm³.
  */
 import type { Level } from '../../../types/document'
+import { ringArea } from '../../geometry/polygon'
 import type { StairVoid } from '../../stairs/voids'
 import type { BuildingMeasurements } from '../measurements'
 
@@ -28,15 +29,6 @@ export interface LevelSlab {
   volume: number
 }
 
-function ringArea(points: readonly { x: number; y: number }[]): number {
-  let twice = 0
-  for (let i = 0; i < points.length; i++) {
-    const a = points[i]
-    const b = points[(i + 1) % points.length]
-    twice += a.x * b.y - b.x * a.y
-  }
-  return Math.abs(twice) / 2
-}
 
 export function levelSlabs(input: {
   building: BuildingMeasurements

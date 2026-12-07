@@ -24,8 +24,14 @@ export function polylineLength(flat: readonly number[]): number {
   return total
 }
 
+// Petites fonctions de géométrie du plan (M24 bis, U5c, B4) : seule copie côté application, en mm.
+// Le moteur garde les siennes (`polygon-relations.ts`, en m) : la page d'accueil ne charge pas le moteur.
+
+/** Un point sous forme de couple `[x, y]`. */
+export type Pair = readonly [number, number]
+
 /** Aire signée du polygone fermé (formule du lacet) : positive ou négative selon le sens de parcours. */
-function signedArea(points: readonly Point[]): number {
+export function signedArea(points: readonly Point[]): number {
   let sum = 0
   for (let i = 0; i < points.length; i++) {
     const a = points[i]
@@ -33,6 +39,70 @@ function signedArea(points: readonly Point[]): number {
     sum += a.x * b.y - b.x * a.y
   }
   return sum / 2
+}
+
+/** Aire signée d'un contour de couples `[x, y]` (même convention que `signedArea`). */
+export function signedAreaOfPairs(points: readonly Pair[]): number {
+  let sum = 0
+  for (let i = 0; i < points.length; i++) {
+    const [ax, ay] = points[i]
+    const [bx, by] = points[(i + 1) % points.length]
+    sum += ax * by - bx * ay
+  }
+  return sum / 2
+}
+
+/** Aire d'un contour (toujours positive). */
+export function ringArea(points: readonly Point[]): number {
+  return points.length < 3 ? 0 : Math.abs(signedArea(points))
+}
+
+/** Le point (x, y) est-il dans le contour de couples (règle pair-impair) ? Un point du bord est indéterminé. */
+export function pairInRing(x: number, y: number, ring: readonly Pair[]): boolean {
+  let inside = false
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i]
+    const [xj, yj] = ring[j]
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside
+  }
+  return inside
+}
+
+/** Aire d'un contour de couples `[x, y]` (toujours positive, dans l'unité des points au carré). */
+export function pairsArea(points: readonly Pair[]): number {
+  return points.length < 3 ? 0 : Math.abs(signedAreaOfPairs(points))
+}
+
+/** Le point est-il dans le contour ou sur son bord (à 1e-6 près) ? */
+export function pointInOrOnRing(point: Point, ring: readonly Point[]): boolean {
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const a = ring[i]
+    const b = ring[j]
+    const cross = (b.x - a.x) * (point.y - a.y) - (b.y - a.y) * (point.x - a.x)
+    if (
+      Math.abs(cross) < 1e-6 &&
+      point.x >= Math.min(a.x, b.x) - 1e-6 &&
+      point.x <= Math.max(a.x, b.x) + 1e-6 &&
+      point.y >= Math.min(a.y, b.y) - 1e-6 &&
+      point.y <= Math.max(a.y, b.y) + 1e-6
+    ) {
+      return true
+    }
+  }
+  return pointInRing(point, ring)
+}
+
+/** Le point est-il dans le contour (règle pair-impair) ? Un point du bord est indéterminé. */
+export function pointInRing(point: Point, ring: readonly Point[]): boolean {
+  let inside = false
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const a = ring[i]
+    const b = ring[j]
+    if (a.y > point.y !== b.y > point.y && point.x < ((b.x - a.x) * (point.y - a.y)) / (b.y - a.y) + a.x) {
+      inside = !inside
+    }
+  }
+  return inside
 }
 
 /** Aire d'un polygone fermé (le dernier point rejoint le premier), même dans les deux sens. */

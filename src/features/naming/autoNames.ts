@@ -4,7 +4,7 @@ import { wallSegment, wallSegmentCount } from '../geometry/openings'
 import { polygonArea, polygonCentroid, toPoints } from '../geometry/polygon'
 import type { Point } from '../geometry/viewport'
 import { openingCentre, readingOrder, wallCentre } from '../measurements/references'
-import { pointInPolygon } from '../stairs/voids'
+import { pointInOrOnRing } from '../geometry/polygon'
 import { memoizeRecent } from '../../lib/memoizeRecent'
 import { createBoxGrid, type BoxGrid } from '../geometry/boxGrid'
 
@@ -130,9 +130,9 @@ function roomAt(point: Point, rooms: readonly RoomInfo[]): RoomInfo | null {
   for (const index of roomGrid(rooms).query({ minX: point.x, minY: point.y, maxX: point.x, maxY: point.y })) {
     const info = rooms[index]
     const { box } = info
-    // Le bord compte comme dedans (pointInPolygon) : marge de la même tolérance.
+    // Le bord compte comme dedans (pointInOrOnRing) : marge de la même tolérance.
     if (point.x < box.minX - 1e-6 || point.x > box.maxX + 1e-6 || point.y < box.minY - 1e-6 || point.y > box.maxY + 1e-6) continue
-    if (info.polygon.length < 3 || !pointInPolygon(point, info.polygon)) continue
+    if (info.polygon.length < 3 || !pointInOrOnRing(point, info.polygon)) continue
     if (!best || info.area < best.area) best = info
   }
   return best

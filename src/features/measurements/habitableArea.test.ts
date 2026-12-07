@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Level, RoofElement } from '../../types/document'
 import { createRoofElement } from '../documents/elements'
-import { areaOf, clipToConvex, clipToHalfPlane } from '../geometry/polygonClip'
+import { polygonIntersection } from '../scene/polygonOps'
 import { habitableArea, MIN_HABITABLE_HEIGHT } from './habitableArea'
 
 const M2 = 1_000_000
@@ -20,10 +20,12 @@ function gable(pitch: number, overhang = 0): RoofElement {
   return { ...createRoofElement('Toit', RECT, 'gable'), pitch, overhang, levelId: 'L2' }
 }
 
+// U5c (B3) : intersection du moteur (`scene/polygonOps.ts`), en mm.
 describe('découpe de polygones', () => {
+  const areaOf = (pieces: ReturnType<typeof polygonIntersection>) => pieces.reduce((sum, piece) => sum + piece.area, 0)
+
   it('un carré coupé par un carré qui le recouvre à moitié', () => {
-    const out = clipToConvex(SQUARE(0, 0, 10), SQUARE(5, 0, 10))
-    expect(areaOf(out)).toBeCloseTo(50, 9)
+    expect(areaOf(polygonIntersection(SQUARE(0, 0, 10), SQUARE(5, 0, 10)))).toBeCloseTo(50, 6)
   })
 
   it('un sujet non convexe (L) garde une aire juste', () => {
@@ -35,19 +37,12 @@ describe('découpe de polygones', () => {
       { x: 4, y: 10 },
       { x: 0, y: 10 },
     ] // 10 × 4 + 4 × 6 = 64
-    expect(areaOf(clipToConvex(l, SQUARE(0, 0, 10)))).toBeCloseTo(64, 9)
-    expect(areaOf(clipToConvex(l, SQUARE(0, 0, 5)))).toBeCloseTo(24, 9) // 5 × 4 + 4 × 1
+    expect(areaOf(polygonIntersection(l, SQUARE(0, 0, 10)))).toBeCloseTo(64, 6)
+    expect(areaOf(polygonIntersection(l, SQUARE(0, 0, 5)))).toBeCloseTo(24, 6) // 5 × 4 + 4 × 1
   })
 
   it('aucune intersection : liste vide', () => {
-    expect(clipToConvex(SQUARE(0, 0, 4), SQUARE(10, 10, 4))).toEqual([])
-  })
-
-  it('demi-plan : garde la part où a·x + b·y + c < 0', () => {
-    const half = clipToHalfPlane(SQUARE(0, 0, 10), 1, 0, -3) // x < 3
-    expect(areaOf(half)).toBeCloseTo(30, 9)
-    expect(clipToHalfPlane(SQUARE(0, 0, 10), 1, 0, 1)).toEqual([]) // x < -1 : rien
-    expect(areaOf(clipToHalfPlane(SQUARE(0, 0, 10), 1, 0, -20))).toBeCloseTo(100, 9) // tout
+    expect(polygonIntersection(SQUARE(0, 0, 4), SQUARE(10, 10, 4))).toEqual([])
   })
 })
 

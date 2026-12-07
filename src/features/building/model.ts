@@ -26,7 +26,8 @@ import type {
 } from './types'
 import { buildChimney } from './chimney'
 import { buildFurnitureParts } from './furnitureParts'
-import { collectStairVoids, pointInPolygon, voidsOfRoom, type StairVoid } from '../stairs/voids'
+import { collectStairVoids, voidsOfRoom, type StairVoid } from '../stairs/voids'
+import { pointInOrOnRing } from '../geometry/polygon'
 import { buildStairSteps } from './stairSteps'
 import { buildOpeningDetails } from './openingFills'
 import { buildPlanSymbols } from './planSymbols'
@@ -257,7 +258,7 @@ export function buildBuildingModel(
     const center = boxCenter(toPoints(room.points))
     return roofElements.some(
       (roof) =>
-        (roof.levelId ?? firstLevel.id) === level.id && pointInPolygon(center, toPoints(roof.points)),
+        (roof.levelId ?? firstLevel.id) === level.id && pointInOrOnRing(center, toPoints(roof.points)),
     )
   }
   // Une pièce est couverte si le centre de son contour tombe dans une pièce d'un niveau supérieur.
@@ -266,7 +267,7 @@ export function buildBuildingModel(
     const center = boxCenter(toPoints(room.points))
     return rooms.some((other) => {
       const otherRank = levelRank.get(other.levelId ?? firstLevel.id) ?? 0
-      return otherRank > rank && pointInPolygon(center, toPoints(other.points))
+      return otherRank > rank && pointInOrOnRing(center, toPoints(other.points))
     })
   }
 

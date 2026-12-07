@@ -34,7 +34,8 @@ export interface WallOutline {
   coveredFace: number
 }
 
-type MinimalWall = Pick<WallElement, 'id' | 'points' | 'thickness'>
+/** Un mur du plan : axe `[x1, y1, x2, y2, …]` et épaisseur, en mm. */
+type MinimalWall = Pick<WallElement, 'id' | 'thickness'> & { points: readonly number[] }
 
 const SEPARATOR = '\u0000'
 /** m → mm, arrondi au dix-millième de mm : retire le bruit du passage par les m, sans effet sur les métrés. */
