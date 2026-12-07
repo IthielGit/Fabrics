@@ -33,8 +33,9 @@ et le code. L'inventaire complet, avec un propriétaire par capacité, est dans 
 4. **Un seul système de textes (D86)** : Lingui, avec un seul catalogue français. `src/i18n/fr.ts`,
    `pascalTexts.ts` et le script qui le génère disparaissent.
 5. **Un seul modèle.** La scène est l'unique source de vérité des plans (D79 maintenu).
-   `toFabricsView.ts` et le `FabricsDocument` des plans disparaissent. `FabricsDocument` reste seulement
-   pour les Visuels.
+   On n'écrit que dans la scène. **Révisé le 2026-12-07 (D88, choix de l'utilisateur)** : la conversion de la
+   scène au format des métrés reste, à sens unique, à un seul endroit et protégée par une garde ; le chemin
+   retour (ancien format → scène) disparaît. `FabricsDocument` reste aussi le format des Visuels.
 6. **Un propriétaire par capacité.** Chaque ligne de `docs/capabilities.md` a exactement un module
    propriétaire, sans « à décider ».
 7. **Affichage en cm (D83)**, par une seule fonction de mise en forme et de saisie. Le stockage ne

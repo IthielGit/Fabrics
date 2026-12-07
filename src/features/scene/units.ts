@@ -52,3 +52,18 @@ export function takeoffToScene(takeoff: NonNullable<PlanSettings['takeoff']>): N
 export function takeoffFromScene(takeoff: NonNullable<PlanSettings['takeoff']>): NonNullable<PlanSettings['takeoff']> {
   return { ...takeoff, thresholds: mapThresholds(takeoff.thresholds, (m2) => Math.round(m2 * 1e6)) }
 }
+
+/**
+ * Nord du plan (M24 bis, U5a, B6) : une seule valeur, `site.northRotation` (radians, sens horaire depuis
+ * le haut du plan). La lecture du plan la donne en degrés entiers ou décimaux, de 0 à moins de 360.
+ */
+export function northAngleOfRotation(radians: number): number {
+  const degrees = Math.round(((radians * 180) / Math.PI) * 1e9) / 1e9
+  const normalized = ((degrees % 360) + 360) % 360
+  return normalized === 0 ? 0 : normalized
+}
+
+/** Degrés (sens horaire) → `site.northRotation` en radians ; `0` → absent. */
+export function northRotationOfAngle(degrees: number): number | undefined {
+  return degrees === 0 ? undefined : (degrees * Math.PI) / 180
+}

@@ -45,7 +45,7 @@ import {
   type PlanScene,
   type SceneNodeData,
 } from '../sceneTypes'
-import { degreesToPascalRotation, flatToPlanPoints, mmToM, takeoffToScene } from '../units'
+import { degreesToPascalRotation, flatToPlanPoints, mmToM, northRotationOfAngle, takeoffToScene } from '../units'
 import { LENGTH_FIELDS, lengthsToMetres } from './lengthFields'
 import { dimensionFrame, furnitureCentre } from './geometry'
 import { nodeIdOf } from './nodeIds'
@@ -69,10 +69,16 @@ function asData(node: unknown): SceneNodeData {
 
 const AXIS_LABEL = /^.{1,12}$/
 
+/** Réglages du plan sans le nord, rangé sur le site (U5a, B6). */
+function withoutNorth<T extends { northAngle?: number }>(plan: T): Omit<T, 'northAngle'> {
+  const { northAngle: _north, ...rest } = plan
+  return rest
+}
+
 /** Réglages du document Fabrics (page, plan, en m) rangés sur le nœud bâtiment (`metadata.fabrics`). */
 export function documentSettingsOf(doc: Pick<FabricsDocument, 'version' | 'unit' | 'page' | 'plan' | 'levels'>): Record<string, unknown> {
   const plan = doc.plan && {
-    ...doc.plan,
+    ...withoutNorth(doc.plan),
     gridSize: mmToM(doc.plan.gridSize),
     defaultWallThickness: mmToM(doc.plan.defaultWallThickness),
     defaultWallHeight: mmToM(doc.plan.defaultWallHeight),
@@ -119,7 +125,8 @@ export function fabricsToScene(doc: FabricsDocument): FabricsToSceneResult {
   }
 
   // --- Site, bâtiment, réglages du document ---
-  add(asData(SiteNode.parse({ id: SITE_ID, children: [] })))
+  // Nord du plan : rangé sur le site, seule source (U5a, B6).
+  add(asData(SiteNode.parse(defined({ id: SITE_ID, children: [], northRotation: northRotationOfAngle(doc.plan?.northAngle ?? 0) }))))
   add(
     asData(
       BuildingNode.parse({

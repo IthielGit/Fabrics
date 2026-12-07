@@ -4,7 +4,7 @@ import { createNamedVersion } from '../../features/versions/versionsApi'
 import { fr } from '../../i18n/fr'
 import { useAuthStore } from '../../stores/authStore'
 import { useCollabStore } from '../../stores/collabStore'
-import { useEditorStore } from '../../stores/editorStore'
+import { editPlanScene, useEditorStore } from '../../stores/editorStore'
 import { isCollaborationConfigured } from './useCollaboration'
 import { waitForSaved } from './useVersions'
 
@@ -63,7 +63,10 @@ export function usePendingRestore(projectId: string | undefined, ready: boolean)
         return
       }
       if (cancelled) return
-      useEditorStore.getState().replaceDocument(pending.document)
+      // Projet Plan : on restaure sa scène, seule source (U5a).
+      const scene = pending.scene
+      if (scene && useEditorStore.getState().project?.kind === 'plan') editPlanScene(() => scene)
+      else useEditorStore.getState().replaceDocument(pending.document)
       notify(fr.history.restore.done(pending.label), 'success')
     }
     void run()

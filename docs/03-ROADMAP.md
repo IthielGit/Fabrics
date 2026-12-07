@@ -1530,8 +1530,23 @@ du jalon, à verser dans `docs/capabilities.md` et l'ADR 0008 au lot U0).
       renommage, suppression). `apps/editor` reste en place : ses composants rejoignent `src/` au lot U9 (C11)
 - [x] **U3** Outils : Vitest + oxlint pour tout le code (Biome et `bun test` retirés)
 - [x] **U4** Unités : une seule fonction de mise en forme et de saisie ; garde unités et test d'affichage bloquants
-- [ ] **U5** Modèle : métrés, DQE, IFC, DXF, vues lus directement sur la scène ; `toFabricsView.ts` supprimé
-- [ ] **U6** Éditeur de plan unique : exports depuis la 2D, un seul moteur de cotes, Konva réservé aux Visuels
+- [ ] **U5** Modèle (D88, choix de l'utilisateur le 2026-12-07 : « lecture seule ») : la scène est la seule source et
+      la seule chose qu'on écrit ; la lecture du plan pour les métrés, le DQE, les cotes, les exports et les vues
+      reste une seule fonction, dans un seul sens, protégée par une garde. Sous-lots :
+  - [x] **U5a** Écriture directe dans la scène : réglages du plan, règles de métré, jeu de feuilles, corrections
+        des contrôles, reprise d'une copie de secours et restauration d'une version écrits dans la scène ; nord
+        rangé sur le site (`site.northRotation`, B6) — fait le 2026-12-07. Le chemin retour (`planToScene`,
+        `rebuildScene`, `nativeNodes.ts`) ne sert plus qu'à l'ancien éditeur Konva des plans : retiré avec lui en U6
+  - [ ] **U5b** Objets natifs : toitures, escaliers, cheminées, plateformes `fabrics:*` → nœuds de la scène, migration
+        au chargement (B2)
+  - [ ] **U5c** Géométrie en double : angles de murs (A2), booléens et petites fonctions (B3, B4), dalle de niveau
+        (B5), valeurs par défaut (B7), couches de mur (B8)
+  - [ ] **U5d** Pièces et contrôles : surface utile (B9), quantités de pièce (B10), seuils des contrôles (B12),
+        repères des ouvertures (B13)
+  - [ ] **U5e** Nomenclatures, versions, niveaux (B11, B14, B15)
+  - [ ] **U5f** « Lecture du plan » : `toFabricsView.ts` renommé, à sens unique, garde d'imports ; documents
+- [ ] **U6** Éditeur de plan unique : exports depuis la 2D, un seul moteur de cotes, Konva réservé aux Visuels ;
+      chemin retour ancien format → scène supprimé (`planToScene`, `rebuildScene`, `nativeNodes.ts`)
 - [ ] **U7** Un seul historique d'annulation et une seule sauvegarde automatique
 - [ ] **U8** Textes : tout dans Lingui ; `fr.ts` et `fabricsMessages.ts` supprimés
 - [ ] **U9** Interface : composants de base, thème, code recopié et code mort
@@ -1539,7 +1554,8 @@ du jalon, à verser dans `docs/capabilities.md` et l'ADR 0008 au lot U0).
 
 **Critères d'acceptation** : plus de `packages/pascal/`, `src/pascal/` ni `@pascal-app/*` ; un propriétaire par
 ligne de `capabilities.md` sans « à décider » ; `check:all` vert avec les 8 gardes ; métrés et DQE des plans
-d'essai identiques au baseline, ou écarts validés par l'utilisateur.
+d'essai identiques au baseline, ou écarts validés par l'utilisateur. Les plans gardent une seule lecture de la
+scène au format des métrés (D88) ; la réécriture complète des modules sur les nœuds n'est pas prévue.
 
 ## M25 — Assistant IA (gate G8)
 

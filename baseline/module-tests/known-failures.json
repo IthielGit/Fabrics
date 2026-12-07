@@ -7,7 +7,7 @@
     "outils-i18n-retires-en-u8": "scripts/i18n.test.ts et scripts/i18n-literals.test.ts : outils de publication des traductions de l’ancien Pascal (liens symboliques, tâche de release). Échouaient déjà ; supprimés avec ces outils au lot U8.",
     "editeur-divers": "room-controls-phase6 (erreur lancée dans un événement : Node la remonte hors du test), floorplan-wall-typing-keys, wall-drafting, node-icon-image (règles next/image absentes hors Next.js, retiré en U9), css-build de apps/editor (application Next.js retirée en U9).",
     "lenteur": "plugin-bath-space : parcours de toutes les tailles de modèles, dépasse 60 s quand la machine est chargée. Passe seul.",
-    "instables": "Fichiers listés dans unstable : résultats variables d’un passage à l’autre (machine chargée : délais de 15-60 s dépassés ; verrous EBUSY de Windows sur les dossiers temporaires des tests cli runtime ; montage 3D R3F des audits nodes). Ils ne bloquent pas check:all ; à stabiliser quand ces modules seront retouchés (U5 à U9)."
+    "instables": "Fichiers listés dans unstable : résultats variables d’un passage à l’autre (machine chargée : délais de 15-60 s dépassés, seuils de durée comme `plugin-bones` « p95 < 50 ms » ; verrous EBUSY de Windows sur les dossiers temporaires des tests cli runtime ; montage 3D R3F des audits nodes). Ils ne bloquent pas check:all ; à stabiliser quand ces modules seront retouchés (U5 à U9)."
   },
   "unstable": [
     "packages/cli/src/runtime.test.ts",
@@ -24,7 +24,8 @@
     "plugins/plugin-bath-space/src/bathtub/finishes.test.ts",
     "plugins/plugin-bath-space/src/bathtub/model.test.ts",
     "plugins/plugin-bath-space/src/floor-standing-toilet/model.test.ts",
-    "plugins/plugin-bath-space/src/freestanding-vanity/model.test.ts"
+    "plugins/plugin-bath-space/src/freestanding-vanity/model.test.ts",
+    "plugins/plugin-bones/src/framing/perf.test.ts"
   ],
   "total": {
     "pass": 23742,

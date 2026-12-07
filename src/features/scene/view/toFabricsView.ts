@@ -24,7 +24,7 @@ import { pascalQuantitiesOf } from './pascalQuantities'
 import { nativeRoofElements } from './nativeRoofs'
 import { roomClearOutlines } from './roomClearFloor'
 import { BUILDING_ID, type FabricsNodeMeta, type PlanScene, type SceneNodeData } from '../sceneTypes'
-import { mToMm, pascalRotationToDegrees, planPointsToFlat, takeoffFromScene } from '../units'
+import { mToMm, northAngleOfRotation, pascalRotationToDegrees, planPointsToFlat, takeoffFromScene } from '../units'
 import { levelNodeOf } from '../sceneLevels'
 import { wallAxisOf } from './wallJustification'
 
@@ -100,6 +100,13 @@ const NATIVE_SLAB_THICKNESS_MM = 200
 /** Copie sans les clés `undefined`. */
 function defined<T extends Record<string, unknown>>(value: T): T {
   return Object.fromEntries(Object.entries(value).filter(([, v]) => v !== undefined)) as T
+}
+
+/** Nord du plan en degrés : `site.northRotation`, sinon l'ancien `plan.northAngle` (scènes d'avant U5a). */
+function northAngleOf(scene: PlanScene, legacy: number | undefined): number {
+  const site = Object.values(scene.nodes).find((node) => node.type === 'site')
+  const rotation = site?.northRotation
+  return typeof rotation === 'number' ? northAngleOfRotation(rotation) : (legacy ?? 0)
 }
 
 export function sceneToFabricsView(scene: PlanScene): FabricsDocument {
@@ -296,6 +303,8 @@ export function sceneToFabricsView(scene: PlanScene): FabricsDocument {
     defaultWallThickness: mToMm(settings.plan.defaultWallThickness),
     defaultWallHeight: mToMm(settings.plan.defaultWallHeight),
     ...(settings.plan.takeoff && { takeoff: takeoffFromScene(settings.plan.takeoff) }),
+    // Nord : celui du site, seule source (U5a, B6) ; ancien réglage du plan pour les scènes d'avant.
+    northAngle: northAngleOf(scene, settings.plan.northAngle),
   }
   return defined({
     version: settings.version,

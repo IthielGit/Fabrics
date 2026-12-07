@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { dropRescueCopy, isRescueNewer, readRescueCopy } from '../../features/persistence/rescue'
 import { fr } from '../../i18n/fr'
-import { useEditorStore } from '../../stores/editorStore'
+import { editPlanScene, useEditorStore } from '../../stores/editorStore'
 import type { Project } from '../../types/document'
 import { downloadProjectBackup } from './backupActions'
 
@@ -40,7 +40,10 @@ export default function RescueBanner() {
     setRescue(null)
   }
   const resume = () => {
-    useEditorStore.getState().replaceDocument(rescue.document)
+    // Projet Plan : on reprend sa scène, seule source (U5a).
+    const scene = rescue.scene
+    if (scene && rescue.kind === 'plan') editPlanScene(() => scene)
+    else useEditorStore.getState().replaceDocument(rescue.document)
     useEditorStore.getState().setNotice(t.resumed, 'success')
     close()
   }

@@ -2,6 +2,7 @@
 // le projet ouvert et la collaboration prête. Gardée en mémoire seulement : un rechargement de la page
 // l'abandonne (rien n'a encore été modifié à ce moment-là).
 
+import type { PlanScene } from '../scene/sceneTypes'
 import type { FabricsDocument } from '../../types/document'
 
 export interface PendingRestore {
@@ -9,6 +10,8 @@ export interface PendingRestore {
   versionId: string
   /** Document de la version, déjà au format actuel. */
   document: FabricsDocument
+  /** Projet Plan : scène de la version, seule chose restaurée (M24 bis, U5a). */
+  scene?: PlanScene
   /** Nom de la version, ou sa date, pour nommer la sauvegarde « Avant restauration ». */
   label: string
 }

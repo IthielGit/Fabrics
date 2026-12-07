@@ -129,10 +129,10 @@ export default function VersionPreviewPage() {
 
   // Restaurer : l'éditeur s'en charge à son ouverture (collaboration, sauvegarde « Avant restauration »).
   const restore = () => {
-    const document = useEditorStore.getState().project?.document
-    if (!document) return
+    const shown = useEditorStore.getState().project
+    if (!shown) return
     setBusy('restore')
-    setPendingRestore({ projectId, versionId: version.id, document, label })
+    setPendingRestore({ projectId, versionId: version.id, document: shown.document, scene: shown.scene ?? undefined, label })
     navigate(`/p/${encodeURIComponent(projectId)}`)
   }
 

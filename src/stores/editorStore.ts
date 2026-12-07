@@ -3,6 +3,7 @@ import { create } from 'zustand'
 import { setCommentAnchorResolver } from '../features/comments/commentAnchoring'
 import { anchorOfElement } from '../features/scene/commentAnchors'
 import { SceneBinding } from '../features/scene/sceneBinding'
+import { withPlanSettings } from '../features/scene/sceneEdits'
 import type { PlanScene } from '../features/scene/sceneTypes'
 import type { DimensioningMode } from '../features/dimensioning/types'
 import type { MetresVersion } from '../features/measurements/tables'
@@ -456,6 +457,17 @@ export function setSharedPlanBinding(binding: SceneBinding | null): void {
  */
 export function pushPascalScene(scene: PlanScene): void {
   planBinding?.pushScene(scene)
+}
+
+/**
+ * Modification d'un projet Plan écrite directement dans sa scène (M24 bis, U5a ; D88) : une étape
+ * d'annulation ; la lecture du plan (métrés, cotes, exports) suit. Sans effet hors projet Plan.
+ */
+export function editPlanScene(edit: (scene: PlanScene) => PlanScene): void {
+  const scene = planBinding?.getScene()
+  if (!scene) return
+  const next = edit(scene)
+  if (next !== scene) planBinding?.pushScene(next)
 }
 
 /** Nombre d'étapes qu'« annuler » peut défaire : historique de la scène (Plan) ou local (Visuel). */
@@ -994,7 +1006,12 @@ export const useEditorStore = create<EditorState>()((set, get) => {
       get().fitView()
     },
 
-    updatePlanSettings: (patch) =>
+    updatePlanSettings: (patch) => {
+      // Projet Plan : réglages écrits dans la scène, seule source (U5a).
+      if (planBinding) {
+        editPlanScene((scene) => withPlanSettings(scene, patch))
+        return
+      }
       commit((doc) => {
         if (!doc.plan) return doc
         const plan = { ...doc.plan, ...patch }
@@ -1002,7 +1019,8 @@ export const useEditorStore = create<EditorState>()((set, get) => {
           (key) => plan[key] === doc.plan![key],
         )
         return unchanged ? doc : { ...doc, plan }
-      }),
+      })
+    },
 
     selectAll: () => {
       const { project } = get()
