@@ -1,9 +1,8 @@
 import { exportFileName, sanitizeFileName, type ExportFileType } from '../../features/export/fileName'
 import type { DxfScope } from '../../features/export/dxfFiles'
-import { planExportExtent } from '../../features/export/bounds'
 import { imageExportSize, pdfRasterSize } from '../../features/export/limits'
 import { cartoucheFields } from '../../features/export/cartouche'
-import { buildDesignPdf, buildPlanPdf } from '../../features/export/pdf'
+import { buildDesignPdf, buildDrawingPdf } from '../../features/export/pdf'
 import { formatDate } from '../../lib/date'
 import {
   designPdfPlacement,
@@ -14,7 +13,6 @@ import {
   type SheetFormat,
 } from '../../features/export/pdfLayout'
 import { computeMeasurements } from '../../features/measurements/measurements'
-import { planOverlay, regionWithOverlay } from '../../features/dimensioning/planOverlay'
 import { EXECUTION_LABELS } from '../../i18n/dimensioningLabels'
 import { formatArea } from '../../features/units/format'
 import { fr } from '../../i18n/fr'
@@ -23,13 +21,10 @@ import { downloadBlob } from '../../lib/download'
 import { selectActiveElements, useEditorStore } from '../../stores/editorStore'
 import type { Project } from '../../types/document'
 import { captureRegion } from './exportStage'
+import { rasterizeDrawing } from './rasterDrawing'
+import { PAPER_TEXT_MM, type Drawing } from '../../features/building/views/drawing'
 import { exportMetres, MetresCoverageError, type MetresExportOptions } from './exportMetres'
 import { blockingSurfaceWarnings } from '../../features/measurements/warnings'
-
-/** Hauteur des textes des cotes automatiques à l'écran (mm), pour estimer leur place. */
-const AUTO_DIMENSION_FONT_MM = 180
-/** Marge autour des cotes automatiques dans la zone exportée (mm). */
-const AUTO_DIMENSION_MARGIN_MM = 300
 
 export interface ExportOptions {
   type: ExportFileType
@@ -47,6 +42,11 @@ export interface ExportOptions {
   dxfScope: DxfScope
   /** Avancement (0 à 1) des exports qui le donnent (PDF des métrés), pour la barre de progression. */
   onProgress?: (fraction: number) => void
+  /**
+   * Plan (M24 bis, U6) : dessin du niveau affiché avec sa cotation, celui de l'écran Vues, pour une
+   * hauteur de texte donnée (automatique sans valeur). Sert aux exports PNG, JPG et PDF.
+   */
+  planDrawing?: (fontMm?: number) => Drawing | null
 }
 
 /**
@@ -140,71 +140,86 @@ export async function exportProject(project: Project, options: ExportOptions): P
     throw new MetresCoverageError()
   }
 
-  // Zone exportée : la page d'un Visuel, l'emprise du contenu d'un plan (cotes automatiques comprises).
-  const { dimensioningMode, activeLevelId } = useEditorStore.getState()
-  const extent = isPlan
-    ? planExportExtent(shownElements)
-    : { x: 0, y: 0, width: doc.page.width, height: doc.page.height }
-  if (!extent) throw new Error(fr.export.planEmpty)
-  const region =
-    isPlan && activeLevelId !== null
-      ? regionWithOverlay(
-          extent,
-          planOverlay(doc, activeLevelId, dimensioningMode, EXECUTION_LABELS, AUTO_DIMENSION_FONT_MM),
-          AUTO_DIMENSION_MARGIN_MM,
-        )
-      : extent
   const background = doc.page.background
+
+  if (isPlan) {
+    await exportPlanDrawing(project, options, fileName, shownElements)
+    return
+  }
+
+  // Zone exportée : la page du Visuel.
+  const region = { x: 0, y: 0, width: doc.page.width, height: doc.page.height }
 
   if (options.type === 'png' || options.type === 'jpg') {
     const size = imageExportSize(region.width, region.height, doc.unit, options.multiplier)
-    const dataUrl = await captureRegion(
-      {
-        region,
-        widthPx: size.width,
-        heightPx: size.height,
-        mimeType: options.type === 'png' ? 'image/png' : 'image/jpeg',
-        quality: 0.92,
-        background,
-      },
-      isPlan,
-    )
+    const dataUrl = await captureRegion({
+      region,
+      widthPx: size.width,
+      heightPx: size.height,
+      mimeType: options.type === 'png' ? 'image/png' : 'image/jpeg',
+      quality: 0.92,
+      background,
+    })
     downloadBlob(dataUrlToBlob(dataUrl), fileName)
     return
   }
 
-  // PDF
+  // PDF du Visuel : la page posée sur la feuille.
   const sheet = sheetSize(options.sheet, options.orientation)
-  if (!isPlan) {
-    const placement = designPdfPlacement(
-      doc.page.width,
-      doc.page.height,
-      options.sheet,
-      options.orientation,
-    )
-    const { size } = pdfRasterSize(placement.width, placement.height)
-    const dataUrl = await captureRegion(
-      { region, widthPx: size.width, heightPx: size.height, mimeType: 'image/png', background },
-      false,
-    )
-    downloadBlob(await buildDesignPdf(dataUrl, sheet, placement, project.name), fileName)
+  const placement = designPdfPlacement(doc.page.width, doc.page.height, options.sheet, options.orientation)
+  const { size } = pdfRasterSize(placement.width, placement.height)
+  const dataUrl = await captureRegion({
+    region,
+    widthPx: size.width,
+    heightPx: size.height,
+    mimeType: 'image/png',
+    background,
+  })
+  downloadBlob(await buildDesignPdf(dataUrl, sheet, placement, project.name), fileName)
+}
+
+/**
+ * PNG, JPG ou PDF d'un plan (M24 bis, U6) : le dessin vectoriel du niveau affiché, celui de l'écran Vues
+ * (même cotation, mêmes symboles). Le PDF reste vectoriel ; les textes y ont la hauteur imprimée des
+ * feuilles quelle que soit l'échelle.
+ */
+async function exportPlanDrawing(
+  project: Project,
+  options: ExportOptions,
+  fileName: string,
+  shownElements: ReturnType<typeof selectActiveElements>,
+): Promise<void> {
+  const { document: doc } = project
+  const base = options.planDrawing?.() ?? null
+  if (!base) throw new Error(fr.export.planEmpty)
+  const background = doc.page.background
+
+  if (options.type === 'png' || options.type === 'jpg') {
+    const size = imageExportSize(base.width, base.height, 'mm', options.multiplier)
+    const blob = await rasterizeDrawing(base, {
+      widthPx: size.width,
+      heightPx: size.height,
+      mimeType: options.type === 'png' ? 'image/png' : 'image/jpeg',
+      quality: 0.92,
+      background,
+    })
+    downloadBlob(blob, fileName)
     return
   }
 
-  const placement = planPdfPlacement(region, sheet, options.scale)
+  const sheet = sheetSize(options.sheet, options.orientation)
+  const nominal = planPdfPlacement(base, sheet, options.scale).scale
+  const drawing = options.planDrawing?.(PAPER_TEXT_MM * nominal) ?? base
+  const placement = planPdfPlacement(drawing, sheet, options.scale)
   if (!placement.fits) throw new Error(fr.export.failed)
-  const { size } = pdfRasterSize(placement.rect.width, placement.rect.height)
-  const dataUrl = await captureRegion(
-    { region, widthPx: size.width, heightPx: size.height, mimeType: 'image/png', background },
-    true,
-  )
+  const { dimensioningMode, activeLevelId } = useEditorStore.getState()
   const measurements = computeMeasurements(shownElements)
-  const levelName = doc.levels?.find((l) => l.id === useEditorStore.getState().activeLevelId)?.name
+  const levelName = doc.levels?.find((l) => l.id === activeLevelId)?.name
   const areaText =
     measurements.rooms.length > 0
       ? fr.export.cartouche.area(formatArea(measurements.totals.roomArea))
       : undefined
-  const blob = await buildPlanPdf(dataUrl, sheet, placement.rect, placement.scale, {
+  const blob = await buildDrawingPdf(drawing, sheet, placement.rect, placement.scale, {
     projectName: project.name,
     subtitle: [levelName, areaText].filter(Boolean).join(' · ') || undefined,
     fields: cartoucheFields(

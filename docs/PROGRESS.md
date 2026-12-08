@@ -55,6 +55,21 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-08 — M24 bis · U6a à U6c Exports du plan, plus de chemin retour, Konva réservé aux Visuels : faits
+
+- **U6a, exports du plan depuis le dessin des vues.** Les exports PNG, JPG et PDF d'un plan ne photographient plus un
+  éditeur Konva caché : ils prennent le dessin vectoriel du niveau affiché, celui de l'écran Vues (même cotation, mêmes
+  symboles, une seule fabrique `useSheetView`). Le PDF reste vectoriel ; les images sont tirées de ce dessin
+  (`rasterDrawing.ts`). L'éditeur Konva monté hors écran dans la fenêtre d'export a disparu.
+- **U6b, plus de chemin retour.** Le plan ne s'écrit plus jamais depuis le document Fabrics : `planToScene`,
+  `rebuildScene` et `scene/nativeNodes.ts` sont retirés. Un ancien plan sans scène est converti une fois, à
+  l'ouverture (`scene/migrate/legacyPlan.ts`). Garde : « n'écrit jamais le plan depuis le document Fabrics ».
+- **U6c, Konva réservé aux Visuels (C1, B15).** Environ 70 fichiers du plan Konva retirés (outils mur, pièce, cote,
+  ouvertures, escaliers, toitures, bibliothèque, aimantation, saisie au clavier, niveaux…), avec leurs tests ;
+  `editorStore` ne garde que les actions des Visuels ; `documents/levels.ts` ne garde que la lecture des niveaux
+  (l'éditeur du plan insère, duplique et copie les niveaux).
+- L'import DXF (fond de plan) disparaît avec le plan Konva : il n'était plus accessible depuis M19 (voir « Idées »).
+
 ### 2026-12-08 — M24 bis · U5f Lecture du plan : fait (U5 terminé)
 
 - `scene/view/toFabricsView.ts` devient `scene/view/planReading.ts` et `sceneToFabricsView` devient `readPlan` : la
@@ -2886,6 +2901,8 @@ Docs mises à jour : `CLAUDE.md`, `docs/01-PRODUIT.md`, `docs/02-ARCHITECTURE.md
 
 ## Idées (hors jalon en cours)
 
+- **Import d'un fond DXF dans l'éditeur du plan** (retiré en M24 bis U6 avec le plan Konva, inaccessible depuis M19) :
+  à refaire sur la scène si l'utilisateur en a besoin (nœud `guide` ou traits vectoriels).
 - **Volume exact de chaque couche de mur** (M24 bis U5c, B8 reporté) : transmettre le côté extérieur du mur à la lecture
   du plan, puis mesurer chaque couche avec `calculateLevelLayerMiters` du moteur au lieu du prorata de l'épaisseur.
 - **Compositions de mur en français et adaptées aux chantiers locaux (option B du 2026-12-04)** — *en partie fait le 2026-12-04 : brique et parpaing 200 mm enduits ; restent parpaing 150 mm, cloison en briquette* : traduire la liste « Préréglage » de Pascal (aujourd'hui « Exterior CMU 8" — stucco », etc.) et ajouter parpaing 150 mm et 200 mm enduit, brique, cloison en briquette… Touche le code de Pascal (`wall-assembly.ts`) et les métrés (baseline) : à planifier.

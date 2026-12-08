@@ -42,13 +42,13 @@ export interface SheetView {
   /** Ligne d'explication sous les onglets. */
   note: string
   /** Construit le dessin, avec une hauteur de texte donnée (PDF) ou automatique (écran). */
-  build: (fontMm?: number, version?: 'client' | 'execution') => Drawing | null
+  build: (fontMm?: number, version?: DimensioningMode) => Drawing | null
   /** Message quand il n'y a rien à dessiner. */
   emptyText: string
   /** Type de plan en tête de la colonne de droite du PDF (« Plan de niveau »), M20 20.4. */
   kind: string
   /** PDF : dessin sans ses tableaux, et tableaux posés dans la colonne de droite (plan de niveau, toiture). */
-  parts?: (fontMm?: number, version?: 'client' | 'execution') => { main: Drawing | null; side: Drawing | null }
+  parts?: (fontMm?: number, version?: DimensioningMode) => { main: Drawing | null; side: Drawing | null }
 }
 
 /** Ce dont les vues ont besoin : document, modèle 3D, scène de Pascal (lue par fonctions) et réglages de l'écran. */
@@ -159,7 +159,7 @@ export function sheetView(tab: SheetTab, ctx: SheetContext): SheetView {
     if (!level) return { title: '', note: '', build: () => null, emptyText: fr.views.levelMissing, kind: '' }
     const title = fr.views.levelPlan(level.name)
     const document = { elements: elements ?? [], levels: allLevels }
-    const levelParts = (fontMm?: number, version?: 'client' | 'execution') => {
+    const levelParts = (fontMm?: number, version?: DimensioningMode) => {
       const main = levelPlanDrawing(
         model,
         level,

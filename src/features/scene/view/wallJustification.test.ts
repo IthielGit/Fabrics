@@ -7,7 +7,6 @@ import { describe, expect, it } from 'vitest'
 import type { CanvasElement, FabricsDocument, WallElement } from '../../../types/document'
 import { computeBuildingMeasurements } from '../../measurements/measurements'
 import { fabricsToScene } from '../migrate/fromFabrics'
-import { rebuildScene } from '../sceneBinding'
 import type { PlanScene, SceneNodeData } from '../sceneTypes'
 import { settleScene } from '../settle'
 import { readPlan } from './planReading'
@@ -61,31 +60,4 @@ describe('axe d’un mur tracé face sur le trait', () => {
     expect(measured.length).toBe(2000)
   })
 
-  it('un mur modifié dans Fabrics garde son trait (pas de décalage d’une demi-épaisseur)', () => {
-    const scene = withJustifiedWall()
-    const view = readPlan(scene)
-    // Fabrics allonge le mur de 500 mm (son axe) : le trait doit suivre, sans se déplacer de côté.
-    const edited: FabricsDocument = {
-      ...view,
-      elements: view.elements.map((el) =>
-        el.id === 'wall_j1' ? ({ ...el, points: [0, 110, 2500, 110] } as CanvasElement) : el,
-      ),
-    }
-    const rebuilt = rebuildScene(scene, view, edited)
-    const node = rebuilt.nodes.wall_j1
-    expect(node.justification).toBe('a')
-    const [sx, sz] = node.start as [number, number]
-    const [ex, ez] = node.end as [number, number]
-    expect(sx).toBeCloseTo(0, 9)
-    expect(sz).toBeCloseTo(0, 9)
-    expect(ex).toBeCloseTo(2.5, 9)
-    expect(ez).toBeCloseTo(0, 9)
-  })
-
-  it('un mur non modifié reste tel quel', () => {
-    const scene = withJustifiedWall()
-    const view = readPlan(scene)
-    const changed: FabricsDocument = { ...view, page: { ...view.page, background: '#fafafa' } }
-    expect(rebuildScene(scene, view, changed).nodes.wall_j1.start).toEqual([0, 0])
-  })
 })

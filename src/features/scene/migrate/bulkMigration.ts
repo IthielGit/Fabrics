@@ -9,7 +9,8 @@
 import type { FabricsDocument } from '../../../types/document'
 import { migrateFabricsDocument, type StoredProject } from '../../documents/migrations'
 import { computeBuildingMeasurements } from '../../measurements/measurements'
-import { deepEqual, planToScene } from '../sceneBinding'
+import { deepEqual } from '../deepEqual'
+import { legacyPlanScene } from './legacyPlan'
 import { isSceneDocument, sceneDocumentOf, type SceneDocument } from '../storedScene'
 import { readPlan } from '../view/planReading'
 
@@ -25,7 +26,7 @@ export function migrateStoredPlan(project: Pick<StoredProject, 'kind' | 'documen
   let document: SceneDocument
   try {
     before = migrateFabricsDocument(project.document)
-    document = sceneDocumentOf(planToScene(before))
+    document = sceneDocumentOf(legacyPlanScene(before))
   } catch (error) {
     return { status: 'refused', reason: 'error', detail: error instanceof Error ? error.message : String(error) }
   }

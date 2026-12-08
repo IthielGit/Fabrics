@@ -17,7 +17,6 @@ import { describe, expect, it } from 'vitest'
 import { computeBuildingMeasurements } from '../measurements/measurements'
 import type { CanvasElement, FabricsDocument } from '../../types/document'
 import { fabricsToScene } from './migrate/fromFabrics'
-import { rebuildScene } from './sceneBinding'
 import type { PlanScene, SceneNodeData } from './sceneTypes'
 import { settleScene } from './settle'
 import { readPlan } from './view/planReading'
@@ -174,55 +173,4 @@ describe('B2 : objets dessinés avec les outils de Pascal', () => {
     expect(m.rooms.find((r) => r.id === 'zone_native1')?.area).toBe(12_000_000)
   })
 
-  it('restent intacts quand Fabrics réécrit le plan (cotation, version des métrés…)', () => {
-    const scene = withNative()
-    const view = readPlan(scene)
-    const changed: FabricsDocument = { ...view, page: { ...view.page, background: '#fafafa' } }
-    const rebuilt = rebuildScene(scene, view, changed)
-    for (const id of ['wall_native1', 'door_native1', 'zone_native1', 'slab_native1']) {
-      expect(rebuilt.nodes[id], id).toBeDefined()
-      expect(rebuilt.nodes[id].metadata?.fabrics, id).toBeUndefined()
-    }
-    expect(rebuilt.nodes.wall_native1.start).toEqual([0, 3])
-    expect(rebuilt.nodes.slab_native1.polygon).toEqual(scene.nodes.slab_native1.polygon)
-    expect(readPlan(rebuilt).page.background).toBe('#fafafa')
-  })
-
-  it('une pièce de Pascal qui suit les murs, redessinée par Fabrics, garde le nouveau contour', () => {
-    const scene = withNative()
-    const nodes = { ...scene.nodes, zone_native1: { ...scene.nodes.zone_native1, autoFromWalls: true } }
-    const auto = { ...scene, nodes }
-    const view = readPlan(auto)
-    // Autre modification (nom) : la pièce suit toujours les murs.
-    const renamed: FabricsDocument = {
-      ...view,
-      elements: view.elements.map((el) => (el.id === 'zone_native1' ? { ...el, name: 'Séjour' } : el)),
-    }
-    expect(rebuildScene(auto, view, renamed).nodes.zone_native1.autoFromWalls).toBe(true)
-    const fitted: FabricsDocument = {
-      ...view,
-      elements: view.elements.map((el) =>
-        el.id === 'zone_native1' && el.type === 'room' ? { ...el, points: [0, 0, 4500, 0, 4500, 3000, 0, 3000] } : el,
-      ),
-    }
-    const rebuilt = rebuildScene(auto, view, fitted)
-    expect(rebuilt.nodes.zone_native1.autoFromWalls).toBe(false)
-    expect(rebuilt.nodes.zone_native1.polygon).toEqual([[0, 0], [4.5, 0], [4.5, 3], [0, 3]])
-    const room = readPlan(rebuilt).elements.find((el) => el.id === 'zone_native1')
-    expect(room?.type === 'room' && room.points).toEqual([0, 0, 4500, 0, 4500, 3000, 0, 3000])
-  })
-
-  it('un mur de Pascal déplacé par Fabrics garde son identité et ses propriétés propres', () => {
-    const scene = withNative()
-    const view = readPlan(scene)
-    const moved: FabricsDocument = {
-      ...view,
-      elements: view.elements.map((el) => (el.id === 'wall_native1' && el.type === 'wall' ? { ...el, points: [0, 3500, 4000, 3500] } : el)),
-    }
-    const rebuilt = rebuildScene(scene, view, moved)
-    expect(rebuilt.nodes.wall_native1.start).toEqual([0, 3.5])
-    expect(rebuilt.nodes.wall_native1.height).toBeUndefined()
-    expect(rebuilt.nodes.wall_native1.metadata?.fabrics).toBeUndefined()
-    expect(Object.keys(rebuilt.nodes).filter((id) => id.includes('native1') && id.startsWith('wall'))).toEqual(['wall_native1'])
-  })
 })

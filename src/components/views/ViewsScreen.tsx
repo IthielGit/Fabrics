@@ -5,17 +5,16 @@ import type { Drawing } from '../../features/building/views/drawing'
 import { applyVisibility, VISIBILITY_KEYS, type VisibilityKey } from '../../features/building/views/graphicStyles'
 import type { Cardinal } from '../../features/building/north'
 import type { DimensioningMode } from '../../features/dimensioning/types'
-import { DEFAULT_SHEET_DIMENSIONING, sheetView, type SheetView } from '../../features/sheets/sheetViews'
+import { DEFAULT_SHEET_DIMENSIONING, type SheetView } from '../../features/sheets/sheetViews'
 import { sheetKey, sheetSet } from '../../features/sheets/sheetSet'
-import { useRoofPlans } from '../../pascal/useRoofPlans'
 import { fr } from '../../i18n/fr'
 import { useEditorStore } from '../../stores/editorStore'
 import { useViewsStore, type ViewsTab } from '../../stores/viewsStore'
 import type { SectionLineElement } from '../../types/document'
 import Button from '../ui/Button'
-import { useLevelPlanSymbols } from '../../pascal/useLevelPlanSymbols'
-import { useBuildingModel } from '../viewer3d/useBuildingModel'
 import ViewDrawing from './ViewDrawing'
+import { useSheetView } from './useSheetView'
+import { useRoofPlans } from '../../pascal/useRoofPlans'
 import ViewsPdfDialog from './ViewsPdfDialog'
 
 const CARDINALS: Cardinal[] = ['N', 'E', 'S', 'O']
@@ -28,36 +27,6 @@ function isSameTab(a: ViewsTab, b: ViewsTab): boolean {
   if (a.kind === 'roof' && b.kind === 'roof') return a.levelId === b.levelId
   if (a.kind === 'ceiling' && b.kind === 'ceiling') return a.levelId === b.levelId
   return true
-}
-
-type ActiveView = SheetView
-
-/** Dessin de l'onglet affiché : le plan d'un niveau, une façade, une coupe ou la planche. */
-function useActiveView(tab: ViewsTab, sections: readonly SectionLineElement[]): ActiveView {
-  const model = useBuildingModel(undefined)
-  const levels = useEditorStore((state) => state.project?.document.levels)
-  const plan = useEditorStore((state) => state.project?.document.plan)
-  const elements = useEditorStore((state) => state.project?.document.elements)
-  const sheetDimensioning = useViewsStore((state) => state.sheetDimensioning)
-  const roofAreas = useViewsStore((state) => state.roofAreas)
-  const pascalQuantities = useEditorStore((state) => state.project?.document.pascalQuantities)
-  // Scène de Pascal : escaliers et mobilier dessinés avec sa géométrie de plan (ADR 0007).
-  const levelSymbols = useLevelPlanSymbols()
-  const roofPlans = useRoofPlans()
-
-  return useMemo(
-    () =>
-      sheetView(tab, {
-        model,
-        document: { elements: elements ?? [], levels: levels ?? [], plan, pascalQuantities },
-        sections,
-        levelSymbols,
-        roofPlans,
-        sheetDimensioning,
-        roofAreas,
-      }),
-    [tab, sections, model, levels, plan, elements, sheetDimensioning, levelSymbols, roofPlans, roofAreas, pascalQuantities],
-  )
 }
 
 const MODES: readonly DimensioningMode[] = ['none', 'client', 'execution']
@@ -130,7 +99,7 @@ function VisibilityPanel() {
 }
 
 /** Vue dont les dessins (écran et PDF) n'ont plus les catégories masquées (M20 20.5). */
-function withVisibility(view: ActiveView, hidden: readonly VisibilityKey[]): ActiveView {
+function withVisibility(view: SheetView, hidden: readonly VisibilityKey[]): SheetView {
   if (hidden.length === 0) return view
   const set = new Set(hidden)
   const filter = (drawing: Drawing | null) => (drawing ? applyVisibility(drawing, set) : null)
@@ -163,7 +132,7 @@ function ScreenBody() {
     [elements],
   )
   const hidden = useViewsStore((state) => state.hidden)
-  const viewOfTab = useActiveView(tab, sections)
+  const viewOfTab = useSheetView(tab, sections)
   const active = useMemo(() => withVisibility(viewOfTab, hidden), [viewOfTab, hidden])
   // Le dessin n'est calculé qu'une fois par changement de vue, pas à chaque rendu.
   const drawing = useMemo(() => active.build(), [active])

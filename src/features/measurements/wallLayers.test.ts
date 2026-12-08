@@ -6,7 +6,6 @@ import { WallNode } from '@fabrics/core'
 import { describe, expect, it } from 'vitest'
 import type { CanvasElement, FabricsDocument } from '../../types/document'
 import { fabricsToScene } from '../scene/migrate/fromFabrics'
-import { rebuildScene } from '../scene/sceneBinding'
 import type { PlanScene, SceneNodeData } from '../scene/sceneTypes'
 import { settleScene } from '../scene/settle'
 import { readPlan } from '../scene/view/planReading'
@@ -96,11 +95,4 @@ describe('B3 : mur de 200 mm composé de 20 + 160 + 20 mm dans Pascal', () => {
     expect(totals.reduce((sum, t) => sum + t.volume, 0)).toBeCloseTo(wall.volume, 3)
   })
 
-  it('la composition reste dans la scène quand Fabrics réécrit le plan', () => {
-    const scene = composed()
-    const view = readPlan(scene)
-    const rebuilt = rebuildScene(scene, view, { ...view, page: { ...view.page, background: '#fafafa' } })
-    expect((rebuilt.nodes.wall_M__0.assembly as typeof ASSEMBLY).layers.map((l) => l.thickness)).toEqual([0.02, 0.16, 0.02])
-    expect(rebuilt.nodes.wall_M__0.metadata.fabrics).toBeDefined()
-  })
 })

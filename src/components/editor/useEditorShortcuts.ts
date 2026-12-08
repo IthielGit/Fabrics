@@ -1,14 +1,13 @@
 import { useEffect } from 'react'
 import { rotateSelectionQuarterTurn } from '../../features/geometry/rotateSelection'
 import { commentsAvailable } from '../../features/comments/commentsApi'
-import { fr } from '../../i18n/fr'
 import { useAuthStore } from '../../stores/authStore'
 import { useEditorStore } from '../../stores/editorStore'
 import { useHelpStore } from '../../stores/helpStore'
 import { isTypingTarget } from './isTypingTarget'
 import { resolveShortcut } from './shortcuts'
 
-/** Raccourcis clavier de l'éditeur. Ignorés quand le focus est dans un champ de saisie. */
+/** Raccourcis clavier de l'éditeur Visuel. Ignorés quand le focus est dans un champ de saisie. */
 export function useEditorShortcuts() {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -32,27 +31,6 @@ export function useEditorShortcuts() {
           break
         case 'tool-text':
           store.setTool('text')
-          break
-        case 'tool-wall':
-          store.setTool('wall') // sans effet dans un visuel
-          break
-        case 'tool-room':
-          store.setTool('room')
-          break
-        case 'tool-dimension':
-          store.setTool('dimension')
-          break
-        case 'tool-axis':
-          store.setTool('axis')
-          break
-        case 'tool-stretch':
-          store.setTool('stretch')
-          break
-        case 'tool-door':
-          store.setTool('door')
-          break
-        case 'tool-window':
-          store.setTool('window')
           break
         case 'tool-comment':
           // Les commentaires demandent un compte connecté.
@@ -95,7 +73,7 @@ export function useEditorShortcuts() {
           break
         case 'delete':
           event.preventDefault() // Retour arrière ne doit pas revenir à la page précédente
-          if (store.removeElements(store.selectedIds) > 0) store.setNotice(fr.wallLock.cannotDelete)
+          store.removeElements(store.selectedIds)
           break
         case 'copy':
           store.copySelection()
@@ -113,7 +91,7 @@ export function useEditorShortcuts() {
         case 'nudge-up':
         case 'nudge-down': {
           event.preventDefault()
-          const step = event.shiftKey ? 10 : 1 // « unités d'affichage » : px, ou mm sur un plan
+          const step = event.shiftKey ? 10 : 1 // en px
           const dx = action === 'nudge-left' ? -step : action === 'nudge-right' ? step : 0
           const dy = action === 'nudge-up' ? -step : action === 'nudge-down' ? step : 0
           store.nudgeSelection(dx, dy)

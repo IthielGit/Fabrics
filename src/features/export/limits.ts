@@ -83,3 +83,12 @@ export function pdfRasterSize(widthMm: number, heightMm: number, dpi: number = P
   }
   return { dpi: used, size }
 }
+
+/** Pixels par pouce d'un écran ordinaire : taille « papier » d'une image exportée. */
+const SCREEN_DPI = 96
+
+/**
+ * Échelle (dénominateur) du dessin vectoriel d'un plan rendu en PNG ou JPG (M24 bis, U6) : à ×1, un mm
+ * réel donne 0,2 px (comme le zoom 100 %), et les traits et textes ont leur épaisseur imprimée à 96 dpi.
+ */
+export const IMAGE_DRAWING_SCALE = 1 / ((PX_PER_MM_AT_ZOOM_1 * MM_PER_INCH) / SCREEN_DPI)

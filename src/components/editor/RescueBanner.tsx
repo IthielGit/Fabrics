@@ -1,3 +1,4 @@
+import { legacyPlanScene } from '../../features/scene/migrate/legacyPlan'
 import { useEffect, useState } from 'react'
 import { dropRescueCopy, isRescueNewer, readRescueCopy } from '../../features/persistence/rescue'
 import { fr } from '../../i18n/fr'
@@ -40,9 +41,9 @@ export default function RescueBanner() {
     setRescue(null)
   }
   const resume = () => {
-    // Projet Plan : on reprend sa scène, seule source (U5a).
+    // Projet Plan : on reprend sa scène, seule source (U5a) ; ancienne copie sans scène : convertie (U6).
     const scene = rescue.scene
-    if (scene && rescue.kind === 'plan') editPlanScene(() => scene)
+    if (rescue.kind === 'plan') editPlanScene(() => scene ?? legacyPlanScene(rescue.document))
     else useEditorStore.getState().replaceDocument(rescue.document)
     useEditorStore.getState().setNotice(t.resumed, 'success')
     close()

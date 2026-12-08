@@ -101,13 +101,11 @@ describe('architecture de Fabrics', () => {
   // M24 bis (U5f, D88) : la lecture du plan (`scene/view/planReading.ts`) est la seule lecture de la scène
   // en document, dans un seul sens : elle n'importe rien de ce qui écrit la scène, et seuls les modules
   // listés ici la lisent, avec les mesures de performance et le dossier de revue (les autres passent par
-  // `storedScene.ts`). Le chemin retour (`sceneBinding`,
-  // `nativeNodes`) part en U6 avec l'éditeur Konva des plans.
+  // `storedScene.ts`).
   it('lit le plan à sens unique, par une seule fonction', () => {
     const READERS = new Set([
       './features/scene/storedScene.ts',
       './features/scene/sceneBinding.ts',
-      './features/scene/nativeNodes.ts',
       './features/scene/migrate/bulkMigration.ts',
       './features/ifc/exportIfc.ts',
       './features/ifc/importIfc.ts',
@@ -122,6 +120,29 @@ describe('architecture de Fabrics', () => {
       .map((spec) => `planReading.ts → ${spec}`)
     const copies = files.filter(([file, text]) => file !== './features/scene/view/planReading.ts' && /\bfunction readPlan\b|\bsceneToFabricsView\b/.test(text)).map(([file]) => file)
     expect([...readers, ...writers, ...copies]).toEqual([])
+  })
+
+  // M24 bis (U6) : plus de chemin retour « document Fabrics → scène » pour l'éditeur. Seuls les anciens
+  // plans enregistrés sans scène (projet, copie de secours, version) sont convertis, une fois, à leur
+  // ouverture, par `migrate/legacyPlan.ts`.
+  it("n'écrit jamais le plan depuis le document Fabrics (anciens fichiers seulement)", () => {
+    const LEGACY_OPENERS = new Set([
+      './features/scene/storedScene.ts',
+      './features/scene/sceneBinding.ts',
+      './features/scene/migrate/bulkMigration.ts',
+      './components/editor/RescueBanner.tsx',
+      './components/editor/usePendingRestore.ts',
+    ])
+    const openers = files.flatMap(([file, text]) =>
+      importsOf(text)
+        .filter((spec) => /migrate\/legacyPlan$|^\.\/legacyPlan$/.test(spec) && !LEGACY_OPENERS.has(file) && !/\.(?:perf|review)\.ts$/.test(file))
+        .map((spec) => `${file} → ${spec}`),
+    )
+    const returnPath = files
+      .filter(([, text]) => /\b(?:planToScene|rebuildScene|keepNativeNodes)\b/.test(text))
+      .map(([file]) => file)
+      .filter((file) => file !== './architecture.test.ts')
+    expect([...openers, ...returnPath]).toEqual([])
   })
 
   it("n'utilise pas les exports PDF de Pascal retirés (exportSheetsToPdf, exportFloorplanPdf)", () => {

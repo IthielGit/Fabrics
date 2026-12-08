@@ -13,22 +13,11 @@ import {
 } from '../../features/documents/properties'
 import { fr } from '../../i18n/fr'
 import { useEditorStore } from '../../stores/editorStore'
-import type { CanvasElement, TextElement, WallElement } from '../../types/document'
-import BlockResizeSection from './BlockResizeSection'
+import type { CanvasElement, TextElement } from '../../types/document'
 import MultiSelectionFields from './MultiSelectionFields'
 import ColorField from '../ui/ColorField'
 import NumberField from '../ui/NumberField'
-import ChimneyFields from './ChimneyFields'
-import FurnitureFields from './FurnitureFields'
-import OpeningFields from './OpeningFields'
-import PlatformFields from './PlatformFields'
-import RoofFields from './RoofFields'
-import SectionFields from './SectionFields'
-import StairFields from './StairFields'
-import PlanElementFields from './PlanElementFields'
 import PageSizeSection from './PageSizeSection'
-import PlanSettingsSection from './PlanSettingsSection'
-import WallLockSection from './WallLockSection'
 
 const ALIGNMENTS: { align: TextElement['align']; icon: LucideIcon; label: string }[] = [
   { align: 'left', icon: AlignLeft, label: fr.properties.alignLeft },
@@ -70,14 +59,10 @@ export default function PropertiesPanel() {
   const project = useEditorStore((state) => state.project)
   const selectedIds = useEditorStore((state) => state.selectedIds)
   const updateElements = useEditorStore((state) => state.updateElements)
-  const joinWalls = useEditorStore((state) => state.joinWalls)
-  const setNotice = useEditorStore((state) => state.setNotice)
 
   if (!project) return null
   const unit = project.document.unit
   const selected = project.document.elements.filter((el) => selectedIds.includes(el.id))
-
-  const selectedWalls = selected.filter((el): el is WallElement => el.type === 'wall')
 
   const labels: Record<NumericProp, { label: string; suffix: string }> = {
     x: { label: fr.properties.x, suffix: fr.properties.unitPx },
@@ -115,8 +100,6 @@ export default function PropertiesPanel() {
             {fr.properties.empty}
           </p>
           <PageSizeSection />
-          <WallLockSection />
-          <PlanSettingsSection />
         </>
       )}
 
@@ -131,39 +114,10 @@ export default function PropertiesPanel() {
             onCommit={setNumber('opacity')}
           />
           <MultiSelectionFields elements={selected} />
-          {selectedWalls.length === selected.length && <WallLockSection walls={selectedWalls} />}
-          {selectedWalls.length === selected.length && (
-            <button
-              type="button"
-              title={fr.properties.joinWallsTitle}
-              className="w-full rounded-md border border-slate-300 px-2 py-1.5 text-sm text-slate-700 hover:bg-slate-50"
-              onClick={() => {
-                const result = joinWalls(ids)
-                if (!result.ok) {
-                  setNotice(fr.properties.joinWallsProblem[result.problem])
-                  return
-                }
-                setNotice(
-                  [
-                    fr.properties.joinWallsDone,
-                    result.removedOpenings > 0
-                      ? fr.properties.joinWallsLostOpenings(result.removedOpenings)
-                      : '',
-                  ]
-                    .filter(Boolean)
-                    .join(' '),
-                )
-              }}
-            >
-              {fr.properties.joinWalls}
-            </button>
-          )}
-          <BlockResizeSection />
         </div>
       )}
 
       {selected.length === 1 && renderSingleElementFields(selected[0])}
-      {selected.length === 1 && <BlockResizeSection />}
     </section>
   )
 
@@ -172,18 +126,6 @@ export default function PropertiesPanel() {
   function renderSingleElementFields(element: CanvasElement) {
     return (
       <div className="mt-3 space-y-3">
-        {element.type === 'wall' && <WallLockSection walls={[element]} />}
-        {(element.type === 'wall' ||
-          element.type === 'room' ||
-          element.type === 'dimension' ||
-          element.type === 'axis') && <PlanElementFields element={element} />}
-        {element.type === 'opening' && <OpeningFields element={element} />}
-        {element.type === 'furniture' && <FurnitureFields element={element} />}
-        {element.type === 'platform' && <PlatformFields element={element} />}
-        {element.type === 'roof' && <RoofFields element={element} />}
-        {element.type === 'stair' && <StairFields element={element} />}
-        {element.type === 'chimney' && <ChimneyFields element={element} />}
-        {element.type === 'section' && <SectionFields element={element} />}
         {numericPropsFor(element).map((prop) => (
           <NumberField
             key={prop}

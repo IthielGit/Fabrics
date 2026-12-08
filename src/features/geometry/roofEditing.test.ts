@@ -3,7 +3,6 @@ import { isRoofRectangle } from '../building/roof'
 import { createRoofElement } from '../documents/elements'
 import { elementBounds } from '../export/bounds'
 import { rotateSelectionQuarterTurn } from './rotateSelection'
-import { preferredVertexKinds } from './snapping'
 import {
   canRemoveVertex,
   getSegmentMidpoints,
@@ -90,11 +89,3 @@ describe('Maj + R', () => {
   })
 })
 
-describe('aimantation (D40)', () => {
-  it('l\'outil Toiture attrape d\'abord les faces extérieures des murs', () => {
-    const kinds = preferredVertexKinds('roof')
-    expect(kinds.has('wall-face-outer')).toBe(true)
-    expect(kinds.has('wall-face-inner')).toBe(false)
-    expect(kinds.has('wall-axis')).toBe(false)
-  })
-})

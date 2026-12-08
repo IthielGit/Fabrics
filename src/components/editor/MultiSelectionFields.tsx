@@ -1,35 +1,13 @@
-import {
-  allOfType,
-  sharedColor,
-  sharedColorProps,
-  sharedValue,
-  withDimensionOffset,
-  withDimensionVisibleIn,
-  withFalseCeiling,
-  withShowLabel,
-  withWallHeight,
-  withWallThickness,
-} from '../../features/documents/commonValues'
+import { sharedColor, sharedColorProps } from '../../features/documents/commonValues'
 import { setColorProp, type ColorProp } from '../../features/documents/properties'
-import { WALL_MATERIALS, commonChoice, withWallMaterial } from '../../features/building/materials'
 import { fr } from '../../i18n/fr'
 import { useEditorStore } from '../../stores/editorStore'
 import type { CanvasElement } from '../../types/document'
-import CheckboxField from '../ui/CheckboxField'
 import ColorField from '../ui/ColorField'
-import NumberField from '../ui/NumberField'
-import DimensionVisibilityField from './DimensionVisibilityField'
-import MaterialField from './MaterialField'
-
-/** `'mixed'` → `null` : le champ numérique reste vide quand les valeurs diffèrent. */
-function numberOrEmpty(value: number | 'mixed' | undefined): number | null {
-  return typeof value === 'number' ? value : null
-}
 
 /**
- * Réglages communs à plusieurs éléments sélectionnés : couleur, puis ceux propres au type quand
- * tous les éléments sont du même type (pièces, murs, cotes). Chaque changement s'applique à tous
- * en un seul pas d'historique.
+ * Réglages communs à plusieurs éléments d'un Visuel sélectionnés : leurs couleurs. Chaque changement
+ * s'applique à tous en un seul pas d'historique.
  */
 export default function MultiSelectionFields({ elements }: { elements: CanvasElement[] }) {
   const updateElements = useEditorStore((state) => state.updateElements)
@@ -55,66 +33,6 @@ export default function MultiSelectionFields({ elements }: { elements: CanvasEle
           />
         )
       })}
-
-      {allOfType(elements, 'room') && (
-        <>
-          <CheckboxField
-            label={fr.properties.showRoomLabel}
-            checked={sharedValue(elements.map((room) => room.showLabel)) ?? false}
-            onChange={(checked) => apply((el) => withShowLabel(el, checked))}
-          />
-          <CheckboxField
-            label={fr.properties.falseCeiling}
-            title={fr.properties.falseCeilingHint}
-            checked={sharedValue(elements.map((room) => room.falseCeiling === true)) ?? false}
-            onChange={(checked) => apply((el) => withFalseCeiling(el, checked))}
-          />
-        </>
-      )}
-
-      {allOfType(elements, 'wall') && (
-        <>
-          <NumberField
-            label={fr.properties.wallThickness}
-            length
-            step={10}
-            value={numberOrEmpty(sharedValue(elements.map((wall) => wall.thickness)))}
-            onCommit={(mm) => apply((el) => withWallThickness(el, mm))}
-          />
-          <NumberField
-            label={fr.properties.wallHeight}
-            length
-            step={50}
-            value={numberOrEmpty(sharedValue(elements.map((wall) => wall.height)))}
-            onCommit={(mm) => apply((el) => withWallHeight(el, mm))}
-          />
-          <MaterialField
-            label={fr.materials.wallMaterial}
-            options={WALL_MATERIALS}
-            optionLabels={fr.materials.walls}
-            value={commonChoice(elements.map((wall) => wall.material))}
-            onChange={(material) => apply((el) => (el.type === 'wall' ? withWallMaterial(el, material) : el))}
-          />
-        </>
-      )}
-
-      {allOfType(elements, 'dimension') && (
-        <>
-          <NumberField
-            label={fr.properties.dimensionOffset}
-            length
-            step={50}
-            value={numberOrEmpty(sharedValue(elements.map((dimension) => dimension.offset)))}
-            onCommit={(mm) => apply((el) => withDimensionOffset(el, mm))}
-          />
-          <DimensionVisibilityField
-            value={sharedValue(elements.map((dimension) => dimension.visibleIn))}
-            onChange={(visibleIn) => apply((el) => withDimensionVisibleIn(el, visibleIn))}
-          />
-        </>
-      )}
-
-      <p className="text-xs text-slate-500">{fr.properties.multiEditHint}</p>
     </>
   )
 }

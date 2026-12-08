@@ -7,7 +7,6 @@ import { describe, expect, it } from 'vitest'
 import { fr } from '../../i18n/fr'
 import type { Drawing } from '../building/views/drawing'
 import { writeDxf } from '../export/dxf'
-import { DxfReadError, MAX_DXF_PATHS, parseDxfText } from '../export/dxfImport'
 import { drawingToSvg } from '../export/svg'
 import { buildFabricsIfc } from '../ifc/exportIfc'
 import { escapeCsvField } from '../measurements/csv'
@@ -55,11 +54,6 @@ describe('IFC : contrôle avant lecture (D24-7)', () => {
 })
 
 describe('autres fichiers importés', () => {
-  it('un fond DXF de 25 000 traits est refusé (limite 20 000)', () => {
-    const lines = Array.from({ length: 25_000 }, (_, i) => `0\nLINE\n8\n0\n10\n${i}\n20\n0\n11\n${i}\n21\n100`).join('\n')
-    expect(25_000).toBeGreaterThan(MAX_DXF_PATHS)
-    expect(() => parseDxfText(`0\nSECTION\n2\nENTITIES\n${lines}\n0\nENDSEC\n0\nEOF\n`)).toThrow(DxfReadError)
-  })
 
   it('un classeur « bombe de décompression » est refusé sans être déplié en entier', () => {
     const huge = new Uint8Array(XLSX_LIMITS.maxXmlBytes + MB).fill(0x20)

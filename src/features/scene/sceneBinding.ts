@@ -1,9 +1,10 @@
-// Liaison entre l'éditeur actuel et la scène Pascal d'un projet Plan (M18, lot C ; ADR 0004, 0005).
+// Liaison entre un projet Plan et sa scène (M18, lot C ; ADR 0004, 0005 ; M24 bis, U6).
 //
 // La scène vit dans un `Y.Doc` : local quand on travaille seul, partagé en collaboration (lot E).
-// L'éditeur affiche une vue calculée (`FabricsDocument`) ; chacun de ses gestes est converti en
-// scène, chargé par Pascal (qui reprend les pièces à l'axe des murs), puis seuls les nœuds modifiés
-// sont écrits dans le `Y.Doc`. La vue est recalculée depuis la scène : une pièce suit ses murs.
+// Elle est la seule source (D79, D88) : l'éditeur du plan y écrit (`pushScene`), et l'application lit
+// la vue calculée (`FabricsDocument`, `readPlan`) pour les métrés, les cotes et les exports. Le
+// chemin retour (document Fabrics → scène) a disparu en U6 ; seuls les anciens plans enregistrés sans
+// scène passent une fois par `legacyPlanScene` à l'ouverture.
 //
 // Un seul historique (ADR 0005) : `Y.UndoManager`, qui n'annule que les gestes de cet éditeur.
 // Sans React ni réseau : testée avec des `Y.Doc` en mémoire.
@@ -12,9 +13,8 @@ import * as Y from 'yjs'
 import type { CanvasElement, FabricsDocument, Level } from '../../types/document'
 import { createUndoStack } from '../collab/undoStack'
 import { isLaterThan } from '../collab/yDocument'
-import { fabricsToScene } from './migrate/fromFabrics'
 import { deepEqual } from './deepEqual'
-import { keepNativeNodes } from './nativeNodes'
+import { legacyPlanScene } from './migrate/legacyPlan'
 import { emitModelChanged } from './modelEvents'
 import type { PlanScene } from './sceneTypes'
 import { settleScene } from './settle'
@@ -39,11 +39,9 @@ export const SCENE_SEED_ORIGIN = Symbol('fabrics-scene-seed')
 export const SCENE_SAVED_ORIGIN = Symbol('fabrics-scene-saved')
 
 export interface SceneHost {
-  /** Document affiché par l'éditeur (vue calculée). */
+  /** Vue du plan ouvert (calculée depuis la scène) ; celle d'un ancien plan sans scène à l'ouverture. */
   getDocument(): FabricsDocument | null
-  /** Vrai pendant un geste en direct : la scène n'est écrite qu'à la fin du geste. */
-  isLiveEditing(): boolean
-  /** Affiche une vue venue de la scène (autre personne, annuler / rétablir, pièce qui suit ses murs). */
+  /** Affiche une vue venue de la scène (éditeur du plan, autre personne, annuler / rétablir). */
   applyRemoteDocument(document: FabricsDocument, fromPeer: boolean): void
   /** Scène enregistrée du projet ouvert (M18, lot D) : point de départ, à la place de la vue. */
   getScene?(): PlanScene | null
@@ -52,24 +50,6 @@ export interface SceneHost {
   /** Heure serveur du dernier enregistrement du projet ouvert (collaboration). */
   getSavedAt?(): string | null
   onHistoryChange?(canUndo: boolean, canRedo: boolean): void
-}
-
-/** Plan → scène telle que Pascal la garde. */
-export function planToScene(document: FabricsDocument): PlanScene {
-  return settleScene(fabricsToScene(document).scene)
-}
-
-/**
- * Scène reconstruite depuis le document modifié par Fabrics, en gardant les nœuds créés dans Pascal
- * (M19 B2, `keepNativeNodes`). `previous` est la scène dont `previousView` est la vue.
- */
-export function rebuildScene(previous: PlanScene, previousView: FabricsDocument, current: FabricsDocument): PlanScene {
-  const rebuilt = planToScene(current)
-  const kept = keepNativeNodes(previous, previousView, current, rebuilt)
-  const same =
-    Object.keys(kept.nodes).length === Object.keys(rebuilt.nodes).length &&
-    Object.entries(kept.nodes).every(([id, node]) => rebuilt.nodes[id] === node)
-  return same ? rebuilt : settleScene(kept)
 }
 
 /** Vue recalculée, en gardant les objets de `previous` qui n'ont pas changé (affichage rapide). */
@@ -128,8 +108,7 @@ export class SceneBinding {
     this.ydoc = ydoc
     this.host = host
     const parts = ySceneParts(ydoc)
-    // Une étape d'annulation par geste : chaque écriture ferme l'étape précédente (`stopCapturing`),
-    // sauf quand l'éditeur demande de prolonger le geste (appuis rapides sur les flèches).
+    // Une étape d'annulation par geste : chaque écriture ferme l'étape précédente (`stopCapturing`).
     this.onStackChange = () => this.host.onHistoryChange?.(this.canUndo(), this.canRedo())
     this.undoManager = createUndoStack(
       [parts.meta, parts.nodes],
@@ -151,30 +130,26 @@ export class SceneBinding {
   }
 
   /**
-   * Première synchronisation. `Y.Doc` vide : on y écrit la scène du plan de l'éditeur. Sinon la scène
-   * partagée s'affiche, sauf si le plan de l'éditeur a été enregistré après elle (hors connexion).
+   * Première synchronisation. `Y.Doc` vide : on y écrit la scène du projet (celle d'un ancien plan sans
+   * scène est convertie une fois). Sinon la scène partagée s'affiche, sauf si la scène du projet a été
+   * enregistrée après elle (hors connexion).
    */
   start(): void {
     if (this.synced) return
     const local = this.host.getDocument()
     if (!local) return
+    const stored = this.host.getScene?.()
+    const own = stored ? settleScene(stored) : legacyPlanScene(local)
     if (isYSceneEmpty(this.ydoc)) {
-      // La scène gardée avec le projet n'est reprise que si elle correspond exactement à ce que
-      // l'éditeur affiche (sinon elle est en retard : on repart de l'affichage).
-      const stored = this.host.getScene?.()
-      const settled = stored ? settleScene(stored) : null
-      const view = settled ? readPlan(settled) : null
-      const scene = settled && view && deepEqual(view, local) ? settled : settled && view ? rebuildScene(settled, view, local) : planToScene(local)
-      writeScene(this.ydoc, scene, SCENE_SEED_ORIGIN)
-      this.adopt(scene, local, false)
+      writeScene(this.ydoc, own, SCENE_SEED_ORIGIN)
+      this.adopt(own, local, false)
     } else {
       const shared = readScene(this.ydoc)
       if (!shared) return
       const savedAt = readSceneSavedAt(this.ydoc)
       if (savedAt !== null && isLaterThan(this.host.getSavedAt?.(), savedAt)) {
-        const scene = rebuildScene(shared, readPlan(shared), local)
-        applySceneDiff(this.ydoc, shared, scene, SCENE_SEED_ORIGIN)
-        this.adopt(scene, local, false)
+        applySceneDiff(this.ydoc, shared, own, SCENE_SEED_ORIGIN)
+        this.adopt(own, local, false)
       } else {
         this.adopt(shared, local, true)
       }
@@ -183,18 +158,7 @@ export class SceneBinding {
   }
 
   /**
-   * À appeler quand le document de l'éditeur ou l'état « geste en cours » change. `merge` : la
-   * modification prolonge le geste précédent (même étape d'annulation).
-   */
-  localChanged(options: { merge?: boolean } = {}): void {
-    if (!this.synced || this.host.isLiveEditing()) return
-    if (!options.merge) this.undoManager.stopCapturing()
-    this.pushLocal()
-    if (this.pending) this.applyShared(this.pending)
-  }
-
-  /**
-   * Scène venue de l'éditeur de Pascal (M19 A2) : écrite dans le `Y.Doc` comme un geste de cet
+   * Scène venue de l'éditeur du plan (M19 A2) : écrite dans le `Y.Doc` comme un geste de cet
    * éditeur (une étape d'annulation), puis sa vue est affichée. Sans effet si rien n'a changé.
    */
   pushScene(next: PlanScene): void {
@@ -209,14 +173,12 @@ export class SceneBinding {
   undo(): void {
     if (!this.synced) return
     this.undoManager.stopCapturing()
-    this.pushLocal()
     this.undoManager.undo()
   }
 
   redo(): void {
     if (!this.synced) return
     this.undoManager.stopCapturing()
-    this.pushLocal()
     this.undoManager.redo()
   }
 
@@ -259,15 +221,6 @@ export class SceneBinding {
     emitModelChanged({ scene, previous, changedNodeIds: changedIds ?? null })
   }
 
-  /** Écrit dans le `Y.Doc` ce que l'éditeur a modifié depuis la dernière synchronisation. */
-  private pushLocal(): void {
-    const current = this.host.getDocument()
-    if (!this.synced || !this.scene || !current || current === this.synced) return
-    const next = rebuildScene(this.scene, this.synced, current)
-    applySceneDiff(this.ydoc, this.scene, next, SCENE_LOCAL_ORIGIN)
-    this.adopt(next, current, false)
-  }
-
   private receive(transaction: Y.Transaction): void {
     if (!this.synced) return
     const origin = transaction.origin
@@ -277,8 +230,6 @@ export class SceneBinding {
     if (ids.size === 0 && !transaction.changed.has(ySceneParts(this.ydoc).meta as never)) return
     if (origin !== this.undoManager) this.pendingFromPeer = true
     this.pending = this.pending ? new Set([...this.pending, ...ids]) : ids
-    if (this.host.isLiveEditing()) return
-    this.pushLocal()
     this.applyShared(this.pending)
   }
 

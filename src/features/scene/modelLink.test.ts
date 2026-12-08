@@ -31,9 +31,6 @@ class FakeEditor implements SceneHost {
   getScene() {
     return this.scene
   }
-  isLiveEditing() {
-    return false
-  }
   applyRemoteDocument(document: FabricsDocument) {
     this.document = document
   }

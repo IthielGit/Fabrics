@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { peekPendingRestore, setPendingRestore, takePendingRestore } from '../../features/versions/pendingRestore'
+import { legacyPlanScene } from '../../features/scene/migrate/legacyPlan'
 import { createNamedVersion } from '../../features/versions/versionsApi'
 import { fr } from '../../i18n/fr'
 import { useAuthStore } from '../../stores/authStore'
@@ -63,9 +64,9 @@ export function usePendingRestore(projectId: string | undefined, ready: boolean)
         return
       }
       if (cancelled) return
-      // Projet Plan : on restaure sa scène, seule source (U5a).
+      // Projet Plan : on restaure sa scène, seule source (U5a) ; ancienne version sans scène : convertie (U6).
       const scene = pending.scene
-      if (scene && useEditorStore.getState().project?.kind === 'plan') editPlanScene(() => scene)
+      if (useEditorStore.getState().project?.kind === 'plan') editPlanScene(() => scene ?? legacyPlanScene(pending.document))
       else useEditorStore.getState().replaceDocument(pending.document)
       notify(fr.history.restore.done(pending.label), 'success')
     }

@@ -1,14 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { createPlanProject } from '../features/documents/createProject'
-import { createWallElement } from '../features/documents/elements'
+import { createDesignProject } from '../features/documents/createProject'
+import { createRectElement } from '../features/documents/elements'
 import { setCollabHistory, useEditorStore } from './editorStore'
 
 function wall(name: string) {
-  return createWallElement(name, [0, 0, 3500, 0], 200, 2700)
+  return createRectElement(name, 0, 0, 100, 100)
 }
 
 beforeEach(() => {
-  useEditorStore.getState().loadProject(createPlanProject('Essai'))
+  useEditorStore.getState().loadProject(createDesignProject('a4', 'Essai'))
 })
 
 afterEach(() => {
@@ -54,7 +54,6 @@ describe('editorStore et collaboration (M14, lot D)', () => {
     expect(useEditorStore.getState().project?.document).toBe(version)
     expect(useEditorStore.getState().selectedIds).toEqual([])
     useEditorStore.getState().undo()
-    // Projet Plan (M18) : le document est recalculé depuis la scène (même contenu, nouvel objet).
     expect(useEditorStore.getState().project?.document).toStrictEqual(before)
   })
 

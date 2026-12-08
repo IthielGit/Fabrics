@@ -69,24 +69,29 @@ export function useCollaboration(projectId: string | undefined, ready: boolean) 
       }
       // M18 (lot E) : un projet Plan partage sa scène Pascal ; un projet Visuel, son document.
       const isPlan = editor.getState().project?.kind === 'plan'
-      const current = isPlan
+      const shared = isPlan
         ? new SceneBinding(ydoc, {
-            ...host,
+            getDocument: host.getDocument,
+            applyRemoteDocument: host.applyRemoteDocument,
+            getSavedAt: host.getSavedAt,
+            onHistoryChange: host.onHistoryChange,
             getScene: () => editor.getState().project?.scene ?? null,
             onSceneChanged: (scene) => {
               const project = editor.getState().project
               if (project && project.scene !== scene) editor.setState({ project: { ...project, scene } })
             },
           })
-        : new CollabBinding(ydoc, host)
+        : null
+      const current = shared ?? new CollabBinding(ydoc, host)
       binding = current
 
-      // Chaque modification de l'éditeur (ou la fin d'un geste) part vers le document partagé. Projet
-      // Plan : c'est l'éditeur qui envoie à sa scène (`setSharedPlanBinding`, une seule étape par geste).
-      if (!isPlan) {
+      // Projet Visuel : chaque modification de l'éditeur (ou la fin d'un geste) part vers le document
+      // partagé. Projet Plan : c'est l'éditeur du plan qui écrit sa scène (`setSharedPlanBinding`).
+      if (current instanceof CollabBinding) {
+        const visual = current
         unsubscribeEditor = editor.subscribe((state, previous) => {
           if (state.project?.document !== previous.project?.document || state.liveEditing !== previous.liveEditing) {
-            current.localChanged()
+            visual.localChanged()
           }
         })
       }

@@ -1,5 +1,7 @@
-import { useMemo, useState } from 'react'
-import { planExportExtent } from '../../features/export/bounds'
+import { useCallback, useMemo, useState } from 'react'
+import type { Drawing } from '../../features/building/views/drawing'
+import type { SheetTab } from '../../features/sheets/sheetViews'
+import { useSheetView } from '../views/useSheetView'
 import type { DxfScope } from '../../features/export/dxfFiles'
 import type { ExportFileType } from '../../features/export/fileName'
 import { resolutionOptions } from '../../features/export/limits'
@@ -16,7 +18,7 @@ import {
 import { computeBuildingMeasurements } from '../../features/measurements/measurements'
 import { isBlockingWarning, metresWarnings } from '../../features/measurements/warnings'
 import { fr } from '../../i18n/fr'
-import { selectActiveElements, useEditorStore } from '../../stores/editorStore'
+import { useEditorStore } from '../../stores/editorStore'
 import Button from '../ui/Button'
 import Choice from '../ui/Choice'
 import Group from '../ui/ChoiceGroup'
@@ -34,21 +36,43 @@ export default function ExportDialog({ onClose }: { onClose: () => void }) {
   const project = useEditorStore((state) => state.project)
   if (!project) return null
   // Le contenu est remis à zéro à chaque ouverture : la fenêtre est démontée à la fermeture.
+  if (project.kind === 'plan') return <PlanExportForm key={project.id} onClose={onClose} />
   return <ExportForm key={project.id} onClose={onClose} />
 }
 
-function ExportForm({ onClose }: { onClose: () => void }) {
+/**
+ * Plan (M24 bis, U6) : PNG, JPG et PDF partent du dessin du niveau affiché, celui de l'écran Vues, avec
+ * la cotation choisie dans l'éditeur.
+ */
+function PlanExportForm({ onClose }: { onClose: () => void }) {
+  const activeLevelId = useEditorStore((state) => state.activeLevelId)
+  const mode = useEditorStore((state) => state.dimensioningMode)
+  const tab = useMemo<SheetTab>(() => ({ kind: 'level', levelId: activeLevelId ?? '' }), [activeLevelId])
+  const view = useSheetView(tab)
+  const planDrawing = useCallback(
+    (fontMm?: number) => (view.parts ? view.parts(fontMm, mode).main : view.build(fontMm, mode)),
+    [view, mode],
+  )
+  return <ExportForm onClose={onClose} planDrawing={planDrawing} />
+}
+
+function ExportForm({
+  onClose,
+  planDrawing,
+}: {
+  onClose: () => void
+  planDrawing?: (fontMm?: number) => Drawing | null
+}) {
   const project = useEditorStore((state) => state.project)
-  // Un plan s'exporte niveau par niveau : le niveau affiché. Le CSV couvre tout le bâtiment.
-  const elements = useEditorStore(selectActiveElements)
   const document = project?.document
   const isPlan = project?.kind === 'plan'
   const activeLevelId = useEditorStore((state) => state.activeLevelId)
 
-  const extent = useMemo(
-    () => (isPlan ? planExportExtent(elements) : null),
-    [isPlan, elements],
-  )
+  // Un plan s'exporte niveau par niveau : le dessin du niveau affiché. Le CSV couvre tout le bâtiment.
+  const extent = useMemo(() => {
+    const drawing = isPlan ? (planDrawing?.() ?? null) : null
+    return drawing ? { x: 0, y: 0, width: drawing.width, height: drawing.height } : null
+  }, [isPlan, planDrawing])
   const measurements = useMemo(
     () => computeBuildingMeasurements({ elements: document?.elements ?? [], levels: document?.levels, pascalQuantities: document?.pascalQuantities }),
     [document?.elements, document?.levels, document?.pascalQuantities],
@@ -185,6 +209,7 @@ function ExportForm({ onClose }: { onClose: () => void }) {
         metres: { format: metresFormat, version: metresVersion, scope: metresScope, includeFurniture, pdfPerLevel },
         dxfScope,
         onProgress: setProgress,
+        planDrawing,
       })
       void logAuditEvent('export', project.id, { format: type, file: fileName })
       onClose()

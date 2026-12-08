@@ -2,16 +2,16 @@ import { describe, expect, it } from 'vitest'
 import * as Y from 'yjs'
 import { createExamplePlanProject } from '../documents/createProject'
 import type { FabricsDocument, RoomElement, WallElement } from '../../types/document'
+import { legacyPlanScene } from './migrate/legacyPlan'
 import { onModelChanged } from './modelEvents'
 import { SceneBinding, type SceneHost } from './sceneBinding'
 import { readScene } from './yScene'
 
 const NOW = new Date('2026-11-18T00:00:00Z')
 
-/** Éditeur minimal : un document affiché, un état « geste en cours ». */
+/** Hôte minimal : la vue affichée du plan. */
 class FakeEditor implements SceneHost {
   document: FabricsDocument
-  live = false
   remote: { document: FabricsDocument; fromPeer: boolean }[] = []
   constructor(document: FabricsDocument) {
     this.document = document
@@ -19,17 +19,13 @@ class FakeEditor implements SceneHost {
   getDocument() {
     return this.document
   }
-  isLiveEditing() {
-    return this.live
-  }
   applyRemoteDocument(document: FabricsDocument, fromPeer: boolean) {
     this.document = document
     this.remote.push({ document, fromPeer })
   }
-  /** Geste de l'éditeur : nouveau document, puis la liaison est prévenue (comme l'abonnement au store). */
+  /** Geste de l'éditeur du plan : la scène modifiée est envoyée à la liaison (comme `pushScene`). */
   edit(binding: SceneBinding, change: (doc: FabricsDocument) => FabricsDocument) {
-    this.document = change(this.document)
-    binding.localChanged()
+    binding.pushScene(legacyPlanScene(change(this.document)))
   }
 }
 
@@ -100,21 +96,6 @@ describe('SceneBinding : la scène Pascal est le document', () => {
 
     binding.redo()
     expect(editor.document.elements.find((el) => el.id === 'nouveau-mur')).toMatchObject({ id: 'nouveau-mur', points: [0, 0, 3000, 0] })
-  })
-
-  it('un geste en direct n’écrit la scène qu’à la fin, en une seule étape d’annulation', () => {
-    const { editor, binding } = solo()
-    const original = editor.document
-    editor.live = true
-    editor.edit(binding, (doc) => moveWallStart(doc, 50))
-    editor.edit(binding, (doc) => moveWallStart(doc, 50))
-    expect(binding.canUndo()).toBe(false)
-    editor.live = false
-    binding.localChanged()
-    expect(binding.canUndo()).toBe(true)
-    binding.undo()
-    expect(editor.document).toStrictEqual(original)
-    expect(binding.canUndo()).toBe(false)
   })
 
   it('une pièce fermée par des murs suit son mur déplacé (modèle de pièces de Pascal)', () => {

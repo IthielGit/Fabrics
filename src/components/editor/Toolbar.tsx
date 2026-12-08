@@ -1,53 +1,21 @@
 import clsx from 'clsx'
-import {
-  BrickWall,
-  BrickWallFire,
-  Circle,
-  CircleHelp,
-  Crosshair,
-  DoorOpen,
-  FileInput,
-  Footprints,
-  Grid2x2,
-  Hash,
-  House,
-  ImagePlus,
-  Layers2,
-  MousePointer2,
-  Pentagon,
-  Ruler,
-  Scissors,
-  Slash,
-  Slice,
-  Square,
-  StretchHorizontal,
-  Type,
-  type LucideIcon,
-} from 'lucide-react'
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { Circle, CircleHelp, ImagePlus, MousePointer2, Slash, Square, Type, type LucideIcon } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 import { ACCEPTED_IMAGE_TYPES } from '../../features/documents/images'
 import { fr } from '../../i18n/fr'
 import { useEditorStore, type EditorTool } from '../../stores/editorStore'
 import { useHelpStore } from '../../stores/helpStore'
 import { importImageFiles } from './importImages'
 
-// Chargée à la demande : la lecture des DXF (`dxf-parser`) n'alourdit pas l'ouverture de l'éditeur.
-const ImportDxfDialog = lazy(() => import('./ImportDxfDialog'))
-
-/** Au-delà, un DXF est refusé avant lecture (le navigateur serait trop lent). */
-const MAX_DXF_BYTES = 50 * 1024 * 1024
-
 /** Une entrée d'un groupe : un outil, ou une action immédiate (importer une image). */
 type ToolEntry =
   | { kind: 'tool'; id: EditorTool; icon: LucideIcon; label: string; short?: string; shortcut?: string }
-  | { kind: 'action'; id: 'image' | 'dxf'; icon: LucideIcon; label: string; short?: string; shortcut?: string }
+  | { kind: 'action'; id: 'image'; icon: LucideIcon; label: string; short?: string; shortcut?: string }
 
 interface ToolGroup {
   id: string
   label: string
   entries: ToolEntry[]
-  /** Réservé aux projets de type Plan. */
-  planOnly?: boolean
 }
 
 const tool = (
@@ -69,40 +37,9 @@ const tool = (
  * Familles d'outils, de la plus utilisée à la moins utilisée. Chaque famille n'occupe qu'un bouton
  * (le dernier outil choisi) ; la flèche ouvre la liste complète de la famille.
  */
-function toolGroups(isPlan: boolean): ToolGroup[] {
-  const groups: ToolGroup[] = [
+function toolGroups(): ToolGroup[] {
+  return [
     { id: 'select', label: fr.tools.groups.select, entries: [tool('select', MousePointer2, fr.tools.select, 'V')] },
-    {
-      id: 'build',
-      label: fr.tools.groups.build,
-      planOnly: true,
-      entries: [
-        tool('wall', BrickWall, fr.tools.wall, 'W'),
-        tool('room', Pentagon, fr.tools.room, 'P'),
-        tool('platform', Layers2, fr.tools.platform),
-        tool('roof', House, fr.tools.roof),
-        tool('stair', Footprints, fr.tools.stair),
-        tool('chimney', BrickWallFire, fr.tools.chimney),
-        tool('stretch', StretchHorizontal, fr.tools.stretch, 'S', fr.tools.short.stretch),
-        tool('cut', Slice, fr.tools.cut, undefined, fr.tools.short.cut),
-      ],
-    },
-    {
-      id: 'openings',
-      label: fr.tools.groups.openings,
-      planOnly: true,
-      entries: [tool('door', DoorOpen, fr.tools.door, 'B'), tool('window', Grid2x2, fr.tools.window, 'F')],
-    },
-    {
-      id: 'annotate',
-      label: fr.tools.groups.annotate,
-      planOnly: true,
-      entries: [
-        tool('dimension', Ruler, fr.tools.dimension, 'D'),
-        tool('axis', Hash, fr.tools.axis, 'A', fr.tools.short.axis),
-        tool('section', Scissors, fr.tools.section),
-      ],
-    },
     {
       id: 'draw',
       label: fr.tools.groups.draw,
@@ -116,42 +53,23 @@ function toolGroups(isPlan: boolean): ToolGroup[] {
     {
       id: 'image',
       label: fr.tools.groups.image,
-      entries: [
-        { kind: 'action', id: 'image', icon: ImagePlus, label: fr.tools.image, short: fr.tools.short.image },
-        ...(isPlan
-          ? [
-              tool('calibrate', Crosshair, fr.tools.calibrate, undefined, fr.tools.short.calibrate),
-              {
-                kind: 'action' as const,
-                id: 'dxf' as const,
-                icon: FileInput,
-                label: fr.tools.importDxf,
-                short: fr.tools.short.importDxf,
-              },
-            ]
-          : []),
-      ],
+      entries: [{ kind: 'action', id: 'image', icon: ImagePlus, label: fr.tools.image, short: fr.tools.short.image }],
     },
   ]
-  return groups.filter((group) => isPlan || !group.planOnly)
 }
 
 const withShortcut = (entry: ToolEntry) =>
   entry.shortcut ? `${entry.label} (${entry.shortcut})` : entry.label
 
 /**
- * Rail d'outils collé au bord gauche du canevas (M15 bis, lot B), rangé par familles : Sélection, Construction, Ouvertures,
- * Cotation, Dessin, Image (les familles du plan n'apparaissent que dans un plan).
+ * Rail d'outils de l'éditeur Visuel, collé au bord gauche du canevas (M15 bis, lot B), rangé par familles :
+ * Sélection, Dessin, Image. Les plans ont leurs outils dans leur éditeur 2D (M24 bis, U6).
  */
 export default function Toolbar() {
   const activeTool = useEditorStore((state) => state.activeTool)
   const setTool = useEditorStore((state) => state.setTool)
-  const isPlan = useEditorStore((state) => state.project?.kind === 'plan')
   const openHelp = useHelpStore((state) => state.setOpen)
   const fileInput = useRef<HTMLInputElement>(null)
-  const dxfInput = useRef<HTMLInputElement>(null)
-  // Fichier DXF choisi, en attente de confirmation dans la fenêtre d'import.
-  const [dxfFile, setDxfFile] = useState<{ name: string; text: string } | null>(null)
   const navRef = useRef<HTMLElement>(null)
   // Dernière entrée choisie dans chaque famille : c'est elle que montre le bouton de la famille.
   const [lastByGroup, setLastByGroup] = useState<Record<string, string>>({})
@@ -174,12 +92,12 @@ export default function Toolbar() {
     }
   }, [openGroup])
 
-  const groups = toolGroups(isPlan)
+  const groups = toolGroups()
 
   const run = (group: ToolGroup, entry: ToolEntry) => {
     setLastByGroup((previous) => ({ ...previous, [group.id]: entry.id }))
     setOpenGroup(null)
-    if (entry.kind === 'action') (entry.id === 'dxf' ? dxfInput : fileInput).current?.click()
+    if (entry.kind === 'action') fileInput.current?.click()
     else setTool(entry.id)
   }
 
@@ -317,30 +235,6 @@ export default function Toolbar() {
           event.target.value = '' // permet de choisir deux fois le même fichier
         }}
       />
-      <input
-        ref={dxfInput}
-        type="file"
-        hidden
-        accept=".dxf"
-        onChange={(event) => {
-          const file = event.target.files?.[0]
-          event.target.value = ''
-          if (!file) return
-          if (file.size > MAX_DXF_BYTES) {
-            useEditorStore.getState().setNotice(fr.dxfImport.errors.tooLarge, 'error')
-            return
-          }
-          void file.text().then(
-            (text) => setDxfFile({ name: file.name, text }),
-            () => useEditorStore.getState().setNotice(fr.dxfImport.errors.unreadable, 'error'),
-          )
-        }}
-      />
-      {dxfFile && (
-        <Suspense fallback={null}>
-          <ImportDxfDialog fileName={dxfFile.name} text={dxfFile.text} onClose={() => setDxfFile(null)} />
-        </Suspense>
-      )}
     </nav>
   )
 }

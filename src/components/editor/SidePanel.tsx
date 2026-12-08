@@ -1,17 +1,6 @@
 import clsx from 'clsx'
-import {
-  BookOpen,
-  Building2,
-  Calculator,
-  History,
-  Layers,
-  MessageSquare,
-  SlidersHorizontal,
-  X,
-  type LucideIcon,
-} from 'lucide-react'
-import { useEffect, useMemo, useRef } from 'react'
-import LibraryPanel from '../library/LibraryPanel'
+import { History, Layers, MessageSquare, SlidersHorizontal, X, type LucideIcon } from 'lucide-react'
+import { useMemo } from 'react'
 import { commentsAvailable } from '../../features/comments/commentsApi'
 import { buildThreads, countOpenThreads } from '../../features/comments/commentsLogic'
 import { versionsAvailable } from '../../features/versions/versionsApi'
@@ -22,41 +11,31 @@ import { useEditorStore, type SidePanelTab } from '../../stores/editorStore'
 import CommentsPanel from './CommentsPanel'
 import HistoryPanel from './HistoryPanel'
 import LayersPanel from './LayersPanel'
-import LevelsPanel from './LevelsPanel'
-import MeasurementsPanel from './MeasurementsPanel'
 import PropertiesPanel from './PropertiesPanel'
 
 interface TabDefinition {
   id: SidePanelTab
   label: string
   icon: LucideIcon
-  planOnly?: boolean
   /** Seulement avec un compte connecté (l'historique est dans Supabase). */
   cloudOnly?: boolean
 }
 
 const TABS: TabDefinition[] = [
   { id: 'properties', label: fr.sidePanel.properties, icon: SlidersHorizontal },
-  { id: 'library', label: fr.sidePanel.library, icon: BookOpen, planOnly: true },
-  { id: 'levels', label: fr.sidePanel.levels, icon: Building2, planOnly: true },
   { id: 'layers', label: fr.sidePanel.layers, icon: Layers },
-  { id: 'measurements', label: fr.sidePanel.measurements, icon: Calculator, planOnly: true },
   { id: 'comments', label: fr.sidePanel.comments, icon: MessageSquare, cloudOnly: true },
   { id: 'history', label: fr.sidePanel.history, icon: History, cloudOnly: true },
 ]
 
 /**
- * Panneau de droite, rangé en onglets : Propriétés, Bibliothèque, Niveaux (plan), Calques, Métrés,
- * Historique (avec un compte).
- * Un seul contenu à la fois, au lieu de tous les panneaux empilés.
+ * Panneau de droite de l'éditeur Visuel, rangé en onglets : Propriétés, Calques, Commentaires et
+ * Historique (avec un compte). Un seul contenu à la fois, au lieu de tous les panneaux empilés.
  */
 export default function SidePanel() {
-  const isPlan = useEditorStore((state) => state.project?.kind === 'plan')
   const projectId = useEditorStore((state) => state.project?.id)
   const tab = useEditorStore((state) => state.sidePanelTab)
   const setTab = useEditorStore((state) => state.setSidePanelTab)
-  const selectedIds = useEditorStore((state) => state.selectedIds)
-  const activeTool = useEditorStore((state) => state.activeTool)
   const open = useEditorStore((state) => state.sidePanelOpen)
   const setOpen = useEditorStore((state) => state.setSidePanelOpen)
 
@@ -65,20 +44,8 @@ export default function SidePanel() {
   // Pastille de l'onglet « Commentaires » : fils encore ouverts.
   const comments = useCommentsStore((state) => state.comments)
   const openThreads = useMemo(() => countOpenThreads(buildThreads(comments)), [comments])
-  const tabs = TABS.filter((t) => (isPlan || !t.planOnly) && (cloud || !t.cloudOnly))
-  // Un onglet du plan dans un visuel (projet ouvert ensuite) : on revient aux propriétés.
+  const tabs = TABS.filter((t) => cloud || !t.cloudOnly)
   const current = tabs.some((t) => t.id === tab) ? tab : 'properties'
-
-  // Sélectionner un élément sur le plan (outil Sélection) montre ses propriétés quand on était
-  // dans la bibliothèque. Les calques et les métrés restent ouverts : on y sélectionne aussi.
-  const hadSelection = useRef(false)
-  useEffect(() => {
-    const has = selectedIds.length > 0
-    if (has && !hadSelection.current && current === 'library' && activeTool === 'select') {
-      setTab('properties')
-    }
-    hadSelection.current = has
-  }, [selectedIds, current, activeTool, setTab])
 
   // Sur grand écran le panneau est fixe ; en dessous il devient un tiroir par-dessus le plan.
   return (
@@ -103,10 +70,7 @@ export default function SidePanel() {
     >
       <div role="tabpanel" aria-label={tabs.find((t) => t.id === current)?.label} className="min-h-0 min-w-0 flex-1 overflow-y-auto">
         {current === 'properties' && <PropertiesPanel />}
-        {current === 'library' && <LibraryPanel />}
-        {current === 'levels' && <LevelsPanel />}
         {current === 'layers' && <LayersPanel />}
-        {current === 'measurements' && <MeasurementsPanel />}
         {current === 'comments' && <CommentsPanel key={projectId} />}
         {current === 'history' && <HistoryPanel key={projectId} />}
       </div>

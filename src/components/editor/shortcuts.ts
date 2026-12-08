@@ -4,13 +4,6 @@ export type ShortcutAction =
   | 'tool-ellipse'
   | 'tool-line'
   | 'tool-text'
-  | 'tool-wall'
-  | 'tool-room'
-  | 'tool-dimension'
-  | 'tool-axis'
-  | 'tool-stretch'
-  | 'tool-door'
-  | 'tool-window'
   | 'tool-comment'
   | 'escape'
   | 'help'
@@ -65,20 +58,6 @@ export function resolveShortcut(input: KeyInput): ShortcutAction | null {
       return 'tool-line'
     case 't':
       return 'tool-text'
-    case 'w':
-      return 'tool-wall'
-    case 'p':
-      return 'tool-room'
-    case 'd':
-      return 'tool-dimension'
-    case 'a':
-      return 'tool-axis'
-    case 's':
-      return 'tool-stretch'
-    case 'b':
-      return 'tool-door'
-    case 'f':
-      return 'tool-window'
     case 'c':
       return 'tool-comment'
     case 'escape':

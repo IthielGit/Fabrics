@@ -8,7 +8,7 @@ import rdc from '../../../fixtures/ROOMIT-RDC/spec.json'
 import r1 from '../../../fixtures/ROOMIT-R1/spec.json'
 import type { FabricsDocument, RoomElement, SectionLineElement } from '../../types/document'
 import { fixtureBuildingScene, type FixtureSpec } from '../scene/fixturePlan'
-import { planToScene } from '../scene/sceneBinding'
+import { legacyPlanScene } from '../scene/migrate/legacyPlan'
 import { readPlan } from '../scene/view/planReading'
 import { compareSheetSets, drawingSignature, sheetKey, sheetSet, sheetSnapshotsOf, type SheetSnapshot } from './sheetSet'
 
@@ -52,7 +52,7 @@ describe('jeu de feuilles', () => {
   it('les renseignements du jeu de feuilles sont gardés par la scène (donc dans chaque version)', () => {
     const sheets = { issuer: 'ATELIER 73', revision: 'B', status: 'apd' as const, numbers: { 'level-R1': '06' } }
     const doc: FabricsDocument = { ...view, plan: { ...view.plan!, sheets } }
-    expect(readPlan(planToScene(doc)).plan?.sheets).toEqual(sheets)
+    expect(readPlan(legacyPlanScene(doc)).plan?.sheets).toEqual(sheets)
   })
 })
 

@@ -8,13 +8,20 @@ import { createExamplePlanProject } from '../features/documents/createProject'
 import { SceneBinding } from '../features/scene/sceneBinding'
 import { readScene } from '../features/scene/yScene'
 import type { FabricsDocument, WallElement } from '../types/document'
-import { getPlanBinding, setSharedPlanBinding, undoDepth, useEditorStore } from './editorStore'
+import { legacyPlanScene } from '../features/scene/migrate/legacyPlan'
+import { getPlanBinding, pushPascalScene, setSharedPlanBinding, undoDepth, useEditorStore } from './editorStore'
 
 const NOW = new Date('2026-11-18T00:00:00Z')
 const store = () => useEditorStore.getState()
 const wallOf = (doc: FabricsDocument) => doc.elements.find((el): el is WallElement => el.type === 'wall')!
 
 beforeEach(() => store().loadProject(createExamplePlanProject(NOW)))
+
+/** Geste dans l'éditeur du plan : le mur remplacé, envoyé comme une nouvelle scène (`pushPascalScene`). */
+function replaceWall(wall: WallElement) {
+  const doc = store().project!.document
+  pushPascalScene(legacyPlanScene({ ...doc, elements: doc.elements.map((el) => (el.id === wall.id ? wall : el)) }))
+}
 
 /** Salle partagée : le Y.Doc de l'éditeur relié à celui d'une autre personne (B). */
 function sharedRoom() {
@@ -24,9 +31,12 @@ function sharedRoom() {
   theirs.on('update', (u: Uint8Array, origin: unknown) => origin !== 'A' && Y.applyUpdate(mine, u, 'B'))
   const shared = new SceneBinding(mine, {
     getDocument: () => store().project?.document ?? null,
-    isLiveEditing: () => store().liveEditing,
     applyRemoteDocument: (document, fromPeer) => store().applyRemoteDocument(document, fromPeer),
     getScene: () => store().project?.scene ?? null,
+    onSceneChanged: (scene) => {
+      const project = store().project
+      if (project && project.scene !== scene) useEditorStore.setState({ project: { ...project, scene } })
+    },
   })
   shared.start()
   setSharedPlanBinding(shared)
@@ -38,7 +48,7 @@ describe('editorStore et scène partagée (M18, lot E)', () => {
     const { shared, theirs } = sharedRoom()
     expect(getPlanBinding()).toBe(shared)
     const wall = wallOf(store().project!.document)
-    store().replaceElements([{ ...wall, points: [wall.points[0] + 300, ...wall.points.slice(1)] }])
+    replaceWall({ ...wall, points: [wall.points[0] + 300, ...wall.points.slice(1)] })
     const node = readScene(theirs)!.nodes[`wall_${wall.id}__0`]
     expect((node.start as number[])[0]).toBeCloseTo((wall.points[0] + 300) / 1000, 9)
   })
@@ -46,7 +56,7 @@ describe('editorStore et scène partagée (M18, lot E)', () => {
   it('annuler défait mon geste, pas celui de l’autre personne', () => {
     const { theirs } = sharedRoom()
     const wall = wallOf(store().project!.document)
-    store().replaceElements([{ ...wall, points: [wall.points[0] + 300, ...wall.points.slice(1)] }])
+    replaceWall({ ...wall, points: [wall.points[0] + 300, ...wall.points.slice(1)] })
     // L'autre personne renomme le même mur (autre propriété du même nœud).
     theirs.transact(() => {
       const nodes = theirs.getMap<Y.Map<unknown>>('sceneNodes')
@@ -62,7 +72,7 @@ describe('editorStore et scène partagée (M18, lot E)', () => {
   it('fin de la collaboration : retour à une scène locale, sans perdre la scène', () => {
     const { shared } = sharedRoom()
     const wall = wallOf(store().project!.document)
-    store().replaceElements([{ ...wall, points: [wall.points[0] + 300, ...wall.points.slice(1)] }])
+    replaceWall({ ...wall, points: [wall.points[0] + 300, ...wall.points.slice(1)] })
     shared.destroy()
     setSharedPlanBinding(null)
     const local = getPlanBinding()

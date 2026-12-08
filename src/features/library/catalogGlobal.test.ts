@@ -1,15 +1,11 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { fr } from '../../i18n/fr'
-import { useEditorStore } from '../../stores/editorStore'
-import { createPlanProject } from '../documents/createProject'
 import { createFurnitureElement } from '../documents/elements'
 import { measurementsToCsv, type FurnitureCsvRow } from '../measurements/csv'
 import { computeBuildingMeasurements } from '../measurements/measurements'
 import { CATEGORIES, SYMBOLS } from './catalog'
 import { getSet, SETS } from './catalog/sets'
 import { groupFurniture } from './furnitureList'
-import { elementsForSet } from './placeSet'
-import { MAX_RECENTS, parseIdList, pushRecent, toggleFavorite } from './prefs'
 import { searchSymbols } from './search'
 
 /** Nombre d'objets par catégorie annoncé dans docs/06-BIBLIOTHEQUE.md. */
@@ -160,62 +156,6 @@ describe('ensembles', () => {
     }
   })
 
-  it('elementsForSet : un élément par objet, noms numérotés, rotation gardée, position décalée', () => {
-    const set = getSet('set-dining-4')!
-    const elements = elementsForSet(set, { x: 1000, y: 2000 }, (id) => fr.library.symbols[id].name, new Map([['chair', 2]]))
-    expect(elements).toHaveLength(5)
-    expect(new Set(elements.map((e) => e.id)).size).toBe(5)
-    expect(elements.filter((e) => e.symbol === 'chair').map((e) => e.name)).toEqual(['Chaise 3', 'Chaise 4', 'Chaise 5', 'Chaise 6'])
-    set.members.forEach((member, i) => {
-      expect(elements[i]).toMatchObject({ x: 1000 + member.x, y: 2000 + member.y, rotation: member.rotation, width: member.width, depth: member.depth })
-    })
-  })
-})
-
-describe('poser un ensemble dans le plan', () => {
-  beforeEach(() => {
-    useEditorStore.getState().loadProject(createPlanProject('Maison'))
-  })
-
-  it('un seul pas d’historique : annuler retire tout l’ensemble, rétablir le remet', () => {
-    const store = () => useEditorStore.getState()
-    const set = getSet('set-dining-4')!
-    store().addElements(elementsForSet(set, { x: 0, y: 0 }, (id) => id))
-    expect(store().project!.document.elements).toHaveLength(5)
-    expect(store().selectedIds).toHaveLength(5)
-    expect(store().project!.document.elements.every((e) => e.levelId === store().activeLevelId)).toBe(true)
-    store().undo()
-    expect(store().project!.document.elements).toHaveLength(0)
-    store().redo()
-    expect(store().project!.document.elements).toHaveLength(5)
-  })
-
-  it('addElements sans élément ne crée pas d’historique', () => {
-    useEditorStore.getState().addElements([])
-    expect(useEditorStore.getState().history.past).toHaveLength(0)
-  })
-})
-
-describe('récents et favoris', () => {
-  it('pushRecent : en tête, sans doublon, au plus 12', () => {
-    expect(pushRecent(['a', 'b'], 'c')).toEqual(['c', 'a', 'b'])
-    expect(pushRecent(['a', 'b', 'c'], 'b')).toEqual(['b', 'a', 'c'])
-    const many = Array.from({ length: 20 }, (_, i) => `id${i}`).reduce<string[]>((list, id) => pushRecent(list, id), [])
-    expect(many).toHaveLength(MAX_RECENTS)
-    expect(many[0]).toBe('id19')
-  })
-
-  it('toggleFavorite : ajoute en tête, retire au second appel', () => {
-    expect(toggleFavorite(['a'], 'b')).toEqual(['b', 'a'])
-    expect(toggleFavorite(['b', 'a'], 'b')).toEqual(['a'])
-  })
-
-  it('parseIdList : tolère une valeur absente, invalide ou du mauvais type', () => {
-    expect(parseIdList(null)).toEqual([])
-    expect(parseIdList('pas du json')).toEqual([])
-    expect(parseIdList('{"a":1}')).toEqual([])
-    expect(parseIdList('["a", 3, "b"]')).toEqual(['a', 'b'])
-  })
 })
 
 describe('liste du mobilier (CSV)', () => {

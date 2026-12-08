@@ -19,24 +19,6 @@ describe('resolveShortcut', () => {
     expect(resolveShortcut(key('l'))).toBe('tool-line')
   })
 
-  it('choisit les outils de plan avec W, P, D (D seul ≠ Ctrl+D)', () => {
-    expect(resolveShortcut(key('w'))).toBe('tool-wall')
-    expect(resolveShortcut(key('p'))).toBe('tool-room')
-    expect(resolveShortcut(key('d'))).toBe('tool-dimension')
-    expect(resolveShortcut(key('d', { ctrlKey: true }))).toBe('duplicate')
-  })
-
-  it('choisit l’outil Axe avec A (Ctrl+A reste « tout sélectionner »)', () => {
-    expect(resolveShortcut(key('a'))).toBe('tool-axis')
-    expect(resolveShortcut(key('a', { ctrlKey: true }))).toBe('select-all')
-  })
-
-  it('choisit les outils Porte et Fenêtre avec B et F', () => {
-    expect(resolveShortcut(key('b'))).toBe('tool-door')
-    expect(resolveShortcut(key('f'))).toBe('tool-window')
-    expect(resolveShortcut(key('b', { ctrlKey: true }))).toBeNull()
-  })
-
   it('ignore la casse (Verr. Maj. activé)', () => {
     expect(resolveShortcut(key('R'))).toBe('tool-rect')
   })

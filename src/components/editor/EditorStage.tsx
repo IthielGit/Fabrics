@@ -1,10 +1,8 @@
 import Konva from 'konva'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Ellipse, Group, Layer, Line, Rect, Stage } from 'react-konva'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Ellipse, Layer, Line, Rect, Stage } from 'react-konva'
 import {
   createEllipseElement,
-  createChimneyElement,
-  createFurnitureElement,
   createLineElement,
   createRectElement,
   createTextElement,
@@ -14,54 +12,17 @@ import {
   nextElementName,
 } from '../../features/documents/elements'
 import { drawOrder } from '../../features/documents/layers'
-import { elementsOfLevel, referenceLevels } from '../../features/documents/levels'
 import { boxesIntersect, distance, normalizeBox, type Box } from '../../features/geometry/box'
 import { panView, wheelAction } from '../../features/geometry/navigation'
 import { screenToDocument, zoomAtPoint, type Point } from '../../features/geometry/viewport'
-import { computeWallJoinsOf } from '../../features/geometry/wallJoins'
-import { getSymbol } from '../../features/library/catalog'
-import { getPlaceable } from '../../features/library/catalog/prefabs'
-import { elementsForPrefab } from '../../features/library/placeSet'
-import type { Guide } from '../../features/geometry/guides'
-import {
-  collectSnapLines,
-  mergeSnapLines,
-  snapBox,
-  type PlacementSnap,
-} from '../../features/geometry/snapLines'
-import { collectWallSides } from '../../features/library/againstWall'
-import { furniturePlacement, setPlacement, type WallPose } from '../../features/library/placement'
 import { pxPerUnit } from '../../features/units/scale'
 import { fr } from '../../i18n/fr'
-import { selectActiveElements, useEditorStore } from '../../stores/editorStore'
-import { FURNITURE_DRAG_TYPE } from '../library/dragType'
-import { useLibraryPrefs } from '../library/useLibraryPrefs'
-import { symbolName } from '../library/symbolText'
+import { useEditorStore } from '../../stores/editorStore'
 import AlignmentGuides from './AlignmentGuides'
-import CalibrateDialog from './CalibrateDialog'
-import CalibrationDraftLayer from './CalibrationDraftLayer'
 import ElementNode from './ElementNode'
 import { importImageFiles } from './importImages'
 import { isTypingTarget } from './isTypingTarget'
-import CutPreviewLayer from './CutPreviewLayer'
-import OpeningPreviewLayer from './OpeningPreviewLayer'
-import PlanGrid from './PlanGrid'
-import PolylineDraftLayer from './PolylineDraftLayer'
 import SelectionTransformer from './SelectionTransformer'
-import { WallJoinsContext } from './shapes/WallJoinsContext'
-import FurnitureGhost from './FurnitureGhost'
-import AutoDimensionsLayer from './AutoDimensionsLayer'
-import RoomLabelsLayer from './RoomLabelsLayer'
-import PlanMarksLayer from './PlanMarksLayer'
-import SurfaceHighlightLayer from './SurfaceHighlightLayer'
-import ChimneyUpperGhosts from './ChimneyUpperGhosts'
-import StairGhost from './StairGhost'
-import StairUpperGhosts from './StairUpperGhosts'
-import { planStairPlacement, planStairPlacementWithGuides } from '../../features/stairs/placement'
-import {
-  DEFAULT_CHIMNEY_HEIGHT_ABOVE_TOP,
-  DEFAULT_CHIMNEY_SIZE,
-} from '../../features/building/chimney'
 import TextEditorOverlay from './TextEditorOverlay'
 import { setThumbnailStage } from './thumbnail'
 import ChangesLayer from './ChangesLayer'
@@ -71,32 +32,18 @@ import PresenceLayer from './PresenceLayer'
 import { commentTargetAt } from '../../features/comments/commentTarget'
 import { useCommentsStore } from '../../stores/commentsStore'
 import { useCollabStore } from '../../stores/collabStore'
-import { useCalibrationTool } from './useCalibrationTool'
 import { useContainerSize } from './useContainerSize'
 import { useElementInteractions } from './useElementInteractions'
-import { useCutTool } from './useCutTool'
-import { useOpeningTool, type OpeningToolKind } from './useOpeningTool'
 import { usePanDrag } from './usePanDrag'
 import { useTouchGestures } from './useTouchGestures'
-import { usePolylineDrawing, type PolylineTool } from './usePolylineDrawing'
-import { useStretchTool } from './useStretchTool'
-import StretchDraftLayer from './StretchDraftLayer'
-import VertexHandles from './VertexHandles'
 
 // Seul le bouton gauche déplace un élément : le bouton du milieu sert à déplacer la vue.
 Konva.dragButtons = [0]
 
-/** Opacité du niveau de référence (le niveau du dessous), affiché en transparence. */
-const REFERENCE_OPACITY = 0.3
-/** En dessous de cette taille (px écran), un tracé ou une sélection est un simple clic. */
 /** Marge de visée (pixels écran) de l'outil « Commenter » autour des éléments fins. */
 const COMMENT_HIT_TOLERANCE_PX = 8
-
+/** En dessous de cette taille (px écran), un tracé ou une sélection est un simple clic. */
 const MIN_DRAG_PX = 4
-/** Distance d'accroche d'un objet posé sur les murs et éléments voisins, en pixels écran. */
-const PLACEMENT_SNAP_PX = 8
-/** Distance (px écran) à partir de laquelle un objet mural se colle à une face de mur. */
-const WALL_REACH_PX = 28
 
 type PointerEvent = Konva.KonvaEventObject<MouseEvent | TouchEvent>
 
@@ -114,6 +61,10 @@ interface EditorStageProps {
   showComments?: boolean
 }
 
+/**
+ * Canevas de l'éditeur Visuel (Konva) : formes, textes, images et commentaires. Depuis M24 bis (U6),
+ * Konva ne dessine plus les plans : ils ont leur éditeur 2D, et leurs exports partent du dessin des vues.
+ */
 export default function EditorStage({ readOnly = false, showComments = false }: EditorStageProps) {
   // Épingles et bulle de saisie : dans l'éditeur, et sur la page en lecture seule d'un membre (pas sur le lien public).
   const commentsVisible = !readOnly || showComments
@@ -121,48 +72,18 @@ export default function EditorStage({ readOnly = false, showComments = false }: 
   const zoom = useEditorStore((state) => state.zoom)
   const stagePosition = useEditorStore((state) => state.stagePosition)
   const activeTool = useEditorStore((state) => state.activeTool)
-  const furnitureSymbolId = useEditorStore((state) => state.furnitureSymbolId)
   const setView = useEditorStore((state) => state.setView)
   const setViewportSize = useEditorStore((state) => state.setViewportSize)
-  const fitContent = useEditorStore((state) => state.fitContent)
+  const fitView = useEditorStore((state) => state.fitView)
   const addElement = useEditorStore((state) => state.addElement)
-  const addElements = useEditorStore((state) => state.addElements)
   const setTool = useEditorStore((state) => state.setTool)
   const setSelection = useEditorStore((state) => state.setSelection)
-  const setGuides = useEditorStore((state) => state.setGuides)
   const editingTextId = useEditorStore((state) => state.editingTextId)
   const startEditingText = useEditorStore((state) => state.startEditingText)
   const commitTextEdit = useEditorStore((state) => state.commitTextEdit)
   const stopEditingText = useEditorStore((state) => state.stopEditingText)
   const elementHandlers = useElementInteractions()
   const commentPeople = useCommentsStore((state) => state.people)
-  // Éléments du niveau actif : ce que l'on voit net, sélectionne et modifie.
-  const activeElements = useEditorStore(selectActiveElements)
-  const activeLevelId = useEditorStore((state) => state.activeLevelId)
-  const showLowerLevel = useEditorStore((state) => state.showLowerLevel)
-  const showUpperLevel = useEditorStore((state) => state.showUpperLevel)
-  const levels = project?.document.levels
-  const allElements = project?.document.elements
-  // Niveaux de référence : les éléments du niveau du dessous et, si demandé, du dessus, en
-  // transparence, sans interaction.
-  const referenceElements = useMemo(() => {
-    if (!allElements) return []
-    return referenceLevels(levels, activeLevelId, showLowerLevel, showUpperLevel).flatMap((level) =>
-      elementsOfLevel(allElements, level.id),
-    )
-  }, [showLowerLevel, showUpperLevel, levels, allElements, activeLevelId])
-  // Raccords d'angle des murs (niveau actif et niveau de référence séparément).
-  const wallJoins = useMemo(() => computeWallJoinsOf(activeElements), [activeElements])
-  const referenceWallJoins = useMemo(() => computeWallJoinsOf(referenceElements), [referenceElements])
-  // Lignes d'aimantation des poses : faces et axes des murs, contours et emprises du niveau actif,
-  // et du niveau du dessous quand il est affiché en transparence.
-  // Murs du niveau actif, contre lesquels un objet mural (WC, lavabo, meuble de cuisine…) se colle.
-  const wallSides = useMemo(() => collectWallSides(activeElements), [activeElements])
-  const planSnapTargets = useMemo(
-    () => mergeSnapLines(collectSnapLines(activeElements), collectSnapLines(referenceElements)),
-    [activeElements, referenceElements],
-  )
-
   const { ref: containerRef, size } = useContainerSize<HTMLDivElement>()
   const [spaceDown, setSpaceDown] = useState(false)
   const panDrag = usePanDrag()
@@ -170,8 +91,6 @@ export default function EditorStage({ readOnly = false, showComments = false }: 
   const [draft, setDraft] = useState<Gesture | null>(null)
   // Rectangle de sélection (outil Sélection)
   const [band, setBand] = useState<Gesture | null>(null)
-  // Position du curseur sur le plan pendant la pose d'un objet (aperçu fantôme)
-  const [ghostPoint, setGhostPoint] = useState<Point | null>(null)
   const fittedProjectId = useRef<string | null>(null)
 
   const projectId = project?.id ?? null
@@ -190,25 +109,6 @@ export default function EditorStage({ readOnly = false, showComments = false }: 
     activeTool === 'ellipse' ||
     activeTool === 'line' ||
     activeTool === 'text'
-  // Tracés point par point du plan : mur, pièce, cote, axe.
-  const polylineTool: PolylineTool | null =
-    activeTool === 'wall' ||
-    activeTool === 'room' ||
-    activeTool === 'platform' ||
-    activeTool === 'roof' ||
-    activeTool === 'dimension' ||
-    activeTool === 'axis' ||
-    activeTool === 'section'
-      ? activeTool
-      : null
-  const polylineDrawing = usePolylineDrawing(polylineTool, scale)
-  const calibration = useCalibrationTool(activeTool === 'calibrate')
-  const stretch = useStretchTool(activeTool === 'stretch', scale)
-  const cutTool = useCutTool(activeTool === 'cut', scale)
-  // Pose de portes et de fenêtres sur les murs.
-  const openingKind: OpeningToolKind | null =
-    activeTool === 'door' || activeTool === 'window' ? activeTool : null
-  const openingTool = useOpeningTool(openingKind, scale)
   const selecting = activeTool === 'select' && !spaceDown && !readOnly
 
   // Communique la taille de la zone au store, et ajuste la page à l'écran à l'ouverture.
@@ -216,9 +116,9 @@ export default function EditorStage({ readOnly = false, showComments = false }: 
     setViewportSize(size)
     if (projectId && size.width > 0 && fittedProjectId.current !== projectId) {
       fittedProjectId.current = projectId
-      fitContent()
+      fitView()
     }
-  }, [size, projectId, setViewportSize, fitContent])
+  }, [size, projectId, setViewportSize, fitView])
 
   // Quitter l'outil « Commenter » ferme la bulle de saisie en cours (M16).
   useEffect(() => {
@@ -253,48 +153,7 @@ export default function EditorStage({ readOnly = false, showComments = false }: 
 
   if (!project) return null
   const { page, unit } = project.document
-  const elements = activeElements
-  // Pas de la grille d'aimantation d'un plan (`null` si l'aimantation est désactivée).
-  const furnitureGrid = project.document.plan?.snapToGrid ? project.document.plan.gridSize : null
-  const wallPose: WallPose = { walls: wallSides, reach: WALL_REACH_PX / scale }
-  const placementSnap: PlacementSnap = {
-    targets: planSnapTargets,
-    threshold: PLACEMENT_SNAP_PX / scale,
-    grid: furnitureGrid,
-  }
-
-  /** Guides d'alignement de l'aperçu de pose (objet, ensemble ou escalier) sous le curseur. */
-  const placementGuides = (point: Point | null): Guide[] => {
-    if (!point) return []
-    const state = useEditorStore.getState()
-    if (activeTool === 'stair') {
-      return (
-        planStairPlacementWithGuides(
-          project.document.levels,
-          state.activeLevelId,
-          state.stairShape,
-          point,
-          placementSnap,
-          '',
-        )?.guides ?? []
-      )
-    }
-    if (activeTool === 'chimney') {
-      return chimneyPlacement(point).guides
-    }
-    const id = state.furnitureSymbolId
-    if (activeTool !== 'furniture' || !id) return []
-    const set = getPlaceable(id)
-    if (set) return setPlacement(set, point, placementSnap).guides
-    const def = getSymbol(id)
-    return def ? furniturePlacement(def, point, placementSnap, wallPose).guides : []
-  }
-
-  /** Coin haut-gauche d'une cheminée de taille par défaut posée sous `point`. */
-  const chimneyPlacement = (point: Point) => {
-    const size = DEFAULT_CHIMNEY_SIZE
-    return snapBox({ x: point.x - size / 2, y: point.y - size / 2, width: size, height: size }, placementSnap)
-  }
+  const elements = project.document.elements
 
   const handleWheel = (event: Konva.KonvaEventObject<WheelEvent>) => {
     event.evt.preventDefault()
@@ -321,84 +180,6 @@ export default function EditorStage({ readOnly = false, showComments = false }: 
   const pointerInDocument = (event: PointerEvent) =>
     event.target.getStage()?.getRelativePointerPosition() ?? null
 
-  /**
-   * Pose un objet de la bibliothèque, centré sur `point` (aimanté à la grille si elle est active) :
-   * celui qu'on a choisi dans le panneau, ou `symbolId` (objet déposé par glisser-déposer).
-   */
-  const placeFurniture = (point: Point, symbolId?: string) => {
-    const id = symbolId ?? useEditorStore.getState().furnitureSymbolId
-    if (!id) return
-    const set = getPlaceable(id)
-    if (set) {
-      // Un ensemble ou une pièce préfabriquée : tous ses éléments d'un coup (un seul pas
-      // d'historique), centré sur le point.
-      const existing = new Map<string, number>()
-      for (const el of elements) {
-        if (el.type === 'furniture') existing.set(el.symbol, (existing.get(el.symbol) ?? 0) + 1)
-      }
-      const origin = setPlacement(set, point, placementSnap)
-      const state = useEditorStore.getState()
-      const wallHeight =
-        project.document.levels?.find((level) => level.id === state.activeLevelId)?.height ??
-        project.document.plan?.defaultWallHeight ??
-        2500
-      addElements(
-        elementsForPrefab(set, origin, wallHeight, {
-          nameOf: symbolName,
-          existing,
-          roomName: symbolName(set.id),
-          wallName: nextElementName(fr.elements.wall, 'wall', elements),
-          openingName: (kind) => fr.elements[kind],
-        }),
-      )
-      useLibraryPrefs.getState().addRecent(set.id)
-      return
-    }
-    const def = getSymbol(id)
-    if (!def) return
-    const { x, y, rotation } = furniturePlacement(def, point, placementSnap, wallPose)
-    const count = elements.filter((el) => el.type === 'furniture' && el.symbol === def.id).length
-    addElement({
-      ...createFurnitureElement(`${symbolName(def.id)} ${count + 1}`, def.id, x, y, def.width, def.depth),
-      rotation: rotation ?? 0,
-    }) // l'objet posé devient la sélection ; l'outil reste actif pour en poser d'autres
-    useLibraryPrefs.getState().addRecent(def.id)
-  }
-
-  /** Pose une cheminée de taille par défaut sous `point` (aimantée aux murs voisins, sinon à la grille). */
-  const placeChimney = (point: Point) => {
-    const size = DEFAULT_CHIMNEY_SIZE
-    const { x, y } = chimneyPlacement(point)
-    addElement(
-      createChimneyElement(
-        nextElementName(fr.elements.chimney, 'chimney', elements),
-        x,
-        y,
-        size,
-        size,
-        DEFAULT_CHIMNEY_HEIGHT_ABOVE_TOP,
-      ),
-    ) // la cheminée posée devient la sélection ; l'outil reste actif
-  }
-
-  /** Pose un escalier centré sur `point` ; refusé s'il n'y a pas de niveau au-dessus du niveau actif. */
-  const placeStair = (point: Point) => {
-    const state = useEditorStore.getState()
-    const stair = planStairPlacement(
-      project.document.levels,
-      state.activeLevelId,
-      state.stairShape,
-      point,
-      placementSnap,
-      nextElementName(fr.elements.stair, 'stair', elements),
-    )
-    if (!stair) {
-      state.setNotice(fr.stairs.lastLevelRefused)
-      return
-    }
-    addElement(stair) // l'escalier posé devient la sélection ; l'outil reste actif
-  }
-
   /** Outil « Commenter » (M16) : ouvre la bulle de saisie sur l'élément visé, sinon sur un point libre. */
   const startComment = (event: PointerEvent, point: Point) => {
     // Un clic sur l'épingle d'un commentaire n'en pose pas un autre dessus.
@@ -406,7 +187,7 @@ export default function EditorStage({ readOnly = false, showComments = false }: 
     const target = commentTargetAt(elements, point.x, point.y, COMMENT_HIT_TOLERANCE_PX / scale)
     useCommentsStore.getState().openDraft({
       elementId: target.elementId,
-      levelId: activeLevelId,
+      levelId: null,
       x: target.x,
       y: target.y,
     })
@@ -432,24 +213,8 @@ export default function EditorStage({ readOnly = false, showComments = false }: 
     const point = pointerInDocument(event)
     if (!point) return
 
-    if (polylineTool) {
-      polylineDrawing.onPointerDown(event)
-    } else if (activeTool === 'calibrate') {
-      calibration.onPointerDown(event)
-    } else if (activeTool === 'stretch') {
-      stretch.onPointerDown(event)
-    } else if (activeTool === 'cut') {
-      cutTool.onPointerDown(event)
-    } else if (openingKind) {
-      openingTool.onPointerDown(event)
-    } else if (activeTool === 'comment') {
+    if (activeTool === 'comment') {
       startComment(event, point)
-    } else if (activeTool === 'furniture') {
-      placeFurniture(point)
-    } else if (activeTool === 'stair') {
-      placeStair(point)
-    } else if (activeTool === 'chimney') {
-      placeChimney(point)
     } else if (drawing) {
       setDraft({ start: point, current: point, additive: false })
     } else if (activeTool === 'select') {
@@ -471,16 +236,6 @@ export default function EditorStage({ readOnly = false, showComments = false }: 
 
   const handlePointerMove = (event: PointerEvent) => {
     shareCursor(event)
-    if (polylineTool) polylineDrawing.onPointerMove(event)
-    if (activeTool === 'calibrate') calibration.onPointerMove(event)
-    if (activeTool === 'stretch') stretch.onPointerMove(event)
-    if (activeTool === 'cut') cutTool.onPointerMove(event)
-    if (openingKind) openingTool.onPointerMove(event)
-    if (activeTool === 'furniture' || activeTool === 'stair' || activeTool === 'chimney') {
-      const ghost = pointerInDocument(event)
-      if (activeTool !== 'chimney') setGhostPoint(ghost)
-      setGuides(placementGuides(ghost))
-    }
     if (!draft && !band) return
     const point = pointerInDocument(event)
     if (!point) return
@@ -573,7 +328,6 @@ export default function EditorStage({ readOnly = false, showComments = false }: 
 
   const handlePointerUp = (event: PointerEvent) => {
     const stage = event.target.getStage()
-    if (activeTool === 'stretch') stretch.onPointerUp()
     if (draft) {
       setDraft(null)
       finishDraft(draft)
@@ -601,18 +355,15 @@ export default function EditorStage({ readOnly = false, showComments = false }: 
       className="absolute inset-0 overflow-hidden bg-slate-200"
       style={{ cursor, touchAction: 'none' }}
       onDragOver={(event) => {
-        // Autorise le dépôt de fichiers (sans cela le navigateur ouvrirait l'image) et d'un objet
-        // de la bibliothèque.
-        const types = event.dataTransfer.types
-        if (types.includes('Files') || types.includes(FURNITURE_DRAG_TYPE)) event.preventDefault()
+        // Autorise le dépôt de fichiers (sans cela le navigateur ouvrirait l'image).
+        if (event.dataTransfer.types.includes('Files')) event.preventDefault()
       }}
       onDrop={(event) => {
         if (readOnly) {
           event.preventDefault()
           return
         }
-        const symbolId = event.dataTransfer.getData(FURNITURE_DRAG_TYPE)
-        if (symbolId === '' && event.dataTransfer.files.length === 0) return
+        if (event.dataTransfer.files.length === 0) return
         event.preventDefault()
         const bounds = event.currentTarget.getBoundingClientRect()
         const dropPoint = screenToDocument(
@@ -620,11 +371,6 @@ export default function EditorStage({ readOnly = false, showComments = false }: 
           { zoom, x: stagePosition.x, y: stagePosition.y },
           unitScale,
         )
-        if (symbolId !== '') {
-          // Un objet glissé depuis la bibliothèque : posé là où on le dépose (un plan seulement).
-          if (project.kind === 'plan') placeFurniture(dropPoint, symbolId)
-          return
-        }
         void importImageFiles(Array.from(event.dataTransfer.files), dropPoint)
       }}
     >
@@ -649,10 +395,6 @@ export default function EditorStage({ readOnly = false, showComments = false }: 
           onTouchEnd={handlePointerUp}
           onMouseLeave={(event) => {
             shareCursor(null)
-            setGhostPoint(null)
-            if (activeTool === 'furniture' || activeTool === 'stair' || activeTool === 'chimney') {
-              setGuides([])
-            }
             handlePointerUp(event)
           }}
         >
@@ -667,48 +409,17 @@ export default function EditorStage({ readOnly = false, showComments = false }: 
               stroke="#94a3b8"
               strokeWidth={1 / scale}
             />
-            {project.document.plan && (
-              <PlanGrid
-                pageWidth={page.width}
-                pageHeight={page.height}
-                gridSize={project.document.plan.gridSize}
-                scale={scale}
+            {drawOrder(elements).map((element) => (
+              <ElementNode
+                key={element.id}
+                element={element}
+                interactive={selecting}
+                viewScale={scale}
+                editing={element.id === editingTextId}
+                {...elementHandlers}
               />
-            )}
-            {referenceElements.length > 0 && (
-              <Group name="reference" listening={false} opacity={REFERENCE_OPACITY}>
-                <WallJoinsContext.Provider value={referenceWallJoins}>
-                  {drawOrder(referenceElements).map((element) => (
-                    <ElementNode
-                      key={element.id}
-                      element={element}
-                      interactive={false}
-                      viewScale={scale}
-                    />
-                  ))}
-                </WallJoinsContext.Provider>
-              </Group>
-            )}
-            <StairUpperGhosts scale={scale} />
-            <ChimneyUpperGhosts scale={scale} />
-            <WallJoinsContext.Provider value={wallJoins}>
-              {drawOrder(elements).map((element) => (
-                <ElementNode
-                  key={element.id}
-                  element={element}
-                  interactive={selecting}
-                  viewScale={scale}
-                  editing={element.id === editingTextId}
-                  {...elementHandlers}
-                />
-              ))}
-            </WallJoinsContext.Provider>
-            <RoomLabelsLayer elements={elements} scale={scale} />
-            <AutoDimensionsLayer scale={scale} />
-            <PlanMarksLayer scale={scale} />
-            <SurfaceHighlightLayer scale={scale} />
+            ))}
             <SelectionTransformer enabled={selecting && editingTextId === null} />
-            <VertexHandles enabled={selecting && editingTextId === null} scale={scale} />
           </Layer>
           <Layer listening={false}>
             {draftBox && activeTool === 'rect' && (
@@ -741,34 +452,6 @@ export default function EditorStage({ readOnly = false, showComments = false }: 
               />
             )}
             <AlignmentGuides pageWidth={page.width} pageHeight={page.height} scale={scale} />
-            {activeTool === 'calibrate' && (
-              <CalibrationDraftLayer state={calibration.state} scale={scale} />
-            )}
-            {activeTool === 'stretch' && (
-              <StretchDraftLayer state={stretch.state} preview={stretch.preview} scale={scale} />
-            )}
-            {activeTool === 'cut' && <CutPreviewLayer preview={cutTool.preview} scale={scale} />}
-            {openingKind && <OpeningPreviewLayer preview={openingTool.preview} scale={scale} />}
-            {activeTool === 'stair' && ghostPoint && (
-              <StairGhost point={ghostPoint} snap={placementSnap} scale={scale} />
-            )}
-            {activeTool === 'furniture' && ghostPoint && furnitureSymbolId && (
-              <FurnitureGhost
-                symbolId={furnitureSymbolId}
-                point={ghostPoint}
-                snap={placementSnap}
-                scale={scale}
-                wall={wallPose}
-              />
-            )}
-            {polylineTool && (
-              <PolylineDraftLayer
-                tool={polylineTool}
-                draft={polylineDrawing.draft}
-                scale={scale}
-                wallThickness={project.document.plan?.defaultWallThickness ?? 200}
-              />
-            )}
             {bandBox && (
               <Rect
                 {...bandBox}
@@ -777,21 +460,18 @@ export default function EditorStage({ readOnly = false, showComments = false }: 
                 strokeWidth={1 / scale}
               />
             )}
-            <ChangesLayer elements={elements} activeLevelId={activeLevelId} scale={scale} />
-            <PresenceLayer elements={elements} activeLevelId={activeLevelId} scale={scale} />
+            <ChangesLayer elements={elements} activeLevelId={null} scale={scale} />
+            <PresenceLayer elements={elements} activeLevelId={null} scale={scale} />
           </Layer>
           {commentsVisible && (
             <Layer>
-              <CommentPinsLayer elements={project.document.elements} activeLevelId={activeLevelId} scale={scale} people={commentPeople} />
+              <CommentPinsLayer elements={elements} activeLevelId={null} scale={scale} people={commentPeople} />
             </Layer>
           )}
         </Stage>
       )}
       {commentsVisible && activeTool === 'comment' && (
         <CommentComposerOverlay scale={scale} stagePosition={stagePosition} size={size} />
-      )}
-      {calibration.state.pending && (
-        <CalibrateDialog onConfirm={calibration.confirm} onCancel={calibration.cancel} />
       )}
       {editingElement?.type === 'text' && (
         <TextEditorOverlay

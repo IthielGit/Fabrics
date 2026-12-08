@@ -25,7 +25,7 @@ import { buildFabricsIfc } from '../features/ifc/exportIfc'
 import { clientMetaLabels } from '../features/measurements/clientView'
 import type { MetresVersion } from '../features/measurements/tables'
 import { building01, house01 } from '../features/scene/migrate/fixtureDocuments'
-import { planToScene } from '../features/scene/sceneBinding'
+import { legacyPlanScene } from '../features/scene/migrate/legacyPlan'
 import { fabricsToScene } from '../features/scene/migrate/fromFabrics'
 import { settleScene } from '../features/scene/settle'
 import { pascalLevelSymbols } from '../features/scene/view/levelPlanSymbols'
@@ -141,7 +141,7 @@ describe.each(PROJECTS)('dossier de revue $key', ({ key, name, document }) => {
 // Essai de fin de jalon (M24) : un grand plan généré, à restaurer depuis l'accueil (« Restaurer une
 // sauvegarde ») pour vérifier dans le navigateur que tout reste fluide et que l'export montre sa progression.
 it('plan d’essai de 5 000 éléments en sauvegarde .fabrics', async () => {
-  const scene = planToScene(generatePlan({ seed: 24, elements: 5000 }))
+  const scene = legacyPlanScene(generatePlan({ seed: 24, elements: 5000 }))
   const project: Project = { id: 'essai-5000', name: 'Essai 5 000 éléments', kind: 'plan', document: readPlan(scene), scene, createdAt: NOW.toISOString(), updatedAt: NOW.toISOString() }
   mkdirSync(OUT, { recursive: true })
   await save(`${OUT}/essai-5000-elements.fabrics`, await buildBackup({ project, estimate: null, assets: {} }, NOW))

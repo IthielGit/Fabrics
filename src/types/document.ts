@@ -180,7 +180,7 @@ export interface WallElement extends BaseElement {
   // Matériau (M10 bis lot C) : hachure en coupe, texture de façade, couleur 3D. Absent : rendu neutre.
   material?: WallMaterial;
   // Couches (M19 B3) : composition du mur dans Pascal, de la face de référence vers l'intérieur. Lues
-  // dans la scène, jamais écrites par Fabrics (la scène garde la composition, `nativeNodes.ts`).
+  // dans la scène, jamais écrites depuis ce document (la scène est la seule source, D79).
   layers?: WallLayer[];
 }
 

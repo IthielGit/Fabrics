@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createPlanProject } from '../documents/createProject'
 import type { WallElement } from '../../types/document'
-import { planToScene } from './sceneBinding'
+import { legacyPlanScene } from './migrate/legacyPlan'
 import { withPlanSettings, withRoomOutline, withWallPointMoved } from './sceneEdits'
 import { readPlan } from './view/planReading'
 
@@ -9,7 +9,7 @@ function planWith(elements: unknown[]) {
   const project = createPlanProject('Plan')
   const levelId = project.document.levels![0]!.id
   const base = { x: 0, y: 0, rotation: 0, opacity: 1, locked: false, hidden: false, levelId }
-  return planToScene({
+  return legacyPlanScene({
     ...project.document,
     elements: elements.map((el) => ({ ...base, ...(el as object) })) as never,
   })

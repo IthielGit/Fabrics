@@ -9,7 +9,6 @@ import Notice from '../components/editor/Notice'
 import ShortcutsDialog from '../components/editor/ShortcutsDialog'
 import SidePanel from '../components/editor/SidePanel'
 import ToolHint from '../components/editor/ToolHint'
-import ToolModeBar from '../components/editor/ToolModeBar'
 import Toolbar from '../components/editor/Toolbar'
 import { useAutosave } from '../components/editor/useAutosave'
 import { useCollaboration } from '../components/editor/useCollaboration'
@@ -73,10 +72,6 @@ export default function EditorPage({ isOwner = true }: EditorPageProps) {
         {/* @container : les barres du bas se rangent selon la largeur du plan (M15 bis, lot D). */}
         <div className="@container relative min-w-0 flex-1">
           <EditorStage />
-          {/* En haut de la page : options de l'outil en cours (seulement s'il en a). */}
-          <div className="pointer-events-none absolute left-3 right-3 top-3 z-10 flex flex-col items-start gap-2">
-            <ToolModeBar />
-          </div>
           <ZoomControls />
           <MiniMap />
           <ScrollBars />

@@ -5,7 +5,8 @@ import { commentAnchorOf, setCommentAnchorResolver } from '../comments/commentAn
 import { pinPosition, rowToComment, type CommentRow } from '../comments/commentsLogic'
 import { createExamplePlanProject } from '../documents/createProject'
 import { anchorOfElement, elementOfAnchor } from './commentAnchors'
-import { planToScene, SceneBinding } from './sceneBinding'
+import { legacyPlanScene } from './migrate/legacyPlan'
+import { SceneBinding } from './sceneBinding'
 
 const NOW = new Date('2026-11-18T00:00:00Z')
 
@@ -16,7 +17,7 @@ function example() {
   const multiSideWall = document.elements.find((el): el is WallElement => el.type === 'wall' && el.points.length > 4)!
   const door = document.elements.find((el): el is OpeningElement => el.type === 'opening')!
   const room = document.elements.find((el): el is RoomElement => el.type === 'room')!
-  return { document, scene: planToScene(document), multiSideWall, door, room }
+  return { document, scene: legacyPlanScene(document), multiSideWall, door, room }
 }
 
 function row(elementId: string | null, x = 0, y = 0): CommentRow {
@@ -61,7 +62,6 @@ describe('commentaires ancrés sur les nœuds de la scène (M18, lot E)', () => 
       const editor = {
         document: initial as FabricsDocument,
         getDocument: () => editor.document,
-        isLiveEditing: () => false,
         applyRemoteDocument: (next: FabricsDocument) => void (editor.document = next),
       }
       return editor
@@ -80,7 +80,7 @@ describe('commentaires ancrés sur les nœuds de la scène (M18, lot E)', () => 
         el.id === multiSideWall.id ? { ...multiSideWall, points: multiSideWall.points.map((v, i) => (i % 2 === 0 ? v + 1000 : v)) } : el,
       ),
     }
-    bindingA.localChanged()
+    bindingA.pushScene(legacyPlanScene(a.document))
     const after = pinPosition(comment, b.document.elements)!
     expect(after.orphaned).toBe(false)
     expect(after.x).toBeCloseTo(before.x + 1000, 6)

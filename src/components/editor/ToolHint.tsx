@@ -4,42 +4,14 @@ import { fr } from '../../i18n/fr'
 import { useEditorStore } from '../../stores/editorStore'
 
 /**
- * Consigne de l'outil de plan en cours, en bas de l'écran : une phrase principale, et les astuces
- * (Maj, Alt, Échap…) dans une liste repliable « Astuces ».
+ * Consigne de l'outil en cours de l'éditeur Visuel (« Commenter »), en bas de l'écran : une phrase
+ * principale, et les astuces dans une liste repliable « Astuces ».
  */
 export default function ToolHint() {
   const tool = useEditorStore((state) => state.activeTool)
-  const wallMode = useEditorStore((state) => state.wallMode)
-  const roomMode = useEditorStore((state) => state.roomMode)
-  const platformMode = useEditorStore((state) => state.platformMode)
-  const roofShape = useEditorStore((state) => state.roofShape)
-  const roofMode = useEditorStore((state) => state.roofMode)
   const [tipsOpen, setTipsOpen] = useState(false)
-  let hint: { readonly main: string; readonly tips: readonly string[] } | null = null
-  if (tool === 'wall' && wallMode === 'straight') hint = fr.hints.wallStraight
-  else if (tool === 'room' && roomMode === 'rectangle') hint = fr.hints.roomRectangle
-  else if (tool === 'platform' && platformMode === 'rectangle') hint = fr.hints.platformRectangle
-  else if (tool === 'roof') {
-    hint = roofShape !== 'flat' || roofMode === 'rectangle' ? fr.hints.roofRectangle : fr.hints.roof
-  } else if (
-    tool === 'wall' ||
-    tool === 'room' ||
-    tool === 'platform' ||
-    tool === 'stair' ||
-    tool === 'chimney' ||
-    tool === 'dimension' ||
-    tool === 'axis' ||
-    tool === 'section' ||
-    tool === 'stretch' ||
-    tool === 'cut' ||
-    tool === 'furniture' ||
-    tool === 'door' ||
-    tool === 'window' ||
-    tool === 'calibrate' ||
-    tool === 'comment'
-  ) {
-    hint = fr.hints[tool]
-  }
+  const hint: { readonly main: string; readonly tips: readonly string[] } | null =
+    tool === 'comment' ? fr.hints.comment : null
   if (!hint) return null
 
   const Chevron = tipsOpen ? ChevronDown : ChevronUp

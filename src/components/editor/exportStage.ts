@@ -21,12 +21,10 @@ const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() 
 /**
  * Photographie une zone du document avec la scène Konva de l'éditeur, sans la sélection, les
  * guides, les poignées ni la grille. Tout est remis en l'état ensuite. Renvoie une image en
- * « data URL ». Échoue si aucun éditeur n'est ouvert ou si le navigateur refuse l'image.
- *
- * Pour un plan, la vue est ramenée un instant à 100 % : les traits fins (en pixels écran) ont
- * alors toujours la même épaisseur sur le plan, quel que soit le zoom de l'utilisateur.
+ * « data URL ». Échoue si aucun éditeur n'est ouvert ou si le navigateur refuse l'image (Visuels
+ * seulement : les plans s'exportent depuis leur dessin vectoriel, M24 bis U6).
  */
-export async function captureRegion(request: RasterRequest, forcePlanZoom: boolean): Promise<string> {
+export async function captureRegion(request: RasterRequest): Promise<string> {
   const stage = getEditorStage()
   if (!stage) throw new Error('Aucun éditeur ouvert')
 
@@ -37,9 +35,8 @@ export async function captureRegion(request: RasterRequest, forcePlanZoom: boole
     stagePosition: store.stagePosition,
   }
 
-  // 1. Retire la sélection (poignées, surbrillance) et normalise le zoom, puis laisse React redessiner.
+  // 1. Retire la sélection (poignées, surbrillance), puis laisse React redessiner.
   store.setSelection([])
-  if (forcePlanZoom) store.setView({ zoom: 1, stagePosition: saved.stagePosition })
   await nextFrame()
   await nextFrame()
 
@@ -52,8 +49,6 @@ export async function captureRegion(request: RasterRequest, forcePlanZoom: boole
     ...stage.getLayers().slice(1),
     ...stage.find('Transformer'),
     ...stage.find('.grid'),
-    ...stage.find('.reference'),
-    ...stage.find('.surface-highlight'),
   ].filter((node) => node.visible())
   const page = stage.findOne('.page')
   const pageStroke = page && 'strokeEnabled' in page ? (page as Konva.Rect).strokeEnabled() : true

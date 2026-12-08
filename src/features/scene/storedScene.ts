@@ -31,7 +31,7 @@ export function isSceneDocument(value: unknown): value is SceneDocument {
 export async function toStoredDocument(project: Pick<Project, 'kind' | 'document' | 'scene'>): Promise<FabricsDocument | SceneDocument> {
   if (project.kind !== 'plan') return project.document
   // Ancien plan encore sans scène : conversion chargée seulement dans ce cas.
-  const scene = project.scene ?? (await import('./sceneBinding')).planToScene(project.document)
+  const scene = project.scene ?? (await import('./migrate/legacyPlan')).legacyPlanScene(project.document)
   return sceneDocumentOf(scene)
 }
 
