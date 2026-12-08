@@ -42,8 +42,8 @@ export function sceneDocumentOf(scene: PlanScene): SceneDocument {
 
 /** Vue affichée par l'éditeur actuel (ADR 0004) depuis une scène enregistrée. */
 export async function viewOfStoredScene(document: SceneDocument): Promise<FabricsDocument> {
-  const { sceneToFabricsView } = await import('./view/toFabricsView')
-  return sceneToFabricsView(document.scene)
+  const { readPlan } = await import('./view/planReading')
+  return readPlan(document.scene)
 }
 
 /** Images (identifiants du stockage) utilisées par une scène. */

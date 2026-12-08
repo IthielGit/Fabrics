@@ -18,7 +18,7 @@ import { fabricsToScene } from './migrate/fromFabrics'
 import type { PlanScene } from './sceneTypes'
 import { settleScene } from './settle'
 import { siteMeasures } from './siteMeasures'
-import { sceneToFabricsView } from './view/toFabricsView'
+import { readPlan } from './view/planReading'
 
 const SPECS = import.meta.glob<Record<string, unknown>>('../../../fixtures/T*/spec.json', { eager: true, import: 'default' })
 type Spec = any // JSON de spécification, lu tel quel (forme documentée dans le fichier lui-même)
@@ -29,7 +29,7 @@ const m3 = (mm3: number) => Math.round(mm3 / 1e6) / 1000
 const planOf = (s: Spec): FabricsDocument => fixturePlan(s)
 
 const sceneOf = (doc: FabricsDocument): PlanScene => settleScene(fabricsToScene(doc).scene)
-const metresOf = (scene: PlanScene) => computeBuildingMeasurements(sceneToFabricsView(scene)).levels[0].measurements
+const metresOf = (scene: PlanScene) => computeBuildingMeasurements(readPlan(scene)).levels[0].measurements
 
 /** Gestes de Pascal : nœuds modifiés ensemble dans son store, en une étape. */
 function gesture(scene: PlanScene, updates: { id: string; data: Record<string, unknown> }[]): PlanScene {
@@ -100,7 +100,7 @@ describe.each(['T1', 'T2'])('%s : plan → scène Pascal (2D → 3D)', (id) => {
   })
 
   it('aucun avertissement de métré, sauf le matériau que la fixture ne donne pas (contrôle M21)', () => {
-    const view = sceneToFabricsView(scene)
+    const view = readPlan(scene)
     expect(metresWarnings(view, computeBuildingMeasurements(view)).filter((w) => w.kind !== 'wallNoMaterial')).toEqual([])
   })
 })
@@ -116,7 +116,7 @@ describe('T1 : mur déplacé dans Pascal (3D → 2D)', () => {
   ])
 
   it('le plan Fabrics montre le mur à sa nouvelle place', () => {
-    const env = sceneToFabricsView(after).elements.find((el) => el.id === 'ENV')
+    const env = readPlan(after).elements.find((el) => el.id === 'ENV')
     expect(env?.type === 'wall' && env.points).toEqual([100, 100, 6900, 100, 6900, 4900, 100, 4900, 100, 100])
   })
 
@@ -137,7 +137,7 @@ describe('T2 : fenêtre élargie dans Pascal (3D → 2D)', () => {
   const after = gesture(sceneOf(planOf(s)), [{ id: 'window_F1', data: { width: 1.5 } }])
 
   it('la fenêtre a sa nouvelle largeur sur le plan', () => {
-    const f1 = sceneToFabricsView(after).elements.find((el) => el.id === 'F1')
+    const f1 = readPlan(after).elements.find((el) => el.id === 'F1')
     expect(f1?.type === 'opening' && f1.width).toBe(1500)
   })
 

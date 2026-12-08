@@ -16,7 +16,7 @@ import { house01, house02 } from '../../scene/migrate/fixtureDocuments'
 import { fabricsToScene } from '../../scene/migrate/fromFabrics'
 import type { PlanScene } from '../../scene/sceneTypes'
 import { settleScene } from '../../scene/settle'
-import { sceneToFabricsView } from '../../scene/view/toFabricsView'
+import { readPlan } from '../../scene/view/planReading'
 import { exchangeSet } from './ifcExchange'
 
 interface IfcExporter {
@@ -39,7 +39,7 @@ const OUT = process.env.FABRICS_IFC_EXCHANGE_DIR
 
 describe.each(SETS)('jeu d’échange %s : quantitatif ↔ IFC4 de Pascal', (name, create) => {
   const scene: PlanScene = settleScene(fabricsToScene(create()).scene)
-  const document = sceneToFabricsView(scene)
+  const document = readPlan(scene)
   const set = exchangeSet(name, document, scene)
 
   it('chaque mur, ouverture et pièce quantifié se retrouve dans l’IFC (propriété Pascal.NodeId)', async () => {

@@ -29,7 +29,7 @@ import { planToScene } from '../features/scene/sceneBinding'
 import { fabricsToScene } from '../features/scene/migrate/fromFabrics'
 import { settleScene } from '../features/scene/settle'
 import { pascalLevelSymbols } from '../features/scene/view/levelPlanSymbols'
-import { sceneToFabricsView } from '../features/scene/view/toFabricsView'
+import { readPlan } from '../features/scene/view/planReading'
 import { generatePlan } from '../features/testing/planGenerator'
 import { EXECUTION_LABELS } from '../i18n/dimensioningLabels'
 import { fr } from '../i18n/fr'
@@ -56,7 +56,7 @@ async function save(path: string, data: Blob | Uint8Array | string) {
 describe.each(PROJECTS)('dossier de revue $key', ({ key, name, document }) => {
   it('écrit planches, métrés et IFC', async () => {
     const scene = settleScene(fabricsToScene(document()).scene)
-    const view = sceneToFabricsView(scene)
+    const view = readPlan(scene)
     const project: Project = { id: key, name, kind: 'plan', document: view, scene, createdAt: NOW.toISOString(), updatedAt: NOW.toISOString() }
     const dir = `${OUT}/${key}`
     mkdirSync(dir, { recursive: true })
@@ -142,7 +142,7 @@ describe.each(PROJECTS)('dossier de revue $key', ({ key, name, document }) => {
 // sauvegarde ») pour vérifier dans le navigateur que tout reste fluide et que l'export montre sa progression.
 it('plan d’essai de 5 000 éléments en sauvegarde .fabrics', async () => {
   const scene = planToScene(generatePlan({ seed: 24, elements: 5000 }))
-  const project: Project = { id: 'essai-5000', name: 'Essai 5 000 éléments', kind: 'plan', document: sceneToFabricsView(scene), scene, createdAt: NOW.toISOString(), updatedAt: NOW.toISOString() }
+  const project: Project = { id: 'essai-5000', name: 'Essai 5 000 éléments', kind: 'plan', document: readPlan(scene), scene, createdAt: NOW.toISOString(), updatedAt: NOW.toISOString() }
   mkdirSync(OUT, { recursive: true })
   await save(`${OUT}/essai-5000-elements.fabrics`, await buildBackup({ project, estimate: null, assets: {} }, NOW))
 }, 300_000)

@@ -6,10 +6,10 @@ import { describe, expect, it } from 'vitest'
 import rdc from '../../../fixtures/ROOMIT-RDC/spec.json'
 import { buildBuildingModel } from '../building/model'
 import { fixtureBuildingScene, type FixtureSpec } from '../scene/fixturePlan'
-import { sceneToFabricsView } from '../scene/view/toFabricsView'
+import { readPlan } from '../scene/view/planReading'
 import { DEFAULT_SHEET_DIMENSIONING, sheetView, type SheetContext } from './sheetViews'
 
-const view = sceneToFabricsView(fixtureBuildingScene([rdc] as unknown as FixtureSpec[]))
+const view = readPlan(fixtureBuildingScene([rdc] as unknown as FixtureSpec[]))
 const levelId = view.levels![0].id
 
 function context(sheetDimensioning: SheetContext['sheetDimensioning']): SheetContext {

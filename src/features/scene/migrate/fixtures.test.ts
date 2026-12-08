@@ -16,7 +16,7 @@ import { parseLength } from '../../units/format'
 import type { CanvasElement, FabricsDocument, Level } from '../../../types/document'
 import { BASE, house01, house02, planDocument, spec } from './fixtureDocuments'
 import { settleScene } from '../settle'
-import { sceneToFabricsView } from '../view/toFabricsView'
+import { readPlan } from '../view/planReading'
 import { DuplicateElementIdError, fabricsToScene } from './fromFabrics'
 
 const m2 = (mm2: number) => Math.round(mm2 / 1e4) / 100
@@ -24,7 +24,7 @@ const m3 = (mm3: number) => Math.round(mm3 / 1e6) / 1000
 
 /** Plan → scène Pascal → chargement par Pascal → vue calculée : le chemin de tout plan à partir de M18. */
 function viaScene(doc: FabricsDocument): FabricsDocument {
-  return sceneToFabricsView(settleScene(fabricsToScene(doc).scene))
+  return readPlan(settleScene(fabricsToScene(doc).scene))
 }
 
 describe('HOUSE-01 passé par la scène Pascal', () => {

@@ -22,6 +22,14 @@ export declare const Editor: ComponentType<EditorProps>
 export declare function applySceneGraphToEditor(graph: SceneGraph): void
 export declare function showSidebarPanel(id: string): void
 export declare function registerEditorHostPanel(panel: { id: string; [key: string]: unknown }): void
+/** Quantités de pièce de l'inspecteur, en m², m et m³ (`lib/room-quantities-source.ts`). */
+export interface RoomQuantities {
+  area: number
+  perimeter: number
+  floorArea: number
+  volume: number | null
+}
+export declare function setRoomQuantitiesSource(source: ((zoneId: string | null) => RoomQuantities | null) | null): void
 export declare const ItemsPanel: ComponentType<{ showSourceFilter?: boolean; showTagFilters?: boolean }>
 export declare const MaterialPaintPanel: ComponentType
 export declare const useEditor: {

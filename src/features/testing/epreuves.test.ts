@@ -19,7 +19,7 @@ import { building01, house01, house02 } from '../scene/migrate/fixtureDocuments'
 import { fabricsToScene } from '../scene/migrate/fromFabrics'
 import type { PlanScene } from '../scene/sceneTypes'
 import { settleScene } from '../scene/settle'
-import { sceneToFabricsView } from '../scene/view/toFabricsView'
+import { readPlan } from '../scene/view/planReading'
 import { generatePlan } from './planGenerator'
 
 const NOW = new Date('2026-11-28T00:00:00Z')
@@ -36,7 +36,7 @@ const PLANS: [string, () => PlanScene][] = [
 
 describe.each(PLANS)('épreuve : %s', (name, create) => {
   const scene = create()
-  const document = sceneToFabricsView(scene)
+  const document = readPlan(scene)
   const building = computeBuildingMeasurements(document)
 
   it('métrés non vides et aucun point « à corriger » dans l’onglet Contrôles', () => {

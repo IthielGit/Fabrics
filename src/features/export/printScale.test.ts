@@ -11,12 +11,12 @@ import { levelPlanDrawing, PAPER_TEXT_MM, type Drawing } from '../building/views
 import { planOverlay } from '../dimensioning/planOverlay'
 import { fixtureScene, type FixtureSpec } from '../scene/fixturePlan'
 import { pascalLevelSymbols } from '../scene/view/levelPlanSymbols'
-import { sceneToFabricsView } from '../scene/view/toFabricsView'
+import { readPlan } from '../scene/view/planReading'
 import type { Orientation, SheetFormat } from './pdfLayout'
 import { length, printedDrawing, TOLERANCE_MM } from './printedPdf'
 
 const scene = fixtureScene(spec as unknown as FixtureSpec)
-const view = sceneToFabricsView(scene)
+const view = readPlan(scene)
 const level = view.levels![0]
 
 /** Plan de niveau tel que la planche le dessine, textes à la hauteur de papier de l'échelle. */

@@ -4,6 +4,7 @@ import {
   type AnyNodeDefinition,
   BuildingNode,
   DEFAULT_LEVEL_HEIGHT,
+  LEGACY_LEVEL_HEIGHT,
   GROUND_SUPPORT_ID,
   getFloorPlacedElevation,
   LevelNode,
@@ -234,7 +235,7 @@ it('converges to the level after detaching a deck and preserves detached authore
   expect(syncStairRises(nodes)).toEqual([])
   const detached = { ...stair, deckSlabId: undefined }
   expect(syncStairRises({ ...nodes, [stair.id]: detached })).toEqual([
-    { id: segments[0]!.id, data: { height: DEFAULT_LEVEL_HEIGHT } },
+    { id: segments[0]!.id, data: { height: LEGACY_LEVEL_HEIGHT } },
   ])
   expect(syncStairRises({ ...nodes, [stair.id]: { ...detached, totalRise: 2 } })).toEqual([])
 })

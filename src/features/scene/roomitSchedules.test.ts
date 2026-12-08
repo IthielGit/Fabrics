@@ -12,10 +12,10 @@ import { ceilingPlanOverlay } from '../dimensioning/ceilingPlan'
 import { textConflicts } from '../dimensioning/conflicts'
 import { computeBuildingMeasurements } from '../measurements/measurements'
 import { fixtureBuildingScene, type FixtureSpec } from './fixturePlan'
-import { sceneToFabricsView } from './view/toFabricsView'
+import { readPlan } from './view/planReading'
 
 const scene = fixtureBuildingScene([rdc, r1] as unknown as FixtureSpec[])
-const view = sceneToFabricsView(scene)
+const view = readPlan(scene)
 const building = computeBuildingMeasurements(view)
 const labels = { ...fr.views.schedule, kinds: fr.measurements.csv.kinds, styles: fr.measurements.csv.styles }
 

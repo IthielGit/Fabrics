@@ -98,6 +98,7 @@ import {
 } from '../shared/draft-axis-guides'
 
 import RectangleWallTool from './rectangle-tool'
+import { DEFAULT_WALL_THICKNESS } from '@fabrics/core/defaults'
 
 /**
  * Phase 5 Stage D — wall placement tool (kind-owned).
@@ -121,7 +122,6 @@ import RectangleWallTool from './rectangle-tool'
  *
  * Mounted via `def.tool` from `wall/definition.ts`.
  */
-const DRAFT_WALL_THICKNESS = 0.1
 /** Figma-style alignment-snap threshold (meters), matching the move tools. */
 const ALIGNMENT_THRESHOLD_M = 0.08
 // HUD label heights are measured from the top of the preview bar, so they
@@ -208,7 +208,7 @@ function buildDraftWall(start: WallPlanPoint, end: WallPlanPoint): WallNode {
     children: [],
     start,
     end,
-    thickness: DRAFT_WALL_THICKNESS,
+    thickness: DEFAULT_WALL_THICKNESS,
     frontSide: 'unknown',
     backSide: 'unknown',
   }
@@ -533,7 +533,7 @@ const LineWallTool: React.FC = () => {
   cameraRef.current = camera
   const previewHeight =
     typeof wallDefaults?.height === 'number' ? wallDefaults.height : activeLevelHeight
-  const previewThickness = useWallDraftThickness(DRAFT_WALL_THICKNESS)
+  const previewThickness = useWallDraftThickness(DEFAULT_WALL_THICKNESS)
   const previewHeightRef = useRef(previewHeight)
   previewHeightRef.current = previewHeight
   const previewThicknessRef = useRef(previewThickness)

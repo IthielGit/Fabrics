@@ -2,7 +2,8 @@ import { isOutdoorRoom, roomUseOfName } from '../building/room-use'
 import type { AnyNodeId, ZoneNode } from '../schema'
 import type { SceneGraph } from '../utils/clone-scene-graph'
 import { hidesDescendants } from './node-visibility'
-import { area, containsPoint, type Polygon, union } from './polygon-boolean'
+import { area, type Polygon, union } from './polygon-boolean'
+import { matchableRoomZones, matchRoomsToZones } from './room-zone-match'
 import { createRoomTopologyIndex } from './space-detection'
 
 export type RoomCounts = {
@@ -26,31 +27,14 @@ export function isRoomZone(
 function detectedOutlines(levelId: string, nodes: SceneGraph['nodes']) {
   const topology = createRoomTopologyIndex()
   topology.rebuildLevel(levelId, nodes)
-  const zones = Object.values(nodes)
-    .filter(
-      (node): node is ZoneNode =>
-        node.type === 'zone' &&
-        node.parentId === levelId &&
-        node.spaceRole === 'room' &&
-        node.enclosureStatus !== 'open' &&
-        node.floor?.support !== 'open',
-    )
-    .sort((a, b) => a.id.localeCompare(b.id))
+  const zones = matchableRoomZones(
+    Object.values(nodes).filter(
+      (node): node is ZoneNode => node.type === 'zone' && node.parentId === levelId,
+    ),
+  )
   const matched = new Map<string, Polygon>()
-  for (const room of topology.getLevelTopology(levelId)?.rooms ?? []) {
-    const boundaryIds = [...new Set(room.spans.map((span) => span.boundaryId))].sort().join('|')
-    const available = zones.filter((zone) => !matched.has(zone.id))
-    const zone =
-      available.find(
-        (zone) =>
-          [...zone.boundaryWallIds, ...zone.boundarySeparatorIds].sort().join('|') === boundaryIds,
-      ) ??
-      available.find(
-        (zone) =>
-          !!zone.seed && containsPoint([{ outer: room.polygon, holes: room.holes }], zone.seed),
-      )
-    if (zone) matched.set(zone.id, { outer: room.polygon, holes: room.holes })
-  }
+  for (const { room, zone } of matchRoomsToZones(topology.getLevelTopology(levelId)?.rooms ?? [], zones))
+    matched.set(zone.id, { outer: room.polygon, holes: room.holes })
   return matched
 }
 

@@ -13,7 +13,12 @@ import {
   type ZoneNode,
   type ZoneQuantityValue,
 } from '@fabrics/core'
-import { displayRoomName, PanelSection } from '@fabrics/editor'
+import {
+  displayRoomName,
+  getRoomQuantitiesSource,
+  PanelSection,
+  type RoomQuantities,
+} from '@fabrics/editor'
 import { useViewer } from '@fabrics/viewer'
 import { useMemo } from 'react'
 import { useShallow } from 'zustand/react/shallow'
@@ -208,9 +213,16 @@ function ZoneUnitPanel({ zone }: { zone: ZoneNode }) {
   )
 }
 
+const noRoomQuantities = (_zoneId: string | null): RoomQuantities | null => null
+
+const available = (value: number): ZoneQuantityValue => ({ status: 'available', value })
+
 export default function ZoneQuantitiesPanel() {
   const i18n = usePascalI18n()
   const selectedZoneId = useViewer((state) => state.selection.zoneId)
+  // Area, perimeter, floor and volume: the host's metrés when it has them (one owner per number).
+  const useRoomQuantities = getRoomQuantitiesSource() ?? noRoomQuantities
+  const takeoff = useRoomQuantities(selectedZoneId ?? null)
   const unit = useViewer((state) => state.unit)
   const metricNotation = useViewer((state) => state.metricNotation)
   const nodes = useScene((state) => state.nodes)
@@ -239,6 +251,12 @@ export default function ZoneQuantitiesPanel() {
   )
 
   if (!effectiveZone || !report) return null
+  // While the room or its walls are being dragged, the live preview is the engine's.
+  const takeoffShown = liveZone || boundaryOverrides.some(Boolean) ? null : takeoff
+  const footprintArea = takeoffShown?.area ?? report.footprintArea
+  const perimeter = takeoffShown?.perimeter ?? report.perimeter
+  const floorSurface = takeoffShown ? available(takeoffShown.floorArea) : report.floorSurface
+  const volume = takeoffShown?.volume != null ? available(takeoffShown.volume) : report.volume
 
   return (
     <>
@@ -266,9 +284,9 @@ export default function ZoneQuantitiesPanel() {
           </div>
           <div className="flex items-baseline gap-2 px-2.5 py-2 font-mono text-[10px]">
             <span className="text-cyan-800">A</span>
-            <span>{formatAreaLabel(report.footprintArea, unit, 2)}</span>
+            <span>{formatAreaLabel(footprintArea, unit, 2)}</span>
             <span className="ml-auto text-slate-600">P</span>
-            <span>{formatLinearMeasurement(report.perimeter, unit, metricNotation)}</span>
+            <span>{formatLinearMeasurement(perimeter, unit, metricNotation)}</span>
           </div>
         </div>
 
@@ -293,13 +311,13 @@ export default function ZoneQuantitiesPanel() {
               id: 'node.zone.quantitiesPanel.floorSurface',
               message: 'Floor surface',
             })}
-            quantity={report.floorSurface}
+            quantity={floorSurface}
           />
           <QuantityRow
             abbreviation="V"
             format={(value) => formatVolumeLabel(value, unit, 2)}
             label={i18n._({ id: 'node.zone.quantitiesPanel.volume', message: 'Volume' })}
-            quantity={report.volume}
+            quantity={volume}
           />
         </div>
       </PanelSection>

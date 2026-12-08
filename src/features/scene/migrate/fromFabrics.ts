@@ -10,7 +10,7 @@
  * - coupe, toiture, escalier, cheminée, plateforme, textes, formes, images et fonds DXF → nœuds Fabrics
  *   (`nodes/fabricsNodes.ts`).
  *
- * Rien n'est perdu : ce que Pascal ne porte pas va dans `metadata.fabrics`, et `toFabricsView` rend
+ * Rien n'est perdu : ce que Pascal ne porte pas va dans `metadata.fabrics`, et la lecture du plan (`view/planReading.ts`) rend
  * le document d'origine (test d'aller-retour). Les anomalies sont signalées dans `issues`, jamais
  * corrigées en silence (EDGE-01).
  */

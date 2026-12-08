@@ -309,6 +309,7 @@ import { useFloorplanBackgroundPlacement } from './use-floorplan-background-plac
 import { useFloorplanHitTesting } from './use-floorplan-hit-testing'
 import { useFloorplanSceneData } from './use-floorplan-scene-data'
 import { sceneSpan } from './views/scene-region'
+import { FLOORPLAN_MIN_VISIBLE_WALL_THICKNESS } from '@fabrics/core/defaults'
 
 const FALLBACK_VIEW_SIZE = 12
 const FLOORPLAN_PADDING = 2
@@ -329,7 +330,6 @@ const MAJOR_GRID_STEP = WALL_GRID_STEP * 2
 const FLOORPLAN_MINOR_GRID_STROKE_WIDTH = 0.14
 const FLOORPLAN_MAJOR_GRID_STROKE_WIDTH = 0.26
 const FLOORPLAN_WALL_THICKNESS_SCALE = 1.18
-const FLOORPLAN_MIN_VISIBLE_WALL_THICKNESS = 0.13
 const FLOORPLAN_MAX_EXTRA_THICKNESS = 0.035
 const FLOORPLAN_PANEL_LAYOUT_STORAGE_KEY = 'pascal-editor-floorplan-panel-layout'
 const EMPTY_WALL_MITER_DATA = calculateLevelMiters([])

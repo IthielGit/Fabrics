@@ -1,3 +1,4 @@
+import { PLAN_CHECK_MIN_AREA, PLAN_CHECK_MIN_WIDTH } from '@fabrics/core/defaults'
 import type { RoomElement, WallElement } from '../../types/document'
 import { pointInRing, polygonCentroid, toPoints } from '../geometry/polygon'
 import { polygonDifference } from '../scene/polygonOps'
@@ -18,10 +19,10 @@ export interface CoveragePiece {
   wallId: string | null
 }
 
-/** Un morceau plus large que cela (mm) est signalé… */
-export const COVERAGE_MIN_WIDTH = 50
-/** … ou plus grand que cela (mm², soit 0,01 m²). En dessous des deux : imprécision de tracé, ignorée. */
-export const COVERAGE_MIN_AREA = 10_000
+/** Un morceau au moins aussi large que cela (mm)… */
+export const COVERAGE_MIN_WIDTH = Math.round(PLAN_CHECK_MIN_WIDTH * 1000)
+/** … et au moins aussi grand (mm²) est signalé : seuils communs avec les outils de l'IA (U5d, B12). */
+export const COVERAGE_MIN_AREA = Math.round(PLAN_CHECK_MIN_AREA * 1_000_000)
 
 type RoomShape = Pick<RoomElement, 'points' | 'x' | 'y'>
 type WallShape = Pick<WallElement, 'id' | 'points' | 'thickness' | 'x' | 'y'>
@@ -191,7 +192,7 @@ export function createCoverageChecker(walls: readonly WallShape[]): CoverageChec
         const before = pieces.length
         for (const piece of list) {
           const width = (2 * piece.area) / piece.perimeter
-          if (width < COVERAGE_MIN_WIDTH && piece.area < COVERAGE_MIN_AREA) continue
+          if (width < COVERAGE_MIN_WIDTH || piece.area < COVERAGE_MIN_AREA) continue
           pieces.push({ kind, rings: piece.rings, area: piece.area, wallId: nearestWall(piece.rings) })
         }
         return pieces.length - before
@@ -245,7 +246,7 @@ export function createCoverageChecker(walls: readonly WallShape[]): CoverageChec
 
 /**
  * Morceaux d'espace entre les murs que la pièce ne couvre pas, et parties de la pièce au-delà des
- * murs, au-dessus du seuil (`COVERAGE_MIN_WIDTH` ou `COVERAGE_MIN_AREA`). Rien n'est corrigé.
+ * murs, au-dessus des seuils (`COVERAGE_MIN_WIDTH` et `COVERAGE_MIN_AREA`). Rien n'est corrigé.
  * Pour plusieurs pièces sur les mêmes murs, préférer `createCoverageChecker`.
  */
 export function roomCoverageGaps(

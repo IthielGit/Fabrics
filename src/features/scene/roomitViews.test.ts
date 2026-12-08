@@ -14,10 +14,10 @@ import { buildSection } from '../building/views/section'
 import { printedDrawing, TOLERANCE_MM } from '../export/printedPdf'
 import { computeBuildingMeasurements } from '../measurements/measurements'
 import { fixtureBuildingScene, type FixtureSpec } from './fixturePlan'
-import { sceneToFabricsView } from './view/toFabricsView'
+import { readPlan } from './view/planReading'
 
 const scene = fixtureBuildingScene([rdc, r1] as unknown as FixtureSpec[])
-const view = sceneToFabricsView(scene)
+const view = readPlan(scene)
 const model = buildBuildingModel(view)
 
 describe('ROOMIT : façades et coupes avec la toiture de Pascal', () => {
@@ -54,7 +54,7 @@ describe('critère G3 : étage de 2500 mm = 50 mm sur une façade à 1:50', () =
       { level: level('L0', 0), walls: box('L0'), openings: [], rooms: [{ name: 'Pièce', polygon: [100, 100, 5900, 100, 5900, 3900, 100, 3900] }] },
       { level: level('L1', 2500), walls: box('L1'), openings: [], rooms: [{ name: 'Pièce', polygon: [100, 100, 5900, 100, 5900, 3900, 100, 3900] }] },
     ] as unknown as FixtureSpec[]
-    const v = sceneToFabricsView(fixtureBuildingScene(specs))
+    const v = readPlan(fixtureBuildingScene(specs))
     const drawing = drawingFromView(buildElevation(buildBuildingModel(v), v.levels!, 'S', 0), PAPER_TEXT_MM * 50)!
     const marks = drawing.lines.filter((l) => l.dashed && l.weight === 'hair' && l.muted)
     expect(marks).toHaveLength(2)

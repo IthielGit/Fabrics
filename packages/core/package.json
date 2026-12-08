@@ -145,6 +145,16 @@
       "types": "./dist/units/format.d.ts",
       "import": "./dist/units/format.js",
       "default": "./dist/units/format.js"
+    },
+    "./defaults": {
+      "types": "./dist/defaults.d.ts",
+      "import": "./dist/defaults.js",
+      "default": "./dist/defaults.js"
+    },
+    "./values": {
+      "types": "./dist/values.d.ts",
+      "import": "./dist/values.js",
+      "default": "./dist/values.js"
     }
   },
   "files": [

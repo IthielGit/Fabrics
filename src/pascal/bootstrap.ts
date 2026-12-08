@@ -10,7 +10,7 @@ import {
   registerCompiledMessages,
   registerNode,
 } from '@fabrics/core'
-import { registerEditorHostPanel } from '@fabrics/editor'
+import { registerEditorHostPanel, setRoomQuantitiesSource } from '@fabrics/editor'
 import { builtinPlugin } from '@fabrics/nodes'
 import { bonesHostPanel, bonesPlugin } from '@fabrics/plugin-bones'
 import { environmentHostPanel, environmentPlugin, environmentPresentation } from '@fabrics/plugin-environment'
@@ -19,9 +19,13 @@ import { configureViewer, registerViewerPresentation } from '@fabrics/viewer'
 import { pascalTexts } from '../i18n/pascalTexts'
 import { registerFabricsIfcExport } from './ifcExportHost'
 import { pinCentimetres } from './lengthUnits'
+import { useRoomQuantities } from '../components/editor/useRoomQuantities'
 
 // Longueurs en cm, surfaces en m² (choix de l'utilisateur du 2026-12-05 ; avant : mm, M19 B1).
 pinCentimetres()
+
+// Quantités de pièce de l'inspecteur : celles des métrés (M24 bis U5d, B10).
+setRoomQuantitiesSource(useRoomQuantities)
 
 // Fichiers du moteur (sons, icônes) servis par Fabrics (`vite.config.ts`). Les objets du catalogue
 // viennent du CDN de Pascal (adresse par défaut du moteur).

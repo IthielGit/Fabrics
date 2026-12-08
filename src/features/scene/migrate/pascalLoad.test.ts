@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest'
 import { createExamplePlanProject, createLargeHouseProject } from '../../documents/createProject'
 import type { PlanScene } from '../sceneTypes'
 import { settleScene } from '../settle'
-import { sceneToFabricsView } from '../view/toFabricsView'
+import { readPlan } from '../view/planReading'
 import { fabricsToScene } from './fromFabrics'
 
 const NOW = new Date('2026-11-18T00:00:00Z')
@@ -24,7 +24,7 @@ describe('scène chargée par le store de Pascal', () => {
     const { scene } = fabricsToScene(doc)
     const loaded = loadedByPascal(scene)
     expect(Object.keys(loaded.nodes).sort()).toEqual(Object.keys(scene.nodes).sort())
-    expect(sceneToFabricsView(loaded)).toStrictEqual(doc)
+    expect(readPlan(loaded)).toStrictEqual(doc)
   })
 
   it('reprend chaque pièce fermée par des murs comme pièce Pascal, à l’axe des murs', () => {

@@ -1,3 +1,4 @@
+import { DEFAULT_WALL_THICKNESS } from '../../defaults'
 import type { WallNode } from '../../schema'
 import { getWallSurfacePolygon, isCurvedWall } from './wall-curve'
 import { getWallFaceOffsets } from './wall-frame'
@@ -12,8 +13,7 @@ export { faceOnLine, justificationForFaceOnLine } from './wall-frame'
 export { calculateLevelMiters, type Point2D, type WallMiterData } from './wall-mitering'
 export { roomSideFaces } from './wall-room-sides'
 
-export const DEFAULT_WALL_THICKNESS = 0.1
-export const DEFAULT_WALL_HEIGHT = 2.5
+export { DEFAULT_WALL_HEIGHT, DEFAULT_WALL_THICKNESS } from '../../defaults'
 export const CURVED_WALL_SURFACE_SEGMENTS = 24
 
 export function getWallThickness(wallNode: WallNode): number {

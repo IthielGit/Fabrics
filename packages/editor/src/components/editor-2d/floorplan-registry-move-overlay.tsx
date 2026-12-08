@@ -1,5 +1,6 @@
 'use client'
 
+import { sameValue } from '@fabrics/core/values'
 import {
   type AlignmentAnchor,
   type AnyNode,
@@ -408,7 +409,7 @@ export function FloorplanRegistryMoveOverlay() {
           let changed = false
           for (const [key, before] of Object.entries(update.data)) {
             const after = (current as unknown as Record<string, unknown>)[key]
-            if (!deepEqual(before, after)) {
+            if (!sameValue(before, after)) {
               data[key] = Array.isArray(after) ? [...(after as unknown[])] : after
               changed = true
             }
@@ -1030,28 +1031,6 @@ export function FloorplanRegistryMoveOverlay() {
   return null
 }
 
-function deepEqual(a: unknown, b: unknown): boolean {
-  if (a === b) return true
-  if (Array.isArray(a) && Array.isArray(b)) {
-    if (a.length !== b.length) return false
-    for (let i = 0; i < a.length; i++) {
-      if (!deepEqual(a[i], b[i])) return false
-    }
-    return true
-  }
-  if (typeof a === 'object' && typeof b === 'object' && a !== null && b !== null) {
-    const aKeys = Object.keys(a as Record<string, unknown>)
-    const bKeys = Object.keys(b as Record<string, unknown>)
-    if (aKeys.length !== bKeys.length) return false
-    for (const key of aKeys) {
-      if (!deepEqual((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key])) {
-        return false
-      }
-    }
-    return true
-  }
-  return false
-}
 
 function collectFloorplanMoveEntryIds(
   rootId: AnyNodeId,

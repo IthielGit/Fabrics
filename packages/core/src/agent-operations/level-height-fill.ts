@@ -1,5 +1,6 @@
 import { draftOf } from '../runtime/reader'
 import type { AnyNode, AnyNodeId } from '../schema'
+import { DEFAULT_LEVEL_HEIGHT } from '../defaults'
 import { deriveLegacyLevelHeight } from '../services/level-height'
 import type { NodeWrite } from './types'
 
@@ -10,7 +11,7 @@ const round = (value: number) => Math.round(value * 100) / 100
  * from what it holds and rewrites its walls, stairs and ceilings to match, while a session that
  * wrote it reads 2.5 m. A write that creates a level without one, or clears it, gets the height the
  * editor would derive, from what the level holds once the whole write lands (an empty level: the
- * default storey height), so every reader agrees. Fills the operations in place and returns a note
+ * default storey height of a new level), so every reader agrees. Fills the operations in place and returns a note
  * per level filled, for the write's answer.
  */
 export function fillLevelHeights(
@@ -44,11 +45,14 @@ export function fillLevelHeights(
       .filter((node) => node.parentId === levelId)
       .map((node) => node.id)
     const children = [...new Set([...(level.children ?? []), ...held])].filter((id) => after[id])
-    const height = deriveLegacyLevelHeight(levelId, {
-      ...after,
-      [levelId]: { ...level, children },
-    } as Record<AnyNodeId, AnyNode>)
     const holds = children.some((id) => after[id]?.type === 'wall' || after[id]?.type === 'ceiling')
+    // Nothing on it to keep in place: a new level's default storey height (D90).
+    const height = holds
+      ? deriveLegacyLevelHeight(levelId, {
+          ...after,
+          [levelId]: { ...level, children },
+        } as Record<AnyNodeId, AnyNode>)
+      : DEFAULT_LEVEL_HEIGHT
     notes.push(
       holds
         ? `level ${levelId}: height ${round(height)} m derived from its walls and ceilings, as the editor reads a level written without one`

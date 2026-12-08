@@ -287,7 +287,8 @@ describe('measure in world space', () => {
     ])
     expectPoint(await pointOf(segment.id), [5, 0, 3])
     expectPoint(await pointOf(module.id), [0.5, 0.1, 1])
-    expectPoint(await pointOf(second.id), [20, 1.5, 3])
+    // The flights (1.5 + 1 m) are scaled to the new level's 2.8 m storey (D90): 1.5 × 2.8 / 2.5.
+    expectPoint(await pointOf(second.id), [20, 1.68, 3])
   })
 
   test('a block is measured at the centre of its vertices', async () => {

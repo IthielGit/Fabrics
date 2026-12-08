@@ -9,7 +9,7 @@
 import type { CanvasElement, FabricsDocument, Level } from '../../types/document'
 import { deepEqual } from './deepEqual'
 import type { PlanScene, SceneNodeData } from './sceneTypes'
-import { isNativeElementNode } from './view/toFabricsView'
+import { isNativeElementNode } from './view/planReading'
 import { wallLineFromAxis } from './view/wallJustification'
 
 /** Champs d'un nœud recopiés depuis la scène reconstruite quand l'élément a changé dans Fabrics. */

@@ -29,7 +29,7 @@ import { levelSlabNode, levelSlabPieces } from '../scene/levelSlabNode'
 import { levelFootprintRings } from '../scene/siteMeasures'
 import { pairsArea } from '../geometry/polygon'
 import { flatToPlanPoints } from '../scene/units'
-import { sceneToFabricsView } from '../scene/view/toFabricsView'
+import { readPlan } from '../scene/view/planReading'
 import { collectStairVoids } from '../stairs/voids'
 import { ifcClassOf, NOT_EXPORTED, UNICLASS } from './classes'
 import { wallSegmentQuantities } from './segmentQuantities'
@@ -66,7 +66,7 @@ function fabricsMeta(node: SceneNodeData): { id?: string; segment?: number } {
 
 /** Ce que Fabrics ajoute à l'export de la scène (voir l'en-tête). */
 export function fabricsIfcAdditions(scene: PlanScene, labels: FabricsIfcLabels, document?: FabricsDocument): FabricsIfcAdditions {
-  const view = document ?? sceneToFabricsView(scene)
+  const view = document ?? readPlan(scene)
   const { geometric } = computeQuantities({ document: view, scene })
   const byKey = new Map<string, Quantity>()
   const byElement = new Map<string, Quantity[]>()

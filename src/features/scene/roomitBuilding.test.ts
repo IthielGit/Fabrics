@@ -20,13 +20,13 @@ import { pascalRoofPlan, roofPerimeter } from './view/roofPlanData'
 import { roofPlanDrawing } from '../building/views/roofPlan'
 import { roofChains } from '../dimensioning/roofChains'
 import { pascalQuantitiesOf } from './view/pascalQuantities'
-import { sceneToFabricsView } from './view/toFabricsView'
+import { readPlan } from './view/planReading'
 import type { SceneNodeData } from './sceneTypes'
 
 const m2 = (mm2: number) => Math.round(mm2 / 1e4) / 100
 const specs = [rdc, r1] as unknown as FixtureSpec[]
 const scene = fixtureBuildingScene(specs)
-const view = sceneToFabricsView(scene)
+const view = readPlan(scene)
 const metres = computeBuildingMeasurements(view)
 
 const STAIR_BOX = [8400, 2690, 11500, 4650]

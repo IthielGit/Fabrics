@@ -27,7 +27,7 @@ import { projectEstimate } from '../features/pricing/projectEstimate'
 import { EMPTY_FILTER, type PricingRule } from '../features/pricing/rules'
 import { planToScene } from '../features/scene/sceneBinding'
 import type { PlanScene, SceneNodeData } from '../features/scene/sceneTypes'
-import { sceneToFabricsView } from '../features/scene/view/toFabricsView'
+import { readPlan } from '../features/scene/view/planReading'
 import { generatePlan } from '../features/testing/planGenerator'
 import type { FabricsDocument, Project } from '../types/document'
 
@@ -84,7 +84,7 @@ type Measured = { open: number; recalc: number; controls: number; xlsx: number; 
 async function measure(size: number): Promise<Measured> {
   const generated = generatePlan({ seed: 24, elements: size })
   const scene = planToScene(generated)
-  const document = sceneToFabricsView(scene)
+  const document = readPlan(scene)
   const project: Project = { id: 'p', name: `Essai ${size}`, kind: 'plan', document, scene, createdAt: NOW.toISOString(), updatedAt: NOW.toISOString() }
   const stored = JSON.stringify(await toStoredProject(project))
   {

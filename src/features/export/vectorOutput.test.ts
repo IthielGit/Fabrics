@@ -15,13 +15,13 @@ import { lineWeights } from '../building/views/graphicStyles'
 import { sheetPlanOverlay } from '../dimensioning/planOverlay'
 import { fixtureBuildingScene, type FixtureSpec } from '../scene/fixturePlan'
 import { pascalLevelSymbols } from '../scene/view/levelPlanSymbols'
-import { sceneToFabricsView } from '../scene/view/toFabricsView'
+import { readPlan } from '../scene/view/planReading'
 import { setFontLoader } from './pdfFonts'
 import { printedDrawing } from './printedPdf'
 import { drawingToSvg } from './svg'
 
 const scene = fixtureBuildingScene([rdc, r1] as unknown as FixtureSpec[])
-const view = sceneToFabricsView(scene)
+const view = readPlan(scene)
 const level = view.levels!.find((l) => l.id === 'R1')!
 const model = buildBuildingModel(view)
 const planAt = (scale: number) =>

@@ -640,17 +640,6 @@ export {
   isFloorplanToolAvailableInMode,
 } from './lib/floorplan/floorplan-mode'
 export { clientToPlan } from './lib/floorplan/plan-coords'
-export {
-  doorSchedule,
-  floorplanSchedules,
-  formatScheduleLength,
-  type OpeningScheduleRow,
-  type RoomScheduleRow,
-  roomSchedule,
-  type ScheduleResult,
-  type ScheduleUnit,
-  windowSchedule,
-} from './lib/floorplan/schedules'
 // Sheets — headless floor-plan geometry collection (Fabrics: the multi-sheet
 // pdfkit PDF writer was removed, M24 bis U1 A1).
 export {
@@ -780,6 +769,12 @@ export {
   useParcelProvider,
 } from './lib/lot'
 export { useMaterialCatalogModel } from './lib/material-catalog-model'
+export {
+  getRoomQuantitiesSource,
+  type RoomQuantities,
+  type RoomQuantitiesHook,
+  setRoomQuantitiesSource,
+} from './lib/room-quantities-source'
 export {
   type ActivePaintMaterial,
   buildResetSurfaceMaterialUpdates,

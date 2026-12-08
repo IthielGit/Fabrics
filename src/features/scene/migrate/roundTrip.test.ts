@@ -2,7 +2,7 @@ import { validateBuildJson } from '@fabrics/core'
 import { describe, expect, it } from 'vitest'
 import { createExamplePlanProject, createLargeHouseProject } from '../../documents/createProject'
 import type { CanvasElement, FabricsDocument } from '../../../types/document'
-import { sceneToFabricsView } from '../view/toFabricsView'
+import { readPlan } from '../view/planReading'
 import { fabricsToScene } from './fromFabrics'
 
 const NOW = new Date('2026-11-18T00:00:00Z')
@@ -53,7 +53,7 @@ function everyTypeDocument(): FabricsDocument {
 }
 
 function roundTrip(doc: FabricsDocument): FabricsDocument {
-  return sceneToFabricsView(fabricsToScene(doc).scene)
+  return readPlan(fabricsToScene(doc).scene)
 }
 
 describe('conversion plan Fabrics ↔ scène Pascal', () => {

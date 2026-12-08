@@ -1,5 +1,6 @@
 'use client'
 
+import { formatCmValue, mToMm } from '@fabrics/core/units'
 import type { AnyNode, AnyNodeId } from '@fabrics/core'
 import { useLocale, usePascalI18n, useScene } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
@@ -11,7 +12,6 @@ import {
   planDimensionDrive,
   resolveDimensionDrive,
 } from '../../../lib/floorplan/dimension-drive'
-import { formatScheduleLength } from '../../../lib/floorplan/schedules'
 import { commitRoomPush } from '../../../lib/room-handle-drag'
 import useEditor from '../../../store/use-editor'
 
@@ -305,7 +305,8 @@ export function commitDimensionValue(args: {
       return { ok: false, reason: `Not drivable — ${resolution.reason}` }
     }
     store.updateNode(args.target.ownerNodeId, {
-      textOverride: formatScheduleLength(args.nextLength, args.unit ?? 'imperial'),
+      // Cote text in cm, like every other cote (one unit formatting, U4).
+      textOverride: formatCmValue(mToMm(args.nextLength)),
     } as Partial<AnyNode>)
     return { ok: true }
   }

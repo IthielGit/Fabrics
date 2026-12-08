@@ -10,7 +10,7 @@ import { house01, house02, planDocument, spec } from '../scene/migrate/fixtureDo
 import { fabricsToScene } from '../scene/migrate/fromFabrics'
 import { settleScene } from '../scene/settle'
 import { pairsArea } from '../geometry/polygon'
-import { sceneToFabricsView } from '../scene/view/toFabricsView'
+import { readPlan } from '../scene/view/planReading'
 import { ifcClassOf } from './classes'
 import { buildFabricsIfc, LEVEL_SLAB_NODE_PREFIX } from './exportIfc'
 import { wallSegmentQuantities } from './segmentQuantities'
@@ -26,7 +26,7 @@ const SETS: [string, () => FabricsDocument][] = [
 
 function viaScene(doc: FabricsDocument) {
   const scene = settleScene(fabricsToScene(doc).scene)
-  return { scene, document: sceneToFabricsView(scene) }
+  return { scene, document: readPlan(scene) }
 }
 
 /** Valeur d'une quantité IFC écrite pour un nœud : `IFCQUANTITY…('Nom',$,$,valeur,$)` du jeu de ce nœud. */

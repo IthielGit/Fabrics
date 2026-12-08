@@ -12,7 +12,8 @@
 //   5. doublons     : jscpd sur `src/` et tous les modules (`fail-on-new-clones`) ;
 //   6. capacités    : `docs/capabilities.md`, un seul propriétaire par ligne, sans « à décider », fichiers
 //                     cités existants ;
-//   7. défauts      : une valeur par défaut (épaisseur de mur, hauteur de niveau…) définie une seule fois.
+//   7. défauts      : une valeur par défaut (épaisseur de mur, hauteur de niveau…) définie une seule fois,
+//                     dans `packages/core/src/defaults.ts` (bloquante dès U5c : 0 écart).
 //
 // Les gardes 2 (affichage réel, `check:display`), 4 (imports, `src/architecture.test.ts`) et 8 (baseline
 // des métrés et du DQE, `src/baseline`) ont leur propre test.
@@ -241,7 +242,7 @@ function ratchet(name, file, current) {
   return true
 }
 
-/** Garde sans référence : zéro écart exigé, `--update` n'y change rien (garde 1 depuis U4). */
+/** Garde sans référence : zéro écart exigé, `--update` n'y change rien (garde 1 depuis U4, garde 7 depuis U5c). */
 function strict(name, current) {
   const found = Object.entries(current)
   if (!found.length) {
@@ -258,7 +259,7 @@ const results = [
   strict('Garde 1, unités', unitsGuard()),
   ratchet('Garde 3, nommage', 'naming.json', namingGuard()),
   ratchet('Garde 6, capacités', 'capabilities.json', capabilitiesGuard()),
-  ratchet('Garde 7, valeurs par défaut', 'defaults.json', defaultsGuard()),
+  strict('Garde 7, valeurs par défaut', defaultsGuard()),
 ]
 const duplicates = duplicatesGuard()
 if (duplicates.ok) console.log(`✓ Garde 5, doublons : aucun nouveau doublon (${duplicates.summary})`)

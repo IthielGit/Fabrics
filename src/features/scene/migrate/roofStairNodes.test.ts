@@ -9,7 +9,7 @@ import { stairFootprint } from '../../stairs/stairs'
 import type { CanvasElement, FabricsDocument, RoofElement, StairElement } from '../../../types/document'
 import type { PlanScene, SceneNodeData } from '../sceneTypes'
 import { settleScene } from '../settle'
-import { sceneToFabricsView } from '../view/toFabricsView'
+import { readPlan } from '../view/planReading'
 import { fabricsToScene } from './fromFabrics'
 
 const BASE = { opacity: 1, locked: false, hidden: false, levelId: 'L0' }
@@ -75,7 +75,7 @@ describe('escaliers convertis', () => {
     const ys = corners.map((c) => c[1])
     expect(Math.min(...xs)).toBeCloseTo(Math.min(...footprint.map((p) => p.x)), 0)
     expect(Math.max(...ys)).toBeCloseTo(Math.max(...footprint.map((p) => p.y)), 0)
-    expect(sceneToFabricsView(scene)).toStrictEqual(doc)
+    expect(readPlan(scene)).toStrictEqual(doc)
   })
 
   it('escalier élargi dans Pascal (1000 → 1200 mm) : emmarchement repris par les métrés', () => {
@@ -85,7 +85,7 @@ describe('escaliers convertis', () => {
     useScene.getState().updateNode(seg as never, { width: 1.2 } as never)
     const s = useScene.getState()
     const edited = settleScene({ nodes: s.nodes as unknown as PlanScene['nodes'], rootNodeIds: [...(s.rootNodeIds as string[])] })
-    const view = sceneToFabricsView(edited)
+    const view = readPlan(edited)
     const el = view.elements.find((e) => e.id === 'S') as StairElement
     expect(el.width).toBe(1200)
     expect(computeBuildingMeasurements(view).levels[0].measurements.stairs[0].width).toBe(1200)
@@ -111,7 +111,7 @@ describe('toitures converties', () => {
     const doc = plan(roof(over as Partial<RoofElement>))
     const scene = sceneOf(doc)
     expect(scene.nodes.roof_R.type).toBe('roof')
-    expect(sceneToFabricsView(scene)).toStrictEqual(doc)
+    expect(readPlan(scene)).toStrictEqual(doc)
   })
 
   it('un pan : le côté haut de Fabrics est le côté haut de Pascal', () => {
@@ -131,7 +131,7 @@ describe('toitures converties', () => {
     useScene.getState().updateNode('rseg_R' as never, { pitch: 45 } as never)
     const s = useScene.getState()
     const edited = settleScene({ nodes: s.nodes as unknown as PlanScene['nodes'], rootNodeIds: [...(s.rootNodeIds as string[])] })
-    const [m] = computeBuildingMeasurements(sceneToFabricsView(edited)).levels[1].measurements.roofs
+    const [m] = computeBuildingMeasurements(readPlan(edited)).levels[1].measurements.roofs
     expect(m.pitch).toBe(45)
     // 9000 × 7000 mm au sol ÷ cos 45° ; le débord reste 500 mm en plan seulement si Pascal le garde le long de la pente.
     expect(m.projectedArea).toBeGreaterThan(0)
@@ -142,7 +142,7 @@ describe('toitures converties', () => {
     const scene = sceneOf(plan(roof({})))
     const nodes: Record<string, SceneNodeData> = { ...scene.nodes, rseg_R: { ...scene.nodes.rseg_R, roofType: 'mansard' } }
     const edited = settleScene({ nodes, rootNodeIds: scene.rootNodeIds })
-    const view = sceneToFabricsView(edited)
+    const view = readPlan(edited)
     expect(view.elements.find((e) => e.id === 'R')).toBeUndefined()
     const [m] = computeBuildingMeasurements(view).levels[1].measurements.roofs
     expect(m.shape).toBe('mansard')
@@ -152,7 +152,7 @@ describe('toitures converties', () => {
     const doc = plan(roof({ shape: 'flat', pitch: 0, points: [0, 0, 8000, 0, 8000, 6000, 3000, 8000, 0, 6000] }))
     const scene = sceneOf(doc)
     expect(scene.nodes.fxroof_R?.type).toBe('fabrics:roof')
-    expect(sceneToFabricsView(scene)).toStrictEqual(doc)
+    expect(readPlan(scene)).toStrictEqual(doc)
   })
 })
 
@@ -183,7 +183,7 @@ describe('plans enregistrés avant B6', () => {
     expect(loaded.nodes.stair_S?.type).toBe('stair')
     expect(loaded.nodes.roof_R?.type).toBe('roof')
     expect(loaded.nodes.fxroof_R).toBeUndefined()
-    expect(sceneToFabricsView(loaded)).toStrictEqual(doc)
-    expect(computeBuildingMeasurements(sceneToFabricsView(loaded))).toStrictEqual(before)
+    expect(readPlan(loaded)).toStrictEqual(doc)
+    expect(computeBuildingMeasurements(readPlan(loaded))).toStrictEqual(before)
   })
 })

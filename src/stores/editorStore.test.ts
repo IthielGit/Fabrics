@@ -629,7 +629,8 @@ describe('niveaux', () => {
 
     store().duplicateLevel(ground)
     expect(levels().map((l) => l.name)).toEqual(['Rez-de-chaussée', 'Étage 1'])
-    expect(levels()[1].elevation).toBe(2700)
+    // Nouveau plan : rez-de-chaussée de 280 cm (hauteur par défaut, U5c B7).
+    expect(levels()[1].elevation).toBe(2800)
     const copy = elements().filter((el) => el.levelId === levels()[1].id)
     expect(copy.map((el) => el.type)).toEqual(['wall', 'opening'])
     expect(elements().filter((el) => el.levelId === ground)).toHaveLength(3)

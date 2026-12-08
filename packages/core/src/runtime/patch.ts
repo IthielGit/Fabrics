@@ -1,3 +1,4 @@
+import { sameValue } from '../values'
 import type { AnyNode, AnyNodeId, Collection } from '../schema'
 import type { SceneSnapshot } from '../store/history-control'
 import {
@@ -9,25 +10,7 @@ import {
   type SceneOperationPatch,
 } from '../store/use-scene'
 
-/** Structural equality of document values; a key holding `undefined` counts as absent. */
-export function sameValue(left: unknown, right: unknown): boolean {
-  if (Object.is(left, right)) return true
-  if (typeof left !== typeof right || left === null || right === null) return false
-  if (Array.isArray(left) || Array.isArray(right)) {
-    return (
-      Array.isArray(left) &&
-      Array.isArray(right) &&
-      left.length === right.length &&
-      left.every((value, index) => sameValue(value, right[index]))
-    )
-  }
-  if (typeof left !== 'object') return false
-  const a = left as Record<string, unknown>
-  const b = right as Record<string, unknown>
-  const keys = new Set([...Object.keys(a), ...Object.keys(b)])
-  for (const key of keys) if (!sameValue(a[key], b[key])) return false
-  return true
-}
+export { sameValue }
 
 export function childIdsOf(node: AnyNode | undefined): AnyNodeId[] {
   return node && 'children' in node && Array.isArray(node.children)

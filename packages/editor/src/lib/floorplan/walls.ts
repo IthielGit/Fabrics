@@ -1,7 +1,7 @@
 import type { WallNode } from '@fabrics/core'
+import { FLOORPLAN_MIN_VISIBLE_WALL_THICKNESS } from '@fabrics/core/defaults'
 
 const FLOORPLAN_WALL_THICKNESS_SCALE = 1.18
-const FLOORPLAN_MIN_VISIBLE_WALL_THICKNESS = 0.13
 const FLOORPLAN_MAX_EXTRA_THICKNESS = 0.035
 
 export function getFloorplanWallThickness(wall: WallNode): number {

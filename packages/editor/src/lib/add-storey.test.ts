@@ -76,13 +76,13 @@ describe('addStoreyBelow', () => {
     const basement = addStoreyBelow(BUILDING)
     expect(floorOf('level_ground')).toBe(0)
     expect(floorOf('level_roof')).toBe(2.5)
-    expect(floorOf(basement.id)).toBe(-2.5)
+    expect(floorOf(basement.id)).toBe(-2.8)
     expect(levelGradeStanding(useScene.getState().nodes, basement.id)).toBe('below-grade')
   })
 
   test('three more basements stack down, each under the last, the building untouched', () => {
     const ids = [addStoreyBelow(BUILDING), addStoreyBelow(BUILDING), addStoreyBelow(BUILDING)]
-    expect(ids.map((level) => floorOf(level.id))).toEqual([-2.5, -5, -7.5])
+    expect(ids.map((level) => floorOf(level.id))).toEqual([-2.8, -5.6, -8.4])
     expect(ids.map((level) => level.level)).toEqual([-1, -2, -3])
     expect(floorOf('level_ground')).toBe(0)
     expect(floorOf('level_roof')).toBe(2.5)
@@ -111,7 +111,7 @@ describe('addStoreyBelow', () => {
     const before = ['level_lower', 'level_ground', 'level_roof'].map(floorOf)
     const basement = addStoreyBelow(BUILDING)
     expect(['level_lower', 'level_ground', 'level_roof'].map(floorOf)).toEqual(before)
-    expect(floorOf(basement.id)).toBe(Math.round((-3.63 - 2.5) * 1000) / 1000)
+    expect(floorOf(basement.id)).toBe(Math.round((-3.63 - 2.8) * 1000) / 1000)
   })
 
   test('is one undo step', () => {

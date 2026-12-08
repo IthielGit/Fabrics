@@ -172,7 +172,7 @@ describe('apply_patch', () => {
       arguments: { patches: [{ op: 'create', node: level, parentId: building.id }] },
     })
     expect(result.isError).toBeFalsy()
-    expect((bridge.getNode(level.id) as { height?: number }).height).toBe(2.5)
+    expect((bridge.getNode(level.id) as { height?: number }).height).toBe(2.8)
   })
 
   // The roof-level rule: a roof on the walls of the storey holding it goes to the level above

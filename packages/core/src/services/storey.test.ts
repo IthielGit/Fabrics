@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { BuildingNode, LevelNode, SlabNode, type WallNode } from '../schema'
 import type { AnyNode, AnyNodeId } from '../schema/types'
 import { wallPlaneTopBoundaryRepro as reproFixture } from './__fixtures__/wall-plane-top-boundary-repro'
-import { DEFAULT_LEVEL_HEIGHT } from './level-height'
+import { DEFAULT_LEVEL_HEIGHT, LEGACY_LEVEL_HEIGHT } from './level-height'
 import {
   CEILING_CLAMP_MARGIN,
   getCeilingClampBound,
@@ -74,7 +74,7 @@ describe('getStoredLevelHeight', () => {
   })
 
   test('falls back to the default for unmigrated legacy levels', () => {
-    expect(getStoredLevelHeight(level('level_a', 0))).toBe(DEFAULT_LEVEL_HEIGHT)
+    expect(getStoredLevelHeight(level('level_a', 0))).toBe(LEGACY_LEVEL_HEIGHT)
     expect(getStoredLevelHeight(level('level_a', 0))).toBe(2.5)
   })
 })

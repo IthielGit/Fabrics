@@ -4,7 +4,7 @@ import type { ProjectRepository } from './types'
 // Conversions chargées à la demande par `storedScene` (lot Performance 2) : préchargées ici pour que
 // leur premier chargement ne compte pas dans le délai d'un test.
 import '../scene/sceneBinding'
-import '../scene/view/toFabricsView'
+import '../scene/view/planReading'
 
 // Faux IndexedDB : une simple Map en mémoire.
 const store = new Map<string, unknown>()

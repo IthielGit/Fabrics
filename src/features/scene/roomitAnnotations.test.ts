@@ -18,10 +18,10 @@ import { roofChains } from '../dimensioning/roofChains'
 import { fixtureBuildingScene, type FixtureSpec } from './fixturePlan'
 import { pascalLevelSymbols, pascalRoofStairSymbols } from './view/levelPlanSymbols'
 import { pascalRoofPlan } from './view/roofPlanData'
-import { sceneToFabricsView } from './view/toFabricsView'
+import { readPlan } from './view/planReading'
 
 const scene = fixtureBuildingScene([rdc, r1] as unknown as FixtureSpec[])
-const view = sceneToFabricsView(scene)
+const view = readPlan(scene)
 const model = buildBuildingModel(view)
 const SCALE = 50
 const font = PAPER_TEXT_MM * SCALE

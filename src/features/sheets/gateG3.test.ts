@@ -12,7 +12,7 @@ import { computeBuildingMeasurements } from '../measurements/measurements'
 import { fixtureBuildingScene, type FixtureSpec } from '../scene/fixturePlan'
 import type { PlanScene } from '../scene/sceneTypes'
 import { settleScene } from '../scene/settle'
-import { sceneToFabricsView } from '../scene/view/toFabricsView'
+import { readPlan } from '../scene/view/planReading'
 import { compareSheetSets, sheetSnapshotsOf } from './sheetSet'
 
 const SHIFT_M = 0.5
@@ -52,8 +52,8 @@ const withSection = (doc: FabricsDocument): FabricsDocument => ({ ...doc, elemen
 describe('gate G3 : un mur modifié met à jour tout le jeu de feuilles', () => {
   const before = fixtureBuildingScene([rdc, r1] as unknown as FixtureSpec[])
   const after = wallMovedInPascal(before)
-  const viewBefore = withSection(sceneToFabricsView(before))
-  const viewAfter = withSection(sceneToFabricsView(after))
+  const viewBefore = withSection(readPlan(before))
+  const viewAfter = withSection(readPlan(after))
   const changes = Object.fromEntries(
     compareSheetSets(sheetSnapshotsOf(viewBefore, before), sheetSnapshotsOf(viewAfter, after)).map((c) => [c.key, c.change]),
   )

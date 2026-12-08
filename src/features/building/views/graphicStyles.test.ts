@@ -11,7 +11,7 @@ import { sheetPlanOverlay } from '../../dimensioning/planOverlay'
 import { printedDrawing } from '../../export/printedPdf'
 import { fixtureBuildingScene, type FixtureSpec } from '../../scene/fixturePlan'
 import { pascalLevelSymbols } from '../../scene/view/levelPlanSymbols'
-import { sceneToFabricsView } from '../../scene/view/toFabricsView'
+import { readPlan } from '../../scene/view/planReading'
 import { buildBuildingModel } from '../model'
 import { levelPlanDrawing, PAPER_TEXT_MM, type Drawing, type PlanOverlay } from './drawing'
 import { applyVisibility, lineWeights, tagOverlay, textMask, VISIBILITY_KEYS } from './graphicStyles'
@@ -53,7 +53,7 @@ describe('catégories et visibilité', () => {
   })
 
   const scene = fixtureBuildingScene([rdc, r1] as unknown as FixtureSpec[])
-  const view = sceneToFabricsView(scene)
+  const view = readPlan(scene)
   const level = view.levels!.find((l) => l.id === 'R1')!
   const font = PAPER_TEXT_MM * 50
   const plan = levelPlanDrawing(

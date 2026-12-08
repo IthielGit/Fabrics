@@ -3,11 +3,11 @@
  * pièces (`extractRooms`, contour le long des axes des murs), seule source. Le contour le long des faces
  * est cette zone moins les contours des murs (`wallOutlines`, moteur). Entrée et sortie en mm.
  */
-import { extractRooms, type WallNode } from '@fabrics/core'
+import { extractRooms } from '@fabrics/core'
 import { pointInRing, ringArea } from '../geometry/polygon'
 import type { Point } from '../geometry/viewport'
 import { polygonDifference } from './polygonOps'
-import { wallOutlines } from './wallOutlines'
+import { planWallNodes, wallOutlines } from './wallOutlines'
 
 /** Cherche la zone fermée par les murs autour d'un point. */
 export interface ZoneFinder {
@@ -33,25 +33,6 @@ interface Zone {
 }
 
 const toMm = (value: number) => Math.round(value * 1e7) / 1e4
-
-function wallNodes(walls: readonly ZoneWall[]): WallNode[] {
-  const nodes: WallNode[] = []
-  for (const wall of walls) {
-    for (let i = 0; i + 3 < wall.points.length; i += 2) {
-      const start: [number, number] = [wall.points[i] / 1000, wall.points[i + 1] / 1000]
-      const end: [number, number] = [wall.points[i + 2] / 1000, wall.points[i + 3] / 1000]
-      if (Math.hypot(end[0] - start[0], end[1] - start[1]) < 1e-9) continue
-      nodes.push({
-        id: `${wall.id}\u0000${i / 2}`,
-        type: 'wall',
-        start,
-        end,
-        thickness: wall.thickness / 1000,
-      } as WallNode)
-    }
-  }
-  return nodes
-}
 
 /** Zone d'un contour en mm. */
 function zoneOf(polygon: Point[]): Zone {
@@ -82,7 +63,7 @@ function zoneAt(zones: readonly Zone[], point: Point): Zone | null {
 
 /** Zones fermées par ces murs : `faces` (contour le long des faces), `axes` (le long des axes). */
 export function createZoneFinders(walls: readonly ZoneWall[]): { faces: ZoneFinder; axes: ZoneFinder } {
-  const zones = extractRooms(wallNodes(walls)).map((room) =>
+  const zones = extractRooms(planWallNodes(walls)).map((room) =>
     zoneOf(room.referencePolygon.map(([x, y]) => ({ x: toMm(x), y: toMm(y) }))),
   )
   const bodies = [...wallOutlines(walls).values()].flatMap((outline) => outline.sides.map((side) => zoneOf(side.polygon)))

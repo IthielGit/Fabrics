@@ -20,11 +20,11 @@ import { computeBuildingMeasurements } from '../measurements/measurements'
 import { fixtureBuildingScene, type FixtureSpec } from '../scene/fixturePlan'
 import { pascalLevelSymbols, pascalRoofStairSymbols } from '../scene/view/levelPlanSymbols'
 import { pascalRoofPlan } from '../scene/view/roofPlanData'
-import { sceneToFabricsView } from '../scene/view/toFabricsView'
+import { readPlan } from '../scene/view/planReading'
 import { length, printedDrawing, TOLERANCE_MM } from './printedPdf'
 
 const scene = fixtureBuildingScene([rdc, r1] as unknown as FixtureSpec[])
-const view = sceneToFabricsView(scene)
+const view = readPlan(scene)
 const level = view.levels!.find((l) => l.id === 'R1')!
 
 /** Plan du R+1 en Exécution avec son tableau des surfaces, comme l'onglet « Plan de niveau R+1 ». */

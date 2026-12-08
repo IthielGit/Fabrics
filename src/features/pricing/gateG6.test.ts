@@ -16,7 +16,7 @@ import { sheetSize } from '../export/pdfLayout'
 import { planDocument } from '../scene/migrate/fixtureDocuments'
 import { fabricsToScene } from '../scene/migrate/fromFabrics'
 import { settleScene } from '../scene/settle'
-import { sceneToFabricsView } from '../scene/view/toFabricsView'
+import { readPlan } from '../scene/view/planReading'
 import { canFinalize, EstimateNotFinalError, fingerprintSource, freezeEstimate } from './estimateVersions'
 import { buildEstimateTables, type EstimateTableLabels } from './estimateTables'
 import { LocalPricingRepository, memoryPricingStorage } from './LocalPricingRepository'
@@ -43,7 +43,7 @@ function rule(id: string, patch: Partial<PricingRule>): PricingRule {
 
 function viaScene(elements: CanvasElement[]) {
   const scene = settleScene(fabricsToScene(planDocument(levels, elements)).scene)
-  return { scene, document: sceneToFabricsView(scene) }
+  return { scene, document: readPlan(scene) }
 }
 
 const NO_K1 = { a1Bp: 0, a2Bp: 0, a3Bp: 0, vatRateBp: 2000 }

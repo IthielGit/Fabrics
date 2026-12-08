@@ -13,14 +13,14 @@ import { EMPTY_FILTER, type PricingRule } from '../pricing/rules'
 import { house01 } from '../scene/migrate/fixtureDocuments'
 import { fabricsToScene } from '../scene/migrate/fromFabrics'
 import { settleScene } from '../scene/settle'
-import { sceneToFabricsView } from '../scene/view/toFabricsView'
+import { readPlan } from '../scene/view/planReading'
 import { backupEstimate, backupFileName, buildBackup, readBackup, restoredProject, type BackupEstimate } from './backup'
 
 const NOW = new Date('2026-11-28T10:00:00Z')
 
 function planProject(): Project {
   const scene = settleScene(fabricsToScene(house01()).scene)
-  return { id: 'p1', name: 'HOUSE-01', kind: 'plan', document: sceneToFabricsView(scene), scene, createdAt: NOW.toISOString(), updatedAt: NOW.toISOString() }
+  return { id: 'p1', name: 'HOUSE-01', kind: 'plan', document: readPlan(scene), scene, createdAt: NOW.toISOString(), updatedAt: NOW.toISOString() }
 }
 
 const work: WorkItem = { id: 'MAC', libraryId: 'lib', code: 'MAC', category: 'Gros œuvre', designation: 'Maçonnerie', unit: 'm²', priceHt: 450000n, referencePrice: null, sourceCoefficient: '', output: '', components: [], sourceRow: '', sourceKey: '', updatedByEmail: '', updatedAt: '' }

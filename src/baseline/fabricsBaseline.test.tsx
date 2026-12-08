@@ -28,7 +28,7 @@ import { fr } from '../i18n/fr'
 import { fabricsToScene } from '../features/scene/migrate/fromFabrics'
 import { settleScene } from '../features/scene/settle'
 import { pascalLevelSymbols } from '../features/scene/view/levelPlanSymbols'
-import { sceneToFabricsView } from '../features/scene/view/toFabricsView'
+import { readPlan } from '../features/scene/view/planReading'
 import type { Project, SectionLineElement } from '../types/document'
 
 /** Date fixe : les fichiers ne doivent pas changer d'un jour à l'autre. */
@@ -56,7 +56,7 @@ afterAll(() => {
 function viaPascalScene(create: (now: Date) => Project) {
   return (now: Date): Project => {
     const project = create(now)
-    return { ...project, document: sceneToFabricsView(settleScene(fabricsToScene(project.document).scene)) }
+    return { ...project, document: readPlan(settleScene(fabricsToScene(project.document).scene)) }
   }
 }
 

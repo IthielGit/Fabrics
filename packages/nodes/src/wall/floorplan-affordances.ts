@@ -28,6 +28,7 @@ import {
   useAlignmentGuides,
   type WallPlanPoint,
 } from '@fabrics/editor'
+import { MIN_WALL_THICKNESS } from '@fabrics/core/defaults'
 
 /**
  * Floor-plan 2D drag affordances for wall.
@@ -56,7 +57,6 @@ import {
 type WallEndpointPayload = { wallId: AnyNodeId; endpoint: 'start' | 'end' }
 type WallThicknessPayload = { wallId: AnyNodeId; side: 1 | -1 }
 
-const MIN_WALL_THICKNESS = 0.05
 
 function pointsEqual(a: readonly number[], b: readonly number[]) {
   return a[0] === b[0] && a[1] === b[1]

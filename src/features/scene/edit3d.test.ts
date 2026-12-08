@@ -3,7 +3,7 @@
  *
  * Les poignées 3D et le plan 2D de Pascal modifient la scène par les mêmes commandes
  * (`setWallGeometry` pour un mur, `updateNode` pour une ouverture) ; Fabrics relit la scène
- * (`sceneToFabricsView`) pour ses métrés, cotes et exports. Ces tests jouent ces commandes comme le
+ * (`readPlan`) pour ses métrés, cotes et exports. Ces tests jouent ces commandes comme le
  * ferait un geste, puis vérifient le plan et les métrés (critères G2).
  */
 import {
@@ -20,7 +20,7 @@ import { fabricsToScene } from './migrate/fromFabrics'
 import { rebuildScene } from './sceneBinding'
 import type { PlanScene, SceneNodeData } from './sceneTypes'
 import { settleScene } from './settle'
-import { sceneToFabricsView } from './view/toFabricsView'
+import { readPlan } from './view/planReading'
 
 const BASE = { rotation: 0, opacity: 1, locked: false, hidden: false, x: 0, y: 0, levelId: 'L0' }
 
@@ -59,7 +59,7 @@ function updateNode(scene: PlanScene, id: string, data: Record<string, unknown>)
 }
 
 function metres(scene: PlanScene) {
-  return computeBuildingMeasurements(sceneToFabricsView(scene)).levels[0].measurements
+  return computeBuildingMeasurements(readPlan(scene)).levels[0].measurements
 }
 
 const pt = (scene: PlanScene, id: string, key: 'start' | 'end') => (scene.nodes[id][key] as number[]).map((v) => Math.round(v * 1000))
@@ -92,7 +92,7 @@ describe('B2 : un mur allongé en 3D', () => {
   const after = dragWallEnd(before, WALL_A, [5, 0])
 
   it('critère G2 : 4000 → 5000 mm sur le plan et dans les métrés', () => {
-    const view = sceneToFabricsView(after)
+    const view = readPlan(after)
     const wall = view.elements.find((el) => el.id === 'A')
     expect(wall?.type === 'wall' && wall.points).toEqual([0, 0, 5000, 0])
     const a = metres(after).walls.find((w) => w.id === 'A')!
@@ -116,7 +116,7 @@ describe('B2 : un mur allongé en 3D', () => {
 
   it('même objet : identifiants des nœuds et des éléments inchangés, aucun élément fantôme', () => {
     expect(Object.keys(after.nodes).sort()).toEqual(Object.keys(before.nodes).sort())
-    const ids = (s: PlanScene) => sceneToFabricsView(s).elements.map((el) => el.id).sort()
+    const ids = (s: PlanScene) => readPlan(s).elements.map((el) => el.id).sort()
     expect(ids(after)).toEqual(ids(before))
   })
 })
@@ -176,7 +176,7 @@ describe('B2 : objets dessinés avec les outils de Pascal', () => {
 
   it('restent intacts quand Fabrics réécrit le plan (cotation, version des métrés…)', () => {
     const scene = withNative()
-    const view = sceneToFabricsView(scene)
+    const view = readPlan(scene)
     const changed: FabricsDocument = { ...view, page: { ...view.page, background: '#fafafa' } }
     const rebuilt = rebuildScene(scene, view, changed)
     for (const id of ['wall_native1', 'door_native1', 'zone_native1', 'slab_native1']) {
@@ -185,14 +185,14 @@ describe('B2 : objets dessinés avec les outils de Pascal', () => {
     }
     expect(rebuilt.nodes.wall_native1.start).toEqual([0, 3])
     expect(rebuilt.nodes.slab_native1.polygon).toEqual(scene.nodes.slab_native1.polygon)
-    expect(sceneToFabricsView(rebuilt).page.background).toBe('#fafafa')
+    expect(readPlan(rebuilt).page.background).toBe('#fafafa')
   })
 
   it('une pièce de Pascal qui suit les murs, redessinée par Fabrics, garde le nouveau contour', () => {
     const scene = withNative()
     const nodes = { ...scene.nodes, zone_native1: { ...scene.nodes.zone_native1, autoFromWalls: true } }
     const auto = { ...scene, nodes }
-    const view = sceneToFabricsView(auto)
+    const view = readPlan(auto)
     // Autre modification (nom) : la pièce suit toujours les murs.
     const renamed: FabricsDocument = {
       ...view,
@@ -208,13 +208,13 @@ describe('B2 : objets dessinés avec les outils de Pascal', () => {
     const rebuilt = rebuildScene(auto, view, fitted)
     expect(rebuilt.nodes.zone_native1.autoFromWalls).toBe(false)
     expect(rebuilt.nodes.zone_native1.polygon).toEqual([[0, 0], [4.5, 0], [4.5, 3], [0, 3]])
-    const room = sceneToFabricsView(rebuilt).elements.find((el) => el.id === 'zone_native1')
+    const room = readPlan(rebuilt).elements.find((el) => el.id === 'zone_native1')
     expect(room?.type === 'room' && room.points).toEqual([0, 0, 4500, 0, 4500, 3000, 0, 3000])
   })
 
   it('un mur de Pascal déplacé par Fabrics garde son identité et ses propriétés propres', () => {
     const scene = withNative()
-    const view = sceneToFabricsView(scene)
+    const view = readPlan(scene)
     const moved: FabricsDocument = {
       ...view,
       elements: view.elements.map((el) => (el.id === 'wall_native1' && el.type === 'wall' ? { ...el, points: [0, 3500, 4000, 3500] } : el)),

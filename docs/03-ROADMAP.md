@@ -1530,7 +1530,7 @@ du jalon, à verser dans `docs/capabilities.md` et l'ADR 0008 au lot U0).
       renommage, suppression). `apps/editor` reste en place : ses composants rejoignent `src/` au lot U9 (C11)
 - [x] **U3** Outils : Vitest + oxlint pour tout le code (Biome et `bun test` retirés)
 - [x] **U4** Unités : une seule fonction de mise en forme et de saisie ; garde unités et test d'affichage bloquants
-- [ ] **U5** Modèle (D88, choix de l'utilisateur le 2026-12-07 : « lecture seule ») : la scène est la seule source et
+- [x] **U5** Modèle (D88, choix de l'utilisateur le 2026-12-07 : « lecture seule ») : la scène est la seule source et
       la seule chose qu'on écrit ; la lecture du plan pour les métrés, le DQE, les cotes, les exports et les vues
       reste une seule fonction, dans un seul sens, protégée par une garde. Sous-lots :
   - [x] **U5a** Écriture directe dans la scène : réglages du plan, règles de métré, jeu de feuilles, corrections
@@ -1541,14 +1541,20 @@ du jalon, à verser dans `docs/capabilities.md` et l'ADR 0008 au lot U0).
         D89 (choix de l'utilisateur) : cheminées, plateformes et toitures à contour libre restent des nœuds Fabrics,
         un seul propriétaire chacun (aucun nœud natif équivalent exact). Façades, coupes et feuilles reçoivent les
         toitures dessinées dans l'éditeur (garde `building/modelCallers.test.ts`)
-  - [ ] **U5c** Géométrie en double : angles de murs (A2), booléens et petites fonctions (B3, B4), dalle de niveau
-        (B5), valeurs par défaut (B7), couches de mur (B8)
-  - [ ] **U5d** Pièces et contrôles : surface utile (B9), quantités de pièce (B10), seuils des contrôles (B12),
-        repères des ouvertures (B13)
-  - [ ] **U5e** Nomenclatures, versions, niveaux (B11, B14, B15)
-  - [ ] **U5f** « Lecture du plan » : `toFabricsView.ts` renommé, à sens unique, garde d'imports ; documents
+  - [x] **U5c** Géométrie en double : angles de murs (A2), booléens et petites fonctions (B3, B4), dalle de niveau
+        (B5), valeurs par défaut (B7), couches de mur (B8) — fait le 2026-12-07. Angles du moteur (écarts de la grande
+        maison expliqués dans PROGRESS, à valider par l'utilisateur), D90 hauteur de niveau 2,80 m, garde 7 bloquante ; B5 sans doublon ; B8 reporté (côté
+        extérieur des murs à transmettre)
+  - [x] **U5d** Pièces et contrôles : surface utile (B9), quantités de pièce (B10), seuils des contrôles (B12),
+        repères des ouvertures (B13) — fait le 2026-12-08. Règle pièce ↔ contour unique, inspecteur lu dans les
+        métrés, seuils communs (5 cm et 0,01 m², les deux à la fois) ; B13 reporté à U6 (moteur de cotes unique)
+  - [x] **U5e** Nomenclatures, versions, niveaux (B11, B14, B15) — fait le 2026-12-08. Nomenclatures de l'éditeur
+        retirées, égalité de valeurs unique ; B15 reporté à U6 (avec l'éditeur Konva des plans)
+  - [x] **U5f** « Lecture du plan » : `toFabricsView.ts` renommé, à sens unique, garde d'imports ; documents — fait le
+        2026-12-08 : `scene/view/planReading.ts` (`readPlan`), garde « lit le plan à sens unique, par une seule fonction »
 - [ ] **U6** Éditeur de plan unique : exports depuis la 2D, un seul moteur de cotes, Konva réservé aux Visuels ;
-      chemin retour ancien format → scène supprimé (`planToScene`, `rebuildScene`, `nativeNodes.ts`)
+      chemin retour ancien format → scène supprimé (`planToScene`, `rebuildScene`, `nativeNodes.ts`) ; reprend B13
+      (repères P01/F01 dessinés sur le plan) et B15 (gestion des niveaux de `documents/levels.ts`)
 - [ ] **U7** Un seul historique d'annulation et une seule sauvegarde automatique
 - [ ] **U8** Textes : tout dans Lingui ; `fr.ts` et `fabricsMessages.ts` supprimés
 - [ ] **U9** Interface : composants de base, thème, code recopié et code mort

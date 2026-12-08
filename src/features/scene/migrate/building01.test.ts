@@ -7,7 +7,7 @@ import { computeBuildingMeasurements } from '../../measurements/measurements'
 import { computeQuantities, sumQuantity } from '../../measurements/quantities/quantitySet'
 import { metresWarnings } from '../../measurements/warnings'
 import { settleScene } from '../settle'
-import { sceneToFabricsView } from '../view/toFabricsView'
+import { readPlan } from '../view/planReading'
 import { building01, spec } from './fixtureDocuments'
 import { fabricsToScene } from './fromFabrics'
 
@@ -17,7 +17,7 @@ const m3 = (mm3: number) => Math.round(mm3 / 1e6) / 1000
 describe('IMM-01 (petit immeuble R+3) passé par la scène Pascal', () => {
   const s = spec('IMM-01')
   const scene = settleScene(fabricsToScene(building01()).scene)
-  const doc = sceneToFabricsView(scene)
+  const doc = readPlan(scene)
   const building = computeBuildingMeasurements(doc)
   const e = s.expected
 

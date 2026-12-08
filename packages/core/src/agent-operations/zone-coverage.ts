@@ -1,3 +1,4 @@
+import { PLAN_CHECK_MIN_AREA, PLAN_CHECK_MIN_WIDTH } from '../defaults'
 import {
   area as areaOf,
   containsPoint,
@@ -32,9 +33,10 @@ import { calculateLevelMiters, getWallPlanFootprint } from '../systems/wall/wall
  * A boolean that fails reads as an empty region (`polygon-boolean` swallows the error), which here would mean "nothing is claimed";
  * when what should be claimed is not empty and its union is, the level is not measured and says nothing.
  */
-export const ZONE_OVERLAP_MIN_M2 = 0.1
-export const FLOOR_UNCLAIMED_MIN_M2 = 0.3
-export const COVERAGE_MIN_WIDTH_M = 0.15
+// One set of thresholds with the plan's Controls tab (`defaults.ts`).
+export const ZONE_OVERLAP_MIN_M2 = PLAN_CHECK_MIN_AREA
+export const FLOOR_UNCLAIMED_MIN_M2 = PLAN_CHECK_MIN_AREA
+export const COVERAGE_MIN_WIDTH_M = PLAN_CHECK_MIN_WIDTH
 /** A zone's nearest neighbours are named within this distance, m. */
 const NEAR_M = 0.3
 

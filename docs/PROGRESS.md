@@ -4,7 +4,7 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## État actuel
 
-- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes), U1 (doublons visibles), U2 (une seule installation npm, déménagement, `@fabrics/*`), U3 (Vitest + oxlint pour tout le code, bun et Biome retirés), U4 (une seule mise en forme des unités), U5a (écriture directe dans la scène), U5b (objets natifs). Suite : U5c à U10 enchaînés, essai à la fin (demande de l'utilisateur) ; mise en ligne à préparer avant l'essai final (commande de build Cloudflare).
+- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes), U1 (doublons visibles), U2 (une seule installation npm, déménagement, `@fabrics/*`), U3 (Vitest + oxlint pour tout le code, bun et Biome retirés), U4 (une seule mise en forme des unités), U5a (écriture directe dans la scène), U5b (objets natifs), U5c (géométrie en double), U5d (pièces et contrôles), U5e (nomenclatures, versions), U5f (lecture du plan). Suite : U6 à U10 enchaînés, essai à la fin (demande de l'utilisateur) ; mise en ligne à préparer avant l'essai final (commande de build Cloudflare).
 - **Jalon précédent :** M24 Contrôles qualité, performance et sécurité (gate G7), en cours depuis le 2026-11-28 (plan replanifié : `docs/phases/M24-plan.md`, décisions `M24-decisions.md`). Fait : contrôles (24.1), imports et exports sûrs (24.2), ne rien perdre (24.3, sauvegarde, journal d'audit). **Reste** (plan à six sous-lots, `docs/03-ROADMAP.md`) : 24.4 plans d'essai et anti-régression, 24.5 performance (seuils D24-1), 24.6 revue et gate G7. **À faire de l'utilisateur** : lancer `supabase/m24-audit.sql` dans Supabase ; valider D24-1 à D24-9. M23 Bibliothèque de prix et DQE **terminé et validé par l'utilisateur le 2026-11-27 : gate G6 validé** ; contrôle des scripts SQL ajouté à `npm run check:all` (PGlite). M22 Échanges IFC **terminé et validé par l'utilisateur le 2026-11-24** (essai dans le navigateur et HOUSE-01 dans 2 visionneuses : **gate G5 validé**). M21 : sous-lots faits, essai de l'utilisateur OK le 2026-11-24 ; **gate G4 encore ouvert** (revue d'un métreur à faire). M20 : tous les sous-lots faits, essai de l'utilisateur OK le 2026-11-23 ; **gate G3 encore ouvert** (mesure à la règle confirmée et revue d'un professionnel à faire). M19 terminé, **gate G2 validé PASS par l'utilisateur le 2026-11-21**.
 - **Branche :** tout le travail se fait sur la branche `pascal` (commit + push sur `pascal`). `main` est la version en ligne : chaque push la redéploie. On fusionne `pascal` dans `main` seulement avec l'accord explicite de l'utilisateur, après un `npm run check:all` réussi (mises à jour M17 → M24 mises en production le 2026-12-04, correctifs le 2026-12-05).
 - **Lot Performance :** lots 1 et 2 faits (lot 2 le 2026-12-04, essai de l'utilisateur à faire) ; lot 3 remis à plus tard (voir « Idées »).
@@ -55,7 +55,53 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
-### 2026-12-07 — M24 bis · U5c Géométrie en double : angles de murs (A2) fait
+### 2026-12-08 — M24 bis · U5f Lecture du plan : fait (U5 terminé)
+
+- `scene/view/toFabricsView.ts` devient `scene/view/planReading.ts` et `sceneToFabricsView` devient `readPlan` : la
+  seule lecture de la scène en document pour les métrés, le DQE, les cotes, les exports et les vues (D88).
+- Garde `src/architecture.test.ts` (« lit le plan à sens unique, par une seule fonction ») : la lecture n'importe
+  rien de ce qui écrit la scène ; seuls six modules la lisent (enregistrement, import et export IFC, migration, et
+  le chemin retour de l'éditeur Konva des plans, retiré en U6) ; aucune autre fonction ne fait cette lecture.
+- `docs/02-ARCHITECTURE.md` : règle « Lecture du plan » ajoutée ; « affichage et saisie en mm » corrigé en cm (D83).
+- B8 (volume exact de chaque couche de mur) reste dans les idées : la lecture du plan ne transmet toujours pas le
+  côté extérieur des murs, et la feuille de calcul des couches n'a pas changé.
+
+### 2026-12-08 — M24 bis · U5d Pièces et contrôles, U5e Nomenclatures, versions, niveaux : faits
+
+- **B9** : une seule règle relie une pièce à son contour détecté (mêmes murs de bord, sinon le point de départ de
+  la pièce dedans) : `packages/core/src/lib/room-zone-match.ts`. Elle sert au sol intérieur des pièces des métrés
+  (`scene/view/roomClearFloor.ts`), au décompte des pièces et à la sélection des pièces dans l'éditeur (3 copies
+  avant). Références des métrés inchangées. L'éditeur garde son calcul de sol pour l'état de construction d'une
+  pièce (dalle, plafond), fondé sur la règle des commandes du moteur (`roomFace`) : à réunir avec U6.
+- **B10** : dans l'inspecteur d'une pièce, surface, périmètre, sol et volume viennent maintenant des métrés
+  (`src/components/editor/useRoomQuantities.ts`, branché au démarrage par `setRoomQuantitiesSource`) : les mêmes chiffres que
+  l'onglet Métrés. Le moteur ne donne plus que la surface des murs de la pièce (les métrés n'en ont pas par pièce)
+  et l'aperçu pendant qu'on glisse la pièce ou ses murs.
+- **B12** : un seul jeu de seuils pour l'onglet Contrôles et les outils de l'IA (`defaults.ts` :
+  `PLAN_CHECK_MIN_WIDTH` 5 cm, `PLAN_CHECK_MIN_AREA` 0,01 m²). **Changement de comportement** : un morceau de sol
+  non couvert est signalé s'il est à la fois assez large **et** assez grand (avant : l'un ou l'autre) ; un filet
+  très fin le long d'un mur n'est plus signalé. Les outils de l'IA (sol sans pièce, pièces qui se recouvrent)
+  signalaient seulement au-delà de 15 cm et 0,3 m² (0,1 m² pour un recouvrement) : ils suivent les mêmes seuils.
+  Plans d'essai : aucun point de contrôle ne change.
+- **B13, reporté à U6** : les repères des portes et fenêtres du moteur (D101, W101 par niveau, enregistrés sur
+  l'objet) et ceux de Fabrics (P01, F01 sur tout le bâtiment, recalculés à chaque modification, D35 et D57) ne
+  suivent pas la même règle. Les repères du moteur sont dessinés par son moteur d'annotations du plan, que U6
+  remplace par un seul moteur de cotes : ils prendront alors les repères P01 et F01.
+- **B11** : `editor/src/lib/floorplan/schedules.ts` retiré (il n'était appelé nulle part) ; nomenclatures :
+  `building/views/schedule.ts`. Au passage, une cote tapée au clavier sur une cote libre écrivait sa valeur en mm
+  (« 2800 ») : elle s'écrit maintenant en cm (« 280 »).
+- **B14** : une seule égalité de valeurs (`packages/core/src/values.ts`, `@fabrics/core/values`, lisible sans le
+  moteur) pour les versions, la scène, ses correctifs et leur compensation, la peinture des objets et la
+  collaboration : 9 copies ramenées à une (deux zéros signés sont égaux, comme en JSON). L'historique d'annulation garde sa variante stricte (une clé vidée n'est pas une clé absente),
+  renommée `strictSameValue`. Garde : `src/architecture.test.ts`.
+- **B15, reporté à U6** : les fonctions de `documents/levels.ts` qui modifient les niveaux ne servent qu'à
+  l'éditeur Konva des plans, retiré en U6 ; elles partent avec lui. Les filtres par niveau partent avec la lecture
+  du plan (U5f).
+- **Hauteur 280 cm (D90), suite** : un niveau vide créé par l'IA prend 2,80 m ; un ancien niveau sans hauteur garde
+  2,50 m (lecture des anciens projets). Tests des modules mis à jour (11 attentes : sous-sols à −2,80 m, échafaudage
+  d'un projet vidé, escaliers remis à l'échelle de l'étage).
+
+### 2026-12-07 — M24 bis · U5c Géométrie en double : fait
 
 - Métrés, IFC (quantités par côté), DXF (raccords d'angle), cotes de façade et cadrage des exports lisent les
   contours de murs du moteur (`calculateLevelMiters`, `getWallPlanFootprint`), le même calcul que la 3D, via
@@ -80,6 +126,20 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
   `geometry/polygon.ts` ; 9 copies retirées (cotes, contrôles, trémies, hachures, site, IFC, dalles). Le moteur garde
   les siennes en m (`polygon-relations.ts`) : la page d'accueil ne charge pas le moteur.
 - Garde : `src/architecture.test.ts` (« une seule copie des fonctions de géométrie »). Références inchangées.
+- **B7** (D90, choix de l'utilisateur) : hauteur de niveau par défaut 2,80 m, une seule valeur. Toutes les valeurs
+  par défaut (hauteur de niveau, épaisseurs de mur, de dalle, de gaine d'ascenseur, épaisseur minimale et
+  épaisseur visible en plan) sont définies une fois, dans `packages/core/src/defaults.ts`, lu aussi par
+  l'application (`@fabrics/core/defaults`, sans le moteur). Garde 7 bloquante (0 écart, 9 avant). Décalage de l'axe
+  d'un mur tracé face sur le trait : `getWallBodyCenterOffset` du moteur (`wallAxisOffset` retiré).
+- **B5, pas de doublon** : la dalle de niveau des métrés (règle des fixtures du 2026-11-18) est déjà calculée sur
+  l'emprise du moteur (`levelFootprintLoops`) et ses opérations sur polygones ; les plaques de sol du moteur
+  (`floor-plates.ts`) sont les sols des pièces, un autre ouvrage (une scène qui en a ne reçoit pas de dalle de niveau).
+- **Matériaux, pas de doublon** : la composition d'un mur nomme ses matériaux librement (texte) ; la traduction en
+  hachure de coupe et texture de façade reste celle des vues (`building/materials.ts`).
+- **B8, reporté** : le volume d'une couche reste la part du volume du mur au prorata de son épaisseur (la somme des
+  couches redonne exactement le volume du mur). La géométrie exacte par couche du moteur
+  (`calculateLevelLayerMiters`) demande le côté extérieur du mur, que la lecture du plan ne transmet pas encore :
+  noté dans les idées, à reprendre avec U5f.
 
 ### 2026-12-07 — M24 bis · U5b Objets natifs : fait
 
@@ -2670,6 +2730,7 @@ Docs mises à jour : `CLAUDE.md`, `docs/01-PRODUIT.md`, `docs/02-ARCHITECTURE.md
 | D85 | Modules Fabrics | **Choix de l'utilisateur le 2026-12-05** : le code est rangé en modules `@fabrics/*` (`packages/core`, `editor`, `nodes`, `viewer`…) ; `src/` reste l'application. | Découpage propre, déménagement par étapes vérifiables. |
 | D86 | Un seul jeu d'outils | **Choix de l'utilisateur le 2026-12-05** : Vitest + oxlint pour tout le code (Biome et `bun test` retirés) ; Lingui seul système de textes. | Une seule façon de tester, de vérifier et de traduire. |
 | D89 | Objets Fabrics gardés | **Choix de l'utilisateur le 2026-12-07** : cheminées, plateformes et toitures à contour libre restent des nœuds de scène propres à Fabrics (`fabrics:chimney`, `fabrics:platform`, `fabrics:roof`), un seul propriétaire chacun. | Aucun nœud natif équivalent exact : la cheminée native est un accessoire de toiture, une dalle native surélèverait murs et portes, aucune toiture native de forme quelconque. Les métrés ne bougent pas. |
+| D90 | Hauteur de niveau par défaut | **Choix de l'utilisateur le 2026-12-07** : 2,80 m (280 cm), une seule valeur (`packages/core/src/defaults.ts`) pour un nouveau projet et pour un niveau ajouté dans l'éditeur. | Il y en avait deux (270 cm pour un nouveau projet, 250 cm dans l'éditeur). Les projets existants gardent leurs hauteurs ; un ancien niveau enregistré sans hauteur reste lu à 2,50 m ; les plans d'exemple gardent 2,70 m (ils sont dessinés pour). |
 | D88 | U5 « lecture seule » | **Choix de l'utilisateur le 2026-12-07** : la scène reste la seule source et la seule chose qu'on écrit. La conversion de la scène au format des métrés (`toFabricsView`) reste, à sens unique et à un seul endroit, protégée par une garde ; le chemin retour (ancien format → scène) disparaît. Remplace le critère « `toFabricsView.ts` disparaît » de l'ADR 0008. | Réécrire ~100 fichiers et 45 fichiers de tests sur les nœuds coûterait plusieurs séances avec un risque d'écart de métrés à chaque module, pour un gain nul pour l'utilisateur. |
 | D87 | Jalon M24 bis | **Choix de l'utilisateur le 2026-12-05** : jalon « M24 bis — Fabrics unifié » placé avant M25. | L'assistant IA sera bâti sur un code sans doublon. |
 | D67 | Miniature dans le cloud | La miniature (image encodée en texte) est stockée telle quelle dans la colonne `thumbnail_path` de `projects`, sans fichier Storage. | Évite une URL signée par carte de l'accueil ; le nom de la colonne est trompeur mais le schéma reste inchangé. À revoir si la base grossit trop. |
@@ -2824,6 +2885,9 @@ Docs mises à jour : `CLAUDE.md`, `docs/01-PRODUIT.md`, `docs/02-ARCHITECTURE.md
 - Correctif : `image.crossOrigin = 'anonymous'` dans `useAssetImage.ts` (Supabase Storage renvoie bien `Access-Control-Allow-Origin: *`). La cause d'un échec est désormais écrite dans la console (`ExportDialog.tsx`). Build, lint, 2978 tests OK.
 
 ## Idées (hors jalon en cours)
+
+- **Volume exact de chaque couche de mur** (M24 bis U5c, B8 reporté) : transmettre le côté extérieur du mur à la lecture
+  du plan, puis mesurer chaque couche avec `calculateLevelLayerMiters` du moteur au lieu du prorata de l'épaisseur.
 - **Compositions de mur en français et adaptées aux chantiers locaux (option B du 2026-12-04)** — *en partie fait le 2026-12-04 : brique et parpaing 200 mm enduits ; restent parpaing 150 mm, cloison en briquette* : traduire la liste « Préréglage » de Pascal (aujourd'hui « Exterior CMU 8" — stucco », etc.) et ajouter parpaing 150 mm et 200 mm enduit, brique, cloison en briquette… Touche le code de Pascal (`wall-assembly.ts`) et les métrés (baseline) : à planifier.
 - ~~**Guides pas à pas pour les autres points de l'onglet Contrôles**~~ : fait le 2026-12-04.
 - **PDF des tableaux (M23)** : faire passer à la ligne une désignation trop longue au lieu de la couper par « … » (mise en page commune aux métrés et au DQE).

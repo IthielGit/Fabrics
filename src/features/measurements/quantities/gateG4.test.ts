@@ -12,7 +12,7 @@ import type { CanvasElement, FabricsDocument, Level } from '../../../types/docum
 import { house01, house02, planDocument, spec } from '../../scene/migrate/fixtureDocuments'
 import { fabricsToScene } from '../../scene/migrate/fromFabrics'
 import { settleScene } from '../../scene/settle'
-import { sceneToFabricsView } from '../../scene/view/toFabricsView'
+import { readPlan } from '../../scene/view/planReading'
 import { fr } from '../../../i18n/fr'
 import { computeBuildingMeasurements } from '../measurements'
 import { metresWarnings } from '../warnings'
@@ -27,7 +27,7 @@ const levels: Level[] = [{ id: L, name: 'RDC', elevation: 0, height: 3000, slabT
 
 function viaScene(doc: FabricsDocument) {
   const scene = settleScene(fabricsToScene(doc).scene)
-  return { scene, document: sceneToFabricsView(scene) }
+  return { scene, document: readPlan(scene) }
 }
 
 const wall = (length: number, height = 3000): CanvasElement => ({

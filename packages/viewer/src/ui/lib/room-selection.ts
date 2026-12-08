@@ -7,6 +7,8 @@ import {
   createRoomTopologyIndex,
   getWallArcData,
   getWallFaceOffsets,
+  matchableRoomZones,
+  matchRoomsToZones,
   type MultiPolygon,
   roomClearPolygon,
   type TopologyRoom,
@@ -368,36 +370,14 @@ export class RoomSelectionIndex {
     if (geometryChanged || candidatesChanged) {
       this.revision = topology?.revision ?? -1
       const previous = new Map(this.geometry.map((room) => [room.key.zoneId, room]))
-      const matched = new Set<string>()
-      const zones = candidates
-        .filter(
-          (node): node is ZoneNode =>
-            node.type === 'zone' &&
-            node.spaceRole === 'room' &&
-            node.enclosureStatus !== 'open' &&
-            !isMezzanineZone(node),
-        )
-        .sort((a, b) => a.id.localeCompare(b.id))
-      this.geometry = (topology?.rooms ?? []).flatMap((room) => {
-        const boundaryIds = [...new Set(room.spans.map((span) => span.boundaryId))].sort().join('|')
-        const available = zones.filter((zone) => !matched.has(zone.id))
-        const zone =
-          available.find(
-            (node) =>
-              [...node.boundaryWallIds, ...node.boundarySeparatorIds].sort().join('|') ===
-              boundaryIds,
-          ) ??
-          available.find(
-            (node) =>
-              !!node.seed && containsPoint([{ outer: room.polygon, holes: room.holes }], node.seed),
-          )
-        if (!zone) return []
-        matched.add(zone.id)
-        return [
+      const zones = matchableRoomZones(
+        candidates.filter((node): node is ZoneNode => node.type === 'zone'),
+      )
+      this.geometry = matchRoomsToZones(topology?.rooms ?? [], zones).map(
+        ({ room, zone }) =>
           (!geometryChanged && previous.get(zone.id)) ||
-            describeRoomGeometry(this.levelId, room, zone),
-        ]
-      })
+          describeRoomGeometry(this.levelId, room, zone),
+      )
       const context = topology?.rooms[0]?.context
       if (context)
         for (const zone of candidates) {

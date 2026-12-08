@@ -1,10 +1,13 @@
 /**
- * Scène Pascal (m) → vue `FabricsDocument` (mm) pour l'éditeur actuel (ADR 0004). Fonction pure.
+ * Lecture du plan (M24 bis U5f, D88) : la scène (m) lue en `FabricsDocument` (mm) pour les métrés, le
+ * DQE, les cotes, les exports et les vues. Fonction pure, **à sens unique** : on écrit dans la scène,
+ * jamais dans cette lecture, qui n'est jamais enregistrée. Seule fonction qui lit un plan ainsi ; garde :
+ * `src/architecture.test.ts` (« lecture du plan à sens unique »).
  *
- * Inverse exact de `fabricsToScene` : un plan converti puis relu redonne le même document, au
- * millionième de mm près. La vue n'est jamais enregistrée : la scène reste la seule source.
+ * Un plan converti par l'ancien chemin retour (`fabricsToScene`, retiré avec l'éditeur Konva des plans
+ * en U6) puis relu redonne le même document, au millionième de mm près.
  */
-import { type AnyNode, type AnyNodeId, DEFAULT_LEVEL_HEIGHT, DEFAULT_WALL_THICKNESS, getLevelElevations } from '@fabrics/core'
+import { type AnyNode, type AnyNodeId, DEFAULT_WALL_THICKNESS, getLevelElevations, LEGACY_LEVEL_HEIGHT } from '@fabrics/core'
 import type {
   CanvasElement,
   FabricsDocument,
@@ -109,7 +112,7 @@ function northAngleOf(scene: PlanScene, legacy: number | undefined): number {
   return typeof rotation === 'number' ? northAngleOfRotation(rotation) : (legacy ?? 0)
 }
 
-export function sceneToFabricsView(scene: PlanScene): FabricsDocument {
+export function readPlan(scene: PlanScene): FabricsDocument {
   const { nodes } = scene
   const building = nodes[BUILDING_ID]
   const settings = (building?.metadata?.fabrics ?? {}) as {
@@ -137,7 +140,7 @@ export function sceneToFabricsView(scene: PlanScene): FabricsDocument {
   for (const node of levelNodes) {
     const meta = metaOf(node) as (FabricsNodeMeta & { slabThickness: number }) | undefined
     const stacked = elevations.get(node.id)
-    const height = mToMm(stacked?.height ?? (node.height as number | undefined) ?? DEFAULT_LEVEL_HEIGHT)
+    const height = mToMm(stacked?.height ?? (node.height as number | undefined) ?? LEGACY_LEVEL_HEIGHT)
     const elevation = roundMm(mToMm(stacked?.baseY ?? 0))
     const slabThickness = meta ? mToMm(meta.slabThickness) : NATIVE_SLAB_THICKNESS_MM
     levels.push({ id: meta?.id ?? node.id, name: meta ? (node.name ?? '') : nativeElementName(node), elevation, height, slabThickness })
@@ -285,7 +288,7 @@ export function sceneToFabricsView(scene: PlanScene): FabricsDocument {
       thickness: mToMm((first.thickness as number | undefined) ?? DEFAULT_WALL_THICKNESS),
       height:
         first.height === undefined || first.height === null
-          ? (levelHeights.get(levelNodeOf(first, nodes)?.id ?? '') ?? mToMm(DEFAULT_LEVEL_HEIGHT))
+          ? (levelHeights.get(levelNodeOf(first, nodes)?.id ?? '') ?? mToMm(LEGACY_LEVEL_HEIGHT))
           : mToMm(first.height as number),
       ...(meta.props as { fill: string; material?: WallElement['material'] }),
       ...wallLayersOf(first),

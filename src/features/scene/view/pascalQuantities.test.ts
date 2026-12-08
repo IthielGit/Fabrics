@@ -6,7 +6,7 @@ import type { FabricsDocument } from '../../../types/document'
 import { fabricsToScene } from '../migrate/fromFabrics'
 import type { PlanScene, SceneNodeData } from '../sceneTypes'
 import { settleScene } from '../settle'
-import { sceneToFabricsView } from './toFabricsView'
+import { readPlan } from './planReading'
 
 function sceneWith(...nodes: { id: string; parentId: string | null; children?: string[] }[]): PlanScene {
   const doc: FabricsDocument = {
@@ -35,7 +35,7 @@ describe('toiture de Pascal dans les métrés', () => {
   const scene = sceneWith(roof, { ...segment, parentId: roof.id })
 
   it('deux pans 8000 × 6000, 35°, débord 500 mm → 76,91 m² sur le niveau de la toiture', () => {
-    const building = computeBuildingMeasurements(sceneToFabricsView(scene))
+    const building = computeBuildingMeasurements(readPlan(scene))
     const [rdc, etage] = building.levels
     expect(rdc.measurements.roofs).toEqual([])
     const [m] = etage.measurements.roofs
@@ -52,7 +52,7 @@ describe('escalier de Pascal dans les métrés', () => {
   it('escalier droit de 16 marches, 2700 mm, volée de 4000 mm', () => {
     const flight = StairSegmentNode.parse({ id: 'sseg_vol', segmentType: 'stair', width: 0.9, length: 4, height: 2.7, stepCount: 16 })
     const stair = StairNode.parse({ id: 'stair_esc', parentId: 'level_L0', name: 'Escalier', stairType: 'straight', children: [flight.id] })
-    const building = computeBuildingMeasurements(sceneToFabricsView(sceneWith(stair, { ...flight, parentId: stair.id })))
+    const building = computeBuildingMeasurements(readPlan(sceneWith(stair, { ...flight, parentId: stair.id })))
     const [m] = building.levels[0].measurements.stairs
     expect(m).toMatchObject({ id: 'stair_esc', shape: 'straight', width: 900, rise: 2700, risers: 16, treads: 15, treadDepth: 250, status: 'ok' })
     expect(m.riserHeight).toBeCloseTo(168.75, 9)
@@ -64,7 +64,7 @@ describe('escalier de Pascal dans les métrés', () => {
     const b = StairSegmentNode.parse({ id: 'sseg_b', segmentType: 'stair', width: 1, length: 2, height: 1.35, stepCount: 8, attachmentSide: 'left' })
     const stair = StairNode.parse({ id: 'stair_l', parentId: 'level_L0', stairType: 'straight', children: [a.id, landing.id, b.id] })
     const scene = sceneWith(stair, { ...a, parentId: stair.id }, { ...landing, parentId: stair.id }, { ...b, parentId: stair.id })
-    const [m] = computeBuildingMeasurements(sceneToFabricsView(scene)).levels[0].measurements.stairs
+    const [m] = computeBuildingMeasurements(readPlan(scene)).levels[0].measurements.stairs
     expect(m).toMatchObject({ shape: 'l', risers: 16, treads: 14, rise: 2700, treadDepth: 250 })
   })
 })

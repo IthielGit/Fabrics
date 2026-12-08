@@ -15,7 +15,7 @@ import type { QuantityCode } from '../measurements/quantities/types'
 import { house01, house02 } from '../scene/migrate/fixtureDocuments'
 import { fabricsToScene } from '../scene/migrate/fromFabrics'
 import { settleScene } from '../scene/settle'
-import { sceneToFabricsView } from '../scene/view/toFabricsView'
+import { readPlan } from '../scene/view/planReading'
 import { buildFabricsIfc } from './exportIfc'
 import { importIfc } from './importIfc'
 
@@ -34,11 +34,11 @@ const WITHIN_TOLERANCE: QuantityCode[] = ['slab.area', 'slab.volume']
 describe.each(SETS)('réimport de %s', (_name, create) => {
   it('mêmes niveaux, mêmes métrés (murs, ouvertures, pièces exacts ; dalles à moins de 0,1 %)', async () => {
     const scene = settleScene(fabricsToScene(create()).scene)
-    const view = sceneToFabricsView(scene)
+    const view = readPlan(scene)
     const before = computeQuantities({ document: view, scene }).geometric
     const { ifc } = buildFabricsIfc(scene, { projectName: 'Essai', labels: { levelSlab: 'Dalle' }, timestamp: NOW })
     const { scene: back } = await importIfc(new TextEncoder().encode(ifc), { wasmPath: WASM })
-    const backView = sceneToFabricsView(back)
+    const backView = readPlan(back)
     const after = computeQuantities({ document: backView, scene: back }).geometric
 
     const levels = (doc: FabricsDocument) => (doc.levels ?? []).map((l) => [l.name, l.elevation, l.height])

@@ -132,7 +132,7 @@ describe('clear_scene', () => {
     expect(guarded.saves.at(-1)).toEqual({ nodeCount: 3, allowSceneWipe: true })
 
     const level = Object.values(bridge.getNodes()).find((node) => node.type === 'level')!
-    expect((level as { height?: number }).height).toBe(2.5)
+    expect((level as { height?: number }).height).toBe(2.8)
     const wall = await call('add_wall', { levelId: level.id, start: [0, 0], end: [3, 0] })
     expect(wall.isError).toBe(false)
 

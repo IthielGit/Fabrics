@@ -2,6 +2,7 @@
 // Comparaison par identifiant d'élément : ajouté, modifié (une propriété au moins diffère), supprimé.
 
 import type { CanvasElement, FabricsDocument } from '../../types/document'
+import { deepEqual } from '../scene/deepEqual'
 
 export interface VersionChanges {
   added: ReadonlySet<string>
@@ -14,22 +15,6 @@ export interface VersionChanges {
 export const CHANGE_COLORS = { added: '#059669', modified: '#d97706', removed: '#dc2626' } as const
 
 export const NO_CHANGES: VersionChanges = { added: new Set(), modified: new Set(), removed: [] }
-
-/** Égalité de valeurs JSON, sans tenir compte de l'ordre des clés (la base peut les réordonner). */
-export function sameJson(a: unknown, b: unknown): boolean {
-  if (a === b) return true
-  if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return false
-  if (Array.isArray(a) !== Array.isArray(b)) return false
-  if (Array.isArray(a) && Array.isArray(b)) {
-    return a.length === b.length && a.every((item, index) => sameJson(item, b[index]))
-  }
-  const left = a as Record<string, unknown>
-  const right = b as Record<string, unknown>
-  // Une clé absente et une clé `undefined` sont équivalentes (le JSON ne garde pas les `undefined`).
-  const keys = new Set([...Object.keys(left), ...Object.keys(right)])
-  for (const key of keys) if (!sameJson(left[key], right[key])) return false
-  return true
-}
 
 /**
  * Ce qui a changé de `before` à `after`. Sans version précédente (`before` nul, première version du
@@ -45,7 +30,7 @@ export function diffVersions(before: FabricsDocument | null, after: FabricsDocum
     current.add(element.id)
     const old = previous.get(element.id)
     if (!old) added.add(element.id)
-    else if (!sameJson(old, element)) modified.add(element.id)
+    else if (!deepEqual(old, element)) modified.add(element.id)
   }
   const removed = before.elements.filter((element) => !current.has(element.id))
   return { added, modified, removed }

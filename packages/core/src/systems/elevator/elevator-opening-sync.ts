@@ -8,11 +8,11 @@ import type {
   SurfaceHoleMetadata,
 } from '../../schema'
 import { resolveElevatorServiceLevels } from './elevator-service'
+import { DEFAULT_ELEVATOR_SHAFT_WALL_THICKNESS } from '../../defaults'
 
 type Point2D = [number, number]
 
 const ELEVATOR_OPENING_PADDING = 0.08
-const DEFAULT_ELEVATOR_SHAFT_WALL_THICKNESS = 0.09
 
 function pointsEqual(a: Point2D, b: Point2D, tolerance = 1e-5) {
   const dx = a[0] - b[0]

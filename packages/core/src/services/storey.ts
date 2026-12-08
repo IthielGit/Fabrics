@@ -15,7 +15,7 @@ import {
 } from '../systems/slab/slab-support'
 import { getWallChordFractionAt } from '../systems/wall/wall-curve'
 import { resolveWallTop } from '../systems/wall/wall-top'
-import { DEFAULT_LEVEL_HEIGHT } from './level-height'
+import { DEFAULT_LEVEL_HEIGHT, LEGACY_LEVEL_HEIGHT } from '../defaults'
 
 /**
  * Gap kept between a ceiling's stored height and its clamp bound (storey
@@ -29,11 +29,11 @@ export const EXPLODED_GAP = 5
 
 /**
  * Stored storey height in meters (floor-to-floor). Falls back to
- * {@link DEFAULT_LEVEL_HEIGHT} for unmigrated legacy levels whose `height`
+ * {@link LEGACY_LEVEL_HEIGHT} for unmigrated legacy levels whose `height`
  * field is absent.
  */
 export function getStoredLevelHeight(level: Pick<LevelNode, 'height'>): number {
-  return level.height ?? DEFAULT_LEVEL_HEIGHT
+  return level.height ?? LEGACY_LEVEL_HEIGHT
 }
 
 export type LevelElevation = {

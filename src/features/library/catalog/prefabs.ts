@@ -7,7 +7,7 @@ import { SETS, member, type PrefabOpening, type SetDef, type SetMember } from '.
 // L'emprise (`width` × `depth`) est la face intérieure du mur ; le mur est posé autour.
 
 /** Épaisseur des murs des pièces préfabriquées, en mm. */
-export const PREFAB_WALL_THICKNESS = 200
+export const PREFAB_SHELL_THICKNESS = 200
 
 interface BoxOptions {
   rotation?: number
@@ -45,7 +45,7 @@ function prefab(
     width,
     depth,
     members,
-    shell: { thickness: PREFAB_WALL_THICKNESS, openings },
+    shell: { thickness: PREFAB_SHELL_THICKNESS, openings },
   }
 }
 

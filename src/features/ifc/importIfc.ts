@@ -7,7 +7,7 @@ import type { Project } from '../../types/document'
 import { createPlanProject } from '../documents/createProject'
 import { adoptForeignScene } from '../scene/foreignScene'
 import type { PlanScene, SceneNodeData } from '../scene/sceneTypes'
-import { sceneToFabricsView } from '../scene/view/toFabricsView'
+import { readPlan } from '../scene/view/planReading'
 import { ifcImportReport, type IfcImportReport } from './importReport'
 
 export interface IfcImportOptions {
@@ -41,5 +41,5 @@ export async function importIfc(bytes: Uint8Array, options: IfcImportOptions = {
 /** Nouveau projet Plan d'une scène importée (D22-6) : la scène est la source de vérité (D79). */
 export function importedPlanProject(name: string, scene: PlanScene, now: Date = new Date()): Project {
   const iso = now.toISOString()
-  return { id: crypto.randomUUID(), name, kind: 'plan', document: sceneToFabricsView(scene), scene, createdAt: iso, updatedAt: iso }
+  return { id: crypto.randomUUID(), name, kind: 'plan', document: readPlan(scene), scene, createdAt: iso, updatedAt: iso }
 }

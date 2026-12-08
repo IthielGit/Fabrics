@@ -44,12 +44,12 @@ import {
 import { buildCurtainWallFloorplan } from './curtain-wall-floorplan'
 import { hasWallCurveBlockingChildren } from './curve-eligibility'
 import { buildRailingWallFloorplan } from './railing-wall-floorplan'
+import { FLOORPLAN_MIN_VISIBLE_WALL_THICKNESS } from '@fabrics/core/defaults'
 
 // Same constants the legacy `getFloorplanWall` uses (editor/lib/floorplan/walls.ts).
 // Slightly exaggerates thin walls so the 2D plan stays legible without
 // drifting from BIM data. Inlined to keep nodes/wall self-contained.
 const FLOORPLAN_WALL_THICKNESS_SCALE = 1.18
-const FLOORPLAN_MIN_VISIBLE_WALL_THICKNESS = 0.13
 const FLOORPLAN_MAX_EXTRA_THICKNESS = 0.035
 const FLOORPLAN_SELECTION_HATCH_SPACING = 0.12
 const FLOORPLAN_SELECTED_WALL_STROKE_WIDTH = 0.03

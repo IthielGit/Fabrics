@@ -18,7 +18,7 @@ import { keepNativeNodes } from './nativeNodes'
 import { emitModelChanged } from './modelEvents'
 import type { PlanScene } from './sceneTypes'
 import { settleScene } from './settle'
-import { sceneToFabricsView } from './view/toFabricsView'
+import { readPlan } from './view/planReading'
 import {
   applySceneDiff,
   changedNodeIdsOf,
@@ -74,7 +74,7 @@ export function rebuildScene(previous: PlanScene, previousView: FabricsDocument,
 
 /** Vue recalculée, en gardant les objets de `previous` qui n'ont pas changé (affichage rapide). */
 export function viewOfScene(scene: PlanScene, previous?: FabricsDocument | null): FabricsDocument {
-  const view = sceneToFabricsView(scene)
+  const view = readPlan(scene)
   if (!previous) return view
   const elements = reuse(previous.elements, view.elements)
   const levels = view.levels && previous.levels ? reuse(previous.levels, view.levels) : view.levels
@@ -163,7 +163,7 @@ export class SceneBinding {
       // l'éditeur affiche (sinon elle est en retard : on repart de l'affichage).
       const stored = this.host.getScene?.()
       const settled = stored ? settleScene(stored) : null
-      const view = settled ? sceneToFabricsView(settled) : null
+      const view = settled ? readPlan(settled) : null
       const scene = settled && view && deepEqual(view, local) ? settled : settled && view ? rebuildScene(settled, view, local) : planToScene(local)
       writeScene(this.ydoc, scene, SCENE_SEED_ORIGIN)
       this.adopt(scene, local, false)
@@ -172,7 +172,7 @@ export class SceneBinding {
       if (!shared) return
       const savedAt = readSceneSavedAt(this.ydoc)
       if (savedAt !== null && isLaterThan(this.host.getSavedAt?.(), savedAt)) {
-        const scene = rebuildScene(shared, sceneToFabricsView(shared), local)
+        const scene = rebuildScene(shared, readPlan(shared), local)
         applySceneDiff(this.ydoc, shared, scene, SCENE_SEED_ORIGIN)
         this.adopt(scene, local, false)
       } else {

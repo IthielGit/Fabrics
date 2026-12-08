@@ -1,5 +1,6 @@
 'use client'
 
+import { sameValue } from '../values'
 import type { TemporalState } from 'zundo'
 import { temporal } from 'zundo'
 import { create, type StateCreator, type StoreApi, type UseBoundStore } from 'zustand'
@@ -2035,31 +2036,8 @@ function sceneOperationPatchHasLiveConflict(
   return false
 }
 
-function areScenePatchValuesEqual(left: unknown, right: unknown): boolean {
-  // Compensation crosses JSON, which serializes both signed zeros as 0.
-  if (left === right) return true
-  if (typeof left !== typeof right || left === null || right === null) return false
-  if (Array.isArray(left) || Array.isArray(right)) {
-    return (
-      Array.isArray(left) &&
-      Array.isArray(right) &&
-      left.length === right.length &&
-      left.every((value, index) => areScenePatchValuesEqual(value, right[index]))
-    )
-  }
-  if (typeof left !== 'object' || typeof right !== 'object') return false
-  const leftRecord = left as Record<string, unknown>
-  const rightRecord = right as Record<string, unknown>
-  // Recorded compensation nodes have crossed JSON, which omits undefined properties.
-  const leftKeys = Object.keys(leftRecord).filter((key) => leftRecord[key] !== undefined)
-  const rightKeys = Object.keys(rightRecord).filter((key) => rightRecord[key] !== undefined)
-  if (leftKeys.length !== rightKeys.length) return false
-  return leftKeys.every(
-    (key) =>
-      Object.hasOwn(rightRecord, key) &&
-      areScenePatchValuesEqual(leftRecord[key], rightRecord[key]),
-  )
-}
+// Compensation crosses JSON (signed zeros as 0, undefined properties omitted): the shared equality.
+const areScenePatchValuesEqual = sameValue
 
 function parseSceneOperationPatchNode(value: unknown): AnyNode | null {
   const builtin = AnyNodeSchema.safeParse(value)

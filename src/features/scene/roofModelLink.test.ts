@@ -12,7 +12,7 @@ import type { PlanScene, SceneNodeData } from './sceneTypes'
 import { settleScene } from './settle'
 import { toStoredDocument } from './storedScene'
 import { pascalRoofPlan } from './view/roofPlanData'
-import { sceneToFabricsView } from './view/toFabricsView'
+import { readPlan } from './view/planReading'
 
 const base = fixtureBuildingScene([rdc, r1] as unknown as FixtureSpec[])
 
@@ -43,12 +43,12 @@ describe('plan de toiture lié au modèle (ROOMIT)', () => {
     expect(topTotal(base)).toBe(15072)
     const edited = editedInPascal(base, 1, 0.4)
     expect(topTotal(edited)).toBe(15272)
-    const plan = (scene: PlanScene) => sceneToFabricsView(scene).pascalQuantities!.roofs.reduce((s, r) => s + r.projectedArea, 0)
+    const plan = (scene: PlanScene) => readPlan(scene).pascalQuantities!.roofs.reduce((s, r) => s + r.projectedArea, 0)
     expect(plan(edited)).toBeGreaterThan(plan(base))
   })
 
   it('le projet enregistré ne contient que la scène : aucun plan de toiture gardé à part', async () => {
-    const stored = JSON.stringify((await toStoredDocument({ kind: 'plan', document: sceneToFabricsView(base), scene: base } as never)))
+    const stored = JSON.stringify((await toStoredDocument({ kind: 'plan', document: readPlan(base), scene: base } as never)))
     expect(stored).not.toContain('Pente')
     expect(stored).not.toContain('roof-top')
   })

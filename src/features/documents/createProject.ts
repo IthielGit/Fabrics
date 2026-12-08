@@ -61,6 +61,9 @@ export function createPlanProject(name: string, now: Date = new Date()): Project
   return newProject('plan', name, document, now)
 }
 
+/** Hauteur d'étage des plans d'exemple (mm) : ils sont dessinés pour elle (escaliers, toitures). */
+const EXAMPLE_LEVEL_HEIGHT = 2700
+
 /**
  * Plan d'exemple créé pour Fabrics : une maison à deux niveaux (rez-de-chaussée et étage) avec
  * pièces, murs, portes, fenêtres, escalier, meubles, cotes, ligne de coupe et toiture, pour voir
@@ -68,7 +71,7 @@ export function createPlanProject(name: string, now: Date = new Date()): Project
  */
 export function createExamplePlanProject(now: Date = new Date()): Project {
   const project = createPlanProject(fr.examplePlan.name, now)
-  const ground = project.document.levels![0]
+  const ground = { ...project.document.levels![0], height: EXAMPLE_LEVEL_HEIGHT }
   const upper = createLevel(fr.levels.floorName(1), ground.elevation + ground.height, ground.height, ground.slabThickness)
   project.document.levels = [ground, upper]
   project.document.elements = buildExampleElements({
@@ -88,7 +91,7 @@ export function createLargeHouseProject(now: Date = new Date()): Project {
   const project = createPlanProject(fr.largeHouse.name, now)
   // Format de page « Bâtiment » (40 × 30 m) : la maison, le garage, la véranda et la piscine y tiennent.
   project.document.page = { ...project.document.page, width: 40000, height: 30000 }
-  const levels = [project.document.levels![0]]
+  const levels = [{ ...project.document.levels![0], height: EXAMPLE_LEVEL_HEIGHT }]
   for (let n = 1; n <= 3; n++) {
     const below = levels[n - 1]
     levels.push(createLevel(fr.largeHouse.floorName(n), below.elevation + below.height, below.height, below.slabThickness))

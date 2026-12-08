@@ -4,10 +4,10 @@ import type {
   ElevatorNode,
   ElevatorShaftStyle,
 } from '../../schema'
+import { DEFAULT_ELEVATOR_SHAFT_WALL_THICKNESS } from '../../defaults'
 
 export type ElevatorDoorSide = 'left' | 'right'
 
-const DEFAULT_ELEVATOR_SHAFT_WALL_THICKNESS = 0.09
 export const ELEVATOR_MIN_CAB_DIMENSION = 0.8
 export const ELEVATOR_MIN_CAB_HEIGHT = 1.8
 export const ELEVATOR_MIN_WALL_THICKNESS = 0.04

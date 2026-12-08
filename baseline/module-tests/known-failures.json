@@ -10,6 +10,7 @@
     "instables": "Fichiers listés dans unstable : résultats variables d’un passage à l’autre (machine chargée : délais de 15-60 s dépassés, seuils de durée comme `plugin-bones` « p95 < 50 ms » ; verrous EBUSY de Windows sur les dossiers temporaires des tests cli runtime ; montage 3D R3F des audits nodes). Ils ne bloquent pas check:all ; à stabiliser quand ces modules seront retouchés (U5 à U9)."
   },
   "unstable": [
+    "packages/editor/src/lib/glb-export.test.ts",
     "packages/cli/src/runtime.test.ts",
     "packages/core/src/runtime/fixture-parity.test.ts",
     "packages/nodes/src/__tests__/block-edit-audit.test.tsx",

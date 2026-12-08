@@ -12,6 +12,7 @@
 // Les valeurs sont des valeurs JSON « atomiques » : une liste comme `points` est remplacée en entier.
 // Deux personnes qui modifient deux propriétés différentes d'un même élément ne s'écrasent pas.
 
+import { sameValue } from '@fabrics/core/values'
 import * as Y from 'yjs'
 import type { CanvasElement, FabricsDocument, Level } from '../../types/document'
 
@@ -147,11 +148,7 @@ export function syncFlatMap(map: Y.Map<Json>, previous: object | undefined, next
   }
 }
 
-export function sameValue(a: Json, b: Json): boolean {
-  if (a === b) return true
-  if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return false
-  return JSON.stringify(a) === JSON.stringify(b)
-}
+export { sameValue }
 
 /** Synchronise une liste ordonnée d'objets identifiés (éléments ou niveaux). */
 function syncCollection(

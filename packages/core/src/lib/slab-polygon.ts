@@ -7,6 +7,7 @@ import {
   getWallBodyLine,
   getWallFaceOffsets,
 } from '../systems/wall/wall-frame'
+import { DEFAULT_SLAB_THICKNESS } from '../defaults'
 
 /**
  * Render-time slab polygon rules.
@@ -85,7 +86,6 @@ const MIN_SUBEDGE_LENGTH = 0.05
 const WALL_LATERAL_TIE_EPSILON = 0.02
 const CURVED_WALL_SAMPLE_SEGMENTS = 32
 const SLAB_SEAM_ELEVATION_EPSILON = 1e-4
-const DEFAULT_SLAB_THICKNESS = 0.05
 /**
  * A non-recessed slab whose underside (`elevation − thickness`) rises
  * above the level plane by more than this is a floating deck: it keeps

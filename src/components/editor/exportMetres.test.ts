@@ -8,7 +8,7 @@ import { pdfContentStreams } from '../../features/export/pdfText'
 import { building01 } from '../../features/scene/migrate/fixtureDocuments'
 import { fabricsToScene } from '../../features/scene/migrate/fromFabrics'
 import { settleScene } from '../../features/scene/settle'
-import { sceneToFabricsView } from '../../features/scene/view/toFabricsView'
+import { readPlan } from '../../features/scene/view/planReading'
 import type { Project } from '../../types/document'
 
 const downloadBlob = vi.fn()
@@ -16,7 +16,7 @@ vi.mock('../../lib/download', () => ({ downloadBlob: (...args: unknown[]) => dow
 const { exportMetres } = await import('./exportMetres')
 
 const scene = settleScene(fabricsToScene(building01()).scene)
-const project: Project = { id: 'imm', name: 'IMM-01', kind: 'plan', document: sceneToFabricsView(scene), scene, createdAt: '', updatedAt: '' }
+const project: Project = { id: 'imm', name: 'IMM-01', kind: 'plan', document: readPlan(scene), scene, createdAt: '', updatedAt: '' }
 const base = { format: 'pdf' as const, version: 'execution' as const, includeFurniture: true, fileName: 'Immeuble', sheet: 'a4' as const, orientation: 'landscape' as const }
 
 beforeEach(() => downloadBlob.mockReset())

@@ -6,7 +6,9 @@ import { DEFAULT_WALL_HEIGHT } from '../systems/wall/wall-footprint'
 // both sides only reference the other inside function bodies.
 import { CEILING_CLAMP_MARGIN, getCeilingClampBound } from './storey'
 
-export const DEFAULT_LEVEL_HEIGHT = 2.5
+import { DEFAULT_LEVEL_HEIGHT, LEGACY_LEVEL_HEIGHT } from '../defaults'
+
+export { DEFAULT_LEVEL_HEIGHT, LEGACY_LEVEL_HEIGHT }
 
 /**
  * Effective ceiling height in level-local meters. An explicit stored
@@ -25,7 +27,8 @@ export function resolveCeilingHeight(
     typeof ceiling.parentId === 'string'
       ? getCeilingClampBound(ceiling.parentId, nodes, ceiling.polygon)
       : Number.POSITIVE_INFINITY
-  return Number.isFinite(bound) ? bound : DEFAULT_LEVEL_HEIGHT - CEILING_CLAMP_MARGIN
+  // Unresolvable level: legacy data, read with the legacy storey height (D90).
+  return Number.isFinite(bound) ? bound : LEGACY_LEVEL_HEIGHT - CEILING_CLAMP_MARGIN
 }
 
 export function deriveLegacyLevelHeight(
@@ -33,7 +36,7 @@ export function deriveLegacyLevelHeight(
   nodes: Record<AnyNodeId, AnyNode>,
 ): number {
   const level = nodes[levelId as LevelNode['id']] as LevelNode | undefined
-  if (!level) return DEFAULT_LEVEL_HEIGHT
+  if (!level) return LEGACY_LEVEL_HEIGHT
 
   const levelChildren = (level.children ?? [])
     .map((childId) => nodes[childId as keyof typeof nodes])
@@ -48,7 +51,7 @@ export function deriveLegacyLevelHeight(
       // Absence here is the PRE-migration legacy schema default (2.5), not
       // follows-mode — this derivation runs before the level has a height
       // for a follows-mode bound to track.
-      const height = (child as CeilingNode).height ?? DEFAULT_LEVEL_HEIGHT
+      const height = (child as CeilingNode).height ?? LEGACY_LEVEL_HEIGHT
       if (height > maxTop) maxTop = height
     } else if (child.type === 'wall') {
       const wall = child as WallNode
@@ -77,7 +80,7 @@ export function deriveLegacyLevelHeight(
     }
   }
 
-  return maxTop > 0 ? maxTop : DEFAULT_LEVEL_HEIGHT
+  return maxTop > 0 ? maxTop : LEGACY_LEVEL_HEIGHT
 }
 
 /**

@@ -26,8 +26,12 @@ type SceneHistoryDraft = {
   suspended: boolean
 }
 
-/** Structural equality for node field values (plain data: arrays, objects, primitives). */
-function sameValue(a: unknown, b: unknown): boolean {
+/**
+ * Structural equality for node field values (plain data: arrays, objects, primitives). Unlike the
+ * shared `sameValue` (`values.ts`), a key holding `undefined` is not the same as an absent key: an
+ * undo draft must restore a field that was cleared.
+ */
+function strictSameValue(a: unknown, b: unknown): boolean {
   if (a === b) return true
   if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return false
   if (Array.isArray(a) !== Array.isArray(b)) return false
@@ -35,7 +39,7 @@ function sameValue(a: unknown, b: unknown): boolean {
   const bKeys = Object.keys(b)
   if (aKeys.length !== bKeys.length) return false
   return aKeys.every((key) =>
-    sameValue((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key]),
+    strictSameValue((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key]),
   )
 }
 
@@ -147,7 +151,7 @@ function heldHostEntries(
   nodes: NodeMap,
 ): Array<[AnyNodeId, { baseline: unknown; carried: unknown }]> {
   return [...draft.hostEntries].filter(
-    ([hostId, entry]) => nodes[hostId] && sameValue(hostEntry(nodes, hostId, id), entry.carried),
+    ([hostId, entry]) => nodes[hostId] && strictSameValue(hostEntry(nodes, hostId, id), entry.carried),
   )
 }
 
@@ -176,24 +180,24 @@ export function noteSceneHistoryDraftWrite(before: NodeMap, after: NodeMap): voi
     for (const hostId of hosts) {
       const was = hostEntry(before, hostId, id)
       const now = hostEntry(after, hostId, id)
-      if (sameValue(was, now)) continue
+      if (strictSameValue(was, now)) continue
       const held = draft.hostEntries.get(hostId)
-      const baseline = held && sameValue(held.carried, was) ? held.baseline : was
-      if (sameValue(baseline, now)) draft.hostEntries.delete(hostId)
+      const baseline = held && strictSameValue(held.carried, was) ? held.baseline : was
+      if (strictSameValue(baseline, now)) draft.hostEntries.delete(hostId)
       else draft.hostEntries.set(hostId, { baseline, carried: now })
     }
     if (previous === next) continue
     for (const key of new Set([...Object.keys(previous), ...Object.keys(next)])) {
-      if (sameValue(previous[key], next[key])) continue
+      if (strictSameValue(previous[key], next[key])) continue
       const held =
         key === 'metadata'
           ? heldFields(draft, before[id]!).find(([name]) => name === key)?.[1]
           : draft.owned.get(key)
       const baseline =
-        held && sameValue(held.carried, previous[key])
+        held && strictSameValue(held.carried, previous[key])
           ? held.baseline
           : { present: Object.hasOwn(previous, key), value: previous[key] }
-      if (baseline.present === Object.hasOwn(next, key) && sameValue(baseline.value, next[key])) {
+      if (baseline.present === Object.hasOwn(next, key) && strictSameValue(baseline.value, next[key])) {
         draft.owned.delete(key)
       } else {
         draft.owned.set(key, { baseline, carried: next[key] })
@@ -209,7 +213,7 @@ export function noteSceneHistoryDraftWrite(before: NodeMap, after: NodeMap): voi
 function heldFields(draft: SceneHistoryDraft, live: AnyNode): Array<[string, OwnedField]> {
   const values = live as unknown as Record<string, unknown>
   return [...draft.owned].flatMap(([key, field]): Array<[string, OwnedField]> => {
-    if (sameValue(values[key], field.carried)) return [[key, field]]
+    if (strictSameValue(values[key], field.carried)) return [[key, field]]
     if (key !== 'metadata') return []
     const current = values[key] as Record<string, unknown> | undefined
     const carried = field.carried as Record<string, unknown> | undefined
@@ -221,7 +225,7 @@ function heldFields(draft: SceneHistoryDraft, live: AnyNode): Array<[string, Own
     // Retain ownership of unchanged carry keys without masking that writer's additions.
     const heldKeys = [...new Set([...Object.keys(baseline), ...Object.keys(carried)])].filter(
       (name) =>
-        !sameValue(baseline[name], carried[name]) && sameValue(current[name], carried[name]),
+        !strictSameValue(baseline[name], carried[name]) && strictSameValue(current[name], carried[name]),
     )
     if (heldKeys.length === 0) return []
     const restored = { ...current }
@@ -392,7 +396,7 @@ export function withDraftsRestored(before: NodeMap, after: NodeMap): NodeMap | n
       if (!jumped) continue
       for (const [hostId, { carried }] of heldHostEntries(draft, id, before)) {
         const host = (result ?? after)[hostId]
-        if (!host || sameValue(hostEntry(result ?? after, hostId, id), carried)) continue
+        if (!host || strictSameValue(hostEntry(result ?? after, hostId, id), carried)) continue
         result ??= { ...after }
         result[hostId] = withHostEntry(host, id, carried)
       }
@@ -401,7 +405,7 @@ export function withDraftsRestored(before: NodeMap, after: NodeMap): NodeMap | n
       const held = [...heldEntries]
         .map(([key]) => key)
         .filter(
-          (key) => !sameValue(values[key], (jumped as unknown as Record<string, unknown>)[key]),
+          (key) => !strictSameValue(values[key], (jumped as unknown as Record<string, unknown>)[key]),
         )
       if (held.length === 0) continue
       result ??= { ...after }

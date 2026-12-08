@@ -10,12 +10,12 @@ import { computeBuildingMeasurements } from '../measurements/measurements'
 import { metresWarnings } from '../measurements/warnings'
 import { fixtureScene, type FixtureSpec } from './fixturePlan'
 import { pascalLevelSymbols } from './view/levelPlanSymbols'
-import { sceneToFabricsView } from './view/toFabricsView'
+import { readPlan } from './view/planReading'
 
 const m2 = (mm2: number) => Math.round(mm2 / 1e4) / 100
 
 const scene = fixtureScene(spec as unknown as FixtureSpec)
-const view = sceneToFabricsView(scene)
+const view = readPlan(scene)
 const metres = computeBuildingMeasurements(view)
 const level = metres.levels[0].measurements
 

@@ -7,7 +7,7 @@ import type { CanvasElement, Level } from '../../types/document'
 import { planDocument } from '../scene/migrate/fixtureDocuments'
 import { fabricsToScene } from '../scene/migrate/fromFabrics'
 import { settleScene } from '../scene/settle'
-import { sceneToFabricsView } from '../scene/view/toFabricsView'
+import { readPlan } from '../scene/view/planReading'
 import type { WorkItem } from './model'
 import { projectEstimate } from './projectEstimate'
 import { EMPTY_FILTER, type PricingRule } from './rules'
@@ -30,7 +30,7 @@ function rule(id: string, patch: Partial<PricingRule>): PricingRule {
 
 describe('projectEstimate (plan via la scène Pascal)', () => {
   const scene = settleScene(fabricsToScene(planDocument(levels, elements)).scene)
-  const document = sceneToFabricsView(scene)
+  const document = readPlan(scene)
 
   it('chiffre la surface nette du mur et la fenêtre à partir du métré de M21', () => {
     const { estimate, quantities } = projectEstimate({

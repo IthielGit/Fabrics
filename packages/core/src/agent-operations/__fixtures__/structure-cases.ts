@@ -621,7 +621,7 @@ export const ADD_LEVEL_CASES: AgentToolCase[] = [
     input: { name: 'Attic' },
     context: { activeLevelId: 'level_ground' },
     expect: {
-      result: { ok: true, buildingId: 'building_house', floorIndex: 2, name: 'Attic', height: 2.5 },
+      result: { ok: true, buildingId: 'building_house', floorIndex: 2, name: 'Attic', height: 2.8 },
     },
   },
   {

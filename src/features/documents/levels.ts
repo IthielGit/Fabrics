@@ -1,19 +1,20 @@
+import { DEFAULT_LEVEL_HEIGHT } from '@fabrics/core/defaults'
 import type { CanvasElement, Level } from '../../types/document'
 import { cloneElements } from './elements'
 import { includeWallOpenings } from './wallOpenings'
 
-/** Hauteur d'étage par défaut, en mm. */
-export const DEFAULT_LEVEL_HEIGHT = 2700
-/** Épaisseur de dalle par défaut, en mm. */
-export const DEFAULT_SLAB_THICKNESS = 200
+/** Hauteur d'étage par défaut, en mm : celle du moteur, seule valeur (2,80 m, U5c B7). */
+export const LEVEL_HEIGHT_MM = Math.round(DEFAULT_LEVEL_HEIGHT * 1000)
+/** Épaisseur de la dalle structurelle d'un niveau (métrés, M21), en mm. */
+export const LEVEL_SLAB_THICKNESS = 200
 /** Hauteur d'étage minimale acceptée, en mm. */
 export const MIN_LEVEL_HEIGHT = 100
 
 export function createLevel(
   name: string,
   elevation: number,
-  height: number = DEFAULT_LEVEL_HEIGHT,
-  slabThickness: number = DEFAULT_SLAB_THICKNESS,
+  height: number = LEVEL_HEIGHT_MM,
+  slabThickness: number = LEVEL_SLAB_THICKNESS,
 ): Level {
   return { id: crypto.randomUUID(), name, elevation, height, slabThickness }
 }

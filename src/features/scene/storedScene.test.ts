@@ -11,7 +11,7 @@ import { isSceneDocument, toStoredDocument } from './storedScene'
 // Conversions chargées à la demande par `storedScene` (lot Performance 2) : préchargées ici pour que
 // leur premier chargement ne compte pas dans le délai d'un test.
 import './sceneBinding'
-import './view/toFabricsView'
+import './view/planReading'
 
 const idb = new Map<string, unknown>()
 vi.mock('idb-keyval', () => ({

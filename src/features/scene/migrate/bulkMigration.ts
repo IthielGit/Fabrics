@@ -11,7 +11,7 @@ import { migrateFabricsDocument, type StoredProject } from '../../documents/migr
 import { computeBuildingMeasurements } from '../../measurements/measurements'
 import { deepEqual, planToScene } from '../sceneBinding'
 import { isSceneDocument, sceneDocumentOf, type SceneDocument } from '../storedScene'
-import { sceneToFabricsView } from '../view/toFabricsView'
+import { readPlan } from '../view/planReading'
 
 export type PlanMigrationOutcome =
   | { status: 'skipped'; reason: 'design' | 'already-scene' }
@@ -30,7 +30,7 @@ export function migrateStoredPlan(project: Pick<StoredProject, 'kind' | 'documen
     return { status: 'refused', reason: 'error', detail: error instanceof Error ? error.message : String(error) }
   }
   const measuredBefore = computeBuildingMeasurements(before)
-  const measuredAfter = computeBuildingMeasurements(sceneToFabricsView((JSON.parse(JSON.stringify(document)) as SceneDocument).scene))
+  const measuredAfter = computeBuildingMeasurements(readPlan((JSON.parse(JSON.stringify(document)) as SceneDocument).scene))
   if (!deepEqual(measuredBefore, measuredAfter)) {
     return { status: 'refused', reason: 'measurements-changed', detail: firstDifference(measuredBefore, measuredAfter) }
   }

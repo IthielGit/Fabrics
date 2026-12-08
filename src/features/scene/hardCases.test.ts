@@ -13,7 +13,7 @@ import type { FabricsDocument } from '../../types/document'
 import { fabricsToScene } from './migrate/fromFabrics'
 import type { PlanScene, SceneNodeData } from './sceneTypes'
 import { settleScene } from './settle'
-import { sceneToFabricsView } from './view/toFabricsView'
+import { readPlan } from './view/planReading'
 
 const LEVEL = 'level_L0'
 const mintId = (kind: 'zone' | 'wall' | 'separator') => `${kind}_hard${Math.random().toString(36).slice(2, 8)}`
@@ -39,7 +39,7 @@ function sceneWith(...nodes: { id: string; parentId: string | null }[]): PlanSce
 }
 
 function report(scene: PlanScene) {
-  const view = sceneToFabricsView(scene)
+  const view = readPlan(scene)
   const building = computeBuildingMeasurements(view)
   return { m: building.levels[0].measurements, warnings: metresWarnings(view, building) }
 }

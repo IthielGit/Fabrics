@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { wallMaterialOfAssembly } from './toFabricsView'
+import { wallMaterialOfAssembly } from './planReading'
 
 const assembly = (...layers: { role: string; core?: boolean; material?: string }[]) => ({ layers: layers.map((l, i) => ({ id: `l${i}`, thickness: 0.02, ...l })) })
 

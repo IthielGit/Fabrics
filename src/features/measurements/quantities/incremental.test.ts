@@ -4,13 +4,13 @@ import { createLargeHouseProject } from '../../documents/createProject'
 import { createOpeningElement } from '../../documents/elements'
 import { settleScene } from '../../scene/settle'
 import { fabricsToScene } from '../../scene/migrate/fromFabrics'
-import { sceneToFabricsView } from '../../scene/view/toFabricsView'
+import { readPlan } from '../../scene/view/planReading'
 import { initialQuantities, updateQuantities } from './incremental'
 import { computeQuantities } from './quantitySet'
 import type { Quantity } from './status'
 
 const scene = settleScene(fabricsToScene(createLargeHouseProject(new Date('2026-11-17T00:00:00Z')).document).scene)
-const base = sceneToFabricsView(scene)
+const base = readPlan(scene)
 
 /** Ce qui compte d'une quantité : valeur, statut, trace (sans l'identité de l'objet). */
 const view = (list: readonly Quantity[]) =>

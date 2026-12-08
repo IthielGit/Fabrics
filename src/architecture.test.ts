@@ -51,11 +51,13 @@ describe('architecture de Fabrics', () => {
 
   // M18 (ADR 0004) : un seul point d'entrée vers la scène Pascal, `src/features/scene/`.
   // M19 : `src/i18n/` (système de traduction de Pascal, A1) et `src/pascal/` (branchement de l'éditeur, A2).
-  // M24 bis (U4) : sauf `@fabrics/core/units`, la mise en forme unique des unités, permise partout.
+  // M24 bis (U4) : sauf `@fabrics/core/units`, la mise en forme unique des unités, permise partout,
+  // (U5c, B7) `@fabrics/core/defaults`, les valeurs par défaut partagées, et (U5e, B14)
+  // `@fabrics/core/values`, l'égalité de valeurs unique.
   it("n'importe @fabrics/core que depuis src/features/scene/, src/i18n/ et src/pascal/", () => {
     const offenders = files.flatMap(([file, text]) =>
       importsOf(text)
-        .filter((spec) => spec.startsWith('@fabrics/core') && spec !== '@fabrics/core/units' && !file.startsWith('./features/scene/') && !file.startsWith('./i18n/') && !file.startsWith('./pascal/'))
+        .filter((spec) => spec.startsWith('@fabrics/core') && spec !== '@fabrics/core/units' && spec !== '@fabrics/core/defaults' && spec !== '@fabrics/core/values' && !file.startsWith('./features/scene/') && !file.startsWith('./i18n/') && !file.startsWith('./pascal/'))
         .map((spec) => `${file} → ${spec}`),
     )
     expect(offenders).toEqual([])
@@ -84,15 +86,42 @@ describe('architecture de Fabrics', () => {
 
   // M24 bis (U5c, B3-B4) : opérations sur polygones et zones fermées par les murs du moteur
   // (`scene/polygonOps.ts`, `scene/wallZones.ts`) ; petites fonctions du plan dans `geometry/polygon.ts`.
+  // U5e (B14) : une seule égalité de valeurs JSON, `scene/deepEqual.ts`.
   it('garde une seule copie des fonctions de géométrie', () => {
     const SMALL = /\bfunction (?:signedArea|signedAreaOfPairs|ringArea|pairsArea|pointInRing|pairInRing|pointInPolygon|pointInOrOnRing|inRing|polygonAreaM2|areaOf)\b/
-    const copies = files.filter(([file, text]) => file !== './features/geometry/polygon.ts' && SMALL.test(text)).map(([file]) => file)
+    const copies = files.filter(([file, text]) => file !== './features/geometry/polygon.ts' && file !== './features/scene/deepEqual.ts' && SMALL.test(text)).map(([file]) => file)
     const zones = files.flatMap(([file, text]) =>
       importsOf(text)
         .filter((spec) => /geometry\/(?:regions|planarGraph|polygonClip|polygonPieces)$/.test(spec) && !file.startsWith('./components/editor/'))
         .map((spec) => `${file} → ${spec}`),
     )
     expect([...copies, ...zones]).toEqual([])
+  })
+
+  // M24 bis (U5f, D88) : la lecture du plan (`scene/view/planReading.ts`) est la seule lecture de la scène
+  // en document, dans un seul sens : elle n'importe rien de ce qui écrit la scène, et seuls les modules
+  // listés ici la lisent, avec les mesures de performance et le dossier de revue (les autres passent par
+  // `storedScene.ts`). Le chemin retour (`sceneBinding`,
+  // `nativeNodes`) part en U6 avec l'éditeur Konva des plans.
+  it('lit le plan à sens unique, par une seule fonction', () => {
+    const READERS = new Set([
+      './features/scene/storedScene.ts',
+      './features/scene/sceneBinding.ts',
+      './features/scene/nativeNodes.ts',
+      './features/scene/migrate/bulkMigration.ts',
+      './features/ifc/exportIfc.ts',
+      './features/ifc/importIfc.ts',
+    ])
+    const readers = files.flatMap(([file, text]) =>
+      importsOf(text)
+        .filter((spec) => /view\/planReading$|^\.\/planReading$/.test(spec) && !READERS.has(file) && !/\.(?:perf|review)\.ts$/.test(file))
+        .map((spec) => `${file} → ${spec}`),
+    )
+    const writers = importsOf(SOURCES['./features/scene/view/planReading.ts'])
+      .filter((spec) => /(?:sceneBinding|nativeNodes|fromFabrics|sceneEdits)$/.test(spec))
+      .map((spec) => `planReading.ts → ${spec}`)
+    const copies = files.filter(([file, text]) => file !== './features/scene/view/planReading.ts' && /\bfunction readPlan\b|\bsceneToFabricsView\b/.test(text)).map(([file]) => file)
+    expect([...readers, ...writers, ...copies]).toEqual([])
   })
 
   it("n'utilise pas les exports PDF de Pascal retirés (exportSheetsToPdf, exportFloorplanPdf)", () => {

@@ -880,8 +880,13 @@ sont remplacées à partir de M18 par la scène Pascal (après migration testée
 - **Source de vérité (D79)** : la scène Pascal (`Record<id, node>` + `parentId`, schémas zod) est le
   document des projets Plan, enregistré dans Supabase (`projects.document`), synchronisé par Yjs,
   versionné (M15), commenté (M16). Stockage en **mètres**, plan XZ, Y vers le haut ; **affichage et
-  saisie toujours en mm, m², m³** (`src/features/units/`). Les projets Visuel gardent `FabricsDocument`.
+  saisie toujours en cm, m², m³** (D83, `@fabrics/core/units`). Les projets Visuel gardent `FabricsDocument`.
   Jamais deux modèles éditables en même temps.
+- **Lecture du plan (D88, M24 bis U5f)** : métrés, DQE, cotes, exports et vues lisent la scène par une seule
+  fonction, `readPlan` (`src/features/scene/view/planReading.ts`), qui la rend en `FabricsDocument` (mm).
+  À sens unique : on écrit dans la scène, jamais dans cette lecture, qui n'est jamais enregistrée. Garde :
+  `src/architecture.test.ts`. Le chemin retour (`sceneBinding`, `nativeNodes`) part en U6 avec l'éditeur
+  Konva des plans.
 - **Interface (D80)** : l'interface et la prise en main de Pascal deviennent celles de Fabrics
   (accueil des projets, éditeur, réglages, import, connexion, aide). Les pages de `apps/editor`
   (Next.js) sont reprises **dans l'app Vite** : routes `react-router`, alias pour `next/image` et les

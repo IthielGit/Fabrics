@@ -15,7 +15,7 @@ import { sheetPlanOverlay } from '../dimensioning/planOverlay'
 import { computeBuildingMeasurements } from '../measurements/measurements'
 import { fixtureBuildingScene, type FixtureSpec } from '../scene/fixturePlan'
 import { pascalLevelSymbols } from '../scene/view/levelPlanSymbols'
-import { sceneToFabricsView } from '../scene/view/toFabricsView'
+import { readPlan } from '../scene/view/planReading'
 import { columnCartoucheCells, SHEET_STATUSES } from './cartouche'
 import { columnArea, columnPrintableArea, columnWidth, planPdfPlacement, SHEET_FORMATS, sheetSize } from './pdfLayout'
 import { pdfStrings, printedDrawing } from './printedPdf'
@@ -64,7 +64,7 @@ describe('gabarit « colonne » : mise en page', () => {
 
 describe('feuille R+1 de ROOMIT au gabarit de la référence (A2 paysage, 1:50)', () => {
   const scene = fixtureBuildingScene([rdc, r1] as unknown as FixtureSpec[])
-  const view = sceneToFabricsView(scene)
+  const view = readPlan(scene)
   const level = view.levels!.find((l) => l.id === 'R1')!
   const font = PAPER_TEXT_MM * 50
   const main = levelPlanDrawing(buildBuildingModel(view), level, font, (f) => sheetPlanOverlay(view, 'R1', 'execution', EXECUTION_LABELS, f), pascalLevelSymbols(scene.nodes, 'R1'))!

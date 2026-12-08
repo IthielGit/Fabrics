@@ -1,3 +1,4 @@
+import { sameValue } from '@fabrics/core/values'
 import {
   type AnyNode,
   type AnyNodeId,
@@ -22,31 +23,6 @@ type SlotUserData = {
   slotId?: SlotTag
 }
 
-function deepEqual(a: unknown, b: unknown): boolean {
-  if (Object.is(a, b)) return true
-  if (typeof a !== typeof b) return false
-  if (a === null || b === null) return false
-  if (Array.isArray(a) || Array.isArray(b)) {
-    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false
-    for (let index = 0; index < a.length; index += 1) {
-      if (!deepEqual(a[index], b[index])) return false
-    }
-    return true
-  }
-  if (typeof a === 'object') {
-    const aRecord = a as Record<string, unknown>
-    const bRecord = b as Record<string, unknown>
-    const aKeys = Object.keys(aRecord)
-    const bKeys = Object.keys(bRecord)
-    if (aKeys.length !== bKeys.length) return false
-    for (const key of aKeys) {
-      if (!Object.hasOwn(bRecord, key)) return false
-      if (!deepEqual(aRecord[key], bRecord[key])) return false
-    }
-    return true
-  }
-  return false
-}
 
 function getSlotTag(mesh: Mesh): SlotTag | undefined {
   return (mesh.userData as SlotUserData).slotId
@@ -93,7 +69,7 @@ function findMatchingSceneMaterial(
   material: MaterialSchema,
 ): SceneMaterial | null {
   for (const sceneMaterial of Object.values(materials)) {
-    if (deepEqual(sceneMaterial.material, material)) return sceneMaterial
+    if (sameValue(sceneMaterial.material, material)) return sceneMaterial
   }
   return null
 }

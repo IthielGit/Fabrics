@@ -9,7 +9,7 @@ import { fabricsToScene } from '../scene/migrate/fromFabrics'
 import { rebuildScene } from '../scene/sceneBinding'
 import type { PlanScene, SceneNodeData } from '../scene/sceneTypes'
 import { settleScene } from '../scene/settle'
-import { sceneToFabricsView } from '../scene/view/toFabricsView'
+import { readPlan } from '../scene/view/planReading'
 import { computeBuildingMeasurements } from './measurements'
 import { layerTotals, wallLayerMeasures } from './wallLayers'
 
@@ -69,11 +69,11 @@ describe('wallLayerMeasures', () => {
 })
 
 describe('B3 : mur de 200 mm composé de 20 + 160 + 20 mm dans Pascal', () => {
-  const m = computeBuildingMeasurements(sceneToFabricsView(composed())).levels[0].measurements
+  const m = computeBuildingMeasurements(readPlan(composed())).levels[0].measurements
   const wall = m.walls.find((w) => w.id === 'M')!
 
   it('la vue Fabrics lit les couches en mm', () => {
-    const el = sceneToFabricsView(composed()).elements.find((e) => e.id === 'M')
+    const el = readPlan(composed()).elements.find((e) => e.id === 'M')
     expect(el?.type === 'wall' && el.layers?.map((l) => l.thickness)).toEqual([20, 160, 20])
   })
 
@@ -98,7 +98,7 @@ describe('B3 : mur de 200 mm composé de 20 + 160 + 20 mm dans Pascal', () => {
 
   it('la composition reste dans la scène quand Fabrics réécrit le plan', () => {
     const scene = composed()
-    const view = sceneToFabricsView(scene)
+    const view = readPlan(scene)
     const rebuilt = rebuildScene(scene, view, { ...view, page: { ...view.page, background: '#fafafa' } })
     expect((rebuilt.nodes.wall_M__0.assembly as typeof ASSEMBLY).layers.map((l) => l.thickness)).toEqual([0.02, 0.16, 0.02])
     expect(rebuilt.nodes.wall_M__0.metadata.fabrics).toBeDefined()

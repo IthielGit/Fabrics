@@ -40,6 +40,7 @@ import { nextId, seedIds } from './ids'
 import { applyRoomFirstStructure } from './room-first'
 import { selectStoreyForElevation } from './storey-semantics'
 import { redundantWallIds } from './wall-joins'
+import { DEFAULT_SLAB_THICKNESS } from '@fabrics/core/defaults'
 
 export type {
   IfcConversionSimplificationOptions,
@@ -394,7 +395,6 @@ type ExtrudedPlan = {
   flat: boolean | null
 }
 
-const DEFAULT_SLAB_THICKNESS = 0.05
 /** Deepest covering mesh read as flat when it has no extrusion to check. */
 const MAX_FLAT_COVERING_DEPTH = 0.3
 

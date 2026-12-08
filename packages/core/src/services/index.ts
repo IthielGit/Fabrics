@@ -47,6 +47,7 @@ export {
 export {
   DEFAULT_LEVEL_HEIGHT,
   getCeilingAt,
+  LEGACY_LEVEL_HEIGHT,
   getCeilingHeightAt,
   resolveCeilingHeight,
 } from './level-height'

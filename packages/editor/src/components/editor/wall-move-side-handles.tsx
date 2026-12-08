@@ -72,6 +72,7 @@ import {
 } from './node-arrow-handles'
 import { WallPullGrip } from './wall-pull-grip'
 import { WallPushArrow } from './wall-push-arrow'
+import { MIN_WALL_THICKNESS } from '@fabrics/core/defaults'
 
 const HANDLE_OFFSET = 0.27
 const HANDLE_MIN_OFFSET = 0.33
@@ -89,7 +90,6 @@ const CORNER_GAP_SIZE = 0.07
 const CORNER_DASH_THICKNESS = 0.006
 const CORNER_FLOOR_OFFSET = 0.01
 const THICKNESS_HANDLE_RADIUS = 0.075
-const MIN_WALL_THICKNESS = 0.05
 
 type WallMoveHandle = {
   key: string

@@ -15,7 +15,7 @@ import { SceneBinding, type SceneHost } from './sceneBinding'
 import type { PlanScene } from './sceneTypes'
 import { settleScene } from './settle'
 import { toStoredDocument } from './storedScene'
-import { sceneToFabricsView } from './view/toFabricsView'
+import { readPlan } from './view/planReading'
 
 /** Éditeur minimal : il affiche la vue que la liaison lui donne. */
 class FakeEditor implements SceneHost {
@@ -72,7 +72,7 @@ const roomLabel = (doc: FabricsDocument, name: string) =>
 
 function open() {
   const scene = settleScene(fixtureScene(spec as unknown as FixtureSpec))
-  const editor = new FakeEditor(sceneToFabricsView(scene), scene)
+  const editor = new FakeEditor(readPlan(scene), scene)
   const binding = new SceneBinding(new Y.Doc(), editor)
   binding.start()
   return { editor, binding }

@@ -5,7 +5,7 @@ import { createOpeningElement, createWallElement } from '../../documents/element
 import { createLevel } from '../../documents/levels'
 import { settleScene } from '../../scene/settle'
 import { fabricsToScene } from '../../scene/migrate/fromFabrics'
-import { sceneToFabricsView } from '../../scene/view/toFabricsView'
+import { readPlan } from '../../scene/view/planReading'
 import { computeBuildingMeasurements, type Measurements } from '../measurements'
 import { GEOMETRY_VERSION, RULESET_VERSION, takeoffSettingsOf } from './rules'
 import { computeQuantities, sumQuantity } from './quantitySet'
@@ -187,7 +187,7 @@ describe('règles versionnées (M21, 21.2)', () => {
     const scene = fabricsToScene(full).scene
     const building = Object.values(scene.nodes).find((n) => n.type === 'building')!
     expect((building.metadata.fabrics as { plan: { takeoff: unknown } }).plan.takeoff).toEqual({ thresholds: { masonry: 0.5, plaster: 0.25 } })
-    expect(sceneToFabricsView(settleScene(scene)).plan?.takeoff).toEqual({ thresholds: { masonry: 500_000, plaster: 250_000 } })
+    expect(readPlan(settleScene(scene)).plan?.takeoff).toEqual({ thresholds: { masonry: 500_000, plaster: 250_000 } })
     expect(document.plan.takeoff).toBeUndefined()
   })
 })
@@ -221,7 +221,7 @@ describe.each([
   ['grande maison', createLargeHouseProject],
 ])('%s passé par la scène Pascal : quantités = métrés actuels', (_name, create) => {
   const scene = settleScene(fabricsToScene(create(new Date('2026-11-17T00:00:00Z')).document).scene)
-  const document = sceneToFabricsView(scene)
+  const document = readPlan(scene)
   const building = computeBuildingMeasurements(document)
   const { geometric, takeoff } = computeQuantities({ document, scene, building })
 
@@ -311,7 +311,7 @@ describe('traçabilité (M21, 21.3)', () => {
 
   it('chaque quantité de métré a au moins une source', () => {
     const scene = settleScene(fabricsToScene(createLargeHouseProject(new Date('2026-11-17T00:00:00Z')).document).scene)
-    const { takeoff } = computeQuantities({ document: sceneToFabricsView(scene), scene })
+    const { takeoff } = computeQuantities({ document: readPlan(scene), scene })
     expect(takeoff.filter((q) => q.trace.sources.length === 0).map((q) => q.key)).toEqual([])
   })
 })
@@ -352,7 +352,7 @@ describe('statut des quantités (M21, 21.4)', () => {
     const level = Object.values(scene.nodes).find((n) => n.type === 'level')!
     const column = { id: 'column_test', type: 'column', name: 'Poteau', parentId: level.id, metadata: {} }
     const withColumn = { ...scene, nodes: { ...scene.nodes, [column.id]: column } }
-    const { takeoff, summary } = computeQuantities({ document: sceneToFabricsView(scene), scene: withColumn })
+    const { takeoff, summary } = computeQuantities({ document: readPlan(scene), scene: withColumn })
     const other = takeoff.find((q) => q.code === 'other.count')!
     expect(other).toMatchObject({ elementIds: ['column_test'], status: 'unsupported', statusReason: 'unsupportedElement' })
     expect(other.trace.sources).toEqual([{ id: 'column_test', name: 'Poteau' }])
