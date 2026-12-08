@@ -11,13 +11,11 @@ import { cloneElements, duplicateOffset } from '../features/documents/elements'
 import { copyToClipboard, takePasteCopies } from '../features/documents/clipboard'
 import { clampPageDimension } from '../features/documents/pageSize'
 import { moveElementToSlot, sameOrder, stepElement } from '../features/documents/layers'
-import { validActiveLevelId } from '../features/documents/levels'
 import { fr } from '../i18n/fr'
 import type { Guide } from '../features/geometry/guides'
 import { translateElement } from '../features/geometry/transform'
 import { fitToScreen, type Size } from '../features/geometry/viewport'
 import { pxPerUnit } from '../features/units/scale'
-import { elementsOnLevel } from '../features/documents/levels'
 import type { CanvasElement, FabricsDocument, PlanSettings, Project } from '../types/document'
 
 /** Outils de l'éditeur Visuel (Konva). Les plans ont leurs outils dans leur éditeur 2D (M24 bis, U6). */
@@ -53,8 +51,6 @@ interface EditorState {
   sidePanelOpen: boolean
   /** Texte en cours d'édition dans la zone de saisie superposée (état d'interface, pas du document). */
   editingTextId: string | null
-  /** Niveau affiché (plans uniquement), celui de l'éditeur du plan ; état d'interface, hors historique. */
-  activeLevelId: string | null
   /** Cotes automatiques du plan (M10 ter lot B) : aucune, Client ou Exécution ; état d'interface, hors historique. */
   dimensioningMode: DimensioningMode
   /** Version des métrés affichée dans le panneau ; la fenêtre Exporter s'ouvre dessus (état d'interface, hors historique). */
@@ -107,8 +103,6 @@ interface EditorState {
   setSaveStatus: (status: SaveStatus) => void
   renameProject: (name: string) => void
 
-  /** Change de niveau : la sélection est vidée (on ne sélectionne que sur le niveau actif). */
-  setActiveLevel: (id: string) => void
   setDimensioningMode: (mode: DimensioningMode) => void
   setMetresVersion: (version: MetresVersion) => void
   addElement: (element: CanvasElement) => void
@@ -147,32 +141,13 @@ interface EditorState {
 const EMPTY_HISTORY: History = { past: [], future: [] }
 const NO_ELEMENTS: readonly CanvasElement[] = []
 
-// Dernier résultat de `selectActiveElements` : même tableau tant que ni le document ni le niveau
-// ne changent (un sélecteur Zustand doit renvoyer une valeur stable).
-let activeCache: {
-  elements: readonly CanvasElement[]
-  levelId: string
-  result: readonly CanvasElement[]
-} | null = null
-
 /**
- * Éléments du niveau actif (et ceux communs à tous les niveaux). Pour un visuel, tous les éléments.
- * C'est ce que l'utilisateur voit, sélectionne et modifie : outils, calques, aimantation.
+ * Éléments du Visuel ouvert : ce que l'utilisateur voit, sélectionne et modifie (outils, calques,
+ * aimantation). Les plans ne passent plus par ce store (M24 bis U6) : leur niveau actif est celui de
+ * l'éditeur du plan (`planLevel.ts`).
  */
-export function selectActiveElements(state: {
-  project: Project | null
-  activeLevelId: string | null
-}): readonly CanvasElement[] {
-  const elements = state.project?.document.elements
-  if (!elements) return NO_ELEMENTS
-  const levelId = state.activeLevelId
-  if (levelId === null) return elements
-  if (activeCache?.elements === elements && activeCache.levelId === levelId) {
-    return activeCache.result
-  }
-  const result = elementsOnLevel(elements, levelId)
-  activeCache = { elements, levelId, result }
-  return result
+export function selectActiveElements(state: { project: Project | null }): readonly CanvasElement[] {
+  return state.project?.document.elements ?? NO_ELEMENTS
 }
 
 // Document au début d'un geste en direct (voir `beginLiveEdit`).
@@ -315,7 +290,6 @@ export const useEditorStore = create<EditorState>()((set, get) => {
     sidePanelTab: 'properties',
     sidePanelOpen: false,
     editingTextId: null,
-    activeLevelId: null,
     dimensioningMode: 'none',
     metresVersion: 'execution',
     notice: null,
@@ -340,7 +314,6 @@ export const useEditorStore = create<EditorState>()((set, get) => {
         activeTool: 'select',
         editingTextId: null,
         // On ouvre un plan sur son niveau le plus bas (le rez-de-chaussée).
-        activeLevelId: validActiveLevelId(project.document.levels, null),
         notice: null,
         zoom: 1,
         stagePosition: { x: 0, y: 0 },
@@ -362,7 +335,6 @@ export const useEditorStore = create<EditorState>()((set, get) => {
         project: null,
         selectedIds: [],
         editingTextId: null,
-        activeLevelId: null,
         history: EMPTY_HISTORY,
         liveEditing: false,
         revision: 0,
@@ -378,7 +350,6 @@ export const useEditorStore = create<EditorState>()((set, get) => {
         project: { ...project, document },
         selectedIds: selectedIds.filter((id) => existing.has(id)),
         editingTextId: editingTextId !== null && existing.has(editingTextId) ? editingTextId : null,
-        activeLevelId: validActiveLevelId(document.levels, get().activeLevelId),
         revision: revision + 1,
         remoteRevision: fromPeer ? revision + 1 : 0,
       })
@@ -431,12 +402,6 @@ export const useEditorStore = create<EditorState>()((set, get) => {
       set({ project: { ...project, name }, revision: revision + 1 })
     },
 
-    setActiveLevel: (id) => {
-      const { project, activeLevelId } = get()
-      if (!project?.document.levels?.some((level) => level.id === id) || id === activeLevelId) return
-      lastNudge = null
-      set({ activeLevelId: id, selectedIds: [], editingTextId: null, guides: [] })
-    },
 
     setDimensioningMode: (dimensioningMode) => set({ dimensioningMode }),
     setMetresVersion: (metresVersion) => set({ metresVersion }),

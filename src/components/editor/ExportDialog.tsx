@@ -30,6 +30,7 @@ import MetresWarningList from './MetresWarningList'
 import { VERSION_FILE_SUFFIX, type MetresFormat, type MetresScope, type MetresVersion } from './exportMetres'
 import ExportProgressBar from './ExportProgressBar'
 import { suggestPdfPerLevel } from '../../features/export/levelFiles'
+import { useActivePlanLevelId } from '../../pascal/planLevel'
 
 /** Fenêtre « Exporter » : PNG, JPG, PDF et, pour un plan, CSV des métrés. */
 export default function ExportDialog({ onClose }: { onClose: () => void }) {
@@ -45,7 +46,7 @@ export default function ExportDialog({ onClose }: { onClose: () => void }) {
  * la cotation choisie dans l'éditeur.
  */
 function PlanExportForm({ onClose }: { onClose: () => void }) {
-  const activeLevelId = useEditorStore((state) => state.activeLevelId)
+  const activeLevelId = useActivePlanLevelId()
   const mode = useEditorStore((state) => state.dimensioningMode)
   const tab = useMemo<SheetTab>(() => ({ kind: 'level', levelId: activeLevelId ?? '' }), [activeLevelId])
   const view = useSheetView(tab)
@@ -66,7 +67,7 @@ function ExportForm({
   const project = useEditorStore((state) => state.project)
   const document = project?.document
   const isPlan = project?.kind === 'plan'
-  const activeLevelId = useEditorStore((state) => state.activeLevelId)
+  const activeLevelId = useActivePlanLevelId()
 
   // Un plan s'exporte niveau par niveau : le dessin du niveau affiché. Le CSV couvre tout le bâtiment.
   const extent = useMemo(() => {

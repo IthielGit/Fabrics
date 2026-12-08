@@ -18,13 +18,15 @@ import { formatArea } from '../../features/units/format'
 import { fr } from '../../i18n/fr'
 import { dataUrlToBlob } from '../../lib/dataUrl'
 import { downloadBlob } from '../../lib/download'
-import { selectActiveElements, useEditorStore } from '../../stores/editorStore'
-import type { Project } from '../../types/document'
+import { useEditorStore } from '../../stores/editorStore'
+import type { CanvasElement, Project } from '../../types/document'
 import { captureRegion } from './exportStage'
 import { rasterizeDrawing } from './rasterDrawing'
 import { PAPER_TEXT_MM, type Drawing } from '../../features/building/views/drawing'
 import { exportMetres, MetresCoverageError, type MetresExportOptions } from './exportMetres'
 import { blockingSurfaceWarnings } from '../../features/measurements/warnings'
+import { getActivePlanLevelId } from '../../pascal/planLevel'
+import { elementsOnLevel } from '../../features/documents/levels'
 
 export interface ExportOptions {
   type: ExportFileType
@@ -55,7 +57,8 @@ export interface ExportOptions {
  */
 async function exportDxf(project: Project, options: ExportOptions): Promise<void> {
   const { document: doc } = project
-  const { activeLevelId, dimensioningMode } = useEditorStore.getState()
+  const { dimensioningMode } = useEditorStore.getState()
+  const activeLevelId = getActivePlanLevelId()
   const scopeLevelId = options.dxfScope === 'level' ? activeLevelId : null
   if (blockingSurfaceWarnings(doc, scopeLevelId).length > 0) throw new MetresCoverageError()
   // Chargé à la demande : le code du DXF (et du zip) n'alourdit pas l'ouverture de l'application.
@@ -111,12 +114,13 @@ export async function exportProject(project: Project, options: ExportOptions): P
   const fileName = exportFileName(options.fileName, options.type, fallback)
 
   // Un plan s'exporte niveau par niveau (celui qui est affiché) ; le CSV couvre tout le bâtiment.
-  const shownElements = isPlan ? selectActiveElements(useEditorStore.getState()) : doc.elements
+  const planLevelId = isPlan ? getActivePlanLevelId() : null
+  const shownElements = planLevelId ? elementsOnLevel(doc.elements, planLevelId) : doc.elements
 
   if (options.type === 'csv') {
     await exportMetres(project, {
       ...options.metres,
-      activeLevelId: useEditorStore.getState().activeLevelId,
+      activeLevelId: getActivePlanLevelId(),
       fileName: options.fileName,
       sheet: options.sheet,
       orientation: options.orientation,
@@ -136,7 +140,7 @@ export async function exportProject(project: Project, options: ExportOptions): P
   }
 
   // Plan dont une pièce laisse un manque ou déborde des murs : export refusé (D55).
-  if (isPlan && blockingSurfaceWarnings(doc, useEditorStore.getState().activeLevelId).length > 0) {
+  if (isPlan && blockingSurfaceWarnings(doc, getActivePlanLevelId()).length > 0) {
     throw new MetresCoverageError()
   }
 
@@ -187,7 +191,7 @@ async function exportPlanDrawing(
   project: Project,
   options: ExportOptions,
   fileName: string,
-  shownElements: ReturnType<typeof selectActiveElements>,
+  shownElements: readonly CanvasElement[],
 ): Promise<void> {
   const { document: doc } = project
   const base = options.planDrawing?.() ?? null
@@ -212,7 +216,8 @@ async function exportPlanDrawing(
   const drawing = options.planDrawing?.(PAPER_TEXT_MM * nominal) ?? base
   const placement = planPdfPlacement(drawing, sheet, options.scale)
   if (!placement.fits) throw new Error(fr.export.failed)
-  const { dimensioningMode, activeLevelId } = useEditorStore.getState()
+  const { dimensioningMode } = useEditorStore.getState()
+  const activeLevelId = getActivePlanLevelId()
   const measurements = computeMeasurements(shownElements)
   const levelName = doc.levels?.find((l) => l.id === activeLevelId)?.name
   const areaText =

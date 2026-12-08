@@ -10,6 +10,7 @@ import { type MetresWarning, isBlockingWarning, isSurfaceWarning, metresWarnings
 import { formatArea, formatLength, formatVolume } from '../../features/units/format'
 import { fr } from '../../i18n/fr'
 import { useT } from '../../i18n/useT'
+import { useActivePlanLevelId, showPlanLevel } from '../../pascal/planLevel'
 import { useEditorStore } from '../../stores/editorStore'
 import Button from '../ui/Button'
 import { SEGMENTED_BAR, segmentClass } from '../ui/segmented'
@@ -65,10 +66,9 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
   const elements = useEditorStore((state) => state.project?.document.elements)
   const levels = useEditorStore((state) => state.project?.document.levels)
   const pascalQuantities = useEditorStore((state) => state.project?.document.pascalQuantities)
-  const activeLevelId = useEditorStore((state) => state.activeLevelId)
+  const activeLevelId = useActivePlanLevelId()
   const selectedIds = useEditorStore((state) => state.selectedIds)
   const setSelection = useEditorStore((state) => state.setSelection)
-  const setActiveLevel = useEditorStore((state) => state.setActiveLevel)
 
   // Version affichée et exportée : un réglage d'interface partagé avec la fenêtre Exporter, pas une donnée du document.
   const version = useEditorStore((state) => state.metresVersion)
@@ -562,7 +562,7 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
             {building.levels.map(({ level, measurements: m }) => (
               <tr
                 key={level.id}
-                onClick={() => setActiveLevel(level.id)}
+                onClick={() => showPlanLevel(level.id)}
                 title={fr.levels.activate}
                 className={`cursor-pointer border-t border-slate-100 hover:bg-slate-50 ${
                   level.id === activeLevelId ? 'bg-indigo-50' : ''

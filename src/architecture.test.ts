@@ -53,11 +53,12 @@ describe('architecture de Fabrics', () => {
   // M19 : `src/i18n/` (système de traduction de Pascal, A1) et `src/pascal/` (branchement de l'éditeur, A2).
   // M24 bis (U4) : sauf `@fabrics/core/units`, la mise en forme unique des unités, permise partout,
   // (U5c, B7) `@fabrics/core/defaults`, les valeurs par défaut partagées, et (U5e, B14)
-  // `@fabrics/core/values`, l'égalité de valeurs unique.
+  // `@fabrics/core/values`, l'égalité de valeurs unique, et (U6, C9) `@fabrics/core/shortcuts`, la table
+  // unique des raccourcis.
   it("n'importe @fabrics/core que depuis src/features/scene/, src/i18n/ et src/pascal/", () => {
     const offenders = files.flatMap(([file, text]) =>
       importsOf(text)
-        .filter((spec) => spec.startsWith('@fabrics/core') && spec !== '@fabrics/core/units' && spec !== '@fabrics/core/defaults' && spec !== '@fabrics/core/values' && !file.startsWith('./features/scene/') && !file.startsWith('./i18n/') && !file.startsWith('./pascal/'))
+        .filter((spec) => spec.startsWith('@fabrics/core') && spec !== '@fabrics/core/units' && spec !== '@fabrics/core/defaults' && spec !== '@fabrics/core/values' && spec !== '@fabrics/core/shortcuts' && !file.startsWith('./features/scene/') && !file.startsWith('./i18n/') && !file.startsWith('./pascal/'))
         .map((spec) => `${file} → ${spec}`),
     )
     expect(offenders).toEqual([])
@@ -143,6 +144,12 @@ describe('architecture de Fabrics', () => {
       .map(([file]) => file)
       .filter((file) => file !== './architecture.test.ts')
     expect([...openers, ...returnPath]).toEqual([])
+  })
+
+  it('lit les raccourcis dans la table unique (@fabrics/core/shortcuts, M24 bis U6 C9)', () => {
+    const KEY_TO_ACTION = /return\s+'(?:tool|nudge)-[a-z]+'|^\s*'?[a-z0-9?]+'?\s*:\s*'(?:tool|nudge)-[a-z]+'\s*,/m
+    const offenders = files.filter(([, text]) => KEY_TO_ACTION.test(text)).map(([file]) => file)
+    expect(offenders).toEqual([])
   })
 
   it("n'utilise pas les exports PDF de Pascal retirés (exportSheetsToPdf, exportFloorplanPdf)", () => {

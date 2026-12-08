@@ -55,6 +55,15 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-08 — M24 bis · U6d Niveau actif et raccourcis : fait
+
+- **C4, un seul niveau actif.** Le niveau affiché d'un plan est celui choisi dans l'éditeur du plan ; métrés,
+  contrôles, exports, commentaires et présence le lisent par `src/pascal/planLevel.ts`. `editorStore.activeLevelId`,
+  `setActiveLevel` et `usePascalLevelSync.ts` disparaissent. Cliquer un niveau dans les métrés l'affiche dans l'éditeur.
+- **C9, une seule table de raccourcis** : `@fabrics/core/shortcuts` porte les touches du plan (lettre seule et codes
+  Revit, D82) et celles des Visuels ; l'éditeur des Visuels lit cette table. Garde ajoutée dans
+  `src/architecture.test.ts` (« lit les raccourcis dans la table unique »).
+
 ### 2026-12-08 — M24 bis · U6a à U6c Exports du plan, plus de chemin retour, Konva réservé aux Visuels : faits
 
 - **U6a, exports du plan depuis le dessin des vues.** Les exports PNG, JPG et PDF d'un plan ne photographient plus un

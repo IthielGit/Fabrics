@@ -26,7 +26,6 @@ import type { WebXRFeature } from '../pascal/PascalWebXR'
 import PascalCommentsTab from '../pascal/PascalCommentsTab'
 import PascalNavbar, { CONTROLS_TAB_ID, METRES_TAB_ID } from '../pascal/PascalNavbar'
 import { pascalTabs, type PascalTab } from '../pascal/pascalTabs'
-import { usePascalLevelSync } from '../pascal/usePascalLevelSync'
 import { usePascalThumbnail } from '../pascal/usePascalThumbnail'
 import { useWebXRInstalled } from '../pascal/useWebXRInstalled'
 import { EditorPage } from './lazyPages'
@@ -95,7 +94,6 @@ export default function PascalEditorPage({ isOwner = true }: { isOwner?: boolean
   useCollaboration(projectId, ready)
   usePendingRestore(projectId, ready)
   useComments(projectId, ready)
-  usePascalLevelSync(ready)
   // Cotation de Fabrics ↔ plan de Pascal ; « Voir sur le plan » cadre la vue de Pascal (2026-11-30).
   useDimensioningBridge(ready)
   useEffect(() => (ready ? setPlanFocusHost(showOnPascalPlan) : undefined), [ready])

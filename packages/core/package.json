@@ -155,6 +155,11 @@
       "types": "./dist/values.d.ts",
       "import": "./dist/values.js",
       "default": "./dist/values.js"
+    },
+    "./shortcuts": {
+      "types": "./dist/shortcuts.d.ts",
+      "import": "./dist/shortcuts.js",
+      "default": "./dist/shortcuts.js"
     }
   },
   "files": [

@@ -12,6 +12,7 @@ import { supabase } from '../../lib/supabase'
 import { useAuthStore } from '../../stores/authStore'
 import { useCollabStore } from '../../stores/collabStore'
 import { setCollabHistory, setSharedPlanBinding, useEditorStore } from '../../stores/editorStore'
+import { getActivePlanLevelId, onPlanLevelChange } from '../../pascal/planLevel'
 
 const ROOM_BASE = collabRoomBase(import.meta.env.VITE_COLLAB_URL as string | undefined)
 
@@ -168,7 +169,7 @@ function startPresence(provider: WebsocketProvider, userId: string): () => void 
     awareness.setLocalState({
       user: me,
       cursor: useCollabStore.getState().localCursor,
-      levelId: editor.activeLevelId,
+      levelId: editor.project?.kind === 'plan' ? getActivePlanLevelId() : null,
       selection: editor.selectedIds.slice(0, MAX_SELECTION),
     })
   }
@@ -194,14 +195,16 @@ function startPresence(provider: WebsocketProvider, userId: string): () => void 
   refreshPeers()
 
   const unsubscribeEditor = useEditorStore.subscribe((state, previous) => {
-    if (state.selectedIds !== previous.selectedIds || state.activeLevelId !== previous.activeLevelId) schedule()
+    if (state.selectedIds !== previous.selectedIds) schedule()
   })
+  const unsubscribeLevel = onPlanLevelChange(schedule)
   const unsubscribeCursor = useCollabStore.subscribe((state, previous) => {
     if (state.localCursor !== previous.localCursor) schedule()
   })
 
   return () => {
     unsubscribeEditor()
+    unsubscribeLevel()
     unsubscribeCursor()
     awareness.off('change', refreshPeers)
     if (timer) clearTimeout(timer)

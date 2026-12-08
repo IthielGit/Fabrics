@@ -7,7 +7,7 @@ import {
   REVIT_CODE_COMMANDS,
   SINGLE_DELAY_MS,
   SINGLE_KEY_COMMANDS,
-} from './fabrics-shortcuts'
+} from './shortcuts'
 
 describe('Fabrics shortcuts (D82)', () => {
   test('the former Fabrics letters arm their tools', () => {

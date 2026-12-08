@@ -8,7 +8,7 @@ import { openSidebarPanel } from './sidebar-panel'
  * The drafting tools (Door, Window, Stairs, Roof) sit on Shift with their
  * letter: R flips or rotates the selection and the armed placement, and E
  * operates the selected door, window or cabinet. Fabrics (D82): the bare letters
- * are the Fabrics tools (`lib/fabrics-shortcuts`) and the arrows pan the view;
+ * are the Fabrics tools (`@fabrics/core/shortcuts`) and the arrows pan the view;
  * the Shift chords stay as a second way in.
  */
 export type ToolShortcutId =
@@ -33,7 +33,7 @@ type ArmedByChord = {
 
 /**
  * Keys as `ShortcutToken` names them. Fabrics (D82): the former Fabrics letters
- * (`lib/fabrics-shortcuts`); empty for a tool reached by its Revit code only.
+ * (`@fabrics/core/shortcuts`); empty for a tool reached by its Revit code only.
  * Shift+D and Shift+W still arm the door and the window.
  */
 export const TOOL_SHORTCUT_KEYS: Record<ToolShortcutId, readonly string[]> = {

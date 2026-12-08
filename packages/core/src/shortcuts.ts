@@ -1,5 +1,8 @@
 /**
- * Fabrics keyboard shortcuts (FABRICS_CHANGES.md, decision D82): one letter for
+ * The one shortcut table of Fabrics (D82; M24 bis U6, C9): the plan editor's keys below, and the
+ * Visuel editor's keys at the end (`DESIGN_*`, `MODIFIER_*`, `SPECIAL_KEY_COMMANDS`).
+ *
+ * Plan editor: one letter for
  * the common tools (the former Fabrics keys) and Revit's two-letter codes on top,
  * so a beginner presses `W` and a Revit user types `W` `A`; both arm the wall.
  *
@@ -8,7 +11,7 @@
  *
  * Sequences: a letter that starts a code waits a moment before its own action
  * (`SINGLE_DELAY_MS`), so `D` `R` arms the door without arming the dimension
- * first. `R`, `C` and `S` keep their immediate Pascal behaviour (rotate, cycle
+ * first. `R`, `C` and `S` keep their immediate behaviour (rotate, cycle
  * the drawing mode, nothing) and only open the code window.
  */
 
@@ -95,7 +98,7 @@ export type KeyDecision =
   | { kind: 'defer' }
   /** The letter's own tool, at once. */
   | { kind: 'single'; command: ShortcutCommand }
-  /** Not ours: Pascal's handler takes the key. */
+  /** Not a table key: the editor's own handler takes it. */
   | { kind: 'pass' }
 
 export type KeyStep = {
@@ -143,4 +146,71 @@ export function commandShortcutLabel(command: ShortcutCommand): string | null {
     .map(([key]) => key.toUpperCase())
   const keys = [...singles.slice(0, 1), ...codes]
   return keys.length > 0 ? keys.join(' · ') : null
+}
+
+/** Visuel editor (Konva) actions. */
+export type DesignShortcut =
+  | 'tool-select'
+  | 'tool-rect'
+  | 'tool-ellipse'
+  | 'tool-line'
+  | 'tool-text'
+  | 'tool-comment'
+  | 'escape'
+  | 'help'
+  | 'rotate'
+  | 'fit-view'
+  | 'undo'
+  | 'redo'
+  | 'delete'
+  | 'duplicate'
+  | 'copy'
+  | 'paste'
+  | 'select-all'
+  | 'nudge-left'
+  | 'nudge-right'
+  | 'nudge-up'
+  | 'nudge-down'
+
+/** Visuel editor: one letter, one tool (`V` selects, as in the plan editor). */
+export const DESIGN_SINGLE_KEY_COMMANDS: Readonly<Record<string, DesignShortcut>> = {
+  v: 'tool-select',
+  r: 'tool-rect',
+  o: 'tool-ellipse',
+  l: 'tool-line',
+  t: 'tool-text',
+  c: 'tool-comment',
+}
+
+/** Visuel editor: Shift + letter. */
+export const DESIGN_SHIFT_KEY_COMMANDS: Readonly<Record<string, DesignShortcut>> = {
+  r: 'rotate',
+}
+
+/** Ctrl (or Cmd) + key, in both editors. */
+export const MODIFIER_COMMANDS: Readonly<Record<string, DesignShortcut>> = {
+  z: 'undo',
+  y: 'redo',
+  d: 'duplicate',
+  c: 'copy',
+  v: 'paste',
+  a: 'select-all',
+  '0': 'fit-view',
+}
+
+/** Ctrl (or Cmd) + Shift + key. */
+export const MODIFIER_SHIFT_COMMANDS: Readonly<Record<string, DesignShortcut>> = {
+  z: 'redo',
+}
+
+/** Keys that are not letters (`KeyboardEvent.key`, lowercased). */
+export const SPECIAL_KEY_COMMANDS: Readonly<Record<string, DesignShortcut>> = {
+  escape: 'escape',
+  '?': 'help',
+  delete: 'delete',
+  backspace: 'delete',
+  arrowleft: 'nudge-left',
+  arrowright: 'nudge-right',
+  arrowup: 'nudge-up',
+  arrowdown: 'nudge-down',
 }

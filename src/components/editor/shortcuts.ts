@@ -1,25 +1,13 @@
-export type ShortcutAction =
-  | 'tool-select'
-  | 'tool-rect'
-  | 'tool-ellipse'
-  | 'tool-line'
-  | 'tool-text'
-  | 'tool-comment'
-  | 'escape'
-  | 'help'
-  | 'rotate'
-  | 'fit-view'
-  | 'undo'
-  | 'redo'
-  | 'delete'
-  | 'duplicate'
-  | 'copy'
-  | 'paste'
-  | 'select-all'
-  | 'nudge-left'
-  | 'nudge-right'
-  | 'nudge-up'
-  | 'nudge-down'
+import {
+  DESIGN_SHIFT_KEY_COMMANDS,
+  DESIGN_SINGLE_KEY_COMMANDS,
+  MODIFIER_COMMANDS,
+  MODIFIER_SHIFT_COMMANDS,
+  SPECIAL_KEY_COMMANDS,
+  type DesignShortcut,
+} from '@fabrics/core/shortcuts'
+
+export type ShortcutAction = DesignShortcut
 
 export interface KeyInput {
   key: string
@@ -29,53 +17,17 @@ export interface KeyInput {
   altKey: boolean
 }
 
-/** Traduit une frappe en action de l'éditeur (voir « Raccourcis clavier » de docs/02-ARCHITECTURE.md). */
+/**
+ * Traduit une frappe en action de l'éditeur des Visuels. Les touches viennent de la table unique des
+ * raccourcis (`@fabrics/core/shortcuts`, M24 bis U6 C9), partagée avec l'éditeur du plan.
+ */
 export function resolveShortcut(input: KeyInput): ShortcutAction | null {
   const key = input.key.toLowerCase()
-  const withModifier = input.ctrlKey || input.metaKey
-
-  if (withModifier) {
-    if (input.altKey) return null
-    if (key === 'z') return input.shiftKey ? 'redo' : 'undo'
-    if (key === 'y' && !input.shiftKey) return 'redo'
-    if (key === 'd' && !input.shiftKey) return 'duplicate'
-    if (key === 'c' && !input.shiftKey) return 'copy'
-    if (key === 'v' && !input.shiftKey) return 'paste'
-    if (key === 'a' && !input.shiftKey) return 'select-all'
-    if (key === '0' && !input.shiftKey) return 'fit-view'
-    return null
-  }
   if (input.altKey) return null
-
-  switch (key) {
-    case 'v':
-      return 'tool-select'
-    case 'r':
-      return input.shiftKey ? 'rotate' : 'tool-rect'
-    case 'o':
-      return 'tool-ellipse'
-    case 'l':
-      return 'tool-line'
-    case 't':
-      return 'tool-text'
-    case 'c':
-      return 'tool-comment'
-    case 'escape':
-      return 'escape'
-    case '?':
-      return 'help'
-    case 'delete':
-    case 'backspace':
-      return 'delete'
-    case 'arrowleft':
-      return 'nudge-left'
-    case 'arrowright':
-      return 'nudge-right'
-    case 'arrowup':
-      return 'nudge-up'
-    case 'arrowdown':
-      return 'nudge-down'
-    default:
-      return null
+  if (input.ctrlKey || input.metaKey) {
+    return (input.shiftKey ? MODIFIER_SHIFT_COMMANDS[key] : MODIFIER_COMMANDS[key]) ?? null
   }
+  const special = SPECIAL_KEY_COMMANDS[key]
+  if (special) return special
+  return (input.shiftKey ? DESIGN_SHIFT_KEY_COMMANDS[key] : DESIGN_SINGLE_KEY_COMMANDS[key]) ?? null
 }

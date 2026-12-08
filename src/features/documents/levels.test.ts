@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { CanvasElement, Level, RoomElement, WallElement } from '../../types/document'
-import { elementsOfLevel, elementsOnLevel, levelAbove, levelBelow, validActiveLevelId } from './levels'
+import { elementsOfLevel, elementsOnLevel, levelAbove, levelBelow } from './levels'
 
 const level = (id: string, elevation: number, height = 2700): Level => ({
   id,
@@ -41,13 +41,6 @@ describe('niveaux : liste', () => {
   it('trouve le niveau du dessous', () => {
     expect(levelBelow(THREE, 'B')?.id).toBe('A')
     expect(levelBelow(THREE, 'A')).toBeUndefined()
-  })
-
-  it('le niveau actif retombe sur le plus bas s’il n’existe plus', () => {
-    expect(validActiveLevelId(THREE, 'B')).toBe('B')
-    expect(validActiveLevelId(THREE, 'disparu')).toBe('A')
-    expect(validActiveLevelId(THREE, null)).toBe('A')
-    expect(validActiveLevelId(undefined, 'A')).toBeNull()
   })
 })
 

@@ -6,6 +6,7 @@ import { controlAdvice, controlText } from './controlText'
 import { canFixWarning, fixButtonText, fixWarning, focusWarning } from './warningActions'
 import { useGuideStore } from '../../stores/guideStore'
 import { usePlanControls } from './usePlanControls'
+import { useActivePlanLevelId } from '../../pascal/planLevel'
 
 /** Nombre de lignes montrées par groupe avant « … autres points ». */
 const MAX_SHOWN = 25
@@ -71,7 +72,7 @@ export default function ControlsPanel() {
   const t = useT()
   const isPlan = useEditorStore((state) => state.project?.kind === 'plan')
   const levels = useEditorStore((state) => state.project?.document.levels)
-  const activeLevelId = useEditorStore((state) => state.activeLevelId)
+  const activeLevelId = useActivePlanLevelId()
   const [scope, setScope] = useState<'all' | 'level'>('all')
   const items = usePlanControls(scope === 'level' ? activeLevelId : null)
 

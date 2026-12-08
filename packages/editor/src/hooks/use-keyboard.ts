@@ -35,7 +35,7 @@ import {
   type ShortcutCommand,
   SINGLE_DELAY_MS,
   SINGLE_KEY_COMMANDS,
-} from '../lib/fabrics-shortcuts'
+} from '@fabrics/core/shortcuts'
 import { cancelGestures } from '../lib/gesture-lifecycle'
 import { guideEmitter } from '../lib/guide-events'
 import { isHistoryShortcut, runRedo, runUndo, shouldCancelDraftOnHistoryJump } from '../lib/history'
@@ -279,7 +279,7 @@ const armBuildTool = (tool: string) => {
 }
 
 /**
- * Runs a Fabrics shortcut (D82, `lib/fabrics-shortcuts`). In a version preview,
+ * Runs a Fabrics shortcut (D82, `@fabrics/core/shortcuts`). In a version preview,
  * only Select works, as before.
  */
 export function runShortcutCommand(command: ShortcutCommand, isVersionPreviewMode = false): void {

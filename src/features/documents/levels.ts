@@ -55,15 +55,3 @@ export function levelAbove(levels: readonly Level[], levelId: string): Level | u
   const index = levels.findIndex((l) => l.id === levelId)
   return index >= 0 && index + 1 < levels.length ? levels[index + 1] : undefined
 }
-
-/**
- * Niveau à afficher après un changement du document : le niveau actif s'il existe encore,
- * sinon le plus bas ; `null` pour un document sans niveaux (visuel).
- */
-export function validActiveLevelId(
-  levels: readonly Level[] | undefined,
-  current: string | null,
-): string | null {
-  if (!levels || levels.length === 0) return null
-  return levels.some((l) => l.id === current) ? current : levels[0].id
-}

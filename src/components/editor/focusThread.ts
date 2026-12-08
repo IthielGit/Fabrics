@@ -2,6 +2,7 @@ import { centerViewOn } from '../../features/geometry/navigation'
 import { pinPosition, type CommentThread } from '../../features/comments/commentsLogic'
 import { pxPerUnit } from '../../features/units/scale'
 import { useCommentsStore } from '../../stores/commentsStore'
+import { showPlanLevel } from '../../pascal/planLevel'
 import { useEditorStore } from '../../stores/editorStore'
 
 /**
@@ -15,9 +16,7 @@ export function focusThread(thread: CommentThread): void {
   if (!project) return
 
   const { levelId } = thread.root
-  if (levelId && levelId !== editor.activeLevelId && project.document.levels?.some((level) => level.id === levelId)) {
-    editor.setActiveLevel(levelId)
-  }
+  if (levelId && project.kind === 'plan') showPlanLevel(levelId)
 
   const position = pinPosition(thread.root, project.document.elements)
   if (!position || editor.viewportSize.width === 0) return

@@ -2,6 +2,7 @@ import { warningFocusBox } from '../../features/measurements/warningFocus'
 import type { MetresWarning } from '../../features/measurements/warnings'
 import { fr } from '../../i18n/fr'
 import { withRoomOutline, withWallPointMoved } from '../../features/scene/sceneEdits'
+import { getActivePlanLevelId } from '../../pascal/planLevel'
 import { editPlanScene, useEditorStore } from '../../stores/editorStore'
 import { metresWarningTargets } from './metresWarningText'
 
@@ -26,11 +27,10 @@ export function focusWarning(warning: MetresWarning): void {
   const state = useEditorStore.getState()
   const elements = state.project?.document.elements
   if (!elements || !state.project) return
-  if ('levelId' in warning && warning.levelId !== state.activeLevelId) state.setActiveLevel(warning.levelId)
   const targets = metresWarningTargets(warning)
   state.setSelection(targets)
   const box = warningFocusBox(warning, targets, elements)
-  const levelId = 'levelId' in warning ? warning.levelId : state.activeLevelId
+  const levelId = 'levelId' in warning ? warning.levelId : getActivePlanLevelId()
   planFocusHost?.(targets, levelId ?? null, box ? { minX: box.x, minY: box.y, maxX: box.x + box.width, maxY: box.y + box.height } : null)
 }
 
