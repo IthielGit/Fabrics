@@ -137,11 +137,14 @@ function zoneFace(zone: ZoneNode, faces: ExtractedRoom[]) {
 }
 
 /**
- * The room's walkable area: its boundary face minus the footprints of the
- * walls on it — the same `clear` polygon the reconciler fits plates and
- * ceilings to. Null when the room has no face.
+ * The room's walkable area while it is being built: its boundary face (walls
+ * and separators) minus the footprints of the walls on it. Null when the room
+ * has no face. Not `roomClearPolygon` of the engine (`level-footprints`), which
+ * reads the rooms detected from walls only and serves plates and quantities:
+ * this one also sees a room bounded by separators, as the « Add walls » preview
+ * needs (M24 bis U6: two questions, two names).
  */
-export function roomClearPolygon(nodes: StructureNodes, zoneId: string): Polygon | null {
+export function zoneFaceClearPolygon(nodes: StructureNodes, zoneId: string): Polygon | null {
   const zone = nodes[zoneId]
   if (zone?.type !== 'zone' || !zone.parentId) return null
   const face = zoneFace(zone, levelFaces(nodes, zone.parentId))
@@ -330,7 +333,7 @@ export function roomFloorContents(
   const plates = roomPlates(nodes, zone)
   if (!plates.length) return []
   const byId = new Map(plates.map((plate) => [plate.id as string, plate]))
-  const clear = roomClearPolygon(nodes, zoneId)
+  const clear = zoneFaceClearPolygon(nodes, zoneId)
   const plateAt = (point: [number, number]) =>
     plates.find((plate) => containsPoint([footprint(plate)], point)) ?? plates[0]!
   return Object.values(nodes).flatMap((node) => {

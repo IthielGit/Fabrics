@@ -202,6 +202,7 @@ import useEditor, {
   selectSiteFloorplanContext,
 } from '../../store/use-editor'
 import { useFloorplanDraftPreview } from '../../store/use-floorplan-draft-preview'
+import useFloorplanHostLayer from '../../store/use-floorplan-host-layer'
 import { useFloorplanMarquee } from '../../store/use-floorplan-marquee'
 import useInteractionScope, {
   useActiveHandleDrag,
@@ -5094,6 +5095,7 @@ export function FloorplanPanel({
     walls,
     zones,
   } = useFloorplanSceneData({ buildingId, levelId })
+  const FloorplanHostLayer = useFloorplanHostLayer((state) => state.layer)
   // When only a building is selected (or we're mid-drag on a building),
   // the FloorplanRegistryLayer falls back to that building's level 0
   // (or lowest level) and renders it dimmed as context. We let the SVG
@@ -11997,6 +11999,10 @@ export function FloorplanPanel({
                     outside the measured group so they never change the fit. */}
                 {activeDrawingType !== 'site-plan' && (
                   <FloorplanAdjacentWallsLayer levelId={levelNode?.id} />
+                )}
+                {/* The application's dimensioning (automatic dimensions, opening marks), M24 bis U6. */}
+                {activeDrawingType !== 'site-plan' && FloorplanHostLayer && (
+                  <FloorplanHostLayer levelId={levelNode?.id ?? null} />
                 )}
                 {activeDrawingType !== 'site-plan' && <FloorplanOpenWallEndsLayer />}
                 <FloorplanMeasurementToolLayer />

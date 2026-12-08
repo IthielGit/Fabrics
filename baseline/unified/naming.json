@@ -1,5 +1,5 @@
 {
-  "total": 3042,
+  "total": 3038,
   "deviations": {
     "src/App.tsx": 6,
     "src/components/auth/AuthLayout.tsx": 1,
@@ -41,7 +41,7 @@
     "src/features/comments/commentAnchoring.ts": 1,
     "src/features/comments/commentsApi.ts": 1,
     "src/features/comments/commentsLogic.ts": 1,
-    "src/features/dimensioning/pascalDimensioning.ts": 20,
+    "src/features/dimensioning/pascalDimensioning.ts": 18,
     "src/features/documents/migrations.ts": 3,
     "src/features/export/pdfFonts.ts": 1,
     "src/features/ifc/classes.ts": 2,
@@ -122,7 +122,7 @@
     "src/pascal/PascalWebXR.tsx": 7,
     "src/pascal/plugin-types.d.ts": 2,
     "src/pascal/showOnPlan.ts": 9,
-    "src/pascal/useDimensioningBridge.ts": 28,
+    "src/pascal/useDimensioningBridge.ts": 26,
     "src/pascal/useLevelPlanSymbols.ts": 3,
     "src/pascal/usePascalThumbnail.ts": 6,
     "src/pascal/useRoofPlans.ts": 6,

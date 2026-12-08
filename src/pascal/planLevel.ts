@@ -17,7 +17,8 @@ function planIdOf(node: SceneNodeData): string {
   return typeof meta?.id === 'string' ? meta.id : node.id
 }
 
-function resolve(project: Project | null, nodeId: string | null): string | null {
+/** Niveau de la lecture du plan pour un nœud de niveau de la scène (le plus bas si inconnu). */
+export function planLevelIdOfNode(project: Project | null, nodeId: string | null): string | null {
   const levels = project?.document.levels
   if (!levels || levels.length === 0) return null
   const node = nodeId ? (project?.scene?.nodes as Nodes | undefined)?.[nodeId] : undefined
@@ -27,13 +28,13 @@ function resolve(project: Project | null, nodeId: string | null): string | null 
 
 /** Niveau actif du plan ouvert ; `null` pour un Visuel. */
 export function getActivePlanLevelId(): string | null {
-  return resolve(useEditorStore.getState().project, useViewer.getState().selection.levelId)
+  return planLevelIdOfNode(useEditorStore.getState().project, useViewer.getState().selection.levelId)
 }
 
 /** Niveau actif du plan ouvert, suivi par React. */
 export function useActivePlanLevelId(): string | null {
   const nodeId = useViewer((state) => state.selection.levelId)
-  return useEditorStore((state) => resolve(state.project, nodeId))
+  return useEditorStore((state) => planLevelIdOfNode(state.project, nodeId))
 }
 
 /** Affiche un niveau du plan dans l'éditeur (identifiant de la lecture du plan). */

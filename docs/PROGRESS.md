@@ -4,7 +4,7 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## État actuel
 
-- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes), U1 (doublons visibles), U2 (une seule installation npm, déménagement, `@fabrics/*`), U3 (Vitest + oxlint pour tout le code, bun et Biome retirés), U4 (une seule mise en forme des unités), U5a (écriture directe dans la scène), U5b (objets natifs), U5c (géométrie en double), U5d (pièces et contrôles), U5e (nomenclatures, versions), U5f (lecture du plan). Suite : U6 à U10 enchaînés, essai à la fin (demande de l'utilisateur) ; mise en ligne à préparer avant l'essai final (commande de build Cloudflare).
+- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes), U1 (doublons visibles), U2 (une seule installation npm, déménagement, `@fabrics/*`), U3 (Vitest + oxlint pour tout le code, bun et Biome retirés), U4 (une seule mise en forme des unités), U5a (écriture directe dans la scène), U5b (objets natifs), U5c (géométrie en double), U5d (pièces et contrôles), U5e (nomenclatures, versions), U5f (lecture du plan), U6 (éditeur de plan unique : exports depuis le dessin des vues, plus de chemin retour, Konva réservé aux Visuels, niveau actif, raccourcis, un seul moteur de cotes). Suite : U7 à U10 enchaînés, essai à la fin (demande de l'utilisateur) ; mise en ligne à préparer avant l'essai final (commande de build Cloudflare).
 - **Jalon précédent :** M24 Contrôles qualité, performance et sécurité (gate G7), en cours depuis le 2026-11-28 (plan replanifié : `docs/phases/M24-plan.md`, décisions `M24-decisions.md`). Fait : contrôles (24.1), imports et exports sûrs (24.2), ne rien perdre (24.3, sauvegarde, journal d'audit). **Reste** (plan à six sous-lots, `docs/03-ROADMAP.md`) : 24.4 plans d'essai et anti-régression, 24.5 performance (seuils D24-1), 24.6 revue et gate G7. **À faire de l'utilisateur** : lancer `supabase/m24-audit.sql` dans Supabase ; valider D24-1 à D24-9. M23 Bibliothèque de prix et DQE **terminé et validé par l'utilisateur le 2026-11-27 : gate G6 validé** ; contrôle des scripts SQL ajouté à `npm run check:all` (PGlite). M22 Échanges IFC **terminé et validé par l'utilisateur le 2026-11-24** (essai dans le navigateur et HOUSE-01 dans 2 visionneuses : **gate G5 validé**). M21 : sous-lots faits, essai de l'utilisateur OK le 2026-11-24 ; **gate G4 encore ouvert** (revue d'un métreur à faire). M20 : tous les sous-lots faits, essai de l'utilisateur OK le 2026-11-23 ; **gate G3 encore ouvert** (mesure à la règle confirmée et revue d'un professionnel à faire). M19 terminé, **gate G2 validé PASS par l'utilisateur le 2026-11-21**.
 - **Branche :** tout le travail se fait sur la branche `pascal` (commit + push sur `pascal`). `main` est la version en ligne : chaque push la redéploie. On fusionne `pascal` dans `main` seulement avec l'accord explicite de l'utilisateur, après un `npm run check:all` réussi (mises à jour M17 → M24 mises en production le 2026-12-04, correctifs le 2026-12-05).
 - **Lot Performance :** lots 1 et 2 faits (lot 2 le 2026-12-04, essai de l'utilisateur à faire) ; lot 3 remis à plus tard (voir « Idées »).
@@ -54,6 +54,22 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 | M25 Assistant IA (G8) | à faire | |
 
 ## Journal
+
+### 2026-12-08 — M24 bis · U6e Un seul moteur de cotes sur le plan : fait (U6 terminé)
+
+- **A3 et B13.** Le plan 2D de l'éditeur dessine les cotes automatiques (Client, Exécution) et les repères des
+  ouvertures (P01, F01) avec le moteur de Fabrics, celui des feuilles, des exports et du DXF
+  (`src/pascal/PlanDimensionsLayer.tsx`, posé dans le plan par `useFloorplanHostLayer`). L'éditeur ne dessine plus
+  ses propres cotes automatiques ni ses repères D101 / W101 ; leurs interrupteurs ont quitté le menu Affichage. Le
+  sélecteur « Cotation » règle ce calque. Garde : `pascalDimensioning.test.ts`.
+- Le code des repères D101 / W101 de l'éditeur (`core/lib/floorplan/marks.ts`, nomenclatures du plan) n'est plus
+  affiché nulle part : il part avec le code mort en U9.
+- **Sol utile des pièces.** Les deux `roomClearPolygon` ne répondent pas à la même question : celui du moteur lit les
+  pièces détectées sur les murs (dalles, métrés) ; celui de l'éditeur lit aussi une pièce bordée de séparateurs,
+  utile à l'aperçu « Ajouter des murs ». Le réunir changeait cet aperçu (2 tests) : celui de l'éditeur devient
+  `zoneFaceClearPolygon`, documenté, pour qu'il n'y ait plus deux fonctions du même nom.
+- **À vérifier dans le navigateur (essai final)** : ouvrir un plan, choisir Cotation Client puis Technique ; les cotes
+  et les repères P01 / F01 apparaissent sur le plan 2D, comme dans l'écran Vues et l'export PDF.
 
 ### 2026-12-08 — M24 bis · U6d Niveau actif et raccourcis : fait
 

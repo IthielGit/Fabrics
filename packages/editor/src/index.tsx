@@ -1191,3 +1191,4 @@ export {
   type VisibleScene,
   visibleScene,
 } from './store/view-layout'
+export { default as useFloorplanHostLayer, type FloorplanHostLayerProps } from './store/use-floorplan-host-layer'

@@ -1552,9 +1552,12 @@ du jalon, à verser dans `docs/capabilities.md` et l'ADR 0008 au lot U0).
         retirées, égalité de valeurs unique ; B15 reporté à U6 (avec l'éditeur Konva des plans)
   - [x] **U5f** « Lecture du plan » : `toFabricsView.ts` renommé, à sens unique, garde d'imports ; documents — fait le
         2026-12-08 : `scene/view/planReading.ts` (`readPlan`), garde « lit le plan à sens unique, par une seule fonction »
-- [ ] **U6** Éditeur de plan unique : exports depuis la 2D, un seul moteur de cotes, Konva réservé aux Visuels ;
+- [x] **U6** Éditeur de plan unique : exports depuis la 2D, un seul moteur de cotes, Konva réservé aux Visuels ;
       chemin retour ancien format → scène supprimé (`planToScene`, `rebuildScene`, `nativeNodes.ts`) ; reprend B13
-      (repères P01/F01 dessinés sur le plan) et B15 (gestion des niveaux de `documents/levels.ts`)
+      (repères P01/F01 dessinés sur le plan) et B15 (gestion des niveaux de `documents/levels.ts`) — fait le
+      2026-12-08 (U6a à U6e) : exports depuis le dessin des vues, plus de chemin retour, ~70 fichiers du plan Konva
+      retirés, niveau actif de l'éditeur (C4), table unique des raccourcis (C9), cotes et repères du moteur de Fabrics
+      sur le plan (A3, B13) ; code D101/W101 restant retiré en U9
 - [ ] **U7** Un seul historique d'annulation et une seule sauvegarde automatique
 - [ ] **U8** Textes : tout dans Lingui ; `fr.ts` et `fabricsMessages.ts` supprimés
 - [ ] **U9** Interface : composants de base, thème, code recopié et code mort

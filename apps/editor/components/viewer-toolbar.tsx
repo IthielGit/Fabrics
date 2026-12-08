@@ -126,15 +126,9 @@ const wallModeConfig: Record<string, { icon: string; label: MessageDescriptor }>
   },
 }
 
+// Automatic dimensions and door/window marks come from the one dimensioning engine of Fabrics,
+// set by the « Cotation » selector (M24 bis U6, A3): no switch for the editor's own ones here.
 const FLOORPLAN_ANNOTATION_OPTIONS = [
-  {
-    id: 'automaticDimensions',
-    name: /* i18n */ {
-      id: 'app.viewerToolbar.automaticDimensions',
-      message: 'Automatic dimensions',
-    },
-    icon: Ruler,
-  },
   {
     id: 'manualDimensions',
     name: /* i18n */ { id: 'app.viewerToolbar.manualDimensions', message: 'Manual dimensions' },
@@ -144,11 +138,6 @@ const FLOORPLAN_ANNOTATION_OPTIONS = [
     id: 'measurements',
     name: /* i18n */ { id: 'app.viewerToolbar.measurements', message: 'Measurements' },
     icon: ScanLine,
-  },
-  {
-    id: 'openingMarks',
-    name: /* i18n */ { id: 'app.viewerToolbar.doorWindowMarks', message: 'Door/window marks' },
-    icon: Tag,
   },
   {
     id: 'structuralGrids',

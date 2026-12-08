@@ -1,0 +1,68 @@
+import { useMemo } from 'react'
+import type { DrawLine } from '../features/building/views/drawing'
+import { planOverlay } from '../features/dimensioning/planOverlay'
+import { EXECUTION_LABELS } from '../i18n/dimensioningLabels'
+import { useEditorStore } from '../stores/editorStore'
+import { planLevelIdOfNode } from './planLevel'
+
+/** Hauteur des textes de cote sur le plan à l'écran : celle d'une feuille au 1/50 (2,5 mm imprimés). */
+const SCREEN_TEXT_MM = 125
+
+const STROKE: Record<NonNullable<DrawLine['weight']>, number> = { heavy: 1.6, cut: 1.2, normal: 1, hair: 0.6 }
+
+/**
+ * Cotes automatiques et repères des ouvertures (P01, F01) dessinés sur le plan 2D de l'éditeur
+ * (M24 bis U6, A3 et B13) : le même moteur que les feuilles de l'écran Vues, les exports et le DXF,
+ * réglé par le sélecteur « Cotation ». Coordonnées en mm du plan, ramenées aux mètres de l'éditeur.
+ */
+export default function PlanDimensionsLayer({ levelId }: { levelId: string | null }) {
+  const mode = useEditorStore((state) => state.dimensioningMode)
+  const document = useEditorStore((state) => state.project?.document)
+  const planLevelId = useEditorStore((state) => planLevelIdOfNode(state.project, levelId))
+
+  const overlay = useMemo(() => {
+    if (!document || !planLevelId) return null
+    return planOverlay(document, planLevelId, mode, EXECUTION_LABELS, SCREEN_TEXT_MM, false)
+  }, [document, planLevelId, mode])
+
+  if (!overlay || (overlay.lines.length === 0 && overlay.texts.length === 0)) return null
+  return (
+    <g
+      className="text-neutral-900 dark:text-neutral-100"
+      data-fabrics-dimensions=""
+      fontFamily="'Liberation Sans', Arial, Helvetica, sans-serif"
+      pointerEvents="none"
+      transform="scale(0.001)"
+    >
+      {overlay.lines.map((line, index) => (
+        <line
+          key={`l${index}`}
+          opacity={line.muted ? 0.6 : 1}
+          stroke="currentColor"
+          strokeDasharray={line.dashed ? '4 3' : undefined}
+          strokeWidth={STROKE[line.weight ?? 'normal']}
+          vectorEffect="non-scaling-stroke"
+          x1={line.x1}
+          x2={line.x2}
+          y1={line.y1}
+          y2={line.y2}
+        />
+      ))}
+      {overlay.texts.map((text, index) => (
+        <text
+          fill="currentColor"
+          fontSize={text.size}
+          fontWeight={text.bold ? 'bold' : undefined}
+          key={`t${index}`}
+          opacity={text.muted ? 0.6 : 1}
+          textAnchor={text.anchor === 'middle' ? 'middle' : undefined}
+          transform={text.angle ? `rotate(${text.angle} ${text.x} ${text.y})` : undefined}
+          x={text.x}
+          y={text.y}
+        >
+          {text.text}
+        </text>
+      ))}
+    </g>
+  )
+}

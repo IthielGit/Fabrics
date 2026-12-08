@@ -1,4 +1,4 @@
-import { useFloorplanAnnotationVisibility, useFloorplanMode } from '@fabrics/editor'
+import { useFloorplanAnnotationVisibility, useFloorplanHostLayer, useFloorplanMode } from '@fabrics/editor'
 import { useEffect } from 'react'
 import {
   DEFAULT_PLAN_DIMENSIONING,
@@ -8,6 +8,7 @@ import {
   type PascalDimensionState,
 } from '../features/dimensioning/pascalDimensioning'
 import { useEditorStore } from '../stores/editorStore'
+import PlanDimensionsLayer from './PlanDimensionsLayer'
 
 function readPascal(): PascalDimensionState {
   const { mode } = useFloorplanMode.getState()
@@ -37,14 +38,16 @@ function writePascal(next: PascalDimensionState): void {
 }
 
 /**
- * « Cotation » de Fabrics ↔ plan de Pascal (correction du 2026-11-30). Le sélecteur de la barre du
- * haut règle le mode du plan et ses cotes automatiques ; un changement fait dans Pascal (Affichage →
+ * « Cotation » de Fabrics ↔ plan de l'éditeur (correction du 2026-11-30). Le sélecteur de la barre du
+ * haut règle le mode du plan et les cotes du moteur de Fabrics (U6, A3) ; un changement fait dans l'éditeur (Affichage →
  * Dimensions, mode du plan) se relit dans le sélecteur. Chaque plan s'ouvre en cotation Client
  * (2026-12-04).
  */
 export function useDimensioningBridge(enabled: boolean): void {
   useEffect(() => {
     if (!enabled) return
+    // Cotes automatiques et repères des ouvertures : dessinés par le moteur de Fabrics (M24 bis U6, A3).
+    useFloorplanHostLayer.getState().setLayer(PlanDimensionsLayer)
     let syncing = false
     const sync = (run: () => void) => {
       if (syncing) return
@@ -58,8 +61,8 @@ export function useDimensioningBridge(enabled: boolean): void {
     const fromPascal = () =>
       sync(() => {
         const current = readPascal()
-        const mode = dimensioningFromPascal(current)
         const store = useEditorStore.getState()
+        const mode = dimensioningFromPascal(current, store.dimensioningMode)
         if (store.dimensioningMode !== mode) store.setDimensioningMode(mode)
         // Le détail suit la cotation (un plan Client enregistré avant le 2026-12-04 était complet).
         writePascal(pascalDimensionsFor(mode, current))
@@ -92,6 +95,7 @@ export function useDimensioningBridge(enabled: boolean): void {
       if (state.dimensioningMode !== previous.dimensioningMode) toPascal()
     })
     return () => {
+      useFloorplanHostLayer.getState().setLayer(null)
       offMode()
       offAnnotations()
       offFabrics()

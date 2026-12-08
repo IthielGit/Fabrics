@@ -116,3 +116,11 @@ export declare const useFloorplanAnnotationVisibility: {
     listener: (state: FloorplanAnnotationVisibilityState, previous: FloorplanAnnotationVisibilityState) => void,
   ): () => void
 }
+
+/** Calque de l'application dessiné sur le plan du niveau, en mètres du plan (M24 bis U6, A3). */
+export interface FloorplanHostLayerProps {
+  levelId: string | null
+}
+export declare const useFloorplanHostLayer: {
+  getState(): { setLayer(layer: ComponentType<FloorplanHostLayerProps> | null): void }
+}

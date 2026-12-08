@@ -35,7 +35,7 @@ import useDeleteConfirmation, {
 import useEditor from '../store/use-editor'
 import { footprintHeightValue } from './floor-footprints'
 import { roomSharedFootprint } from './room-built-on'
-import { roomClearPolygon, roomConstructionState, roomFloorContents } from './room-construction'
+import { zoneFaceClearPolygon, roomConstructionState, roomFloorContents } from './room-construction'
 import {
   mezzanineElevationBounds,
   ownFloorElevationBounds,
@@ -162,7 +162,7 @@ function applyChanges(scene: StructureNodes, changes: readonly NodeChange[]): St
 }
 
 const clearArea = (scene: StructureNodes, zoneId: string) => {
-  const clear = roomClearPolygon(scene, zoneId)
+  const clear = zoneFaceClearPolygon(scene, zoneId)
   return clear ? area([clear]) : 0
 }
 

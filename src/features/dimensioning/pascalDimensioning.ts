@@ -24,24 +24,31 @@ export interface PascalDimensionState {
 }
 
 /**
- * Réglages de Pascal pour une cotation de Fabrics. « Aucune » coupe seulement les cotes : le mode du
- * plan reste celui choisi (les outils du mode Expert restent disponibles).
+ * Réglages du plan de l'éditeur pour une cotation de Fabrics. « Aucune » coupe seulement les cotes : le
+ * mode du plan reste celui choisi (les outils du mode Expert restent disponibles). Depuis M24 bis U6 (A3),
+ * l'éditeur ne dessine plus ses propres cotes automatiques ni ses repères d'ouvertures : c'est le moteur
+ * de Fabrics (`PlanDimensionsLayer.tsx`) qui les dessine sur le plan, comme sur les feuilles.
  */
 export function pascalDimensionsFor(mode: DimensioningMode, current: PascalDimensionState): PascalDimensionState {
-  if (mode === 'none') return { ...current, showDimensions: false }
+  const own = { automaticDimensions: false, openingMarks: false }
+  if (mode === 'none') return { ...current, showDimensions: false, visibility: { ...current.visibility, ...own } }
   const technical = mode === 'execution'
   return {
     mode: 'expert',
     showDimensions: true,
     dimensionDetail: technical ? 'complete' : 'overall',
-    visibility: { automaticDimensions: true, openingMarks: technical, structuralGrids: technical },
+    visibility: { ...own, structuralGrids: technical },
   }
 }
 
-/** Cotation de Fabrics qui décrit ce que montre le plan de Pascal (le sélecteur suit le plan). */
-export function dimensioningFromPascal(state: PascalDimensionState): DimensioningMode {
-  if (!state.showDimensions || state.mode !== 'expert' || !state.visibility.automaticDimensions) return 'none'
-  return state.visibility.openingMarks ? 'execution' : 'client'
+/**
+ * Cotation de Fabrics qui décrit ce que montre le plan de l'éditeur (le sélecteur suit le plan) :
+ * « Aucune » quand Affichage → Dimensions est coupé ou hors mode Expert, sinon la cotation choisie
+ * (Client si aucune ne l'était).
+ */
+export function dimensioningFromPascal(state: PascalDimensionState, current: DimensioningMode = 'client'): DimensioningMode {
+  if (!state.showDimensions || state.mode !== 'expert') return 'none'
+  return current === 'none' ? 'client' : current
 }
 
 /** Vrai si les deux états montrent la même chose (rien à changer). */

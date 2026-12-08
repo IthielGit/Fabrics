@@ -27,7 +27,7 @@ import { constructionActions, wallsSwitch } from '../components/ui/panels/room-c
 import useDeleteConfirmation from '../store/use-delete-confirmation'
 import useEditor from '../store/use-editor'
 import {
-  roomClearPolygon,
+  zoneFaceClearPolygon,
   roomConstructionState,
   roomFloorContents,
   roomPorchFramingCounts,
@@ -536,7 +536,7 @@ describe('room construction state', () => {
 
   test('Add walls previews the clear area the room loses, then builds in one step', () => {
     const otherId = divide()
-    const before = area([roomClearPolygon(nodes(), zoneId)!])
+    const before = area([zoneFaceClearPolygon(nodes(), zoneId)!])
     const preview = roomWallAdditionPreview(nodes(), zoneId)
     expect(preview.wallCount).toBe(1)
     expect(preview.areaLoss).toBeGreaterThan(TRIVIAL_AREA_LOSS)
@@ -553,7 +553,7 @@ describe('room construction state', () => {
     useDeleteConfirmation.getState().confirm()
     expect(steps()).toBe(1)
     expect(state().walls.state).toBe('present')
-    expect(before - area([roomClearPolygon(nodes(), zoneId)!])).toBeCloseTo(preview.areaLoss)
+    expect(before - area([zoneFaceClearPolygon(nodes(), zoneId)!])).toBeCloseTo(preview.areaLoss)
     expect(state(otherId).walls.sharedWallIds).toHaveLength(1)
     useScene.temporal.getState().undo()
     expect(ofType('separator')).toHaveLength(1)
