@@ -4,7 +4,7 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## État actuel
 
-- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes), U1 (doublons visibles), U2 (une seule installation npm, déménagement, `@fabrics/*`), U3 (Vitest + oxlint pour tout le code, bun et Biome retirés), U4 (une seule mise en forme des unités), U5a (écriture directe dans la scène), U5b (objets natifs), U5c (géométrie en double), U5d (pièces et contrôles), U5e (nomenclatures, versions), U5f (lecture du plan), U6 (éditeur de plan unique : exports depuis le dessin des vues, plus de chemin retour, Konva réservé aux Visuels, niveau actif, raccourcis, un seul moteur de cotes), U7 (un seul historique, un seul enregistrement), U8 (un seul catalogue de textes Lingui). Suite : U9 et U10 enchaînés, essai à la fin (demande de l'utilisateur) ; mise en ligne à préparer avant l'essai final (commande de build Cloudflare).
+- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes), U1 (doublons visibles), U2 (une seule installation npm, déménagement, `@fabrics/*`), U3 (Vitest + oxlint pour tout le code, bun et Biome retirés), U4 (une seule mise en forme des unités), U5a (écriture directe dans la scène), U5b (objets natifs), U5c (géométrie en double), U5d (pièces et contrôles), U5e (nomenclatures, versions), U5f (lecture du plan), U6 (éditeur de plan unique : exports depuis le dessin des vues, plus de chemin retour, Konva réservé aux Visuels, niveau actif, raccourcis, un seul moteur de cotes), U7 (un seul historique, un seul enregistrement), U8 (un seul catalogue de textes Lingui), U9 (interface : composants de base, thème, code recopié et code mort). Suite : U10, essai à la fin (demande de l'utilisateur) ; mise en ligne à préparer avant l'essai final (commande de build Cloudflare).
 - **Jalon précédent :** M24 Contrôles qualité, performance et sécurité (gate G7), en cours depuis le 2026-11-28 (plan replanifié : `docs/phases/M24-plan.md`, décisions `M24-decisions.md`). Fait : contrôles (24.1), imports et exports sûrs (24.2), ne rien perdre (24.3, sauvegarde, journal d'audit). **Reste** (plan à six sous-lots, `docs/03-ROADMAP.md`) : 24.4 plans d'essai et anti-régression, 24.5 performance (seuils D24-1), 24.6 revue et gate G7. **À faire de l'utilisateur** : lancer `supabase/m24-audit.sql` dans Supabase ; valider D24-1 à D24-9. M23 Bibliothèque de prix et DQE **terminé et validé par l'utilisateur le 2026-11-27 : gate G6 validé** ; contrôle des scripts SQL ajouté à `npm run check:all` (PGlite). M22 Échanges IFC **terminé et validé par l'utilisateur le 2026-11-24** (essai dans le navigateur et HOUSE-01 dans 2 visionneuses : **gate G5 validé**). M21 : sous-lots faits, essai de l'utilisateur OK le 2026-11-24 ; **gate G4 encore ouvert** (revue d'un métreur à faire). M20 : tous les sous-lots faits, essai de l'utilisateur OK le 2026-11-23 ; **gate G3 encore ouvert** (mesure à la règle confirmée et revue d'un professionnel à faire). M19 terminé, **gate G2 validé PASS par l'utilisateur le 2026-11-21**.
 - **Branche :** tout le travail se fait sur la branche `pascal` (commit + push sur `pascal`). `main` est la version en ligne : chaque push la redéploie. On fusionne `pascal` dans `main` seulement avec l'accord explicite de l'utilisateur, après un `npm run check:all` réussi (mises à jour M17 → M24 mises en production le 2026-12-04, correctifs le 2026-12-05).
 - **Lot Performance :** lots 1 et 2 faits (lot 2 le 2026-12-04, essai de l'utilisateur à faire) ; lot 3 remis à plus tard (voir « Idées »).
@@ -54,6 +54,33 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 | M25 Assistant IA (G8) | à faire | |
 
 ## Journal
+
+### 2026-12-09 — M24 bis · U9 Interface : fait
+
+- **Code recopié (C11).** `apps/editor` (application Next.js d'origine) retiré : ses 9 composants utiles sont dans
+  `src/components/editor-shell/` (alias `@shell/*`), ses fichiers publics dans `public/`. `next` n'est plus une
+  dépendance : `next/image` est remplacé par le composant `Image` de `@fabrics/editor` (un simple `<img>`), les
+  cales Next.js et leurs alias Vite sont retirés. `PaintPanel` et la miniature des plans ne sont plus des copies
+  (les originaux sont partis) ; leur renommage est en U10.
+- **Code mort (C12, B11, B13).** Nomenclatures du plan de l'éditeur (portes, fenêtres, pièces, salle de bain,
+  paysage) et repères D101 / W101 retirés : ceux de Fabrics (`building/views/schedule.ts`, repères P01 / F01) sont
+  les seuls. Lien du panneau des extensions vers un site externe retiré. `useBuildingModel` rangé avec les vues.
+- **Thème (C8).** Un seul fichier, `src/theme.css` (fusion de `pascal-theme.css` et du thème du viewer, valeurs
+  effectives inchangées) ; classes `editor-shell`, `editor-tokens`, `scene-loader-*`.
+- **Composants de base (C7).** Point d'entrée léger `@fabrics/viewer/primitives` (bouton, fenêtre, menu
+  déroulant, bulle, interrupteur), sans moteur 3D, donc chargeable par l'accueil. Le bouton de l'application est
+  retiré (41 écrans sur le bouton commun) ; le menu « ⋯ » des cartes de projet passe sur le menu commun ; la
+  fenêtre de l'éditeur devient la fenêtre commune et `Modal` n'en est qu'un assemblage (titre, fermer), affiché
+  dans l'écran qui l'ouvre pour garder son thème clair ou sombre.
+- **Écart au plan, à valider** : les champs de formulaire de l'application (`NumberField` en cm, `ColorField`,
+  `Choice`, styles des barres à segments) restent dans `src/components/ui/`. Les contrôles équivalents de
+  l'éditeur chargent le moteur 3D, ce que la garde de poids de l'accueil interdit ; ils ne font pas double emploi
+  avec une version légère. Le bac à sable des scripts de géométrie est gardé : il sert aux finitions des murs,
+  sols et pièces, aux objets scriptés et aux opérations de l'assistant (ce n'est pas du code mort).
+- **Tests.** Faux `window` des tests de l'éditeur fidèle au navigateur (`test-utils/page-window.ts`) : 4 anciens
+  échecs corrigés (saisie d'un mur en 2D, poignées des pièces) ; test « mur tracé sur un mur identique » remis
+  d'aplomb (un mur tracé reçoit la composition par défaut de Fabrics). `npm run build`, `npm run lint`,
+  `npm test` (3 310) et les gardes passent.
 
 ### 2026-12-09 — M24 bis · U8 Textes : fait
 

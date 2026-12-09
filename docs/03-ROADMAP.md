@@ -1563,7 +1563,9 @@ du jalon, à verser dans `docs/capabilities.md` et l'ADR 0008 au lot U0).
       enregistrement automatique de Fabrics seul délai (`src/pascal/planSceneSync.ts`)
 - [x] **U8** Textes : tout dans Lingui ; `fr.ts` et `fabricsMessages.ts` supprimés — fait le 2026-12-09 : un seul
       catalogue `src/locales/fr.po`, `t()` partout, catalogues des autres langues et scripts de traduction retirés
-- [ ] **U9** Interface : composants de base, thème, code recopié et code mort
+- [x] **U9** Interface : composants de base, thème, code recopié et code mort — fait le 2026-12-09 (U9a à U9f) :
+      `apps/editor` retiré, nomenclatures et repères D101/W101 de l'éditeur retirés, `next/image` remplacé, un seul
+      thème `src/theme.css`, composants de base communs `@fabrics/viewer/primitives`, 4 anciens échecs de tests corrigés
 - [ ] **U10** Renommage final, toutes les gardes bloquantes, gate et essai complet
 
 **Critères d'acceptation** : plus de `packages/pascal/`, `src/pascal/` ni `@pascal-app/*` ; un propriétaire par
