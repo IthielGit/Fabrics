@@ -25,7 +25,8 @@
     "plugins/plugin-bath-space/src/bathtub/model.test.ts",
     "plugins/plugin-bath-space/src/floor-standing-toilet/model.test.ts",
     "plugins/plugin-bath-space/src/freestanding-vanity/model.test.ts",
-    "plugins/plugin-bones/src/framing/perf.test.ts"
+    "plugins/plugin-bones/src/framing/perf.test.ts",
+    "plugins/plugin-environment/src/surroundings/layer.test.tsx"
   ],
   "total": {
     "pass": 23742,

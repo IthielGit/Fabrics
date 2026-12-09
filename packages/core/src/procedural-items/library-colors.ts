@@ -5,7 +5,7 @@ import type { Recipe } from './recipe'
 type ProceduralFinish = NonNullable<Recipe['slots'][number]['finish']>
 
 // Textured tones average source WebP RGB pixels (wood) or decoded KTX2 mip 0 (metal)
-// under apps/editor/public/material; flat finishes use their preset color.
+// under public/material; flat finishes use their preset color.
 export const FINISH_LIBRARY_REFS = {
   glass: [{ ref: 'library:preset-glass', color: '#87ceeb' }],
   metal: [

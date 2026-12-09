@@ -12,7 +12,7 @@ import {
 } from './asset-views'
 
 // The editor's own items: real GLBs, whose surfaces are their `slot_<id>` materials.
-const ITEMS = join(import.meta.dirname, '../../../../apps/editor/public/items')
+const ITEMS = join(import.meta.dirname, '../../../../public/items')
 const glb = (id: string) => new Uint8Array(readFileSync(join(ITEMS, id, 'model.glb')))
 
 /** A byte-range reader over a file, counting what it was asked for. */
