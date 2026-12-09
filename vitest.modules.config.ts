@@ -8,6 +8,8 @@ import viteConfig from './vite.config.ts'
  * `@fabrics/*` est lu dans ses sources. Un projet par module, pour garder ses fichiers de préparation.
  */
 const SETUP = './tooling/vitest/setup.ts'
+// La partie `test` de l'application (exclusions, catalogue de l'éditeur chargé d'office) ne s'applique pas ici.
+const { test: _appTest, ...viteBase } = viteConfig as typeof viteConfig & { test?: unknown }
 // Les IFC d'exemple ne servent qu'aux tests locaux (leur README l'exige) : sans eux, on saute les
 // fichiers de tests qui les lisent.
 const IFC_TESTS = 'packages/ifc-converter/tests'
@@ -27,7 +29,7 @@ const module = (name: string, root: string, include: string[], setupFiles: strin
 })
 
 export default mergeConfig(
-  viteConfig,
+  viteBase,
   defineConfig({
     // `import … from 'bun'` dans quelques tests : versions Node de ces fonctions.
     resolve: { alias: [{ find: /^bun$/, replacement: `${process.cwd()}/tooling/vitest/bun-compat.ts` }] },
