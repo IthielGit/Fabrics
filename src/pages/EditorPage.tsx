@@ -31,7 +31,7 @@ export default function EditorPage({ isOwner = true }: EditorPageProps) {
   // M19 A4 : l'éditeur Visuel porte les couleurs de Pascal (thème sombre) ; sur <body> aussi, pour les
   // menus et fenêtres affichés hors de la page.
   useEffect(() => {
-    const classes = ['dark', 'pascal-tokens', 'fabrics-on-dark']
+    const classes = ['dark', 'editor-tokens', 'fabrics-on-dark']
     document.body.classList.add(...classes)
     return () => document.body.classList.remove(...classes)
   }, [])
@@ -46,12 +46,12 @@ export default function EditorPage({ isOwner = true }: EditorPageProps) {
   useComments(projectId, loadState === 'ready')
 
   if (loadState === 'loading') {
-    return <p className="pascal-shell p-8 text-muted-foreground">{t('common.loading')}</p>
+    return <p className="editor-shell p-8 text-muted-foreground">{t('common.loading')}</p>
   }
 
   if (loadState !== 'ready') {
     return (
-      <main className="pascal-shell p-8">
+      <main className="editor-shell p-8">
         <h1 className="text-2xl font-bold">{t('editor.notFoundTitle')}</h1>
         <p className="mt-2 text-muted-foreground">
           {loadState === 'error' || loadState === 'duplicate-ids' ? t('editor.loadError') : t('editor.notFoundText')}
@@ -64,7 +64,7 @@ export default function EditorPage({ isOwner = true }: EditorPageProps) {
   }
 
   return (
-    <div className="fabrics-on-dark pascal-tokens dark flex h-screen w-screen flex-col overflow-hidden bg-white text-slate-900">
+    <div className="fabrics-on-dark editor-tokens dark flex h-screen w-screen flex-col overflow-hidden bg-white text-slate-900">
       <EditorHeader isOwner={isOwner} />
       <div className="flex min-h-0 flex-1">
         {/* M15 bis : rail d'outils collé au bord gauche, hors du canevas. */}

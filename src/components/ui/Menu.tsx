@@ -107,7 +107,7 @@ export default function Menu({ label, items }: MenuProps) {
             ))}
           </ul>,
           // Dans la coque de Pascal quand il y en a une, pour garder son thème sombre.
-          document.querySelector('.pascal-shell') ?? document.body,
+          document.querySelector('.editor-shell') ?? document.body,
         )}
     </div>
   )

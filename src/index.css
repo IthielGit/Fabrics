@@ -1,19 +1,10 @@
 @import "tailwindcss";
-/* Éditeur de Pascal (M19 A2) : thème de ses composants et sources où Tailwind cherche ses classes. */
-@import "../packages/viewer/src/ui/theme.css";
+/* Thème unique de Fabrics, et sources où Tailwind cherche ses classes (modules et extensions). */
+@import "./theme.css";
 @source "../packages/editor/src";
 @source "../packages/viewer/src";
 @source "../packages/nodes/src";
-@source "../apps/editor/components";
-@source "../node_modules/@fabrics/plugin-trees/src";
-@source "../node_modules/@fabrics/plugin-environment/src";
-@source "../node_modules/@fabrics/plugin-pool/src";
-@source "../node_modules/@fabrics/plugin-landscape/src";
-@source "../node_modules/@fabrics/plugin-bath-space/src";
-@source "../node_modules/@fabrics/plugin-streetscape/src";
-@source "../node_modules/@fabrics/plugin-bones/src";
-@source "../plugins/plugin-webxr/src";
-@import "./pascal-theme.css";
+@source "../plugins";
 
 @theme {
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);

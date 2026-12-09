@@ -6,11 +6,11 @@ import { cn } from '../lib/cn'
 import { Button } from '../primitives/button'
 
 const LOADERS = [
-  'pascal-loader-1',
-  'pascal-loader-2',
-  'pascal-loader-3',
-  'pascal-loader-4',
-  'pascal-loader-5',
+  'scene-loader-1',
+  'scene-loader-2',
+  'scene-loader-3',
+  'scene-loader-4',
+  'scene-loader-5',
 ]
 
 interface SceneLoaderProps {

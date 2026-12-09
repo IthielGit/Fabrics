@@ -74,8 +74,8 @@ export default function PascalEditorPage({ isOwner = true }: { isOwner?: boolean
   useAutosave()
 
   useEffect(() => {
-    document.body.classList.add('dark', 'pascal-tokens')
-    return () => document.body.classList.remove('dark', 'pascal-tokens')
+    document.body.classList.add('dark', 'editor-tokens')
+    return () => document.body.classList.remove('dark', 'editor-tokens')
   }, [])
   // Un guide ouvert ne revient pas quand on rouvre l'éditeur (par exemple après la bibliothèque de prix).
   useEffect(() => () => useGuideStore.getState().closeGuide(), [])
@@ -161,13 +161,13 @@ export default function PascalEditorPage({ isOwner = true }: { isOwner?: boolean
   const projectName = useEditorStore((state) => state.project?.name ?? '')
 
   if (loadState === 'loading') {
-    return <p className="pascal-shell p-8 text-muted-foreground">{t('common.loading')}</p>
+    return <p className="editor-shell p-8 text-muted-foreground">{t('common.loading')}</p>
   }
   // Un projet Visuel garde son éditeur (Konva) : même adresse `/p/:id` pour tous les projets.
   if (loadState === 'not-plan') return <EditorPage isOwner={isOwner} />
   if (loadState !== 'ready') {
     return (
-      <main className="pascal-shell p-8">
+      <main className="editor-shell p-8">
         <h1 className="text-lg font-semibold">{t('pascalEditor.unavailableTitle')}</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {loadState === 'duplicate-ids'
@@ -184,7 +184,7 @@ export default function PascalEditorPage({ isOwner = true }: { isOwner?: boolean
   }
 
   return (
-    <div className="dark pascal-tokens relative h-screen w-screen">
+    <div className="dark editor-tokens relative h-screen w-screen">
       <Editor
         layoutVersion="v2"
         navbarSlot={<PascalNavbar isOwner={isOwner} />}

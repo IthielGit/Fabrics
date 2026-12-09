@@ -146,7 +146,7 @@ export default function SharePage() {
 
   if (useEditorStore.getState().project?.kind === 'plan') {
     return (
-      <Suspense fallback={<p className="pascal-shell p-8 text-muted-foreground">{t('sharedView.loading')}</p>}>
+      <Suspense fallback={<p className="editor-shell p-8 text-muted-foreground">{t('sharedView.loading')}</p>}>
         <PascalReadOnly banner={<PascalReadOnlyBar />} />
       </Suspense>
     )

@@ -7,7 +7,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant
 }
 
-// Couleurs du thème de Pascal (src/pascal-theme.css) : claires dans l'éditeur, sombres sur l'accueil.
+// Couleurs du thème de Fabrics (src/theme.css) : claires dans l'éditeur, sombres sur l'accueil.
 const VARIANTS: Record<Variant, string> = {
   primary:
     'bg-primary text-primary-foreground enabled:hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground',

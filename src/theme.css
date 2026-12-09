@@ -1,0 +1,515 @@
+/*
+ * Thème unique de Fabrics (M24 bis, U9 : C8) : jetons de couleur, ombres, rayons et animations de
+ * toute l'application, éditeur du plan compris. Les écrans de l'éditeur (classe `.editor-shell`) et
+ * leurs fenêtres (`.editor-tokens`) prennent les valeurs sombres ; `.fabrics-light` revient au clair
+ * dans une fenêtre claire ouverte par-dessus ; `.dark` est la classe des menus et docks du viewer.
+ */
+
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --shadow-elevation-0: var(--shadow-elevation-0);
+  --shadow-elevation-1: var(--shadow-elevation-1);
+  --shadow-elevation-2: var(--shadow-elevation-2);
+  --shadow-elevation-3: var(--shadow-elevation-3);
+  --shadow-elevation-4: var(--shadow-elevation-4);
+  --shadow-elevation-5: var(--shadow-elevation-5);
+  --shadow-elevation-6: var(--shadow-elevation-6);
+}
+
+/* Clair : un anneau discret et des ombres diffuses qui doublent (1 → 3 → 6 → 12 → 24 → 48). */
+:root {
+  --radius: 0.625rem;
+  --background: #ffffff;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #6b6b77;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #e4e4e7;
+  --input: #d4d4d8;
+  --ring: #9f9faa;
+  --sidebar: #fafafa;
+
+  --shadow-color: rgb(0 0 0 / 0.06);
+  --shadow-elevation-0: 0 0 0 1px var(--shadow-color);
+  --shadow-elevation-1: 0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color);
+  --shadow-elevation-2:
+    0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color),
+    0 3px 3px -1.5px var(--shadow-color);
+  --shadow-elevation-3:
+    0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color),
+    0 3px 3px -1.5px var(--shadow-color), 0 6px 6px -3px var(--shadow-color);
+  --shadow-elevation-4:
+    0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color),
+    0 3px 3px -1.5px var(--shadow-color), 0 6px 6px -3px var(--shadow-color),
+    0 12px 12px -6px var(--shadow-color);
+  --shadow-elevation-5:
+    0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color),
+    0 3px 3px -1.5px var(--shadow-color), 0 6px 6px -3px var(--shadow-color),
+    0 12px 12px -6px var(--shadow-color), 0 24px 24px -12px var(--shadow-color);
+  --shadow-elevation-6:
+    0 0 0 1px var(--shadow-color), 0 1px 1px -0.5px var(--shadow-color),
+    0 3px 3px -1.5px var(--shadow-color), 0 6px 6px -3px var(--shadow-color),
+    0 12px 12px -6px var(--shadow-color), 0 24px 24px -12px var(--shadow-color),
+    0 48px 48px -24px var(--shadow-color);
+}
+
+/* Sombre : les surfaces surélevées captent la lumière sur leur bord haut. */
+.dark {
+  --background: #0d0d0f;
+  --foreground: #fafafa;
+  --card: #18181b;
+  --card-foreground: #fafafa;
+  --popover: #18181b;
+  --popover-foreground: #e4e4e7;
+  --primary: #e4e4e7;
+  --primary-foreground: #0d0d0f;
+  --secondary: #27272a;
+  --secondary-foreground: #e4e4e7;
+  --muted: #27272a;
+  --muted-foreground: #9f9faa;
+  --accent: #27272a;
+  --accent-foreground: #e4e4e7;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #52525e;
+
+  --shadow-color: rgba(0, 0, 0, 0.18);
+  --dm-hi-base: rgba(255, 255, 255, 0.02);
+  --dm-hi-mid: rgba(255, 255, 255, 0.05);
+  --dm-hi-high: rgba(255, 255, 255, 0.08);
+  --dm-hi-peak: rgba(255, 255, 255, 0.11);
+  --dm-ring-base: rgba(255, 255, 255, 0.02);
+  --dm-ring-mid: rgba(255, 255, 255, 0.04);
+  --dm-ring-high: rgba(255, 255, 255, 0.06);
+  --shadow-elevation-0: inset 0 0 0 1px var(--dm-ring-base);
+  --shadow-elevation-1:
+    inset 0 1px 0 0 var(--dm-hi-base), inset 0 0 0 1px var(--dm-ring-base),
+    0 1px 1px -0.5px var(--shadow-color);
+  --shadow-elevation-2:
+    inset 0 1px 0 0 var(--dm-hi-mid), inset 0 0 0 1px var(--dm-ring-base),
+    0 0 0 1px rgba(0, 0, 0, 0.12), 0 1px 1px -0.5px var(--shadow-color),
+    0 3px 3px -1.5px var(--shadow-color);
+  --shadow-elevation-3:
+    inset 0 1px 0 0 var(--dm-hi-mid), inset 0 0 0 1px var(--dm-ring-mid),
+    0 0 0 1px rgba(0, 0, 0, 0.14), 0 1px 1px -0.5px var(--shadow-color),
+    0 3px 3px -1.5px var(--shadow-color), 0 6px 6px -3px var(--shadow-color);
+  --shadow-elevation-4:
+    inset 0 1px 0 0 var(--dm-hi-high), inset 0 0 0 1px var(--dm-ring-mid),
+    0 0 0 1px rgba(0, 0, 0, 0.16), 0 1px 1px -0.5px var(--shadow-color),
+    0 3px 3px -1.5px var(--shadow-color), 0 6px 6px -3px var(--shadow-color),
+    0 12px 12px -6px var(--shadow-color);
+  --shadow-elevation-5:
+    inset 0 1px 0 0 var(--dm-hi-high), inset 0 0 0 1px var(--dm-ring-high),
+    0 0 0 1px rgba(0, 0, 0, 0.18), 0 1px 1px -0.5px var(--shadow-color),
+    0 3px 3px -1.5px var(--shadow-color), 0 6px 6px -3px var(--shadow-color),
+    0 12px 12px -6px var(--shadow-color), 0 24px 24px -12px var(--shadow-color);
+  --shadow-elevation-6:
+    inset 0 1px 0 0 var(--dm-hi-peak), inset 0 0 0 1px var(--dm-ring-high),
+    0 0 0 1px rgba(0, 0, 0, 0.2), 0 1px 1px -0.5px var(--shadow-color),
+    0 3px 3px -1.5px var(--shadow-color), 0 6px 6px -3px var(--shadow-color),
+    0 12px 12px -6px var(--shadow-color), 0 24px 24px -12px var(--shadow-color),
+    0 48px 48px -24px var(--shadow-color);
+}
+
+/* Coins adoucis là où le navigateur sait le faire ; avec une classe rounded-*. */
+@utility corner-smooth {
+  corner-shape: squircle;
+}
+
+/* Le chargement de scène (SceneLoader) en tire une au hasard. */
+.scene-loader-1,
+.scene-loader-4,
+.scene-loader-5 {
+  width: 45px;
+  aspect-ratio: 1;
+  --c: no-repeat linear-gradient(currentColor 0 0);
+  background: var(--c), var(--c), var(--c);
+}
+.scene-loader-2,
+.scene-loader-3 {
+  width: 45px;
+  aspect-ratio: 0.75;
+  --c: no-repeat linear-gradient(currentColor 0 0);
+}
+.scene-loader-1 {
+  animation:
+    scene-loader-anim-1-1 1s infinite,
+    scene-loader-anim-1-2 1s infinite;
+}
+@keyframes scene-loader-anim-1-1 {
+  0%,
+  100% {
+    background-size: 20% 100%;
+  }
+  33%,
+  66% {
+    background-size: 20% 20%;
+  }
+}
+@keyframes scene-loader-anim-1-2 {
+  0%,
+  33% {
+    background-position:
+      0 0,
+      50% 50%,
+      100% 100%;
+  }
+  66%,
+  100% {
+    background-position:
+      100% 0,
+      50% 50%,
+      0 100%;
+  }
+}
+.scene-loader-2 {
+  background:
+    var(--c) 0% 50%,
+    var(--c) 50% 50%,
+    var(--c) 100% 50%;
+  background-size: 20% 50%;
+  animation: scene-loader-anim-2 1s infinite linear;
+}
+@keyframes scene-loader-anim-2 {
+  20% {
+    background-position:
+      0% 0%,
+      50% 50%,
+      100% 50%;
+  }
+  40% {
+    background-position:
+      0% 100%,
+      50% 0%,
+      100% 50%;
+  }
+  60% {
+    background-position:
+      0% 50%,
+      50% 100%,
+      100% 0%;
+  }
+  80% {
+    background-position:
+      0% 50%,
+      50% 50%,
+      100% 100%;
+  }
+}
+.scene-loader-3 {
+  background:
+    var(--c) 0% 100%,
+    var(--c) 50% 100%,
+    var(--c) 100% 100%;
+  background-size: 20% 65%;
+  animation: scene-loader-anim-3 1s infinite linear;
+}
+@keyframes scene-loader-anim-3 {
+  16.67% {
+    background-position:
+      0% 0%,
+      50% 100%,
+      100% 100%;
+  }
+  33.33% {
+    background-position:
+      0% 0%,
+      50% 0%,
+      100% 100%;
+  }
+  50% {
+    background-position:
+      0% 0%,
+      50% 0%,
+      100% 0%;
+  }
+  66.67% {
+    background-position:
+      0% 100%,
+      50% 0%,
+      100% 0%;
+  }
+  83.33% {
+    background-position:
+      0% 100%,
+      50% 100%,
+      100% 0%;
+  }
+}
+.scene-loader-4 {
+  animation:
+    scene-loader-anim-4-1 1s infinite,
+    scene-loader-anim-4-2 1s infinite;
+}
+@keyframes scene-loader-anim-4-1 {
+  0%,
+  100% {
+    background-size: 20% 100%;
+  }
+  33%,
+  66% {
+    background-size: 20% 40%;
+  }
+}
+@keyframes scene-loader-anim-4-2 {
+  0%,
+  33% {
+    background-position:
+      0 0,
+      50% 100%,
+      100% 100%;
+  }
+  66%,
+  100% {
+    background-position:
+      100% 0,
+      0 100%,
+      50% 100%;
+  }
+}
+.scene-loader-5 {
+  animation:
+    scene-loader-anim-5-1 1s infinite,
+    scene-loader-anim-5-2 1s infinite;
+}
+@keyframes scene-loader-anim-5-1 {
+  0%,
+  100% {
+    background-size: 20% 100%;
+  }
+  33%,
+  66% {
+    background-size: 20% 40%;
+  }
+}
+@keyframes scene-loader-anim-5-2 {
+  0%,
+  33% {
+    background-position:
+      0 0,
+      50% 100%,
+      100% 0;
+  }
+  66%,
+  100% {
+    background-position:
+      0 100%,
+      50% 0,
+      100% 100%;
+  }
+}
+
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/GeistVF.woff") format("woff");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.editor-tokens,
+.editor-shell {
+  --background: oklch(0.205 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.235 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.235 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+  color-scheme: dark;
+}
+
+/*
+ * Écran clair ouvert par-dessus l'éditeur sombre (écran « Vues », sa fenêtre PDF) :
+ * il reprend les jetons clairs, et le navigateur dessine ses listes déroulantes en clair (sinon
+ * texte foncé sur menu noir, illisible ; correctif du 2026-12-04).
+ */
+.fabrics-light {
+  --background: #ffffff;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --muted: #f4f4f5;
+  --muted-foreground: #6b6b77;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --border: #e4e4e7;
+  --input: #d4d4d8;
+  --ring: #9f9faa;
+  color: #18181b;
+  color-scheme: light;
+}
+
+/* Bordures discrètes par défaut dans les écrans sombres de l'éditeur. */
+@layer base {
+  .editor-tokens *,
+  .editor-tokens ::before,
+  .editor-tokens ::after {
+    border-color: var(--border);
+  }
+}
+
+.editor-shell {
+  min-height: 100vh;
+  background: var(--sidebar);
+  color: var(--foreground);
+  font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+
+.editor-shell ::selection {
+  background: oklch(0.488 0.243 264.376 / 60%);
+  color: oklch(0.985 0 0);
+}
+
+/*
+ * Panneaux de Fabrics (Métrés, Commentaires, Historique…) montés dans la barre latérale sombre de
+ * l'éditeur du plan (M19 A2). Ils sont écrits avec les couleurs claires de Tailwind (`slate`,
+ * `white`, teintes `-50` / `-100`) ; Tailwind v4 lit chaque couleur dans une variable CSS : on
+ * les réassigne ici pour que ces panneaux s'affichent en sombre sans être réécrits un par un.
+ */
+.fabrics-on-dark {
+  --color-white: oklch(0.205 0 0);
+  --color-black: oklch(0.985 0 0);
+  --color-slate-50: oklch(0.235 0 0);
+  --color-slate-100: oklch(0.269 0 0);
+  --color-slate-200: oklch(0.32 0 0);
+  --color-slate-300: oklch(0.4 0 0);
+  --color-slate-400: oklch(0.55 0 0);
+  --color-slate-500: oklch(0.65 0 0);
+  --color-slate-600: oklch(0.72 0 0);
+  --color-slate-700: oklch(0.82 0 0);
+  --color-slate-800: oklch(0.9 0 0);
+  --color-slate-900: oklch(0.95 0 0);
+  --color-slate-950: oklch(0.985 0 0);
+  --color-indigo-50: oklch(0.3 0.06 277);
+  --color-indigo-100: oklch(0.34 0.08 277);
+  --color-indigo-200: oklch(0.42 0.1 277);
+  --color-indigo-700: oklch(0.8 0.1 277);
+  --color-indigo-800: oklch(0.85 0.08 277);
+  --color-indigo-900: oklch(0.9 0.06 277);
+  --color-red-50: oklch(0.3 0.06 25);
+  --color-red-100: oklch(0.34 0.08 25);
+  --color-red-200: oklch(0.42 0.1 25);
+  --color-red-700: oklch(0.78 0.12 25);
+  --color-red-800: oklch(0.84 0.1 25);
+  --color-amber-50: oklch(0.3 0.05 80);
+  --color-amber-100: oklch(0.34 0.06 80);
+  --color-amber-200: oklch(0.42 0.08 80);
+  --color-amber-700: oklch(0.82 0.12 80);
+  --color-amber-800: oklch(0.86 0.1 80);
+  --color-emerald-50: oklch(0.3 0.05 160);
+  --color-emerald-100: oklch(0.34 0.06 160);
+  --color-emerald-700: oklch(0.8 0.12 160);
+  --color-emerald-800: oklch(0.85 0.1 160);
+  /* Nuances qui manquaient (correctif du 2026-12-04 : texte foncé sur fond foncé). */
+  --color-red-300: oklch(0.5 0.12 25);
+  --color-red-600: oklch(0.74 0.14 25);
+  --color-red-900: oklch(0.9 0.06 25);
+  --color-amber-300: oklch(0.52 0.1 80);
+  --color-amber-600: oklch(0.8 0.13 80);
+  --color-amber-900: oklch(0.9 0.08 80);
+  --color-indigo-300: oklch(0.5 0.12 277);
+  --color-indigo-950: oklch(0.95 0.03 277);
+  --color-emerald-200: oklch(0.42 0.08 160);
+  --color-emerald-300: oklch(0.5 0.1 160);
+  --color-emerald-600: oklch(0.78 0.13 160);
+  --color-emerald-900: oklch(0.9 0.06 160);
+  --color-stone-50: oklch(0.235 0 0);
+  --color-neutral-200: oklch(0.32 0 0);
+  --color-neutral-600: oklch(0.72 0 0);
+  color: var(--color-slate-900);
+  color-scheme: dark;
+}
+
+/*
+ * Boutons pleins (fond de couleur, texte blanc) dans les panneaux sombres : `--color-white` y est
+ * sombre (pour `bg-white`), mais un texte blanc doit rester blanc, et un fond de bouton rester
+ * saturé (sans quoi : texte foncé sur bleu, ou texte blanc sur fond clair).
+ */
+.fabrics-on-dark .text-white {
+  color: oklch(0.985 0 0);
+}
+/* Fonds slate 700 à 950 rendus clairs ici : leur texte « blanc » devient foncé. */
+.fabrics-on-dark :is(.bg-slate-700, .bg-slate-800, .bg-slate-900, .bg-slate-950).text-white {
+  color: oklch(0.205 0 0);
+}
+.fabrics-on-dark .text-indigo-600 {
+  color: oklch(0.78 0.11 277);
+}
+.fabrics-on-dark .bg-red-600 {
+  background-color: oklch(0.577 0.245 27.325);
+}
+.fabrics-on-dark .bg-amber-600,
+.fabrics-on-dark .hover\:bg-amber-700:hover {
+  background-color: oklch(0.555 0.163 48.998);
+}
+.fabrics-on-dark .hover\:bg-indigo-700:hover {
+  background-color: oklch(0.457 0.24 277.023);
+}
+.fabrics-on-dark .bg-indigo-950 {
+  background-color: oklch(0.257 0.09 281.288);
+}

@@ -170,7 +170,7 @@ export default function VersionPreviewPage() {
   )
   if (useEditorStore.getState().project?.kind === 'plan') {
     return (
-      <Suspense fallback={<p className="pascal-shell p-8 text-muted-foreground">{t('common.loading')}</p>}>
+      <Suspense fallback={<p className="editor-shell p-8 text-muted-foreground">{t('common.loading')}</p>}>
         <PascalReadOnly banner={banner} history canName={loaded.canName ?? false} versionId={versionId} />
       </Suspense>
     )

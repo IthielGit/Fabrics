@@ -379,16 +379,10 @@ model behind them
 (`applyViewerClick`, `ViewerSelectionManager`) and the primitives they are built from (`Button`,
 `DropdownMenu*`, `Popover*`, `Tooltip*`, `Switch`). The entry never imports the editor or Next.
 
-The components are styled with Tailwind v4 classes. Point Tailwind at the built entry and import
-the theme (tokens, `shadow-elevation-*`, `corner-smooth`, the loader animations):
+The components are styled with Tailwind v4 classes. Their tokens (`shadow-elevation-*`, `corner-smooth`,
+the loader animations) live in the single Fabrics theme, `src/theme.css`.
 
-```css
-@import "tailwindcss";
-@import "@fabrics/viewer/ui/theme.css";
-@source "../node_modules/@fabrics/viewer/dist/ui";
-```
-
-Override any token after the import (`:root { --radius: 0.5rem }`). The docks and menus scope
+The docks and menus scope
 themselves with a `dark` class. Control icons load from `configureViewer({ iconsBaseUrl })` (default
 `https://editor.pascal.app/icons`); button sounds play through `@fabrics/viewer/sfx`.
 

@@ -6,7 +6,7 @@ import { useT } from '../../i18n/useT'
 
 /** Coque sombre des pages hors éditeur (accueil, connexion, réglages), d'après `app-shell.tsx` de Pascal. */
 export function AppShell({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={clsx('pascal-shell font-sans', className)}>{children}</div>
+  return <div className={clsx('editor-shell font-sans', className)}>{children}</div>
 }
 
 export function FabricsLogo({ className }: { className?: string }) {

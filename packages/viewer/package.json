@@ -30,10 +30,6 @@
       "types": "./dist/ui/index.d.ts",
       "import": "./dist/ui/index.js",
       "default": "./dist/ui/index.js"
-    },
-    "./ui/theme.css": {
-      "style": "./dist/ui/theme.css",
-      "default": "./dist/ui/theme.css"
     }
   },
   "files": [
@@ -41,8 +37,8 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsc --build && cp src/ui/theme.css dist/ui/theme.css",
-    "dev": "mkdir -p dist/ui && cp src/ui/theme.css dist/ui/theme.css && tsgo --build --watch",
+    "build": "tsc --build",
+    "dev": "tsgo --build --watch",
     "prepublishOnly": "npm run build"
   },
   "peerDependencies": {

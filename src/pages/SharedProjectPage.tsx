@@ -27,7 +27,7 @@ export default function SharedProjectPage({ projectId }: { projectId: string }) 
   // Un membre lecteur voit l'historique (D73) et les commentaires (D74), sans pouvoir nommer ni restaurer.
   if (state === 'ready' && useEditorStore.getState().project?.kind === 'plan') {
     return (
-      <Suspense fallback={<p className="pascal-shell p-8 text-muted-foreground">{t('common.loading')}</p>}>
+      <Suspense fallback={<p className="editor-shell p-8 text-muted-foreground">{t('common.loading')}</p>}>
         <PascalReadOnly banner={<PascalReadOnlyBar />} history comments />
       </Suspense>
     )

@@ -41,8 +41,8 @@ export default function PascalReadOnly({ banner, history = false, canName = fals
   const viewsOpen = useViewsStore((state) => state.open)
 
   useEffect(() => {
-    document.body.classList.add('dark', 'pascal-tokens')
-    return () => document.body.classList.remove('dark', 'pascal-tokens')
+    document.body.classList.add('dark', 'editor-tokens')
+    return () => document.body.classList.remove('dark', 'editor-tokens')
   }, [])
 
   const sidebarTabs = useMemo(() => {
@@ -90,7 +90,7 @@ export default function PascalReadOnly({ banner, history = false, canName = fals
   if (!scene) return null
 
   return (
-    <div className="dark pascal-tokens relative h-screen w-screen">
+    <div className="dark editor-tokens relative h-screen w-screen">
       <Editor
         layoutVersion="v2"
         projectId={projectId}
