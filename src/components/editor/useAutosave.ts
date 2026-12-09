@@ -11,6 +11,17 @@ import { captureThumbnail, onThumbnailCaptured } from './thumbnail'
 
 const AUTOSAVE_DELAY_MS = 1000
 
+/** Écritures à faire juste avant d'enregistrer en partant (geste de l'éditeur du plan pas encore écrit). */
+const beforeFlush = new Set<() => void>()
+
+/** Fait passer `write` avant chaque enregistrement immédiat (onglet caché ou fermé). Rend la fonction qui le retire. */
+export function onBeforeAutosaveFlush(write: () => void): () => void {
+  beforeFlush.add(write)
+  return () => {
+    beforeFlush.delete(write)
+  }
+}
+
 /** Enregistre le projet ouvert 1 seconde après la dernière modification, et à la fermeture de l'onglet. */
 export function useAutosave() {
   useEffect(() => {
@@ -91,7 +102,10 @@ export function useAutosave() {
       if (current) autosaver.schedule(current)
     })
 
-    const flushNow = () => void autosaver.flush()
+    const flushNow = () => {
+      for (const write of beforeFlush) write()
+      void autosaver.flush()
+    }
     const onVisibilityChange = () => {
       if (document.visibilityState === 'hidden') flushNow()
     }

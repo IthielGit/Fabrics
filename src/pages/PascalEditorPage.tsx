@@ -1,7 +1,7 @@
-import { applySceneGraphToEditor, Editor, showSidebarPanel, type SceneGraph } from '@fabrics/editor'
+import { Editor, showSidebarPanel } from '@fabrics/editor'
 import { EditorViewerToolbarLeft, EditorViewerToolbarRight } from '@fabrics-host/viewer-toolbar'
 import { Calculator, Coins, History, ListChecks, MessageSquare, ScrollText } from 'lucide-react'
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type ComponentType } from 'react'
 import { Link, useParams } from 'react-router'
 import HistoryPanel from '../components/editor/HistoryPanel'
 import ControlsPanel from '../components/editor/ControlsPanel'
@@ -18,7 +18,6 @@ import { useComments } from '../components/editor/useComments'
 import { usePendingRestore } from '../components/editor/usePendingRestore'
 import { useProjectLoader } from '../components/editor/useProjectLoader'
 import { commentsAvailable } from '../features/comments/commentsApi'
-import type { PlanScene } from '../features/scene/sceneTypes'
 import { versionsAvailable } from '../features/versions/versionsApi'
 import { useT } from '../i18n/useT'
 import '../pascal/bootstrap'
@@ -30,10 +29,11 @@ import { usePascalThumbnail } from '../pascal/usePascalThumbnail'
 import { useWebXRInstalled } from '../pascal/useWebXRInstalled'
 import { EditorPage } from './lazyPages'
 import { useAuthStore } from '../stores/authStore'
-import { pushPascalScene, useEditorStore } from '../stores/editorStore'
+import { useEditorStore } from '../stores/editorStore'
 import { useViewsStore } from '../stores/viewsStore'
 import { setPlanFocusHost } from '../components/editor/warningActions'
 import { showOnPascalPlan } from '../pascal/showOnPlan'
+import { saveFromEditor, sceneForEditor, usePlanSceneSync } from '../pascal/planSceneSync'
 import { useDimensioningBridge } from '../pascal/useDimensioningBridge'
 
 // Façades, coupes et planche : chargées quand on ouvre les Vues (lot Performance).
@@ -61,17 +61,11 @@ const HistoryTab = fabricsPanel(HistoryPanel)
 const DqeTab = fabricsPanel(DqePanel)
 const JournalTab = fabricsPanel(ProjectJournalPanel)
 
-/** Scène de l'éditeur de Pascal → scène d'un projet Plan (même forme : nœuds et racines). */
-function toPlanScene(graph: SceneGraph): PlanScene {
-  return { nodes: graph.nodes as PlanScene['nodes'], rootNodeIds: [...graph.rootNodeIds] }
-}
-
 /**
  * Éditeur de Pascal sur un projet Plan (M19 A2, `/p/:id/pascal`). Le projet est ouvert dans
  * `editorStore` comme dans l'ancien éditeur : sa scène vit dans le `Y.Doc` (local ou partagé), d'où
- * l'enregistrement automatique, la collaboration, les versions et les commentaires. Chaque
- * modification faite dans Pascal y est écrite (`pushPascalScene`) ; une scène venue d'ailleurs
- * (autre personne, version restaurée) est appliquée à Pascal.
+ * l'enregistrement automatique, la collaboration, les versions et les commentaires. Les échanges entre
+ * l'éditeur et cette scène passent par `planSceneSync.ts` (un seul historique, un seul enregistrement).
  */
 export default function PascalEditorPage({ isOwner = true }: { isOwner?: boolean }) {
   const t = useT()
@@ -102,33 +96,10 @@ export default function PascalEditorPage({ isOwner = true }: { isOwner?: boolean
   const webXRInstalled = useWebXRInstalled()
   const [vr, setVr] = useState<WebXRFeature | null>(null)
 
-  // Scène venue d'ailleurs (autre personne, version restaurée, annuler) → éditeur de Pascal.
-  // Celles qui viennent de Pascal lui-même sont reconnues à leur identité et ignorées.
-  const fromPascal = useRef<PlanScene | null>(null)
-  useEffect(() => {
-    if (!ready) return
-    return useEditorStore.subscribe((state, previous) => {
-      const scene = state.project?.scene
-      if (!scene || scene === previous.project?.scene || scene === fromPascal.current) return
-      fromPascal.current = scene
-      applySceneGraphToEditor(scene as unknown as SceneGraph)
-    })
-  }, [ready])
-
-  const handleLoad = useCallback(async () => {
-    const scene = useEditorStore.getState().project?.scene ?? null
-    fromPascal.current = scene
-    return scene as unknown as SceneGraph
-  }, [])
-
-  const handleSave = useCallback(
-    async (graph: SceneGraph) => {
-      const scene = toPlanScene(graph)
-      fromPascal.current = scene
-      pushPascalScene(scene)
-    },
-    [],
-  )
+  // Un seul historique et un seul enregistrement : chaque geste est écrit dans la scène du projet,
+  // annuler / rétablir passent par l'historique de la scène (M24 bis U7).
+  usePlanSceneSync(ready)
+  const handleLoad = useCallback(async () => sceneForEditor(), [])
 
   const signedIn = userId !== null
   const cloud = signedIn && versionsAvailable() && commentsAvailable()
@@ -235,7 +206,7 @@ export default function PascalEditorPage({ isOwner = true }: { isOwner?: boolean
         }
         immersive={vr?.session ? vr.immersive : undefined}
         onLoad={handleLoad}
-        onSave={handleSave}
+        onSave={saveFromEditor}
         onThumbnailCapture={handleThumbnail}
       />
       {webXRInstalled && (

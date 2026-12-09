@@ -4,7 +4,7 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## État actuel
 
-- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes), U1 (doublons visibles), U2 (une seule installation npm, déménagement, `@fabrics/*`), U3 (Vitest + oxlint pour tout le code, bun et Biome retirés), U4 (une seule mise en forme des unités), U5a (écriture directe dans la scène), U5b (objets natifs), U5c (géométrie en double), U5d (pièces et contrôles), U5e (nomenclatures, versions), U5f (lecture du plan), U6 (éditeur de plan unique : exports depuis le dessin des vues, plus de chemin retour, Konva réservé aux Visuels, niveau actif, raccourcis, un seul moteur de cotes). Suite : U7 à U10 enchaînés, essai à la fin (demande de l'utilisateur) ; mise en ligne à préparer avant l'essai final (commande de build Cloudflare).
+- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes), U1 (doublons visibles), U2 (une seule installation npm, déménagement, `@fabrics/*`), U3 (Vitest + oxlint pour tout le code, bun et Biome retirés), U4 (une seule mise en forme des unités), U5a (écriture directe dans la scène), U5b (objets natifs), U5c (géométrie en double), U5d (pièces et contrôles), U5e (nomenclatures, versions), U5f (lecture du plan), U6 (éditeur de plan unique : exports depuis le dessin des vues, plus de chemin retour, Konva réservé aux Visuels, niveau actif, raccourcis, un seul moteur de cotes), U7 (un seul historique, un seul enregistrement). Suite : U8 à U10 enchaînés, essai à la fin (demande de l'utilisateur) ; mise en ligne à préparer avant l'essai final (commande de build Cloudflare).
 - **Jalon précédent :** M24 Contrôles qualité, performance et sécurité (gate G7), en cours depuis le 2026-11-28 (plan replanifié : `docs/phases/M24-plan.md`, décisions `M24-decisions.md`). Fait : contrôles (24.1), imports et exports sûrs (24.2), ne rien perdre (24.3, sauvegarde, journal d'audit). **Reste** (plan à six sous-lots, `docs/03-ROADMAP.md`) : 24.4 plans d'essai et anti-régression, 24.5 performance (seuils D24-1), 24.6 revue et gate G7. **À faire de l'utilisateur** : lancer `supabase/m24-audit.sql` dans Supabase ; valider D24-1 à D24-9. M23 Bibliothèque de prix et DQE **terminé et validé par l'utilisateur le 2026-11-27 : gate G6 validé** ; contrôle des scripts SQL ajouté à `npm run check:all` (PGlite). M22 Échanges IFC **terminé et validé par l'utilisateur le 2026-11-24** (essai dans le navigateur et HOUSE-01 dans 2 visionneuses : **gate G5 validé**). M21 : sous-lots faits, essai de l'utilisateur OK le 2026-11-24 ; **gate G4 encore ouvert** (revue d'un métreur à faire). M20 : tous les sous-lots faits, essai de l'utilisateur OK le 2026-11-23 ; **gate G3 encore ouvert** (mesure à la règle confirmée et revue d'un professionnel à faire). M19 terminé, **gate G2 validé PASS par l'utilisateur le 2026-11-21**.
 - **Branche :** tout le travail se fait sur la branche `pascal` (commit + push sur `pascal`). `main` est la version en ligne : chaque push la redéploie. On fusionne `pascal` dans `main` seulement avec l'accord explicite de l'utilisateur, après un `npm run check:all` réussi (mises à jour M17 → M24 mises en production le 2026-12-04, correctifs le 2026-12-05).
 - **Lot Performance :** lots 1 et 2 faits (lot 2 le 2026-12-04, essai de l'utilisateur à faire) ; lot 3 remis à plus tard (voir « Idées »).
@@ -54,6 +54,24 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 | M25 Assistant IA (G8) | à faire | |
 
 ## Journal
+
+### 2026-12-09 — M24 bis · U7 Un seul historique et un seul enregistrement : fait
+
+- **C3, un seul historique.** Dans l'éditeur du plan, Ctrl+Z, Ctrl+Y et les boutons annuler / rétablir passent
+  maintenant par l'historique de la scène du projet (`Y.UndoManager`, ADR 0005), le même que la collaboration et le
+  panneau Historique. Avant, l'éditeur avait son propre historique, vidé à chaque scène reçue (une autre personne,
+  une version restaurée) : on perdait ses annulations en collaboration. En collaboration, on n'annule que ses propres
+  gestes. Une étape par geste validé (`subscribeSceneCommits`). Les Visuels gardent la même entrée
+  (`editorStore.undo`). L'historique interne de l'éditeur (zundo) reste, seulement pour ses gestes (suspendre pendant
+  un glisser) : il ne sert plus à annuler.
+- **C10, un seul enregistrement.** Chaque geste est écrit tout de suite dans la scène, puis enregistré par
+  l'enregistrement automatique de Fabrics (1 s après, au lieu d'environ 2 s : deux délais en chaîne avant). Le geste
+  en attente est écrit avant l'enregistrement quand l'onglet est caché ou fermé. L'enregistrement de l'éditeur ne
+  reste qu'un filet (sortie de page, garde contre l'effacement accidentel), sans second délai jusqu'au serveur.
+- Nouveau module `src/pascal/planSceneSync.ts` (et ses tests) ; `pushPascalScene` devient `pushPlanScene`.
+- **À vérifier dans le navigateur (essai final)** : dessiner un mur, Ctrl+Z, Ctrl+Y ; idem à deux onglets sur le même
+  projet (chacun n'annule que ses gestes) ; idem dans un Visuel.
+- La sélection et la caméra restent gardées par l'éditeur dans le navigateur (préférences d'affichage, pas le projet).
 
 ### 2026-12-08 — M24 bis · U6e Un seul moteur de cotes sur le plan : fait (U6 terminé)
 

@@ -1558,7 +1558,9 @@ du jalon, à verser dans `docs/capabilities.md` et l'ADR 0008 au lot U0).
       2026-12-08 (U6a à U6e) : exports depuis le dessin des vues, plus de chemin retour, ~70 fichiers du plan Konva
       retirés, niveau actif de l'éditeur (C4), table unique des raccourcis (C9), cotes et repères du moteur de Fabrics
       sur le plan (A3, B13) ; code D101/W101 restant retiré en U9
-- [ ] **U7** Un seul historique d'annulation et une seule sauvegarde automatique
+- [x] **U7** Un seul historique d'annulation et une seule sauvegarde automatique — fait le 2026-12-09 : annuler /
+      rétablir de l'éditeur du plan par `Y.UndoManager` (une étape par geste), écriture immédiate dans la scène,
+      enregistrement automatique de Fabrics seul délai (`src/pascal/planSceneSync.ts`)
 - [ ] **U8** Textes : tout dans Lingui ; `fr.ts` et `fabricsMessages.ts` supprimés
 - [ ] **U9** Interface : composants de base, thème, code recopié et code mort
 - [ ] **U10** Renommage final, toutes les gardes bloquantes, gate et essai complet

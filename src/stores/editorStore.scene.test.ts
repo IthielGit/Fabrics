@@ -9,7 +9,7 @@ import { SceneBinding } from '../features/scene/sceneBinding'
 import { readScene } from '../features/scene/yScene'
 import type { FabricsDocument, WallElement } from '../types/document'
 import { legacyPlanScene } from '../features/scene/migrate/legacyPlan'
-import { getPlanBinding, pushPascalScene, setSharedPlanBinding, undoDepth, useEditorStore } from './editorStore'
+import { getPlanBinding, pushPlanScene, setSharedPlanBinding, undoDepth, useEditorStore } from './editorStore'
 
 const NOW = new Date('2026-11-18T00:00:00Z')
 const store = () => useEditorStore.getState()
@@ -17,10 +17,10 @@ const wallOf = (doc: FabricsDocument) => doc.elements.find((el): el is WallEleme
 
 beforeEach(() => store().loadProject(createExamplePlanProject(NOW)))
 
-/** Geste dans l'éditeur du plan : le mur remplacé, envoyé comme une nouvelle scène (`pushPascalScene`). */
+/** Geste dans l'éditeur du plan : le mur remplacé, envoyé comme une nouvelle scène (`pushPlanScene`). */
 function replaceWall(wall: WallElement) {
   const doc = store().project!.document
-  pushPascalScene(legacyPlanScene({ ...doc, elements: doc.elements.map((el) => (el.id === wall.id ? wall : el)) }))
+  pushPlanScene(legacyPlanScene({ ...doc, elements: doc.elements.map((el) => (el.id === wall.id ? wall : el)) }))
 }
 
 /** Salle partagée : le Y.Doc de l'éditeur relié à celui d'une autre personne (B). */

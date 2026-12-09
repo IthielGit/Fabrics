@@ -1,5 +1,5 @@
 {
-  "total": 3038,
+  "total": 3025,
   "deviations": {
     "src/App.tsx": 6,
     "src/components/auth/AuthLayout.tsx": 1,
@@ -98,7 +98,7 @@
     "src/pages/EditorPage.tsx": 5,
     "src/pages/HomePage.tsx": 1,
     "src/pages/lazyPages.ts": 6,
-    "src/pages/PascalEditorPage.tsx": 72,
+    "src/pages/PascalEditorPage.tsx": 60,
     "src/pages/ProjectPage.tsx": 6,
     "src/pages/SettingsPage.tsx": 1,
     "src/pages/SharedProjectPage.tsx": 10,
@@ -130,7 +130,7 @@
     "src/pascal/webIfcWasm.ts": 2,
     "src/pascal-theme.css": 16,
     "src/review/reviewDossier.review.ts": 5,
-    "src/stores/editorStore.ts": 3,
+    "src/stores/editorStore.ts": 2,
     "src/types/document.ts": 14,
     "packages/cli/src/agent-account.ts": 18,
     "packages/cli/src/architect.ts": 37,

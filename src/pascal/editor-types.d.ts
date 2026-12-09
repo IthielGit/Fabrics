@@ -124,3 +124,24 @@ export interface FloorplanHostLayerProps {
 export declare const useFloorplanHostLayer: {
   getState(): { setLayer(layer: ComponentType<FloorplanHostLayerProps> | null): void }
 }
+
+/** Scène enregistrable de l'éditeur (sans l'objet en cours de pose). */
+export declare function getSavedSceneDocument(): SceneGraph
+/** Un geste validé de l'éditeur (`origin: 'local'`), une scène chargée ou venue de l'application. */
+export declare function subscribeSceneCommits(listener: (commit: { origin: 'local' | 'load' | 'host' }) => void): () => void
+export type HistoryCommandResult =
+  | { kind: 'applied'; persistence: 'local' | 'queued' }
+  | { kind: 'empty' }
+  | { kind: 'unavailable' }
+/** Historique confié à l'application : annuler / rétablir de l'éditeur passent par lui (M24 bis U7). */
+export declare function installHistoryCommandDelegate(delegate: {
+  getState: () => {
+    canRedo: boolean
+    canUndo: boolean
+    mode: 'collaborative' | 'standalone'
+    status: 'offline' | 'ready' | 'syncing' | 'unavailable'
+  }
+  redo: () => HistoryCommandResult
+  subscribe: (listener: () => void) => () => void
+  undo: () => HistoryCommandResult
+}): () => void

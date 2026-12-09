@@ -201,7 +201,7 @@ export function setSharedPlanBinding(binding: SceneBinding | null): void {
  * Scène modifiée dans l'éditeur de Pascal (M19 A2) : écrite dans la scène du projet ouvert (locale ou
  * partagée en collaboration). L'enregistrement, les métrés, les commentaires et les versions suivent.
  */
-export function pushPascalScene(scene: PlanScene): void {
+export function pushPlanScene(scene: PlanScene): void {
   planBinding?.pushScene(scene)
 }
 
