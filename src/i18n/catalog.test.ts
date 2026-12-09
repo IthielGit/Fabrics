@@ -52,5 +52,6 @@ describe('catalogue des textes', () => {
       }
     }
     expect(missing).toEqual([])
-  })
+    // Relit tout le code de `src/` : environ 2 s seul, bien plus quand toute la suite tourne.
+  }, 30_000)
 })
