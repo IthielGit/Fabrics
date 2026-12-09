@@ -131,7 +131,7 @@ const slug = (text: string) =>
     .replace(/^_+|_+$/g, '')
     .slice(0, 24)
 
-/** A material as constructor options, named as Pascal reads it: `glass` and `slot_*` kept, else a slot. */
+/** A material as constructor options, named as Fabrics reads it: `glass` and `slot_*` kept, else a slot. */
 function materialData(material: THREE.Material, tint?: THREE.Color) {
   const m = material as THREE.MeshStandardMaterial & Partial<THREE.MeshPhysicalMaterial>
   const color = (m.color ?? new THREE.Color('#bbbbbb')).clone()

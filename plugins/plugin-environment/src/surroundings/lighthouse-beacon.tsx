@@ -21,7 +21,7 @@ export function LighthouseBeacon({ plan }: { plan: LighthousePlan }) {
     root.rotation.y = plan.rotationY
     // Hiding a light ancestor changes Three.js's light cache key and rebuilds scene shaders.
     // Keep the light registered; night uniforms hide the visuals and zero its intensity.
-    root.userData.pascalExport = 'strip'
+    root.userData.fabricsExport = 'strip'
 
     const head = new Group()
     head.rotation.x = 0.035

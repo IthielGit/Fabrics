@@ -2,17 +2,17 @@ import { warningFocusBox } from '../../features/measurements/warningFocus'
 import type { MetresWarning } from '../../features/measurements/warnings'
 import { t } from '../../i18n/t'
 import { withRoomOutline, withWallPointMoved } from '../../features/scene/sceneEdits'
-import { getActivePlanLevelId } from '../../pascal/planLevel'
+import { getActivePlanLevelId } from '../../editor-host/planLevel'
 import { editPlanScene, useEditorStore } from '../../stores/editorStore'
 import { metresWarningTargets } from './metresWarningText'
 
-/** Zone d'un point en mm de plan (pour le cadrage de l'éditeur Pascal). */
+/** Zone d'un point en mm de plan (pour le cadrage de l'éditeur Fabrics). */
 export type PlanFocusBox = { minX: number; minY: number; maxX: number; maxY: number }
 type PlanFocusHost = (targets: readonly string[], levelId: string | null, box: PlanFocusBox | null) => void
 let planFocusHost: PlanFocusHost | null = null
 
 /**
- * L'éditeur Pascal se déclare ici (correction du 2026-11-30) : « Voir sur le plan » y sélectionne les
+ * L'éditeur Fabrics se déclare ici (correction du 2026-11-30) : « Voir sur le plan » y sélectionne les
  * nœuds et cadre sa vue, en plus de la sélection de Fabrics. Rend la fonction qui le retire.
  */
 export function setPlanFocusHost(host: PlanFocusHost): () => void {

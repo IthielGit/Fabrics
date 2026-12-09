@@ -1,6 +1,6 @@
 /**
  * M19 B3 — Quantités par couche de mur, sans double comptage (critère G2) : un mur de 200 mm composé
- * de 20 + 160 + 20 mm dans Pascal (enduit, maçonnerie, enduit), lu par la vue Fabrics.
+ * de 20 + 160 + 20 mm dans Fabrics (enduit, maçonnerie, enduit), lu par la vue Fabrics.
  */
 import { WallNode } from '@fabrics/core'
 import { describe, expect, it } from 'vitest'
@@ -38,7 +38,7 @@ function plan(): FabricsDocument {
   }
 }
 
-/** Le plan, puis la composition donnée au mur dans Pascal (panneau du mur, section Composition). */
+/** Le plan, puis la composition donnée au mur dans Fabrics (panneau du mur, section Composition). */
 function composed(): PlanScene {
   const scene = settleScene(fabricsToScene(plan()).scene)
   const wall = scene.nodes.wall_M__0
@@ -67,7 +67,7 @@ describe('wallLayerMeasures', () => {
   })
 })
 
-describe('B3 : mur de 200 mm composé de 20 + 160 + 20 mm dans Pascal', () => {
+describe('B3 : mur de 200 mm composé de 20 + 160 + 20 mm dans Fabrics', () => {
   const m = computeBuildingMeasurements(readPlan(composed())).levels[0].measurements
   const wall = m.walls.find((w) => w.id === 'M')!
 

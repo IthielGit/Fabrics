@@ -12,7 +12,7 @@ import { z } from 'zod'
 
 // Plugin API v1, no-install case: a plugin kind's floor-plan output appears in
 // the read-only preview only while the project has the plugin installed.
-// (Fabrics: the Pascal PDF export was removed, M24 bis U1 A1.)
+// (Fabrics: the Fabrics PDF export was removed, M24 bis U1 A1.)
 
 const PLUGIN_ID = 'fixture:floorplan'
 const KIND = 'fixture:bed'

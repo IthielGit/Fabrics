@@ -1,7 +1,7 @@
 'use client'
 
 import type { AnyNodeId, OpenWallEnd } from '@fabrics/core'
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { MEASUREMENT_DANGLING_COLOR, useViewer } from '@fabrics/viewer'
 import { resolveFloorplanLabelAngle } from '@fabrics/viewer/ui'
 import { memo, useEffect, useState } from 'react'
@@ -125,7 +125,7 @@ function OpenWallEndMarker({
   sceneRotationDeg: number
   unitsPerPixel: number
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [x, z] = end.point
   const candidate = end.candidate
   const labelAnchor = candidate

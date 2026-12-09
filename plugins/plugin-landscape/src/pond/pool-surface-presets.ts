@@ -37,7 +37,7 @@ export type WaterPresetSettings = {
  * Runtime-sized subset of the original Uber Stylized Water presets. Values
  * retain the source material's normal, reflection, refraction, caustic,
  * shoreline, and specular tuning. Colors are the source linear RGB values
- * converted to display-space hex for Pascal's color editor.
+ * converted to display-space hex for Fabrics's color editor.
  */
 export const WATER_PRESET_SETTINGS: Record<WaterPreset, WaterPresetSettings> = {
   'crystal-clear': {

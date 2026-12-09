@@ -463,7 +463,7 @@ function groundOpeningSlabsEqual(left: SlabNode, right: SlabNode) {
 }
 
 /**
- * Mirrors every pool into a geometry-free recessed slab. Pascal's site renderer
+ * Mirrors every pool into a geometry-free recessed slab. Fabrics's site renderer
  * treats visible recessed slabs on the ground level as holes in both its site
  * fill and its horizon/shadow receiver.
  */

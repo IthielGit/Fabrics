@@ -100,7 +100,7 @@ export default function WallTapTool({ node: source }: { node?: TapNode }) {
       const original = mesh.material as Material
       let material = clones.get(original)
       if (!material) {
-        material = original.userData.__pascalCachedMaterial
+        material = original.userData.__fabricsCachedMaterial
           ? original.clone()
           : original
         material.transparent = true

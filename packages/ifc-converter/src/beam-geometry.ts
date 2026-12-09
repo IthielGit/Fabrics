@@ -38,7 +38,7 @@ export function extractBeamGeometry(
           const sx = wx - options.origin[0] * options.unitFactor
           const sy = -wz - options.origin[1] * options.unitFactor
           const sz = wy - options.origin[2] * options.unitFactor - options.levelElevation
-          // Pascal is Y-up right-handed: IFC north (+Y) is Pascal -Z.
+          // Fabrics is Y-up right-handed: IFC north (+Y) is Fabrics -Z.
           const position: Point = options.swapYZ ? [sx, sz, -sy] : [sx, sy, sz]
           if (!position.every(Number.isFinite)) throw new Error('Non-finite beam vertex')
           const key = position.join(',')

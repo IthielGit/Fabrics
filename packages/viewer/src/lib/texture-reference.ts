@@ -1,7 +1,7 @@
 import type * as THREE from 'three'
 import { getViewerConfig } from './viewer-config'
 
-export type PascalTextureMap =
+export type FabricsTextureMap =
   | 'basecolor'
   | 'normal'
   | 'roughness'
@@ -9,20 +9,20 @@ export type PascalTextureMap =
   | 'height'
   | 'other'
 
-export type PascalTextureColorSpace = 'srgb' | 'linear'
+export type FabricsTextureColorSpace = 'srgb' | 'linear'
 
-type PascalTextureRefBase = {
+type FabricsTextureRefBase = {
   v: 1
   src: string
-  map: PascalTextureMap
-  colorSpace: PascalTextureColorSpace
+  map: FabricsTextureMap
+  colorSpace: FabricsTextureColorSpace
 }
 
-export type PascalTextureRef =
-  | (PascalTextureRefBase & {
+export type FabricsTextureRef =
+  | (FabricsTextureRefBase & {
       kind: 'library-material' | 'app-material' | 'project-asset'
     })
-  | (PascalTextureRefBase & {
+  | (FabricsTextureRefBase & {
       kind: 'item-glb'
       imageIndex: number
     })
@@ -36,7 +36,7 @@ const STORAGE_BUCKET_BY_KIND = {
 // Keyed by the URL it was read from, so a texture stamped before the env is set never pins a
 // null origin for the rest of the process.
 let cachedStorageOrigin: { url: string | undefined; origin: string | null } | undefined
-function pascalStorageOrigin(): string | null {
+function fabricsStorageOrigin(): string | null {
   const url = getViewerConfig().storageUrl
   if (cachedStorageOrigin && cachedStorageOrigin.url === url) return cachedStorageOrigin.origin
   let origin: string | null = null
@@ -62,7 +62,7 @@ function isAppMaterialUrl(src: string): boolean {
   }
 }
 
-const TEXTURE_MAPS = new Set<PascalTextureMap>([
+const TEXTURE_MAPS = new Set<FabricsTextureMap>([
   'basecolor',
   'normal',
   'roughness',
@@ -71,8 +71,8 @@ const TEXTURE_MAPS = new Set<PascalTextureMap>([
   'other',
 ])
 
-function isPascalStorageUrl(src: string, kind: keyof typeof STORAGE_BUCKET_BY_KIND): boolean {
-  const origin = pascalStorageOrigin()
+function isFabricsStorageUrl(src: string, kind: keyof typeof STORAGE_BUCKET_BY_KIND): boolean {
+  const origin = fabricsStorageOrigin()
   if (!origin) return false
   try {
     const url = new URL(src)
@@ -83,7 +83,7 @@ function isPascalStorageUrl(src: string, kind: keyof typeof STORAGE_BUCKET_BY_KI
   }
 }
 
-export function textureMapForSlot(slot: string): PascalTextureMap {
+export function textureMapForSlot(slot: string): FabricsTextureMap {
   switch (slot) {
     case 'map':
       return 'basecolor'
@@ -101,11 +101,11 @@ export function textureMapForSlot(slot: string): PascalTextureMap {
   }
 }
 
-function textureColorSpace(texture: THREE.Texture): PascalTextureColorSpace {
+function textureColorSpace(texture: THREE.Texture): FabricsTextureColorSpace {
   return texture.colorSpace === 'srgb' ? 'srgb' : 'linear'
 }
 
-export function stampPascalTextureRef(
+export function stampFabricsTextureRef(
   texture: THREE.Texture,
   input:
     | {
@@ -121,7 +121,7 @@ export function stampPascalTextureRef(
         slot: string
         imageIndex: number
       },
-): PascalTextureRef | null {
+): FabricsTextureRef | null {
   const base = {
     v: 1 as const,
     src: input.src,
@@ -129,31 +129,31 @@ export function stampPascalTextureRef(
     colorSpace: textureColorSpace(texture),
   }
 
-  let ref: PascalTextureRef
+  let ref: FabricsTextureRef
   if (input.kind === 'item-glb') {
-    if (!isPascalStorageUrl(input.src, 'item-glb')) return null
+    if (!isFabricsStorageUrl(input.src, 'item-glb')) return null
     if (!Number.isInteger(input.imageIndex) || input.imageIndex < 0) return null
     ref = { ...base, kind: 'item-glb', imageIndex: input.imageIndex }
   } else {
     const kind =
       input.kind === 'material'
-        ? isPascalStorageUrl(input.src, 'library-material')
+        ? isFabricsStorageUrl(input.src, 'library-material')
           ? 'library-material'
           : isAppMaterialUrl(input.src)
             ? 'app-material'
             : null
-        : isPascalStorageUrl(input.src, 'project-asset')
+        : isFabricsStorageUrl(input.src, 'project-asset')
           ? 'project-asset'
           : null
     if (!kind) return null
     ref = { ...base, kind }
   }
-  texture.userData.pascalTextureRef = ref
+  texture.userData.fabricsTextureRef = ref
   return ref
 }
 
-export function getPascalTextureRef(texture: THREE.Texture): PascalTextureRef | null {
-  const raw = texture.userData.pascalTextureRef
+export function getFabricsTextureRef(texture: THREE.Texture): FabricsTextureRef | null {
+  const raw = texture.userData.fabricsTextureRef
   if (!raw || typeof raw !== 'object') return null
 
   const candidate = raw as Record<string, unknown>
@@ -167,18 +167,18 @@ export function getPascalTextureRef(texture: THREE.Texture): PascalTextureRef | 
     typeof candidate.src !== 'string' ||
     !(kind === 'app-material'
       ? isAppMaterialUrl(candidate.src)
-      : isPascalStorageUrl(candidate.src, kind)) ||
+      : isFabricsStorageUrl(candidate.src, kind)) ||
     typeof candidate.map !== 'string' ||
-    !TEXTURE_MAPS.has(candidate.map as PascalTextureMap) ||
+    !TEXTURE_MAPS.has(candidate.map as FabricsTextureMap) ||
     (candidate.colorSpace !== 'srgb' && candidate.colorSpace !== 'linear')
   ) {
     return null
   }
 
-  const base: PascalTextureRefBase = {
+  const base: FabricsTextureRefBase = {
     v: 1,
     src: candidate.src,
-    map: candidate.map as PascalTextureMap,
+    map: candidate.map as FabricsTextureMap,
     colorSpace: candidate.colorSpace,
   }
   if (kind === 'item-glb') {

@@ -50,9 +50,9 @@ test('export emission is on even when the live source is off', () => {
 
 test('a parent fixture does not recolor a hosted child bulb', () => {
   const root = new Group()
-  root.userData.pascalId = 'parent'
+  root.userData.sceneNodeId = 'parent'
   const child = new Group()
-  child.userData.pascalId = 'child'
+  child.userData.sceneNodeId = 'child'
   root.add(child)
   const material = new MeshStandardMaterial()
   const bulb = new Mesh(new BoxGeometry(), material)

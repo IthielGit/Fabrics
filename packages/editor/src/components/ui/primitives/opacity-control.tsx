@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { Eye, EyeOff } from 'lucide-react'
 import { useState } from 'react'
 import { Button } from '@fabrics/viewer/ui'
@@ -23,7 +23,7 @@ export function OpacityControl({
   onOpacityChange,
   className,
 }: OpacityControlProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [isOpen, setIsOpen] = useState(false)
   const actualOpacity = opacity ?? 100
   const isHidden = visible === false || actualOpacity === 0

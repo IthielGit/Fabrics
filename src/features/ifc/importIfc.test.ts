@@ -1,5 +1,5 @@
 /**
- * M22, 22.4 : import IFC contrôlé. La conversion de Pascal (web-ifc) est lancée pour de vrai ; le
+ * M22, 22.4 : import IFC contrôlé. La conversion de Fabrics (web-ifc) est lancée pour de vrai ; le
  * bilan dit ce que chaque objet du fichier est devenu, sans rien laisser disparaître en silence.
  */
 import { readFileSync } from 'node:fs'
@@ -55,7 +55,7 @@ describe.each(SETS)('aller-retour Fabrics → IFC → Fabrics : %s', (_name, cre
   }, 60000)
 })
 
-describe('fichiers d’autres logiciels (essais de Pascal)', () => {
+describe('fichiers d’autres logiciels (essais de Fabrics)', () => {
   it('poutres : reprises avec leur seule forme ; l’assemblage qui les groupe est signalé', async () => {
     const { report } = await importIfc(new Uint8Array(readFileSync(`${FIXTURES}/beams.ifc`)), { wasmPath: WASM })
     expect(report.shapeOnly.map((o) => o.entity).sort()).toEqual(['IFCBEAM', 'IFCBEAMSTANDARDCASE'])

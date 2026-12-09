@@ -31,7 +31,7 @@ Installe toujours la **dernière version stable** au moment de l'installation, s
 | Temps réel | `yjs`, `y-websocket` | M14 | Cloudflare Workers + Durable Objects (D68) ; `y-websocket` côté navigateur (lot D) |
 | Temps réel (serveur) | `yjs`, `y-protocols`, `lib0` ; dev : `wrangler`, `typescript`, `vitest` | M14 lot C | accord de l'utilisateur le 2026-11-13 ; **uniquement dans `collab-server/`** (son propre `package.json`), jamais dans l'application |
 
-| Modules venus de Pascal Editor (`@fabrics/*`, ex-`@pascal-app/*`) | `core`, `viewer`, `editor`, `nodes`, `ifc-converter`, `geometry-script`, `mcp`, `cli` et **toutes leurs dépendances** (zod, zundo, mitt, nanoid, polygon-clipping, three-bvh-csg, three-mesh-bvh, manifold-3d, web-ifc, pdfkit, Lingui, Radix, cmdk, dnd-kit, motion, howler, SDK MCP, hono…) | M17 | accord D78 du 2026-11-17 ; workspaces npm `packages/*`, `plugins/*`, `apps/editor` (M24 bis U2) ; doublons avec Fabrics tranchés en M17 (voir « Intégration de Pascal Editor ») |
+| Modules venus de Pascal Editor (`@fabrics/*`, ex-`@pascal-app/*`) | `core`, `viewer`, `editor`, `nodes`, `ifc-converter`, `geometry-script`, `mcp` et **toutes leurs dépendances** (zod, zundo, mitt, nanoid, polygon-clipping, three-bvh-csg, three-mesh-bvh, manifold-3d, web-ifc, pdfkit, Lingui, Radix, cmdk, dnd-kit, motion, howler, SDK MCP, hono…) | M17 | accord D78 du 2026-11-17 ; workspaces npm `packages/*`, `plugins/*` (M24 bis U2 ; `apps/editor` retiré en U9, `cli` en U10) ; doublons avec Fabrics tranchés en M17 (voir « Intégration de Pascal Editor ») |
 | Outils des modules | Vitest et oxlint, comme `src/` (bun et Biome retirés au lot U3 de M24 bis, D86), Playwright | M17 | outils de développement uniquement |
 | IfcOpenShell | Python 3.11+ (`ifcopenshell`) | M17, M22 | validation IFC hors application (script local et CI), LGPL ; service hébergé seulement par ADR |
 | Contrôle SQL | dev : `@electric-sql/pglite` (version exacte 0.5.15) | M23 | accord de l'utilisateur le 2026-11-27 ; Postgres dans Node pour exécuter `supabase/*.sql` et vérifier les règles d'accès (`npm run check:sql`, dans `check:all`) ; outil de développement, jamais dans l'application |
@@ -45,52 +45,42 @@ Tests : `idb-keyval` est simulé avec `vi.mock` (pas de `fake-indexeddb`).
 
 ## Structure des dossiers
 
-> **Arborescence d'origine (MVP), en partie périmée.** Depuis M24 bis U2 s'y ajoutent les modules
-> `packages/{core,editor,nodes,viewer,ifc-converter,geometry-script,mcp,cli}` (`@fabrics/*`), les
-> extensions `plugins/plugin-*` (`@fabrics/plugin-*`), `apps/editor` (composants repris de l'application
-> de Pascal, à verser dans `src/` au lot U9), `tooling/typescript`, ainsi que `src/pascal/` (pont avec
-> l'éditeur, renommé au lot U10) et `src/features/scene/`. Cette section sera réécrite au lot U10.
+Arborescence depuis M24 bis (2026-12-09) : une seule application et ses modules, installés par `npm install`
+(workspaces npm), compilés par Vite qui lit directement leurs sources TypeScript.
 
 ```
 fabrics/
 ├── CLAUDE.md
-├── docs/                      # ces documents
-├── supabase/schema.sql        # appliqué au jalon M13
-├── .env.example               # versionné
-├── .env.local                 # NON versionné (clés Supabase)
-├── index.html
-├── vite.config.ts
-├── public/
-└── src/
-    ├── main.tsx
-    ├── App.tsx                # routes
-    ├── index.css              # @import "tailwindcss";
-    ├── i18n/
-    │   └── t.ts               # textes d'interface : t('id') lit le catalogue src/locales/fr.po (Lingui)
-    ├── types/
-    │   └── document.ts        # modèle de données (voir plus bas) — source de vérité des types
-    ├── features/              # logique pure, testée, sans React
-    │   ├── geometry/          # distances, aires, polygones, aimantation
-    │   ├── units/             # conversions et affichage en cm (« 280 cm »), « 12,40 m² »
-    │   ├── measurements/      # calcul des métrés d'un document
-    │   ├── export/            # PNG, JPG, PDF, CSV
-    │   └── persistence/       # adaptateurs local / Supabase
-    ├── stores/
-    │   ├── editorStore.ts     # document ouvert, sélection, outil, historique
-    │   └── projectsStore.ts   # liste des projets
-    ├── lib/
-    │   └── supabase.ts        # client (M13)
-    ├── pages/
-    │   ├── HomePage.tsx
-    │   ├── EditorPage.tsx
-    │   └── LoginPage.tsx      # M13
-    └── components/
-        ├── editor/            # Stage, Toolbar, PropertiesPanel, LayersPanel, MeasurementsPanel…
-        │   └── shapes/        # un composant Konva par type d'élément
-        └── ui/                # Button, Input, Modal, Menu…
+├── docs/                      # ces documents (historique compris)
+├── supabase/                  # schéma et scripts SQL
+├── .env.example               # versionné ; .env.local NON versionné (clés Supabase)
+├── index.html, vite.config.ts, vitest*.config.ts
+├── public/                    # fichiers servis : objets 3D (items/), matières, icônes, sons, ciel, polices
+├── baseline/                  # références anti-régression (métrés, DQE, IFC, tests des modules, gardes)
+├── scripts/                   # check:all, gardes (check-unified.mjs), tests des modules, correctifs
+├── patches/                   # correctifs appliqués après npm install (three, three-bvh-csg, iwer)
+├── tooling/                   # configurations TypeScript et Vitest communes
+├── packages/                  # modules @fabrics/*
+│   ├── core/                  # scène (nœuds, store, systèmes), géométrie, unités (units/format.ts), défauts
+│   ├── nodes/                 # un dossier par type d'objet (mur, porte, pièce, toiture…)
+│   ├── viewer/                # rendu 3D, primitives d'interface légères (@fabrics/viewer/primitives)
+│   ├── editor/                # éditeur du plan (2D et 3D), panneaux, outils, exports 3D
+│   ├── ifc-converter/         # import et export IFC
+│   ├── geometry-script/       # scripts de géométrie (finitions, objets scriptés)
+│   └── mcp/                   # serveur MCP (outils de l'assistant)
+├── plugins/                   # extensions @fabrics/plugin-* (paysage, piscine, rue, environnement…)
+└── src/                       # l'application
+    ├── main.tsx, App.tsx      # entrée et routes
+    ├── theme.css, index.css   # thème unique et Tailwind
+    ├── locales/fr.po          # catalogue unique des textes (Lingui), compilé dans fr.ts
+    ├── i18n/                  # t('id'), useT()
+    ├── types/document.ts      # modèle des Visuels et vue des plans
+    ├── features/              # logique pure testée : métrés, cotes, DQE, exports, IFC, persistance, scène…
+    ├── stores/                # editorStore (historique, sélection), projets
+    ├── editor-host/           # montage de l'éditeur du plan dans l'application (onglets, synchronisation)
+    ├── pages/                 # accueil, éditeur Visuel, éditeur du plan (PlanEditorPage), partage…
+    └── components/            # écrans (accueil, éditeur Visuel, vues, panneaux), editor-shell/, ui/
 ```
-
-Chaque fonction de `src/features/` a un fichier de test voisin `*.test.ts`.
 
 ## Modèle de données
 

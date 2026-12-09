@@ -12,7 +12,7 @@ const doc = {
   ],
 } as unknown as FabricsDocument
 
-describe('commentDraftTarget (commentaire depuis l’éditeur de Pascal)', () => {
+describe('commentDraftTarget (commentaire depuis l’éditeur de Fabrics)', () => {
   it('se pose au milieu de l’élément sélectionné, sur son niveau', () => {
     expect(commentDraftTarget(doc, 'wall_w1__0', 'l9')).toEqual({ elementId: 'w1', levelId: 'l1', x: 2667, y: 667 })
     expect(commentDraftTarget(doc, 'door_d1', null)).toEqual({ elementId: 'd1', levelId: 'l2', x: 1500, y: 300 })
@@ -22,7 +22,7 @@ describe('commentDraftTarget (commentaire depuis l’éditeur de Pascal)', () =>
     expect(commentDraftTarget(doc, null, 'l1')).toEqual({ elementId: null, levelId: 'l1', x: 10000, y: 5000 })
   })
 
-  it('un nœud créé dans Pascal garde son identifiant', () => {
+  it('un nœud créé dans Fabrics garde son identifiant', () => {
     expect(commentDraftTarget(doc, 'slab_abc', 'l1').elementId).toBe('slab_abc')
   })
 

@@ -43,7 +43,7 @@ export function registerAddColumn(
         let compiled: AddColumnInput['compiled']
         if (params) {
           if (!host)
-            refuse('scripts_unavailable', 'This Pascal server cannot run geometry scripts.')
+            refuse('scripts_unavailable', 'This Fabrics server cannot run geometry scripts.')
           const scene = bridge.getActiveScene()
           if (!scene) refuse('no_active_scene', 'Open or save a scene first.')
           // A new column's id is the scene's, minted before anything is awaited.

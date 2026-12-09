@@ -9,7 +9,7 @@ import {
   type SolarPanelNode,
   type SolarPanelPresetKey,
   useLiveNodeOverrides,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { formatLengthPair, mToMm } from '@fabrics/core/units'
@@ -74,7 +74,7 @@ function num(value: unknown, fallback: number): number {
 }
 
 export default function SolarPanelPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedId = useViewer((s) => s.selection.selectedIds[0])
   const setSelection = useViewer((s) => s.setSelection)
   const updateNode = useScene((s) => s.updateNode)

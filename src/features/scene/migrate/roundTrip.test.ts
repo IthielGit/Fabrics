@@ -56,7 +56,7 @@ function roundTrip(doc: FabricsDocument): FabricsDocument {
   return readPlan(fabricsToScene(doc).scene)
 }
 
-describe('conversion plan Fabrics ↔ scène Pascal', () => {
+describe('conversion plan Fabrics ↔ scène Fabrics', () => {
   it('rend exactement un plan qui contient chaque type d’élément', () => {
     const doc = everyTypeDocument()
     expect(roundTrip(doc)).toStrictEqual(doc)
@@ -70,7 +70,7 @@ describe('conversion plan Fabrics ↔ scène Pascal', () => {
     expect(roundTrip(doc)).toStrictEqual(doc)
   })
 
-  it('produit une scène que Pascal valide (schémas, liens parent / enfant)', () => {
+  it('produit une scène que Fabrics valide (schémas, liens parent / enfant)', () => {
     const { scene } = fabricsToScene(everyTypeDocument())
     const result = validateBuildJson(scene)
     expect(result.schemaIssues ?? []).toEqual([])
@@ -89,7 +89,7 @@ describe('conversion plan Fabrics ↔ scène Pascal', () => {
     expect(scene.nodes.wall_w1__0).toMatchObject({ start: [0.1, 0.1], end: [7.9005, 0.1], thickness: 0.2, height: 3 })
   })
 
-  it('empile les niveaux comme Pascal (altitude = haut du niveau précédent + décalage)', () => {
+  it('empile les niveaux comme Fabrics (altitude = haut du niveau précédent + décalage)', () => {
     const { scene } = fabricsToScene(everyTypeDocument())
     expect(scene.nodes['level_lvl-0']).toMatchObject({ level: 0, baseElevation: -0.15, height: 2.8 })
     // -150 + 2800 = 2650 ; 3000 - 2650 = 350 mm de décalage

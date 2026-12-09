@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import type { MessageDescriptor } from '@fabrics/core'
 
 import { Icon } from '@iconify/react'
@@ -47,7 +47,7 @@ const controls: ControlConfig[] = [
 ]
 
 export function ControlModes() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const mode = useEditor((state) => state.mode)
   const selectionTool = useEditor((state) => state.floorplanSelectionTool)
   const armToolMode = useEditor((state) => state.armToolMode)

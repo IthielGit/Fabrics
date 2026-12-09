@@ -242,7 +242,7 @@ export function disposeAccessGeometry(group: Group) {
     if (!(object instanceof Mesh)) return
     object.geometry.dispose()
     for (const material of Array.isArray(object.material) ? object.material : [object.material]) {
-      if (disposed.has(material) || material.userData.__pascalCachedMaterial) continue
+      if (disposed.has(material) || material.userData.__fabricsCachedMaterial) continue
       disposed.add(material)
       material.dispose()
     }

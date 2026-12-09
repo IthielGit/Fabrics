@@ -12,7 +12,7 @@ import {
   Scene,
   Vector3,
 } from 'three'
-import { createPascalPointerEvents, type ViewerBreadcrumb } from '../../lib/pointer-events'
+import { createFabricsPointerEvents, type ViewerBreadcrumb } from '../../lib/pointer-events'
 import { collectElevatorButtons, pickElevatorButton } from './elevator-interaction-system'
 
 const cleanups: (() => void)[] = []
@@ -57,7 +57,7 @@ async function pointerRoot(roots: Object3D[], onBreadcrumb: (b: ViewerBreadcrumb
   await root.configure({
     gl: { render: noop, setSize: noop, setPixelRatio: noop } as never,
     camera,
-    events: (store) => createPascalPointerEvents(store, onBreadcrumb),
+    events: (store) => createFabricsPointerEvents(store, onBreadcrumb),
     frameloop: 'never',
     dpr: 1,
     size: { width: 100, height: 100, top: 0, left: 0 },

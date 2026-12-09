@@ -16,8 +16,8 @@ import { textConflicts } from '../dimensioning/conflicts'
 import { planOverlay } from '../dimensioning/planOverlay'
 import { roofChains } from '../dimensioning/roofChains'
 import { fixtureBuildingScene, type FixtureSpec } from './fixturePlan'
-import { pascalLevelSymbols, pascalRoofStairSymbols } from './view/levelPlanSymbols'
-import { pascalRoofPlan } from './view/roofPlanData'
+import { sceneLevelSymbols, sceneRoofStairSymbols } from './view/levelPlanSymbols'
+import { sceneRoofPlan } from './view/roofPlanData'
 import { readPlan } from './view/planReading'
 
 const scene = fixtureBuildingScene([rdc, r1] as unknown as FixtureSpec[])
@@ -35,14 +35,14 @@ describe('ROOMIT à 1:50 : aucun conflit d’annotations', () => {
     ['R1', 'execution'],
   ] as const)('plan de niveau %s, cotes %s', (levelId, mode) => {
     const level = view.levels!.find((l) => l.id === levelId)!
-    const d = levelPlanDrawing(model, level, font, (f) => planOverlay(view, levelId, mode, EXECUTION_LABELS, f), pascalLevelSymbols(scene.nodes, levelId))!
+    const d = levelPlanDrawing(model, level, font, (f) => planOverlay(view, levelId, mode, EXECUTION_LABELS, f), sceneLevelSymbols(scene.nodes, levelId))!
     expect(named(d, textConflicts(d, SCALE))).toEqual([])
   })
 
   it('plan de toiture', () => {
-    const plan = pascalRoofPlan(scene.nodes, 'R1')!
+    const plan = sceneRoofPlan(scene.nodes, 'R1')!
     const d = roofPlanDrawing(plan, { slope: (percent: number) => t('views.roofSlope', { percent: percent.toLocaleString('fr-FR', { maximumFractionDigits: 1 }) }) }, font, [
-      pascalRoofStairSymbols(scene.nodes, 'R1'),
+      sceneRoofStairSymbols(scene.nodes, 'R1'),
       (f) => annotationGraphics({ dimensions: roofChains(plan.outlines), labels: [] }, f),
     ])!
     expect(named(d, textConflicts(d, SCALE))).toEqual([])

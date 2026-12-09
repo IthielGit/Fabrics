@@ -64,7 +64,7 @@ const CODE_KEYS = new Set(['code', 'floorCode', 'wallCode'])
  * stored module and adapter, changed by edits, when left out), or the stored conversion again;
  * items naming a piece written with its module, those still being made left for the host to write
  * when they land; every module compiled and stored through the host, the operation applied,
- * Pascal's checks run, and the gate report answered. The checks take seconds on a large building:
+ * Fabrics's checks run, and the gate report answered. The checks take seconds on a large building:
  * a host that gives `betweenSteps` is awaited between them, as in verify_scene.
  */
 export function registerAuthorScene(
@@ -85,7 +85,7 @@ export function registerAuthorScene(
     },
     async (input: Record<string, unknown>) => {
       if (!host) {
-        return toolError('This Pascal server cannot run geometry scripts.', {
+        return toolError('This Fabrics server cannot run geometry scripts.', {
           code: 'scripts_unavailable',
         })
       }
@@ -122,7 +122,7 @@ export function registerAuthorScene(
           if (!readFile)
             refuse(
               'files_unavailable',
-              'This Pascal server keeps no project files: pass the payload itself.',
+              'This Fabrics server keeps no project files: pass the payload itself.',
             )
           return new TextDecoder().decode(
             await readFile({
@@ -313,7 +313,7 @@ async function sourceOf(
     if (edits.length)
       refuse(
         'edits_with_payload',
-        'Edits change the module or the adapter Pascal runs: leave the payload out to have it run.',
+        'Edits change the module or the adapter Fabrics runs: leave the payload out to have it run.',
       )
     const texts = { module: args.module, adapter: args.adapter }
     if (args.payload) return result(args.payload, texts)
@@ -369,7 +369,7 @@ async function sourceOf(
         'This scene stores no module: pass the module and its adapter together in one call.',
       )
     if (!host.runAdapter)
-      refuse('adapter_unavailable', 'This Pascal server cannot run an adapter: pass the payload.')
+      refuse('adapter_unavailable', 'This Fabrics server cannot run an adapter: pass the payload.')
     let answered: Record<string, unknown>
     try {
       answered = (await host.runAdapter({ adapter: texts.adapter, design: texts.module })).payload
@@ -462,7 +462,7 @@ async function withPieces(
             ? {
                 id: item.id,
                 code: 'pieces_unavailable',
-                message: 'This Pascal server makes no pieces: give the item its code.',
+                message: 'This Fabrics server makes no pieces: give the item its code.',
               }
             : state
               ? { id: item.id, code: 'piece_failed', message: state.error }

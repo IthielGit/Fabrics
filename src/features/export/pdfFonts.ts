@@ -1,7 +1,7 @@
 import type { Pdf } from './pdf'
 
 /**
- * Polices intégrées aux PDF de feuilles (M20 20.6) : Liberation Sans (SIL OFL 1.1, fichiers de Pascal,
+ * Polices intégrées aux PDF de feuilles (M20 20.6) : Liberation Sans (SIL OFL 1.1, fichiers de Fabrics,
  * notice dans `THIRD_PARTY_NOTICES.md`), mêmes chasses qu'Helvetica et Arial : les mises en page et la
  * détection des conflits restent valables. Une feuille garde Helvetica (police standard, non intégrée)
  * si les fichiers ne peuvent pas être chargés.

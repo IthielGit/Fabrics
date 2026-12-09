@@ -4,7 +4,7 @@ import {
   type AnyNode,
   type PipeFittingNode,
   PipeSegmentNode,
-  usePascalI18n,
+  useEditorI18n,
 } from '@fabrics/core'
 import { formatSceneLength } from '@fabrics/core/units'
 import {
@@ -70,7 +70,7 @@ function getConnectionPorts(
 }
 
 const PipeSegmentTool = () => {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const { activeLevelId, sceneApi, unit } = useRegistryToolContext()
   const toolDefaults = useEditor((s) => s.toolDefaults['pipe-segment']) as
     | Partial<PipeSegmentNode>

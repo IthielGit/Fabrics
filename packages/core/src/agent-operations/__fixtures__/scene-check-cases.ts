@@ -677,7 +677,7 @@ export const CHECK_ROOMS_CASES: AgentToolCase[] = [
       ],
     },
   ),
-  // What check_rooms called open or unnamed and Pascal does not: a terrace closes with
+  // What check_rooms called open or unnamed and Fabrics does not: a terrace closes with
   // separators; a person can declare a room open; a zone no walls bound (a garden, a site or
   // analysis area, one along a single house wall) is no room.
   verify(

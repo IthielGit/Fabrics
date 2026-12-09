@@ -97,7 +97,7 @@ describe('opening a project', () => {
   })
 })
 
-const STORAGE_KEY = 'pascal-editor-ui-preferences'
+const STORAGE_KEY = 'fabrics-editor-ui-preferences'
 const savedWindow = Object.getOwnPropertyDescriptor(globalThis, 'window')
 afterEach(() => {
   if (savedWindow) Object.defineProperty(globalThis, 'window', savedWindow)

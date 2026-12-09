@@ -587,7 +587,7 @@ const NodeBatchSystemActive = () => {
     }
   }, [])
 
-  // Scripted-probe hook, ?perf sessions only (mirrors __pascalPerf).
+  // Scripted-probe hook, ?perf sessions only (mirrors __fabricsPerf).
   useEffect(() => {
     if (!new URLSearchParams(window.location.search).has('perf')) return
     const probe = {

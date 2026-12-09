@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, test } from 'vitest'
 import { Client, SdkErrorCode, StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
 import type { McpServer } from '@modelcontextprotocol/server'
 import { SceneBridge } from '../bridge/scene-bridge'
-import { createPascalMcpServer } from '../server'
+import { createFabricsMcpServer } from '../server'
 import { connectHttp, type HttpTransportHandle } from './http'
 
 let bridge: SceneBridge
@@ -12,7 +12,7 @@ let handle: HttpTransportHandle | null = null
 beforeEach(() => {
   bridge = new SceneBridge()
   bridge.loadDefault()
-  server = createPascalMcpServer({ bridge })
+  server = createFabricsMcpServer({ bridge })
 })
 
 afterEach(async () => {
@@ -100,7 +100,7 @@ test('connectHttp close() stops the server', async () => {
 
 test('connectHttp requires auth when binding a non-loopback host', async () => {
   await expect(connectHttp(() => server, 0, { host: '0.0.0.0' })).rejects.toThrow(
-    /requires PASCAL_MCP_HTTP_TOKEN/,
+    /requires FABRICS_MCP_HTTP_TOKEN/,
   )
 })
 
@@ -189,7 +189,7 @@ test('connectHttp isolates simultaneous client sessions', async () => {
   handle = await connectHttp(() => {
     const sessionBridge = new SceneBridge()
     sessionBridge.loadDefault()
-    return createPascalMcpServer({ bridge: sessionBridge })
+    return createFabricsMcpServer({ bridge: sessionBridge })
   }, 0)
   const url = new URL(`http://127.0.0.1:${handle.port}/mcp`)
   const first = new Client({ name: 'first-client', version: '0.0.0' })

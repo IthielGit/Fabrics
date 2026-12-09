@@ -22,7 +22,7 @@ function scene(...nodes: AnyNode[]): Record<string, AnyNode> {
   return Object.fromEntries(nodes.map((node) => [node.id, node]))
 }
 
-describe('Pascal plan obstacle adapter', () => {
+describe('Fabrics plan obstacle adapter', () => {
   test('projects ground-level slabs and walls from building-local into site-local space', () => {
     const site = SiteNode.parse({
       id: 'site_test',

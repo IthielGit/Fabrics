@@ -15,7 +15,7 @@ const dispose = (root: ReturnType<typeof buildShowerMountGeometry>) =>
         for (const value of o.geometry.getAttribute(key).array)
           expect(Number.isFinite(value)).toBe(true)
       o.geometry.dispose()
-      if (!Array.isArray(o.material) && !o.material.userData.__pascalCachedMaterial)
+      if (!Array.isArray(o.material) && !o.material.userData.__fabricsCachedMaterial)
         o.material.dispose()
     }
   })

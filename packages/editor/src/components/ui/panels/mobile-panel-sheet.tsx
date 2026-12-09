@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { type ReactNode, useEffect, useState } from 'react'
@@ -20,7 +20,7 @@ const HEIGHT_VH = 50
 const DRAG_CLOSE_THRESHOLD_PX = 120
 
 export function MobilePanelSheet({ open, onClose, icon, title, children }: MobilePanelSheetProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [mounted, setMounted] = useState(false)
   const setMobilePanelSheetHeight = useEditor((s) => s.setMobilePanelSheetHeight)
 

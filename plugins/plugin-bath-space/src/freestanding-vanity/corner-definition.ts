@@ -50,7 +50,7 @@ export const cornerVanityDefinition = {
       points: cornerVanityOutline(node, node.countertopEnabled ? node.countertopOverhang : 0).map(([x, z]) =>
         [node.position[0] + x * c + z * s, node.position[2] - x * s + z * c]) }
   },
-  extensions: { 'pascal:editor/floorplan': { directDrag: true } },
+  extensions: { 'fabrics:editor/floorplan': { directDrag: true } },
   presentation: { ...freestandingVanityDefinition.presentation, label: 'Corner Vanity', description: 'A procedural vanity with two perpendicular backs and an angled front.', paletteOrder: 212 },
   mcp: { description: 'A floor-standing corner vanity for a right-angle bathroom corner. Basins are separate objects.' },
 } as unknown as NodeDefinition<typeof CornerVanityNode>

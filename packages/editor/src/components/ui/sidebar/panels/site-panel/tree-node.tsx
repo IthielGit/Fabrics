@@ -3,7 +3,7 @@ import {
   type AnyNodeId,
   emitter,
   nodeRegistry,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
@@ -238,7 +238,7 @@ export const TreeNodeWrapper = forwardRef<HTMLDivElement, TreeNodeWrapperProps>(
     },
     ref,
   ) {
-    const i18n = usePascalI18n()
+    const i18n = useEditorI18n()
     const rowRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {

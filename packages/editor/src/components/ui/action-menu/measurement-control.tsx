@@ -2,7 +2,7 @@
 
 import type { MessageDescriptor } from '@fabrics/core'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import type {
   ConstructionDimensionChainMode,
   ConstructionDimensionMode,
@@ -66,7 +66,7 @@ const constructionDimensionOptions = [
 }[]
 
 export function MeasurementControl() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const popupSide = useActionMenuPopupSide()
   const [isOpen, setIsOpen] = useState(false)
   const mode = useEditor((state) => state.mode)

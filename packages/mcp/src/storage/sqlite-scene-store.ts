@@ -86,34 +86,34 @@ const GraphSchema = z.object({
 })
 
 /**
- * Resolves Pascal's local SQLite database path.
+ * Resolves Fabrics's local SQLite database path.
  *
  * Precedence:
- * 1. `PASCAL_DB_PATH`
- * 2. `PASCAL_DATA_DIR/pascal.db`
- * 3. On Windows: `%APPDATA%/Pascal/data/pascal.db`
- * 4. `$XDG_DATA_HOME/pascal/data/pascal.db`
- * 5. `$HOME/.pascal/data/pascal.db`
+ * 1. `FABRICS_DB_PATH`
+ * 2. `FABRICS_DATA_DIR/fabrics.db`
+ * 3. On Windows: `%APPDATA%/Fabrics/data/fabrics.db`
+ * 4. `$XDG_DATA_HOME/fabrics/data/fabrics.db`
+ * 5. `$HOME/.fabrics/data/fabrics.db`
  */
 export function resolveDefaultDatabasePath(env: NodeJS.ProcessEnv = process.env): string {
-  if (env.PASCAL_DB_PATH && env.PASCAL_DB_PATH.length > 0) {
-    return env.PASCAL_DB_PATH
+  if (env.FABRICS_DB_PATH && env.FABRICS_DB_PATH.length > 0) {
+    return env.FABRICS_DB_PATH
   }
-  if (env.PASCAL_DATA_DIR && env.PASCAL_DATA_DIR.length > 0) {
-    return path.join(env.PASCAL_DATA_DIR, 'pascal.db')
+  if (env.FABRICS_DATA_DIR && env.FABRICS_DATA_DIR.length > 0) {
+    return path.join(env.FABRICS_DATA_DIR, 'fabrics.db')
   }
   if (process.platform === 'win32') {
     const appData = env.APPDATA
     if (appData && appData.length > 0) {
-      return path.join(appData, 'Pascal', 'data', 'pascal.db')
+      return path.join(appData, 'Fabrics', 'data', 'fabrics.db')
     }
-    return path.join(os.homedir(), '.pascal', 'data', 'pascal.db')
+    return path.join(os.homedir(), '.fabrics', 'data', 'fabrics.db')
   }
   const xdg = env.XDG_DATA_HOME
   if (xdg && xdg.length > 0) {
-    return path.join(xdg, 'pascal', 'data', 'pascal.db')
+    return path.join(xdg, 'fabrics', 'data', 'fabrics.db')
   }
-  return path.join(os.homedir(), '.pascal', 'data', 'pascal.db')
+  return path.join(os.homedir(), '.fabrics', 'data', 'fabrics.db')
 }
 
 function resolveMaxSceneBytes(
@@ -127,11 +127,11 @@ function resolveMaxSceneBytes(
     return explicit
   }
 
-  const raw = env?.PASCAL_MAX_SCENE_BYTES
+  const raw = env?.FABRICS_MAX_SCENE_BYTES
   if (raw === undefined || raw === '') return DEFAULT_MAX_SCENE_BYTES
   const parsed = Number.parseInt(raw, 10)
   if (!Number.isInteger(parsed) || parsed <= 0) {
-    throw new SceneInvalidError('PASCAL_MAX_SCENE_BYTES must be a positive integer')
+    throw new SceneInvalidError('FABRICS_MAX_SCENE_BYTES must be a positive integer')
   }
   return parsed
 }
@@ -157,7 +157,7 @@ function rowToMeta(row: SceneRow): SceneMeta {
 }
 
 function editorUrlForScene(id: string): string {
-  const origin = process.env.PASCAL_EDITOR_ORIGIN?.replace(/\/$/, '')
+  const origin = process.env.FABRICS_EDITOR_ORIGIN?.replace(/\/$/, '')
   return origin ? `${origin}/scene/${encodeURIComponent(id)}` : `/editor/${id}`
 }
 

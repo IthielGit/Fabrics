@@ -8,12 +8,12 @@ export function setThumbnailStage(stage: Konva.Stage | null): void {
   currentStage = stage
 }
 
-// Miniature photographiée par l'éditeur de Pascal (lot Performance) : un plan n'a plus de scène Konva
-// montée en permanence ; la dernière photo de Pascal sert à la prochaine sauvegarde.
+// Miniature photographiée par l'éditeur de Fabrics (lot Performance) : un plan n'a plus de scène Konva
+// montée en permanence ; la dernière photo de Fabrics sert à la prochaine sauvegarde.
 let capturedThumbnail: string | null = null
 const capturedListeners = new Set<() => void>()
 
-/** Retient la photo de Pascal et prévient l'enregistrement automatique (`useAutosave`). */
+/** Retient la photo de Fabrics et prévient l'enregistrement automatique (`useAutosave`). */
 export function setCapturedThumbnail(dataUrl: string | null): void {
   capturedThumbnail = dataUrl
   if (dataUrl) for (const listener of capturedListeners) listener()

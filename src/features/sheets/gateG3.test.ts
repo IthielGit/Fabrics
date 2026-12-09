@@ -1,7 +1,7 @@
 /**
  * M20 20.9 — gate G3, critère « modifier un mur met à jour plans, coupes, façades et nomenclatures ».
- * Exemple ROOMIT (RDC, R+1, toiture) : dans la scène Pascal, le mur est de la Chambre 1 (RDC) recule de
- * 500 mm vers l'est, avec les deux murs qui s'y raccordent (comme un mur tiré dans Pascal). Tout le jeu
+ * Exemple ROOMIT (RDC, R+1, toiture) : dans la scène Fabrics, le mur est de la Chambre 1 (RDC) recule de
+ * 500 mm vers l'est, avec les deux murs qui s'y raccordent (comme un mur tiré dans Fabrics). Tout le jeu
  * de feuilles est recalculé depuis la scène ; seules les feuilles concernées changent.
  */
 import { describe, expect, it } from 'vitest'
@@ -18,7 +18,7 @@ import { compareSheetSets, sheetSnapshotsOf } from './sheetSet'
 const SHIFT_M = 0.5
 
 /** Le mur CH1_D passe de x = 14,373 m à 14,873 m ; CH1_H et BAS s'allongent jusqu'à lui. */
-function wallMovedInPascal(scene: PlanScene): PlanScene {
+function wallMovedInScene(scene: PlanScene): PlanScene {
   const nodes = { ...scene.nodes }
   const move = (id: string, fn: (start: number[], end: number[]) => [number[], number[]]) => {
     const wall = nodes[id]
@@ -51,7 +51,7 @@ const withSection = (doc: FabricsDocument): FabricsDocument => ({ ...doc, elemen
 
 describe('gate G3 : un mur modifié met à jour tout le jeu de feuilles', () => {
   const before = fixtureBuildingScene([rdc, r1] as unknown as FixtureSpec[])
-  const after = wallMovedInPascal(before)
+  const after = wallMovedInScene(before)
   const viewBefore = withSection(readPlan(before))
   const viewAfter = withSection(readPlan(after))
   const changes = Object.fromEntries(

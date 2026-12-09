@@ -1,6 +1,6 @@
 'use client'
 
-import { type AnyNodeId, type ShelfNode, useScene, usePascalI18n } from '@fabrics/core'
+import { type AnyNodeId, type ShelfNode, useScene, useEditorI18n } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import Image from '../../../image'
 import { memo, useCallback, useEffect, useState } from 'react'
@@ -33,7 +33,7 @@ export const ShelfTreeNode = memo(function ShelfTreeNode({
   depth,
   isLast,
 }: ShelfTreeNodeProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [isEditing, setIsEditing] = useState(false)
   const [expanded, setExpanded] = useState(true)
   const isVisible = useScene((s) => s.nodes[nodeId]?.visible !== false)

@@ -1,4 +1,4 @@
-import { type AnyNode, type MessageDescriptor, type PascalI18n, scriptImages } from '@fabrics/core'
+import { type AnyNode, type MessageDescriptor, type EditorI18n, scriptImages } from '@fabrics/core'
 import { displayRoomName } from '@fabrics/viewer/ui'
 
 export type NodeDisplay = {
@@ -25,12 +25,12 @@ const TYPE_DEFAULTS: Record<string, { icon: string; label: MessageDescriptor }> 
   zone: { icon: '/icons/zone.webp', label: /* i18n */ { id: 'editor.nodeDisplay.zone', message: 'Zone' } },
 }
 
-export function getTypeDisplay(type: string, i18n: PascalI18n): NodeDisplay {
+export function getTypeDisplay(type: string, i18n: EditorI18n): NodeDisplay {
   const known = TYPE_DEFAULTS[type]
   return known ? { icon: known.icon, label: i18n._(known.label) } : { icon: '/icons/select.webp', label: type }
 }
 
-export function getNodeDisplay(node: AnyNode | null | undefined, i18n: PascalI18n): NodeDisplay {
+export function getNodeDisplay(node: AnyNode | null | undefined, i18n: EditorI18n): NodeDisplay {
   if (!node)
     return {
       icon: '/icons/select.webp',

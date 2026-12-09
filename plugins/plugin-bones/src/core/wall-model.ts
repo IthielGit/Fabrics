@@ -1,5 +1,5 @@
 /**
- * Scene → engine model extraction. The ONLY place Bones reads Pascal node
+ * Scene → engine model extraction. The ONLY place Bones reads Fabrics node
  * shapes; engines stay pure. Wall child openings follow the host convention
  * verified against the door floor-plan renderer: `position[0]` is the opening
  * CENTER measured along the wall from `start`; doors sit on the floor,

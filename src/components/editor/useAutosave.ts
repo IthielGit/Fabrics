@@ -58,7 +58,7 @@ export function useAutosave() {
     // `revision` repasse à 0 à l'ouverture d'un projet : seules les vraies modifications comptent.
     const unsubscribe = useEditorStore.subscribe((state, previous) => {
       // Projet Plan : la scène (seule enregistrée) est mise à jour juste après la vue, sans nouvelle
-      // révision ; on reprogramme alors avec la scène à jour (M19 A2, éditeur de Pascal).
+      // révision ; on reprogramme alors avec la scène à jour (M19 A2, éditeur de Fabrics).
       const changed = state.revision !== previous.revision || state.project?.scene !== previous.project?.scene
       if (changed && state.revision > 0 && state.project) {
         const fromPeer = state.remoteRevision === state.revision
@@ -96,7 +96,7 @@ export function useAutosave() {
       }
     })
 
-    // Nouvelle photo de l'éditeur de Pascal : on l'enregistre avec le projet.
+    // Nouvelle photo de l'éditeur de Fabrics : on l'enregistre avec le projet.
     const unsubscribeCaptured = onThumbnailCaptured(() => {
       const current = useEditorStore.getState().project
       if (current) autosaver.schedule(current)

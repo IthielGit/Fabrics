@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { useEffect, useRef } from 'react'
 import { CHIP_OFFSET, DWELL_MS } from '../../lib/point-ask/choreography'
 import { subscribeFrame } from '../../lib/point-ask/frame-loop'
@@ -13,7 +13,7 @@ import { usePointAsk } from '../../store/use-point-ask'
  * appearance waits 120 ms then fades in, and target substitutions are instant (the tooltip rule).
  */
 export function HoverChip() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const wrap = useRef<HTMLDivElement>(null)
   const label = useRef<HTMLDivElement>(null)
   const hover = usePointAsk((s) => s.hover)
@@ -78,8 +78,8 @@ export function HoverChip() {
         {hover ? (
           busy ? (
             i18n._({
-              id: 'editor.pointAsk.hoverChip.pascalIsWorkingOnThis',
-              message: 'Pascal is working on this',
+              id: 'editor.pointAsk.hoverChip.assistantIsWorkingOnThis',
+              message: 'Fabrics is working on this',
             })
           ) : (
             <>

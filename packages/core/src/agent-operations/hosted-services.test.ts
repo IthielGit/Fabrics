@@ -4,7 +4,7 @@ import {
   type HostedServiceRequest,
 } from '@fabrics/core/agent-operations'
 
-const scope = { pluginId: 'pascal:architect', projectId: 'project_site_test' }
+const scope = { pluginId: 'fabrics:architect', projectId: 'project_site_test' }
 
 describe('hosted service operations', () => {
   test('preserves the pull identity and caller credit ceiling across retries', async () => {
@@ -90,7 +90,7 @@ describe('hosted service operations', () => {
     let called = false
     await expect(
       executeHostedServiceTool(
-        'list_pascal_services',
+        'list_fabrics_services',
         scope,
         async () => {
           called = true

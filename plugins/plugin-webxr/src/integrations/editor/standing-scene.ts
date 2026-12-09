@@ -18,7 +18,7 @@ const walkable = new Set(['site', 'slab', 'terrain', 'road'])
 /** Detached query meshes share geometry but never mutate rendered transforms/materials.
  * Originals stay available even when the editor draws batched copies on another layer.
  */
-export function collectPascalStandingScene(root: Object3D): StandingScene {
+export function collectFabricsStandingScene(root: Object3D): StandingScene {
   return collectStandingScene(
     root,
     useScene.getState().nodes,
@@ -49,7 +49,7 @@ export function collectStandingScene(
     if (
       !(object instanceof Mesh) ||
       object.userData.excludeFromBvh === true ||
-      object.userData.pascalExport === 'strip' ||
+      object.userData.fabricsExport === 'strip' ||
       object.userData.editorHandleHitArea === true
     )
       return

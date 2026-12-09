@@ -13,7 +13,7 @@ import {
   runAsSingleSceneHistoryStep,
   scriptImages,
   useInteractive,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
   type WindowNode,
   type WindowType,
@@ -174,7 +174,7 @@ function syncCornerPartner(windowId: string, updates: Partial<WindowNode>) {
 }
 
 export default function WindowPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedId = useViewer((s) => s.selection.selectedIds[0])
   const setSelection = useViewer((s) => s.setSelection)
   const deleteNode = useScene((s) => s.deleteNode)

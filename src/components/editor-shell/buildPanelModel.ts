@@ -4,7 +4,7 @@ import {
   type AnyNodeId,
   isFenceFeatureNode,
   RoofType as RoofTypeSchema,
-  usePascalI18n,
+  useEditorI18n,
   useRegistryVersion,
   useScene,
 } from '@fabrics/core'
@@ -35,7 +35,7 @@ import {
 } from './buildTabState'
 
 export function useBuildToolOptions(): PanelToolOption[] {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const mode = useEditor((state) => state.mode)
   const tool = useEditor((state) => state.tool)
   const defaults = useEditor((state) => state.toolDefaults.roof)
@@ -86,7 +86,7 @@ export function useBuildToolOptions(): PanelToolOption[] {
 }
 
 export function useBuildPanelModel(): XRWandBuildModel {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const mode = useEditor((state) => state.mode)
   const tool = useEditor((state) => state.tool)
   const selectedId = useViewer((state) => state.selection.selectedIds[0])

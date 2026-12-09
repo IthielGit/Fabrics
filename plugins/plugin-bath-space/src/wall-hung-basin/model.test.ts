@@ -17,7 +17,7 @@ function dispose(group: Group) {
     object.geometry.dispose()
     for (const material of Array.isArray(object.material) ? object.material : [object.material]) materials.add(material)
   })
-  for (const material of materials) if (!material.userData.__pascalCachedMaterial) material.dispose()
+  for (const material of materials) if (!material.userData.__fabricsCachedMaterial) material.dispose()
 }
 
 describe('wall hung basins', () => {

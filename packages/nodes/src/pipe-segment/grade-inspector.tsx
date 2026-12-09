@@ -2,7 +2,7 @@
 import {
   type AnyNodeId,
   type PipeSegmentNode,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { formatSceneLength } from '@fabrics/core/units'
@@ -25,7 +25,7 @@ export default function PipeGradeInspector({ node }: { node: PipeSegmentNode }) 
   )
 }
 function GradeForm({ node }: { node: PipeSegmentNode }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const initial = pipeGrade(node.path[0]!, node.path[1]!) ?? 0
   const [grade, setGrade] = useState(Math.abs(initial) * 100)
   const [flow, setFlow] = useState<'forward' | 'reverse'>(initial < 0 ? 'reverse' : 'forward')

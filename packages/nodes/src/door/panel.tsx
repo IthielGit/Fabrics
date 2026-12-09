@@ -12,7 +12,7 @@ import {
   resolveHostedOpeningFrameDepth,
   scriptImages,
   useInteractive,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { DOOR_STYLES, doorStyleLook, doorStylesOf, doorTypeChange } from '@fabrics/core/building'
@@ -121,7 +121,7 @@ function isSameDoorValue(current: unknown, next: unknown): boolean {
 }
 
 export default function DoorPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedId = useViewer((s) => s.selection.selectedIds[0])
   const setSelection = useViewer((s) => s.setSelection)
   const deleteNode = useScene((s) => s.deleteNode)

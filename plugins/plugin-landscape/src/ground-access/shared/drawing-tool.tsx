@@ -311,7 +311,7 @@ export default function SurfaceDrawingTool() {
       if (shape !== 'freehand' || event.button !== 0 || !latestRaw || useViewer.getState().cameraDragging) return
       const target = event.target
       const onCanvas = target instanceof HTMLCanvasElement
-      const onFloorplan = target instanceof SVGElement && Boolean(target.closest('svg[data-pascal-floorplan-2d]'))
+      const onFloorplan = target instanceof SVGElement && Boolean(target.closest('svg[data-fabrics-floorplan-2d]'))
       if (!onCanvas && !onFloorplan) return
       event.preventDefault()
       event.stopPropagation()

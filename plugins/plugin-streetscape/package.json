@@ -2,7 +2,7 @@
   "name": "@fabrics/plugin-streetscape",
   "version": "0.1.0",
   "private": true,
-  "description": "First-party Pascal plugin for building complete streetscapes with procedural roads, lighting, signs, utilities, and roadside infrastructure.",
+  "description": "First-party Fabrics plugin for building complete streetscapes with procedural roads, lighting, signs, utilities, and roadside infrastructure.",
   "license": "MIT",
   "type": "module",
   "main": "./src/index.ts",
@@ -12,10 +12,6 @@
       "types": "./src/index.ts",
       "default": "./src/index.ts"
     }
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/pascalorg/plugin-streetscape.git"
   },
   "dependencies": {
     "lucide-react": "^1.41.0",

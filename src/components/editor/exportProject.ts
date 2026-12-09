@@ -26,7 +26,7 @@ import { rasterizeDrawing } from './rasterDrawing'
 import { PAPER_TEXT_MM, type Drawing } from '../../features/building/views/drawing'
 import { exportMetres, MetresCoverageError, type MetresExportOptions } from './exportMetres'
 import { blockingSurfaceWarnings } from '../../features/measurements/warnings'
-import { getActivePlanLevelId } from '../../pascal/planLevel'
+import { getActivePlanLevelId } from '../../editor-host/planLevel'
 import { elementsOnLevel } from '../../features/documents/levels'
 
 export interface ExportOptions {
@@ -76,7 +76,7 @@ async function exportDxf(project: Project, options: ExportOptions): Promise<void
 }
 
 /**
- * IFC4 du plan (M22) : tous les niveaux dans un seul fichier, écrit par l'exportateur de Pascal avec
+ * IFC4 du plan (M22) : tous les niveaux dans un seul fichier, écrit par l'exportateur de Fabrics avec
  * les ajouts de Fabrics (`features/ifc/exportIfc.ts`). Depuis la vue 3D de l'éditeur quand elle est
  * montée (toitures, escaliers et mobilier avec leur forme) ; sinon depuis la scène seule, et les objets
  * sans forme sont signalés. Refusé comme les autres exports du plan si une pièce laisse un manque ou

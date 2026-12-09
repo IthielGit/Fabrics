@@ -12,7 +12,7 @@ import {
 	snapPointToGrid,
 	useScene,
 } from "@fabrics/core";
-import * as PascalEditor from '@fabrics/editor';
+import * as FabricsEditor from '@fabrics/editor';
 import { CursorSphere, EDITOR_LAYER, triggerSFX, useEditor } from "@fabrics/editor";
 import { useViewer } from "@fabrics/viewer";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -239,7 +239,7 @@ type HostSnapApi = {
 	useAlignmentGuides?: AlignmentGuideStore;
 };
 
-const hostSnapApi = PascalEditor as unknown as HostSnapApi;
+const hostSnapApi = FabricsEditor as unknown as HostSnapApi;
 
 function activeRoadDraftSnapMode(): RoadDraftSnapMode {
 	const hasHostSnapMode =
@@ -251,7 +251,7 @@ function activeRoadDraftSnapMode(): RoadDraftSnapMode {
 	if (hostSnapApi.isMagneticSnapActive?.()) return "lines";
 	if (hasHostSnapMode) return "free";
 
-	// Compatibility with Pascal 0.9.1, before the host exposed contextual snap
+	// Compatibility with Fabrics 0.9.1, before the host exposed contextual snap
 	// readers. Its legacy magnetic flag represented the default grid behavior.
 	return useEditor.getState().magneticSnap ? "grid" : "free";
 }
@@ -810,7 +810,7 @@ export default function RoadNetworkTool() {
 			const hasDirectionalConstraint =
 				directionConstraintsRef.current.length !== null ||
 				directionConstraintsRef.current.bearing !== null;
-			// Like Pascal's wall drafting, semantic/special geometry wins before an
+			// Like Fabrics's wall drafting, semantic/special geometry wins before an
 			// angle or grid transform. The road footprint therefore remains an easy
 			// magnetic target even while angle lock is selected. Exact typed values
 			// intentionally take priority over a conflicting magnetic pull.

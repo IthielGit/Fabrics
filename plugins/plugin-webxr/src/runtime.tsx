@@ -99,7 +99,7 @@ export function getEmulatedXRDevice(): XRDevice | undefined {
 }
 
 export function mountEmulatedViewerOverlay(): () => void {
-  const viewer = document.querySelector<HTMLElement>('[data-pascal-viewer-3d]')
+  const viewer = document.querySelector<HTMLElement>('[data-fabrics-viewer-3d]')
   if (!viewer) return () => undefined
   const previousStyle = viewer.getAttribute('style')
   Object.assign(viewer.style, {

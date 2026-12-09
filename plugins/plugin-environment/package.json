@@ -2,7 +2,7 @@
   "name": "@fabrics/plugin-environment",
   "version": "0.1.0",
   "private": true,
-  "description": "Pascal plugin for terrain-dependent ground cover and future environment systems.",
+  "description": "Fabrics plugin for terrain-dependent ground cover and future environment systems.",
   "license": "MIT",
   "type": "module",
   "main": "./src/index.ts",
@@ -20,10 +20,6 @@
       "types": "./src/lab/catalog.ts",
       "default": "./src/lab/catalog.ts"
     }
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/AxiomeCG/environment.git"
   },
   "dependencies": {
     "@dgreenheck/ez-tree": "^1.1.0",

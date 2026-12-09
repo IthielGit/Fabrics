@@ -47,7 +47,7 @@ test.each([0, 0.3, 0.7, 1])(
     const clip = new THREE.AnimationClip(`${id}: shutters`, 1, [
       new THREE.VectorKeyframeTrack(`${curtain.uuid}.scale`, [0, 1], [1, 1, 1, 1, 0.02, 1]),
     ])
-    root.userData = { pascalId: id, shutters: true, shuttersOpen: fraction, clips: [clip.name] }
+    root.userData = { sceneNodeId: id, shutters: true, shuttersOpen: fraction, clips: [clip.name] }
     const mixer = new THREE.AnimationMixer(root)
     const action = mixer.clipAction(clip)
     const cleanup = bindGlbShutters(new Map([[id, root]]), { [clip.name]: action })
@@ -98,10 +98,10 @@ test('baked opening targeting follows the parent placement while the identity an
   const level = new THREE.Group()
   const door = new THREE.Mesh(new THREE.BoxGeometry(2, 3, 0.1), new THREE.MeshBasicMaterial())
   door.position.z = -1
-  door.userData = { pascalId: 'door', openable: true, clips: ['Door: open'] }
+  door.userData = { sceneNodeId: 'door', openable: true, clips: ['Door: open'] }
   level.add(door)
   const hosted = new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20))
-  hosted.userData.pascalId = 'hosted'
+  hosted.userData.sceneNodeId = 'hosted'
   door.add(hosted)
   const raycast = createGlbOpeningRaycast(new Map([['door', door]]))
   const ray = new THREE.Raycaster(new THREE.Vector3(), new THREE.Vector3(0, 0, -1), 0, 3)

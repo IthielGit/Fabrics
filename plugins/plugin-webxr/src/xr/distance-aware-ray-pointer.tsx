@@ -23,7 +23,7 @@ import { isSpatialUIObject, spatialUIInputOwnership } from './spatial-ui'
 import { useXRPlayerMode } from './mode-switching/store/player-mode'
 
 const NEAR_RAY_HIDE_DISTANCE = 0.2
-// Pascal's ordinary scene geometry (including the wall collision meshes) uses
+// Fabrics's ordinary scene geometry (including the wall collision meshes) uses
 // Three's scene layer. The XR pointer has its own private Raycaster; do not
 // rely on that raycaster retaining Three's default mask when the host changes
 // its shared pointer layers for desktop rendering.

@@ -1,8 +1,8 @@
 /**
- * Terrain et implantation (M19 B4), lus dans la scène Pascal : limite de propriété (`site.polygon`),
+ * Terrain et implantation (M19 B4), lus dans la scène Fabrics : limite de propriété (`site.polygon`),
  * emprise au sol du bâtiment (union des murs du niveau du sol, placée par la position et la rotation
  * du bâtiment), recul minimal à la limite, altitudes des niveaux. Fonction pure ; longueurs en mm,
- * surfaces en mm². Le terrain, la limite et la position se règlent dans Pascal (Scène → Site,
+ * surfaces en mm². Le terrain, la limite et la position se règlent dans Fabrics (Scène → Site,
  * Construire → Terrain).
  */
 import { footprintOutline, levelFootprintLoops } from '@fabrics/core'
@@ -14,8 +14,8 @@ import { pairsArea } from '../geometry/polygon'
 
 type Pt = readonly [number, number]
 
-/** Limite par défaut d'un site de Pascal (carré de 30 × 30 m centré) : pas une vraie parcelle. */
-const PASCAL_DEFAULT_PARCEL: Pt[] = [[-15, -15], [15, -15], [15, 15], [-15, 15]]
+/** Limite par défaut d'un site de Fabrics (carré de 30 × 30 m centré) : pas une vraie parcelle. */
+const FABRICS_DEFAULT_PARCEL: Pt[] = [[-15, -15], [15, -15], [15, 15], [-15, 15]]
 
 export interface LevelAltitude {
   id: string
@@ -27,7 +27,7 @@ export interface LevelAltitude {
 }
 
 export interface SiteMeasures {
-  /** `false` tant que la limite de propriété est celle par défaut de Pascal. */
+  /** `false` tant que la limite de propriété est celle par défaut de Fabrics. */
   parcelDefined: boolean
   parcelArea: number
   parcelPerimeter: number
@@ -39,7 +39,7 @@ export interface SiteMeasures {
   insideParcel: boolean | null
   /** Plus petite distance entre le contour du bâtiment et la limite de propriété, en mm. */
   minSetback: number | null
-  /** Terrain sculpté (relief) dans Pascal. */
+  /** Terrain sculpté (relief) dans Fabrics. */
   sculptedTerrain: boolean
   levels: LevelAltitude[]
 }
@@ -104,7 +104,7 @@ export function siteMeasures(scene: PlanScene): SiteMeasures {
   const site = Object.values(nodes).find((n) => n.type === 'site')
   const building = (nodes[BUILDING_ID] ?? Object.values(nodes).find((n) => n.type === 'building')) as SceneNodeData | undefined
   const parcel = ((site?.polygon as { points?: Pt[] } | undefined)?.points ?? []) as Pt[]
-  const parcelDefined = parcel.length >= 3 && !samePolygon(parcel, PASCAL_DEFAULT_PARCEL)
+  const parcelDefined = parcel.length >= 3 && !samePolygon(parcel, FABRICS_DEFAULT_PARCEL)
 
   const levels = levelAltitudes(nodes)
   // Niveau du sol : celui que désigne le bâtiment, sinon le premier à l'altitude 0, sinon le plus bas.
@@ -138,7 +138,7 @@ export function siteMeasures(scene: PlanScene): SiteMeasures {
 
 /**
  * Emprise de chaque niveau (M21) : surface du contour extérieur des murs du niveau, en mm², par
- * identifiant de niveau Fabrics. Même calcul que l'emprise au sol (`levelFootprintLoops` de Pascal).
+ * identifiant de niveau Fabrics. Même calcul que l'emprise au sol (`levelFootprintLoops` de Fabrics).
  * Un niveau sans mur a une emprise de 0.
  */
 export function levelFootprintAreas(scene: PlanScene): Map<string, number> {
@@ -151,7 +151,7 @@ export function levelFootprintAreas(scene: PlanScene): Map<string, number> {
 
 /**
  * Contour extérieur des murs de chaque niveau (M22 : dalle de niveau exportée en IFC), en points de
- * plan Pascal (m), par identifiant de niveau Fabrics, avec l'identifiant du nœud de niveau.
+ * plan Fabrics (m), par identifiant de niveau Fabrics, avec l'identifiant du nœud de niveau.
  */
 export const levelFootprintRings = memoizeRecent((scene: PlanScene) => [scene.nodes], levelFootprintRingsOnce)
 

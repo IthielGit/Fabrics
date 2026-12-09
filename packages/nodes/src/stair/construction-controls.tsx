@@ -5,7 +5,7 @@ import {
   StairConstruction,
   type StairNode,
   type StairSegmentNode,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { MetricControl, SelectControl, ToggleControl } from '@fabrics/editor'
@@ -55,7 +55,7 @@ export function StairConstructionControls({
   structured?: boolean
   onChange: (construction: StairConstruction | undefined) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const effective = node.construction ?? inherited
   const update = (patch: Partial<StairConstruction>) =>
     onChange(StairConstruction.parse({ ...effective, ...patch }))

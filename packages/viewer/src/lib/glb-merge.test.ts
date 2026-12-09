@@ -20,11 +20,11 @@ function mesh(material: THREE.Material, x: number, extras: Record<string, unknow
 function house() {
   const root = new THREE.Group()
   const level = new THREE.Group()
-  level.userData = { kind: 'level', pascalId: 'level_0' }
+  level.userData = { kind: 'level', sceneNodeId: 'level_0' }
   root.add(level)
   const walls = [0, 1, 2].map((x) => {
     const owner = new THREE.Group()
-    owner.userData = { kind: 'wall', pascalId: `wall_${x}` }
+    owner.userData = { kind: 'wall', sceneNodeId: `wall_${x}` }
     owner.add(mesh(wall, x))
     level.add(owner)
     return owner.children[0] as THREE.Mesh
@@ -34,14 +34,14 @@ function house() {
   const sash = new THREE.Group()
   sash.name = 'sash'
   const window = new THREE.Group()
-  window.userData = { kind: 'window', pascalId: 'window_0' }
+  window.userData = { kind: 'window', sceneNodeId: 'window_0' }
   window.add(sash)
   level.add(window)
   const sashParts = [mesh(wall, 5), mesh(wall, 6)]
   const sashGlass = [mesh(glass, 5.5), mesh(glass, 6.5)]
   sash.add(...sashParts, ...sashGlass)
   const ceiling = new THREE.Group()
-  ceiling.userData = { kind: 'ceiling', pascalId: 'ceiling_0' }
+  ceiling.userData = { kind: 'ceiling', sceneNodeId: 'ceiling_0' }
   ceiling.add(mesh(wall, 0), mesh(wall, 1))
   level.add(ceiling)
   return { root, level, walls, pane, sash, sashParts, sashGlass, ceiling }

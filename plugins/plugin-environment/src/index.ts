@@ -10,7 +10,7 @@ export const groundCoverDefinition = grassFieldDefinition
 export { pondDefinition, riverDefinition, surfaceMaterialDefinition }
 
 export const environmentPlugin: Plugin = {
-  id: 'pascal:environment',
+  id: 'fabrics:environment',
   apiVersion: 1,
   nodes: [
     groundCoverDefinition as unknown as AnyNodeDefinition,
@@ -21,7 +21,7 @@ export const environmentPlugin: Plugin = {
 }
 
 export const environmentHostPanel: EditorHostPanel = {
-  id: 'pascal:environment:catalog',
+  id: 'fabrics:environment:catalog',
   label: 'Environment',
   icon: { kind: 'url', src: ENVIRONMENT_PLUGIN_LOGO },
   component: () => import('./panel'),
@@ -34,7 +34,7 @@ export const environmentHostPanel: EditorHostPanel = {
   pluginId: environmentPlugin.id,
   description: 'Terrain surfaces, ground cover, ponds, and terrain-carved rivers.',
   creator: {
-    name: 'Pascal',
+    name: 'Fabrics',
     url: 'https://github.com/pascalorg',
   },
   pluginUrl: 'https://github.com/AxiomeCG/environment',

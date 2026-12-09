@@ -1,7 +1,7 @@
 {
   "name": "@fabrics/core",
   "version": "1.1.5",
-  "description": "Core library for Pascal 3D building editor",
+  "description": "Core library for Fabrics 3D building editor",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -207,12 +207,5 @@
     "webgpu",
     "three.js"
   ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/pascalorg/editor.git",
-    "directory": "packages/core"
-  },
-  "license": "MIT",
-  "homepage": "https://github.com/pascalorg/editor/tree/main/packages/core#readme",
-  "bugs": "https://github.com/pascalorg/editor/issues"
+  "license": "MIT"
 }

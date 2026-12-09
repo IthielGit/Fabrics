@@ -1,11 +1,11 @@
 'use client'
-import { type AnyNodeId, type PipeSegmentNode, usePascalI18n, useScene } from '@fabrics/core'
+import { type AnyNodeId, type PipeSegmentNode, useEditorI18n, useScene } from '@fabrics/core'
 import { useMemo, useState } from 'react'
 import { offsetPipe, type PipeOffsetInput } from './offset-operation'
 
 type Point = [number, number, number]
 export default function PipeOffsetInspector({ node }: { node: PipeSegmentNode }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [open, setOpen] = useState(false)
   return (
     <section className="space-y-2 border-t pt-3 text-xs">
@@ -25,7 +25,7 @@ export default function PipeOffsetInspector({ node }: { node: PipeSegmentNode })
   )
 }
 function OffsetForm({ node }: { node: PipeSegmentNode }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const nodes = useScene((state) => state.nodes)
   const start = node.path[0]!,
     end = node.path.at(-1)!

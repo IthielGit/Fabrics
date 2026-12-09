@@ -5,7 +5,7 @@ import {
   formatAreaLabel,
   formatLinearMeasurement,
   formatVolumeLabel,
-  usePascalI18n,
+  useEditorI18n,
 } from '@fabrics/core'
 import { Crosshair, MapPin } from 'lucide-react'
 import { memo } from 'react'
@@ -31,7 +31,7 @@ export const QuickMeasurementCard = memo(function QuickMeasurementCard({
   metricNotation: 'meters' | 'centimeters' | 'millimeters'
   lensState: 'live' | 'pinned'
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const pinned = lensState === 'pinned'
 
   return (

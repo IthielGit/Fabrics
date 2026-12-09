@@ -58,7 +58,7 @@ import {
   roofLevelOrderBreach,
   servesAsRoofLevel,
   useLocale,
-  usePascalI18n,
+  useEditorI18n,
 } from '@fabrics/core'
 import { authoredLevelName, localizedLevelName } from '@fabrics/viewer/ui'
 import { messageWithSlot } from '../../i18n/message-slot'
@@ -93,7 +93,7 @@ function LevelInlineRename({
   isEditing: boolean
   onStopEditing: () => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const locale = useLocale()
   const updateNode = useScene((s) => s.updateNode)
   const defaultName = localizedLevelName({ level: level.level }, i18n, locale)
@@ -179,7 +179,7 @@ function LevelRow({
   const [duplicateDialogOpen, setDuplicateDialogOpen] = useState(false)
   const [isEditing, setIsEditing] = useState(false)
   const updateNode = useScene((s) => s.updateNode)
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const locale = useLocale()
 
   const storeyHeight = getStoredLevelHeight(level)
@@ -463,7 +463,7 @@ type GroundLineState = {
  * a click seats the building.
  */
 function GroundLine({ ground, onSeat }: { ground: GroundLineState; onSeat: () => void }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const over = ground.offset
   // En cm, sans `,0` inutile (`Ground · +20`, `20 cm`).
   const format = (meters: number) => formatCmValue(mToMm(meters))
@@ -522,7 +522,7 @@ function GroundLine({ ground, onSeat }: { ground: GroundLineState; onSeat: () =>
 // ── Unit focus chip: name + × to end focus, only while a unit is focused ────
 
 function UnitFocusChip() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const focusedUnitId = useViewer((s) => s.focusedUnitId)
   const focusedUnit = useScene((s) => {
     const unit = focusedUnitId ? s.nodes[focusedUnitId] : undefined
@@ -557,7 +557,7 @@ function UnitFocusChip() {
 // ── Main component ──────────────────────────────────────────────────────────
 
 export function FloatingLevelSelector() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const locale = useLocale()
   // Desktop's view bar is a row above the stage; mobile's floats over it.
   const isMobile = useIsMobile()

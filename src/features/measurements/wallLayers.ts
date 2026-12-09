@@ -1,5 +1,5 @@
 /**
- * Quantités par couche de mur (M19 B3). Les couches viennent de la composition du mur dans Pascal
+ * Quantités par couche de mur (M19 B3). Les couches viennent de la composition du mur dans Fabrics
  * (`assembly`, de la face de référence vers l'intérieur), lue par la vue Fabrics. Fonctions pures.
  *
  * Règles (sans double comptage) :

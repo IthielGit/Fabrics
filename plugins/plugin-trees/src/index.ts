@@ -30,7 +30,7 @@ type PluginHostPanel = {
  * hand-maintained union today; the registry derives it post-migration.
  */
 export const treesPlugin: Plugin = {
-  id: 'pascal:trees',
+  id: 'fabrics:trees',
   apiVersion: 1,
   nodes: [
     treeDefinition as unknown as AnyNodeDefinition,
@@ -40,14 +40,14 @@ export const treesPlugin: Plugin = {
 }
 
 export const treesHostPanel: PluginHostPanel = {
-  id: 'pascal:trees:trees',
+  id: 'fabrics:trees:trees',
   label: 'Nature',
   icon: { kind: 'url', src: NATURE_ICON },
   component: () => import('./presets-panel'),
   pluginId: treesPlugin.id,
   description: 'Procedural trees, flowers, and grasses for outdoor scenes.',
   creator: {
-    name: 'Pascal',
+    name: 'Fabrics',
     url: 'https://github.com/pascalorg',
   },
   pluginUrl: 'https://github.com/pascalorg/plugin-trees',

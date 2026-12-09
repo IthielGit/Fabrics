@@ -7,12 +7,12 @@ import {
   formatAreaLabel,
   getLevelDisplayName,
   type MessageDescriptor,
-  type PascalI18n,
+  type EditorI18n,
   UNIT_KINDS,
   type UnitKind,
   type UnitNode,
   unitWarnings,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -45,7 +45,7 @@ function ReportRow({ label, value }: { label: string; value: string }) {
 }
 
 export default function UnitPanel({ node }: { node: UnitNode }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const nodes = useScene((state) => state.nodes)
   const updateNode = useScene((state) => state.updateNode)
   const setSelection = useViewer((state) => state.setSelection)
@@ -235,7 +235,7 @@ export default function UnitPanel({ node }: { node: UnitNode }) {
 }
 
 /** An unnamed member reads as what it is: a room, or another zone. */
-function memberFallbackName(nodes: Record<string, AnyNode>, zoneId: string, i18n: PascalI18n) {
+function memberFallbackName(nodes: Record<string, AnyNode>, zoneId: string, i18n: EditorI18n) {
   const zone = nodes[zoneId]
   return zone?.type === 'zone' && zone.spaceRole === 'room'
     ? i18n._({ id: 'node.unit.panel.memberRoom', message: 'Room' })

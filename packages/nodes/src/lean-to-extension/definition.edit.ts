@@ -436,7 +436,7 @@ import type { NodeEditContribution } from '../definition-contributions'
 export const leanToExtensionEditContribution: NodeEditContribution<typeof LeanToExtensionNode> = {
   snapProfile: 'structural',
   extensions: {
-    'pascal:editor/floorplan': {
+    'fabrics:editor/floorplan': {
       tool: () => import('./floorplan-tool'),
     } satisfies FloorplanNodeExtension<LeanToExtensionNode>,
   },

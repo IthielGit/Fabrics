@@ -147,7 +147,7 @@ function createRainFieldResources(
   mesh.frustumCulled = false
   mesh.raycast = NO_RAYCAST
   mesh.userData = {
-    pascalExport: 'strip',
+    fabricsExport: 'strip',
     dropCapacity: DROP_COUNT,
     rainRadius: RAIN_RADIUS,
     rainHeight: RAIN_HEIGHT,
@@ -230,7 +230,7 @@ function createLightningResources(): LightningResources {
   bolt.renderOrder = 1000
   bolt.visible = false
   bolt.userData = {
-    pascalExport: 'strip',
+    fabricsExport: 'strip',
     flashFadeSeconds: FLASH_SECONDS,
     firstFlashSeconds: [
       FIRST_FLASH_MIN_SECONDS,
@@ -442,7 +442,7 @@ export function WeatherLayer({ settings }: { settings: WeatherSettings }) {
   }, [active, audioOwner, settings.storm, settings.thunderAudio])
 
   return (
-    <group name="environment-weather" visible={active} userData={{ pascalExport: 'strip' }}>
+    <group name="environment-weather" visible={active} userData={{ fabricsExport: 'strip' }}>
       {settings.rain > 0 ? <RainField settings={settings} active={active} /> : null}
       {settings.snow > 0 ? <SnowField settings={settings} active={active} /> : null}
       {settings.storm ? <LightningFlash active={active} audioOwner={audioOwner} /> : null}

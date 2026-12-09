@@ -9,7 +9,7 @@ import {
   MIN_SLAB_THICKNESS,
   type SlabNode,
   squareMetersToAreaUnit,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { setSlabSurfaceScript } from '@fabrics/core/agent-operations'
@@ -57,7 +57,7 @@ import {
  * into `parametrics.groups`.
  */
 export function SlabPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedId = useViewer((s) => s.selection.selectedIds[0])
   const unit = useViewer((s) => s.unit)
   const setSelection = useViewer((s) => s.setSelection)

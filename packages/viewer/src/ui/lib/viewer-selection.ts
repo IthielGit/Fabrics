@@ -459,7 +459,7 @@ export type ViewerCrumb = {
 
 /**
  * The viewer chrome's name for a zone, in the editor's UI language (the scene
- * keeps its stored name). `i18n` is the caller's scoped `usePascalI18n()`.
+ * keeps its stored name). `i18n` is the caller's scoped `useEditorI18n()`.
  */
 export function zoneLabel(zone: ZoneNode, i18n: DescriptorTranslator): string {
   const name = zone.name?.trim()

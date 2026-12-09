@@ -12,7 +12,7 @@ import {
   type StairSegmentType,
   stairSegmentConstructionError,
   stairSegmentDetailError,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -47,7 +47,7 @@ const ATTACHMENT_SIDE_OPTIONS: { label: MessageDescriptor; value: AttachmentSide
 ]
 
 export default function StairSegmentPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedId = useViewer((s) => s.selection.selectedIds[0])
   const setSelection = useViewer((s) => s.setSelection)
   const updateNode = useScene((s) => s.updateNode)

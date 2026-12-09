@@ -1003,7 +1003,7 @@ export type FloorplanMoveTarget<N> = (args: {
  * `PanelSection` groups.
  */
 export type InspectorExtension = {
-  /** Globally unique id, e.g. `pascal:bones:wall-engineering`. */
+  /** Globally unique id, e.g. `fabrics:bones:wall-engineering`. */
   id: string
   /** The contributing plugin's id — used for the install gate. */
   pluginId: string
@@ -1782,7 +1782,7 @@ export type Capabilities = {
   revealLayout?: RevealLayout
   /**
    * Whether a change to the node is seen from outside the building, for hosts that follow a change
-   * with a camera (Follow Pascal). `true` for a kind that always stands outdoors (a roof and what is
+   * with a camera (Follow the assistant). `true` for a kind that always stands outdoors (a roof and what is
    * mounted on it, a fence, the site); `false` for one that never does, and that holds what is looked
    * at through a cutaway (a storey, a room). A function decides from the node's fields and its
    * surroundings (a wall with an exterior face, an opening in it) and returns `undefined` when the
@@ -2919,11 +2919,11 @@ export type EvaluationContext = {
 // ─── Export identity (F4) ────────────────────────────────────────────
 
 /**
- * Per-mesh export identity (F4), `userData.pascalPart` / glTF
- * `extras.pascalPart`, version 1. Validated live, in the raw bake, the
+ * Per-mesh export identity (F4), `userData.fabricsPart` / glTF
+ * `extras.fabricsPart`, version 1. Validated live, in the raw bake, the
  * optimised bake and the saved viewer. A missing tag means `finish`.
  */
-export type PascalPartTag = {
+export type FabricsPartTag = {
   v: 1
   family: DisplayFamily
   role: string
@@ -2949,11 +2949,11 @@ export type PascalPartTag = {
 export type ExportProfile = 'canonical' | 'finished' | 'lightweight'
 
 /**
- * Root glTF `extras.pascalBake`, one arm per profile. A canonical artifact
+ * Root glTF `extras.fabricsBake`, one arm per profile. A canonical artifact
  * always carries every family and declares no omissions; only `lightweight`
  * may omit. The benchmark harness refuses non-canonical bakes.
  */
-export type PascalBakeExtras =
+export type FabricsBakeExtras =
   | { profile: 'canonical'; families: 'all'; omissions?: never }
   | { profile: 'finished'; families: readonly DisplayFamily[]; omissions?: never }
   | {

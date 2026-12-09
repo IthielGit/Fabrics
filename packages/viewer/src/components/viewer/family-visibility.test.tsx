@@ -18,7 +18,7 @@ test('live family isolation follows newly mounted semantic roots and preserves h
     nodeRegistry._register({
       kind,
       schemaVersion: 1,
-      extensions: { 'pascal:viewer': { family } },
+      extensions: { 'fabrics:viewer': { family } },
     } as never)
   const root = new Group()
   const wall = new Mesh(new BoxGeometry(), new MeshBasicMaterial())
@@ -117,13 +117,13 @@ test('section portals keep live and baked site family ownership', async () => {
   nodeRegistry._register({
     kind: 'site',
     schemaVersion: 1,
-    extensions: { 'pascal:viewer': { family: 'site' } },
+    extensions: { 'fabrics:viewer': { family: 'site' } },
   } as never)
   const node = { id: 'site_family_cut', type: 'site' } as never
   useScene.setState({ nodes: { site_family_cut: node } })
   useViewer.setState({ sectionEnabled: false, walkthroughMode: false, xrayFamily: 'walls' })
   const site = new Group()
-  site.userData = { kind: 'site', pascalId: 'site_family_cut' }
+  site.userData = { kind: 'site', sceneNodeId: 'site_family_cut' }
   const ground = new Mesh(new BoxGeometry(), new MeshBasicMaterial())
   site.add(ground)
   sceneRegistry.nodes.set('site_family_cut', site)
@@ -152,7 +152,7 @@ test('section portals keep live and baked site family ownership', async () => {
     // The baked resolver reads semantic IDs, without hydrating the live store.
     visibility.update(
       renderer.scene.instance,
-      (object) => (object.userData.pascalId === 'site_family_cut' ? node : undefined),
+      (object) => (object.userData.sceneNodeId === 'site_family_cut' ? node : undefined),
       useViewer.getState(),
     )
     expect(ground.layers.isEnabled(0)).toBe(false)
@@ -192,7 +192,7 @@ test('live registered geometry without a family is other while excluded annotati
       kind,
       schemaVersion: 1,
       renderer: () => null,
-      extensions: { 'pascal:viewer': { family: null } },
+      extensions: { 'fabrics:viewer': { family: null } },
     } as never)
   useScene.setState({
     nodes: Object.fromEntries(meshes.map(({ node }) => [node.id, node])),

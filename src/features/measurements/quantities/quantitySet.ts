@@ -1,6 +1,6 @@
 /**
  * Point d'entrée du quantitatif (M21) : les deux familles de quantités d'un plan, calculées à partir
- * des métrés (`computeBuildingMeasurements`) et de la scène Pascal (dalles). Fonctions pures.
+ * des métrés (`computeBuildingMeasurements`) et de la scène Fabrics (dalles). Fonctions pures.
  */
 import type { FabricsDocument } from '../../../types/document'
 import type { PlanScene } from '../../scene/sceneTypes'
@@ -25,8 +25,8 @@ export interface QuantitySet {
 }
 
 export interface QuantityInput {
-  document: Pick<FabricsDocument, 'elements' | 'levels' | 'pascalQuantities' | 'plan'>
-  /** Scène Pascal du projet (dalles) ; absente pour un plan qui n'en a pas encore. */
+  document: Pick<FabricsDocument, 'elements' | 'levels' | 'sceneQuantities' | 'plan'>
+  /** Scène Fabrics du projet (dalles) ; absente pour un plan qui n'en a pas encore. */
   scene?: PlanScene | null
   /** Métrés déjà calculés pour ce document (évite de les refaire). */
   building?: BuildingMeasurements
@@ -42,7 +42,7 @@ export const computeQuantities = memoizeRecent(
   (input: QuantityInput) => [
     input.document.elements,
     input.document.levels,
-    input.document.pascalQuantities,
+    input.document.sceneQuantities,
     input.document.plan,
     input.scene ?? null,
     input.building,

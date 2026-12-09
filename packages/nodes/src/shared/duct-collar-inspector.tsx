@@ -1,11 +1,11 @@
 'use client'
 
-import { type AnyNode, formatNumber, nodeRegistry, usePascalI18n, useScene } from '@fabrics/core'
+import { type AnyNode, formatNumber, nodeRegistry, useEditorI18n, useScene } from '@fabrics/core'
 import { Vector3 } from 'three'
 import { activateDuctCollarContinuation } from '../duct-segment/continuation'
 
 export default function DuctCollarInspector({ node }: { node: AnyNode }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const nodes = useScene((state) => state.nodes)
   const ports = nodeRegistry.get(node.type)?.ports?.(node) ?? []
   const others = Object.values(nodes)

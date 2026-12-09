@@ -12,7 +12,7 @@ describe('the usage-checks flag', () => {
     expect(sdfChecksOn()).toBe(false)
   })
 
-  test('PASCAL_SDF_CHECKS turns it on with 1 or true and nothing else does', () => {
+  test('FABRICS_SDF_CHECKS turns it on with 1 or true and nothing else does', () => {
     for (const on of ['1', 'true', 'TRUE', 'True']) expect(sdfChecksFromEnv(on)).toBe(true)
     for (const off of [undefined, '', '0', 'false', 'no', 'yes', ' 1', '2'])
       expect(sdfChecksFromEnv(off)).toBe(false)

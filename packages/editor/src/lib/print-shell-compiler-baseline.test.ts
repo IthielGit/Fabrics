@@ -24,7 +24,7 @@ const ROOF_TYPES: RoofType[] = [
 
 function structuralBox(id: string, x: number): THREE.Group {
   const group = new THREE.Group()
-  group.userData = { pascalId: id }
+  group.userData = { sceneNodeId: id }
   group.position.x = x
   group.add(new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2)))
   return group
@@ -102,7 +102,7 @@ describe('print shell compiler baseline', () => {
     expect(print.report.volumeMm3).toBeCloseTo(12_000, 1)
   })
 
-  test('blocks a structural mesh without Pascal provenance', () => {
+  test('blocks a structural mesh without Fabrics provenance', () => {
     const source = new THREE.Group()
     source.add(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1)))
 
@@ -203,7 +203,7 @@ describe('print shell compiler baseline', () => {
       thickness: 0.2,
     })
     const wallRoot = new THREE.Group()
-    wallRoot.userData = { pascalId: wall.id }
+    wallRoot.userData = { sceneNodeId: wall.id }
     const flatDisplay = new THREE.Mesh(new THREE.PlaneGeometry(4, 0.2))
     flatDisplay.rotation.x = -Math.PI / 2
     wallRoot.add(flatDisplay)
@@ -251,7 +251,7 @@ describe('print shell compiler baseline', () => {
       curveOffset: 0.5,
     })
     const wallRoot = new THREE.Group()
-    wallRoot.userData = { pascalId: wall.id }
+    wallRoot.userData = { sceneNodeId: wall.id }
     const displayMesh = new THREE.Mesh(new THREE.BoxGeometry(4, 2.5, 0.2))
     displayMesh.position.set(2, 1.25, 0)
     wallRoot.add(displayMesh)
@@ -285,7 +285,7 @@ describe('print shell compiler baseline', () => {
       shingleThickness: 0.05,
     })
     const roofRoot = new THREE.Group()
-    roofRoot.userData = { pascalId: roof.id }
+    roofRoot.userData = { sceneNodeId: roof.id }
     roofRoot.add(new THREE.Mesh(generateRoofSegmentGeometry(roof)))
     const source = new THREE.Group()
     source.add(roofRoot)
@@ -328,7 +328,7 @@ describe('print shell compiler baseline', () => {
       trim: { left: 0.25 },
     })
     const roofRoot = new THREE.Group()
-    roofRoot.userData = { pascalId: roof.id }
+    roofRoot.userData = { sceneNodeId: roof.id }
     roofRoot.add(new THREE.Mesh(generateRoofSegmentGeometry(roof)))
     const source = new THREE.Group()
     source.add(roofRoot)
@@ -362,7 +362,7 @@ describe('print shell compiler baseline', () => {
         shingleThickness: 0.05,
       })
       const roofRoot = new THREE.Group()
-      roofRoot.userData = { pascalId: roof.id }
+      roofRoot.userData = { sceneNodeId: roof.id }
       roofRoot.add(new THREE.Mesh(generateRoofSegmentGeometry(roof)))
       const source = new THREE.Group()
       source.add(roofRoot)
@@ -395,7 +395,7 @@ describe('print shell compiler baseline', () => {
     })
     const firstSource = new THREE.Group()
     const firstRoof = new THREE.Group()
-    firstRoof.userData = { pascalId: roof.id }
+    firstRoof.userData = { sceneNodeId: roof.id }
     firstRoof.add(new THREE.Mesh(generateRoofSegmentGeometry(roof)))
     firstSource.add(firstRoof)
     const secondSource = firstSource.clone(true)

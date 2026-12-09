@@ -101,7 +101,7 @@ export function wallBaseCells(wall: WallNode, support: WallSupport, top: number)
 }
 
 /**
- * Plan band (Pascal x/z) covering a cell's run and side, generously past the
+ * Plan band (Fabrics x/z) covering a cell's run and side, generously past the
  * faces and past the wall ends so mitred corners are included — the same
  * band the renderer cuts with.
  */

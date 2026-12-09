@@ -67,6 +67,7 @@ import {
 } from './ifc-model'
 import { type StepRef, type StepValue, typed } from './step'
 import { wallBaseCells, wallCellBand } from './wall-base'
+import { COLLECTION_PSET, SCENE_IDENTITY_PSET } from '../legacy-names'
 
 /** Triangle geometry for one node, in the rendered scene's world frame (metres, Y-up). */
 export interface IfcMeshPart {
@@ -260,7 +261,7 @@ function meshClassFor(node: AnyNode): ElementClass {
   }
 }
 
-// Pascal is Y-up with plan axes (x, z); IFC is Z-up. Seen from above, Pascal
+// Fabrics is Y-up with plan axes (x, z); IFC is Z-up. Seen from above, Fabrics
 // +z is IFC -Y — the exact inverse of the importer's `worldToScene`.
 const planToIfc = (x: number, z: number): Vec2 => [x, -z]
 const localToIfc = (p: readonly number[]): Vec3 => [p[0]!, -p[2]!, p[1]!]
@@ -317,7 +318,7 @@ function buildingWorldToLocal(transform: BuildingTransform, baseY: number): (p: 
   }
 }
 
-/** Serialize a Pascal scene graph as an IFC4 STEP file plus an export report. */
+/** Serialize a Fabrics scene graph as an IFC4 STEP file plus an export report. */
 export function buildIfcExport(input: IfcExportInput): IfcExportResult {
   const nodes = input.nodes
   const meshes = input.meshes ?? new Map<string, IfcMeshPart[]>()
@@ -325,7 +326,7 @@ export function buildIfcExport(input: IfcExportInput): IfcExportResult {
   const step = model.step
   const skipped: IfcExportSkip[] = []
   const timestamp = input.timestamp ?? new Date()
-  const projectName = input.projectName?.trim() || 'Pascal project'
+  const projectName = input.projectName?.trim() || 'Fabrics project'
   const excludedTypes = new Set(input.excludedNodeTypes ?? [])
 
   const parentOf = (node: AnyNode): AnyNode | undefined =>
@@ -380,7 +381,7 @@ export function buildIfcExport(input: IfcExportInput): IfcExportResult {
   // IfcPerson needs an identification or a name (IdentifiablePerson rule).
   const person = step.add(
     'IFCPERSON',
-    'Pascal user',
+    'Fabrics user',
     input.author?.trim() || null,
     null,
     null,
@@ -392,7 +393,7 @@ export function buildIfcExport(input: IfcExportInput): IfcExportResult {
   const organization = step.add(
     'IFCORGANIZATION',
     null,
-    input.organization?.trim() || 'Pascal',
+    input.organization?.trim() || 'Fabrics',
     null,
     null,
     null,
@@ -402,8 +403,8 @@ export function buildIfcExport(input: IfcExportInput): IfcExportResult {
     'IFCAPPLICATION',
     organization,
     '1.0',
-    'Pascal Editor',
-    'Pascal Editor',
+    'Fabrics Editor',
+    'Fabrics Editor',
   )
   model.ownerHistory = step.add(
     'IFCOWNERHISTORY',
@@ -473,13 +474,13 @@ export function buildIfcExport(input: IfcExportInput): IfcExportResult {
   )
 
   const productsByNodeId = new Map<string, StepRef[]>()
-  const pascalIdentity = (node: AnyNode, refs: StepRef[]) => {
+  const sceneIdentity = (node: AnyNode, refs: StepRef[]) => {
     if (node.type !== 'unit') {
       for (const ref of refs) pushTo(productsByNodeId, node.id, ref)
     }
     model.propertySet(
       node.id,
-      'Pascal',
+      SCENE_IDENTITY_PSET,
       [
         ['NodeId', identifier(node.id)],
         ['NodeType', label(node.type)],
@@ -521,7 +522,7 @@ export function buildIfcExport(input: IfcExportInput): IfcExportResult {
       null,
       null,
     )
-    if (site) pascalIdentity(site, [ref])
+    if (site) sceneIdentity(site, [ref])
     siteContexts.set(seed, {
       seed,
       ref,
@@ -579,7 +580,7 @@ export function buildIfcExport(input: IfcExportInput): IfcExportResult {
       null,
       null,
     )
-    if (node) pascalIdentity(node, [ref])
+    if (node) sceneIdentity(node, [ref])
     pushTo(buildingsBySite, site, ref)
     buildingContexts.set(key, {
       seed: key,
@@ -626,7 +627,7 @@ export function buildIfcExport(input: IfcExportInput): IfcExportResult {
         baseY,
       )
       storeyRefs.push(ref)
-      pascalIdentity(level, [ref])
+      sceneIdentity(level, [ref])
       if (elevation) {
         model.lengthQuantities(
           level.id,
@@ -690,7 +691,7 @@ export function buildIfcExport(input: IfcExportInput): IfcExportResult {
       ...cls.tail(node?.id ?? seed, node),
     )
     countElement(cls.entity)
-    if (node) pascalIdentity(node, [ref])
+    if (node) sceneIdentity(node, [ref])
     return ref
   }
 
@@ -803,7 +804,7 @@ export function buildIfcExport(input: IfcExportInput): IfcExportResult {
   }
 
   /**
-   * Plan area of `outer` minus its cutouts, as IFC plan regions. Pascal
+   * Plan area of `outer` minus its cutouts, as IFC plan regions. Fabrics
    * cutouts may cross the boundary or overlap one another; IFC inner curves
    * must be enclosed and disjoint, so the area is normalised with booleans.
    */
@@ -882,7 +883,7 @@ export function buildIfcExport(input: IfcExportInput): IfcExportResult {
           ? 'Finish'
           : null
   /**
-   * The wall's assembly as IFC layers, ordered from Pascal's front face (+n),
+   * The wall's assembly as IFC layers, ordered from Fabrics's front face (+n),
    * which is where an AXIS2/POSITIVE usage starting at -faces.a begins. Null
    * when the wall has no assembly or its layers don't add up to the body.
    */
@@ -1014,7 +1015,7 @@ export function buildIfcExport(input: IfcExportInput): IfcExportResult {
         [wallRef],
       )
 
-      // Pascal's body spans [b, a] along its left normal; that normal is
+      // Fabrics's body spans [b, a] along its left normal; that normal is
       // IFC -Y in the wall frame, so the first layer starts at -a.
       const offset = -faces.a
       const stack = wallAssemblyLayers(wall, thickness)
@@ -1305,7 +1306,7 @@ export function buildIfcExport(input: IfcExportInput): IfcExportResult {
       null,
     )
     countElement('IFCSPACE')
-    pascalIdentity(zone, [ref])
+    sceneIdentity(zone, [ref])
     spaceByZoneId.set(zone.id, ref)
     pushTo(spacesByStorey, context, ref)
   }
@@ -1446,7 +1447,7 @@ export function buildIfcExport(input: IfcExportInput): IfcExportResult {
       ...containerClass.tail(container.id, undefined),
     )
     countElement(containerClass.entity)
-    pascalIdentity(container, [ref])
+    sceneIdentity(container, [ref])
     model.rel('IFCRELAGGREGATES', `${container.id}:parts`, ref, parts)
     context.contained.push(ref)
   }
@@ -1635,7 +1636,7 @@ export function buildIfcExport(input: IfcExportInput): IfcExportResult {
       unit.kind,
       null,
     )
-    pascalIdentity(unit, [zone])
+    sceneIdentity(unit, [zone])
     step.add(
       'IFCRELASSIGNSTOGROUP',
       model.guid(`${unit.id}:members`),
@@ -1661,7 +1662,7 @@ export function buildIfcExport(input: IfcExportInput): IfcExportResult {
     )
     model.propertySet(
       collection.id,
-      'PascalCollection',
+      COLLECTION_PSET,
       [
         ['CollectionId', identifier(collection.id)],
         ['Template', collection.template ? identifier(collection.template) : null],
@@ -1708,8 +1709,8 @@ export function buildIfcExport(input: IfcExportInput): IfcExportResult {
     timestamp: timestamp.toISOString().replace(/\.\d{3}Z$/, ''),
     author: input.author?.trim() || '',
     organization: input.organization?.trim() || '',
-    preprocessor: 'Pascal IFC writer',
-    originatingSystem: 'Pascal Editor',
+    preprocessor: 'Fabrics IFC writer',
+    originatingSystem: 'Fabrics Editor',
     schema: 'IFC4',
   })
 
@@ -1747,7 +1748,7 @@ function isPlainColumn(column: ColumnNode): boolean {
   )
 }
 
-/** Serialize a Pascal scene graph as IFC4 STEP text. */
+/** Serialize a Fabrics scene graph as IFC4 STEP text. */
 export function exportSceneToIfc(input: IfcExportInput): string {
   return buildIfcExport(input).ifc
 }

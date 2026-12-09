@@ -67,10 +67,10 @@ export function bindGlbShutters(
 }
 
 export function toggleGlbShutters(node: Object3D): boolean {
-  const { shutters, pascalId } = node.userData as { shutters?: boolean; pascalId?: AnyNodeId }
-  if (!shutters || !pascalId) return false
+  const { shutters, sceneNodeId } = node.userData as { shutters?: boolean; sceneNodeId?: AnyNodeId }
+  if (!shutters || !sceneNodeId) return false
   const state = useInteractive.getState()
-  state.setMechanismPart(pascalId, 'shutters', !state.mechanismParts[`${pascalId}:shutters`])
+  state.setMechanismPart(sceneNodeId, 'shutters', !state.mechanismParts[`${sceneNodeId}:shutters`])
   return true
 }
 
@@ -93,7 +93,7 @@ export function createGlbOpeningRaycast(identity: ReadonlyMap<string, Object3D>)
     const bounds = new Box3()
     const visit = (object: Object3D) => {
       // Hosted identities have their own targets and must not enlarge this opening.
-      if (object !== node && object.userData.pascalId) return
+      if (object !== node && object.userData.sceneNodeId) return
       const mesh = object as Mesh
       if (mesh.geometry) {
         mesh.geometry.computeBoundingBox()

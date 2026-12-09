@@ -25,7 +25,7 @@ import {
   sceneRegistry,
   summarizeSystemFor,
   useLiveNodeOverrides,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
   type WallNode,
 } from '@fabrics/core'
@@ -298,7 +298,7 @@ function getHeightPillDimensions(node: WallNode | FenceNode): {
 }
 
 export function FloatingActionMenu() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const reducedMotion = useReducedMotion()
   const selectedIds = useViewer((s) => s.selection.selectedIds)
   const updateNode = useScene((s) => s.updateNode)
@@ -797,7 +797,7 @@ function SystemSummaryPill({
   nodeId: AnyNodeId
   unit: 'metric' | 'imperial'
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const allNodes = useScene((s) => s.nodes)
   const summary = useMemo(() => summarizeSystemFor(nodeId, allNodes), [nodeId, allNodes])
   if (!summary) return null

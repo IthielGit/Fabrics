@@ -9,7 +9,7 @@ import {
   type ScanNode,
   type MessageDescriptor,
   useScene,
-  usePascalI18n,
+  useEditorI18n,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import {
@@ -105,7 +105,7 @@ function useLowerReferenceLevels(): LevelNode[] {
 // ── Shared upload button for dropdowns ──────────────────────────────────────
 
 function UploadButton({ onError }: { onError: (message: string | null) => void }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const fileInputRef = useRef<HTMLInputElement>(null)
   const levelId = useViewer((s) => s.selection.levelId)
   const setSelection = useViewer((s) => s.setSelection)
@@ -193,7 +193,7 @@ function UploadButton({ onError }: { onError: (message: string | null) => void }
 // ── Guides toggle + dropdown ────────────────────────────────────────────────
 
 function GuidesControl() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const popupSide = useActionMenuPopupSide()
   const showGuides = useViewer((state) => state.showGuides)
   const setShowGuides = useViewer((state) => state.setShowGuides)
@@ -379,7 +379,7 @@ function GuidesControl() {
 // ── Scans toggle + dropdown ─────────────────────────────────────────────────
 
 function ScansControl() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const popupSide = useActionMenuPopupSide()
   const showScans = useViewer((state) => state.showScans)
   const setShowScans = useViewer((state) => state.setShowScans)
@@ -582,7 +582,7 @@ function ReferenceListSection({
   setShow: (show: boolean) => void
   onError: (message: string | null) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const setSelection = useViewer((state) => state.setSelection)
   const updateNode = useScene((state) => state.updateNode)
   const deleteNode = useScene((state) => state.deleteNode)
@@ -711,7 +711,7 @@ function ReferenceListSection({
 }
 
 function ReferencesControl() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const popupSide = useActionMenuPopupSide()
   const showScans = useViewer((state) => state.showScans)
   const setShowScans = useViewer((state) => state.setShowScans)
@@ -825,7 +825,7 @@ function ReferencesControl() {
 // ── Reference floor control ────────────────────────────────────────────────────────────────────
 
 function ReferenceFloorControl() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const popupSide = useActionMenuPopupSide()
   const showReferenceFloor = useEditor((state) => state.showReferenceFloor)
   const toggleReferenceFloor = useEditor((state) => state.toggleReferenceFloor)
@@ -983,7 +983,7 @@ function ReferenceFloorControl() {
 // ── Walls below / above control ─────────────────────────────────────────────
 
 function useAdjacentLevelNames() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const levelId = useViewer((s) => s.selection.levelId)
   return useScene(
     useShallow((state) => {
@@ -1018,7 +1018,7 @@ export function adjacentWallsToggle(
  * blue for the level below (on a roof level, the top storey), magenta for the level above.
  */
 function AdjacentWallsControl() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const popupSide = useActionMenuPopupSide()
   const levelId = useViewer((s) => s.selection.levelId)
   const { shown: showBelow, setShown: setShowBelow } = useWallsBelowSetting(levelId)
@@ -1129,7 +1129,7 @@ function AdjacentWallsControl() {
 // ── Riser diagram control ────────────────────────────────────────────────────
 
 function RiserControl() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const isRiserOpen = useEditor((state) => state.isRiserOpen)
   const toggleRiserOpen = useEditor((state) => state.toggleRiserOpen)
 

@@ -8,7 +8,7 @@ import {
   type ParamAction,
   type ParamField,
   useScene,
-  type ZoneNode, usePascalI18n,
+  type ZoneNode, useEditorI18n,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { Icon } from '@iconify/react'
@@ -47,7 +47,7 @@ export function ParametricInspector({
   nodeId,
   onClose,
 }: { footer?: React.ReactNode; nodeId?: AnyNodeId; onClose?: () => void } = {}) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedIdFromSelection = useViewer((s) => s.selection.selectedIds[0]) as
     | AnyNodeId
     | undefined
@@ -214,7 +214,7 @@ export function ParametricInspector({
 // from re-rendering it. The click handler re-reads the live node so the
 // handler always acts on current state.
 function ParamActionButton({ action, nodeId }: { action: ParamAction<AnyNode>; nodeId: AnyNodeId }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const disabled = useScene((s) => {
     if (!action.enabledIf) return false
     const n = s.nodes[nodeId]

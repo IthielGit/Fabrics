@@ -1,19 +1,20 @@
 import { describe, expect, test } from 'vitest'
 import * as THREE from 'three'
-import { getPascalTextureRef, stampPascalTextureRef } from './texture-reference'
+import { getFabricsTextureRef, stampFabricsTextureRef } from './texture-reference'
+import { assetsOrigin } from './viewer-config'
 
 // The module reads the storage origin from the env, so a stamp in another file
 // run earlier in the process does not decide it for this one.
 process.env.NEXT_PUBLIC_SUPABASE_URL ??= 'https://test-storage.supabase.co'
 const STORAGE_ORIGIN = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin
 
-describe('Pascal texture references', () => {
+describe('Fabrics texture references', () => {
   test("resolves 'material' input to library-material for storage-bucket URLs", () => {
     const texture = new THREE.Texture()
     texture.colorSpace = THREE.SRGBColorSpace
     const src = `${STORAGE_ORIGIN}/storage/v1/object/public/materials/user/mtl_1/oak_basecolor_512.ktx2`
 
-    const ref = stampPascalTextureRef(texture, { kind: 'material', src, slot: 'map' })
+    const ref = stampFabricsTextureRef(texture, { kind: 'material', src, slot: 'map' })
 
     expect(ref).toEqual({
       v: 1,
@@ -22,23 +23,23 @@ describe('Pascal texture references', () => {
       map: 'basecolor',
       colorSpace: 'srgb',
     })
-    expect(getPascalTextureRef(texture)).toEqual(ref)
+    expect(getFabricsTextureRef(texture)).toEqual(ref)
   })
 
   test("resolves 'material' input to app-material for assets-CDN catalog URLs", () => {
-    const cdnOrigin = new URL(process.env.NEXT_PUBLIC_ASSETS_CDN_URL || 'https://editor.pascal.app')
+    const cdnOrigin = new URL(assetsOrigin())
       .origin
     const texture = new THREE.Texture()
     const src = `${cdnOrigin}/material/concrete/prepared_drywall/prepared_drywall_normal_512.ktx2`
 
-    const ref = stampPascalTextureRef(texture, { kind: 'material', src, slot: 'normalMap' })
+    const ref = stampFabricsTextureRef(texture, { kind: 'material', src, slot: 'normalMap' })
 
     expect(ref).toEqual({ v: 1, kind: 'app-material', src, map: 'normal', colorSpace: 'linear' })
-    expect(getPascalTextureRef(texture)).toEqual(ref)
+    expect(getFabricsTextureRef(texture)).toEqual(ref)
 
     const foreign = new THREE.Texture()
     expect(
-      stampPascalTextureRef(foreign, {
+      stampFabricsTextureRef(foreign, {
         kind: 'material',
         src: 'https://example.com/material/concrete/x/x_basecolor_512.ktx2',
         slot: 'map',
@@ -46,11 +47,11 @@ describe('Pascal texture references', () => {
     ).toBeNull()
   })
 
-  test('stamps the exact project-asset payload for Pascal storage URLs', () => {
+  test('stamps the exact project-asset payload for Fabrics storage URLs', () => {
     const texture = new THREE.Texture()
     texture.colorSpace = THREE.SRGBColorSpace
 
-    const ref = stampPascalTextureRef(texture, {
+    const ref = stampFabricsTextureRef(texture, {
       kind: 'project-asset',
       src: `${STORAGE_ORIGIN}/storage/v1/object/public/project-assets/project/asset.png`,
       slot: 'map',
@@ -63,25 +64,25 @@ describe('Pascal texture references', () => {
       map: 'basecolor',
       colorSpace: 'srgb',
     })
-    expect(getPascalTextureRef(texture)).toEqual(ref)
+    expect(getFabricsTextureRef(texture)).toEqual(ref)
   })
 
-  test('keeps local and non-Pascal URLs unstamped', () => {
+  test('keeps local and non-Fabrics URLs unstamped', () => {
     for (const src of [
       'asset://project/asset',
-      'blob:https://editor.pascal.app/asset',
+      'blob:http://localhost/asset',
       'data:image/png;base64,AAAA',
       'https://example.com/storage/v1/object/public/project-assets/project/asset.png',
     ]) {
       const texture = new THREE.Texture()
-      expect(stampPascalTextureRef(texture, { kind: 'project-asset', src, slot: 'map' })).toBeNull()
-      expect(texture.userData.pascalTextureRef).toBeUndefined()
+      expect(stampFabricsTextureRef(texture, { kind: 'project-asset', src, slot: 'map' })).toBeNull()
+      expect(texture.userData.fabricsTextureRef).toBeUndefined()
     }
   })
 
   test('includes imageIndex only for item GLB references', () => {
     const texture = new THREE.Texture()
-    const ref = stampPascalTextureRef(texture, {
+    const ref = stampFabricsTextureRef(texture, {
       kind: 'item-glb',
       src: `${STORAGE_ORIGIN}/storage/v1/object/public/items/system/chair/model.glb`,
       slot: 'normalMap',

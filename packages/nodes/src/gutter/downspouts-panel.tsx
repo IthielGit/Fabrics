@@ -7,7 +7,7 @@ import {
   type GutterNode,
   generateId,
   type RoofSegmentNode,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { ActionButton, ActionGroup, PanelSection, triggerSFX } from '@fabrics/editor'
@@ -57,7 +57,7 @@ function nextOutletOffset(gutter: GutterNode): number {
  * on it, and each row's ✕ removes both the downspout and its outlet.
  */
 export default function DownspoutsPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedId = useViewer((s) => s.selection.selectedIds[0]) as AnyNodeId | undefined
   const setSelection = useViewer((s) => s.setSelection)
 

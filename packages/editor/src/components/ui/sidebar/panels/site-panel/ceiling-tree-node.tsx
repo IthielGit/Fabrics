@@ -1,4 +1,4 @@
-import { type AnyNodeId, type CeilingNode, useScene, usePascalI18n} from '@fabrics/core'
+import { type AnyNodeId, type CeilingNode, useScene, useEditorI18n} from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import Image from '../../../image'
 import { memo, useCallback, useEffect, useState } from 'react'
@@ -21,7 +21,7 @@ export const CeilingTreeNode = memo(function CeilingTreeNode({
   depth,
   isLast,
 }: CeilingTreeNodeProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [expanded, setExpanded] = useState(false)
   const [isEditing, setIsEditing] = useState(false)
   const isVisible = useScene((s) => s.nodes[nodeId as AnyNodeId]?.visible !== false)

@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import type { AnyNode } from '@fabrics/core'
 import { Copy, Move, SlidersHorizontal, Trash2 } from 'lucide-react'
 import type { MouseEventHandler } from 'react'
@@ -30,7 +30,7 @@ export function MobileSelectionBar({
   onDelete,
   onEdit,
 }: MobileSelectionBarProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const display = getNodeDisplay(node, i18n)
   const resolvedLabel = label ?? display.label
   const resolvedIcon = icon ?? display.icon

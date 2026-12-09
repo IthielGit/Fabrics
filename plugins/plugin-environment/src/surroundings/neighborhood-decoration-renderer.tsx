@@ -64,7 +64,7 @@ const PAVING_SURFACE: Readonly<Record<PavingKind, { color: string; elevation: nu
 
 const CATALOG_ASSETS = REQUIRED_CATALOG_ASSET_IDS.map((id) => {
   const asset = CATALOG_ITEMS.find((candidate) => candidate.id === id)
-  if (!asset) throw new Error(`Missing Pascal catalog asset: ${id}`)
+  if (!asset) throw new Error(`Missing Fabrics catalog asset: ${id}`)
   return {
     id,
     src: asset.src,
@@ -742,7 +742,7 @@ function updatePavingInstances(
         getPavingMaterial(kind),
         nextCapacity,
       )
-      instances.name = `pascal-slab-${kind}-instances`
+      instances.name = `fabrics-slab-${kind}-instances`
       instances.receiveShadow = true
       instances.raycast = NO_RAYCAST
       instances.frustumCulled = false
@@ -940,7 +940,7 @@ function createCatalogMeshes(
       template.material,
       capacity,
     )
-    instances.name = `pascal-catalog-${assetId}-instances`
+    instances.name = `fabrics-catalog-${assetId}-instances`
     instances.castShadow = true
     instances.receiveShadow = true
     instances.raycast = NO_RAYCAST
@@ -955,7 +955,7 @@ function createCatalogInstancePool(
   gltfs: readonly { scene: Group }[],
 ): Group {
   const root = new Group()
-  root.name = 'environment-pascal-catalog-props'
+  root.name = 'environment-fabrics-catalog-props'
   const entries = new Map<NeighborhoodCatalogAssetId, CatalogPoolEntry>()
   CATALOG_ASSETS.forEach((asset, assetIndex) => {
     const gltf = gltfs[assetIndex]

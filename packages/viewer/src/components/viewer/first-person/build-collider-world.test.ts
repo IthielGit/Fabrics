@@ -130,10 +130,10 @@ describe('buildFirstPersonColliderWorldFromRegistry', () => {
     }
     // The rest pose merges the body with the gate leaf at x = 5; the hidden split draws them apart.
     const rest = new Group()
-    rest.userData.pascalProceduralRest = true
+    rest.userData.fabricsProceduralRest = true
     rest.add(box(0), box(5))
     const split = new Group()
-    split.userData.pascalProceduralSplit = true
+    split.userData.fabricsProceduralSplit = true
     split.visible = false
     const motion = new Group()
     motion.userData.proceduralMotion = { nodeId: shelf.id, partId: 'gate' }

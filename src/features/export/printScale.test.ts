@@ -10,7 +10,7 @@ import { buildBuildingModel } from '../building/model'
 import { levelPlanDrawing, PAPER_TEXT_MM, type Drawing } from '../building/views/drawing'
 import { planOverlay } from '../dimensioning/planOverlay'
 import { fixtureScene, type FixtureSpec } from '../scene/fixturePlan'
-import { pascalLevelSymbols } from '../scene/view/levelPlanSymbols'
+import { sceneLevelSymbols } from '../scene/view/levelPlanSymbols'
 import { readPlan } from '../scene/view/planReading'
 import type { Orientation, SheetFormat } from './pdfLayout'
 import { length, printedDrawing, TOLERANCE_MM } from './printedPdf'
@@ -26,7 +26,7 @@ function planDrawing(scale: number): Drawing {
     level,
     PAPER_TEXT_MM * scale,
     (font) => planOverlay(view, level.id, 'execution', EXECUTION_LABELS, font),
-    pascalLevelSymbols(scene.nodes, spec.level.id),
+    sceneLevelSymbols(scene.nodes, spec.level.id),
   )!
 }
 

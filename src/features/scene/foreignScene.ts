@@ -1,5 +1,5 @@
 /**
- * Scène venue d'ailleurs (M22, 22.4 : IFC importé et converti par Pascal) rendue utilisable comme projet
+ * Scène venue d'ailleurs (M22, 22.4 : IFC importé et converti par Fabrics) rendue utilisable comme projet
  * Plan de Fabrics : son terrain et son bâtiment prennent les identifiants de Fabrics (`SITE_ID`,
  * `BUILDING_ID`) et le bâtiment reçoit les réglages d'un plan neuf (page, plan). Rien d'autre ne
  * change : les éléments gardent leur identifiant, leur géométrie et leur GlobalId d'origine

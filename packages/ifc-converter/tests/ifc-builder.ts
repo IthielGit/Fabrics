@@ -224,8 +224,8 @@ export class IfcBuilder {
     return furnishing
   }
 
-  /** The property set a Pascal export writes: the node's id and type. */
-  pascalIdentity(element: number, nodeId: string, nodeType: string) {
+  /** The property set a Fabrics export writes: the node's id and type. */
+  sceneIdentity(element: number, nodeId: string, nodeType: string) {
     const id = this.add(`IFCPROPERTYSINGLEVALUE('NodeId',$,IFCIDENTIFIER('${nodeId}'),$)`)
     const type = this.add(`IFCPROPERTYSINGLEVALUE('NodeType',$,IFCLABEL('${nodeType}'),$)`)
     const pset = this.add(`IFCPROPERTYSET(${this.guid()},$,'Pascal',$,(#${id},#${type}))`)
@@ -238,7 +238,7 @@ export class IfcBuilder {
       'ISO-10303-21;',
       'HEADER;',
       "FILE_DESCRIPTION(('Importer regression fixture'),'2;1');",
-      "FILE_NAME('fixture.ifc','2026-09-30T00:00:00',('Pascal'),('Pascal'),'','','');",
+      "FILE_NAME('fixture.ifc','2026-09-30T00:00:00',('Fabrics'),('Fabrics'),'','','');",
       "FILE_SCHEMA(('IFC4'));",
       'ENDSEC;',
       'DATA;',

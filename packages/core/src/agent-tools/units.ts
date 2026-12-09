@@ -44,7 +44,7 @@ export const createUnitTool = {
     color: z
       .string()
       .optional()
-      .describe('#rrggbb tint of the unit in the plan (default Pascal’s).'),
+      .describe('#rrggbb tint of the unit in the plan (default Fabrics’s).'),
     memberZoneIds: memberZoneIds('The rooms the unit holds').optional(),
     move,
   },

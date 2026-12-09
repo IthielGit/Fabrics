@@ -144,7 +144,7 @@ export const bathtubDefinition: NodeDefinition<typeof BathtubNode> = {
       ),
     }
   },
-  extensions: { 'pascal:editor/floorplan': { directDrag: true } },
+  extensions: { 'fabrics:editor/floorplan': { directDrag: true } },
   presentation: {
     label: 'Bathtub',
     description: 'Freestanding and back-to-wall soaking baths.',

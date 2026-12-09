@@ -6,7 +6,7 @@ import {
   emitter,
   getLevelElevations,
   summarizeSystemFor,
-  usePascalI18n,
+  useEditorI18n,
 } from '@fabrics/core'
 import { formatSceneLength } from '@fabrics/core/units'
 import { useViewer } from '@fabrics/viewer'
@@ -68,7 +68,7 @@ export default function SystemCheckPanel({
   nodeId: AnyNodeId
   nodes: Record<AnyNodeId, AnyNode>
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const contentId = useId()
   const [open, setOpen] = useState(false)
   const [filter, setFilter] = useState('all')

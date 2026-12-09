@@ -861,7 +861,7 @@ export const verifySceneSteps: AgentOperationSteps<VerifySceneInput | undefined>
   }
 }
 
-/** Objects built by add_object, with what each stands in for: each is a gap in what Pascal builds. */
+/** Objects built by add_object, with what each stands in for: each is a gap in what Fabrics builds. */
 function authoredObjects(nodes: SceneNodes) {
   // scene-read-all: verify_scene reads the whole scene
   const objects = Object.values(nodes)

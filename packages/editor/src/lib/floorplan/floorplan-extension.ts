@@ -13,7 +13,7 @@ import type {
 import type { ComponentType } from 'react'
 import type { WallSelectionDimension } from '../room-push-dimensions'
 
-export const FLOORPLAN_NODE_EXTENSION_KEY = 'pascal:editor/floorplan'
+export const FLOORPLAN_NODE_EXTENSION_KEY = 'fabrics:editor/floorplan'
 
 export type FloorplanToolMode = 'default' | 'expert'
 export type FloorplanToolContext = {

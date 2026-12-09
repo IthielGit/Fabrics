@@ -108,7 +108,7 @@ export const treeDefinition: TreeDefinition = {
       return { size: [radius * 2, tree.height ?? 7, radius * 2] }
     },
     // Defined outside the contextually typed object so the optional `collides`
-    // hint remains compatible with Pascal hosts released before that field.
+    // hint remains compatible with Fabrics hosts released before that field.
     floorPlaced: treeFloorPlacement,
   },
 

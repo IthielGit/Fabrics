@@ -596,7 +596,7 @@ export function buildPrintableRoofSegmentSolids(
   if (isGlazedRoofSegment(node) || node.roofType === 'barrel') {
     const root = new THREE.Group()
     root.name = isGlazedRoofSegment(node) ? 'print-glazed-roof-solids' : 'print-barrel-roof-solids'
-    root.userData = { pascalId: node.id }
+    root.userData = { sceneNodeId: node.id }
     root.position.set(...node.position)
     root.rotation.y = node.rotation
     for (const piece of isGlazedRoofSegment(node)
@@ -651,7 +651,7 @@ export function buildPrintableRoofSegmentSolids(
 
   const root = new THREE.Group()
   root.name = 'print-roof-segment-solids'
-  root.userData = { pascalId: node.id }
+  root.userData = { sceneNodeId: node.id }
   root.position.set(node.position[0], node.position[1], node.position[2])
   root.rotation.y = node.rotation
 

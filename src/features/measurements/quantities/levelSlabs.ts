@@ -1,6 +1,6 @@
 /**
  * Dalle de niveau (M21, 21.2) : la dalle sous chaque niveau, quand la scène n'a pas de dalle dessinée
- * dans Pascal pour ce niveau (sinon ce sont les dalles de Pascal qui sont comptées, jamais les deux).
+ * dans Fabrics pour ce niveau (sinon ce sont les dalles de Fabrics qui sont comptées, jamais les deux).
  *
  * Règle des fixtures (décision de l'utilisateur du 2026-11-18, `fixtures/HOUSE-02/spec.json`) : le
  * dessus de la dalle est à l'altitude du niveau, l'épaisseur descend. Les murs priment : une dalle
@@ -36,7 +36,7 @@ export function levelSlabs(input: {
   voids: readonly StairVoid[]
   /** Emprise de chaque niveau (`scene/siteMeasures.levelFootprintAreas`). */
   footprints: ReadonlyMap<string, number>
-  /** Niveaux qui ont une dalle dessinée dans Pascal. */
+  /** Niveaux qui ont une dalle dessinée dans Fabrics. */
   drawnSlabLevels: ReadonlySet<string>
 }): LevelSlab[] {
   const out: LevelSlab[] = []

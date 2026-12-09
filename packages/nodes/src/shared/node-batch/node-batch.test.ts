@@ -212,7 +212,7 @@ test('separates both shadow flags and preserves them through capacity growth', (
   expect(
     batches(root).find((batch) => !batch.castShadow && !batch.receiveShadow)?.instanceCount,
   ).toBe(10)
-  expect(batches(root).every((batch) => batch.userData.pascalExport === 'strip')).toBe(true)
+  expect(batches(root).every((batch) => batch.userData.fabricsExport === 'strip')).toBe(true)
 })
 
 test.each(['ceiling', 'slab', 'item'])(
@@ -936,11 +936,11 @@ test('a built single-slot block joins the batch; a painted multi-slot block keep
 test('two families in one material batch retain only the selected family without rejoining', () => {
   const { root } = setup('slab', 4)
   const definition = nodeRegistry.get('slab')!
-  nodeRegistry._register({ ...definition, extensions: { 'pascal:viewer': { family: 'floors' } } })
+  nodeRegistry._register({ ...definition, extensions: { 'fabrics:viewer': { family: 'floors' } } })
   nodeRegistry._register({
     ...definition,
     kind: 'item',
-    extensions: { 'pascal:viewer': { family: 'items' } },
+    extensions: { 'fabrics:viewer': { family: 'items' } },
   })
   const nodes = useScene.getState().nodes
   useScene.setState({

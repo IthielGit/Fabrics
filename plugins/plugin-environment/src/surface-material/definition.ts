@@ -20,7 +20,7 @@ type SurfaceMaterialDefinition = Omit<
     }
     floorplanScope: 'site'
     extensions: {
-      'pascal:editor/floorplan': FloorplanNodeExtension
+      'fabrics:editor/floorplan': FloorplanNodeExtension
     }
   }
 
@@ -58,7 +58,7 @@ export const surfaceMaterialDefinition: SurfaceMaterialDefinition = {
   system: { module: () => import('./system'), priority: 1 },
   tool: () => import('./tool'),
   extensions: {
-    'pascal:editor/floorplan': {
+    'fabrics:editor/floorplan': {
       tool: () => import('./floorplan-tool'),
       availableModes: ['default', 'expert'],
     },

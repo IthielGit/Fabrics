@@ -388,11 +388,11 @@
   "collections": {},
   "rootNodeIds": ["site_3okrb5v3ycapnwve"],
   "installedPlugins": [
-    "pascal:trees",
+    "fabrics:trees",
     "mint:assets",
-    "pascal:articraft",
-    "pascal:streetscape",
-    "pascal:environment",
-    "pascal:pool"
+    "fabrics:articraft",
+    "fabrics:streetscape",
+    "fabrics:environment",
+    "fabrics:pool"
   ]
 }

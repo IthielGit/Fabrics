@@ -14,7 +14,7 @@ import {
   SIDING_LAP,
   STONE_VENEER_UNVERIFIED,
   STUCCO_3_COAT,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
   WALL_TYPE_CORES,
   type WallTypeCore,
@@ -322,7 +322,7 @@ function ThicknessField({
   onCommit: (metres: number) => void
   unit: LinearUnit
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [draft, setDraft] = useState<string | null>(null)
   return (
     <input
@@ -384,7 +384,7 @@ export function WallTypeEditorDialog({
   onSaved: (type: WallTypeDefinition) => void
   request: WallTypeEditorRequest | null
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const unit = useViewer((state) => state.unit)
   const [name, setName] = useState('')
   const [layers, setLayers] = useState<DraftLayer[]>([])

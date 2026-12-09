@@ -8,7 +8,7 @@ const HEAD = 'px-1 py-1 text-left text-xs font-medium text-slate-500'
 const NUMBER = 'px-1 py-1 text-right tabular-nums'
 
 /**
- * Dalles de Pascal du niveau affiché (M19 B6), à part des murs : surface, épaisseur, volume
+ * Dalles de Fabrics du niveau affiché (M19 B6), à part des murs : surface, épaisseur, volume
  * (`features/scene/slabMeasures.ts`). Rien s'il n'y a pas de dalle.
  */
 export default function SlabsTable({ levelId }: { levelId: string | null }) {

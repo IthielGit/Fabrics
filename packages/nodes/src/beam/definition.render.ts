@@ -4,7 +4,7 @@ import { BeamNode } from './schema'
 
 export const beamRenderDefinition: NodeRenderDefinition<typeof BeamNode> & { kind: 'beam' } = {
   kind: 'beam',
-  extensions: { 'pascal:viewer': { family: 'structure' } },
+  extensions: { 'fabrics:viewer': { family: 'structure' } },
   schemaVersion: 1,
   schema: BeamNode,
   category: 'structure',

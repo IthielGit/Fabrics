@@ -2,7 +2,7 @@
 
 import { useScene } from '@fabrics/editor'
 import { WEBXR_PLUGIN_ID } from '@fabrics/plugin-webxr'
-import { usePascalWebXR } from '@fabrics/plugin-webxr/editor'
+import { usePlanWebXR } from '@fabrics/plugin-webxr/editor'
 import {
   createContext,
   type ReactNode,
@@ -14,16 +14,16 @@ import {
 } from 'react'
 import { webXRWandBindings } from './webxrWandBindings'
 
-export type PascalWebXRFeature = ReturnType<typeof usePascalWebXR>
+export type FabricsWebXRFeature = ReturnType<typeof usePlanWebXR>
 
-const WebXRFeatureContext = createContext<PascalWebXRFeature | null>(null)
+const WebXRFeatureContext = createContext<FabricsWebXRFeature | null>(null)
 
 function EnabledWebXRFeature({
   onFeature,
 }: {
-  onFeature: (feature: PascalWebXRFeature | null) => void
+  onFeature: (feature: FabricsWebXRFeature | null) => void
 }) {
-  const feature = usePascalWebXR(webXRWandBindings)
+  const feature = usePlanWebXR(webXRWandBindings)
   // Keep the context stable when the plugin returns a new aggregate object.
   // biome-ignore lint/correctness/useExhaustiveDependencies: stabilize on public feature fields
   const stableFeature = useMemo(
@@ -55,8 +55,8 @@ export function WebXRFeatureRuntime({
   enabled: boolean
   children: ReactNode
 }) {
-  const [feature, setFeature] = useState<PascalWebXRFeature | null>(null)
-  const setFeatureStable = useCallback((next: PascalWebXRFeature | null) => setFeature(next), [])
+  const [feature, setFeature] = useState<FabricsWebXRFeature | null>(null)
+  const setFeatureStable = useCallback((next: FabricsWebXRFeature | null) => setFeature(next), [])
 
   return (
     <WebXRFeatureContext.Provider value={enabled ? feature : null}>

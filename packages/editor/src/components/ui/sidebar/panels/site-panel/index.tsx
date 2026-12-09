@@ -12,7 +12,7 @@ import {
   useScene,
   type ZoneNode,
   useLocale,
-  usePascalI18n,
+  useEditorI18n,
 } from '@fabrics/core'
 import { markPerfAction, useViewer } from '@fabrics/viewer'
 import {
@@ -125,7 +125,7 @@ function useSiteNode(): SiteNode | null {
 }
 
 const PropertyLineSection = memo(function PropertyLineSection() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const siteNode = useSiteNode()
   const updateNode = useScene((state) => state.updateNode)
   const mode = useEditor((state) => state.mode)
@@ -303,7 +303,7 @@ const CameraPopover = memo(function CameraPopover({
   onOpenChange: (open: boolean) => void
   buttonClassName?: string
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const updateNode = useScene((state) => state.updateNode)
   return (
     <Popover onOpenChange={onOpenChange} open={open}>
@@ -383,7 +383,7 @@ const ReferenceItem = memo(function ReferenceItem({
   setSelectedReferenceId: (id: string) => void
   handleDelete: (id: string, e: React.MouseEvent) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [isEditing, setIsEditing] = useState(false)
   const [isExpanded, setIsExpanded] = useState(true)
   const updateNode = useScene((state) => state.updateNode)
@@ -524,7 +524,7 @@ const LevelReferences = memo(function LevelReferences({
   onUploadAsset,
   onDeleteAsset,
 }: LevelReferencesProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const createNode = useScene((s) => s.createNode)
   const deleteNode = useScene((s) => s.deleteNode)
   const setSelection = useViewer((s) => s.setSelection)
@@ -750,7 +750,7 @@ const LevelItem = memo(function LevelItem({
   onUploadAsset?: (projectId: string, levelId: string, file: File, type: 'scan' | 'guide') => void
   onDeleteAsset?: (projectId: string, url: string) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const locale = useLocale()
   const [cameraPopoverOpen, setCameraPopoverOpen] = useState(false)
   const [duplicateDialogOpen, setDuplicateDialogOpen] = useState(false)
@@ -1043,7 +1043,7 @@ const LevelsSection = memo(function LevelsSection({
   onUploadAsset?: (projectId: string, levelId: string, file: File, type: 'scan' | 'guide') => void
   onDeleteAsset?: (projectId: string, url: string) => void
 } = {}) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const updateNode = useScene((state) => state.updateNode)
   const selectedBuildingId = useViewer((state) => state.selection.buildingId)
   const selectedLevelId = useViewer((state) => state.selection.levelId)
@@ -1122,7 +1122,7 @@ const UnitsSection = memo(function UnitsSection({
 }: {
   buildingId: BuildingNode['id']
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const unitIds = useScene(
     useShallow((s) => {
       const building = s.nodes[buildingId] as BuildingNode | undefined
@@ -1195,7 +1195,7 @@ const ZoneItem = memo(function ZoneItem({
   depth: number
   isLast?: boolean
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [isEditing, setIsEditing] = useState(false)
   const [cameraPopoverOpen, setCameraPopoverOpen] = useState(false)
   const deleteNode = useScene((state) => state.deleteNode)
@@ -1382,7 +1382,7 @@ const ZoneItem = memo(function ZoneItem({
 })
 
 const MultiSelectionBadge = memo(function MultiSelectionBadge() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedIds = useViewer((state) => state.selection.selectedIds)
   const setSelection = useViewer((state) => state.setSelection)
 
@@ -1409,7 +1409,7 @@ const MultiSelectionBadge = memo(function MultiSelectionBadge() {
 })
 
 const RoomsSection = memo(function RoomsSection() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedLevelId = useViewer((state) => state.selection.levelId)
   const armToolMode = useEditor((state) => state.armToolMode)
   const levelZones = useScene(
@@ -1492,7 +1492,7 @@ const RoomsSection = memo(function RoomsSection() {
 })
 
 const ContentSection = memo(function ContentSection() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedLevelId = useViewer((state) => state.selection.levelId)
   const level = useScene((s) =>
     selectedLevelId ? ((s.nodes[selectedLevelId] as LevelNode | undefined) ?? null) : null,
@@ -1570,7 +1570,7 @@ const BuildingItem = memo(function BuildingItem({
   onUploadAsset?: (projectId: string, levelId: string, file: File, type: 'scan' | 'guide') => void
   onDeleteAsset?: (projectId: string, url: string) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const setSelection = useViewer((state) => state.setSelection)
   const phase = useEditor((state) => state.phase)
   const setPhase = useEditor((state) => state.setPhase)
@@ -1730,7 +1730,7 @@ export interface SitePanelProps {
 }
 
 export function SitePanel({ projectId, onUploadAsset, onDeleteAsset }: SitePanelProps = {}) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const rootNodeIds = useScene((state) => state.rootNodeIds)
   const updateNode = useScene((state) => state.updateNode)
   const selectedBuildingId = useViewer((state) => state.selection.buildingId)

@@ -51,8 +51,8 @@ type PluginHostPanel = {
  */
 export const bonesInspectorExtensions: InspectorExtensionLike[] = [
   {
-    id: 'pascal:bones:wall-engineering',
-    pluginId: 'pascal:bones',
+    id: 'fabrics:bones:wall-engineering',
+    pluginId: 'fabrics:bones',
     kinds: ['wall'],
     icon: { kind: 'url', src: BONES_ICON },
     title: 'Engineering',
@@ -61,7 +61,7 @@ export const bonesInspectorExtensions: InspectorExtensionLike[] = [
 ]
 
 export const bonesPlugin: Plugin & { inspectorExtensions: InspectorExtensionLike[] } = {
-  id: 'pascal:bones',
+  id: 'fabrics:bones',
   apiVersion: 1,
   nodes: [
     framingDefinition as unknown as AnyNodeDefinition,
@@ -73,13 +73,13 @@ export const bonesPlugin: Plugin & { inspectorExtensions: InspectorExtensionLike
 }
 
 export const bonesHostPanel: PluginHostPanel = {
-  id: 'pascal:bones:panel',
+  id: 'fabrics:bones:panel',
   label: 'Bones',
   icon: { kind: 'url', src: BONES_ICON },
   component: () => import('./panel'),
   pluginId: bonesPlugin.id,
   description:
-    'Alpha access — new and evolving fast. The engineering X-ray for Pascal: see through the finishes to the actual construction — wall framing, floors, roof, foundation, and electrical, derived from your model and sized to your jurisdiction.',
+    'Alpha access — new and evolving fast. The engineering X-ray for Fabrics: see through the finishes to the actual construction — wall framing, floors, roof, foundation, and electrical, derived from your model and sized to your jurisdiction.',
   creator: {
     name: 'Julien Brissonneau',
     url: 'https://github.com/Snoopy147',

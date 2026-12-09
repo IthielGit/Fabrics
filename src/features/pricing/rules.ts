@@ -22,7 +22,7 @@ export const RULE_QUANTITY_CODES = (Object.keys(QUANTITY_DIMENSIONS) as Quantity
 export interface RuleFilter {
   /** Matériau du mur (M10 bis). */
   wallMaterial: WallMaterial | null
-  /** Matériau d'une couche du mur (composition de Pascal : « cmu », « plaster »…). */
+  /** Matériau d'une couche du mur (composition de Fabrics : « cmu », « plaster »…). */
   layerMaterial: string | null
   /** Épaisseur en mm (du mur, ou de la couche pour une quantité de couche), bornes comprises. */
   minThickness: number | null

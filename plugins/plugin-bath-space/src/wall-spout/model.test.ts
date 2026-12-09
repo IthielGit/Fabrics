@@ -119,7 +119,7 @@ test('spout finishes change surface response while preserving water outlet geome
     const material = body.material as import('three').MeshStandardMaterial
     expect(material.roughness).toBe(properties.roughness)
     expect(material.metalness).toBe(properties.metalness)
-    expect(material.userData.__pascalCachedMaterial).toBeUndefined()
+    expect(material.userData.__fabricsCachedMaterial).toBeUndefined()
     for (const slot of wallSpoutSockets(node))
       expect(root.getObjectByName(`${slot.type}_target_${slot.id}`)!.position.toArray()).toEqual(
         slot.position,
@@ -128,7 +128,7 @@ test('spout finishes change surface response while preserving water outlet geome
       if (part instanceof Mesh) {
         part.geometry.dispose()
         for (const mat of Array.isArray(part.material) ? part.material : [part.material])
-          if (!mat.userData.__pascalCachedMaterial) mat.dispose()
+          if (!mat.userData.__fabricsCachedMaterial) mat.dispose()
       }
     })
   }

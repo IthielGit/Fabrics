@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { DiskArtifactStore } from '@fabrics/mcp/storage'
 
 test('artifacts survive reopening, verify content, and never replace an existing hash', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'pascal-artifacts-'))
+  const dir = await mkdtemp(join(tmpdir(), 'fabrics-artifacts-'))
   try {
     const project = join(dir, 'house.json')
     const bytes = new TextEncoder().encode('export default function build() {}')

@@ -6,9 +6,9 @@ import {
   formatNumber,
   type DeleteZonePayload,
   type MessageDescriptor,
-  type PascalI18n,
+  type EditorI18n,
   type StructureNodes,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { displayRoomName } from '@fabrics/viewer/ui'
@@ -27,10 +27,10 @@ import {
   DialogTitle,
 } from '@fabrics/viewer/primitives'
 
-/** Translates a descriptor: the editor's `PascalI18n`, or English by default (tests, agents). */
-type Translator = Pick<PascalI18n, '_' | 'getLocale'>
+/** Translates a descriptor: the editor's `EditorI18n`, or English by default (tests, agents). */
+type Translator = Pick<EditorI18n, '_' | 'getLocale'>
 
-let englishI18n: PascalI18n | undefined
+let englishI18n: EditorI18n | undefined
 const english = (): Translator => (englishI18n ??= createI18n({ locale: 'en' }))
 
 /** "2 walls", "1 door": a count with its kind, in the UI language. */
@@ -499,7 +499,7 @@ export function deleteConfirmationContent(
 }
 
 export function DeleteConfirmationDialog() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const request = useDeleteConfirmation((state) => state.request)
   const cancel = useDeleteConfirmation((state) => state.cancel)
   const confirm = useDeleteConfirmation((state) => state.confirm)

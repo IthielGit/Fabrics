@@ -17,7 +17,7 @@ import { ALLOWED_ORIGINS_ENV, allowedOriginsFrom } from '@fabrics/core/schema'
  *   judged by the embedded address
  * - the socket connects only to the addresses that were checked, so a DNS
  *   answer that changes between check and connect cannot reach a private host
- * - optional origin allowlist via `PASCAL_ALLOWED_ASSET_ORIGINS` (comma-separated)
+ * - optional origin allowlist via `FABRICS_ALLOWED_ASSET_ORIGINS` (comma-separated)
  *   - listed origins skip the port limit: an allowlisted origin may name any port
  *   - parsed by core's `allowedOriginsFrom`, the same reading as scene asset URLs
  * - max body size (default 20 MB) and request timeout (default 10 s)
@@ -186,7 +186,7 @@ function blocked(
   log: Record<string, unknown> = {},
 ): never {
   console.error(
-    `[pascal-mcp] safe_fetch_blocked ${JSON.stringify({ reason, url: loggableUrl(url), ...details, ...log })}`,
+    `[fabrics-mcp] safe_fetch_blocked ${JSON.stringify({ reason, url: loggableUrl(url), ...details, ...log })}`,
   )
   return protocolError(reason, { url: loggableUrl(url), ...details })
 }

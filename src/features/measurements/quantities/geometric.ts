@@ -84,7 +84,7 @@ export function geometricQuantitiesOfLevel(m: Measurements, levelId: string | nu
   return out
 }
 
-/** Quantités des dalles de la scène Pascal (`scene/slabMeasures.ts`, M19 B6). */
+/** Quantités des dalles de la scène Fabrics (`scene/slabMeasures.ts`, M19 B6). */
 export function slabQuantities(slabs: readonly SlabMeasure[]): QuantityResult[] {
   return slabs.flatMap((slab) => [
     result('slab.area', slab.area, slab.id, slab.levelId),

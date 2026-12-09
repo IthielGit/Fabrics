@@ -99,7 +99,7 @@ import { setWallSkirting } from './wall-skirting'
 
 /**
  * `author_scene`: a whole design, read by its author from the three.js module it wrote, handed
- * over as a payload and written as native Pascal nodes in one step. Not in AGENT_OPERATIONS: the
+ * over as a payload and written as native Fabrics nodes in one step. Not in AGENT_OPERATIONS: the
  * host compiles every module first (the MCP on its server, the chat in its worker) and passes the
  * results as `compiled`, keyed by the payload's item ids and, for an opening with code, by
  * `<wallId>/<index>`. Candidate ceiling points use `light/<level>/<index>` from
@@ -107,7 +107,7 @@ import { setWallSkirting } from './wall-skirting'
  * with the host's reason.
  *
  * The policy, decided with the owner: accept and report. Everything valid is written; every
- * defect comes back by the payload's own id with a reason; what Pascal fills in or drops is a
+ * defect comes back by the payload's own id with a reason; what Fabrics fills in or drops is a
  * sentence in `defaults`; what it writes but doubts is a `warning`. Its join rule snaps a wall
  * end within reach of another wall's centerline onto it, reported per wall. Ids are derived from the payload, so the same payload writes the same
  * scene.
@@ -201,7 +201,7 @@ export type AuthorSceneReport = {
   stairs: number
   /** Voids cut through a level's floor and the ceiling under it. */
   voids: number
-  /** Pascal's own roof segments, on the building's roof level. */
+  /** Fabrics's own roof segments, on the building's roof level. */
   roofSegments: number
   /** Units under the building, one per distinct name the rooms and the payload give. */
   units: number
@@ -215,7 +215,7 @@ export type AuthorSceneReport = {
   faceScripts: number
   /** The join rule applied: wall ends moved onto a centerline, with how far. */
   snapped: { id: string; end: 'start' | 'end'; movedM: number }[]
-  /** What Pascal filled in or dropped, one sentence per fact. */
+  /** What Fabrics filled in or dropped, one sentence per fact. */
   defaults: string[]
   /** Written, but doubtful: by the payload's id, with a code. */
   warnings: AuthorSceneDefect[]
@@ -301,7 +301,7 @@ function nearestOnSegment(p: readonly number[], a: readonly number[], b: readonl
 }
 
 /**
- * The bend Pascal stores (`curveOffset`) for an arc from start to end through a plan point: the
+ * The bend Fabrics stores (`curveOffset`) for an arc from start to end through a plan point: the
  * point's distance from the straight line, positive when it lies to the right looking from start
  * to end (away from the wall's left normal).
  */
@@ -378,7 +378,7 @@ function wallFootprint(wall: {
 
 /**
  * Where an item stands and which way it faces, so what rests on it (another item, a light) is
- * written in its frame: Pascal keeps a hosted thing's position relative to its host.
+ * written in its frame: Fabrics keeps a hosted thing's position relative to its host.
  */
 type Frame = { position: Vec3; yaw: number }
 
@@ -1022,7 +1022,7 @@ export function authorScene(
         })
       report.ids[w.spec.id] = node.id
       report.walls++
-      // ---------- its openings: along the arc on a curved wall, as Pascal places them ----------
+      // ---------- its openings: along the arc on a curved wall, as Fabrics places them ----------
       const length = curve ? getWallCurveLength(node) : dist(w.start, w.end)
       ;(w.spec.openings ?? []).forEach((o, i) => {
         const id = `${w.spec.id}/${i}`
@@ -1249,14 +1249,14 @@ export function authorScene(
       warn(
         `level/${index}`,
         'many_slabs',
-        `${slabs.length} slabs on "${level.name}": Pascal builds floor plates, caps and ceilings itself; a slab is a terrace, a platform, a balcony.`,
+        `${slabs.length} slabs on "${level.name}": Fabrics builds floor plates, caps and ceilings itself; a slab is a terrace, a platform, a balcony.`,
       )
     slabs.forEach((s, i) => {
       const id = `slab/${index}/${i}`
       const label = s.name ? `"${s.name}"` : `slab ${i}`
       const polygon = s.polygon as Vec2[]
       // A slab over a wall's footprint, higher than half the wall: a cap, which would lift the
-      // wall onto it. Pascal caps its walls itself.
+      // wall onto it. Fabrics caps its walls itself.
       const lifted = [...wallNodes.values()].find(
         (w) =>
           s.top > w.height / 2 &&
@@ -1273,7 +1273,7 @@ export function authorScene(
         defect(
           id,
           'slab_over_wall',
-          `${label} overlaps wall ${lifted.spec.id} with its top at ${metres(s.top)}, above half the wall's ${metres(lifted.height)}: it would lift the wall onto it. Pascal builds a wall's cap itself; fold it into the wall.`,
+          `${label} overlaps wall ${lifted.spec.id} with its top at ${metres(s.top)}, above half the wall's ${metres(lifted.height)}: it would lift the wall onto it. Fabrics builds a wall's cap itself; fold it into the wall.`,
         )
         return
       }
@@ -1417,7 +1417,7 @@ export function authorScene(
       draft[wallId] = { ...draft[wallId], ...sides } as AnyNode
   }
 
-  // ---------- rooms: Pascal's own derivation, then the payload's names and floors ----------
+  // ---------- rooms: Fabrics's own derivation, then the payload's names and floors ----------
   const { nodes: withZones, createdZoneIds } = migrateRoomZones(draft)
   const zones = createdZoneIds.map((id) => ZoneNode.parse(withZones[id]))
   for (const zone of zones) {
@@ -2305,7 +2305,7 @@ export function authorScene(
           defect(
             id,
             'light_unhosted',
-            'No item on this level to hold the light; Pascal keeps lights inside objects.',
+            'No item on this level to hold the light; Fabrics keeps lights inside objects.',
           )
           continue
         }

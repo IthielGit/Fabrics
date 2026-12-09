@@ -10,7 +10,7 @@ import { useEditorStore } from '../../stores/editorStore'
  * informations). Un clic ouvre l'onglet Contrôles, où chaque point se voit et se corrige.
  */
 interface PlanCheckBadgeProps {
-  /** Éditeur de Pascal (M19 A3) : ouvre son onglet Contrôles au lieu de celui de l'ancien panneau. */
+  /** Éditeur de Fabrics (M19 A3) : ouvre son onglet Contrôles au lieu de celui de l'ancien panneau. */
   onOpen?: () => void
 }
 
@@ -18,17 +18,17 @@ export default function PlanCheckBadge({ onOpen }: PlanCheckBadgeProps = {}) {
   const isPlan = useEditorStore((state) => state.project?.kind === 'plan')
   const elements = useEditorStore((state) => state.project?.document.elements)
   const levels = useEditorStore((state) => state.project?.document.levels)
-  const pascalQuantities = useEditorStore((state) => state.project?.document.pascalQuantities)
+  const sceneQuantities = useEditorStore((state) => state.project?.document.sceneQuantities)
   const setSidePanelTab = useEditorStore((state) => state.setSidePanelTab)
   // Recalculé un peu après la frappe : la pastille ne ralentit pas le glissement d'un mur.
   const deferredElements = useDeferredValue(elements)
 
   const count = useMemo(() => {
     if (!isPlan || !deferredElements) return 0
-    const document = { elements: deferredElements, levels, pascalQuantities }
+    const document = { elements: deferredElements, levels, sceneQuantities }
     const counts = countByGroup(planControls({ document, building: computeBuildingMeasurements(document) }))
     return counts.fix + counts.check
-  }, [isPlan, deferredElements, levels, pascalQuantities])
+  }, [isPlan, deferredElements, levels, sceneQuantities])
 
   if (count === 0) return null
   return (

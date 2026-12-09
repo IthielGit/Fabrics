@@ -1,15 +1,15 @@
 import type { XRWandAdapter } from '../../../xr/wand'
-import type { PascalXRWandBindings } from './bindings'
-import { usePascalXRWandItemsPanelModel } from './models/items-model'
-import { usePascalXRWandBuildModel } from './models/build-model'
-import { usePascalXRWandPaintModel } from './models/paint-model'
-import { usePascalXRWandSettingsModel } from './models/settings-model'
+import type { FabricsXRWandBindings } from './bindings'
+import { useFabricsXRWandItemsPanelModel } from './models/items-model'
+import { useFabricsXRWandBuildModel } from './models/build-model'
+import { useFabricsXRWandPaintModel } from './models/paint-model'
+import { useFabricsXRWandSettingsModel } from './models/settings-model'
 
-export function createPascalXRWandAdapter(bindings: PascalXRWandBindings): XRWandAdapter {
+export function createFabricsXRWandAdapter(bindings: FabricsXRWandBindings): XRWandAdapter {
   return {
-    useBuildModel: (options) => usePascalXRWandBuildModel(bindings, options),
-    useItemsModel: () => usePascalXRWandItemsPanelModel(bindings),
-    usePaintModel: () => usePascalXRWandPaintModel(bindings),
-    useSettingsModel: (options) => usePascalXRWandSettingsModel(bindings, options),
+    useBuildModel: (options) => useFabricsXRWandBuildModel(bindings, options),
+    useItemsModel: () => useFabricsXRWandItemsPanelModel(bindings),
+    usePaintModel: () => useFabricsXRWandPaintModel(bindings),
+    useSettingsModel: (options) => useFabricsXRWandSettingsModel(bindings, options),
   }
 }

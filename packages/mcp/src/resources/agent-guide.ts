@@ -2,9 +2,9 @@ import type { McpServer } from '@modelcontextprotocol/server'
 import type { SceneOperations } from '../operations'
 
 export const AGENT_GUIDE = [
-  '# Pascal MCP Agent Guide',
+  '# Fabrics MCP Agent Guide',
   '',
-  'You are editing Pascal architectural projects. The tools of this server read and edit them; the Pascal repository holds nothing an ordinary scene edit needs.',
+  'You are editing Fabrics architectural projects. The tools of this server read and edit them; the Fabrics repository holds nothing an ordinary scene edit needs.',
   '',
   'This guide is a glossary: what the concepts are, what each tool does, needs and returns, and what it refuses. It sets no order of work.',
   '',
@@ -75,7 +75,7 @@ export const AGENT_GUIDE = [
   '',
   '## Custom Designs',
   '',
-  '- A design (procedural item) is a JSON recipe: parameters, material slots and parts built from box, roundedBox, cylinder and ellipsoid shapes; version 2 adds extrude and revolve shapes, when/select options, and part trees with joints. `pascal://schema/design` holds its JSON Schema, rules and a worked example.',
+  '- A design (procedural item) is a JSON recipe: parameters, material slots and parts built from box, roundedBox, cylinder and ellipsoid shapes; version 2 adds extrude and revolve shapes, when/select options, and part trees with joints. `fabrics://schema/design` holds its JSON Schema, rules and a worked example.',
   '- `validate_design` is the authority on a design, and returns `valid`: it checks the rules JSON Schema cannot express, sweeps the parameter ranges, and measures bounds, parts, triangles, draw groups, datum contact and floating parts.',
   "- `place_design` takes a host that matches the design's mounting: a level (or slab or zone) or a design surface (`surfaceId`) for floor designs, a straight wall and `side` for wall-side designs, a ceiling for ceiling designs. It only creates; a refusal names what to change.",
   '',
@@ -99,9 +99,9 @@ export const AGENT_GUIDE = [
 export function registerAgentGuide(server: McpServer, _bridge: SceneOperations): void {
   server.registerResource(
     'agent-guide',
-    'pascal://agent-guide',
+    'fabrics://agent-guide',
     {
-      title: 'Pascal MCP agent guide',
+      title: 'Fabrics MCP agent guide',
       description:
         'Glossary for external agents: projects, drafts and versions, scene concepts, what the tools do and refuse, and the output contract.',
       mimeType: 'text/markdown',
@@ -119,11 +119,11 @@ export function registerAgentGuide(server: McpServer, _bridge: SceneOperations):
 
   server.registerResource(
     'agent-guide-legacy',
-    'pascal://agent/guide',
+    'fabrics://agent/guide',
     {
-      title: 'Pascal MCP agent guide',
+      title: 'Fabrics MCP agent guide',
       description:
-        'Legacy URI for the Pascal MCP agent guide; the same text as pascal://agent-guide.',
+        'Legacy URI for the Fabrics MCP agent guide; the same text as fabrics://agent-guide.',
       mimeType: 'text/markdown',
     },
     async (uri) => ({

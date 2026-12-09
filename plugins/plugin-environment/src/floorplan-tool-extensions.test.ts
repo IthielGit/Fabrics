@@ -5,7 +5,7 @@ import { pondDefinition } from './pond/definition'
 import { riverDefinition } from './river/definition'
 import { surfaceMaterialDefinition } from './surface-material/definition'
 
-const FLOORPLAN_EXTENSION = 'pascal:editor/floorplan'
+const FLOORPLAN_EXTENSION = 'fabrics:editor/floorplan'
 
 test('exposes a mountable floorplan tool in default and expert mode for every workflow', async () => {
   const workflows = [

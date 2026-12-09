@@ -18,14 +18,14 @@ import {
   nodeRegistry,
   normalizeWallCurveOffset,
   sampleFenceSpline,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { formatSceneLength } from '@fabrics/core/units'
 import { SliderControl } from '@fabrics/editor'
 
 export function FencePatternInfo({ node }: { node: FenceNode }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <p className="text-xs text-muted-foreground">
       {i18n._({
@@ -47,7 +47,7 @@ export function FencePicketRailProjectionEditor({
   node: FenceNode
   onUpdate: (patch: Partial<FenceNode>) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const max = maxFencePicketRailProjection(node.postSize)
   return (
     <SliderControl
@@ -75,7 +75,7 @@ export function FenceSurfaceEditor({
   node: FenceNode
   onUpdate: (patch: Partial<FenceNode>) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const nodes = useScene((state) => state.nodes)
   const levelId = findLevelAncestorId(node.id as AnyNodeId, nodes)
   const hosts = Object.values(nodes).filter(
@@ -190,7 +190,7 @@ export function FenceLengthEditor({
   node: FenceNode
   onUpdate: (patch: Partial<FenceNode>) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const length = getWallCurveLength(node)
 
   const handleChange = (newLength: number) => {
@@ -229,7 +229,7 @@ export function FenceCurveEditor({
   node: FenceNode
   onUpdate: (patch: Partial<FenceNode>) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const curveOffset = getClampedWallCurveOffset(node)
   const maxCurveOffset = getMaxWallCurveOffset(node)
 
@@ -283,7 +283,7 @@ export function FencePathEditor({
   node: FenceNode
   onUpdate: (patch: Partial<FenceNode>) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const path = node.path ?? []
   const tangents = path.map((_, i) => node.tangents?.[i] ?? null)
   const spanModes = path

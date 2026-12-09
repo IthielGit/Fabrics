@@ -15,7 +15,7 @@ import {
   type WindowNode,
   type ZoneNode,
 } from '@fabrics/core'
-import { convertIfcToPascal, type PascalSceneGraph } from '../src'
+import { convertIfcToFabrics, type FabricsSceneGraph } from '../src'
 import { loadScene } from './load-scene'
 
 // Converts the reference IFC files and loads them the way the editor and the
@@ -35,7 +35,7 @@ async function convert(name: string, transform?: (source: string) => string) {
   const data = transform
     ? new TextEncoder().encode(transform(new TextDecoder().decode(source)))
     : source
-  return convertIfcToPascal(data, undefined, { wasmPath })
+  return convertIfcToFabrics(data, undefined, { wasmPath })
 }
 
 const meta = (node: AnyNode) => (node.metadata ?? {}) as Record<string, unknown>
@@ -139,7 +139,7 @@ function openingWorldPoint(opening: DoorNode | WindowNode, nodes: Nodes): [numbe
   ]
 }
 
-const scenes = new Map<string, { raw: PascalSceneGraph; loaded: Nodes }>()
+const scenes = new Map<string, { raw: FabricsSceneGraph; loaded: Nodes }>()
 const FILES = [
   '01-duplex.ifc',
   '04-ifc-open-house.ifc',
@@ -308,7 +308,7 @@ describe('IFC import loads as room-first structure', () => {
       expect(opening.wallId).toBe(opening.parentId!)
     }
     // Joining corners moves wall starts; openings keep their plan position.
-    const unjoined = await convertIfcToPascal(
+    const unjoined = await convertIfcToFabrics(
       await readFile(`${fixtures}01-duplex.ifc`),
       undefined,
       {
@@ -345,14 +345,14 @@ describe('IFC import loads as room-first structure', () => {
 })
 
 describe('IFC wall reference lines', () => {
-  test('a layer set on a wall face becomes Pascal justification', async () => {
+  test('a layer set on a wall face becomes Fabrics justification', async () => {
     // The sample house partitions are centred (NEGATIVE, offset 47.5 of 95 mm);
     // an offset of 0 puts the IFC reference line on one face instead.
     const centred = await convert('10-sample-house.ifc')
     const faced = await convert('10-sample-house.ifc', (source) =>
       source.replaceAll('.AXIS2.,.NEGATIVE.,47.5,', '.AXIS2.,.NEGATIVE.,0.,'),
     )
-    const partitions = (graph: PascalSceneGraph) =>
+    const partitions = (graph: FabricsSceneGraph) =>
       ofType<WallNode>(graph.nodes, 'wall').filter((wall) => (wall.thickness ?? 0) < 0.1)
     expect(partitions(centred).every((wall) => wall.justification === undefined)).toBe(true)
     const justified = partitions(faced)

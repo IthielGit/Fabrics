@@ -1,5 +1,5 @@
 'use client'
-import { type AnyNodeId, usePascalI18n, useScene } from '@fabrics/core'
+import { type AnyNodeId, useEditorI18n, useScene } from '@fabrics/core'
 import { ActionMenuButton } from '@fabrics/editor'
 import { useViewer } from '@fabrics/viewer'
 import { DoorClosed, DoorOpen } from 'lucide-react'
@@ -11,7 +11,7 @@ import { toggleFenceGate } from './interaction'
  * never write the node.
  */
 export default function FenceGateActions() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selected = useViewer((s) => s.selection.selectedIds)
   const gate = useScene((s) => {
     const node = selected.length === 1 ? s.nodes[selected[0] as AnyNodeId] : undefined

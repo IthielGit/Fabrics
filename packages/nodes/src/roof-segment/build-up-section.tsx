@@ -3,7 +3,7 @@
 import {
   LUMBER_DEPTH,
   type MessageDescriptor,
-  type PascalI18n,
+  type EditorI18n,
   ROOFING_THICKNESS,
   type RoofBuildUp,
   type RoofingKind,
@@ -12,7 +12,7 @@ import {
   roofBuildUpPatch,
   UNDERLAYMENT_THICKNESS,
   type UnderlaymentKind,
-  usePascalI18n,
+  useEditorI18n,
 } from '@fabrics/core'
 import { ActionButton, PanelSection, SegmentedControl, SelectControl } from '@fabrics/editor'
 import { useState } from 'react'
@@ -115,7 +115,7 @@ const KIND_LABELS: Record<string, MessageDescriptor> = {
   ...LAYER_KIND_LABELS,
 }
 
-const kindLabel = (kind: string, i18n: PascalI18n) => {
+const kindLabel = (kind: string, i18n: EditorI18n) => {
   const label = KIND_LABELS[kind]
   return label ? i18n._(label) : kind
 }
@@ -135,7 +135,7 @@ function LayerNameField({
   layer: { kind: string; name?: string }
   onCommit: (name: string) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [draft, setDraft] = useState<string | null>(null)
   return (
     <label className="flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-border/50 bg-black/4 px-3 text-sm dark:bg-[#2C2C2E]">
@@ -164,7 +164,7 @@ function LayerNameField({
 }
 
 /** A layer as a line of the readout: its name, else its kind's. */
-const layerLabel = (layer: { kind: string; name?: string }, i18n: PascalI18n) =>
+const layerLabel = (layer: { kind: string; name?: string }, i18n: EditorI18n) =>
   layer.name ?? kindLabel(layer.kind, i18n)
 
 /**
@@ -181,7 +181,7 @@ function DrawnLayers({
   onUpdate: (patch: Partial<RoofSegmentNode>) => void
   unit: 'metric' | 'imperial'
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const drawn = roofBuildUpOfDeck(node.deckThickness)
   const { structure } = drawn
   return (
@@ -240,7 +240,7 @@ export function RoofBuildUpSection({
   onUpdate: (patch: Partial<RoofSegmentNode>) => void
   unit: 'metric' | 'imperial'
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const buildUp = node.buildUp
   const edit = (change: Partial<RoofBuildUp>) => {
     if (buildUp) onUpdate(roofBuildUpPatch(editedBuildUp(buildUp, change)))

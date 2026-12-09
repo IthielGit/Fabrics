@@ -62,7 +62,7 @@ export const wallMountedVanityDefinition = {
     for (const [id, patch] of liveOverrides) if (result[id as AnyNodeId]) result[id as AnyNodeId] = { ...result[id as AnyNodeId], ...patch } as AnyNode
     return result
   },
-  extensions: { 'pascal:editor/floorplan': { directDrag: true } },
+  extensions: { 'fabrics:editor/floorplan': { directDrag: true } },
   keyboardActions: {
     ...freestandingVanityDefinition.keyboardActions,
     r: {

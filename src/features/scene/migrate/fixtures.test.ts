@@ -1,8 +1,8 @@
 /**
- * Jeux de tests de référence (roadmap, phase Fabrics + Pascal) : HOUSE-01, HOUSE-02 et EDGE-01, dont
+ * Jeux de tests de référence (roadmap, phase Fabrics + Fabrics) : HOUSE-01, HOUSE-02 et EDGE-01, dont
  * les valeurs attendues sont dans `fixtures/<jeu>/spec.json` (calcul à la main relu par
  * l'utilisateur le 2026-11-18). M18 vérifie les métrés que Fabrics calcule déjà, sur le plan
- * **passé par la scène Pascal** ; volumes des murs, dalles et DQE viennent en M21 et M23.
+ * **passé par la scène Fabrics** ; volumes des murs, dalles et DQE viennent en M21 et M23.
  *
  * Les coordonnées des fixtures ont l'axe y vers le nord ; Fabrics a l'axe y vers le bas de l'écran.
  * Les surfaces, longueurs et périmètres n'en dépendent pas : les points sont repris tels quels.
@@ -22,12 +22,12 @@ import { DuplicateElementIdError, fabricsToScene } from './fromFabrics'
 const m2 = (mm2: number) => Math.round(mm2 / 1e4) / 100
 const m3 = (mm3: number) => Math.round(mm3 / 1e6) / 1000
 
-/** Plan → scène Pascal → chargement par Pascal → vue calculée : le chemin de tout plan à partir de M18. */
+/** Plan → scène Fabrics → chargement par Fabrics → vue calculée : le chemin de tout plan à partir de M18. */
 function viaScene(doc: FabricsDocument): FabricsDocument {
   return readPlan(settleScene(fabricsToScene(doc).scene))
 }
 
-describe('HOUSE-01 passé par la scène Pascal', () => {
+describe('HOUSE-01 passé par la scène Fabrics', () => {
   const s = spec('HOUSE-01')
   const doc = viaScene(house01())
   const { measurements: m } = computeBuildingMeasurements(doc).levels[0]
@@ -93,7 +93,7 @@ describe('HOUSE-01 passé par la scène Pascal', () => {
   })
 })
 
-describe('HOUSE-02 passé par la scène Pascal', () => {
+describe('HOUSE-02 passé par la scène Fabrics', () => {
   const s = spec('HOUSE-02')
   const doc = viaScene(house02())
   const building = computeBuildingMeasurements(doc)

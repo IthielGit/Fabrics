@@ -14,7 +14,7 @@ import {
 } from './corner-window'
 
 /**
- * A window that wraps the corner of a bay: Pascal had no corner window (a window ends at its wall
+ * A window that wraps the corner of a bay: Fabrics had no corner window (a window ends at its wall
  * and the corner stays solid). A corner window is two windows, one per wall, both running to the
  * corner and joined, the glass fused at the corner (or meeting at a thin post), at any angle the
  * walls make. What goes wrong, written first: a window stopping short of the corner; the two sides

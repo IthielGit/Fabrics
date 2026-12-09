@@ -11,7 +11,13 @@ export type ViewerConfig = {
   }
 }
 
-export const ASSETS_CDN_URL = 'https://editor.pascal.app'
+/**
+ * Origine des fichiers de l'éditeur (objets, matières, sons, icônes) : le site lui-même, qui les sert
+ * depuis `public/` (M24 bis, U10 : plus aucun chargement depuis le serveur de l'éditeur d'origine).
+ */
+export function assetsOrigin(): string {
+  return typeof location !== 'undefined' && location.origin !== 'null' ? location.origin : 'http://localhost'
+}
 
 let config: ViewerConfig = {}
 
@@ -23,15 +29,12 @@ export function configureViewer(options: ViewerConfig): void {
 /** Resolve at use time so browser hosts need neither Next nor a process polyfill. */
 export function getViewerConfig() {
   return {
-    assetsBaseUrl:
-      config.assetsBaseUrl ??
-      ((typeof process !== 'undefined' ? process.env.NEXT_PUBLIC_ASSETS_CDN_URL : undefined) ||
-        ASSETS_CDN_URL),
+    assetsBaseUrl: config.assetsBaseUrl ?? assetsOrigin(),
     storageUrl:
       config.storageUrl ??
       (typeof process !== 'undefined' ? process.env.NEXT_PUBLIC_SUPABASE_URL : undefined),
-    sfxBaseUrl: config.sfxBaseUrl ?? `${ASSETS_CDN_URL}/audios/sfx`,
-    iconsBaseUrl: config.iconsBaseUrl ?? `${ASSETS_CDN_URL}/icons`,
+    sfxBaseUrl: config.sfxBaseUrl ?? `${assetsOrigin()}/audios/sfx`,
+    iconsBaseUrl: config.iconsBaseUrl ?? `${assetsOrigin()}/icons`,
     decoders: {
       dracoPath:
         config.decoders?.dracoPath ?? 'https://www.gstatic.com/draco/versioned/decoders/1.5.5/',

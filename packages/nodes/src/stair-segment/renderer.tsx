@@ -77,7 +77,7 @@ export const StairSegmentRenderer = ({ node }: { node: StairSegmentNode }) => {
       userData={{
         slotIds: ['treads', 'body'],
         segmentIds: [node.id, node.id],
-        pascalExportRefusal:
+        fabricsExportRefusal:
           stairSegmentDetailError(node) ?? stairSegmentConstructionError(node, parentNode),
       }}
       {...handlers}

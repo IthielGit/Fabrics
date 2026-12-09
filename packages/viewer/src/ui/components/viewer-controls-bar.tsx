@@ -1,6 +1,6 @@
 'use client'
 
-import { emitter, type PascalI18n, usePascalI18n } from '@fabrics/core'
+import { emitter, type EditorI18n, useEditorI18n } from '@fabrics/core'
 import {
   Camera,
   Check,
@@ -36,7 +36,7 @@ import {
 } from '../primitives/dropdown-menu'
 import { TooltipProvider } from '../primitives/tooltip'
 import { ActionButton } from './action-button'
-import { FollowPascalToggle } from './follow-pascal-toggle'
+import { FollowAgentToggle } from './follow-agent-toggle'
 import { DaylightMenu, EdgesToggleItem, QualityMenu } from './render-settings-menu'
 import { SKY_DOCK_HEIGHT, SkyControl } from './sky-control'
 
@@ -51,7 +51,7 @@ const wallModeConfig = {
 
 function levelModeLabel(
   mode: 'stacked' | 'exploded' | 'solo' | 'manual',
-  i18n: PascalI18n,
+  i18n: EditorI18n,
 ): string {
   if (mode === 'stacked') return i18n._({ id: 'viewer.levels.stacked', message: 'Stacked' })
   if (mode === 'exploded') return i18n._({ id: 'viewer.levels.exploded', message: 'Exploded' })
@@ -59,7 +59,7 @@ function levelModeLabel(
   return i18n._({ id: 'viewer.levels.manual', message: 'Manual' })
 }
 
-function wallModeLabel(mode: keyof typeof wallModeConfig, i18n: PascalI18n): string {
+function wallModeLabel(mode: keyof typeof wallModeConfig, i18n: EditorI18n): string {
   if (mode === 'up') return i18n._({ id: 'viewer.walls.fullHeight', message: 'Full height' })
   if (mode === 'down') return i18n._({ id: 'viewer.walls.low', message: 'Low' })
   return i18n._({ id: 'viewer.walls.cutaway', message: 'Cutaway' })
@@ -81,7 +81,7 @@ function VisibilityMenu({
   canShowScans: boolean
   canShowGuides: boolean
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const showScans = useViewer((s) => s.showScans)
   const showGuides = useViewer((s) => s.showGuides)
   return (
@@ -133,7 +133,7 @@ function VisibilityMenu({
 // One "Display" button gathering shadows, camera projection, colors, render
 // mode, scene theme and edges.
 function DisplayMenu() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const cameraMode = useViewer((s) => s.cameraMode)
   const textures = useViewer((s) => s.textures)
   const shadows = useViewer((s) => s.shadows)
@@ -275,7 +275,7 @@ export const ViewerControlsBar = ({
   onDroneToggle,
   className,
 }: ViewerControlsBarProps) => {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const levelMode = useViewer((s) => s.levelMode)
   const wallMode = useViewer((s) => s.wallMode)
   const textures = useViewer((s) => s.textures)
@@ -437,8 +437,8 @@ export const ViewerControlsBar = ({
 
             <div className="mx-1 h-5 w-px bg-border/40" />
 
-            {/* Follow Pascal */}
-            <FollowPascalToggle className="hidden sm:inline-flex" tooltipClassName="dark" />
+            {/* Follow the assistant */}
+            <FollowAgentToggle className="hidden sm:inline-flex" tooltipClassName="dark" />
 
             {/* Camera actions */}
             <ActionButton

@@ -82,7 +82,7 @@ const MESH_DECIMALS = 5
 
 /**
  * IFC4 entity builders shared by the scene mapper. Keeps attribute order for
- * each entity in one place; the mapper only deals with Pascal semantics.
+ * each entity in one place; the mapper only deals with Fabrics semantics.
  */
 export class IfcModel {
   readonly step = new StepWriter()

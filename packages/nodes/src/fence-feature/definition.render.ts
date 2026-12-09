@@ -8,7 +8,7 @@ import { buildFenceFeatureGeometry } from './geometry'
 function bakeFenceGateClip(id: string, object: Object3D): AnimationClip | null {
   const tracks: QuaternionKeyframeTrack[] = []
   object.traverse((part) => {
-    const marker = part.userData.pascalFenceGateLeaf as { openRotationY?: number } | undefined
+    const marker = part.userData.sceneFenceGateLeaf as { openRotationY?: number } | undefined
     if (typeof marker?.openRotationY !== 'number' || Math.abs(marker.openRotationY) < 1e-5) return
     part.rotation.y = 0
     const closed = part.quaternion.clone()
@@ -41,7 +41,7 @@ export const fenceGateRenderDefinition: NodeRenderDefinition<
   },
   geometry: buildFenceFeatureGeometry,
   kind: 'fence-gate',
-  extensions: { 'pascal:viewer': { family: 'site' } },
+  extensions: { 'fabrics:viewer': { family: 'site' } },
   schema: FenceGateNode,
   exportAnimation: ({ node, object }) =>
     node.type === 'fence-gate' ? bakeFenceGateClip(node.id, object) : null,
@@ -71,7 +71,7 @@ export const fenceOpeningRenderDefinition: NodeRenderDefinition<
   },
   geometry: buildFenceFeatureGeometry,
   kind: 'fence-opening',
-  extensions: { 'pascal:viewer': { family: 'site' } },
+  extensions: { 'fabrics:viewer': { family: 'site' } },
   schema: FenceOpeningNode,
   defaults: () => {
     const { id, type, ...rest } = FenceOpeningNode.parse({})

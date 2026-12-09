@@ -8,7 +8,7 @@ import {
   getLocale,
   LevelNode,
   levelDisplayNumber,
-  PascalI18nProvider,
+  EditorI18nProvider,
   parseLocalizedNumber,
   registerCompiledMessages,
   registerMessages,
@@ -17,7 +17,7 @@ import {
   subscribe,
   translate,
   useLocale,
-  usePascalI18n,
+  useEditorI18n,
 } from '../index'
 
 afterEach(() => {
@@ -183,9 +183,9 @@ describe('message registry', () => {
       serverRefreshes += 1
     })
     renderToString(
-      <PascalI18nProvider i18n={serverScope}>
+      <EditorI18nProvider i18n={serverScope}>
         <span>server</span>
-      </PascalI18nProvider>,
+      </EditorI18nProvider>,
     )
 
     await registerMessages('fr', 'viewer', { 'test.after-server-render': 'Après' })
@@ -264,7 +264,7 @@ test('server rendering uses the selected locale for text and numbers', async () 
   const scope = createI18n({ locale: 'fr' })
 
   function Greeting() {
-    const i18n = usePascalI18n()
+    const i18n = useEditorI18n()
     const locale = useLocale()
     return (
       <span>
@@ -275,9 +275,9 @@ test('server rendering uses the selected locale for text and numbers', async () 
   }
 
   const serverHtml = renderToString(
-    <PascalI18nProvider i18n={scope}>
+    <EditorI18nProvider i18n={scope}>
       <Greeting />
-    </PascalI18nProvider>,
+    </EditorI18nProvider>,
   )
 
   expect(getLocale()).toBe('en')

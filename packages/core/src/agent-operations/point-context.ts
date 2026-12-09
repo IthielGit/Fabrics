@@ -84,7 +84,7 @@ export type PointAskSubmit = {
 }
 
 /**
- * The chat's answer to a submit. `busy`: Pascal is on a turn and the host does not queue asks, so
+ * The chat's answer to a submit. `busy`: Fabrics is on a turn and the host does not queue asks, so
  * the bubble keeps its words and says so.
  */
 export type PointAskSubmitResult =
@@ -95,7 +95,7 @@ export type PointAskSubmitResult =
 export type PointAskStatus = {
   askId: string
   turnId?: string
-} /** Pascal is on another turn: the ask waits as its own turn, never steered into it. */ & (
+} /** Fabrics is on another turn: the ask waits as its own turn, never steered into it. */ & (
   | { status: 'queued' }
   /** The turn started or its live sentence changed. */
   | { status: 'working'; sentence?: string }

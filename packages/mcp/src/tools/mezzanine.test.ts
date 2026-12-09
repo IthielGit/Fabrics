@@ -1,13 +1,13 @@
 import { expect, test } from 'vitest'
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
 import { SceneBridge } from '../bridge/scene-bridge'
-import { createPascalMcpServer } from '../server'
+import { createFabricsMcpServer } from '../server'
 
 test('create_mezzanine validates, derives, edits and deletes through intent with one undo per call', async () => {
   const bridge = new SceneBridge()
   bridge.setScene({}, [])
   bridge.loadDefault()
-  const server = createPascalMcpServer({ bridge })
+  const server = createFabricsMcpServer({ bridge })
   const client = new Client({ name: 'mezzanine-contract', version: '1' })
   const [serverTransport, clientTransport] = InMemoryTransport.createLinkedPair()
   await Promise.all([server.connect(serverTransport), client.connect(clientTransport)])
@@ -104,7 +104,7 @@ test('mezzanine MCP enforces immutable support and structured bounds, preserves 
   const bridge = new SceneBridge()
   bridge.setScene({}, [])
   bridge.loadDefault()
-  const server = createPascalMcpServer({ bridge })
+  const server = createFabricsMcpServer({ bridge })
   const client = new Client({ name: 'mezzanine-audit', version: '1' })
   const [a, b] = InMemoryTransport.createLinkedPair()
   await Promise.all([server.connect(a), client.connect(b)])
@@ -267,7 +267,7 @@ test('existing move, rotate and duplicate tools carry mezzanines inside their ho
   const f = mezzanineFixture()
   const bridge = new SceneBridge()
   bridge.setScene(f.nodes, [f.level.id])
-  const server = createPascalMcpServer({ bridge })
+  const server = createFabricsMcpServer({ bridge })
   const client = new Client({ name: 'mezzanine-transform', version: '1' })
   const [a, b] = InMemoryTransport.createLinkedPair()
   await Promise.all([server.connect(a), client.connect(b)])

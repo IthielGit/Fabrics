@@ -28,7 +28,7 @@ const intent = (source: Record<string, unknown>) =>
   Object.fromEntries(Object.entries(source).filter(([key]) => !COMPILE_OUTPUTS.includes(key)))
 
 /**
- * Between conversions Pascal rebuilds what it derives: the reconciler a derived surface's outline,
+ * Between conversions Fabrics rebuilds what it derives: the reconciler a derived surface's outline,
  * holes and openings, a script's compile on its new outline, the order of children. None of it is
  * a person's edit, so none of it may refuse the design's next revision; a person's cut-out in a
  * derived surface (`personView`), and any script code or params they changed, still are.
@@ -52,7 +52,7 @@ const asEdited = (value: unknown): unknown => {
 }
 
 /**
- * A node as a person edits it: without what Pascal derives on it, its children in any order, and
+ * A node as a person edits it: without what Fabrics derives on it, its children in any order, and
  * on a derived surface the holes they cut themselves.
  */
 function personView(node: AnyNode, owned: ReadonlySet<string>) {

@@ -105,7 +105,7 @@ describe('add_object exact', () => {
   const input = (extra: Record<string, unknown>) => ({
     ...z
       .object(addObjectTool.input)
-      .parse({ code: 'x', name: 'Table', reason: 'Pascal has no lacquered table.', ...extra }),
+      .parse({ code: 'x', name: 'Table', reason: 'Fabrics has no lacquered table.', ...extra }),
     compiled,
   })
 

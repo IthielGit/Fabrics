@@ -12,9 +12,9 @@ export type HouseNeighborhoodProps = Readonly<{ plans: readonly HousePlan[]; hei
 const FOUNDATION_HEIGHT = 0.18
 const FLAT_HEIGHT: (x: number, z: number) => number = () => 0
 
-/** Presentation-only LOD of the existing house plans. No Pascal nodes, CSG,
+/** Presentation-only LOD of the existing house plans. No Fabrics nodes, CSG,
  * transparent interiors, per-house geometry, BVHs, or shadow casters. */
-export function buildPascalHouseInstances(
+export function buildFabricsHouseInstances(
   plans: readonly HousePlan[],
   heightAt = FLAT_HEIGHT,
   root = new Group(),
@@ -152,8 +152,8 @@ export function buildPascalHouseInstances(
   return root
 }
 
-export function updatePascalHouseInstances(root: Group, plans: readonly HousePlan[], heightAt = FLAT_HEIGHT): void {
-  buildPascalHouseInstances(plans, heightAt, root)
+export function updateFabricsHouseInstances(root: Group, plans: readonly HousePlan[], heightAt = FLAT_HEIGHT): void {
+  buildFabricsHouseInstances(plans, heightAt, root)
 }
 
 export function HouseNeighborhood({ plans, heightAt = FLAT_HEIGHT }: HouseNeighborhoodProps) {
@@ -164,7 +164,7 @@ export function HouseNeighborhood({ plans, heightAt = FLAT_HEIGHT }: HouseNeighb
   }, [])
   const invalidate = useThree((state) => state.invalidate)
   useLayoutEffect(() => {
-    updatePascalHouseInstances(instances, plans, heightAt)
+    updateFabricsHouseInstances(instances, plans, heightAt)
     invalidate()
   }, [instances, invalidate, plans, heightAt])
   useEffect(() => () => { disposePrimitiveInstances(instances) }, [instances])

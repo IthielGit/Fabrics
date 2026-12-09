@@ -2,7 +2,7 @@
 
 import { formatCmValue, mToMm } from '@fabrics/core/units'
 import type { AnyNode, AnyNodeId } from '@fabrics/core'
-import { useLocale, usePascalI18n, useScene } from '@fabrics/core'
+import { useLocale, useEditorI18n, useScene } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { FloorplanDimensionHitsProvider } from '@fabrics/viewer/ui'
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
@@ -120,7 +120,7 @@ const OPEN_GRACE_MS = 600
 const stopPlanEvent = (event: { stopPropagation: () => void }) => event.stopPropagation()
 
 export function FloorplanDimensionEditOverlay(): React.ReactElement | null {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [target, setTarget] = useState<EditTarget | null>(null)
   const [draft, setDraft] = useState('')
   const [error, setError] = useState<string | null>(null)

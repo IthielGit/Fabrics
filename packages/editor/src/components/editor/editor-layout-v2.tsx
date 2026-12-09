@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { useIsMobile } from '@fabrics/viewer/ui'
 import { X } from 'lucide-react'
@@ -270,7 +270,7 @@ function ToolColumn({
   renderTabContent: (tabId: string) => ReactNode
   overlay?: ReactNode
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const width = useSidebarStore((s) => s.width)
   const setWidth = useSidebarStore((s) => s.setWidth)
   const setIsCollapsed = useSidebarStore((s) => s.setIsCollapsed)

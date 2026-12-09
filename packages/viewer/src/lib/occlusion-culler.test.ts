@@ -10,7 +10,7 @@ const opaque = new THREE.MeshStandardMaterial()
 
 function owned(kind: string, mesh: THREE.Mesh, id = `${kind}_${mesh.id}`) {
   const owner = new THREE.Group()
-  owner.userData = { kind, pascalId: id }
+  owner.userData = { kind, sceneNodeId: id }
   owner.add(mesh)
   return owner
 }
@@ -19,7 +19,7 @@ function owned(kind: string, mesh: THREE.Mesh, id = `${kind}_${mesh.id}`) {
 function scene(wallMaterial: THREE.Material = opaque) {
   const root = new THREE.Group()
   const level = new THREE.Group()
-  level.userData = { kind: 'level', pascalId: 'level_0' }
+  level.userData = { kind: 'level', sceneNodeId: 'level_0' }
   root.add(level)
   const wall = new THREE.Mesh(new THREE.BoxGeometry(10, 10, 0.2), wallMaterial)
   level.add(owned('wall', wall))

@@ -82,7 +82,7 @@ export type PrintLevelExportOptions = {
 function exportedIdentityIds(root: THREE.Object3D): Set<string> {
   const ids = new Set<string>()
   root.traverse((object) => {
-    const id = object.userData.pascalId
+    const id = object.userData.sceneNodeId
     if (typeof id === 'string') ids.add(id)
   })
   return ids
@@ -161,7 +161,7 @@ function pruneSceneToLevel(
   const removals: THREE.Object3D[] = []
 
   scene.traverse((object) => {
-    const id = object.userData.pascalId
+    const id = object.userData.sceneNodeId
     if (typeof id !== 'string') return
     const belongsToLevel =
       ownerByNodeId.get(id) === levelId &&
@@ -501,7 +501,7 @@ export async function exportSceneLevelsForPrint(
   return {
     data:
       format === '3mf'
-        ? createPrint3mf(packageParts, 'Pascal level parts')
+        ? createPrint3mf(packageParts, 'Fabrics level parts')
         : zipSync(files, { level: 0 }),
     report: {
       kind: 'print-level-export-report',

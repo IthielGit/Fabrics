@@ -6,7 +6,7 @@ import { AppHeader, AppShell, ICON_BUTTON } from '../components/shell/AppShell'
 import { readSoundsEnabled, writeSoundsEnabled } from '../features/settings/soundSetting'
 import { useT } from '../i18n/useT'
 
-/** Réglages de l'application, d'après `app/settings/page.tsx` de Pascal (M19 A1). */
+/** Réglages de l'application, d'après `app/settings/page.tsx` de Fabrics (M19 A1). */
 export default function SettingsPage() {
   const t = useT()
   const [sounds, setSounds] = useState(() => readSoundsEnabled())

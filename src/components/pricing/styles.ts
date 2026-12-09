@@ -1,4 +1,4 @@
-// Styles partagés des écrans de la bibliothèque de prix (thème de Pascal).
+// Styles partagés des écrans de la bibliothèque de prix (thème de Fabrics).
 export const FIELD_LABEL = 'mb-1 block text-xs font-medium text-muted-foreground'
 export const FIELD_INPUT =
   'w-full rounded-md border border-border bg-background px-2.5 py-1.5 text-sm text-foreground focus:border-ring focus:outline-none disabled:opacity-60'

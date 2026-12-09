@@ -2,13 +2,13 @@ import { describe, expect, test } from 'vitest'
 import { Client, InMemoryTransport, ProtocolErrorCode } from '@modelcontextprotocol/client'
 import { RETIRED_MCP_TOOLS } from '@fabrics/core/agent-tools'
 import { SceneBridge } from '../bridge/scene-bridge'
-import { createPascalMcpServer } from '../server'
+import { createFabricsMcpServer } from '../server'
 
 async function connect() {
   const bridge = new SceneBridge()
   bridge.setScene({}, [])
   bridge.loadDefault()
-  const server = createPascalMcpServer({ bridge })
+  const server = createFabricsMcpServer({ bridge })
   const [serverTransport, clientTransport] = InMemoryTransport.createLinkedPair()
   const client = new Client({ name: 'retired-tools-test', version: '0.0.0' })
   await Promise.all([server.connect(serverTransport), client.connect(clientTransport)])

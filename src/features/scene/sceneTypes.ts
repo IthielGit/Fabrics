@@ -1,10 +1,10 @@
 /**
- * Forme d'une scène Pascal telle que Fabrics l'enregistre et la convertit (ADR 0001, 0004).
+ * Forme d'une scène Fabrics telle que Fabrics l'enregistre et la convertit (ADR 0001, 0004).
  *
  * Les nœuds sont ceux de `@fabrics/core` (validés par ses schémas) ; leur type exact n'est pas
  * repris ici pour que la conversion reste un simple travail de données. Les propriétés propres à
  * Fabrics (ordre d'affichage, verrou, couleurs…) sont rangées dans `metadata.fabrics`, le sac libre
- * que Pascal garde au chargement et à l'enregistrement.
+ * que Fabrics garde au chargement et à l'enregistrement.
  */
 
 export interface SceneNodeData {
@@ -18,7 +18,7 @@ export interface SceneNodeData {
   [field: string]: unknown
 }
 
-/** Scène d'un projet Plan (même forme que `SceneSnapshot` de Pascal, réduite à ses nœuds). */
+/** Scène d'un projet Plan (même forme que `SceneSnapshot` de Fabrics, réduite à ses nœuds). */
 export interface PlanScene {
   nodes: Record<string, SceneNodeData>
   rootNodeIds: string[]
@@ -33,9 +33,9 @@ export interface FabricsNodeMeta {
   /** Niveau, seulement s'il ne se déduit pas du parent : `null` = commun à tous les niveaux,
    * texte = niveau absent du document (conservé tel quel). */
   levelId?: string | null
-  /** Champs communs non portés par Pascal (`x`, `y` en m ; `rotation` en degrés). */
+  /** Champs communs non portés par Fabrics (`x`, `y` en m ; `rotation` en degrés). */
   base?: { x?: number; y?: number; rotation?: number; opacity?: number; locked?: boolean }
-  /** Autres propriétés Fabrics sans équivalent Pascal (couleur, style, matériau…). */
+  /** Autres propriétés Fabrics sans équivalent Fabrics (couleur, style, matériau…). */
   props?: Record<string, unknown>
   /** Murs : rang du côté dans la polyligne d'origine. */
   segment?: number

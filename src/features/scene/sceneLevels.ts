@@ -11,7 +11,7 @@ export function levelNodeOf(node: SceneNodeData, nodes: Nodes): SceneNodeData | 
 
 /**
  * Niveau Fabrics d'un nœud : identifiant du niveau Fabrics de son niveau ancêtre, sinon celui du
- * nœud de niveau de Pascal ; `null` hors de tout niveau.
+ * nœud de niveau de Fabrics ; `null` hors de tout niveau.
  */
 export function fabricsLevelIdOf(node: SceneNodeData, nodes: Nodes): string | null {
   const level = levelNodeOf(node, nodes)

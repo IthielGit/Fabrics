@@ -4,7 +4,7 @@ import {
   type AnyNode,
   formatNumber,
   nodeRegistry,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { formatSceneLength } from '@fabrics/core/units'
@@ -12,7 +12,7 @@ import { pipeCollarOccupied } from '../pipe-segment/collar-connection'
 import { activatePipeCollarContinuation } from '../pipe-segment/continuation'
 
 export default function PipeCollarInspector({ node }: { node: AnyNode }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const nodes = useScene((state) => state.nodes)
   const ports = nodeRegistry.get(node.type)?.ports?.(node) ?? []
   const pipePorts = ports.filter((port) => port.system === 'waste' || port.system === 'vent')

@@ -7,7 +7,7 @@ import { plantPaintHints } from './editor/paint-hints'
 export const plantDefinition: NodeDefinition<typeof PlantNode> = {
   kind: PLANT_KIND,
   schemaVersion: 1,
-  extensions: { 'pascal:editor/floorplan': { directDrag: true, tool: () => import('./editor/floorplan-tool') } },
+  extensions: { 'fabrics:editor/floorplan': { directDrag: true, tool: () => import('./editor/floorplan-tool') } },
   schema: PlantNode,
   category: 'furnish',
   snapProfile: 'item',

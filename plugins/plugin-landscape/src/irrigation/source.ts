@@ -29,7 +29,7 @@ export const irrigationSourceDefinition: NodeDefinition<typeof IrrigationSourceN
   kind: 'landscape:irrigation-source', schemaVersion: 1, schema: IrrigationSourceNode, category: 'utility', snapProfile: 'item', distributionRole: 'equipment',
   connectedMove: movedEquipmentPlan, floorplanMoveTarget: irrigationEquipmentMove,
   tool: () => import('./equipment-tool'),
-  extensions: { 'pascal:editor/floorplan': { directDrag: true, tool: () => import('./equipment-floorplan-tool') } },
+  extensions: { 'fabrics:editor/floorplan': { directDrag: true, tool: () => import('./equipment-floorplan-tool') } },
   floorplanAffordances: { 'irrigation-handle': createIrrigationHandleAffordance() },
   affordanceTools: { selection: () => import('./selection') },
   defaults: () => { const { id: _id, type: _type, ...rest } = IrrigationSourceNode.parse({}); return rest },

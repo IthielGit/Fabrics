@@ -33,7 +33,7 @@ interface ProjectCardBaseProps {
   children?: ReactNode
 }
 
-/** Carte d'un projet, d'après `scene-card.tsx` de Pascal : miniature en 16/9, nom, date, menu. */
+/** Carte d'un projet, d'après `scene-card.tsx` de Fabrics : miniature en 16/9, nom, date, menu. */
 export default function ProjectCardBase({ project, menuItems, children }: ProjectCardBaseProps) {
   const t = useT()
   const isPlan = project.kind === 'plan'

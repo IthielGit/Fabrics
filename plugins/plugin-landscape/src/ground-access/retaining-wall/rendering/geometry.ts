@@ -224,7 +224,7 @@ export function buildRetainingWallGeometry(node: RetainingWallNode, ctx: Geometr
           biased.polygonOffset = true
           biased.polygonOffsetFactor = factor
           biased.polygonOffsetUnits = factor
-          delete biased.userData.__pascalCachedMaterial
+          delete biased.userData.__fabricsCachedMaterial
           biasedMaterials.set(key, biased)
         }
         return biased

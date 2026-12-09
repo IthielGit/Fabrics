@@ -107,7 +107,7 @@ function createWeatherSurfaceResources(): WeatherSurfaceResources {
   const root = new Group()
   root.name = 'environment-weather-surfaces'
   root.userData = {
-    pascalExport: 'strip',
+    fabricsExport: 'strip',
     effect: 'ground-and-structure weather overlays',
   }
   return {
@@ -134,7 +134,7 @@ function isDrawableSurface(object: Object3D, presentation = false): object is Su
     return false
   }
   if (
-    (!presentation && object.userData.pascalExport === 'strip') ||
+    (!presentation && object.userData.fabricsExport === 'strip') ||
     object.userData.__weatherSurfaceOverlay
   ) {
     return false
@@ -225,7 +225,7 @@ function createSurfaceOverlay(
   overlay.raycast = NO_RAYCAST
   overlay.renderOrder = source.renderOrder + 1
   overlay.userData = {
-    pascalExport: 'strip',
+    fabricsExport: 'strip',
     __weatherSurfaceOverlay: true,
     sourceName: source.name,
     sourceUuid: source.uuid,

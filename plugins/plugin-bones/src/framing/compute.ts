@@ -159,7 +159,7 @@ export function wallConstruction(
 // store snapshot on every scene edit — identical (nodes, config) references
 // return the cached result. Keyed by config (WeakMap) so a multi-storey
 // scene with an X-ray node per level doesn't thrash a single slot every
-// frame (verify round advisory). Pascal's stores hand out immutable
+// frame (verify round advisory). Fabrics's stores hand out immutable
 // snapshots, so reference equality is a safe cache key.
 const memo = new WeakMap<
   FramingNode,

@@ -20,7 +20,7 @@ export async function runBlenderLocally(input: {
   params?: Record<string, GeometryScriptParamValue>
   timeoutMs?: number
 }): Promise<BlenderRun> {
-  const directory = await mkdtemp(join(tmpdir(), 'pascal-bpy-'))
+  const directory = await mkdtemp(join(tmpdir(), 'fabrics-bpy-'))
   try {
     await writeFile(
       join(directory, 'request.json'),

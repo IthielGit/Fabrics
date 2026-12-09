@@ -130,7 +130,7 @@ export function sectionBounds(source: Source = sceneRegistry.nodes): Box3 | null
   const walk = (object: Object3D, ownerExcluded: boolean) => {
     if (
       object.type.endsWith('Helper') ||
-      object.userData.pascalExport === 'strip' ||
+      object.userData.fabricsExport === 'strip' ||
       object.userData.glbBatch
     )
       return

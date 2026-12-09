@@ -6,7 +6,7 @@ import type { XRWandSettingRow, XRWandSettingsModel } from '../../../../xr/wand'
 
 const VERBS = ['raise', 'lower', 'flatten', 'smooth'] as const
 
-export function usePascalXRWandTerrainModel(): XRWandSettingsModel {
+export function useFabricsXRWandTerrainModel(): XRWandSettingsModel {
   const verb = useEditor((state) => state.terrainVerb)
   const brush = useEditor((state) => state.terrainBrush)
   const flattenTarget = useEditor((state) => state.terrainFlattenTarget)

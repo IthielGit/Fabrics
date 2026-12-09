@@ -1,9 +1,9 @@
-import type { PascalI18n, RoofType, StairSegmentNode, ZoneNode } from '@fabrics/core'
+import type { EditorI18n, RoofType, StairSegmentNode, ZoneNode } from '@fabrics/core'
 
 /** Names a layer row shows (and its drag preview) until the user renames it. */
 
 export function zoneDefaultName(
-  i18n: PascalI18n,
+  i18n: EditorI18n,
   zone: { spaceRole?: ZoneNode['spaceRole'] } | undefined,
   area: string,
 ): string {
@@ -12,11 +12,11 @@ export function zoneDefaultName(
     : i18n._({ id: 'editor.layers.defaultName.zone', message: 'Zone ({area})', values: { area } })
 }
 
-export function slabDefaultName(i18n: PascalI18n, area: string): string {
+export function slabDefaultName(i18n: EditorI18n, area: string): string {
   return i18n._({ id: 'editor.layers.defaultName.slab', message: 'Slab ({area})', values: { area } })
 }
 
-export function ceilingDefaultName(i18n: PascalI18n, area: string): string {
+export function ceilingDefaultName(i18n: EditorI18n, area: string): string {
   return i18n._({
     id: 'editor.layers.defaultName.ceiling',
     message: 'Ceiling ({area})',
@@ -24,7 +24,7 @@ export function ceilingDefaultName(i18n: PascalI18n, area: string): string {
   })
 }
 
-export function roofDefaultName(i18n: PascalI18n, count: number): string {
+export function roofDefaultName(i18n: EditorI18n, count: number): string {
   return i18n._({
     id: 'editor.layers.defaultName.roof',
     message: 'Roof ({count, plural, one {# segment} other {# segments}})',
@@ -32,7 +32,7 @@ export function roofDefaultName(i18n: PascalI18n, count: number): string {
   })
 }
 
-export function staircaseDefaultName(i18n: PascalI18n, count: number): string {
+export function staircaseDefaultName(i18n: EditorI18n, count: number): string {
   return i18n._({
     id: 'editor.layers.defaultName.staircase',
     message: 'Staircase ({count, plural, one {# segment} other {# segments}})',
@@ -41,7 +41,7 @@ export function staircaseDefaultName(i18n: PascalI18n, count: number): string {
 }
 
 export function roofSegmentDefaultName(
-  i18n: PascalI18n,
+  i18n: EditorI18n,
   roofType: RoofType,
   width: number,
   depth: number,
@@ -55,7 +55,7 @@ export function roofSegmentDefaultName(
 }
 
 export function stairSegmentDefaultName(
-  i18n: PascalI18n,
+  i18n: EditorI18n,
   segmentType: StairSegmentNode['segmentType'],
   width: number,
   length: number,

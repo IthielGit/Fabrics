@@ -1,6 +1,6 @@
 'use client'
 
-import { PascalI18nProvider, usePascalI18n } from '@fabrics/core'
+import { EditorI18nProvider, useEditorI18n } from '@fabrics/core'
 import { Html as DreiHtml } from '@react-three/drei'
 import { type ComponentProps, forwardRef } from 'react'
 
@@ -15,10 +15,10 @@ export const LocalizedHtml = forwardRef<
   HTMLDivElement,
   Omit<ComponentProps<typeof DreiHtml>, 'ref'>
 >(function LocalizedHtml({ children, ...props }, ref) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <DreiHtml {...props} ref={ref}>
-      <PascalI18nProvider i18n={i18n}>{children}</PascalI18nProvider>
+      <EditorI18nProvider i18n={i18n}>{children}</EditorI18nProvider>
     </DreiHtml>
   )
 })

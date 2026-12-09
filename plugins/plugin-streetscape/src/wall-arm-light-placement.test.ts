@@ -6,7 +6,7 @@ import {
   WALL_CURSOR_POINT_BOUNDS,
 } from './wall-arm-light-placement'
 
-describe('wall-arm Pascal wall hosting', () => {
+describe('wall-arm Fabrics wall hosting', () => {
   const wall = WallNode.parse({
     start: [0, 0],
     end: [4, 0],

@@ -5,11 +5,11 @@ import ReadOnlyViewer from '../components/editor/ReadOnlyViewer'
 import { useComments } from '../components/editor/useComments'
 import { useProjectLoader } from '../components/editor/useProjectLoader'
 import { t } from '../i18n/t'
-import PascalReadOnlyBar from '../pascal/PascalReadOnlyBar'
+import PlanReadOnlyBar from '../editor-host/PlanReadOnlyBar'
 import { useEditorStore } from '../stores/editorStore'
 
-// Un plan s'ouvre en lecture seule dans l'éditeur de Pascal (M19 A7) ; un Visuel garde sa page.
-const PascalReadOnly = lazy(() => import('../pascal/PascalReadOnly'))
+// Un plan s'ouvre en lecture seule dans l'éditeur de Fabrics (M19 A7) ; un Visuel garde sa page.
+const PlanReadOnly = lazy(() => import('../editor-host/PlanReadOnly'))
 
 /**
  * Projet d'un autre compte ouvert en lecture seule (rôle « lecteur »). Rien n'est enregistré
@@ -28,7 +28,7 @@ export default function SharedProjectPage({ projectId }: { projectId: string }) 
   if (state === 'ready' && useEditorStore.getState().project?.kind === 'plan') {
     return (
       <Suspense fallback={<p className="editor-shell p-8 text-muted-foreground">{t('common.loading')}</p>}>
-        <PascalReadOnly banner={<PascalReadOnlyBar />} history comments />
+        <PlanReadOnly banner={<PlanReadOnlyBar />} history comments />
       </Suspense>
     )
   }

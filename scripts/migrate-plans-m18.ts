@@ -1,4 +1,4 @@
-// Conversion de tous les projets Plan de Supabase au format scène Pascal (M18, plan point 3 B).
+// Conversion de tous les projets Plan de Supabase au format scène Fabrics (M18, plan point 3 B).
 //
 //   npm run migrate:plans               essai à blanc : lit tout, n'écrit rien, rapport par projet
 //   npm run migrate:plans -- --apply    écrit les projets « prêts » (après l'accord de l'utilisateur)

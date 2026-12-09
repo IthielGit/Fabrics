@@ -93,7 +93,7 @@ describe('wall assemblies in IFC', () => {
         expect(layers.find((l) => l.material === 'wood')?.category).toBe('LoadBearing')
       }
 
-      // IFC layer 1 sits on Pascal's front face (+n), so the stack starts at
+      // IFC layer 1 sits on Fabrics's front face (+n), so the stack starts at
       // the stucco when the front face is exterior and at the drywall when
       // the back face is. Reversing one wall puts walls on both sides.
       const sides = new Set(walls.map((w) => resolveWallExteriorSide(w)))

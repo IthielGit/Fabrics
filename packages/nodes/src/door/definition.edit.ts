@@ -221,7 +221,7 @@ export const doorEditContribution: NodeEditContribution<typeof DoorNode> = {
   snapProfile: 'item',
   facingIndicator: true,
   extensions: {
-    'pascal:editor/floorplan': {
+    'fabrics:editor/floorplan': {
       contextualDimensions: buildDoorContextualDimensions,
       // Swap hinge / swing side from the action bar, in 2D and 3D.
       actionMenu: { actions: () => import('./actions') },

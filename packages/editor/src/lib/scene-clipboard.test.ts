@@ -625,7 +625,7 @@ describe('scene clipboard', () => {
     }))
 
     expect(copySelectedNodesToEditorClipboard([wall.id])).toBe(true)
-    expect(systemClipboardText).toContain('pascal.scene-nodes')
+    expect(systemClipboardText).toContain('fabrics.scene-nodes')
 
     useScene.setState({
       materials: {},
@@ -928,7 +928,7 @@ describe('scene clipboard', () => {
       parentId: 'column_clipboard-cycle',
     })
     const text = JSON.stringify({
-      kind: 'pascal.scene-nodes',
+      kind: 'fabrics.scene-nodes',
       version: 1,
       payload: {
         ...getEditorClipboardSnapshot(),

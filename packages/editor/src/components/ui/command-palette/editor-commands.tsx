@@ -4,7 +4,7 @@ import {
   type AnyNodeId,
   type LevelNode,
   type UnitNode,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
@@ -55,7 +55,7 @@ import useEditor from '../../../store/use-editor'
 import { useCommandPalette } from './index'
 
 export function EditorCommands() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const register = useCommandRegistry((s) => s.register)
   const { navigateTo, setInputValue, setOpen } = useCommandPalette()
 

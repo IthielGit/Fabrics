@@ -105,7 +105,7 @@ export default function WallSplitTool(_props: { node: AnyNode }) {
             key={index}
             position={[point.x, 0, point.y]}
             rotation={[0, -Math.atan2(tangent.y, tangent.x), 0]}
-            userData={{ testId: 'pascal-split-marker', valid: preview.valid }}
+            userData={{ testId: 'fabrics-split-marker', valid: preview.valid }}
           >
             <mesh
               layers={EDITOR_LAYER}

@@ -8,7 +8,7 @@ import { AgentRefusal } from '../agent-tools/refusal'
 
 export type HostedServiceRequest = {
   action: HostedServiceAction
-  /** Absent: the person acts in Pascal's own Studio, not through a plugin's grant. */
+  /** Absent: the person acts in Fabrics's own Studio, not through a plugin's grant. */
   pluginId?: string
   projectId?: string
   maxCredits?: number

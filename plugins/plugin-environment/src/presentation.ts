@@ -2,8 +2,8 @@ import type { ViewerPresentationContribution } from '@fabrics/viewer'
 import { environmentPresentationConfiguration } from './presentation-configuration'
 
 export const environmentPresentation: ViewerPresentationContribution = {
-  id: 'pascal:environment:presentation',
-  pluginId: 'pascal:environment',
+  id: 'fabrics:environment:presentation',
+  pluginId: 'fabrics:environment',
   component: () => import('./presentation-runtime'),
   staticExport: {
     label: 'Surroundings',

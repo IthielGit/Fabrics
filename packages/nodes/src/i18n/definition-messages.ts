@@ -709,7 +709,7 @@ export const definitionMessages = [
   /* i18n */ { id: "node.gutter.label", message: "Gutter" },
   /* i18n */ { id: "node.hvacEquipment.description", message: "Furnace, air handler, or condenser — duct runs connect to its supply/return collars." },
   /* i18n */ { id: "node.hvacEquipment.label", message: "HVAC Unit" },
-  /* i18n */ { id: "node.importedMesh.description", message: "Geometry preserved from an imported model when no native Pascal shape exists." },
+  /* i18n */ { id: "node.importedMesh.description", message: "Geometry preserved from an imported model when no native Fabrics shape exists." },
   /* i18n */ { id: "node.importedMesh.label", message: "Imported Mesh" },
   /* i18n */ { id: "node.item.description", message: "A catalog-backed item (furniture, fixtures, decorations)." },
   /* i18n */ { id: "node.item.label", message: "Item" },

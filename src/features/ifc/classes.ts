@@ -1,5 +1,5 @@
 /**
- * Classes IFC des éléments d'un plan Fabrics (M22, 22.1). L'IFC est écrit par l'exportateur de Pascal
+ * Classes IFC des éléments d'un plan Fabrics (M22, 22.1). L'IFC est écrit par l'exportateur de Fabrics
  * (IFC4, D22-1, D22-4) : chaque nœud de la scène devient la classe donnée ici. Cette table dit aussi
  * le code Uniclass 2015 de la classe (D22-2), le jeu de quantités standard rempli avec les quantités
  * de métré (D22-7) et la catégorie Revit attendue à l'ouverture (D22-3, non essayé dans Revit).
@@ -12,7 +12,7 @@ export interface UniclassCode {
 }
 
 export interface IfcClassRule {
-  /** Type du nœud de la scène Pascal. */
+  /** Type du nœud de la scène Fabrics. */
   nodeType: string
   /** Élément Fabrics correspondant (texte de la documentation). */
   fabrics: string

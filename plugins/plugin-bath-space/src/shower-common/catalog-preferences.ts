@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from 'react'
 
-const storageKey = 'pascal:bathspace:catalog:v1'
+const storageKey = 'fabrics:bathspace:catalog:v1'
 type Preferences = { recent: string[] }
 const empty: Preferences = { recent: [] }
 let snapshot = empty

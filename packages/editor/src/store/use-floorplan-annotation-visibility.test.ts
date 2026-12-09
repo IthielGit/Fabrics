@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
-const STORAGE_KEY = 'pascal-floorplan-annotation-visibility'
+const STORAGE_KEY = 'fabrics-floorplan-annotation-visibility'
 const savedWindow = Object.getOwnPropertyDescriptor(globalThis, 'window')
 afterEach(() => {
   if (savedWindow) Object.defineProperty(globalThis, 'window', savedWindow)

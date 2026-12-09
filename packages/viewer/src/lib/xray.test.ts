@@ -24,31 +24,31 @@ beforeEach(() => {
     nodeRegistry._register({
       kind,
       schemaVersion: 1,
-      extensions: { 'pascal:viewer': { family } },
+      extensions: { 'fabrics:viewer': { family } },
     } as never)
 })
 afterEach(() => restore())
 
 function fixture(hosted = false) {
   const root = new Group()
-  root.userData = { kind: 'level', pascalId: 'level_0' }
+  root.userData = { kind: 'level', sceneNodeId: 'level_0' }
   const material = new MeshBasicMaterial()
   const wall = new Mesh(new BoxGeometry(), material)
   wall.castShadow = true
-  wall.userData = { kind: 'wall', pascalId: 'wall_0' }
+  wall.userData = { kind: 'wall', sceneNodeId: 'wall_0' }
   const item = new Mesh(new BoxGeometry(), material)
   item.castShadow = true
-  item.userData = { kind: 'item', pascalId: 'item_0' }
+  item.userData = { kind: 'item', sceneNodeId: 'item_0' }
   root.add(wall)
   if (hosted) wall.add(item)
   else root.add(item)
   const nodes = Object.fromEntries(
     [root, wall, item].map((object) => [
-      object.userData.pascalId,
-      { id: object.userData.pascalId, type: object.userData.kind } as AnyNode,
+      object.userData.sceneNodeId,
+      { id: object.userData.sceneNodeId, type: object.userData.kind } as AnyNode,
     ]),
   )
-  const owner = (object: Group) => nodes[object.userData.pascalId]
+  const owner = (object: Group) => nodes[object.userData.sceneNodeId]
   return { root, wall, item, owner }
 }
 

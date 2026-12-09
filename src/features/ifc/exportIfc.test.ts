@@ -1,5 +1,5 @@
 /**
- * M22, 22.2 : export IFC4 d'un plan par l'exportateur de Pascal, avec les ajouts de Fabrics
+ * M22, 22.2 : export IFC4 d'un plan par l'exportateur de Fabrics, avec les ajouts de Fabrics
  * (contour des pièces, dalle de niveau, quantités de M21, propriété `Fabrics`, Uniclass).
  */
 import { describe, expect, it } from 'vitest'

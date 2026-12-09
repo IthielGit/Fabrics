@@ -461,9 +461,9 @@ describe('SceneBridge', () => {
 
     test('loadJSON preserves explicit plugin installs', () => {
       const snap = bridge.exportJSON()
-      bridge.loadJSON({ ...snap, installedPlugins: ['pascal:trees'] })
+      bridge.loadJSON({ ...snap, installedPlugins: ['fabrics:trees'] })
 
-      expect(bridge.exportJSON().installedPlugins).toEqual(['pascal:trees'])
+      expect(bridge.exportJSON().installedPlugins).toEqual(['fabrics:trees'])
     })
 
     // `setScene` resets `collections` and `materials` to `{}` unless they are

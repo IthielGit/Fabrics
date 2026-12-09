@@ -7,7 +7,7 @@ import {
   createZone,
   duplicateZone,
   LevelNode,
-  type PascalI18n,
+  type EditorI18n,
   registerMessages,
   setLocale,
   useScene,
@@ -44,8 +44,8 @@ const square = (x: number): [number, number][] => [
 ]
 
 const seeded = new Set(['zone_existing', 'zone_new'])
-let english: PascalI18n
-let french: PascalI18n
+let english: EditorI18n
+let french: EditorI18n
 
 beforeAll(async () => {
   // A reviewed French pack for the names these paths touch.
@@ -90,7 +90,7 @@ const zonesOn = (level: string) =>
   )
 
 /** Runs `write` with the UI in `locale` and returns the names it stored. */
-function storedBy(locale: 'en' | 'fr', write: (i18n: PascalI18n) => void) {
+function storedBy(locale: 'en' | 'fr', write: (i18n: EditorI18n) => void) {
   seed()
   setLocale(locale)
   write(locale === 'en' ? english : french)
@@ -108,18 +108,18 @@ function storedBy(locale: 'en' | 'fr', write: (i18n: PascalI18n) => void) {
   } as Record<string, string | undefined> & { created: string[] }
 }
 
-function expectSameEnglish(write: (i18n: PascalI18n) => void) {
+function expectSameEnglish(write: (i18n: EditorI18n) => void) {
   const inEnglish = storedBy('en', write)
   const inFrench = storedBy('fr', write)
   expect(inFrench).toEqual(inEnglish)
   return inEnglish
 }
 
-const sectionsFor = (i18n: PascalI18n, zoneId: string) =>
+const sectionsFor = (i18n: EditorI18n, zoneId: string) =>
   localizedRoomNameSections(roomNameSections(useScene.getState().nodes, zoneId), i18n)
 
 /** Types `text` in the panel field and picks the suggestion shown as `label`. */
-const pick = (i18n: PascalI18n, zoneId: string, text: string, label = text) => {
+const pick = (i18n: EditorI18n, zoneId: string, text: string, label = text) => {
   const option = roomNameOptions(text, sectionsFor(i18n, zoneId)).options.find(
     (row) => row.kind === 'suggestion' && row.label === label,
   )
@@ -127,19 +127,19 @@ const pick = (i18n: PascalI18n, zoneId: string, text: string, label = text) => {
   commitRoomNamePick(zoneId, nameOf(zoneId) ?? '', option, i18n)
 }
 /** Types `text` in the panel field and clicks its 'Use "…"' row. */
-const useTyped = (i18n: PascalI18n, zoneId: string, text: string) => {
+const useTyped = (i18n: EditorI18n, zoneId: string, text: string) => {
   const typed = roomNameOptions(text, sectionsFor(i18n, zoneId)).typed
   if (!typed) throw new Error(`no typed row for ${text}`)
   commitRoomNamePick(zoneId, nameOf(zoneId) ?? '', typed, i18n)
 }
 /** Edits the field from what it shows, then blurs it or presses Enter on the typed row. */
-const edit = (i18n: PascalI18n, zoneId: string, draft: (shown: string) => string) => {
+const edit = (i18n: EditorI18n, zoneId: string, draft: (shown: string) => string) => {
   const stored = nameOf(zoneId) ?? ''
   const shown = displayRoomName(stored, i18n)
   commitRoomNameEdit(zoneId, stored, shown, draft(shown), i18n)
 }
 /** Types `text` in the panel field and presses Enter: the active row, as the field does. */
-const enter = (i18n: PascalI18n, zoneId: string, text: string) => {
+const enter = (i18n: EditorI18n, zoneId: string, text: string) => {
   const stored = nameOf(zoneId) ?? ''
   const { options, active } = roomNameOptions(text, sectionsFor(i18n, zoneId), true, stored)
   const chosen = options[active]
@@ -157,28 +157,28 @@ describe('room names are stored in English whatever the UI language', () => {
   })
 
   test('editing the field: renumbering, removing or adding the number', () => {
-    const renumber = (i18n: PascalI18n) => {
+    const renumber = (i18n: EditorI18n) => {
       named('zone_new', 'Bedroom 2')
       edit(i18n, 'zone_new', (shown) => shown.replace(/2$/, '3'))
     }
     expect(expectSameEnglish(renumber).zone_new).toBe('Bedroom 3')
-    const unnumber = (i18n: PascalI18n) => {
+    const unnumber = (i18n: EditorI18n) => {
       named('zone_new', 'Bedroom 2')
       edit(i18n, 'zone_new', (shown) => shown.replace(/ 2$/, ''))
     }
     expect(expectSameEnglish(unnumber).zone_new).toBe('Bedroom')
-    const number = (i18n: PascalI18n) => edit(i18n, 'zone_existing', (shown) => `${shown} 2`)
+    const number = (i18n: EditorI18n) => edit(i18n, 'zone_existing', (shown) => `${shown} 2`)
     expect(expectSameEnglish(number).zone_existing).toBe('Bedroom 2')
   })
 
   test('a shared translation keeps the room its own name', () => {
     // "Salon" is both Living room and Lounge; "Bureau" both Office and Study.
-    const lounge = (i18n: PascalI18n) => {
+    const lounge = (i18n: EditorI18n) => {
       named('zone_new', 'Lounge 2')
       edit(i18n, 'zone_new', (shown) => shown.replace(/2$/, '3'))
     }
     expect(expectSameEnglish(lounge).zone_new).toBe('Lounge 3')
-    const study = (i18n: PascalI18n) => {
+    const study = (i18n: EditorI18n) => {
       named('zone_new', 'Study')
       edit(i18n, 'zone_new', (shown) => `${shown} 2`)
     }
@@ -187,12 +187,12 @@ describe('room names are stored in English whatever the UI language', () => {
 
   test('Enter on a shared label keeps the room its own entry', () => {
     // "Salon" is shown for both Living room and Lounge; Enter on a Lounge keeps Lounge.
-    const lounge = (i18n: PascalI18n) => {
+    const lounge = (i18n: EditorI18n) => {
       named('zone_new', 'Lounge')
       enter(i18n, 'zone_new', displayRoomName('Lounge', i18n))
     }
     expect(expectSameEnglish(lounge).zone_new).toBe('Lounge')
-    const living = (i18n: PascalI18n) => {
+    const living = (i18n: EditorI18n) => {
       named('zone_new', 'Living room')
       enter(i18n, 'zone_new', displayRoomName('Living room', i18n))
     }
@@ -200,12 +200,12 @@ describe('room names are stored in English whatever the UI language', () => {
   })
 
   test('free text, including an exact translation, is stored as typed', () => {
-    const atelier = (i18n: PascalI18n) => edit(i18n, 'zone_new', () => 'Atelier de Marie')
+    const atelier = (i18n: EditorI18n) => edit(i18n, 'zone_new', () => 'Atelier de Marie')
     expect(expectSameEnglish(atelier).zone_new).toBe('Atelier de Marie')
-    const cuisine = (i18n: PascalI18n) => edit(i18n, 'zone_existing', () => 'Cuisine')
+    const cuisine = (i18n: EditorI18n) => edit(i18n, 'zone_existing', () => 'Cuisine')
     expect(expectSameEnglish(cuisine).zone_existing).toBe('Cuisine')
     // Another room's translation with a number is not this room's name.
-    const salon = (i18n: PascalI18n) => edit(i18n, 'zone_existing', () => 'Salon 2')
+    const salon = (i18n: EditorI18n) => edit(i18n, 'zone_existing', () => 'Salon 2')
     expect(expectSameEnglish(salon).zone_existing).toBe('Salon 2')
   })
 
@@ -219,12 +219,12 @@ describe('room names are stored in English whatever the UI language', () => {
   })
 
   test('surrounding spaces are stored as typed', () => {
-    const trailing = (i18n: PascalI18n) => {
+    const trailing = (i18n: EditorI18n) => {
       named('zone_new', 'Bedroom 2')
       edit(i18n, 'zone_new', (shown) => shown.replace(/2$/, '3 '))
     }
     expect(expectSameEnglish(trailing).zone_new).toBe('Bedroom 3 ')
-    const padded = (i18n: PascalI18n) => {
+    const padded = (i18n: EditorI18n) => {
       named('zone_new', '  Bedroom 2  ')
       edit(i18n, 'zone_new', (shown) => shown.replace('2', '3'))
     }
@@ -233,24 +233,24 @@ describe('room names are stored in English whatever the UI language', () => {
 
   test('the layer tree rename edits the shown name and stores the English', () => {
     /** The tree field shows `displayRoomName`, and passes the trimmed text or undefined. */
-    const treeEdit = (i18n: PascalI18n, zoneId: string, draft: (shown: string) => string) => {
+    const treeEdit = (i18n: EditorI18n, zoneId: string, draft: (shown: string) => string) => {
       const shown = displayRoomName(nameOf(zoneId) ?? '', i18n)
       const text = draft(shown).trim()
       if (text !== shown) commitTreeRoomRename(zoneId, text || undefined, i18n)
     }
-    const renumber = (i18n: PascalI18n) => {
+    const renumber = (i18n: EditorI18n) => {
       named('zone_new', 'Lounge 2')
       treeEdit(i18n, 'zone_new', (shown) => shown.replace(/2$/, '3'))
     }
     expect(expectSameEnglish(renumber).zone_new).toBe('Lounge 3')
-    const padded = (i18n: PascalI18n) => {
+    const padded = (i18n: EditorI18n) => {
       named('zone_new', '  Kitchen ')
       treeEdit(i18n, 'zone_new', (shown) => shown)
     }
     expect(expectSameEnglish(padded).zone_new).toBe('Kitchen')
-    const free = (i18n: PascalI18n) => treeEdit(i18n, 'zone_existing', () => ' Atelier ')
+    const free = (i18n: EditorI18n) => treeEdit(i18n, 'zone_existing', () => ' Atelier ')
     expect(expectSameEnglish(free).zone_existing).toBe('Atelier')
-    const cleared = (i18n: PascalI18n) => treeEdit(i18n, 'zone_existing', () => '')
+    const cleared = (i18n: EditorI18n) => treeEdit(i18n, 'zone_existing', () => '')
     expect(expectSameEnglish(cleared).zone_existing).toBeUndefined()
   })
 

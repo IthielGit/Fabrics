@@ -396,6 +396,6 @@ export function disposePergolaGeometry(group: Group) {
     for (const material of Array.isArray(object.material)
       ? object.material
       : [object.material])
-      if (!material.userData.__pascalCachedMaterial) material.dispose()
+      if (!material.userData.__fabricsCachedMaterial) material.dispose()
   })
 }

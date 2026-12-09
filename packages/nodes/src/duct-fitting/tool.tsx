@@ -1,6 +1,6 @@
 'use client'
 
-import { DuctFittingNode, emitter, type GridEvent, usePascalI18n, useScene } from '@fabrics/core'
+import { DuctFittingNode, emitter, type GridEvent, useEditorI18n, useScene } from '@fabrics/core'
 import {
   CursorSphere,
   EDITOR_LAYER,
@@ -160,7 +160,7 @@ export function resolvePlacement(
  * node happens to be selected.
  */
 const DuctFittingTool = () => {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const activeLevelId = useViewer((s) => s.selection.levelId)
   const [placement, setPlacement] = useState<Placement | null>(null)
   const toolDefaults = useEditor((s) => s.toolDefaults['duct-fitting'])

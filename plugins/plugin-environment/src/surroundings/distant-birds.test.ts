@@ -117,7 +117,7 @@ describe('distant bird flight', () => {
       expect(mesh.castShadow).toBe(false)
       expect(mesh.receiveShadow).toBe(false)
       expect(mesh.boundingSphere).not.toBeNull()
-      expect(mesh.userData.pascalExport).toBe('strip')
+      expect(mesh.userData.fabricsExport).toBe('strip')
 
       updateDistantBirdInstances(mesh, plan, 12.5, context)
       const movingMatrices = Array.from(mesh.instanceMatrix.array)

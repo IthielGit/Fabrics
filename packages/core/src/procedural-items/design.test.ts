@@ -50,7 +50,7 @@ describe('describeDesignSchema', () => {
     ;(first.schema as { title?: string }).title = 'changed'
     const second = describeDesignSchema()
     expect(second.rules.length).toBeGreaterThan(10)
-    expect(second.schema.title).toBe('Pascal design')
+    expect(second.schema.title).toBe('Fabrics design')
   })
 })
 
@@ -163,7 +163,7 @@ describe('validateDesign diagnostics', () => {
     expect(at['slots[0]']!.expected).toContain('color')
     expect(at['parts[0]']!.expected).toContain('shapes')
     expect(at['parts[0].count']!.expected).toContain('parameter id')
-    expect(result).toMatchObject({ schemaUri: 'pascal://schema/design', example: DESIGN_EXAMPLE })
+    expect(result).toMatchObject({ schemaUri: 'fabrics://schema/design', example: DESIGN_EXAMPLE })
     expect(DesignValidationSchema.safeParse(result).success).toBe(true)
 
     const shape = { id: 'leg', primitive: 'cylinder', slot: 'wood', height: 0.5 }

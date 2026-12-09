@@ -15,9 +15,9 @@ import {
   porchFramingSettings,
   roomDrawnFloor,
   setZoneIntent,
-  type PascalI18n,
+  type EditorI18n,
   useLocale,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
@@ -106,7 +106,7 @@ export function wallsSwitch(state: RoomConstructionState) {
 function floorChoiceName(
   nodes: Readonly<Record<string, AnyNode>>,
   choice: Pick<FloorChoice, 'plateId' | 'name'>,
-  i18n: PascalI18n,
+  i18n: EditorI18n,
 ): string {
   const plate = choice.plateId ? nodes[choice.plateId] : undefined
   if (plate?.type === 'slab') return localizedFloorFootprintName(nodes, plate, i18n)
@@ -150,7 +150,7 @@ export function ConstructionPart({
   /** The settings the chevron opens; none means the row does not open. */
   children?: ReactNode
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const opens = on && !!children
   const open = opens && expanded
   return (
@@ -227,7 +227,7 @@ export function FloorHeightField({
   /** Allowed heights, in the same relative terms. */
   bounds?: { min: number; max: number } | null
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const height = useScene((scene) => roomRelativeFloorHeight(scene.nodes, zoneId))
   const unit = useViewer((s) => s.unit)
   const metricNotation = useViewer((s) => s.metricNotation)
@@ -268,7 +268,7 @@ export function FloorHeightField({
  * how many other rooms stand on it) and selects it, as the tree would.
  */
 export function DrawnFloorRow({ zoneId }: { zoneId: string }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const floor = useScene(
     useShallow((scene) => {
       const drawn = roomDrawnFloor(scene.nodes, zoneId)
@@ -322,7 +322,7 @@ export function DrawnFloorRow({ zoneId }: { zoneId: string }) {
  * right here.
  */
 export function BuiltOnField({ zoneId }: { zoneId: string }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const nodes = useScene((scene) => scene.nodes)
   const model = useMemo(() => roomBuiltOn(nodes, zoneId), [nodes, zoneId])
   const [error, setError] = useState<string | null>(null)
@@ -400,7 +400,7 @@ export function roomInsideHeight(
  * rather than naming the footprint next to it.
  */
 function SitsOn({ zoneId, noFloor }: { zoneId: string; noFloor: boolean }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const unit = useViewer((s) => s.unit)
   const metricNotation = useViewer((s) => s.metricNotation)
   const summary = useScene(
@@ -514,7 +514,7 @@ const ROOM_TYPE_HINTS: Record<'room' | OutdoorRoomType, MessageDescriptor> = {
  * adjustable below.
  */
 export function RoomTypeChoice({ zoneId }: { zoneId: string }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const value = useScene((scene) => {
     const zone = scene.nodes[zoneId as AnyNodeId]
     return zone?.type === 'zone' ? (zone.roomType ?? 'room') : null
@@ -564,7 +564,7 @@ type PorchFramingMode = 'off' | 'auto' | 'manual'
  * edited by hand turns the room to Manual, and Automatic rebuilds them again.
  */
 export function PorchFramingFields({ zoneId }: { zoneId: string }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const porch = useScene(
     useShallow((scene) => {
       const zone = scene.nodes[zoneId as AnyNodeId]
@@ -730,7 +730,7 @@ export function PorchFramingFields({ zoneId }: { zoneId: string }) {
  * no footprint height or foundation, and says so.
  */
 export function RoomFloorConstructionField({ zoneId }: { zoneId: string }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const owner = useScene(
     useShallow((scene) => {
       // Several drawn slabs show in the room: no one thickness to edit here.
@@ -821,7 +821,7 @@ function sharingRoomNames(
  * with its switch, and its settings a chevron away. Then Add mezzanine.
  */
 export function RoomConstructionRows({ room }: { room: RoomSelectionRecord }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const locale = useLocale()
   const zoneId = room.zoneId
   const state = useScene((scene) => roomConstructionState(scene.nodes, zoneId))

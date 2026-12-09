@@ -3,7 +3,7 @@
 import {
   type DoorNode,
   resolveOpeningCasingHost,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
   type WindowNode,
 } from '@fabrics/core'
@@ -26,7 +26,7 @@ export function OpeningDepthPositionControl({
   node: DoorNode | WindowNode
   onUpdate: (patch: Pick<DoorNode, 'position'>) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   // A number, so only a change to the host wall's thickness re-renders the panel.
   const thickness = useScene((state) =>
     node.roofSegmentId ? null : (resolveOpeningCasingHost(node, state.nodes)?.thickness ?? null),

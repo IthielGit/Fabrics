@@ -1,5 +1,5 @@
 /**
- * Import d'un fichier IFC (M22, 22.4, D22-6) : la conversion de Pascal (`convertIfcToPascalWithReport`,
+ * Import d'un fichier IFC (M22, 22.4, D22-6) : la conversion de Fabrics (`convertIfcToFabricsWithReport`,
  * web-ifc) donne une scène ; Fabrics y joint le bilan objet par objet (`importReport.ts`). La scène
  * devient un nouveau projet Plan : aucun projet existant n'est modifié.
  */
@@ -24,8 +24,8 @@ export interface IfcImportResult {
 }
 
 export async function importIfc(bytes: Uint8Array, options: IfcImportOptions = {}): Promise<IfcImportResult> {
-  const { convertIfcToPascalWithReport } = await import('@fabrics/ifc-converter')
-  const { scene, report } = await convertIfcToPascalWithReport(bytes, (_message, percent) => options.onProgress?.(percent), {
+  const { convertIfcToFabricsWithReport } = await import('@fabrics/ifc-converter')
+  const { scene, report } = await convertIfcToFabricsWithReport(bytes, (_message, percent) => options.onProgress?.(percent), {
     wasmPath: options.wasmPath,
     locateWasmFile: options.locateWasmFile,
   })

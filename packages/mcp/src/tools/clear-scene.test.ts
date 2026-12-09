@@ -155,12 +155,12 @@ describe('clear_scene', () => {
 
   test("keeps the project's installed plugins, in the session and in the saved scene", async () => {
     const { bridge, call, guarded, meta } = await houseSession()
-    bridge.loadJSON({ ...bridge.exportJSON(), installedPlugins: ['pascal:sheets'] })
+    bridge.loadJSON({ ...bridge.exportJSON(), installedPlugins: ['fabrics:sheets'] })
     const cleared = await call('clear_scene', { reason: 'The person asked to start over.' })
     expect(cleared.isError).toBe(false)
-    expect(bridge.exportJSON().installedPlugins).toEqual(['pascal:sheets'])
+    expect(bridge.exportJSON().installedPlugins).toEqual(['fabrics:sheets'])
     const stored = await guarded.store.load(meta.id)
-    expect(stored!.graph.installedPlugins).toEqual(['pascal:sheets'])
+    expect(stored!.graph.installedPlugins).toEqual(['fabrics:sheets'])
     const types = Object.values(stored!.graph.nodes).map((node) => (node as { type: string }).type)
     expect(types.sort()).toEqual(['building', 'level', 'site'])
   })

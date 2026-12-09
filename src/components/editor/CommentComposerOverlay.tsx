@@ -13,11 +13,11 @@ interface CommentComposerOverlayProps {
   stagePosition: { x: number; y: number }
   /** Taille de la zone du canevas (la bulle reste dedans). */
   size: { width: number; height: number }
-  /** Éditeur de Pascal (M19 A2c) : bulle dans le panneau Commentaires, pas sur le plan. */
+  /** Éditeur de Fabrics (M19 A2c) : bulle dans le panneau Commentaires, pas sur le plan. */
   inline?: boolean
 }
 
-/** Bulle de saisie dans le panneau Commentaires (éditeur de Pascal, M19 A2c). */
+/** Bulle de saisie dans le panneau Commentaires (éditeur de Fabrics, M19 A2c). */
 export function InlineCommentComposer() {
   return <CommentComposerOverlay inline scale={1} stagePosition={{ x: 0, y: 0 }} size={{ width: 0, height: 0 }} />
 }

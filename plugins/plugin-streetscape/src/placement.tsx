@@ -175,7 +175,7 @@ export function usePlacement(
 /**
  * Ceiling-hosted placement for parametric Streetscape nodes.
  *
- * Pascal's generic `attachTo: 'ceiling'` coordinator is item-specific. This
+ * Fabrics's generic `attachTo: 'ceiling'` coordinator is item-specific. This
  * companion applies the same host rule to ceiling-mounted streetscape lights:
  * the preview is valid only within a ceiling polygon and commits in its frame.
  */
@@ -254,7 +254,7 @@ export function useCeilingPlacement(
 }
 
 /**
- * Pascal-native placement for architectural wall-mounted lights.
+ * Fabrics-native placement for architectural wall-mounted lights.
  *
  * Unlike the ordinary streetscape point brush, this listens to wall surface
  * events, previews in the wall face frame, and commits the node as a wall

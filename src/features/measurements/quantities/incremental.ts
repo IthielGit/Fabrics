@@ -3,7 +3,7 @@
  * éléments touchés sont recalculées ; les autres sont reprises telles quelles (même objet).
  *
  * 1. Éléments modifiés : ajoutés, supprimés ou changés (empreinte de leurs données), y compris les
- *    toitures et escaliers de Pascal (`pascalQuantities`).
+ *    toitures et escaliers de Fabrics (`sceneQuantities`).
  * 2. Éléments dépendants : un mur entraîne ses ouvertures, les murs qui le touchent (raccords, faces)
  *    et les pièces de son niveau (plinthes) ; une ouverture entraîne son mur et les pièces de son
  *    niveau ; un escalier, une toiture ou une plateforme entraînent les pièces (trémies, surface
@@ -23,7 +23,7 @@ import { computeQuantities, type QuantitySet } from './quantitySet'
 import { quantitySummary, type Quantity } from './status'
 
 export interface QuantityCache {
-  /** Empreinte de chaque élément (et de chaque toiture ou escalier de Pascal). */
+  /** Empreinte de chaque élément (et de chaque toiture ou escalier de Fabrics). */
   fingerprints: Map<string, string>
   /** Empreinte de ce qui force un recalcul complet (niveaux, réglages, noms affichés). */
   globalKey: string
@@ -41,7 +41,7 @@ export interface QuantityUpdate {
   recomputedLevels: Set<string>
 }
 
-type Doc = Pick<FabricsDocument, 'elements' | 'levels' | 'pascalQuantities' | 'plan'>
+type Doc = Pick<FabricsDocument, 'elements' | 'levels' | 'sceneQuantities' | 'plan'>
 
 function fingerprintsOf(doc: Doc): { fingerprints: Map<string, string>; levelOf: Map<string, string | null> } {
   const fingerprints = new Map<string, string>()
@@ -52,7 +52,7 @@ function fingerprintsOf(doc: Doc): { fingerprints: Map<string, string>; levelOf:
     fingerprints.set(el.id, JSON.stringify({ ...el, shownName: shown.get(el.id) }))
     levelOf.set(el.id, el.levelId ?? null)
   }
-  for (const q of [...(doc.pascalQuantities?.roofs ?? []), ...(doc.pascalQuantities?.stairs ?? [])]) {
+  for (const q of [...(doc.sceneQuantities?.roofs ?? []), ...(doc.sceneQuantities?.stairs ?? [])]) {
     fingerprints.set(q.id, JSON.stringify(q))
     levelOf.set(q.id, q.levelId)
   }
@@ -101,7 +101,7 @@ export function affectedElements(changed: ReadonlySet<string>, before: readonly 
       }
     }
   }
-  // Toiture ou escalier de Pascal modifié : surface habitable et trémies des pièces.
+  // Toiture ou escalier de Fabrics modifié : surface habitable et trémies des pièces.
   if ([...changed].some((id) => !before.some((el) => el.id === id) && !after.some((el) => el.id === id))) allRooms = true
   for (const el of after) {
     if (el.type === 'room' && (allRooms || levelsWithRooms.has(el.levelId ?? null))) out.add(el.id)

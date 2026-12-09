@@ -1,6 +1,6 @@
 'use client'
 
-import { type PascalI18n, usePascalI18n } from '@fabrics/core'
+import { type EditorI18n, useEditorI18n } from '@fabrics/core'
 import {
   Cloud,
   CloudSun,
@@ -83,7 +83,7 @@ export function weatherIcon(weather: Weather) {
   return WEATHERS.find((option) => option.id === weather)?.icon ?? CloudSun
 }
 
-function presetName(i18n: PascalI18n, id: TimeOfDay) {
+function presetName(i18n: EditorI18n, id: TimeOfDay) {
   switch (id) {
     case 'dawn':
       return i18n._({ id: 'viewer.daylight.time.dawn', message: 'Dawn' })
@@ -98,7 +98,7 @@ function presetName(i18n: PascalI18n, id: TimeOfDay) {
   }
 }
 
-function phaseName(i18n: PascalI18n, phase: SkyPhase) {
+function phaseName(i18n: EditorI18n, phase: SkyPhase) {
   switch (phase) {
     case 'night':
       return presetName(i18n, 'night')
@@ -117,7 +117,7 @@ function phaseName(i18n: PascalI18n, phase: SkyPhase) {
   }
 }
 
-export function weatherName(i18n: PascalI18n, id: Weather) {
+export function weatherName(i18n: EditorI18n, id: Weather) {
   switch (id) {
     case 'clear':
       return i18n._({ id: 'viewer.daylight.weather.clear', message: 'Clear' })
@@ -217,7 +217,7 @@ export function SkyControl({
   height: number
   style?: CSSProperties
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const open = useSkyPanel((s) => s.open)
   const sky = useSky()
   const WeatherIcon = weatherIcon(sky.weather)
@@ -363,7 +363,7 @@ function MiniSky({ sky }: { sky: ReturnType<typeof useSky> }) {
 }
 
 export function SkyPanel({ sky }: { sky: ReturnType<typeof useSky> }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [locating, setLocating] = useState(false)
   const viewer = useViewer.getState
   return (
@@ -600,7 +600,7 @@ function coursePath(sunrise: number, sunset: number, from: number, to: number) {
 }
 
 function SunArc({ sky }: { sky: ReturnType<typeof useSky> }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const slider = useRef<HTMLDivElement | null>(null)
   const { sunrise, sunset } = sky.events
   const sun = arcPoint(sky.minutes, sunrise, sunset)

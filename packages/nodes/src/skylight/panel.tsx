@@ -12,7 +12,7 @@ import {
   type SkylightType,
   sceneRegistry,
   useLiveNodeOverrides,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -42,7 +42,7 @@ const SKYLIGHT_TYPE_LABELS: Record<SkylightType, MessageDescriptor> = {
 }
 
 export default function SkylightPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedId = useViewer((s) => s.selection.selectedIds[0])
   const setSelection = useViewer((s) => s.setSelection)
   const updateNode = useScene((s) => s.updateNode)

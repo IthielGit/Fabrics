@@ -32,7 +32,7 @@ describe('shower arms', () => {
               for (const value of c.geometry.getAttribute(key).array)
                 expect(Number.isFinite(value)).toBe(true)
             c.geometry.dispose()
-            if (!Array.isArray(c.material) && !c.material.userData.__pascalCachedMaterial)
+            if (!Array.isArray(c.material) && !c.material.userData.__fabricsCachedMaterial)
               c.material.dispose()
           }
         })

@@ -1,7 +1,7 @@
 /**
- * Épreuves de M24 (24.4) : chaque plan d'essai traverse toute la chaîne — scène Pascal, métrés,
+ * Épreuves de M24 (24.4) : chaque plan d'essai traverse toute la chaîne — scène Fabrics, métrés,
  * onglet Contrôles, sauvegarde puis restauration (mêmes métrés), export IFC accepté par le contrôle
- * d'import. Les IFC d'exemple de Pascal (tests locaux seulement, leur README l'exige) passent le
+ * d'import. Les IFC d'exemple de Fabrics (tests locaux seulement, leur README l'exige) passent le
  * contrôle avant lecture.
  */
 import { readdirSync, readFileSync } from 'node:fs'
@@ -57,7 +57,7 @@ describe.each(PLANS)('épreuve : %s', (name, create) => {
   }, 30_000)
 })
 
-describe('épreuve : IFC extérieurs (exemples de Pascal, tests locaux)', () => {
+describe('épreuve : IFC extérieurs (exemples de Fabrics, tests locaux)', () => {
   const dir = 'packages/ifc-converter/tests/fixtures'
   const files = readdirSync(dir).filter((name) => name.toLowerCase().endsWith('.ifc'))
   it.each(files)('%s passe le contrôle avant lecture', (file) => {

@@ -4,8 +4,8 @@ import {
   emitter,
   type InteractionSound,
   type MessageDescriptor,
-  type PascalI18n,
-  usePascalI18n,
+  type EditorI18n,
+  useEditorI18n,
 } from '@fabrics/core'
 import { Html } from '@react-three/drei'
 import { useFrame, useThree } from '@react-three/fiber'
@@ -55,7 +55,7 @@ export type CalloutAction =
       onChange: (value: number) => void
     }
 
-function resolve(i18n: PascalI18n, text: CalloutText): string {
+function resolve(i18n: EditorI18n, text: CalloutText): string {
   return typeof text === 'string' ? text : i18n._(text)
 }
 
@@ -98,7 +98,7 @@ export function SelectionCallout({
   const rootRef = useRef<HTMLDivElement>(null)
   const copyRef = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const deselect = i18n._({ id: 'viewer.callout.deselect', message: 'Deselect' })
 
   // The dot sits at the centre of the element's bounds, in its own space.
@@ -170,11 +170,11 @@ export function SelectionCallout({
   return (
     <Html calculatePosition={calculatePosition} pointerEvents="none" zIndexRange={[20, 0]}>
       <style>{CALLOUT_CSS}</style>
-      <div className="pascal-callout" data-visible={visible} ref={rootRef}>
-        <span aria-hidden="true" className="pascal-callout-pin" />
-        <span aria-hidden="true" className="pascal-callout-leader" />
+      <div className="fabrics-callout" data-visible={visible} ref={rootRef}>
+        <span aria-hidden="true" className="fabrics-callout-pin" />
+        <span aria-hidden="true" className="fabrics-callout-leader" />
         <div
-          className="pascal-callout-copy"
+          className="fabrics-callout-copy"
           onClick={(event) => event.stopPropagation()}
           onPointerDown={(event) => event.stopPropagation()}
           onPointerUp={(event) => event.stopPropagation()}
@@ -182,9 +182,9 @@ export function SelectionCallout({
         >
           <strong>{title}</strong>
           {subtitle ? (
-            <span className="pascal-callout-detail">{resolve(i18n, subtitle)}</span>
+            <span className="fabrics-callout-detail">{resolve(i18n, subtitle)}</span>
           ) : null}
-          <div className="pascal-callout-actions">
+          <div className="fabrics-callout-actions">
             {actions.map((action) =>
               action.kind === 'toggle' ? (
                 <ToggleAction action={action} key={action.key} />
@@ -194,7 +194,7 @@ export function SelectionCallout({
             )}
             <button
               aria-label={deselect}
-              className="pascal-callout-dismiss"
+              className="fabrics-callout-dismiss"
               onClick={onDismiss}
               title={deselect}
               type="button"
@@ -209,7 +209,7 @@ export function SelectionCallout({
 }
 
 function ToggleAction({ action }: { action: Extract<CalloutAction, { kind: 'toggle' }> }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const text = action.text
     ? resolve(i18n, action.text)
     : i18n._({
@@ -240,7 +240,7 @@ function ToggleAction({ action }: { action: Extract<CalloutAction, { kind: 'togg
     <button
       aria-label={label}
       aria-pressed={action.on}
-      className="pascal-callout-action"
+      className="fabrics-callout-action"
       data-control={action.text ? 'named' : opens(action.icon) ? 'opening' : 'toggle'}
       onClick={() => {
         if (!action.on) emitter.emit('interaction:sound', action.sound.on)
@@ -275,7 +275,7 @@ function playClosing(
 
 function RangeAction({ action }: { action: Extract<CalloutAction, { kind: 'range' }> }) {
   return (
-    <label className="pascal-callout-action pascal-callout-range">
+    <label className="fabrics-callout-action fabrics-callout-range">
       <span>
         {action.label} {action.value}
         {action.unit ?? ''}
@@ -385,32 +385,32 @@ function CalloutGlyph({ icon, on }: { icon: CalloutIcon | 'close'; on: boolean }
 // The marketing house's callout at dusk: light ink on a dark halo reads over
 // any scene; only the controls get a surface.
 const CALLOUT_CSS = `
-.pascal-callout { --callout-ink:#f1f2f4; --callout-secondary:#e0e3e8; --callout-halo:#000000e0; --callout-halo-soft:#00000080; --callout-control:#24272d70; --callout-active:#e7e9ee2b; position:absolute; width:0; height:0; pointer-events:none; user-select:none; color:var(--callout-ink); text-shadow:0 0 2px var(--callout-halo), 0 1px 6px var(--callout-halo-soft); opacity:0; transition:opacity 70ms ease; }
-.pascal-callout[data-visible="true"] { opacity:1; transition-duration:0ms; }
-.pascal-callout-pin { position:absolute; left:-2px; top:-2px; width:4px; height:4px; border-radius:50%; background:currentColor; box-shadow:0 0 2px var(--callout-halo); opacity:.8; }
-.pascal-callout-leader { position:absolute; left:0; bottom:0; width:1px; height:var(--callout-stem, 100px); background:currentColor; box-shadow:0 0 2px var(--callout-halo); opacity:.48; transform:scaleY(0); transform-origin:bottom; transition:transform 100ms cubic-bezier(.22,1,.36,1); }
-.pascal-callout[data-visible="true"] .pascal-callout-leader { transform:scaleY(1); }
-.pascal-callout-copy { position:absolute; left:12px; bottom:var(--callout-stem, 100px); width:max-content; transform:translateY(100%); pointer-events:auto; }
-.pascal-callout-copy strong { display:block; max-width:min(220px, calc(100vw - 32px)); font-size:15px; line-height:1.3; font-weight:550; letter-spacing:-.015em; }
-.pascal-callout-detail { display:block; max-width:min(220px, calc(100vw - 32px)); margin-top:4px; font-size:11px; line-height:1.3; letter-spacing:.025em; font-variant-numeric:tabular-nums; color:var(--callout-secondary); }
-.pascal-callout[data-left="true"] .pascal-callout-copy { left:auto; right:12px; text-align:right; }
-.pascal-callout[data-left="true"] .pascal-callout-copy strong, .pascal-callout[data-left="true"] .pascal-callout-detail { margin-left:auto; }
-.pascal-callout[data-left="true"] .pascal-callout-actions { justify-content:flex-end; }
-.pascal-callout[data-below="true"] .pascal-callout-leader { bottom:auto; top:0; transform-origin:top; }
-.pascal-callout[data-below="true"] .pascal-callout-copy { bottom:auto; top:var(--callout-stem, 100px); transform:translateY(-100%); }
-.pascal-callout-actions { display:flex; flex-wrap:nowrap; gap:6px; margin-top:9px; align-items:center; }
-.pascal-callout-actions button, .pascal-callout-range { min-width:44px; height:44px; padding:0 10px; display:inline-flex; align-items:center; justify-content:center; gap:6px; color:var(--callout-ink); font:inherit; font-size:10px; border:1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius:22px; background:var(--callout-control); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); text-shadow:0 0 2px var(--callout-halo), 0 1px 6px var(--callout-halo-soft); cursor:pointer; touch-action:manipulation; white-space:nowrap; }
-.pascal-callout-actions button[aria-pressed="true"] { background:var(--callout-active); }
-.pascal-callout-actions button:active { transform:scale(.96); }
-.pascal-callout-actions button:focus-visible { outline:2px solid var(--callout-ink); outline-offset:3px; }
-.pascal-callout-actions svg { width:18px; height:18px; flex:none; filter:drop-shadow(0 0 2px var(--callout-halo)); }
-.pascal-callout-action > span { display:inline-block; text-align:left; }
-.pascal-callout-action[data-control="toggle"] > span { width:1.7em; }
-.pascal-callout-action[data-control="opening"] > span { width:3.4em; }
-.pascal-callout-actions .pascal-callout-dismiss { padding:0; background:transparent; border-color:transparent; -webkit-backdrop-filter:none; backdrop-filter:none; }
-.pascal-callout-range { cursor:default; }
-.pascal-callout-range > span { font-variant-numeric:tabular-nums; }
-.pascal-callout-range input { width:96px; accent-color:var(--callout-ink); }
-@media (max-width:760px) { .pascal-callout-copy strong, .pascal-callout-detail { max-width:160px; } .pascal-callout-copy strong { font-size:14px; } }
-@media (prefers-reduced-motion: reduce) { .pascal-callout, .pascal-callout-leader { transition:none; } }
+.fabrics-callout { --callout-ink:#f1f2f4; --callout-secondary:#e0e3e8; --callout-halo:#000000e0; --callout-halo-soft:#00000080; --callout-control:#24272d70; --callout-active:#e7e9ee2b; position:absolute; width:0; height:0; pointer-events:none; user-select:none; color:var(--callout-ink); text-shadow:0 0 2px var(--callout-halo), 0 1px 6px var(--callout-halo-soft); opacity:0; transition:opacity 70ms ease; }
+.fabrics-callout[data-visible="true"] { opacity:1; transition-duration:0ms; }
+.fabrics-callout-pin { position:absolute; left:-2px; top:-2px; width:4px; height:4px; border-radius:50%; background:currentColor; box-shadow:0 0 2px var(--callout-halo); opacity:.8; }
+.fabrics-callout-leader { position:absolute; left:0; bottom:0; width:1px; height:var(--callout-stem, 100px); background:currentColor; box-shadow:0 0 2px var(--callout-halo); opacity:.48; transform:scaleY(0); transform-origin:bottom; transition:transform 100ms cubic-bezier(.22,1,.36,1); }
+.fabrics-callout[data-visible="true"] .fabrics-callout-leader { transform:scaleY(1); }
+.fabrics-callout-copy { position:absolute; left:12px; bottom:var(--callout-stem, 100px); width:max-content; transform:translateY(100%); pointer-events:auto; }
+.fabrics-callout-copy strong { display:block; max-width:min(220px, calc(100vw - 32px)); font-size:15px; line-height:1.3; font-weight:550; letter-spacing:-.015em; }
+.fabrics-callout-detail { display:block; max-width:min(220px, calc(100vw - 32px)); margin-top:4px; font-size:11px; line-height:1.3; letter-spacing:.025em; font-variant-numeric:tabular-nums; color:var(--callout-secondary); }
+.fabrics-callout[data-left="true"] .fabrics-callout-copy { left:auto; right:12px; text-align:right; }
+.fabrics-callout[data-left="true"] .fabrics-callout-copy strong, .fabrics-callout[data-left="true"] .fabrics-callout-detail { margin-left:auto; }
+.fabrics-callout[data-left="true"] .fabrics-callout-actions { justify-content:flex-end; }
+.fabrics-callout[data-below="true"] .fabrics-callout-leader { bottom:auto; top:0; transform-origin:top; }
+.fabrics-callout[data-below="true"] .fabrics-callout-copy { bottom:auto; top:var(--callout-stem, 100px); transform:translateY(-100%); }
+.fabrics-callout-actions { display:flex; flex-wrap:nowrap; gap:6px; margin-top:9px; align-items:center; }
+.fabrics-callout-actions button, .fabrics-callout-range { min-width:44px; height:44px; padding:0 10px; display:inline-flex; align-items:center; justify-content:center; gap:6px; color:var(--callout-ink); font:inherit; font-size:10px; border:1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius:22px; background:var(--callout-control); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); text-shadow:0 0 2px var(--callout-halo), 0 1px 6px var(--callout-halo-soft); cursor:pointer; touch-action:manipulation; white-space:nowrap; }
+.fabrics-callout-actions button[aria-pressed="true"] { background:var(--callout-active); }
+.fabrics-callout-actions button:active { transform:scale(.96); }
+.fabrics-callout-actions button:focus-visible { outline:2px solid var(--callout-ink); outline-offset:3px; }
+.fabrics-callout-actions svg { width:18px; height:18px; flex:none; filter:drop-shadow(0 0 2px var(--callout-halo)); }
+.fabrics-callout-action > span { display:inline-block; text-align:left; }
+.fabrics-callout-action[data-control="toggle"] > span { width:1.7em; }
+.fabrics-callout-action[data-control="opening"] > span { width:3.4em; }
+.fabrics-callout-actions .fabrics-callout-dismiss { padding:0; background:transparent; border-color:transparent; -webkit-backdrop-filter:none; backdrop-filter:none; }
+.fabrics-callout-range { cursor:default; }
+.fabrics-callout-range > span { font-variant-numeric:tabular-nums; }
+.fabrics-callout-range input { width:96px; accent-color:var(--callout-ink); }
+@media (max-width:760px) { .fabrics-callout-copy strong, .fabrics-callout-detail { max-width:160px; } .fabrics-callout-copy strong { font-size:14px; } }
+@media (prefers-reduced-motion: reduce) { .fabrics-callout, .fabrics-callout-leader { transition:none; } }
 `

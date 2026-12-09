@@ -1,4 +1,4 @@
-import { type MessageDescriptor, usePascalI18n } from '@fabrics/core'
+import { type MessageDescriptor, useEditorI18n } from '@fabrics/core'
 import { LocalizedHtml as Html } from '@fabrics/viewer/ui'
 import type { ThreeElements } from '@react-three/fiber'
 import { forwardRef } from 'react'
@@ -52,7 +52,7 @@ export const CursorSphere = forwardRef<Group, CursorSphereProps>(function Cursor
   },
   ref,
 ) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const tool = useEditor((s) => s.tool)
   const mode = useEditor((s) => s.mode)
   const catalogCategory = useEditor((s) => s.catalogCategory)

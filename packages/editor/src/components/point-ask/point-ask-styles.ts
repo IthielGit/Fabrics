@@ -1,5 +1,5 @@
 // The look of Point and ask: one stylesheet for the whole overlay, its tokens and moments taken
-// from the chat prototype the owner approved (chat-prototype/pascal-builds.html). Every class is
+// from the chat prototype the owner approved (chat-prototype/fabrics-builds.html). Every class is
 // prefixed `pa-`; motion that follows the camera is set from script, the rest is declared here.
 export const POINT_ASK_CSS = `
 .pa-layer{--pa-accent:#a99bff;--pa-ok:#79e2b0;--pa-warm:#f6b866;--pa-bad:#ff8a80;--pa-tx:#edece9;--pa-tx2:#a7a7ae;--pa-tx3:#73747c;--pa-ink:#16171b;--pa-ease:cubic-bezier(.23,1,.32,1);

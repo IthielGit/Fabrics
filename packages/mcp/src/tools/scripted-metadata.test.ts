@@ -7,7 +7,7 @@ import {
   WallNode,
 } from '@fabrics/core/schema'
 import {
-  createPascalMcpServer,
+  createFabricsMcpServer,
   createSceneOperations,
   type GeometryScriptHost,
   SceneBridge,
@@ -60,7 +60,7 @@ for (const kind of ['object', 'door', 'window', 'column'] as const) {
       },
       readArtifact: async () => new TextEncoder().encode('original'),
     }
-    const server = createPascalMcpServer({ bridge, operations, store, geometryScripts: host })
+    const server = createFabricsMcpServer({ bridge, operations, store, geometryScripts: host })
     const client = new Client({ name: 'metadata-test', version: '0.0.0' })
     const [serverTransport, clientTransport] = InMemoryTransport.createLinkedPair()
     await Promise.all([server.connect(serverTransport), client.connect(clientTransport)])

@@ -3,8 +3,8 @@ import { DefaultLoadingManager, Group, LoadingManager } from 'three'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { type GLTF, GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 
-const ITEM_ASSET_UNAVAILABLE_KEY = 'pascalItemAssetUnavailable'
-const ITEM_RESOURCE_FAILURES_KEY = 'pascalItemResourceFailures'
+const ITEM_ASSET_UNAVAILABLE_KEY = 'fabricsItemAssetUnavailable'
+const ITEM_RESOURCE_FAILURES_KEY = 'fabricsItemResourceFailures'
 const DEFAULT_RETRY_DELAYS_MS = [1_000, 3_000] as const
 const itemLoadGenerations = new Map<string, number>()
 const pendingItemModelLoads = new WeakMap<LoadingManager, number>()

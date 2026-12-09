@@ -1,6 +1,6 @@
 /**
  * M20 20.1a — exemple ROOMIT-RDC : le RDC de la Villa ROOMIT (page 5 du dossier de référence de
- * l'utilisateur), relevé au mm dans le PDF vectoriel, passé par la scène Pascal. Les surfaces des
+ * l'utilisateur), relevé au mm dans le PDF vectoriel, passé par la scène Fabrics. Les surfaces des
  * métrés sont comparées au tableau « Pièces Niveau RDC » de la référence (écarts expliqués dans spec.json).
  * Valeurs attendues : `fixtures/ROOMIT-RDC/spec.json` ; relevé : `fixtures/ROOMIT-RDC/README.md`.
  */
@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest'
 import spec from '../../../fixtures/ROOMIT-RDC/spec.json'
 import { buildBuildingModel } from '../building/model'
 import { levelPlanDrawing } from '../building/views/drawing'
-import { pascalLevelSymbols } from './view/levelPlanSymbols'
+import { sceneLevelSymbols } from './view/levelPlanSymbols'
 import { computeBuildingMeasurements } from '../measurements/measurements'
 import { metresWarnings } from '../measurements/warnings'
 import { fixtureScene, type FixtureSpec } from './fixturePlan'
@@ -21,7 +21,7 @@ const view = readPlan(scene)
 const metres = computeBuildingMeasurements(view)
 const level = metres.levels[0].measurements
 
-describe('ROOMIT-RDC : RDC de la Villa ROOMIT passé par la scène Pascal', () => {
+describe('ROOMIT-RDC : RDC de la Villa ROOMIT passé par la scène Fabrics', () => {
   it('toutes les pièces, ouvertures et murs sont dans la scène', () => {
     const zones = Object.values(scene.nodes).filter((n) => n.type === 'zone').map((n) => n.name)
     expect(zones.sort()).toEqual(spec.rooms.map((r) => r.name).sort())
@@ -57,8 +57,8 @@ describe('ROOMIT-RDC : RDC de la Villa ROOMIT passé par la scène Pascal', () =
   })
 })
 
-describe('ROOMIT-RDC : escaliers et mobilier de Pascal sur le plan de niveau (ADR 0007)', () => {
-  const symbols = pascalLevelSymbols(scene.nodes, spec.level.id)
+describe('ROOMIT-RDC : escaliers et mobilier de Fabrics sur le plan de niveau (ADR 0007)', () => {
+  const symbols = sceneLevelSymbols(scene.nodes, spec.level.id)
 
   it('l’escalier, les 4 objets et les poteaux donnent des traits, en mm dans le repère du plan', () => {
     expect(symbols).not.toBeNull()

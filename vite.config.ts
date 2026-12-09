@@ -9,19 +9,19 @@ import { configDefaults, defineConfig } from 'vitest/config'
 // Fichiers publics de l'éditeur (icônes, objets, matières, sons, HDRI) : dans `public/`, servis et copiés
 // par Vite (M24 bis U9 ; avant : `apps/editor/public`).
 
-// Paquets de Pascal (workspaces npm, M24 bis U2a) : Vite lit directement leurs sources TypeScript, sans
-// `build:pascal` ni pré-regroupement. Chaque entrée `exports` d'un paquet (`./dist/x/index.js`) devient un
+// Paquets de Fabrics (workspaces npm, M24 bis U2a) : Vite lit directement leurs sources TypeScript, sans
+// étape de build séparée ni pré-regroupement. Chaque entrée `exports` d'un paquet (`./dist/x/index.js`) devient un
 // alias vers sa source (`./src/x/index.ts`), sous-chemins compris (`@fabrics/core/schema`,
 // `@fabrics/viewer/ui`…) : une seule copie de chaque module, en source. Une modification du code de
-// Pascal est prise en compte au rechargement de la page, sans `--force`.
-const PASCAL_PACKAGES = fileURLToPath(new URL('./packages/', import.meta.url))
-const PASCAL_SOURCE_PACKAGES = ['core', 'viewer', 'nodes', 'editor', 'ifc-converter', 'geometry-script', 'mcp']
+// Fabrics est prise en compte au rechargement de la page, sans `--force`.
+const FABRICS_PACKAGES = fileURLToPath(new URL('./packages/', import.meta.url))
+const FABRICS_SOURCE_PACKAGES = ['core', 'viewer', 'nodes', 'editor', 'ifc-converter', 'geometry-script', 'mcp']
 type ExportTarget = string | { import?: string; default?: string; style?: string }
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\/]/g, (char) => `\\${char}`)
-function pascalSourceAliases(): Alias[] {
+function fabricsSourceAliases(): Alias[] {
   const aliases: Alias[] = []
-  for (const dir of PASCAL_SOURCE_PACKAGES) {
-    const root = join(PASCAL_PACKAGES, dir)
+  for (const dir of FABRICS_SOURCE_PACKAGES) {
+    const root = join(FABRICS_PACKAGES, dir)
     const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
       name: string
       exports: Record<string, ExportTarget>
@@ -42,7 +42,7 @@ function pascalSourceAliases(): Alias[] {
       }
       const candidates = /\.(tsx?|css)$/.test(source) ? [source] : ['.ts', '.tsx'].map((ext) => source.replace(/\.js$/, ext))
       const found = candidates.find((candidate) => existsSync(candidate))
-      // Sans source (`geometry-script/sandbox`, fabriqué au build de Pascal) : voir geometrySandbox().
+      // Sans source (`geometry-script/sandbox`, fabriqué au build de Fabrics) : voir geometrySandbox().
       if (found) aliases.push({ find: new RegExp(`^${escapeRegExp(specifier)}$`), replacement: found })
     }
   }
@@ -50,7 +50,7 @@ function pascalSourceAliases(): Alias[] {
 }
 
 // `@fabrics/geometry-script/sandbox` : le programme de compilation des scripts de géométrie, regroupé
-// en un seul fichier et fourni sous forme de texte (il est lancé dans un cadre isolé). Pascal le
+// en un seul fichier et fourni sous forme de texte (il est lancé dans un cadre isolé). Fabrics le
 // fabriquait avec Bun à son build (`scripts/build-sandbox.ts`) ; ici Vite le regroupe au premier import.
 const GEOMETRY_SANDBOX = '\0fabrics-geometry-sandbox'
 function geometrySandbox(): Plugin {
@@ -65,13 +65,13 @@ function geometrySandbox(): Plugin {
       const result = await build({
         configFile: false,
         logLevel: 'warn',
-        resolve: { alias: pascalSourceAliases() },
+        resolve: { alias: fabricsSourceAliases() },
         define: { 'process.env.NODE_ENV': '"production"', 'import.meta.env.DEV': 'false' },
         build: {
           write: false,
           minify: true,
           lib: {
-            entry: join(PASCAL_PACKAGES, 'geometry-script/src/sandbox-worker.ts'),
+            entry: join(FABRICS_PACKAGES, 'geometry-script/src/sandbox-worker.ts'),
             formats: ['iife'],
             name: 'geometryScriptSandbox',
           },
@@ -93,9 +93,9 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), geometrySandbox()],
   resolve: {
     alias: [
-      // Sources des paquets de Pascal (`@fabrics/core`, `/i18n`, `/schema`, viewer, nodes, editor…).
-      ...pascalSourceAliases(),
-      // Fichiers WebAssembly de web-ifc (M22, import IFC), dépendance de Pascal.
+      // Sources des paquets de Fabrics (`@fabrics/core`, `/i18n`, `/schema`, viewer, nodes, editor…).
+      ...fabricsSourceAliases(),
+      // Fichiers WebAssembly de web-ifc (M22, import IFC), dépendance de Fabrics.
       {
         find: /^web-ifc\/(web-ifc(?:-mt)?\.wasm)(\?.*)?$/,
         replacement: `${fileURLToPath(new URL('./node_modules/web-ifc/', import.meta.url))}$1$2`,
@@ -115,7 +115,7 @@ export default defineConfig({
         replacement: `${fileURLToPath(new URL('./plugins/', import.meta.url))}plugin-$1/src/index.ts`,
       },
     ],
-    // Une seule copie de React et de three, comme l'impose Pascal (next.config.ts de son application).
+    // Une seule copie de React et de three, comme l’exigent les modules.
     dedupe: ['react', 'react-dom', 'three', '@react-three/fiber'],
   },
   // collab-server/ a ses propres dépendances et ses propres tests (npm test dans ce dossier).

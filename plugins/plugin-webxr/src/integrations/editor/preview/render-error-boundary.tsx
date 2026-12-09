@@ -20,7 +20,7 @@ export class XRRenderErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error('[webxr/pascal-editor] Immersive render failed', error, info.componentStack)
+    console.error('[webxr/fabrics-editor] Immersive render failed', error, info.componentStack)
   }
 
   render() {

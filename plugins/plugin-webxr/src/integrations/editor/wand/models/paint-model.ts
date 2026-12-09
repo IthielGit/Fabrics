@@ -9,16 +9,16 @@ import {
 import { getActivePaintMaterialLabel, hasActivePaintMaterial, useEditor, usePaintRegionMode } from '@fabrics/editor'
 import type { XRWandPaintModel } from '../../../../xr/wand'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import type { PascalXRWandBindings } from '../bindings'
+import type { FabricsXRWandBindings } from '../bindings'
 
 const SOURCE_FILTERS: { id: MaterialSource; label: string }[] = [
-  { id: 'pascal', label: 'Pascal' },
+  { id: 'fabrics', label: 'Fabrics' },
   { id: 'mine', label: 'Mine' },
   { id: 'workspace', label: 'Workspace' },
   { id: 'community', label: 'Community' },
 ]
 
-export function usePascalXRWandPaintModel(bindings: PascalXRWandBindings): XRWandPaintModel {
+export function useFabricsXRWandPaintModel(bindings: FabricsXRWandBindings): XRWandPaintModel {
   const mode = useEditor((state) => state.mode)
   const activePaintMaterial = useEditor((state) => state.activePaintMaterial)
   const paintEraser = useEditor((state) => state.paintEraser)
@@ -26,7 +26,7 @@ export function usePascalXRWandPaintModel(bindings: PascalXRWandBindings): XRWan
   const paintScope = useEditor((state) => state.paintScope)
   const materials = useScene((state) => state.materials)
   const [selectedCategory, setSelectedCategory] = useState<(typeof MATERIAL_CATEGORIES)[number]>(MATERIAL_CATEGORIES[0])
-  const [sourceFilter, setSourceFilter] = useState<MaterialSource>('pascal')
+  const [sourceFilter, setSourceFilter] = useState<MaterialSource>('fabrics')
   const [showScene, setShowScene] = useState(false)
   useSyncExternalStore(subscribeLibraryMaterials, getLibraryMaterialsVersion, getLibraryMaterialsVersion)
   const selectedCatalogId = getLibraryMaterialIdFromRef(activePaintMaterial?.materialPreset)
@@ -45,7 +45,7 @@ export function usePascalXRWandPaintModel(bindings: PascalXRWandBindings): XRWan
   const availableCategories = MATERIAL_CATEGORIES.filter((category) => getMaterialsForCategory(category).length > 0)
   const visibleSourceFilters = SOURCE_FILTERS.filter((source) => source.id !== 'workspace' ||
     getDynamicLibraryMaterials().some((item) => item.source === 'workspace'))
-  const catalogItems = getMaterialsForCategory(selectedCategory).filter((item) => (item.source ?? 'pascal') === sourceFilter)
+  const catalogItems = getMaterialsForCategory(selectedCategory).filter((item) => (item.source ?? 'fabrics') === sourceFilter)
   const selectMaterial = (ref: string) => {
     bindings.activatePaintMode()
     useEditor.getState().armMaterialPaint({

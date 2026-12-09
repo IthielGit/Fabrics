@@ -46,7 +46,7 @@ function clampMountHeight(
 }
 
 /**
- * Resolve the canonical Pascal wall-child transform for a wall-mounted light.
+ * Resolve the canonical Fabrics wall-child transform for a wall-mounted light.
  *
  * Wall-local X runs along the wall, Y runs upward, and +Z is the front face.
  * The light model reaches along +X, so its local yaw is quarter-turned to make

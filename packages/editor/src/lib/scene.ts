@@ -55,7 +55,7 @@ const EMPTY_PERSISTED_SELECTION: PersistedSelectionPath = {
   selectedIds: [],
 }
 
-const SELECTION_STORAGE_KEY = 'pascal-editor-selection'
+const SELECTION_STORAGE_KEY = 'fabrics-editor-selection'
 
 function getSelectionStorageKey(): string {
   const projectId = useViewer.getState().projectId
@@ -414,7 +414,7 @@ export function applySceneGraphToEditor(sceneGraph?: SceneGraph | null) {
   syncEditorSelectionFromCurrentScene()
 }
 
-const LOCAL_STORAGE_KEY = 'pascal-editor-scene'
+const LOCAL_STORAGE_KEY = 'fabrics-editor-scene'
 
 export function saveSceneToLocalStorage(scene: SceneGraph): void {
   try {

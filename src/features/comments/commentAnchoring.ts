@@ -1,6 +1,6 @@
 /**
  * Ancre enregistrée d'un commentaire posé sur un élément (M18, lot E). Projet Plan : le nœud de la
- * scène Pascal qui porte l'élément (`scene/commentAnchors.ts`), réglé par l'éditeur à l'ouverture ;
+ * scène Fabrics qui porte l'élément (`scene/commentAnchors.ts`), réglé par l'éditeur à l'ouverture ;
  * projet Visuel : l'élément lui-même.
  */
 import { elementOfAnchor } from '../scene/commentAnchors'

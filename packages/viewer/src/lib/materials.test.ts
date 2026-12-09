@@ -112,7 +112,7 @@ describe('shared flat slot defaults', () => {
   test('interns colors by case, roughness, and shading with cache ownership', () => {
     const rendered = resolveSlotDefaultMaterial('#AbCdEf', 'rendered', 0.75)
     expect(rendered).toBe(resolveSlotDefaultMaterial('#abcdef', 'rendered', 0.75))
-    expect(rendered.userData.__pascalCachedMaterial).toBe(true)
+    expect(rendered.userData.__fabricsCachedMaterial).toBe(true)
     expect(rendered).toBeInstanceOf(MeshStandardNodeMaterial)
     expect((rendered as MeshStandardNodeMaterial).color.getHexString()).toBe('abcdef')
     expect((rendered as MeshStandardNodeMaterial).roughness).toBe(0.75)
@@ -122,7 +122,7 @@ describe('shared flat slot defaults', () => {
     expect(solid).not.toBe(rendered)
     expect(solid).toBeInstanceOf(MeshLambertNodeMaterial)
     expect(solid).toBe(resolveSlotDefaultMaterial('#abcdef', 'solid', 0.75))
-    expect(solid.userData.__pascalCachedMaterial).toBe(true)
+    expect(solid.userData.__fabricsCachedMaterial).toBe(true)
   })
 })
 

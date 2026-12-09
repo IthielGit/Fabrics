@@ -18,14 +18,14 @@ import { hideFromScene, showInScene } from './scene-visibility'
 
 type Extras = {
   kind?: string
-  pascalId?: string
+  sceneNodeId?: string
   clips?: unknown[]
   proceduralMotion?: unknown
   slotId?: string
 }
 
 export type GlbMergeOptions = {
-  /** pascalIds whose meshes must stay individual (lit lamps, animated fixtures). */
+  /** sceneNodeIds whose meshes must stay individual (lit lamps, animated fixtures). */
   keepIds: ReadonlySet<string>
   /** Nodes driven by animation tracks (their subtrees move). */
   animated: ReadonlySet<THREE.Object3D>
@@ -87,8 +87,8 @@ export function mergeBakedStatic(
       const extras = x.userData as Extras
       if (!pivot && x !== mesh && (options.animated.has(x) || extras.proceduralMotion)) pivot = x
       if (extras.slotId === 'glass') inGlassSlot = true
-      if (extras.pascalId) {
-        if (options.keepIds.has(extras.pascalId)) return
+      if (extras.sceneNodeId) {
+        if (options.keepIds.has(extras.sceneNodeId)) return
         if (ownerKind === undefined && extras.kind !== 'level') ownerKind = extras.kind ?? ''
       }
       const kind = extras.kind

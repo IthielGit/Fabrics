@@ -1,4 +1,4 @@
-import { type AnyNodeId, type FenceNode, useScene, usePascalI18n } from '@fabrics/core'
+import { type AnyNodeId, type FenceNode, useScene, useEditorI18n } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import Image from '../../../image'
 import { memo, useEffect, useState } from 'react'
@@ -18,7 +18,7 @@ export const FenceTreeNode = memo(function FenceTreeNode({
   depth,
   isLast,
 }: FenceTreeNodeProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const node = useScene((state) => state.nodes[nodeId]) as FenceNode | undefined
   const [isEditing, setIsEditing] = useState(false)
   const [expanded, setExpanded] = useState(true)

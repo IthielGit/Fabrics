@@ -1,15 +1,15 @@
 /**
- * Escaliers et mobilier de Pascal sur les plans de niveau de Fabrics (ADR 0007, M20 20.1a).
+ * Escaliers et mobilier de Fabrics sur les plans de niveau de Fabrics (ADR 0007, M20 20.1a).
  *
- * Fabrics dessine les feuilles ; pour les escaliers et les objets du catalogue de Pascal, il reprend
+ * Fabrics dessine les feuilles ; pour les escaliers et les objets du catalogue de Fabrics, il reprend
  * leur géométrie de plan (`def.floorplan`, partie « modèle », sans les annotations américaines) et la
  * convertit en traits de son dessin. Un escalier ou un meuble apparaît donc comme dans l'éditeur 2D.
  *
- * Règles de conversion (géométrie de Pascal en mètres, plan x / z → dessin x / y en mm) :
+ * Règles de conversion (géométrie de Fabrics en mètres, plan x / z → dessin x / y en mm) :
  * - contour tracé : traits ; gris clair (mobilier) → filet gris ; tireté → trait pointillé ;
  * - fond blanc : masque blanc sans contour (un WC cache le sol sous lui) ;
  * - matière coupée (poteaux, option `cut`) : fond noir plein, posé sur les murs coupés ;
- * - bande sombre étroite sans contour (nez de marche de Pascal, 40 mm) : un filet sur son axe, comme
+ * - bande sombre étroite sans contour (nez de marche de Fabrics, 40 mm) : un filet sur son axe, comme
  *   une ligne de marche d'un plan à la française ;
  * - autres fonds sombres sans contour et textes (étiquettes anglaises `WC`, `LAV`…) : non repris.
  */
@@ -18,7 +18,7 @@ import type { DrawLine, DrawPolygon, PlanOverlay } from '../../building/views/dr
 
 type Pt = [number, number]
 
-/** Symboles de Pascal convertis, en mm dans le repère du plan (y vers le bas). */
+/** Symboles de Fabrics convertis, en mm dans le repère du plan (y vers le bas). */
 export interface PlanSymbols extends PlanOverlay {
   polygons: DrawPolygon[]
   cutPolygons: DrawPolygon[]
@@ -216,7 +216,7 @@ function stripAxis(p: Pt[]): { x1: number; y1: number; x2: number; y2: number } 
 
 type Styled = { fill?: string; stroke?: string; strokeWidth?: number; strokeDasharray?: string }
 
-/** Géométrie de plan de Pascal (m) → polygones et traits du dessin de Fabrics (mm, repère du plan). */
+/** Géométrie de plan de Fabrics (m) → polygones et traits du dessin de Fabrics (mm, repère du plan). */
 export function floorplanToDrawing(geometry: FloorplanGeometry | null | undefined, options: ConvertOptions = {}): PlanSymbols {
   const out: PlanSymbols = { polygons: [], cutPolygons: [], lines: [], texts: [] }
   const emit = (points: Pt[], closed: boolean, style: Styled) => {

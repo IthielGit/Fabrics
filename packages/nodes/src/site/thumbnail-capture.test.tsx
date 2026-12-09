@@ -106,7 +106,7 @@ test('thumbnail helper preserves a building mounted by the live site renderer ac
   )
   try {
     const root = sceneRegistry.nodes.get(site.id)!
-    root.traverse((object) => expect(object.userData.pascalId).toBeUndefined())
+    root.traverse((object) => expect(object.userData.sceneNodeId).toBeUndefined())
     const buildingMeshes = [wall.id, item.id].map((id) => sceneRegistry.nodes.get(id)!)
     expect(buildingMeshes.every(Boolean)).toBe(true)
     const own = root.children.filter((object) => 'geometry' in object)

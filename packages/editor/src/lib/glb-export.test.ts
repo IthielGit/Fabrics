@@ -118,7 +118,7 @@ describe('prepareSceneForExport', () => {
     const root = new THREE.Group()
     const refused = new THREE.Group()
     refused.name = 'Oversized stair'
-    refused.userData.pascalExportRefusal = 'Detailed stair geometry exceeds the computation budget.'
+    refused.userData.fabricsExportRefusal = 'Detailed stair geometry exceeds the computation budget.'
     refused.add(meshWithNodeMaterial(nodeMaterial()))
     const accepted = meshWithNodeMaterial(nodeMaterial())
     accepted.name = 'Retained object'
@@ -311,8 +311,8 @@ describe('prepareSceneForExport', () => {
     }
     const loadedById = new Map<string, THREE.Object3D>()
     loaded.scene.traverse((object) => {
-      if (typeof object.userData.pascalId === 'string')
-        loadedById.set(object.userData.pascalId, object)
+      if (typeof object.userData.sceneNodeId === 'string')
+        loadedById.set(object.userData.sceneNodeId, object)
     })
     expect(loadedById.get('procedural-item_cabinet:odd')?.userData).toMatchObject({
       kind: 'procedural-item',
@@ -365,7 +365,7 @@ describe('prepareSceneForExport', () => {
     const pool = meshWithNodeMaterial(nodeMaterial())
     pool.userData = { waterEffect: { material: effectMaterial, onFrame: () => {} } }
     const overlay = meshWithNodeMaterial(nodeMaterial())
-    overlay.userData = { pascalExport: 'strip', mesh: pool }
+    overlay.userData = { fabricsExport: 'strip', mesh: pool }
     root.add(pool, overlay)
     expect(() => structuredClone(pool.userData)).toThrow()
 
@@ -663,7 +663,7 @@ describe('prepareSceneForExport', () => {
       const procedural = new THREE.Group()
       const door = new THREE.Group()
       const leaf = meshWithNodeMaterial(nodeMaterial())
-      leaf.userData.pascalSwingLeaf = { axis: 'y', openRotationY: Math.PI / 2 }
+      leaf.userData.sceneSwingLeaf = { axis: 'y', openRotationY: Math.PI / 2 }
       door.add(leaf)
       excluded.add(procedural, door)
       root.add(excluded, meshWithNodeMaterial(nodeMaterial()))
@@ -713,7 +713,7 @@ describe('prepareSceneForExport', () => {
     stamped.flipY = false
     stamped.colorSpace = THREE.SRGBColorSpace
     stamped.updateMatrix()
-    stamped.userData.pascalTextureRef = {
+    stamped.userData.fabricsTextureRef = {
       v: 1,
       kind: 'library-material',
       src: `${STORAGE_ORIGIN}/storage/v1/object/public/materials/user/material/oak_basecolor_512.ktx2`,
@@ -746,12 +746,12 @@ describe('prepareSceneForExport', () => {
     expect(placeholder.rotation).toBe(stamped.rotation)
     expect(placeholder.flipY).toBe(stamped.flipY)
     expect(placeholder.colorSpace).toBe(stamped.colorSpace)
-    expect(placeholder.userData.pascalTextureRef).toEqual(stamped.userData.pascalTextureRef)
+    expect(placeholder.userData.fabricsTextureRef).toEqual(stamped.userData.fabricsTextureRef)
     expect(material.normalMap).toBeInstanceOf(THREE.DataTexture)
     expect(Array.from((material.normalMap as THREE.DataTexture).image.data as Uint8Array)).toEqual([
       128, 128, 255, 255,
     ])
-    expect(material.normalMap?.userData.pascalTextureRef).toBeUndefined()
+    expect(material.normalMap?.userData.fabricsTextureRef).toBeUndefined()
     const sharedMaterial = (scene.children[1] as THREE.Mesh).material as THREE.MeshStandardMaterial
     expect(sharedMaterial.map).toBe(placeholder)
   })
@@ -766,16 +766,16 @@ describe('prepareSceneForExport', () => {
       map: 'normal',
       colorSpace: 'linear',
     }
-    texture.userData.pascalTextureRef = ref
+    texture.userData.fabricsTextureRef = ref
     const imageDef: { extras?: Record<string, unknown> } = {}
     const textureDef: { source: number; extras?: Record<string, unknown> } = { source: 0 }
     const writer = { json: { images: [imageDef] } } as unknown as GLTFWriter
 
     writeTextureReferenceExtras(writer, texture, textureDef)
 
-    expect(textureDef.extras?.pascalTextureRef).toEqual(ref)
-    expect(imageDef.extras?.pascalTextureRef).toEqual(ref)
-    expect(textureDef.extras?.pascalTextureRef).toEqual(imageDef.extras?.pascalTextureRef)
+    expect(textureDef.extras?.fabricsTextureRef).toEqual(ref)
+    expect(imageDef.extras?.fabricsTextureRef).toEqual(ref)
+    expect(textureDef.extras?.fabricsTextureRef).toEqual(imageDef.extras?.fabricsTextureRef)
   })
 
   test('strips editor overlays that live off the scene layer', () => {
@@ -798,7 +798,7 @@ describe('prepareSceneForExport', () => {
     const root = new THREE.Group()
     const siteGround = meshWithNodeMaterial(nodeMaterial())
     const horizonDisc = meshWithNodeMaterial(nodeMaterial())
-    horizonDisc.userData.pascalExport = 'strip'
+    horizonDisc.userData.fabricsExport = 'strip'
     root.add(siteGround, horizonDisc)
 
     const { scene } = prepareSceneForExport(root, {})
@@ -968,7 +968,7 @@ describe('prepareSceneForExport', () => {
     const { scene } = prepareSceneForExport(root, nodes, { onlyVisible: false })
 
     expect(scene.getObjectByName(itemId)?.userData).toMatchObject({
-      pascalId: itemId,
+      sceneNodeId: itemId,
       kind: 'item',
     })
   })
@@ -1051,7 +1051,7 @@ describe('prepareSceneForExport', () => {
     const root = new THREE.Group()
     const doorGroup = new THREE.Group()
     const leaf = new THREE.Group()
-    leaf.userData.pascalSwingLeaf = { axis: 'y', openRotationY: Math.PI / 2 }
+    leaf.userData.sceneSwingLeaf = { axis: 'y', openRotationY: Math.PI / 2 }
     leaf.add(meshWithNodeMaterial(nodeMaterial()))
     doorGroup.add(leaf)
     root.add(doorGroup)
@@ -1072,7 +1072,7 @@ describe('prepareSceneForExport', () => {
     const exportedDoor = scene.getObjectByProperty('name', doorId)
     expect(exportedDoor).toBeDefined()
     expect(exportedDoor?.userData).toEqual({
-      pascalId: doorId,
+      sceneNodeId: doorId,
       kind: 'door',
       label: 'Front door',
       openable: true,
@@ -1082,7 +1082,7 @@ describe('prepareSceneForExport', () => {
     // The swing-leaf marker must not survive into glTF extras.
     let leafMarkerSurvived = false
     scene.traverse((object) => {
-      if (object.userData.pascalSwingLeaf) leafMarkerSurvived = true
+      if (object.userData.sceneSwingLeaf) leafMarkerSurvived = true
     })
     expect(leafMarkerSurvived).toBe(false)
   })
@@ -1111,7 +1111,7 @@ describe('prepareSceneForExport', () => {
     expect(animations).toHaveLength(0)
     const exported = scene.getObjectByProperty('name', openingId)
     expect(exported?.userData).toEqual({
-      pascalId: openingId,
+      sceneNodeId: openingId,
       kind: 'door',
       label: 'Cased opening',
     })
@@ -1153,7 +1153,7 @@ describe('prepareSceneForExport', () => {
     // Forced visible so GLTFExporter's onlyVisible keeps the metadata node.
     expect(exported?.visible).toBe(true)
     expect(exported?.userData).toEqual({
-      pascalId: zoneId,
+      sceneNodeId: zoneId,
       kind: 'zone',
       label: 'Living Room',
       polygon,
@@ -1375,7 +1375,7 @@ describe('prepareSceneForExport', () => {
     const root = new THREE.Group()
     const doorGroup = new THREE.Group()
     const leaf = new THREE.Group()
-    leaf.userData.pascalSwingLeaf = { axis: 'y', openRotationY: Math.PI / 2 }
+    leaf.userData.sceneSwingLeaf = { axis: 'y', openRotationY: Math.PI / 2 }
     leaf.add(meshWithNodeMaterial(nodeMaterial()))
     doorGroup.add(leaf)
     root.add(doorGroup)
@@ -1437,7 +1437,7 @@ describe('prepareSceneForExport', () => {
         scene.updateMatrixWorld(true)
         const live = buildDoorPreviewMesh({ ...node, swingAngle: (amount * Math.PI) / 2 })
         live.updateMatrixWorld(true)
-        const leaves = live.children.filter((part) => part.userData.pascalSwingLeaf)
+        const leaves = live.children.filter((part) => part.userData.sceneSwingLeaf)
         for (const [i, track] of clip.tracks.entries()) {
           const target = scene.getObjectByProperty('uuid', track.name.replace('.quaternion', ''))!
           const exportedHardware = target.children.filter(
@@ -1508,7 +1508,7 @@ describe('prepareSceneForExport', () => {
     expect(animations[0]!.name).toBe('registry_openable: open')
     const exported = scene.getObjectByProperty('name', nodeId)
     expect(exported?.userData).toMatchObject({
-      pascalId: nodeId,
+      sceneNodeId: nodeId,
       kind,
       label: 'Custom openable',
       openable: true,
@@ -2147,7 +2147,7 @@ describe('prepareSceneForExport', () => {
       const presentation = selectedArtifact.scene.getObjectByProperty('name', contribution.id)
       expect(presentation?.userData).toMatchObject({
         label: 'Acceptance surroundings',
-        pascalPresentationId: contribution.id,
+        fabricsPresentationId: contribution.id,
       })
       const bounds = new THREE.Box3().setFromObject(presentation!)
       expect(bounds.getSize(new THREE.Vector3()).toArray()).toEqual([3, 1, 2])
@@ -2398,7 +2398,7 @@ describe('normal maps in async export preparation', () => {
     await withCanvasCapture(async () => {
       const root = new THREE.Group()
       const stamped = new THREE.CompressedTexture([], 4, 4)
-      stamped.userData.pascalTextureRef = {
+      stamped.userData.fabricsTextureRef = {
         v: 1,
         kind: 'library-material',
         src: `${STORAGE_ORIGIN}/storage/v1/object/public/materials/user/material/oak_normal_512.ktx2`,
@@ -2423,8 +2423,8 @@ describe('normal maps in async export preparation', () => {
 
       const exported = (prepared.scene.children[0] as THREE.Mesh)
         .material as THREE.MeshStandardMaterial
-      expect(exported.normalMap?.userData.pascalTextureRef).toEqual(
-        stamped.userData.pascalTextureRef,
+      expect(exported.normalMap?.userData.fabricsTextureRef).toEqual(
+        stamped.userData.fabricsTextureRef,
       )
       expect(exported.normalScale.toArray()).toEqual([1, -1])
     })
@@ -2484,7 +2484,7 @@ describe('portable clips', () => {
     const root = new THREE.Group()
     const doorGroup = new THREE.Group()
     const leaf = new THREE.Group()
-    leaf.userData.pascalSwingLeaf = { axis: 'y', openRotationY: Math.PI / 2 }
+    leaf.userData.sceneSwingLeaf = { axis: 'y', openRotationY: Math.PI / 2 }
     leaf.add(meshWithNodeMaterial(nodeMaterial()))
     doorGroup.add(leaf)
     root.add(doorGroup)
@@ -2691,17 +2691,17 @@ test('prepared exports preserve surface identities and IFC subpart roles on regi
   const mesh = meshWithNodeMaterial(nodeMaterial())
   mesh.userData = {
     surfaceNodeIds: [child.id],
-    pascalIfcRole: 'railing',
-    pascalIfcParts: [{ start: 0, count: 3, role: 'handrail' }],
+    fabricsIfcRole: 'railing',
+    fabricsIfcParts: [{ start: 0, count: 3, role: 'handrail' }],
   }
   root.add(mesh)
   sceneRegistry.nodes.set(owner.id, mesh)
   const { scene } = prepareSceneForExport(root, { [owner.id]: owner, [child.id]: child })
   const exported = scene.getObjectByName(owner.id)!
-  expect(exported.userData.pascalId).toBe(owner.id)
+  expect(exported.userData.sceneNodeId).toBe(owner.id)
   expect(exported.userData.surfaceNodeIds).toEqual([child.id])
-  expect(exported.userData.pascalIfcRole).toBe('railing')
-  expect(exported.userData.pascalIfcParts).toEqual([{ start: 0, count: 3, role: 'handrail' }])
+  expect(exported.userData.fabricsIfcRole).toBe('railing')
+  expect(exported.userData.fabricsIfcParts).toEqual([{ start: 0, count: 3, role: 'handrail' }])
 })
 
 test('exports a plugin LOD once without invoking its argument-requiring constructor', () => {

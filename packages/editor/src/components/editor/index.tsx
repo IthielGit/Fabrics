@@ -13,9 +13,9 @@ import {
   initSpaceDetectionSync,
   initSpatialGridSync,
   type MessageDescriptor,
-  PascalI18nProvider,
+  EditorI18nProvider,
   spatialGridManager,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -134,7 +134,7 @@ import { FloatingActionMenu } from './floating-action-menu'
 import { FloatingBuildingActionMenu } from './floating-building-action-menu'
 import { FloorplanModeCoordinator } from './floorplan-mode-coordinator'
 import { FloorplanPanel } from './floorplan-panel'
-import { FollowPascal } from './follow-pascal'
+import { FollowAgent } from './follow-agent'
 import { FootprintHeightHandle } from './footprint-height-handle'
 import { Grid } from './grid'
 import { GroupFloatingActionMenu } from './group-floating-action-menu'
@@ -352,7 +352,7 @@ export interface EditorProps {
 }
 
 function EditorSceneCrashFallback() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <div className="fixed inset-0 z-80 flex items-center justify-center bg-background/95 p-4 text-foreground">
       <div className="w-full max-w-md rounded-2xl border border-border/60 bg-background p-6 shadow-xl">
@@ -392,7 +392,7 @@ function EditorSceneCrashFallback() {
 // ── Sidebar slot: in-flow, resizable, collapses to a grab strip ──────────────
 
 function SidebarSlot({ children }: { children: ReactNode }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const width = useSidebarStore((s) => s.width)
   const isCollapsed = useSidebarStore((s) => s.isCollapsed)
   const setIsCollapsed = useSidebarStore((s) => s.setIsCollapsed)
@@ -607,7 +607,7 @@ const CAMERA_HINT_ACTION_LABELS: Record<CameraHintAction, MessageDescriptor> = {
 }
 
 function InlineShortcutKey({ shortcutKey }: { shortcutKey: ShortcutKey }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const entry = CAMERA_SHORTCUT_KEY_META[shortcutKey.value]
   const meta = entry ? { ...entry, label: i18n._(entry.label) } : undefined
 
@@ -646,7 +646,7 @@ function ShortcutSequence({ keys }: { keys: ShortcutKey[] }) {
 }
 
 function CameraControlHintItem({ hint }: { hint: CameraControlHint }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <div className="flex min-w-0 flex-col items-center gap-1.5 px-4 text-center first:pl-0 last:pr-0">
       <span className="font-medium text-[10px] text-muted-foreground/60 tracking-[0.03em]">
@@ -672,7 +672,7 @@ function ViewerCanvasControlsHint({
   belowTopMenu?: boolean
   onDismiss: () => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const all = CAMERA_CONTROL_HINTS
   // A host teaching one gesture at a time narrows this to the one it is asking
   // for, and to nothing once it is done. Null — the default — is all of them.
@@ -996,7 +996,7 @@ const ViewerSceneContent = memo(function ViewerSceneContent({
       {isFirstPersonMode && <FirstPersonControls />}
       {isCaptureMode && !isXRMode && <CaptureCameraRig />}
       {!isXRMode && <CustomCameraControls sceneReady={!isLoading} />}
-      {!isXRMode && <FollowPascal />}
+      {!isXRMode && <FollowAgent />}
       {!isXRMode && <ThumbnailGenerator onThumbnailCapture={onThumbnailCapture} />}
       {!isXRMode && <VectorEdgeExtractor />}
       {!(isFirstPersonMode || isXRMode) && <SiteEdgeLabels />}
@@ -1192,7 +1192,7 @@ function PaintCursorLayer({
 // The loader's fallback can take it down while the scene data is still
 // loading; until then the scene is read-only, so say why edits are refused.
 function SceneDataPendingNotice() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <div className="pointer-events-none absolute inset-x-0 top-3 z-40 flex justify-center">
       <div
@@ -1372,7 +1372,7 @@ const ViewerCanvas = memo(function ViewerCanvas({
           <div
             aria-busy={isSceneDataLoading}
             className="relative min-w-0 overflow-hidden"
-            data-pascal-viewer-2d
+            data-fabrics-viewer-2d
             data-view-pane={pane2d ?? undefined}
             onPointerDownCapture={pane2d === null ? undefined : focusPane(pane2d)}
             style={paneStyle(pane2d)}
@@ -1387,7 +1387,7 @@ const ViewerCanvas = memo(function ViewerCanvas({
           <div
             aria-busy={showLoader}
             className="relative min-w-0 overflow-hidden"
-            data-pascal-viewer-3d
+            data-fabrics-viewer-3d
             data-view-pane={pane3d ?? undefined}
             onPointerDownCapture={pane3d === null ? undefined : focusPane(pane3d)}
             ref={viewer3dRef}
@@ -1601,7 +1601,7 @@ function EditorContent({
   extraSidebarPanels,
   commandPaletteEmptyAction,
 }: EditorProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const isMobile = useIsMobile()
   // A top-docked menu sits at the top of the scene panes on desktop (layout v2).
   const dockMenuOnTop = actionMenuPlacement === 'top' && !isMobile
@@ -2208,9 +2208,9 @@ function LocalizedEditor(props: EditorProps & { locale: string }) {
   const i18n = useMemo(() => createI18n({ locale: props.locale }), [props.locale])
 
   return (
-    <PascalI18nProvider i18n={i18n}>
+    <EditorI18nProvider i18n={i18n}>
       <EditorFrame {...props} />
-    </PascalI18nProvider>
+    </EditorI18nProvider>
   )
 }
 

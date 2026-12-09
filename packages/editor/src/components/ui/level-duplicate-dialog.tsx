@@ -3,7 +3,7 @@
 import type { LevelNode, MessageDescriptor } from '@fabrics/core'
 import { useEffect, useState } from 'react'
 import type { LevelDuplicatePreset } from '@fabrics/core/building'
-import { useLocale, usePascalI18n } from '@fabrics/core'
+import { useLocale, useEditorI18n } from '@fabrics/core'
 import { localizedLevelName } from '@fabrics/viewer/ui'
 import { cn } from '../../lib/utils'
 import {
@@ -53,7 +53,7 @@ export function LevelDuplicateDialog({
   onConfirm: (preset: LevelDuplicatePreset) => void
   onOpenChange: (open: boolean) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const locale = useLocale()
   const [preset, setPreset] = useState<LevelDuplicatePreset>('everything')
 

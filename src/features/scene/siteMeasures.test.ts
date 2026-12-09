@@ -1,5 +1,5 @@
 /**
- * M19 B4 — Terrain et implantation lus dans la scène Pascal. HOUSE-01 : emprise extérieure
+ * M19 B4 — Terrain et implantation lus dans la scène Fabrics. HOUSE-01 : emprise extérieure
  * 8000 × 10000 mm (murs d'enveloppe de 200 mm, axe de 100 à 7900 / 9900 mm).
  */
 import { describe, expect, it } from 'vitest'
@@ -29,7 +29,7 @@ function house(): FabricsDocument {
   }
 }
 
-/** La parcelle (m) et la position du bâtiment réglées dans Pascal (Scène → Site, déplacer le bâtiment). */
+/** La parcelle (m) et la position du bâtiment réglées dans Fabrics (Scène → Site, déplacer le bâtiment). */
 function placed(parcel: [number, number][] | null, position: [number, number, number] = [0, 0, 0]): PlanScene {
   const scene = settleScene(fabricsToScene(house()).scene)
   const nodes = { ...scene.nodes }
@@ -81,7 +81,7 @@ describe('B4 : terrain et implantation', () => {
     ])
   })
 
-  it('sans limite réglée (carré par défaut de Pascal) : pas de parcelle ni de coefficient', () => {
+  it('sans limite réglée (carré par défaut de Fabrics) : pas de parcelle ni de coefficient', () => {
     const m = siteMeasures(placed(null))
     expect(m.parcelDefined).toBe(false)
     expect(m.coverageRatio).toBeNull()

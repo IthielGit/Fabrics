@@ -741,7 +741,7 @@ export const ENVIRONMENT_LAB_CASES = [
       {
         id: 'coastal-mountain-sea',
         label: 'Coastal mountain → sea',
-        description: 'Both endpoint connections under the proven pascal-suburbs coast.',
+        description: 'Both endpoint connections under the proven fabrics-suburbs coast.',
       },
       {
         id: 'coastal-rounded-sea',

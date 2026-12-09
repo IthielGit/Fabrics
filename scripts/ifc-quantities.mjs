@@ -1,5 +1,5 @@
 /**
- * Comparaison du quantitatif avec IfcOpenShell (M21, 21.6) : écrit les jeux d'échange (IFC4 de Pascal +
+ * Comparaison du quantitatif avec IfcOpenShell (M21, 21.6) : écrit les jeux d'échange (IFC4 de Fabrics +
  * quantités de Fabrics) dans `tmp/ifc-exchange`, puis les compare avec `tools/ifc/compare_quantities.py`.
  * Rapport : `tmp/ifc-exchange/report.md`. Exige l'environnement Python de `tools/ifc` (voir son README).
  */

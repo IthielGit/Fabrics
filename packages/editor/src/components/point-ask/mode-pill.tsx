@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { useEffect, useRef } from 'react'
 import { EASE_OUT, ENTER_MS } from '../../lib/point-ask/choreography'
 import { canvasRect, freeViewport } from '../../lib/point-ask/projector'
@@ -18,7 +18,7 @@ export function ModeVignette() {
  * the 3D view (not of the page: the panels beside it are not part of the view) and enters 8 px up.
  */
 export function ModePill() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const active = usePointAsk((s) => s.active)
   const latched = usePointAsk((s) => s.latched)
   const el = useRef<HTMLDivElement>(null)
@@ -63,8 +63,8 @@ export function ModePill() {
     <div className="pa-pill" ref={el} role="status">
       <b>
         {i18n._({
-          id: 'editor.pointAsk.modePill.pointAtAnythingToAskPascal',
-          message: 'Point at anything to ask Pascal',
+          id: 'editor.pointAsk.modePill.pointAtAnythingToAskAssistant',
+          message: 'Point at anything to ask Fabrics',
         })}
       </b>{' '}
       {i18n._({ id: 'editor.pointAsk.modePill.escToLeave', message: '· Esc to leave' })}
@@ -74,7 +74,7 @@ export function ModePill() {
 
 /** While a compare control is held and the scene shows what it was before the turn: a small tag says so. */
 export function BeforeTag() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const comparing = usePointAsk((s) => s.comparing)
   const el = useRef<HTMLDivElement>(null)
 

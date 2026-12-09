@@ -7,7 +7,7 @@ import {
   roomFloorElevation,
   sceneRegistry,
   useLocale,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
   type ZoneNode,
 } from '@fabrics/core'
@@ -47,7 +47,7 @@ import {
  * meshes are not mounted at all, so they never catch a click.
  */
 export function ViewerRooms({ source }: { source: ViewerSource }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   useEffect(() => {
     const before = useViewer.getState().showZones
     useViewer.getState().setShowZones(false)

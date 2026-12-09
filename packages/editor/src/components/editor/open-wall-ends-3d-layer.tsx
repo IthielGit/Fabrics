@@ -1,6 +1,6 @@
 'use client'
 
-import { type OpenWallEnd, sceneRegistry, usePascalI18n } from '@fabrics/core'
+import { type OpenWallEnd, sceneRegistry, useEditorI18n } from '@fabrics/core'
 import { MEASUREMENT_DANGLING_COLOR, useViewer } from '@fabrics/viewer'
 import { LocalizedHtml as Html } from '@fabrics/viewer/ui'
 import { useFrame } from '@react-three/fiber'
@@ -152,7 +152,7 @@ function OpenWallEndMarker3D({
   refusal: string | null
   resources: MarkerResources
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const { dashGeometry, discGeometry, ringGeometry, redMaterial, outlineMaterial } = resources
   const [x, z] = end.point
   const target = end.candidate?.point

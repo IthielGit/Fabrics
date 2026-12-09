@@ -309,7 +309,7 @@ export function PondControls({ onSculptTerrain }: { onSculptTerrain: () => void 
         <section className="flex flex-col gap-2 border-t border-sidebar-border pt-4">
           <h3 className="text-xs font-semibold">Need a deeper basin?</h3>
           <p className="text-xs leading-relaxed text-sidebar-foreground/60">
-            Use Pascal Terrain to lower the centre and keep a higher rim around it.
+            Use Fabrics Terrain to lower the centre and keep a higher rim around it.
           </p>
           <PondButton icon={Mountain} label="Sculpt Terrain" onClick={onSculptTerrain} />
         </section>

@@ -7,7 +7,7 @@ import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server'
 import { WallNode, ZoneNode } from '@fabrics/core/schema'
 import useScene from '@fabrics/core/store'
 import { SceneBridge } from '../bridge/scene-bridge'
-import { createPascalMcpServer } from '../server'
+import { createFabricsMcpServer } from '../server'
 import { InMemorySceneStore } from '../tools/scene-lifecycle/test-utils'
 import { registerAgentGuide } from './agent-guide'
 import { CATALOG_RESOURCE_LIMIT, registerCatalogItems } from './catalog-items'
@@ -48,20 +48,20 @@ function resetScene(): void {
   useScene.temporal.getState().clear()
 }
 
-describe('pascal://scene/current', () => {
+describe('fabrics://scene/current', () => {
   beforeEach(() => resetScene())
 
   test('returns the full scene JSON', async () => {
     const pair = await spinUp(registerSceneCurrent)
     try {
       pair.bridge.loadDefault()
-      const res = await pair.client.readResource({ uri: 'pascal://scene/current' })
+      const res = await pair.client.readResource({ uri: 'fabrics://scene/current' })
       expect(res.contents).toHaveLength(1)
       const content = res.contents[0]
       expect(content).toBeDefined()
       const c = content as { uri: string; mimeType?: string; text?: string }
       expect(c.mimeType).toBe('application/json')
-      expect(c.uri).toBe('pascal://scene/current')
+      expect(c.uri).toBe('fabrics://scene/current')
       const parsed = JSON.parse(c.text ?? '{}')
       expect(parsed).toHaveProperty('nodes')
       expect(parsed).toHaveProperty('rootNodeIds')
@@ -78,7 +78,7 @@ describe('pascal://scene/current', () => {
     try {
       pair.bridge.loadDefault()
       const beforeRes = await pair.client.readResource({
-        uri: 'pascal://scene/current',
+        uri: 'fabrics://scene/current',
       })
       const beforeText = (beforeRes.contents[0] as { text: string }).text
       const before = JSON.parse(beforeText)
@@ -102,7 +102,7 @@ describe('pascal://scene/current', () => {
       pair.bridge.createNode(zone, level.id as never)
 
       const afterRes = await pair.client.readResource({
-        uri: 'pascal://scene/current',
+        uri: 'fabrics://scene/current',
       })
       const afterText = (afterRes.contents[0] as { text: string }).text
       const after = JSON.parse(afterText)
@@ -113,7 +113,7 @@ describe('pascal://scene/current', () => {
   })
 })
 
-describe('pascal://scene/current/summary', () => {
+describe('fabrics://scene/current/summary', () => {
   beforeEach(() => resetScene())
 
   test('returns markdown with counts and bbox', async () => {
@@ -121,7 +121,7 @@ describe('pascal://scene/current/summary', () => {
     try {
       pair.bridge.loadDefault()
       const res = await pair.client.readResource({
-        uri: 'pascal://scene/current/summary',
+        uri: 'fabrics://scene/current/summary',
       })
       const content = res.contents[0] as { uri: string; mimeType?: string; text?: string }
       expect(content.mimeType).toBe('text/markdown')
@@ -157,7 +157,7 @@ describe('pascal://scene/current/summary', () => {
       pair.bridge.createNode(zone, level.id as never)
 
       const res = await pair.client.readResource({
-        uri: 'pascal://scene/current/summary',
+        uri: 'fabrics://scene/current/summary',
       })
       const text = (res.contents[0] as { text: string }).text
       expect(text).toContain('12.00 m^2')
@@ -171,7 +171,7 @@ describe('pascal://scene/current/summary', () => {
     try {
       // deliberately do NOT call loadDefault()
       const res = await pair.client.readResource({
-        uri: 'pascal://scene/current/summary',
+        uri: 'fabrics://scene/current/summary',
       })
       const text = (res.contents[0] as { text: string }).text
       expect(text.startsWith('# Scene summary')).toBe(true)
@@ -182,13 +182,13 @@ describe('pascal://scene/current/summary', () => {
   })
 })
 
-describe('pascal://catalog/items', () => {
+describe('fabrics://catalog/items', () => {
   beforeEach(() => resetScene())
 
   test('returns built-in catalog subset', async () => {
     const pair = await spinUp(registerCatalogItems)
     try {
-      const res = await pair.client.readResource({ uri: 'pascal://catalog/items' })
+      const res = await pair.client.readResource({ uri: 'fabrics://catalog/items' })
       const content = res.contents[0] as { uri: string; mimeType?: string; text?: string }
       expect(content.mimeType).toBe('application/json')
       const parsed = JSON.parse(content.text ?? '{}')
@@ -216,7 +216,7 @@ describe('pascal://catalog/items', () => {
       }),
     )
     try {
-      const res = await pair.client.readResource({ uri: 'pascal://catalog/items' })
+      const res = await pair.client.readResource({ uri: 'fabrics://catalog/items' })
       const parsed = JSON.parse((res.contents[0] as { text?: string }).text ?? '{}')
       expect(asked).toEqual([{ limit: CATALOG_RESOURCE_LIMIT }])
       expect(parsed).toMatchObject({ status: 'ok', items: [{ id: 'palm' }], total: 115_000 })
@@ -227,13 +227,13 @@ describe('pascal://catalog/items', () => {
   })
 })
 
-describe('pascal://agent-guide', () => {
+describe('fabrics://agent-guide', () => {
   beforeEach(() => resetScene())
 
   test('returns MCP-first project guidance', async () => {
     const pair = await spinUp(registerAgentGuide)
     try {
-      const res = await pair.client.readResource({ uri: 'pascal://agent-guide' })
+      const res = await pair.client.readResource({ uri: 'fabrics://agent-guide' })
       const content = res.contents[0] as { uri: string; mimeType?: string; text?: string }
       expect(content.mimeType).toBe('text/markdown')
       const text = content.text ?? ''
@@ -277,14 +277,14 @@ describe('pascal://agent-guide', () => {
   ]
   test('every tool the guide names is a tool the server serves', async () => {
     const bridge = new SceneBridge()
-    const server = createPascalMcpServer({ bridge, store: new InMemorySceneStore() })
+    const server = createFabricsMcpServer({ bridge, store: new InMemorySceneStore() })
     const client = new Client({ name: 'guide-tools', version: '0.0.0' })
     const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair()
     await Promise.all([server.connect(serverTransport), client.connect(clientTransport)])
     const pair = await spinUp(registerAgentGuide)
     try {
       const served = new Set((await client.listTools()).tools.map((tool) => tool.name))
-      const res = await pair.client.readResource({ uri: 'pascal://agent-guide' })
+      const res = await pair.client.readResource({ uri: 'fabrics://agent-guide' })
       const text = (res.contents[0] as { text?: string }).text ?? ''
       const named = [...new Set([...text.matchAll(/`([a-z]+(?:_[a-z]+)+)`/g)].map((m) => m[1]!))]
       const unknown = named.filter(
@@ -303,9 +303,9 @@ describe('pascal://agent-guide', () => {
   test('keeps the legacy agent guide URI as an alias', async () => {
     const pair = await spinUp(registerAgentGuide)
     try {
-      const res = await pair.client.readResource({ uri: 'pascal://agent/guide' })
+      const res = await pair.client.readResource({ uri: 'fabrics://agent/guide' })
       const text = (res.contents[0] as { text?: string }).text ?? ''
-      const canonical = await pair.client.readResource({ uri: 'pascal://agent-guide' })
+      const canonical = await pair.client.readResource({ uri: 'fabrics://agent-guide' })
       expect(res.contents[0]?.mimeType).toBe('text/markdown')
       expect(text).toBe((canonical.contents[0] as { text?: string }).text)
     } finally {
@@ -314,7 +314,7 @@ describe('pascal://agent-guide', () => {
   })
 })
 
-describe('pascal://constraints/{levelId}', () => {
+describe('fabrics://constraints/{levelId}', () => {
   beforeEach(() => resetScene())
 
   test('returns slabs + wall footprints for a known level', async () => {
@@ -335,7 +335,7 @@ describe('pascal://constraints/{levelId}', () => {
       pair.bridge.createNode(wall, level.id as never)
 
       const res = await pair.client.readResource({
-        uri: `pascal://constraints/${level.id}`,
+        uri: `fabrics://constraints/${level.id}`,
       })
       const content = res.contents[0] as { uri: string; mimeType?: string; text?: string }
       expect(content.mimeType).toBe('application/json')
@@ -361,7 +361,7 @@ describe('pascal://constraints/{levelId}', () => {
     try {
       pair.bridge.loadDefault()
       const res = await pair.client.readResource({
-        uri: 'pascal://constraints/level_nope',
+        uri: 'fabrics://constraints/level_nope',
       })
       const content = res.contents[0] as { text?: string }
       const parsed = JSON.parse(content.text ?? '{}')

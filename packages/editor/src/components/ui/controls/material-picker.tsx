@@ -1,6 +1,6 @@
 'use client'
 
-import { getMaterialSwatch, type MaterialTarget, toLibraryMaterialRef, usePascalI18n } from '@fabrics/core'
+import { getMaterialSwatch, type MaterialTarget, toLibraryMaterialRef, useEditorI18n } from '@fabrics/core'
 import { Plus } from 'lucide-react'
 import { useMaterialCatalogModel } from '../../../lib/material-catalog-model'
 import { materialSwatchStyle } from '../../../lib/material-swatch-style'
@@ -36,7 +36,7 @@ export function MaterialPicker({
   onCreateMaterialRequest,
   selectOnCategoryChange = true,
 }: MaterialPickerProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const {
     selectedCategory,
     setSelectedCategory,

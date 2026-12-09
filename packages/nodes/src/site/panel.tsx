@@ -1,6 +1,6 @@
 'use client'
 
-import { type AnyNode, type SiteNode, usePascalI18n, useScene } from '@fabrics/core'
+import { type AnyNode, type SiteNode, useEditorI18n, useScene } from '@fabrics/core'
 import {
   ActionButton,
   ActionGroup,
@@ -35,7 +35,7 @@ interface Suggestion {
  * (`setParcelProvider`) and is hidden when the host has none.
  */
 export function SiteNodePanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedId = useViewer((s) => s.selection.selectedIds[0])
   // The selected site node, else THE site node: the sidebar's Site header
   // mounts this panel directly, where nothing may be selected.

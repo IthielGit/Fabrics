@@ -1,7 +1,7 @@
 'use client'
 
 import type { LazyComponent } from '@fabrics/core'
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { type ComponentType, lazy, Suspense } from 'react'
 import type { EditorViewDescriptor } from '../../../lib/editor-views'
 import { ErrorBoundary } from '../../ui/primitives/error-boundary'
@@ -36,7 +36,7 @@ function ViewMessage({ title, body }: { title: string; body: string }) {
  * so the choice comes back once the view does.
  */
 export function HostView({ view }: { view: EditorViewDescriptor | undefined }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   if (!view?.component) {
     return (
       <ViewMessage

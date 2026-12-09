@@ -74,7 +74,7 @@ export default function BathTool() {
       const mesh = object as Mesh
       if (!mesh.isMesh) return
       const material = (mesh.material as Material).clone()
-      delete material.userData.__pascalCachedMaterial
+      delete material.userData.__fabricsCachedMaterial
       mesh.material = material
       material.transparent = true
       material.opacity = 0.48
@@ -168,7 +168,7 @@ export default function BathTool() {
         materials.add(mesh.material as Material)
       })
       for (const material of materials)
-        if (!material.userData.__pascalCachedMaterial) material.dispose()
+        if (!material.userData.__fabricsCachedMaterial) material.dispose()
     },
     [preview],
   )

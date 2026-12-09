@@ -235,11 +235,11 @@ export function createPrintGoldenHouseFixture(): PrintGoldenHouseFixture {
   const root = new THREE.Group()
   root.name = 'print-golden-house'
   const buildingRoot = new THREE.Group()
-  buildingRoot.userData = { pascalId: building.id }
+  buildingRoot.userData = { sceneNodeId: building.id }
   const groundRoot = new THREE.Group()
-  groundRoot.userData = { pascalId: groundLevel.id }
+  groundRoot.userData = { sceneNodeId: groundLevel.id }
   const upperRoot = new THREE.Group()
-  upperRoot.userData = { pascalId: upperLevel.id }
+  upperRoot.userData = { sceneNodeId: upperLevel.id }
   const elevations = getLevelElevations(nodes)
   groundRoot.position.y = elevations.get(groundLevel.id)?.baseY ?? 0
   upperRoot.position.y = elevations.get(upperLevel.id)?.baseY ?? 0
@@ -262,7 +262,7 @@ export function createPrintGoldenHouseFixture(): PrintGoldenHouseFixture {
   ) => {
     for (const wallNode of walls) {
       const wallRoot = new THREE.Group()
-      wallRoot.userData = { pascalId: wallNode.id }
+      wallRoot.userData = { sceneNodeId: wallNode.id }
       wallRoot.position.set(wallNode.start[0], 0, wallNode.start[1])
       wallRoot.rotation.y = -Math.atan2(
         wallNode.end[1] - wallNode.start[1],
@@ -281,7 +281,7 @@ export function createPrintGoldenHouseFixture(): PrintGoldenHouseFixture {
       wallRoot.add(displayWall)
       for (const opening of wallOpenings) {
         const openingRoot = new THREE.Group()
-        openingRoot.userData = { pascalId: opening.id }
+        openingRoot.userData = { sceneNodeId: opening.id }
         wallRoot.add(openingRoot)
         registerObject(opening.id, openingRoot)
       }
@@ -294,7 +294,7 @@ export function createPrintGoldenHouseFixture(): PrintGoldenHouseFixture {
 
   const mountSlab = (levelRoot: THREE.Group, node: SlabNode) => {
     const slabRoot = new THREE.Group()
-    slabRoot.userData = { pascalId: node.id }
+    slabRoot.userData = { sceneNodeId: node.id }
     slabRoot.add(new THREE.Mesh(generateSlabGeometry(node, EMPTY_SLAB_CONTEXT)))
     levelRoot.add(slabRoot)
     registerObject(node.id, slabRoot)
@@ -303,24 +303,24 @@ export function createPrintGoldenHouseFixture(): PrintGoldenHouseFixture {
   mountSlab(upperRoot, upperSlab)
 
   const roofRoot = new THREE.Group()
-  roofRoot.userData = { pascalId: roof.id }
+  roofRoot.userData = { sceneNodeId: roof.id }
   roofRoot.position.set(...roof.position)
   roofRoot.add(new THREE.Mesh(generateRoofSegmentGeometry(roof)))
   upperRoot.add(roofRoot)
   registerObject(roof.id, roofRoot)
 
   const visibleFurnitureRoot = new THREE.Group()
-  visibleFurnitureRoot.userData = { pascalId: visibleFurniture.id }
+  visibleFurnitureRoot.userData = { sceneNodeId: visibleFurniture.id }
   visibleFurnitureRoot.position.set(1, 0.5, 0)
   visibleFurnitureRoot.add(new THREE.Mesh(new THREE.BoxGeometry(0.8, 1, 0.8)))
   groundRoot.add(visibleFurnitureRoot)
   registerObject(visibleFurniture.id, visibleFurnitureRoot)
 
   const hiddenFurnitureParentRoot = new THREE.Group()
-  hiddenFurnitureParentRoot.userData = { pascalId: hiddenFurnitureParent.id }
+  hiddenFurnitureParentRoot.userData = { sceneNodeId: hiddenFurnitureParent.id }
   hiddenFurnitureParentRoot.position.set(-1, 0, 0)
   const hiddenFurnitureChildRoot = new THREE.Group()
-  hiddenFurnitureChildRoot.userData = { pascalId: hiddenFurnitureChild.id }
+  hiddenFurnitureChildRoot.userData = { sceneNodeId: hiddenFurnitureChild.id }
   hiddenFurnitureChildRoot.position.y = 0.5
   hiddenFurnitureChildRoot.add(new THREE.Mesh(new THREE.BoxGeometry(0.8, 1, 0.8)))
   hiddenFurnitureParentRoot.add(hiddenFurnitureChildRoot)

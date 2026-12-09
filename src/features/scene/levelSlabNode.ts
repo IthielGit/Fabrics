@@ -1,7 +1,7 @@
 /**
  * Nœud de dalle de niveau pour l'export IFC (M22, 22.2) : la dalle implicite d'un niveau Fabrics (M21),
- * sous forme de dalle de Pascal, dessus au plancher du niveau, épaisseur vers le bas. Jamais écrit dans
- * la scène : seulement dans la copie donnée à l'exportateur. Points en m (plan Pascal).
+ * sous forme de dalle de Fabrics, dessus au plancher du niveau, épaisseur vers le bas. Jamais écrit dans
+ * la scène : seulement dans la copie donnée à l'exportateur. Points en m (plan Fabrics).
  */
 import { calculateLevelMiters, difference, getWallPlanFootprint, type MultiPolygon, SlabNode, union, type WallNode } from '@fabrics/core'
 import type { SceneNodeData } from './sceneTypes'
@@ -25,14 +25,14 @@ export function levelSlabNode(input: {
     holes: input.holes.map((hole) => hole.map(([x, z]) => [x, z])),
     elevation: 0,
     thickness: input.thickness,
-    // Contour pris tel quel (déjà découpé autour des murs) : Pascal ne le recale pas sur les faces des murs.
+    // Contour pris tel quel (déjà découpé autour des murs) : Fabrics ne le recale pas sur les faces des murs.
     boundary: 'auto',
     metadata: { fabrics: { id: input.levelId, levelSlab: true } },
   }) as unknown as SceneNodeData
 }
 
 /**
- * Marge (m) laissée entre la dalle et les murs qu'elle contourne. Pascal arrête sous une dalle tout
+ * Marge (m) laissée entre la dalle et les murs qu'elle contourne. Fabrics arrête sous une dalle tout
  * mur de la hauteur de l'étage dont une face touche la dalle, même par son bord ; ses découpes
  * arrondissent au 0,1 mm. 0,2 mm suffit : la surface du solide est alors un peu plus petite que la
  * quantité de M21 (environ 0,02 %), écart documenté (M22-report).
@@ -65,7 +65,7 @@ function grow(ring: [number, number][]): [number, number][] {
   })
 }
 
-/** Morceau de dalle de niveau : contour extérieur et trous, en m (plan Pascal). */
+/** Morceau de dalle de niveau : contour extérieur et trous, en m (plan Fabrics). */
 export interface SlabPiece {
   outer: [number, number][]
   holes: [number, number][][]
@@ -74,7 +74,7 @@ export interface SlabPiece {
 /**
  * Géométrie de la dalle de niveau (règle des fixtures, décision du 2026-11-18, M21 `levelSlabs.ts`) :
  * emprise du niveau moins l'emprise des murs du niveau du dessous qui la traversent, moins les trémies.
- * Les murs priment : la dalle est découpée autour d'eux (sinon Pascal arrête ces murs sous la dalle).
+ * Les murs priment : la dalle est découpée autour d'eux (sinon Fabrics arrête ces murs sous la dalle).
  */
 export function levelSlabPieces(input: {
   rings: readonly (readonly [number, number])[][]

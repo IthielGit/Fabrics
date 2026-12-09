@@ -348,9 +348,9 @@ export function registerPhotoToScene(server: McpServer, bridge: SceneOperations)
   server.registerTool(
     'photo_to_scene',
     {
-      title: 'Photo to Pascal scene',
+      title: 'Photo to Fabrics scene',
       description:
-        'Orchestrator: analyse a floor-plan photo via MCP sampling, translate the structured vision result into a Pascal SceneGraph (site → building → level with walls and zones), optionally save it, and swap the bridge to the new scene. Requires host support for sampling.',
+        'Orchestrator: analyse a floor-plan photo via MCP sampling, translate the structured vision result into a Fabrics SceneGraph (site → building → level with walls and zones), optionally save it, and swap the bridge to the new scene. Requires host support for sampling.',
       inputSchema: z.object(photoToSceneInput),
       outputSchema: z.object(photoToSceneOutput),
       annotations: DESTRUCTIVE_OPEN_WORLD_TOOL_ANNOTATIONS,

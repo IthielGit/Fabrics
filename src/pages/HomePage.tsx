@@ -34,7 +34,7 @@ type Dialog =
   | { type: 'importIfc' }
   | { type: 'restoreBackup' }
 
-/** Accueil des projets, d'après `app/page.tsx` de Pascal (M19 A1) : en-tête, création, grille de cartes. */
+/** Accueil des projets, d'après `app/page.tsx` de Fabrics (M19 A1) : en-tête, création, grille de cartes. */
 export default function HomePage() {
   const t = useT()
   const navigate = useNavigate()

@@ -2,7 +2,7 @@
   "name": "@fabrics/plugin-pool",
   "version": "0.1.0",
   "private": true,
-  "description": "Pascal swimming-pool plugin with procedural pool geometry and animated water.",
+  "description": "Fabrics swimming-pool plugin with procedural pool geometry and animated water.",
   "license": "MIT",
   "type": "module",
   "main": "./src/index.ts",
@@ -12,10 +12,6 @@
       "types": "./src/index.ts",
       "default": "./src/index.ts"
     }
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/pascalorg/plugin-pool.git"
   },
   "dependencies": {
     "three-bvh-csg": "^0.0.18",

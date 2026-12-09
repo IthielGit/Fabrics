@@ -73,7 +73,7 @@ import {
 } from './exterior-terrain'
 import { deriveBoundarySegments, type BoundarySegment, type Point2 } from './frontages'
 import { deriveHorizonFoliagePlan } from './horizon-foliage'
-import { buildPascalHouseInstances } from './house-neighborhood'
+import { buildFabricsHouseInstances } from './house-neighborhood'
 import { deriveLandscapeRegion, type LandscapeRegion } from './landscape-region'
 import { SEA_LEVEL } from './landscape-noise'
 import {
@@ -1116,7 +1116,7 @@ function attachStaticExportManifest(
 ): void {
   root.userData.staticExport = {
     schemaVersion: 1,
-    providerId: 'pascal:environment',
+    providerId: 'fabrics:environment',
     presetId: configuration.preset,
     seed: configuration.seed,
     terrainSectionCount,
@@ -1295,7 +1295,7 @@ export async function buildStaticSurroundings(
   )
   categories.roads.add(...roadRoot.children)
   categories.structures.add(
-    portableizeRoot(buildPascalHouseInstances(layout.houses, renderedTerrain.heightAt), state),
+    portableizeRoot(buildFabricsHouseInstances(layout.houses, renderedTerrain.heightAt), state),
   )
   categories.thirdRing.add(
     portableizeRoot(buildThirdRingInstances(thirdRing), state),

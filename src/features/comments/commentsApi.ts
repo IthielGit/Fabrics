@@ -45,7 +45,7 @@ export async function createComment(comment: NewComment): Promise<Comment> {
     .insert({
       project_id: comment.projectId,
       level_id: comment.levelId,
-      // M18 : projet Plan → nœud de la scène Pascal qui porte l'élément.
+      // M18 : projet Plan → nœud de la scène Fabrics qui porte l'élément.
       element_id: comment.elementId === null ? null : commentAnchorOf(comment.elementId),
       x: comment.x,
       y: comment.y,

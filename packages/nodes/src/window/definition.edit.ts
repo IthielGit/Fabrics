@@ -258,7 +258,7 @@ export const windowEditContribution: NodeEditContribution<typeof WindowNode> = {
   snapProfile: 'item',
   facingIndicator: true,
   extensions: {
-    'pascal:editor/floorplan': {
+    'fabrics:editor/floorplan': {
       contextualDimensions: buildWindowContextualDimensions,
       // Swap a casement's hinge side from the action bar, in 2D and 3D.
       actionMenu: { actions: () => import('./actions') },

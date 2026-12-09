@@ -118,7 +118,7 @@ describe('search_materials', () => {
     expect(metal!.missing).toBeUndefined()
   })
 
-  test("reads the materials the host registered beside Pascal's, never in their place", () => {
+  test("reads the materials the host registered beside Fabrics's, never in their place", () => {
     const community = {
       id: 'mtl_terrazzo_green',
       label: 'Green terrazzo',
@@ -126,7 +126,7 @@ describe('search_materials', () => {
       source: 'community' as const,
       preset: MATERIAL_CATALOG[0]!.preset,
     }
-    const shadow = { ...MATERIAL_CATALOG[0]!, label: "Not Pascal's" }
+    const shadow = { ...MATERIAL_CATALOG[0]!, label: "Not Fabrics's" }
     registerLibraryMaterials([community, shadow])
     try {
       const [terrazzo, stone] = search({ query: 'terrazzo green' }, { kind: 'stone' })

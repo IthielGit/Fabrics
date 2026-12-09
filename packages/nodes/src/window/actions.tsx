@@ -1,5 +1,5 @@
 'use client'
-import { type AnyNodeId, usePascalI18n, useScene } from '@fabrics/core'
+import { type AnyNodeId, useEditorI18n, useScene } from '@fabrics/core'
 import { ActionMenuButton } from '@fabrics/editor'
 import { useViewer } from '@fabrics/viewer'
 import { ArrowLeftRight } from 'lucide-react'
@@ -13,7 +13,7 @@ import { canSwapWindowHinge, swapWindowHingePatch } from './swing'
  * shows.
  */
 export default function WindowActions() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selected = useViewer((s) => s.selection.selectedIds)
   const windowNode = useScene((s) => {
     const node = selected.length === 1 ? s.nodes[selected[0] as AnyNodeId] : undefined

@@ -1,4 +1,4 @@
-import type { MessageDescriptor, PascalI18n } from '@fabrics/core'
+import type { MessageDescriptor, EditorI18n } from '@fabrics/core'
 import { Fragment, type ReactNode } from 'react'
 
 const SLOT = '\uE000'
@@ -8,7 +8,7 @@ const SLOT = '\uE000'
  * link) where the message has `{slot}`, so translators can move it anywhere.
  */
 export function messageWithSlot(
-  i18n: PascalI18n,
+  i18n: EditorI18n,
   descriptor: MessageDescriptor,
   slot: string,
   element: ReactNode,

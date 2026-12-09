@@ -346,11 +346,11 @@ export {
   type TerrainPerimeterPoint,
 } from './lib/terrain-perimeter-fill'
 export {
-  getPascalTextureRef,
-  type PascalTextureColorSpace,
-  type PascalTextureMap,
-  type PascalTextureRef,
-  stampPascalTextureRef,
+  getFabricsTextureRef,
+  type FabricsTextureColorSpace,
+  type FabricsTextureMap,
+  type FabricsTextureRef,
+  stampFabricsTextureRef,
   textureMapForSlot,
 } from './lib/texture-reference'
 export { packNormalToRGB, unpackRGBToNormal } from './lib/tsl-compat'
@@ -370,7 +370,7 @@ export {
   undergroundAmbianceNode,
 } from './lib/underground-ambiance'
 export {
-  ASSETS_CDN_URL,
+  assetsOrigin,
   configureViewer,
   getViewerConfig,
   type ViewerConfig,

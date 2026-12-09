@@ -13,7 +13,7 @@ import {
   resumeSceneHistory,
   sceneRegistry,
   useLiveNodeOverrides,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -142,7 +142,7 @@ const PipeSegmentSelectionAffordance = () => {
 }
 
 const PipePointHandles = ({ pipe, target }: { pipe: PipeSegmentNode; target: Object3D }) => {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const { camera, gl } = useThree()
   const liveOverride = useLiveNodeOverrides((state) => state.overrides.get(pipe.id))
   const displayPipe = liveOverride ? ({ ...pipe, ...liveOverride } as PipeSegmentNode) : pipe

@@ -7,8 +7,8 @@ import {
   type ScanNode,
   saveAsset,
   useLocale,
-  useScene, usePascalI18n,
-  type PascalI18n,
+  useScene, useEditorI18n,
+  type EditorI18n,
 } from '@fabrics/core'
 import {
   Eye,
@@ -40,7 +40,7 @@ function getScaleStatus(
   guide: GuideNode,
   scaleReferenceVisible: boolean,
   locale: string,
-  i18n: PascalI18n,
+  i18n: EditorI18n,
 ) {
   const reference = guide.scaleReference
   if (!reference) {
@@ -57,7 +57,7 @@ function getScaleStatus(
 }
 
 export function ReferencePanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const locale = useLocale()
   const selectedReferenceId = useEditor((s) => s.selectedReferenceId)
   const setSelectedReferenceId = useEditor((s) => s.setSelectedReferenceId)

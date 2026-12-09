@@ -1,5 +1,5 @@
 /**
- * Export IFC4 d'un plan (M22, 22.2). Le fichier est écrit par l'exportateur de Pascal (D22-1, D22-4) ;
+ * Export IFC4 d'un plan (M22, 22.2). Le fichier est écrit par l'exportateur de Fabrics (D22-1, D22-4) ;
  * Fabrics lui fournit, à partir de la scène (seule source de vérité, D79) :
  * - le contour tracé de chaque pièce, pour que l'`IfcSpace` ait la surface des métrés (D22-5) ;
  * - la dalle de chaque niveau qui n'a pas de dalle dessinée (quantité de M21), en `IfcSlab` ;

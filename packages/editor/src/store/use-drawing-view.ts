@@ -90,7 +90,7 @@ const useDrawingView = create<DrawingViewState>()(
         }),
     }),
     {
-      name: 'pascal-floorplan-drawing-view',
+      name: 'fabrics-floorplan-drawing-view',
       merge: (persistedState, currentState) => ({
         ...currentState,
         drawingType: normalizeEditorDrawingType(

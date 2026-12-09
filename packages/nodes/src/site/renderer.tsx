@@ -774,7 +774,7 @@ export const SiteRenderer = ({ node }: { node: SiteNode }) => {
             raycast={noopRaycast}
             receiveShadow
             rotation={FLAT_ON_THE_GROUND}
-            userData={{ pascalExport: 'strip', [SITE_GROUND]: 'solid', [SITE_HORIZON]: true }}
+            userData={{ fabricsExport: 'strip', [SITE_GROUND]: 'solid', [SITE_HORIZON]: true }}
           />
         )}
         {showGround && !immersiveXR && horizonGeometry && horizonVeil && fadeBounds && (

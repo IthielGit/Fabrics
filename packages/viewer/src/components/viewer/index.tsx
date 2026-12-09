@@ -132,10 +132,10 @@ function installEmptyDrawGuard(renderer: THREE.WebGPURenderer) {
   // 2026-09-10) and poisons the whole encoder, so it is dropped here.
   const backend = (
     renderer as unknown as {
-      backend?: { draw?: (...args: unknown[]) => unknown; __pascalDrawGuard?: boolean }
+      backend?: { draw?: (...args: unknown[]) => unknown; __fabricsDrawGuard?: boolean }
     }
   ).backend
-  if (backend && typeof backend.draw === 'function' && !backend.__pascalDrawGuard) {
+  if (backend && typeof backend.draw === 'function' && !backend.__fabricsDrawGuard) {
     const draw = backend.draw.bind(backend)
     backend.draw = (renderObject: unknown, ...rest: unknown[]) => {
       const geometry = (renderObject as { geometry?: THREE.BufferGeometry } | null)?.geometry
@@ -154,7 +154,7 @@ function installEmptyDrawGuard(renderer: THREE.WebGPURenderer) {
       }
       return draw(renderObject, ...rest)
     }
-    backend.__pascalDrawGuard = true
+    backend.__fabricsDrawGuard = true
   }
   renderer.setRenderObjectFunction(
     (

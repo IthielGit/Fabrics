@@ -5,7 +5,7 @@ import type {
   GeometryScriptParamValue,
   ScriptedNode,
 } from '@fabrics/core'
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import {
   PanelSection,
   rebuildAuthoredObject,
@@ -32,7 +32,7 @@ export function AuthoredParams({
 }: {
   node: { id: string; source?: ScriptedNode['source'] }
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const source = node.source
   const [drafts, setDrafts] = useState<Record<string, number>>({})
   const [busy, setBusy] = useState(false)
@@ -169,7 +169,7 @@ export function AuthoredParams({
 }
 
 function ResetButton({ label, onClick }: { label: string; onClick: () => void }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <Tooltip>
       <TooltipTrigger asChild>

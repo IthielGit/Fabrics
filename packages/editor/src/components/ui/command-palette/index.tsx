@@ -1,7 +1,7 @@
 'use client'
 
 import type { AnyNodeId, LevelNode } from '@fabrics/core'
-import { useScene, usePascalI18n } from '@fabrics/core'
+import { useScene, useEditorI18n } from '@fabrics/core'
 import { markPerfAction, useViewer } from '@fabrics/viewer'
 import { Command, defaultFilter, useCommandState } from 'cmdk'
 import { ChevronRight, Search } from 'lucide-react'
@@ -224,7 +224,7 @@ function EmptyActionItem({ action }: { action: CommandPaletteEmptyAction }) {
 // Main component
 // ---------------------------------------------------------------------------
 export function CommandPalette({ emptyAction }: { emptyAction?: CommandPaletteEmptyAction }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const { open, setOpen, mode, setMode, pages, inputValue, setInputValue, navigateTo, goBack } =
     useCommandPalette()
 

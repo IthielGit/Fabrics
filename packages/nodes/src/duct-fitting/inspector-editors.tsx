@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { ActionButton } from '@fabrics/editor'
 import { ArrowLeftRight } from 'lucide-react'
 import type { DuctFittingNode } from './schema'
@@ -21,7 +21,7 @@ export function DuctFittingSizeSwapEditor({
   node: DuctFittingNode
   onUpdate: (patch: Partial<DuctFittingNode>) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const nextWidth = clamp(node.height, WIDTH_MIN, WIDTH_MAX)
   const nextHeight = clamp(node.width, HEIGHT_MIN, HEIGHT_MAX)
 

@@ -7,7 +7,7 @@ import type {
   NativeRoofQuantity,
   NativeStairQuantity,
   OpeningElement,
-  PascalQuantities,
+  SceneQuantities,
   OpeningStyle,
   RoofElement,
   RoofShape,
@@ -83,7 +83,7 @@ export interface PlatformMeasure {
 export interface RoofMeasure {
   id: string
   name: string
-  /** Forme de Fabrics, ou type d'un pan dessiné dans Pascal (M19 B6). */
+  /** Forme de Fabrics, ou type d'un pan dessiné dans Fabrics (M19 B6). */
   shape: RoofShape | NativeRoofQuantity['kind']
   /** Pente en degrés ; `null` pour un toit plat. */
   pitch: number | null
@@ -99,7 +99,7 @@ export interface RoofMeasure {
   hipLength: number
   gableCount: number
   /** Toiture non valable (quantités à 0) : pourquoi. */
-  /** `trimmed` (M19 B6) : pan découpé dans Pascal, quantités du pan entier. */
+  /** `trimmed` (M19 B6) : pan découpé dans Fabrics, quantités du pan entier. */
   problem: RoofProblem | 'trimmed' | 'overlapCheck' | null
 }
 
@@ -588,8 +588,8 @@ export function sumMeasurements(list: readonly Measurements[]): Measurements {
  * Métrés par niveau et pour tout le bâtiment. Chaque niveau ne compte que ses propres éléments
  * (ceux dont `levelId` est le sien) ; les totaux du bâtiment sont la somme des niveaux.
  */
-/** Toitures et escaliers de Pascal d'un niveau ajoutés à ses métrés (listes et totaux, M19 B6). */
-function withPascalQuantities(measurements: Measurements, quantities: PascalQuantities | undefined, levelId: string): Measurements {
+/** Toitures et escaliers de Fabrics d'un niveau ajoutés à ses métrés (listes et totaux, M19 B6). */
+function withSceneQuantities(measurements: Measurements, quantities: SceneQuantities | undefined, levelId: string): Measurements {
   const roofs = quantities?.roofs.filter((roof) => roof.levelId === levelId) ?? []
   const stairs = quantities?.stairs.filter((stair) => stair.levelId === levelId) ?? []
   if (roofs.length === 0 && stairs.length === 0) return measurements
@@ -641,17 +641,17 @@ function withPascalQuantities(measurements: Measurements, quantities: PascalQuan
 
 /** Même plan (mêmes objets) : même résultat, calculé une fois pour tous les panneaux (M24, 24.5). */
 export const computeBuildingMeasurements = memoizeRecent(
-  (document: Pick<FabricsDocument, 'elements' | 'levels' | 'pascalQuantities'>, reuse?: ReadonlyMap<string, Measurements>) => [
+  (document: Pick<FabricsDocument, 'elements' | 'levels' | 'sceneQuantities'>, reuse?: ReadonlyMap<string, Measurements>) => [
     document.elements,
     document.levels,
-    document.pascalQuantities,
+    document.sceneQuantities,
     reuse,
   ],
   computeBuildingMeasurementsOnce,
 )
 
 function computeBuildingMeasurementsOnce(
-  document: Pick<FabricsDocument, 'elements' | 'levels' | 'pascalQuantities'>,
+  document: Pick<FabricsDocument, 'elements' | 'levels' | 'sceneQuantities'>,
   /**
    * Recalcul ciblé (M21, 21.5) : métrés déjà calculés d'un niveau, repris tels quels. Seuls les
    * niveaux absents de cette table sont recalculés.
@@ -665,9 +665,9 @@ function computeBuildingMeasurementsOnce(
     level,
     measurements:
       reuse?.get(level.id) ??
-      withPascalQuantities(
+      withSceneQuantities(
         computeMeasurements(elementsOfLevel(elements, level.id), document.levels, voids.filter((v) => v.levelId === level.id)),
-        document.pascalQuantities,
+        document.sceneQuantities,
         level.id,
       ),
   }))

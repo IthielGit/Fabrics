@@ -241,7 +241,7 @@ export const RoofSegmentRenderer = ({ node: storedNode }: { node: RoofSegmentNod
     >
       <mesh
         name="glazed-roof-shadow"
-        userData={{ pascalExport: 'strip' }}
+        userData={{ fabricsExport: 'strip' }}
         geometry={shadowPlaceholder}
         layers={SHADOW_ONLY_LAYER}
         castShadow

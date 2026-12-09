@@ -114,7 +114,7 @@ function bakedUrl() {
         name: 'door_contract',
         mesh: 0,
         extras: {
-          pascalId: 'door_contract',
+          sceneNodeId: 'door_contract',
           kind: 'door',
           label: 'Front door',
           openable: true,

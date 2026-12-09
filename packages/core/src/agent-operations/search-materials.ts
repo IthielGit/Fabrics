@@ -112,12 +112,12 @@ function answers(material: MaterialCatalogItem, text: readonly string[], word: s
   return !!surface && !!material.surfaces?.includes(surface)
 }
 
-/** Pascal's library, then what the host registered besides (a registration never shadows one). */
+/** Fabrics's library, then what the host registered besides (a registration never shadows one). */
 function libraryMaterials(): MaterialCatalogItem[] {
-  const pascal = new Set(MATERIAL_CATALOG.map((material) => material.id))
+  const fabrics = new Set(MATERIAL_CATALOG.map((material) => material.id))
   return [
     ...MATERIAL_CATALOG,
-    ...getDynamicLibraryMaterials().filter((material) => !pascal.has(material.id)),
+    ...getDynamicLibraryMaterials().filter((material) => !fabrics.has(material.id)),
   ]
 }
 

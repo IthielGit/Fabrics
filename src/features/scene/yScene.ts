@@ -1,4 +1,4 @@
-// Scène Pascal d'un projet Plan dans un `Y.Doc` (M18, lots C et E). Fonctions pures, testées.
+// Scène Fabrics d'un projet Plan dans un `Y.Doc` (M18, lots C et E). Fonctions pures, testées.
 //
 // Structure :
 //   sceneMeta   Y.Map   format (numéro du format de la scène), rootNodeIds (liste JSON),

@@ -101,7 +101,7 @@ export function GroundVeil({
       rotation={rotation}
       userData={{
         [SITE_GROUND]: 'veil',
-        pascalExport: 'strip',
+        fabricsExport: 'strip',
         ...(horizon && { [SITE_HORIZON]: true }),
       }}
       visible={veiled}

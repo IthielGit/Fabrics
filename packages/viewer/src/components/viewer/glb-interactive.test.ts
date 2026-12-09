@@ -17,7 +17,7 @@ test('three six-arm chandeliers register eighteen distinct emitters for twelve p
     ]),
   )
   const items = buildGlbInteractiveItems({ nodes } as unknown as SceneGraph)
-  const identity = new Map(items.map((item) => [item.pascalId, new Group()]))
+  const identity = new Map(items.map((item) => [item.sceneNodeId, new Group()]))
   const regs = buildGlbLightRegs(items, identity)
   expect(regs).toHaveLength(18)
   expect(new Set(regs.map((reg) => reg.key)).size).toBe(18)
@@ -26,7 +26,7 @@ test('three six-arm chandeliers register eighteen distinct emitters for twelve p
 
 test('baked catalog effects keep distinct emitter keys and one control owner', () => {
   const item: GlbInteractiveItem = {
-    pascalId: 'lamp' as AnyNodeId,
+    sceneNodeId: 'lamp' as AnyNodeId,
     label: 'Lamp',
     height: 1,
     interactive: {
@@ -42,11 +42,11 @@ test('baked catalog effects keep distinct emitter keys and one control owner', (
   expect(regs.map((reg) => reg.nodeId)).toEqual(['lamp', 'lamp'])
   const store = useInteractive.getState()
   store.setLampDefault(false)
-  store.initItem(item.pascalId, item.interactive, true)
+  store.initItem(item.sceneNodeId, item.interactive, true)
   expect(regs.every((reg) => !reg.isOn())).toBe(true)
   store.setLampDefault(true)
   expect(regs.every((reg) => reg.isOn())).toBe(true)
-  store.removeItem(item.pascalId)
+  store.removeItem(item.sceneNodeId)
   store.setLampDefault(false)
 })
 
@@ -67,7 +67,7 @@ test('baked moving emitter follows its motion group around the pivot', () => {
     distance: 5,
   }
   const item: GlbInteractiveItem = {
-    pascalId: 'fixture' as AnyNodeId,
+    sceneNodeId: 'fixture' as AnyNodeId,
     label: 'Fixture',
     height: 1,
     interactive: { controls: [], effects: [] },
@@ -106,7 +106,7 @@ test('baked lights in nested motion groups anchor at their design-space pivot', 
   const [reg] = buildGlbLightRegs(
     [
       {
-        pascalId: 'n' as never,
+        sceneNodeId: 'n' as never,
         label: 'n',
         height: 1,
         interactive: { controls: [], effects: [] },
@@ -140,7 +140,7 @@ test('a scripted window opens and lights from its base, and a music box plays it
     },
   } as unknown as SceneGraph)
   expect(
-    items.map(({ pascalId, label, height, scripted }) => [pascalId, label, height, scripted]),
+    items.map(({ sceneNodeId, label, height, scripted }) => [sceneNodeId, label, height, scripted]),
   ).toEqual([
     ['window_fan', 'Fanlight', 0.6, true],
     ['item_box', 'Music box', 1.2, true],

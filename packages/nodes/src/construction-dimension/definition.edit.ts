@@ -14,7 +14,7 @@ export const constructionDimensionEditContribution: NodeEditContribution<
   typeof ConstructionDimensionNode
 > = {
   extensions: {
-    'pascal:editor/floorplan': {
+    'fabrics:editor/floorplan': {
       tool: () => import('./floorplan-tool'),
       availableModes: ['expert'],
       resolveForDrawing: resolveConstructionDimensionForDrawing,

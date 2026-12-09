@@ -3,7 +3,7 @@
 import {
   type Assembly,
   getWallAssemblyPreset,
-  usePascalI18n,
+  useEditorI18n,
   type WallTypeDefinition,
 } from '@fabrics/core'
 import { Copy, Pencil, Plus, Trash2 } from 'lucide-react'
@@ -47,7 +47,7 @@ export function WallTypeMenu({
   /** The kind of wall a new type starts as when the wall has no stack to read it from. */
   placement: WallTypePlacement
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const projectTypes = useProjectWallTypes()
   const [editing, setEditing] = useState<WallTypeEditorRequest | null>(null)
   const presetId = assembly?.presetId

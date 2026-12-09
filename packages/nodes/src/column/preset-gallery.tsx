@@ -3,7 +3,7 @@ import {
   type ColumnNode,
   type ColumnPresetId,
   type MessageDescriptor,
-  usePascalI18n,
+  useEditorI18n,
 } from '@fabrics/core'
 import { ChevronDown } from 'lucide-react'
 import { useEffect, useRef } from 'react'
@@ -50,7 +50,7 @@ export function ColumnPresetGallery({
   onCancel: () => void
   onApply: (patch: Partial<ColumnNode>) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const detailsRef = useRef<HTMLDetailsElement>(null)
   const scrolling = useRef(false)
   const cancelPointerPreview = () => {

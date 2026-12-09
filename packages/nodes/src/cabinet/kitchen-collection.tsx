@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { BuildPanelSection, BuildToolGrid, BuildToolTile } from '@fabrics/editor'
 import { useId, useState } from 'react'
 import {
@@ -39,7 +39,7 @@ export function KitchenCollection({
   query?: string
   includeWall?: boolean
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [search, setSearch] = useState('')
   const placementTarget = useCabinetPlacementStatus((state) => state.target)
   const inputId = useId()

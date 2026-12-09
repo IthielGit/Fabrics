@@ -3,7 +3,7 @@
 import { type ViewerPresentationContribution, viewerPresentationRegistry } from '@fabrics/viewer'
 import { z } from 'zod'
 
-export const LOCAL_PROJECT_PRESENTATION_STORAGE_KEY_PREFIX = 'pascal:project-presentation:v1:'
+export const LOCAL_PROJECT_PRESENTATION_STORAGE_KEY_PREFIX = 'fabrics:project-presentation:v1:'
 const LOCAL_PROJECT_PRESENTATION_VERSION = 1 as const
 const DEFAULT_FLUSH_DELAY_MS = 250
 

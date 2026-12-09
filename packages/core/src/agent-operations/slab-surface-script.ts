@@ -61,7 +61,7 @@ export const setSlabSurfaceScript: AgentOperation<SetSlabSurfaceScriptInput> = (
     })
     refuse(
       'room_floor_plate',
-      `${name} is the floor plate Pascal builds under ${rooms.length ? rooms.join(', ') : 'its rooms'}: a room's floor finish is built by that room's floor script, not by the plate. Nothing was changed.`,
+      `${name} is the floor plate Fabrics builds under ${rooms.length ? rooms.join(', ') : 'its rooms'}: a room's floor finish is built by that room's floor script, not by the plate. Nothing was changed.`,
       { target: slab.id, zoneIds: slab.zoneIds ?? [] },
     )
   }

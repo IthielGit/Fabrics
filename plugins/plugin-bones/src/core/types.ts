@@ -351,7 +351,7 @@ export type SlabSlice = {
   thickness: number
 }
 
-/** A named room (Pascal zone) — drives GFCI, wet walls, registers. */
+/** A named room (Fabrics zone) — drives GFCI, wet walls, registers. */
 export type RoomSlice = {
   id: string
   name: string

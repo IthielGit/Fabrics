@@ -28,7 +28,7 @@ import { t } from '../i18n/t'
 import { measurementsCsvTexts, measurementsClientTexts, viewsTexts } from '../i18n/labels'
 import { fabricsToScene } from '../features/scene/migrate/fromFabrics'
 import { settleScene } from '../features/scene/settle'
-import { pascalLevelSymbols } from '../features/scene/view/levelPlanSymbols'
+import { sceneLevelSymbols } from '../features/scene/view/levelPlanSymbols'
 import { readPlan } from '../features/scene/view/planReading'
 import type { Project, SectionLineElement } from '../types/document'
 
@@ -52,9 +52,9 @@ afterAll(() => {
   vi.restoreAllMocks()
 })
 
-/** M18 (gate G1) : le même plan passé par la scène Pascal (plan → scène → chargement par Pascal, qui
+/** M18 (gate G1) : le même plan passé par la scène Fabrics (plan → scène → chargement par Fabrics, qui
  * reprend les pièces à l'axe des murs → vue calculée) doit produire exactement les mêmes fichiers. */
-function viaPascalScene(create: (now: Date) => Project) {
+function viaScene(create: (now: Date) => Project) {
   return (now: Date): Project => {
     const project = create(now)
     return { ...project, document: readPlan(settleScene(fabricsToScene(project.document).scene)) }
@@ -64,8 +64,8 @@ function viaPascalScene(create: (now: Date) => Project) {
 const FIXTURES: { key: string; route: string; create: (now: Date) => Project }[] = [
   { key: 'example', route: 'Fabrics', create: createExamplePlanProject },
   { key: 'large-house', route: 'Fabrics', create: createLargeHouseProject },
-  { key: 'example', route: 'scène Pascal', create: viaPascalScene(createExamplePlanProject) },
-  { key: 'large-house', route: 'scène Pascal', create: viaPascalScene(createLargeHouseProject) },
+  { key: 'example', route: 'scène Fabrics', create: viaScene(createExamplePlanProject) },
+  { key: 'large-house', route: 'scène Fabrics', create: viaScene(createLargeHouseProject) },
 ]
 
 function json(value: unknown): string {
@@ -91,7 +91,7 @@ function sheetSvg(project: Project, mode: DimensioningMode): string {
   const doc = project.document
   const levels = doc.levels ?? []
   const sections = doc.elements.filter((el): el is SectionLineElement => el.type === 'section')
-  // Comme l'écran Vues (ADR 0007) : escaliers et mobilier dessinés avec la géométrie de plan de Pascal.
+  // Comme l'écran Vues (ADR 0007) : escaliers et mobilier dessinés avec la géométrie de plan de Fabrics.
   const scene = settleScene(fabricsToScene(doc).scene)
   const sheet = buildSheet({
     model: buildBuildingModel(doc),
@@ -101,7 +101,7 @@ function sheetSvg(project: Project, mode: DimensioningMode): string {
     labels: { elevation: viewsTexts.elevation, section: (label: string) => t('views.section', { label }), ridge: t('views.ridge') },
     levelOverlay: (level, font) =>
       planOverlay({ elements: doc.elements, levels }, level.id, mode, EXECUTION_LABELS, font),
-    levelSymbols: (level) => pascalLevelSymbols(scene.nodes, level.id),
+    levelSymbols: (level) => sceneLevelSymbols(scene.nodes, level.id),
   })
   return `${renderToStaticMarkup(<ViewDrawing drawing={sheet.drawing} />)}\n`
 }
@@ -154,7 +154,7 @@ describe.each(FIXTURES)('baseline $key ($route)', ({ key, create }) => {
     await expect(xlsxText(bytes)).toMatchFileSnapshot(file(`metres-${version}.xlsx.txt`))
   })
 
-  // M22 : IFC4 de l'exportateur de Pascal avec les ajouts de Fabrics (sans vue 3D : sans toitures,
+  // M22 : IFC4 de l'exportateur de Fabrics avec les ajouts de Fabrics (sans vue 3D : sans toitures,
   // escaliers ni mobilier, qui demandent leur forme affichée).
   it('export IFC', async () => {
     const scene = project.scene ?? settleScene(fabricsToScene(project.document).scene)

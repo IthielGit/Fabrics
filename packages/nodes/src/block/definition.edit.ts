@@ -10,11 +10,11 @@ import type { BlockNode } from './schema'
 export const blockEditContribution: NodeEditContribution<typeof BlockNode> = {
   snapProfile: 'structural',
   extensions: {
-    'pascal:editor/floorplan': {
+    'fabrics:editor/floorplan': {
       tool: () => import('./tool'),
       preferredView: '3d',
     } satisfies FloorplanNodeExtension<BlockNodeType>,
-    'pascal:editor/contextual-help': blockContextualHelp,
+    'fabrics:editor/contextual-help': blockContextualHelp,
   },
   capabilities: {
     paint: blockPaint,

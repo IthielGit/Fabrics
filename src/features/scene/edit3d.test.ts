@@ -1,7 +1,7 @@
 /**
- * M19 B2 — Édition 2D / 3D par les commandes de Pascal, sur le **même** objet de la scène.
+ * M19 B2 — Édition 2D / 3D par les commandes de Fabrics, sur le **même** objet de la scène.
  *
- * Les poignées 3D et le plan 2D de Pascal modifient la scène par les mêmes commandes
+ * Les poignées 3D et le plan 2D de Fabrics modifient la scène par les mêmes commandes
  * (`setWallGeometry` pour un mur, `updateNode` pour une ouverture) ; Fabrics relit la scène
  * (`readPlan`) pour ses métrés, cotes et exports. Ces tests jouent ces commandes comme le
  * ferait un geste, puis vérifient le plan et les métrés (critères G2).
@@ -49,7 +49,7 @@ function sceneOf(doc: FabricsDocument): PlanScene {
   return settleScene(fabricsToScene(doc).scene)
 }
 
-/** `updateNode` du store de Pascal (poignées d'une ouverture, panneau), puis la scène telle qu'il la garde. */
+/** `updateNode` du store de Fabrics (poignées d'une ouverture, panneau), puis la scène telle qu'il la garde. */
 function updateNode(scene: PlanScene, id: string, data: Record<string, unknown>): PlanScene {
   settleScene(scene)
   useScene.getState().updateNode(id as never, data as never)
@@ -64,7 +64,7 @@ function metres(scene: PlanScene) {
 const pt = (scene: PlanScene, id: string, key: 'start' | 'end') => (scene.nodes[id][key] as number[]).map((v) => Math.round(v * 1000))
 
 /**
- * Geste « glisser l'extrémité d'un mur » de Pascal (`move-endpoint-tool`, en 2D comme en 3D) : le mur
+ * Geste « glisser l'extrémité d'un mur » de Fabrics (`move-endpoint-tool`, en 2D comme en 3D) : le mur
  * et les murs raccordés au même coin sont écrits ensemble, en une étape d'annulation.
  */
 function dragWallEnd(scene: PlanScene, wallId: string, to: [number, number]): PlanScene {
@@ -145,14 +145,14 @@ describe('B2 : ouvertures modifiées ou supprimées en 3D', () => {
   })
 })
 
-describe('B2 : objets dessinés avec les outils de Pascal', () => {
-  /** Mur, porte et pièce créés par Pascal (sans `metadata.fabrics`), sur le niveau du plan. */
+describe('B2 : objets dessinés avec les outils de Fabrics', () => {
+  /** Mur, porte et pièce créés par Fabrics (sans `metadata.fabrics`), sur le niveau du plan. */
   function withNative(): PlanScene {
     const scene = sceneOf(plan())
     const wall = WallNode.parse({ id: 'wall_native1', parentId: LEVEL, name: 'Wall 1', start: [0, 3], end: [4, 3], thickness: 0.2, children: [] })
     const door = DoorNode.parse({ id: 'door_native1', parentId: wall.id, wallId: wall.id, position: [1, 1.05, 0], width: 0.8, height: 2.1 })
     const room = ZoneNode.parse({ id: 'zone_native1', parentId: LEVEL, name: 'Chambre', spaceRole: 'room', polygon: [[0, 0], [4, 0], [4, 3], [0, 3]] })
-    // Terrasse hors de la pièce (une dalle sous une pièce est reprise par la pièce, modèle de Pascal).
+    // Terrasse hors de la pièce (une dalle sous une pièce est reprise par la pièce, modèle de Fabrics).
     const slab = SlabNode.parse({ id: 'slab_native1', parentId: LEVEL, polygon: [[6, 0], [8, 0], [8, 2], [6, 2]] })
     const nodes = { ...scene.nodes }
     for (const node of [wall, door, room, slab]) nodes[node.id] = node as unknown as SceneNodeData
@@ -166,7 +166,7 @@ describe('B2 : objets dessinés avec les outils de Pascal', () => {
     const m = metres(withNative())
     const wall = m.walls.find((w) => w.id === 'wall_native1')!
     expect(wall).toMatchObject({ length: 4000, thickness: 200, height: 2700 })
-    // « Wall 1 » (nom anglais écrit par Pascal) → nom automatique français de Fabrics.
+    // « Wall 1 » (nom anglais écrit par Fabrics) → nom automatique français de Fabrics.
     expect(wall.name).toMatch(/^Mur/)
     expect(wall.openingsArea).toBe(800 * 2100)
     expect(m.openings.map((o) => o.id)).toContain('door_native1')

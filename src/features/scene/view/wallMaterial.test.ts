@@ -3,7 +3,7 @@ import { wallMaterialOfAssembly } from './planReading'
 
 const assembly = (...layers: { role: string; core?: boolean; material?: string }[]) => ({ layers: layers.map((l, i) => ({ id: `l${i}`, thickness: 0.02, ...l })) })
 
-describe('wallMaterialOfAssembly : hachure d’un mur coupé d’après sa composition de Pascal', () => {
+describe('wallMaterialOfAssembly : hachure d’un mur coupé d’après sa composition de Fabrics', () => {
   it('couche porteuse (core) prioritaire', () => {
     expect(wallMaterialOfAssembly(assembly({ role: 'finish', material: 'stucco' }, { role: 'structure', core: true, material: 'brick' }))).toEqual({ material: 'brick' })
   })

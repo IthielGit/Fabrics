@@ -649,7 +649,7 @@ function buildScene(caseId: string, variantId: string): SceneGraph {
   return {
     nodes,
     rootNodeIds: [site.id],
-    installedPlugins: ['pascal:environment'],
+    installedPlugins: ['fabrics:environment'],
   } as unknown as SceneGraph
 }
 

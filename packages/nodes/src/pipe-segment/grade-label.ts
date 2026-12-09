@@ -1,10 +1,10 @@
-import { formatFixed, type PascalI18n } from '@fabrics/core'
+import { formatFixed, type EditorI18n } from '@fabrics/core'
 import { pipeGrade } from './slope'
 
 type Point = readonly [number, number, number]
 
 /** A grade's fall as plan labels and inspectors print it: a percentage to two decimals. */
-export function formatPipeGradePercent(grade: number, i18n: PascalI18n): string {
+export function formatPipeGradePercent(grade: number, i18n: EditorI18n): string {
   return i18n._({
     id: 'node.pipeSegment.grade.percent',
     message: '{percent}%',
@@ -12,7 +12,7 @@ export function formatPipeGradePercent(grade: number, i18n: PascalI18n): string 
   })
 }
 
-export function pipeGradeLabel(start: Point, end: Point, i18n: PascalI18n): string {
+export function pipeGradeLabel(start: Point, end: Point, i18n: EditorI18n): string {
   if (Math.hypot(...start.map((v, i) => v - end[i]!)) < 1e-6)
     return i18n._({ id: 'node.pipeSegment.grade.chooseEndpoint', message: 'Choose an endpoint' })
   const grade = pipeGrade(start, end)

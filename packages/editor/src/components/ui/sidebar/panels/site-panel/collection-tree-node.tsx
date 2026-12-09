@@ -6,7 +6,7 @@ import {
   findLevelAncestorId,
   type LevelNode,
   resolveBuildingForLevel,
-  useScene, usePascalI18n,
+  useScene, useEditorI18n,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { Layers, Trash2 } from 'lucide-react'
@@ -44,7 +44,7 @@ function useLiveMembers(collectionId: CollectionId) {
 
 /** Collections, listed under the level tree. Absent when the scene has none. */
 export const CollectionsSection = memo(function CollectionsSection() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const collectionIds = useScene(useShallow((s) => Object.keys(s.collections) as CollectionId[]))
   const [expanded, setExpanded] = useState(true)
 
@@ -91,7 +91,7 @@ const CollectionTreeNode = memo(function CollectionTreeNode({
   depth,
   isLast,
 }: CollectionTreeNodeProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [isEditing, setIsEditing] = useState(false)
   const [expanded, setExpanded] = useState(false)
   const name = useScene((s) => s.collections[collectionId]?.name)

@@ -128,7 +128,7 @@ export default function WallBasinTool({
       const original = mesh.material as Material
       let material = clones.get(original)
       if (!material) {
-        material = original.userData.__pascalCachedMaterial ? original.clone() : original
+        material = original.userData.__fabricsCachedMaterial ? original.clone() : original
         material.transparent = true
         material.opacity = 0.5
         material.depthWrite = false

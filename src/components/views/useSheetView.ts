@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { sheetView, type SheetTab, type SheetView } from '../../features/sheets/sheetViews'
-import { useLevelPlanSymbols } from '../../pascal/useLevelPlanSymbols'
-import { useRoofPlans } from '../../pascal/useRoofPlans'
+import { useLevelPlanSymbols } from '../../editor-host/useLevelPlanSymbols'
+import { useRoofPlans } from '../../editor-host/useRoofPlans'
 import { useEditorStore } from '../../stores/editorStore'
 import { useViewsStore } from '../../stores/viewsStore'
 import type { SectionLineElement } from '../../types/document'
@@ -18,7 +18,7 @@ export function useSheetView(tab: SheetTab, sections: readonly SectionLineElemen
   const levels = useEditorStore((state) => state.project?.document.levels)
   const plan = useEditorStore((state) => state.project?.document.plan)
   const elements = useEditorStore((state) => state.project?.document.elements)
-  const pascalQuantities = useEditorStore((state) => state.project?.document.pascalQuantities)
+  const sceneQuantities = useEditorStore((state) => state.project?.document.sceneQuantities)
   const sheetDimensioning = useViewsStore((state) => state.sheetDimensioning)
   const roofAreas = useViewsStore((state) => state.roofAreas)
   // Escaliers, mobilier et toitures dessinés avec la géométrie de plan de la scène (ADR 0007).
@@ -29,13 +29,13 @@ export function useSheetView(tab: SheetTab, sections: readonly SectionLineElemen
     () =>
       sheetView(tab, {
         model,
-        document: { elements: elements ?? [], levels: levels ?? [], plan, pascalQuantities },
+        document: { elements: elements ?? [], levels: levels ?? [], plan, sceneQuantities },
         sections,
         levelSymbols,
         roofPlans,
         sheetDimensioning,
         roofAreas,
       }),
-    [tab, sections, model, levels, plan, elements, sheetDimensioning, levelSymbols, roofPlans, roofAreas, pascalQuantities],
+    [tab, sections, model, levels, plan, elements, sheetDimensioning, levelSymbols, roofPlans, roofAreas, sceneQuantities],
   )
 }

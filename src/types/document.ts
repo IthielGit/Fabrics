@@ -10,7 +10,7 @@ export interface Project {
   name: string;
   kind: ProjectKind;
   document: FabricsDocument; // projet Plan (M18, ADR 0004) : vue calculée de `scene`, jamais enregistrée
-  // M18 (ADR 0001) : scène Pascal d'un projet Plan, seule source de vérité, seule enregistrée.
+  // M18 (ADR 0001) : scène Fabrics d'un projet Plan, seule source de vérité, seule enregistrée.
   scene?: PlanScene;
   thumbnail?: string;        // data URL (local) ou chemin Storage (cloud)
   createdAt: string;         // ISO 8601
@@ -24,21 +24,21 @@ export interface FabricsDocument {
   elements: CanvasElement[]; // ordre du tableau = ordre d'affichage (dernier = au-dessus)
   plan?: PlanSettings;       // présent seulement si kind = 'plan'
   levels?: Level[];          // M6 : projets Plan uniquement, au moins un niveau, triés par altitude croissante
-  // M19 B6 : toitures et escaliers dessinés dans Pascal, quantifiés à la lecture de la scène (vue
+  // M19 B6 : toitures et escaliers dessinés dans Fabrics, quantifiés à la lecture de la scène (vue
   // calculée, jamais écrite dans la scène). Ajoutés aux métrés de leur niveau.
-  pascalQuantities?: PascalQuantities;
-  // M20 20.1c : pans des toitures de Pascal que la toiture de Fabrics ne sait pas représenter (plusieurs
+  sceneQuantities?: SceneQuantities;
+  // M20 20.1c : pans des toitures de Fabrics que la toiture de Fabrics ne sait pas représenter (plusieurs
   // pans, pente sous 1°), en toitures dérivées pour les façades et coupes. Vue calculée, jamais écrite ni
-  // comptée dans les métrés (leurs quantités sont dans `pascalQuantities`).
+  // comptée dans les métrés (leurs quantités sont dans `sceneQuantities`).
   nativeRoofs?: RoofElement[];
 }
 
-export interface PascalQuantities {
+export interface SceneQuantities {
   roofs: NativeRoofQuantity[];
   stairs: NativeStairQuantity[];
 }
 
-// Pan de toiture de Pascal (M19 B6) ; longueurs en mm, surfaces en mm².
+// Pan de toiture de Fabrics (M19 B6) ; longueurs en mm, surfaces en mm².
 export interface NativeRoofQuantity {
   id: string;
   name: string;
@@ -52,13 +52,13 @@ export interface NativeRoofQuantity {
   eaveLength: number;
   hipLength: number;
   gableCount: number;
-  trimmed: boolean;          // pan découpé dans Pascal : quantités du pan entier
+  trimmed: boolean;          // pan découpé dans Fabrics : quantités du pan entier
   roofId?: string;           // toiture qui porte le pan (plusieurs pans : comptés sur leur réunion, D20-15)
   overlapping?: boolean;     // pan recouvert en partie par un autre pan de la même toiture
   toCheck?: boolean;         // pan recouvert : faîtage, arêtiers ou surface au prorata à vérifier
 }
 
-// Escalier de Pascal (M19 B6) ; longueurs en mm.
+// Escalier de Fabrics (M19 B6) ; longueurs en mm.
 export interface NativeStairQuantity {
   id: string;
   name: string;
@@ -179,16 +179,16 @@ export interface WallElement extends BaseElement {
   fill: string;
   // Matériau (M10 bis lot C) : hachure en coupe, texture de façade, couleur 3D. Absent : rendu neutre.
   material?: WallMaterial;
-  // Couches (M19 B3) : composition du mur dans Pascal, de la face de référence vers l'intérieur. Lues
+  // Couches (M19 B3) : composition du mur dans Fabrics, de la face de référence vers l'intérieur. Lues
   // dans la scène, jamais écrites depuis ce document (la scène est la seule source, D79).
   layers?: WallLayer[];
 }
 
-// Couche d'un mur (M19 B3), d'après `AssemblyLayer` de Pascal ; épaisseur en mm.
+// Couche d'un mur (M19 B3), d'après `AssemblyLayer` de Fabrics ; épaisseur en mm.
 export interface WallLayer {
   id: string;
-  role: string;              // rôle de Pascal : finish, insulation, structure…
-  material?: string;         // matériau de construction de Pascal (cmu, drywall, plaster…)
+  role: string;              // rôle de Fabrics : finish, insulation, structure…
+  material?: string;         // matériau de construction de Fabrics (cmu, drywall, plaster…)
   thickness: number;         // mm
 }
 

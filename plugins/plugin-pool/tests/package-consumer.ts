@@ -14,7 +14,7 @@ import {
   createPoolShapePolygon,
   poolPlugin,
   type PoolShape,
-} from '@pascal-app/plugin-pool'
+} from '@fabrics/plugin-pool'
 
 const shape: PoolShape = 'rectangle'
 const polygon = createPoolShapePolygon(shape, 8, 4)

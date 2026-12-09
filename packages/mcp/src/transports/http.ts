@@ -8,7 +8,7 @@ const DEFAULT_RATE_LIMIT_PER_MINUTE = 120
 const WINDOW_MS = 60_000
 const ALLOWED_METHODS = 'GET, POST, DELETE, OPTIONS'
 const ALLOWED_HEADERS =
-  'authorization, content-type, mcp-session-id, mcp-protocol-version, x-pascal-mcp-token'
+  'authorization, content-type, mcp-session-id, mcp-protocol-version, x-fabrics-mcp-token'
 
 export type HttpTransportHandle = {
   /** Host interface the server is listening on. */
@@ -25,7 +25,7 @@ export type HttpTransportOptions = {
    * interface requires an auth token.
    */
   host?: string
-  /** Bearer token for HTTP MCP calls. Defaults to PASCAL_MCP_HTTP_TOKEN. */
+  /** Bearer token for HTTP MCP calls. Defaults to FABRICS_MCP_HTTP_TOKEN. */
   authToken?: string
   /** Exact CORS origins allowed to call this transport. Loopback origins are allowed. */
   allowedOrigins?: string[]
@@ -59,10 +59,10 @@ export async function connectHttp(
   options: HttpTransportOptions = {},
 ): Promise<HttpTransportHandle> {
   const host = options.host ?? DEFAULT_HOST
-  const authToken = options.authToken ?? process.env.PASCAL_MCP_HTTP_TOKEN
+  const authToken = options.authToken ?? process.env.FABRICS_MCP_HTTP_TOKEN
   if (!(isLoopbackHost(host) || authToken)) {
     throw new Error(
-      'HTTP transport on a non-loopback host requires PASCAL_MCP_HTTP_TOKEN or authToken',
+      'HTTP transport on a non-loopback host requires FABRICS_MCP_HTTP_TOKEN or authToken',
     )
   }
   const guard = createHttpGuard({
@@ -77,7 +77,7 @@ export async function connectHttp(
     if (!guard(req, res)) return
     handleRequest(req, res).catch((err) => {
       // Log to stderr; never touch stdout (stdio transport uses it).
-      console.error('[pascal-mcp] http transport error', err)
+      console.error('[fabrics-mcp] http transport error', err)
       if (!res.writableEnded) {
         try {
           res.writeHead(500).end()
@@ -199,7 +199,7 @@ function createHttpGuard(options: {
     }
 
     if (options.authToken) {
-      const supplied = bearerToken(req) ?? headerValue(req.headers['x-pascal-mcp-token'])
+      const supplied = bearerToken(req) ?? headerValue(req.headers['x-fabrics-mcp-token'])
       if (!(supplied && safeEqual(supplied, options.authToken))) {
         sendJson(res, 401, { error: 'unauthorized' })
         return false
@@ -278,7 +278,7 @@ function safeEqual(a: string, b: string): boolean {
 }
 
 function envAllowedOrigins(): string[] {
-  return (process.env.PASCAL_MCP_HTTP_ORIGINS ?? '')
+  return (process.env.FABRICS_MCP_HTTP_ORIGINS ?? '')
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean)

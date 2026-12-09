@@ -91,8 +91,8 @@ function finishStats(nodes: SceneNodes, stats: IfcConversionSimplificationStats)
   }
 }
 
-/** Walls and openings a Pascal export wrote are kept exactly as they were authored. */
-export function isPascalAuthored(node: AnyNode | undefined) {
+/** Walls and openings a Fabrics export wrote are kept exactly as they were authored. */
+export function isSceneAuthored(node: AnyNode | undefined) {
   return (
     typeof (node?.metadata as { pascalNodeId?: unknown } | undefined)?.pascalNodeId === 'string'
   )
@@ -159,7 +159,7 @@ function wallLength(wall: WallNode) {
 
 function pruneTinyWalls(nodes: SceneNodes, stats: IfcConversionSimplificationStats) {
   for (const node of Object.values(nodes)) {
-    if (node.type !== 'wall' || isPascalAuthored(node)) continue
+    if (node.type !== 'wall' || isSceneAuthored(node)) continue
     if (wallLength(node) >= MIN_WALL_LENGTH) continue
     if (node.children.length > 0) continue
     delete nodes[node.id]
@@ -442,7 +442,7 @@ function mergeWallFragments(
   options: Required<IfcConversionSimplificationOptions>,
 ) {
   const segments = Object.values(nodes)
-    .filter((node): node is WallNode => node.type === 'wall' && !isPascalAuthored(node))
+    .filter((node): node is WallNode => node.type === 'wall' && !isSceneAuthored(node))
     .map(toWallSegment)
     .filter((segment): segment is WallSegment => segment !== null)
 
@@ -505,7 +505,7 @@ function openingSignature(opening: OpeningNode) {
 function dedupeOpenings(nodes: SceneNodes, stats: IfcConversionSimplificationStats) {
   const byWall = new Map<string, OpeningNode[]>()
   for (const node of Object.values(nodes)) {
-    if (!isOpeningNode(node) || isPascalAuthored(node)) continue
+    if (!isOpeningNode(node) || isSceneAuthored(node)) continue
     const wallId = getOpeningWallId(node, nodes)
     if (!wallId) continue
     const openings = byWall.get(wallId)

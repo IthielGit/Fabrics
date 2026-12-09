@@ -35,7 +35,7 @@ export default function ShowerHoseTool({ node: source }: { node?: ShowerHoseNode
     root.traverse((o) => {
       if (o instanceof Mesh) {
         const m = o.material as Material
-        o.material = m.userData.__pascalCachedMaterial ? m.clone() : m
+        o.material = m.userData.__fabricsCachedMaterial ? m.clone() : m
         const material = o.material as Material
         material.transparent = true
         material.opacity = 0.5

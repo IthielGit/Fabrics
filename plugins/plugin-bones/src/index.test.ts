@@ -8,7 +8,7 @@ import { LumberNode } from './schema'
 
 describe('Bones plugin manifest', () => {
   test('exports the stable plugin identity and node kinds', () => {
-    expect(bonesPlugin.id).toBe('pascal:bones')
+    expect(bonesPlugin.id).toBe('fabrics:bones')
     expect(bonesPlugin.apiVersion).toBe(1)
     expect(bonesPlugin.nodes?.map((definition) => definition.kind)).toEqual([
       'bones:framing',
@@ -34,7 +34,7 @@ describe('inspector extensions', () => {
     expect(bonesPlugin.inspectorExtensions).toBe(bonesInspectorExtensions)
     expect(bonesInspectorExtensions).toHaveLength(1)
     const extension = bonesInspectorExtensions[0]
-    expect(extension?.id).toBe('pascal:bones:wall-engineering')
+    expect(extension?.id).toBe('fabrics:bones:wall-engineering')
     expect(extension?.pluginId).toBe(bonesPlugin.id)
     expect(extension?.kinds).toEqual(['wall'])
     // Same artwork as the sidebar panel button. (Under bun the static

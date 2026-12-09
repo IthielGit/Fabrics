@@ -13,7 +13,7 @@ import {
 import { Component, type ComponentType, lazy, type ReactNode, Suspense, useMemo, useRef } from 'react'
 
 const DEFAULT_PRIORITY = 5
-const BUILTIN_PLUGIN_ID = 'pascal:core'
+const BUILTIN_PLUGIN_ID = 'fabrics:core'
 
 /**
  * Fabrics (lot Performance 2): plugin node kinds present in the scene, as one

@@ -5,7 +5,7 @@ import {
   adjacentLevelId,
   area,
   floorOpeningHints,
-  useScene, usePascalI18n,
+  useScene, useEditorI18n,
   useLocale,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
@@ -30,7 +30,7 @@ import { displayRoomName } from '@fabrics/viewer/ui'
  * handles in the scene. Done and Delete return to the room.
  */
 export function FloorOpeningPanel({ openingId }: { openingId: string }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const locale = useLocale()
   const nodes = useScene((state) => state.nodes)
   const unit = useViewer((s) => s.unit)

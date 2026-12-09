@@ -145,7 +145,7 @@ export const countertopBasinDefinition: NodeDefinition<typeof CountertopBasinNod
     }
     return result
   },
-  extensions: { 'pascal:editor/floorplan': { directDrag: true } },
+  extensions: { 'fabrics:editor/floorplan': { directDrag: true } },
   presentation: {
     label: 'Countertop Basin',
     description: 'A hollow vessel basin placed above a countertop.',

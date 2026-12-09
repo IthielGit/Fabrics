@@ -78,7 +78,7 @@ function disposeGenerated(root: THREE.Object3D) {
 function exportedIdentityIds(root: THREE.Object3D): Set<string> {
   const ids = new Set<string>()
   root.traverse((object) => {
-    if (typeof object.userData.pascalId === 'string') ids.add(object.userData.pascalId)
+    if (typeof object.userData.sceneNodeId === 'string') ids.add(object.userData.sceneNodeId)
   })
   return ids
 }
@@ -93,8 +93,8 @@ function ownedLocalYBounds(root: THREE.Object3D): { min: number; max: number } |
   const visit = (object: THREE.Object3D) => {
     if (
       object !== root &&
-      typeof object.userData.pascalId === 'string' &&
-      object.userData.pascalId !== root.userData.pascalId
+      typeof object.userData.sceneNodeId === 'string' &&
+      object.userData.sceneNodeId !== root.userData.sceneNodeId
     ) {
       return
     }
@@ -188,7 +188,7 @@ export function prepareSemanticPrintShellSource(
   const roofTargets: { node: RoofSegmentNode; object: THREE.Object3D }[] = []
   const wallTargets: { node: WallNode; object: THREE.Object3D }[] = []
   scene.traverse((object) => {
-    const id = object.userData.pascalId
+    const id = object.userData.sceneNodeId
     const node = typeof id === 'string' ? nodes[id] : undefined
     if (node?.type === 'roof-segment') roofTargets.push({ node, object })
     if (options.wallSolids && node?.type === 'wall') wallTargets.push({ node, object })
@@ -268,7 +268,7 @@ export function compileSemanticPrintShell(
   const prepared = prepareSemanticPrintShellSource(source, nodes, options)
   if (prepared.status === 'blocked') {
     return {
-      backend: 'pascal-three-bvh-csg',
+      backend: 'fabrics-three-bvh-csg',
       status: 'blocked',
       scene: null,
       inputMeshCount: prepared.inputMeshCount,

@@ -14,14 +14,14 @@ describe('editorHostPanelRegistry', () => {
 
   test('maps registered node kinds back to their owning host panel', () => {
     registerEditorHostPanel({
-      id: 'pascal:trees:trees',
+      id: 'fabrics:trees:trees',
       label: 'Nature',
       icon: { kind: 'url', src: '/nature.webp' },
       component: async () => ({ default: () => null }),
       kinds: ['trees:tree', 'trees:flower', 'trees:grass'],
     })
 
-    expect(editorHostPanelRegistry.panelForKind('trees:flower')).toBe('pascal:trees:trees')
+    expect(editorHostPanelRegistry.panelForKind('trees:flower')).toBe('fabrics:trees:trees')
     expect(editorHostPanelRegistry.panelForKind('wall')).toBeUndefined()
   })
 })
@@ -38,11 +38,11 @@ describe('managedPluginIds', () => {
   test('counts plugins, not panels — one plugin with two panels is one plugin', () => {
     expect(
       managedPluginIds([
-        panel('pascal:boots:game', 'pascal:boots'),
-        panel('pascal:boots:keep', 'pascal:boots'),
-        panel('pascal:trees:nature', 'pascal:trees'),
+        panel('fabrics:boots:game', 'fabrics:boots'),
+        panel('fabrics:boots:keep', 'fabrics:boots'),
+        panel('fabrics:trees:nature', 'fabrics:trees'),
       ]),
-    ).toEqual(['pascal:boots', 'pascal:trees'])
+    ).toEqual(['fabrics:boots', 'fabrics:trees'])
   })
 
   test("the editor's own panels are not plugins", () => {
@@ -80,7 +80,7 @@ describe('showsPluginManager', () => {
 
   test('a writable scene always keeps it, even with zero plugins', () => {
     // The empty state is still useful to an owner: it is where "Create a
-    // Pascal plugin" lives.
+    // Fabrics plugin" lives.
     expect(
       showsPluginManager({ managedPluginCount: 0, readOnly: false, workspaceMode: 'edit' }),
     ).toBe(true)
@@ -121,12 +121,12 @@ describe('pluginInstallLocks', () => {
     })
     const before = pluginInstallLocks.getSnapshot()
     setPluginInstallLocks({
-      'pascal:architect': { actionLabel: 'Upgrade', onAction: () => {}, reason: 'Pro plan' },
+      'fabrics:architect': { actionLabel: 'Upgrade', onAction: () => {}, reason: 'Pro plan' },
     })
     const after = pluginInstallLocks.getSnapshot()
 
     expect(after).not.toBe(before)
-    expect(Object.keys(after)).toEqual(['pascal:architect'])
+    expect(Object.keys(after)).toEqual(['fabrics:architect'])
     setPluginInstallLocks({})
     expect(pluginInstallLocks.getSnapshot()).toEqual({})
     expect(notified).toBe(2)

@@ -5,10 +5,10 @@ import {
   getGlazedRoofPanelType,
   getRoofGlazing,
   type MessageDescriptor,
-  type PascalI18n,
+  type EditorI18n,
   type RoofGlazing,
   type RoofSegmentNode,
-  usePascalI18n,
+  useEditorI18n,
 } from '@fabrics/core'
 import {
   ActionButton,
@@ -29,7 +29,7 @@ const FACE_LABELS: Record<string, MessageDescriptor> = {
   'end-right': /* i18n */ { id: 'node.roof.glazing.face.endRight', message: 'Right end' },
 }
 
-function faceLabel(id: string, i18n: PascalI18n): string {
+function faceLabel(id: string, i18n: EditorI18n): string {
   if (id.startsWith('barrel-'))
     return i18n._({
       id: 'node.roof.glazing.face.archBay',
@@ -47,7 +47,7 @@ export function GlazingPanelEditor({
   node: RoofSegmentNode
   onUpdate: (patch: Partial<RoofGlazing>) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [faceId, setFaceId] = useState('front')
   const [column, setColumn] = useState(0)
   const [row, setRow] = useState(0)

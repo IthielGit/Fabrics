@@ -24,7 +24,7 @@ import {
 import { evaluateRecipe } from '@fabrics/core/procedural-items'
 import {
   decorateProceduralEmission,
-  getPascalTextureRef,
+  getFabricsTextureRef,
   isViewerPresentationTextureBorrowed,
   poseDoorMovingParts,
   poseWindowMovingParts,
@@ -279,24 +279,24 @@ export function writeTextureReferenceExtras(
   texture: THREE.Texture,
   textureDef: Record<string, unknown>,
 ) {
-  const ref = getPascalTextureRef(texture)
+  const ref = getFabricsTextureRef(texture)
   if (!ref) return
 
   const imageIndex = getExportedImageIndex(textureDef)
   const imageDef =
     imageIndex === null ? undefined : (writer as TextureReferenceWriter).json.images?.[imageIndex]
   if (!imageDef) {
-    throw new Error('GLTFExporter did not expose an image for a referenced Pascal texture')
+    throw new Error('GLTFExporter did not expose an image for a referenced Fabrics texture')
   }
 
   const textureWithExtras = textureDef as GltfExtrasDef
   textureWithExtras.extras = {
     ...textureWithExtras.extras,
-    pascalTextureRef: ref,
+    fabricsTextureRef: ref,
   }
   imageDef.extras = {
     ...imageDef.extras,
-    pascalTextureRef: ref,
+    fabricsTextureRef: ref,
   }
 }
 
@@ -576,7 +576,7 @@ async function completeSceneExportPreparation(
     const byReference = (options.textures ?? 'embed') === 'reference'
     const normalizeOptions = {
       preserveNormalMap: (texture: THREE.Texture) =>
-        byReference && getPascalTextureRef(texture) !== null,
+        byReference && getFabricsTextureRef(texture) !== null,
     }
     await decompressCanonicalNormalMaps(prepared.scene, decompressor.decompress, normalizeOptions)
     prepared.warnings.push(
@@ -771,7 +771,7 @@ async function appendSelectedPresentations(preparation: SceneExportPreparation):
     const wrapper = new THREE.Group()
     wrapper.name = contribution.id
     wrapper.userData = {
-      pascalPresentationId: contribution.id,
+      fabricsPresentationId: contribution.id,
       label: staticExport.label,
     }
     wrapper.add(built)
@@ -1001,7 +1001,7 @@ const PLACEHOLDER_MATERIAL = new THREE.MeshBasicMaterial({ visible: false })
 /**
  * Strip everything that must not bake into the model:
  *  - Renderer-owned presentation geometry explicitly marked
- *    `userData.pascalExport = 'strip'` (for example the site's 800 m horizon
+ *    `userData.fabricsExport = 'strip'` (for example the site's 800 m horizon
  *    disc). These meshes make the authoring viewport look grounded but aren't
  *    part of the portable scene artifact.
  *  - Editor overlays on non-scene layers (gizmos, selection handles, ground
@@ -1020,14 +1020,14 @@ function pruneNonRenderableMeshes(root: THREE.Object3D, identityNodes: Set<THREE
   const warnings: string[] = []
   root.traverse((object) => {
     if (toRemove.some((ancestor) => isDescendantOf(object, ancestor))) return
-    if (typeof object.userData.pascalExportRefusal === 'string') {
+    if (typeof object.userData.fabricsExportRefusal === 'string') {
       warnings.push(
-        `Skipped ${object.name || object.userData.pascalId || 'object'}: ${object.userData.pascalExportRefusal}`,
+        `Skipped ${object.name || object.userData.sceneNodeId || 'object'}: ${object.userData.fabricsExportRefusal}`,
       )
       toRemove.push(object)
       return
     }
-    if (object.userData.pascalExport === 'strip') {
+    if (object.userData.fabricsExport === 'strip') {
       toRemove.push(object)
       return
     }
@@ -1381,7 +1381,7 @@ function replaceReferencedTextures(
   const textureMaterial = material as THREE.Material & Record<string, unknown>
   for (const slot of REFERENCE_MAP_SLOTS) {
     const texture = textureMaterial[slot]
-    if (!(texture instanceof THREE.Texture) || !getPascalTextureRef(texture)) continue
+    if (!(texture instanceof THREE.Texture) || !getFabricsTextureRef(texture)) continue
 
     let placeholder = placeholderCache.get(texture)
     if (!placeholder) {
@@ -1415,8 +1415,8 @@ function createPlaceholderCanvas(): OffscreenCanvas | HTMLCanvasElement | null {
 }
 
 function createReferencePlaceholder(texture: THREE.Texture): THREE.Texture {
-  const ref = getPascalTextureRef(texture)
-  if (!ref) throw new Error('Cannot create a placeholder for an invalid Pascal texture reference')
+  const ref = getFabricsTextureRef(texture)
+  if (!ref) throw new Error('Cannot create a placeholder for an invalid Fabrics texture reference')
 
   const canvas = createPlaceholderCanvas()
   const placeholder = canvas
@@ -1447,7 +1447,7 @@ function createReferencePlaceholder(texture: THREE.Texture): THREE.Texture {
   placeholder.flipY = texture.flipY
   placeholder.unpackAlignment = texture.unpackAlignment
   placeholder.colorSpace = texture.colorSpace
-  placeholder.userData = { pascalTextureRef: ref }
+  placeholder.userData = { fabricsTextureRef: ref }
   placeholder.needsUpdate = true
   return placeholder
 }
@@ -1547,7 +1547,7 @@ function bakeItemClip(id: string, itemObject: THREE.Object3D): THREE.AnimationCl
 
 /**
  * Bake a door's open motion. Swing doors (hinged/double/french) carry a
- * `pascalSwingLeaf` marker and bake a single quaternion track per leaf;
+ * `sceneSwingLeaf` marker and bake a single quaternion track per leaf;
  * operation doors (sliding/pocket/barn/folding/garage-*) build their moving
  * parts in named groups posed by `poseDoorMovingParts`, sampled here into
  * keyframes (their motion is non-linear, e.g. the sectional's overhead curve).
@@ -1674,7 +1674,7 @@ function bakeSwingDoorClip(
   const tracks: THREE.KeyframeTrack[] = []
 
   doorObject.traverse((object) => {
-    const marker = object.userData.pascalSwingLeaf as SwingLeafMarker | undefined
+    const marker = object.userData.sceneSwingLeaf as SwingLeafMarker | undefined
     if (marker?.axis !== 'y') return
 
     object.rotation.y = 0
@@ -1704,10 +1704,10 @@ function bakeSwingDoorClip(
  * to a single action and a trigger on one would animate another. The
  * human-readable name lives in `extras.label` instead. glTF has no core loop
  * flag — the player decides — so we stamp `extras.loop = false` (via the clip's
- * userData, which `GLTFExporter` serialises onto the animation): Pascal's
+ * userData, which `GLTFExporter` serialises onto the animation): Fabrics's
  * `/viewer` and any extras-aware consumer play it once and hold the open pose; a
  * dumb glTF player still loops. Consumers map a clip back to its node by walking
- * up from a channel's target to the nearest ancestor carrying `extras.pascalId`.
+ * up from a channel's target to the nearest ancestor carrying `extras.sceneNodeId`.
  */
 function openClip(id: string, tracks: THREE.KeyframeTrack[]): THREE.AnimationClip {
   const clip = new THREE.AnimationClip(`${id}: open`, 1, tracks)
@@ -1832,7 +1832,7 @@ function bakeWindowOpenClip(
 /**
  * Replace every clone's userData with `{}`, then stamp identity onto the nodes
  * that `sceneRegistry` tracks. Wiping first guarantees no editor/runtime marker
- * (e.g. `pascalSwingLeaf`, cached-material flags) leaks into glTF extras — the
+ * (e.g. `sceneSwingLeaf`, cached-material flags) leaks into glTF extras — the
  * file describes itself with exactly the fields a consumer needs.
  */
 function stampIdentity(
@@ -1843,7 +1843,7 @@ function stampIdentity(
   registryEntries: readonly RegistryEntry[],
 ) {
   scene.traverse((object) => {
-    const presentationId = object.userData.pascalPresentationId
+    const presentationId = object.userData.fabricsPresentationId
     const label = object.userData.label
     const motion = object.userData.proceduralMotion as
       | {
@@ -1856,19 +1856,19 @@ function stampIdentity(
         }
       | undefined
     const surfaceNodeIds = object.userData.surfaceNodeIds
-    const ifcRole = object.userData.pascalIfcRole
-    const ifcParts = object.userData.pascalIfcParts
+    const ifcRole = object.userData.fabricsIfcRole
+    const ifcParts = object.userData.fabricsIfcParts
     const slotId = object.userData.slotId
     object.userData =
-      typeof presentationId === 'string' ? { pascalPresentationId: presentationId, label } : {}
+      typeof presentationId === 'string' ? { fabricsPresentationId: presentationId, label } : {}
     if (
       Array.isArray(surfaceNodeIds) &&
       surfaceNodeIds.every((id) => typeof id === 'string' && nodes[id])
     )
       object.userData.surfaceNodeIds = surfaceNodeIds
-    if (typeof ifcRole === 'string') object.userData.pascalIfcRole = ifcRole
+    if (typeof ifcRole === 'string') object.userData.fabricsIfcRole = ifcRole
     if (Array.isArray(ifcParts) && ifcParts.every(isIfcRolePart))
-      object.userData.pascalIfcParts = ifcParts
+      object.userData.fabricsIfcParts = ifcParts
     if (typeof slotId === 'string') object.userData.slotId = slotId
     if (motion) {
       object.userData.proceduralMotion = {
@@ -1892,9 +1892,9 @@ function stampIdentity(
     if (!node || !target) continue
 
     target.name = id
-    const extras: Record<string, unknown> = { pascalId: id, kind: node.type }
+    const extras: Record<string, unknown> = { sceneNodeId: id, kind: node.type }
     // Stamp a human label for every node (catalog name for items, a type label
-    // otherwise) so the viewer breadcrumb/hover read names, not raw pascalIds.
+    // otherwise) so the viewer breadcrumb/hover read names, not raw sceneNodeIds.
     extras.label = nodeDisplayLabel(node)
     // Camera bookmarks ride on the identity node (any kind can carry one) so the
     // baked viewer flies to a saved pose on selection without a side file.

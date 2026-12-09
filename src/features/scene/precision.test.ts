@@ -1,10 +1,10 @@
 /**
  * M19 B5 — Exemples T1 (studio) et T2 (séjour + chambre) : précision 2D → 3D et 3D → 2D.
  *
- * - 2D → 3D : le plan Fabrics devient la scène Pascal (nœuds de murs, ouvertures, pièces) ; chaque
- *   longueur, épaisseur, hauteur et largeur s'y retrouve au mm près, et l'emprise calculée par Pascal
+ * - 2D → 3D : le plan Fabrics devient la scène Fabrics (nœuds de murs, ouvertures, pièces) ; chaque
+ *   longueur, épaisseur, hauteur et largeur s'y retrouve au mm près, et l'emprise calculée par Fabrics
  *   est celle du calcul à la main.
- * - 3D → 2D : un geste de Pascal (mur déplacé, fenêtre élargie) se retrouve sur le plan et dans les
+ * - 3D → 2D : un geste de Fabrics (mur déplacé, fenêtre élargie) se retrouve sur le plan et dans les
  *   métrés de Fabrics, au mm et au centième de m² près.
  * Valeurs attendues : `fixtures/T1/spec.json`, `fixtures/T2/spec.json` (calcul à la main).
  */
@@ -31,7 +31,7 @@ const planOf = (s: Spec): FabricsDocument => fixturePlan(s)
 const sceneOf = (doc: FabricsDocument): PlanScene => settleScene(fabricsToScene(doc).scene)
 const metresOf = (scene: PlanScene) => computeBuildingMeasurements(readPlan(scene)).levels[0].measurements
 
-/** Gestes de Pascal : nœuds modifiés ensemble dans son store, en une étape. */
+/** Gestes de Fabrics : nœuds modifiés ensemble dans son store, en une étape. */
 function gesture(scene: PlanScene, updates: { id: string; data: Record<string, unknown> }[]): PlanScene {
   settleScene(scene)
   useScene.getState().updateNodes(updates.map((u) => ({ id: u.id as never, data: u.data as never })))
@@ -63,14 +63,14 @@ function checkMetres(id: string, s: Spec, scene: PlanScene) {
   }
 }
 
-describe.each(['T1', 'T2'])('%s : plan → scène Pascal (2D → 3D)', (id) => {
+describe.each(['T1', 'T2'])('%s : plan → scène Fabrics (2D → 3D)', (id) => {
   const s = spec(id)
   const doc = planOf(s)
   const scene = sceneOf(doc)
 
   it('métrés par la scène = calcul à la main', () => checkMetres(id, s, scene))
 
-  it('chaque côté de mur devient un nœud Pascal aux mêmes cotes (m), épaisseur et hauteur', () => {
+  it('chaque côté de mur devient un nœud Fabrics aux mêmes cotes (m), épaisseur et hauteur', () => {
     for (const w of s.walls) {
       const segments = w.axis.length / 2 - 1
       for (let i = 0; i < segments; i++) {
@@ -95,7 +95,7 @@ describe.each(['T1', 'T2'])('%s : plan → scène Pascal (2D → 3D)', (id) => {
     expect(zones.sort()).toEqual(s.rooms.map((r: { name: string }) => r.name).sort())
   })
 
-  it('emprise au sol calculée par Pascal = calcul à la main', () => {
+  it('emprise au sol calculée par Fabrics = calcul à la main', () => {
     check(id, 'emprise (m²)', m2(siteMeasures(scene).footprintArea), s.expected.footprint_m2)
   })
 
@@ -105,7 +105,7 @@ describe.each(['T1', 'T2'])('%s : plan → scène Pascal (2D → 3D)', (id) => {
   })
 })
 
-describe('T1 : mur déplacé dans Pascal (3D → 2D)', () => {
+describe('T1 : mur déplacé dans Fabrics (3D → 2D)', () => {
   const s = spec('T1')
   const e = s.expected.edit3d
   // Mur est (côté 1) déplacé de 1000 mm vers l'est avec ses deux coins (geste « déplacer un mur »).
@@ -131,7 +131,7 @@ describe('T1 : mur déplacé dans Pascal (3D → 2D)', () => {
   })
 })
 
-describe('T2 : fenêtre élargie dans Pascal (3D → 2D)', () => {
+describe('T2 : fenêtre élargie dans Fabrics (3D → 2D)', () => {
   const s = spec('T2')
   const e = s.expected.edit3d
   const after = gesture(sceneOf(planOf(s)), [{ id: 'window_F1', data: { width: 1.5 } }])

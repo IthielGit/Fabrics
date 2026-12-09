@@ -9,7 +9,7 @@ import {
   deriveHousePlans,
   deriveNeighborCellClassifications,
 } from './neighborhood'
-import { updatePascalHouseInstances } from './house-neighborhood'
+import { updateFabricsHouseInstances } from './house-neighborhood'
 import {
   buildParkedCarInstances,
   buildShrubInstances,
@@ -508,12 +508,12 @@ describe('neighborhood decoration grammar', () => {
     const parent = new Group()
     parent.add(root)
 
-    updatePascalHouseInstances(root, [plan])
+    updateFabricsHouseInstances(root, [plan])
     const previousChildren = [...root.children]
     const previousMatrix = new Matrix4()
     ;(previousChildren[0] as InstancedMesh).getMatrixAt(0, previousMatrix)
 
-    updatePascalHouseInstances(root, [movedPlan])
+    updateFabricsHouseInstances(root, [movedPlan])
     const currentMatrix = new Matrix4()
     ;(root.children[0] as InstancedMesh).getMatrixAt(0, currentMatrix)
 

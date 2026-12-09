@@ -79,7 +79,7 @@ export function unifyXRStereoCameraLayers(camera: XRUnionCamera) {
   const mask = camera.layers?.mask
   if (mask === undefined) return
   // Three reserves layers 1 and 2 for left/right-eye visibility and removes
-  // one from each sub-camera. Pascal uses those layers for overlays and zones,
+  // one from each sub-camera. Fabrics uses those layers for overlays and zones,
   // so direct immersive presentation must render the union in both eyes.
   for (const subCamera of camera.cameras ?? []) {
     if (subCamera.layers) subCamera.layers.mask = mask

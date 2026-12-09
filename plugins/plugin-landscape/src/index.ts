@@ -36,8 +36,8 @@ type PluginHostPanel = {
 }
 
 const retainingWallInspector: InspectorExtension & { primaryWhen: (node: AnyNode) => boolean } = {
-  id: 'pascal:landscape:retaining-wall-finish',
-  pluginId: 'pascal:landscape',
+  id: 'fabrics:landscape:retaining-wall-finish',
+  pluginId: 'fabrics:landscape',
   kinds: ['wall', 'landscape:retaining-wall'],
   icon: { kind: 'iconify', name: 'lucide:brick-wall' },
   title: 'Retaining wall',
@@ -47,8 +47,8 @@ const retainingWallInspector: InspectorExtension & { primaryWhen: (node: AnyNode
 }
 
 const groundAreaInspector: InspectorExtension & { primaryWhen: (node: AnyNode) => boolean } = {
-  id: 'pascal:landscape:ground-area',
-  pluginId: 'pascal:landscape',
+  id: 'fabrics:landscape:ground-area',
+  pluginId: 'fabrics:landscape',
   kinds: ['landscape:ground-area'],
   icon: { kind: 'iconify', name: 'lucide:land-plot' },
   title: 'Ground area',
@@ -57,8 +57,8 @@ const groundAreaInspector: InspectorExtension & { primaryWhen: (node: AnyNode) =
 }
 
 const treeInspector: InspectorExtension & { primaryWhen: (node: AnyNode) => boolean } = {
-  id: 'pascal:landscape:tree',
-  pluginId: 'pascal:landscape',
+  id: 'fabrics:landscape:tree',
+  pluginId: 'fabrics:landscape',
   kinds: ['landscape:tree'],
   icon: { kind: 'iconify', name: 'lucide:tree-deciduous' },
   title: 'Tree',
@@ -67,7 +67,7 @@ const treeInspector: InspectorExtension & { primaryWhen: (node: AnyNode) => bool
 }
 
 const plantInspector: InspectorExtension & { primaryWhen: (node: AnyNode) => boolean } = {
-  id: 'pascal:landscape:plant', pluginId: 'pascal:landscape', kinds: ['landscape:plant'],
+  id: 'fabrics:landscape:plant', pluginId: 'fabrics:landscape', kinds: ['landscape:plant'],
   icon: { kind: 'iconify', name: 'lucide:sprout' }, title: 'Plant',
   component: () => import('./plant/editor/panel'),
   primaryWhen: (node) => (node.type as string) === 'landscape:plant',
@@ -75,9 +75,9 @@ const plantInspector: InspectorExtension & { primaryWhen: (node: AnyNode) => boo
 
 /** Public plugin manifest. Landscape tools and node kinds can be added here. */
 export const landscapePlugin: Plugin = {
-  id: 'pascal:landscape',
+  id: 'fabrics:landscape',
   apiVersion: 1,
-  inspectorExtensions: [{ id: 'pascal:landscape:irrigation-fitting-properties', pluginId: 'pascal:landscape', kinds: ['landscape:irrigation-fitting'], icon: { kind: 'iconify', name: 'lucide:git-branch' }, title: 'Irrigation fitting settings', component: () => import('./irrigation/fitting-inspector'), primaryWhen: () => true }, { id: 'pascal:landscape:irrigation-source-properties', pluginId: 'pascal:landscape', kinds: ['landscape:irrigation-source'], icon: { kind: 'iconify', name: 'lucide:gauge' }, title: 'Irrigation supply', component: () => import('./irrigation/source-inspector'), primaryWhen: () => true }, { id: 'pascal:landscape:dripline-properties', pluginId: 'pascal:landscape', kinds: ['landscape:dripline'], icon: { kind: 'iconify', name: 'lucide:droplets' }, title: 'Dripline', component: () => import('./irrigation/dripline-inspector'), primaryWhen: () => true }, { id: 'pascal:landscape:irrigation-controller-properties', pluginId: 'pascal:landscape', kinds: ['landscape:irrigation-controller'], icon: { kind: 'iconify', name: 'lucide:calendar-clock' }, title: 'Irrigation controller', component: () => import('./irrigation/controller-inspector'), primaryWhen: () => true }, { id: 'pascal:landscape:irrigation-valve-properties', pluginId: 'pascal:landscape', kinds: ['landscape:irrigation-valve'], icon: { kind: 'iconify', name: 'lucide:circle-gauge' }, title: 'Irrigation valve', component: () => import('./irrigation/valve-inspector'), primaryWhen: () => true }, { id: 'pascal:landscape:irrigation-run-properties', pluginId: 'pascal:landscape', kinds: ['landscape:irrigation-run'], icon: { kind: 'iconify', name: 'lucide:route' }, title: 'Irrigation run', component: () => import('./irrigation/run-inspector'), primaryWhen: () => true }, { id: 'pascal:landscape:irrigation-properties', pluginId: 'pascal:landscape', kinds: ['landscape:irrigation-head'], icon: { kind: 'iconify', name: 'lucide:droplets' }, title: 'Irrigation head', component: () => import('./irrigation/inspector'), primaryWhen: () => true }, retainingWallInspector, groundAreaInspector, treeInspector, plantInspector, { id: 'pascal:landscape:pond', pluginId: 'pascal:landscape', kinds: ['landscape:pond'], icon: { kind: 'iconify', name: 'lucide:waves' }, title: 'Pond', component: () => import('./pond/panel'), primaryWhen: () => true }],
+  inspectorExtensions: [{ id: 'fabrics:landscape:irrigation-fitting-properties', pluginId: 'fabrics:landscape', kinds: ['landscape:irrigation-fitting'], icon: { kind: 'iconify', name: 'lucide:git-branch' }, title: 'Irrigation fitting settings', component: () => import('./irrigation/fitting-inspector'), primaryWhen: () => true }, { id: 'fabrics:landscape:irrigation-source-properties', pluginId: 'fabrics:landscape', kinds: ['landscape:irrigation-source'], icon: { kind: 'iconify', name: 'lucide:gauge' }, title: 'Irrigation supply', component: () => import('./irrigation/source-inspector'), primaryWhen: () => true }, { id: 'fabrics:landscape:dripline-properties', pluginId: 'fabrics:landscape', kinds: ['landscape:dripline'], icon: { kind: 'iconify', name: 'lucide:droplets' }, title: 'Dripline', component: () => import('./irrigation/dripline-inspector'), primaryWhen: () => true }, { id: 'fabrics:landscape:irrigation-controller-properties', pluginId: 'fabrics:landscape', kinds: ['landscape:irrigation-controller'], icon: { kind: 'iconify', name: 'lucide:calendar-clock' }, title: 'Irrigation controller', component: () => import('./irrigation/controller-inspector'), primaryWhen: () => true }, { id: 'fabrics:landscape:irrigation-valve-properties', pluginId: 'fabrics:landscape', kinds: ['landscape:irrigation-valve'], icon: { kind: 'iconify', name: 'lucide:circle-gauge' }, title: 'Irrigation valve', component: () => import('./irrigation/valve-inspector'), primaryWhen: () => true }, { id: 'fabrics:landscape:irrigation-run-properties', pluginId: 'fabrics:landscape', kinds: ['landscape:irrigation-run'], icon: { kind: 'iconify', name: 'lucide:route' }, title: 'Irrigation run', component: () => import('./irrigation/run-inspector'), primaryWhen: () => true }, { id: 'fabrics:landscape:irrigation-properties', pluginId: 'fabrics:landscape', kinds: ['landscape:irrigation-head'], icon: { kind: 'iconify', name: 'lucide:droplets' }, title: 'Irrigation head', component: () => import('./irrigation/inspector'), primaryWhen: () => true }, retainingWallInspector, groundAreaInspector, treeInspector, plantInspector, { id: 'fabrics:landscape:pond', pluginId: 'fabrics:landscape', kinds: ['landscape:pond'], icon: { kind: 'iconify', name: 'lucide:waves' }, title: 'Pond', component: () => import('./pond/panel'), primaryWhen: () => true }],
   nodes: [
     pondDefinition as unknown as AnyNodeDefinition,
     pergolaDefinition as unknown as AnyNodeDefinition,
@@ -105,7 +105,7 @@ export const landscapePlugin: Plugin = {
 
 /** Editor panel entry point for the landscape plugin. */
 export const landscapeHostPanel: PluginHostPanel = {
-  id: 'pascal:landscape:landscape',
+  id: 'fabrics:landscape:landscape',
   label: 'Landscape',
   icon: { kind: 'url', src: LANDSCAPE_ICON },
   component: () => import('./landscape-panel'),

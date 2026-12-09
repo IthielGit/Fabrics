@@ -81,7 +81,7 @@ export function ElevatorInspectionOverlay({
       copy.matrixAutoUpdate = false
       copy.layers.set(OVERLAY_LAYER)
       copy.raycast = () => {}
-      copy.userData.pascalExport = 'strip'
+      copy.userData.fabricsExport = 'strip'
       target.add(copy)
       copies.current.push({ source: object, copy })
     })
@@ -104,7 +104,7 @@ export function ElevatorInspectionOverlay({
     <group
       ref={ref}
       name="elevator-inspector-highlight"
-      userData={{ pascalExport: 'strip' }}
+      userData={{ fabricsExport: 'strip' }}
       dispose={null}
     />
   )

@@ -6,11 +6,11 @@ import type { SharedResult } from '../features/sharing/shareLogic'
 import { fetchSharedProject } from '../features/sharing/sharesApi'
 import { t } from '../i18n/t'
 import { cloudEnabled } from '../lib/supabase'
-import PascalReadOnlyBar from '../pascal/PascalReadOnlyBar'
+import PlanReadOnlyBar from '../editor-host/PlanReadOnlyBar'
 import { useEditorStore } from '../stores/editorStore'
 
-// Un plan partagé s'ouvre en lecture seule dans l'éditeur de Pascal (M19 A7).
-const PascalReadOnly = lazy(() => import('../pascal/PascalReadOnly'))
+// Un plan partagé s'ouvre en lecture seule dans l'éditeur de Fabrics (M19 A7).
+const PlanReadOnly = lazy(() => import('../editor-host/PlanReadOnly'))
 
 type View =
   | { type: 'loading' }
@@ -147,7 +147,7 @@ export default function SharePage() {
   if (useEditorStore.getState().project?.kind === 'plan') {
     return (
       <Suspense fallback={<p className="editor-shell p-8 text-muted-foreground">{t('sharedView.loading')}</p>}>
-        <PascalReadOnly banner={<PascalReadOnlyBar />} />
+        <PlanReadOnly banner={<PlanReadOnlyBar />} />
       </Suspense>
     )
   }

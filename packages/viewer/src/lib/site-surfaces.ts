@@ -41,7 +41,7 @@ function siteDrawables(siteId: string, owners: ReadonlyMap<Object3D, string>): O
   const visit = (object: Object3D, inheritedOwner: string) => {
     // Live renderers register their roots without stamping baked identity metadata.
     const owner =
-      owners.get(object) ?? ownerIds.get(object) ?? object.userData.pascalId ?? inheritedOwner
+      owners.get(object) ?? ownerIds.get(object) ?? object.userData.sceneNodeId ?? inheritedOwner
     if (owner !== siteId) return
     if ('geometry' in object) surfaces.add(object)
     for (const child of object.children) visit(child, owner)

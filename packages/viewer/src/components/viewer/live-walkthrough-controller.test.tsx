@@ -457,7 +457,7 @@ test('baked touch shutters toggle once, clear targeting out of reach and never m
   window.name = 'touchShutters'
   window.position.set(0, 1.2, -1)
   window.userData = {
-    pascalId: 'window_touch_shutters',
+    sceneNodeId: 'window_touch_shutters',
     kind: 'window',
     shutters: true,
     shuttersOpen: 0,
@@ -510,7 +510,7 @@ test('baked touch Interact reaches GlbScene activation and publishes its target 
   door.name = 'touchDoor'
   door.position.set(0, 1.2, -1)
   door.userData = {
-    pascalId: 'door_touch_baked',
+    sceneNodeId: 'door_touch_baked',
     kind: 'door',
     label: 'Door',
     openable: true,
@@ -544,7 +544,7 @@ for (const mode of ['touch', 'desktop'] as const) {
     const scene = new Group()
     const door = new Group()
     door.userData = {
-      pascalId: 'door_garage_baked',
+      sceneNodeId: 'door_garage_baked',
       kind: 'door',
       label: 'Garage',
       openable: true,
@@ -652,44 +652,44 @@ test('baked family isolation uses the supplied graph without hydrating useScene 
   nodeRegistry._register({
     kind: 'beam',
     schemaVersion: 1,
-    extensions: { 'pascal:viewer': { family: 'structure' } },
+    extensions: { 'fabrics:viewer': { family: 'structure' } },
   } as never)
   nodeRegistry._register({
     kind: 'pipe-segment',
     schemaVersion: 1,
-    extensions: { 'pascal:viewer': { family: 'plumbing' } },
+    extensions: { 'fabrics:viewer': { family: 'plumbing' } },
   } as never)
   nodeRegistry._register({
     kind: 'level',
     schemaVersion: 1,
-    extensions: { 'pascal:viewer': { family: null } },
+    extensions: { 'fabrics:viewer': { family: null } },
   } as never)
   window.location.search = '?occlusion=0'
   const scene = new Group()
   const level = new Group()
-  level.userData = { kind: 'level', pascalId: 'level_xray' }
+  level.userData = { kind: 'level', sceneNodeId: 'level_xray' }
   scene.add(level)
   const material = new MeshBasicMaterial()
   const beam = new Mesh(new BoxGeometry(), material)
-  beam.userData = { kind: 'beam', pascalId: 'beam_xray' }
+  beam.userData = { kind: 'beam', sceneNodeId: 'beam_xray' }
   const pipe = new Mesh(new BoxGeometry(), material)
-  pipe.userData = { kind: 'pipe-segment', pascalId: 'pipe_xray' }
+  pipe.userData = { kind: 'pipe-segment', sceneNodeId: 'pipe_xray' }
   const tree = new Group()
-  tree.userData = { kind: 'trees:tree', pascalId: 'tree_xray' }
+  tree.userData = { kind: 'trees:tree', sceneNodeId: 'tree_xray' }
   const foliage = new Mesh(new BoxGeometry(), material)
   tree.add(foliage)
   const annotation = new Mesh(new BoxGeometry(), material)
-  annotation.userData = { kind: 'measurement', pascalId: 'annotation_xray' }
+  annotation.userData = { kind: 'measurement', sceneNodeId: 'annotation_xray' }
   nodeRegistry._register({
     kind: 'measurement',
     schemaVersion: 1,
-    extensions: { 'pascal:viewer': { family: null } },
+    extensions: { 'fabrics:viewer': { family: null } },
   } as never)
   level.add(beam, pipe, tree, annotation)
   const nodes = Object.fromEntries(
     [level, beam, pipe, tree, annotation].map((object) => [
-      object.userData.pascalId,
-      { id: object.userData.pascalId, type: object.userData.kind },
+      object.userData.sceneNodeId,
+      { id: object.userData.sceneNodeId, type: object.userData.kind },
     ]),
   ) as never
   seedGltf('baked-family-isolation', scene)
@@ -803,7 +803,7 @@ test('baked: controller seeDistance configures GlbScene, reports distance change
   door.name = 'seenDoor'
   door.position.set(0, 1.2, -4)
   door.userData = {
-    pascalId: 'door_seen_baked',
+    sceneNodeId: 'door_seen_baked',
     kind: 'door',
     label: 'Door',
     openable: true,
@@ -899,7 +899,7 @@ test('shutters button and desktop F activate the same toggle and show only usabl
   window.name = 'shutterControls'
   window.position.set(0, 1.2, -1)
   window.userData = {
-    pascalId: 'window_controls',
+    sceneNodeId: 'window_controls',
     kind: 'window',
     shutters: true,
     shuttersOpen: 0,

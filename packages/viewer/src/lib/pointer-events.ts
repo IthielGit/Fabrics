@@ -118,7 +118,7 @@ export function choosePointerEvents(
 ): typeof createWebEvents {
   return isDevelopmentBuild() && new URLSearchParams(search).has('stockEvents')
     ? createWebEvents
-    : (store) => createPascalPointerEvents(store, onBreadcrumb)
+    : (store) => createFabricsPointerEvents(store, onBreadcrumb)
 }
 
 function querySnapshot(raycaster: THREE.Raycaster): unknown[] | undefined {
@@ -381,7 +381,7 @@ function createCachedRaycast(skip: SkipInvalidMaterial) {
   }
 }
 
-export function createPascalPointerEvents(
+export function createFabricsPointerEvents(
   store: RootStore,
   onBreadcrumb?: ViewerBreadcrumbHandler,
 ): EventManager<HTMLElement> {

@@ -172,7 +172,7 @@ function getLegacySlabMaterial(node: SlabNode, shading: RenderShading): Material
   slabMaterial.depthWrite = true
   slabMaterial.needsUpdate = true
 
-  material.userData.__pascalCachedMaterial = true
+  material.userData.__fabricsCachedMaterial = true
   slabMaterialCache.set(cacheKey, material)
   return material
 }

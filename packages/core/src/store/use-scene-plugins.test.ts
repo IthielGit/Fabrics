@@ -15,26 +15,26 @@ describe('scene plugin installation state', () => {
 
   test('loads an explicit installed plugin list with the scene', () => {
     useScene.getState().setScene({}, [], {
-      installedPlugins: ['pascal:trees'],
+      installedPlugins: ['fabrics:trees'],
       hasExplicitPluginInstallState: true,
     })
 
-    expect(useScene.getState().installedPlugins).toEqual(['pascal:trees'])
+    expect(useScene.getState().installedPlugins).toEqual(['fabrics:trees'])
     expect(useScene.getState().hasExplicitPluginInstallState).toBe(true)
   })
 
   test('install changes are de-duplicated and become explicit', () => {
-    useScene.getState().setInstalledPlugins(['pascal:trees', 'pascal:trees'], { explicit: true })
+    useScene.getState().setInstalledPlugins(['fabrics:trees', 'fabrics:trees'], { explicit: true })
 
-    expect(useScene.getState().installedPlugins).toEqual(['pascal:trees'])
+    expect(useScene.getState().installedPlugins).toEqual(['fabrics:trees'])
     expect(useScene.getState().hasExplicitPluginInstallState).toBe(true)
   })
 
   test('clearing geometry preserves project plugin installs', () => {
-    useScene.getState().setInstalledPlugins(['pascal:trees'], { explicit: true })
+    useScene.getState().setInstalledPlugins(['fabrics:trees'], { explicit: true })
     useScene.getState().clearScene()
 
-    expect(useScene.getState().installedPlugins).toEqual(['pascal:trees'])
+    expect(useScene.getState().installedPlugins).toEqual(['fabrics:trees'])
     expect(useScene.getState().hasExplicitPluginInstallState).toBe(true)
   })
 
@@ -82,7 +82,7 @@ describe('scene plugin installation state', () => {
     useScene
       .getState()
       .setScene({ [nodeId]: { id: nodeId, type: kind } as unknown as AnyNode }, [nodeId], {
-        installedPlugins: ['pascal:trees'],
+        installedPlugins: ['fabrics:trees'],
       })
     expect(useScene.getState().dirtyNodes.has(nodeId)).toBe(false)
     useScene.temporal.getState().clear()
@@ -97,7 +97,7 @@ describe('scene plugin installation state', () => {
           pluginChanges: [{ id: 'test:shared', installed: true }],
         }),
       ).toBe(true)
-      expect(useScene.getState().installedPlugins).toEqual(['pascal:trees', 'test:shared'])
+      expect(useScene.getState().installedPlugins).toEqual(['fabrics:trees', 'test:shared'])
       expect(useScene.getState().hasExplicitPluginInstallState).toBe(true)
       expect(useScene.getState().dirtyNodes.has(nodeId)).toBe(true)
       expect(useScene.temporal.getState().pastStates).toHaveLength(0)
@@ -108,7 +108,7 @@ describe('scene plugin installation state', () => {
           pluginChanges: [{ id: 'test:shared', installed: false }],
         }),
       ).toBe(true)
-      expect(useScene.getState().installedPlugins).toEqual(['pascal:trees'])
+      expect(useScene.getState().installedPlugins).toEqual(['fabrics:trees'])
       expect(useScene.getState().dirtyNodes.has(nodeId)).toBe(false)
       expect(commits.map((commit) => commit.origin)).toEqual(['host', 'host'])
 
@@ -121,7 +121,7 @@ describe('scene plugin installation state', () => {
           ],
         }),
       ).toBe(false)
-      expect(useScene.getState().installedPlugins).toEqual(['pascal:trees'])
+      expect(useScene.getState().installedPlugins).toEqual(['fabrics:trees'])
     } finally {
       unsubscribe()
     }
@@ -133,7 +133,7 @@ describe('scene plugin installation state', () => {
       rootNodeIds: [],
       collections: {},
       materials: {},
-      installedPlugins: ['pascal:trees'],
+      installedPlugins: ['fabrics:trees'],
     }
     applySceneSnapshot(snapshot, { origin: 'host', explicitPluginInstallState: true })
     expect(useScene.getState().hasExplicitPluginInstallState).toBe(true)

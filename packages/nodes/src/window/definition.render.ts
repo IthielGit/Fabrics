@@ -35,7 +35,7 @@ export function resolveWindowHandlePortalTarget(
 export const windowRenderDefinition: NodeRenderDefinition<typeof WindowNode> & { kind: 'window' } =
   {
     kind: 'window',
-    extensions: { 'pascal:viewer': { family: 'openings' } },
+    extensions: { 'fabrics:viewer': { family: 'openings' } },
     schemaVersion: 4,
     schema: WindowNode,
     category: 'structure',

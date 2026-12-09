@@ -2,7 +2,7 @@ import {
   type AnyNodeId,
   emitter,
   useScene,
-  type ZoneNode, usePascalI18n,
+  type ZoneNode, useEditorI18n,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { Camera, Hexagon, Save, Trash2 } from 'lucide-react'
@@ -22,7 +22,7 @@ import { PanelSection } from '../../../controls/panel-section'
 import { displayRoomName } from '@fabrics/viewer/ui'
 
 function ZoneItem({ zone }: { zone: ZoneNode }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [cameraPopoverOpen, setCameraPopoverOpen] = useState(false)
   const deleteNode = useScene((state) => state.deleteNode)
   const updateNode = useScene((state) => state.updateNode)
@@ -143,7 +143,7 @@ function ZoneItem({ zone }: { zone: ZoneNode }) {
 }
 
 export function ZonePanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const nodes = useScene((state) => state.nodes)
   const currentLevelId = useViewer((state) => state.selection.levelId)
   const selectedZoneId = useViewer((state) => state.selection.zoneId)

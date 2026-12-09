@@ -1,6 +1,6 @@
 'use client'
 
-import { type MessageDescriptor, usePascalI18n } from '@fabrics/core'
+import { type MessageDescriptor, useEditorI18n } from '@fabrics/core'
 import type { ConstructionRevealLevel } from '@fabrics/viewer'
 import {
   chooseConstructionLevel,
@@ -83,7 +83,7 @@ export function constructionLevelOptions(framingAvailable: boolean) {
 
 /** How much of an AI build plays as a construction. */
 export function ConstructionAnimationSetting() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   // What plays: the person's choice, or Framing where the framing plugin is installed and Full where it is not.
   const level = useConstructionRevealLevel()
   const framingAvailable = useFramingAvailable()

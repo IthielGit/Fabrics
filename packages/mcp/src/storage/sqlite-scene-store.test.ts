@@ -54,7 +54,7 @@ function makeGraph(overrides: Partial<SceneGraph> = {}): SceneGraph {
 }
 
 async function mkTmpRoot(): Promise<string> {
-  return fs.mkdtemp(path.join(os.tmpdir(), 'pascal-sqlite-test-'))
+  return fs.mkdtemp(path.join(os.tmpdir(), 'fabrics-sqlite-test-'))
 }
 
 async function rmrf(p: string): Promise<void> {
@@ -63,32 +63,32 @@ async function rmrf(p: string): Promise<void> {
 
 function createStore(rootDir: string, opts: Partial<SqliteSceneStoreOptions> = {}) {
   return new SqliteSceneStore({
-    databasePath: path.join(rootDir, 'pascal.db'),
+    databasePath: path.join(rootDir, 'fabrics.db'),
     ...opts,
   })
 }
 
 describe('resolveDefaultDatabasePath', () => {
-  test('respects PASCAL_DB_PATH when set', () => {
-    expect(resolveDefaultDatabasePath({ PASCAL_DB_PATH: '/tmp/custom.db' })).toBe('/tmp/custom.db')
+  test('respects FABRICS_DB_PATH when set', () => {
+    expect(resolveDefaultDatabasePath({ FABRICS_DB_PATH: '/tmp/custom.db' })).toBe('/tmp/custom.db')
   })
 
-  test('resolves PASCAL_DATA_DIR to pascal.db', () => {
-    expect(resolveDefaultDatabasePath({ PASCAL_DATA_DIR: '/tmp/pascal-data' })).toBe(
-      path.join('/tmp/pascal-data', 'pascal.db'),
+  test('resolves FABRICS_DATA_DIR to fabrics.db', () => {
+    expect(resolveDefaultDatabasePath({ FABRICS_DATA_DIR: '/tmp/fabrics-data' })).toBe(
+      path.join('/tmp/fabrics-data', 'fabrics.db'),
     )
   })
 
   test('falls back to XDG_DATA_HOME on Unix', () => {
     if (process.platform === 'win32') return
     expect(resolveDefaultDatabasePath({ XDG_DATA_HOME: '/xdg/share' })).toBe(
-      path.join('/xdg/share', 'pascal', 'data', 'pascal.db'),
+      path.join('/xdg/share', 'fabrics', 'data', 'fabrics.db'),
     )
   })
 
-  test('falls back to homedir + .pascal/data/pascal.db', () => {
+  test('falls back to homedir + .fabrics/data/fabrics.db', () => {
     if (process.platform === 'win32') return
-    expect(resolveDefaultDatabasePath({}).endsWith(path.join('.pascal', 'data', 'pascal.db'))).toBe(
+    expect(resolveDefaultDatabasePath({}).endsWith(path.join('.fabrics', 'data', 'fabrics.db'))).toBe(
       true,
     )
   })
@@ -140,7 +140,7 @@ describe('SqliteSceneStore', () => {
       materials: {
         mat_1: { id: 'mat_1', name: 'Oak', material: { preset: 'wood' } },
       } as SceneGraph['materials'],
-      installedPlugins: ['pascal:trees'],
+      installedPlugins: ['fabrics:trees'],
     })
     await store.save({ id: 'full', name: 'Full', graph })
 
@@ -253,7 +253,7 @@ describe('SqliteSceneStore', () => {
     await store.save({ id: 'rev', name: 'Rev', graph: makeGraph() })
     await store.rename('rev', 'Renamed', { expectedVersion: 1 })
 
-    const dbPath = path.join(rootDir, 'pascal.db')
+    const dbPath = path.join(rootDir, 'fabrics.db')
     const db = new Database(dbPath)
     try {
       const beforeDelete = db
@@ -349,7 +349,7 @@ describe('SqliteSceneStore', () => {
   test('load returns null for missing scenes and errors on corrupt graph rows', async () => {
     expect(await store.load('missing')).toBeNull()
 
-    const db = new Database(path.join(rootDir, 'pascal.db'), { create: true })
+    const db = new Database(path.join(rootDir, 'fabrics.db'), { create: true })
     try {
       db.exec(`
         CREATE TABLE IF NOT EXISTS scenes (

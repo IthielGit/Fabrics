@@ -9,7 +9,7 @@ import {
   getAreaUnitLabel,
   resolveCeilingHeight,
   squareMetersToAreaUnit,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -46,7 +46,7 @@ import { CEILING_PANEL_MIN_HEIGHT, ceilingHeightRange, clampCeilingHeight } from
  * panel can collapse into auto-derived groups.
  */
 export function CeilingPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedId = useViewer((s) => s.selection.selectedIds[0])
   const unit = useViewer((s) => s.unit)
   const metricNotation = useViewer((s) => s.metricNotation)

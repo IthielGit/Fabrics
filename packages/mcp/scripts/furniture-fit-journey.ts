@@ -352,7 +352,7 @@ function requireSuccess<T>(result: ToolResult, label: string): T {
 
 function inheritedEnv(databasePath: string): Record<string, string> {
   return Object.fromEntries(
-    Object.entries({ ...process.env, PASCAL_DB_PATH: databasePath }).filter(
+    Object.entries({ ...process.env, FABRICS_DB_PATH: databasePath }).filter(
       (entry): entry is [string, string] => typeof entry[1] === 'string',
     ),
   )
@@ -369,7 +369,7 @@ async function connect(binPath: string, databasePath: string) {
   transport.stderr?.on('data', (chunk) => {
     stderr += String(chunk)
   })
-  const client = new Client({ name: 'pascal-w02-furniture-fit', version: '1.0.0' })
+  const client = new Client({ name: 'fabrics-w02-furniture-fit', version: '1.0.0' })
   await client.connect(transport)
   return { client, transport, stderr: () => stderr }
 }
@@ -414,12 +414,12 @@ async function main() {
   const scriptDir = dirname(fileURLToPath(import.meta.url))
   const packageDir = resolve(scriptDir, '..')
   const repoDir = resolve(packageDir, '../..')
-  const binPath = resolve(packageDir, 'dist/bin/pascal-mcp.js')
+  const binPath = resolve(packageDir, 'dist/bin/fabrics-mcp.js')
   assert(existsSync(binPath), `Missing ${binPath}; run \`bun run build\` in packages/mcp first.`)
 
-  const workingDir = mkdtempSync(join(tmpdir(), 'pascal-w02-'))
+  const workingDir = mkdtempSync(join(tmpdir(), 'fabrics-w02-'))
   const outputDir =
-    process.env.PASCAL_W02_OUTPUT_DIR ?? mkdtempSync(join(tmpdir(), 'pascal-mcp-furniture-fit-'))
+    process.env.FABRICS_W02_OUTPUT_DIR ?? mkdtempSync(join(tmpdir(), 'fabrics-mcp-furniture-fit-'))
   const databasePath = join(workingDir, 'journey.db')
   mkdirSync(outputDir, { recursive: true })
 
@@ -451,7 +451,7 @@ async function main() {
     implementationHash.update('\0')
   }
   const compiledFiles = [
-    'packages/mcp/dist/bin/pascal-mcp.js',
+    'packages/mcp/dist/bin/fabrics-mcp.js',
     'packages/mcp/dist/tools/annotations.js',
     'packages/mcp/dist/tools/check-collisions.js',
     'packages/mcp/dist/tools/export-json.js',
@@ -760,7 +760,7 @@ async function main() {
       journey: 'W02 furniture footprint-fit assessment',
       status: 'passed',
       supportedTrials: { passed: results.length, total: trials.length },
-      transport: 'MCP stdio client -> compiled pascal-mcp server',
+      transport: 'MCP stdio client -> compiled fabrics-mcp server',
       storage: 'SQLite file reused across a full server reconnect',
       sourceRevision: revision,
       implementationHash: implementationHash.digest('hex'),

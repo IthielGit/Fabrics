@@ -13,7 +13,7 @@ import {
   useInteractive,
   useLiveNodeOverrides,
   useLiveTransforms,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -194,7 +194,7 @@ function PanelSection({
   children: ReactNode
   onReset: (section: ElevatorSection) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <div
       data-elevator-part={
@@ -231,7 +231,7 @@ function PanelSection({
 }
 
 export default function ElevatorPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedId = useViewer((s) => s.selection.selectedIds[0])
   const selectedCount = useViewer((s) => s.selection.selectedIds.length)
   const setSelection = useViewer((s) => s.setSelection)

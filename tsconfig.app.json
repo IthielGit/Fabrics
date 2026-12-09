@@ -23,21 +23,21 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
 
-    /* Pascal (M24 bis, U2a) : core, viewer, nodes et ifc-converter sont des workspaces npm ; `tsc -b`
+    /* Fabrics (M24 bis, U2a) : core, viewer, nodes et ifc-converter sont des workspaces npm ; `tsc -b`
        construit d'abord leurs déclarations (références ci-dessous) et `@fabrics/*` est résolu par
-       node_modules. L'éditeur, les composants de l'application Pascal et les modules d'extension sont
+       node_modules. L'éditeur, les composants de l'application Fabrics et les modules d'extension sont
        compilés par Vite seulement : types minimaux, pour que `tsc` ne parcoure pas leur code avec les
        réglages stricts de Fabrics (ADR 0002 § 5). Exception : nodes est lu par ses déclarations (chemin
        ci-dessous) et non par une référence, car les imports d'une référence sont résolus avec les réglages
        du projet référencé, qui mèneraient aux sources de l'éditeur ; tsconfig.json le construit avant. */
     "paths": {
-      "@fabrics/editor": ["./src/pascal/editor-types.d.ts"],
-      "@fabrics/editor/*": ["./src/pascal/editor-types.d.ts"],
+      "@fabrics/editor": ["./src/editor-host/editor-types.d.ts"],
+      "@fabrics/editor/*": ["./src/editor-host/editor-types.d.ts"],
       "@fabrics/nodes": ["./packages/nodes/dist/index.d.ts"],
-      "@fabrics/plugin-*": ["./src/pascal/plugin-types.d.ts"],
-      "@shell/*": ["./src/pascal/shell-types.d.ts"],
-      "@fabrics/plugin-webxr": ["./src/pascal/plugin-types.d.ts"],
-      "@fabrics/plugin-webxr/editor": ["./src/pascal/plugin-types.d.ts"]
+      "@fabrics/plugin-*": ["./src/editor-host/plugin-types.d.ts"],
+      "@shell/*": ["./src/editor-host/shell-types.d.ts"],
+      "@fabrics/plugin-webxr": ["./src/editor-host/plugin-types.d.ts"],
+      "@fabrics/plugin-webxr/editor": ["./src/editor-host/plugin-types.d.ts"]
     }
   },
   "include": ["src"],

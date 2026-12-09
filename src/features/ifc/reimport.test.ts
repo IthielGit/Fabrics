@@ -1,6 +1,6 @@
 /**
  * M22, 22.5 (gate G5) : réimport et comparaison. Un plan exporté en IFC puis réimporté dans Fabrics
- * (conversion de Pascal, web-ifc) redonne les mêmes niveaux et les mêmes métrés : longueurs exactes,
+ * (conversion de Fabrics, web-ifc) redonne les mêmes niveaux et les mêmes métrés : longueurs exactes,
  * quantités simples à moins de 0,1 % (D21-6). Seul écart attendu : la marge de 0,2 mm laissée entre
  * une dalle de niveau et les murs qu'elle contourne (`levelSlabNode.ts`).
  * Ce qui n'est pas exporté sans vue 3D (toitures, escaliers, mobilier) n'est pas comparé ici. Limite

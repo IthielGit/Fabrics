@@ -45,7 +45,7 @@ export async function fetchVersionDocument(versionId: string): Promise<FabricsDo
 }
 
 /**
- * Document d'une version et, pour un plan, sa scène Pascal (escaliers, mobilier et toitures des
+ * Document d'une version et, pour un plan, sa scène Fabrics (escaliers, mobilier et toitures des
  * feuilles, M20 20.7) ; `null` si la version n'existe plus.
  */
 export async function fetchVersionContent(versionId: string): Promise<{ document: FabricsDocument; scene: PlanScene | null } | null> {

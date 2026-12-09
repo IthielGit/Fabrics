@@ -176,7 +176,7 @@ export function SpatialScroll({
     activation.current = {}
     if (click && Math.abs(localPoint.x) <= width / 2 && Math.abs(localPoint.y) <= height / 2) {
       if (pending.name && process.env.NODE_ENV === 'development')
-        globalThis.__pascalXRLastPointerEvent = `click:${pending.name}`
+        globalThis.__fabricsXRLastPointerEvent = `click:${pending.name}`
       pending.action?.()
     }
   }

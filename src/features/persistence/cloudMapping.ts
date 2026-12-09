@@ -48,7 +48,7 @@ export async function projectToRow(project: Project) {
     id: project.id,
     name: project.name,
     kind: project.kind,
-    // Projet Plan : la scène Pascal (M18) ; projet Visuel : son document.
+    // Projet Plan : la scène Fabrics (M18) ; projet Visuel : son document.
     document: await toStoredDocument(project),
     thumbnail_path: project.thumbnail ?? null,
     created_at: project.createdAt,

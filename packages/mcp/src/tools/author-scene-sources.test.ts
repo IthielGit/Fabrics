@@ -6,7 +6,7 @@ import { compileGeometryScript } from '@fabrics/geometry-script'
 import { runAdapter } from '@fabrics/geometry-script/adapter'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { createSceneOperations } from '../operations'
-import { createPascalMcpServer } from '../server'
+import { createFabricsMcpServer } from '../server'
 import type { GeometryScriptHost, ObjectMakerHost, PieceState } from './add-object'
 
 // author_scene's sources through a real client: the adapter run by the host, edits against the
@@ -113,7 +113,7 @@ describe('author_scene sources (MCP)', () => {
     operations.loadDefault()
     operations.designBriefRequired = false
     bridge.setActiveScene({ id: 'scene_test', name: 'Test' } as never)
-    const server = createPascalMcpServer({
+    const server = createFabricsMcpServer({
       operations,
       geometryScripts: host,
       objectMakers: makers,

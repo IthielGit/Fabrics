@@ -155,9 +155,9 @@ export type XREmulatorTestHarness = {
 }
 
 declare global {
-  var __pascalXRLastGridEvent: string | undefined
-  var __pascalXRLastNodeEvent: string | undefined
-  var __pascalXRTestHarness: XREmulatorTestHarness | undefined
+  var __fabricsXRLastGridEvent: string | undefined
+  var __fabricsXRLastNodeEvent: string | undefined
+  var __fabricsXRTestHarness: XREmulatorTestHarness | undefined
 }
 
 export function XREmulatorTestHarnessBridge() {
@@ -170,13 +170,13 @@ export function XREmulatorTestHarnessBridge() {
     if (!(origin && session && process.env.NODE_ENV === 'development')) return
 
     const recordNodeClick = (event: NodeEvent) => {
-      globalThis.__pascalXRLastNodeEvent = `click:${event.node.id}`
+      globalThis.__fabricsXRLastNodeEvent = `click:${event.node.id}`
     }
     const recordNodeDown = (event: NodeEvent) => {
-      globalThis.__pascalXRLastNodeEvent = `down:${event.node.id}`
+      globalThis.__fabricsXRLastNodeEvent = `down:${event.node.id}`
     }
     const recordGridClick = (event: GridEvent) => {
-      globalThis.__pascalXRLastGridEvent = `click:${event.localPosition.join(',')}`
+      globalThis.__fabricsXRLastGridEvent = `click:${event.localPosition.join(',')}`
     }
     emitter.on('node:click', recordNodeClick)
     emitter.on('node:pointerdown', recordNodeDown)
@@ -264,13 +264,13 @@ export function XREmulatorTestHarnessBridge() {
     }
 
     const aimAt = async (name: string, inputKind: InputKind = 'controller') => {
-      globalThis.__pascalXRHoveredTarget = undefined
+      globalThis.__fabricsXRHoveredTarget = undefined
       if (!(await prepareInput(inputKind))) return false
       const target = await waitForTarget(name)
       if (!(target && (await setInputPose(target, inputKind)))) return false
       if (inputKind === 'hand') return true
       for (let attempt = 0; attempt < 5; attempt += 1) {
-        if (globalThis.__pascalXRHoveredTarget === name) return true
+        if (globalThis.__fabricsXRHoveredTarget === name) return true
         await waitForXRFrames()
       }
       return findTarget(name) === target
@@ -376,10 +376,10 @@ export function XREmulatorTestHarnessBridge() {
       if (!(await aimAt(name, inputKind))) return false
       for (let attempt = 0; attempt < 3; attempt += 1) {
         if (attempt > 0 && !(await aimAt(name, inputKind))) return false
-        globalThis.__pascalXRLastPointerEvent = undefined
+        globalThis.__fabricsXRLastPointerEvent = undefined
         await setSelectValueAndWait(1, inputKind, 'selectstart')
         await setSelectValueAndWait(0, inputKind, 'selectend')
-        if (globalThis.__pascalXRLastPointerEvent === `click:${name}`) return true
+        if (globalThis.__fabricsXRLastPointerEvent === `click:${name}`) return true
       }
       return false
     }
@@ -464,11 +464,11 @@ export function XREmulatorTestHarnessBridge() {
       }
       if (!(await setInputPose(target, inputKind, distance))) return false
       await waitForXRFrames(2)
-      globalThis.__pascalXRLastGridEvent = undefined
+      globalThis.__fabricsXRLastGridEvent = undefined
       await setSelectValueAndWait(1, inputKind, 'selectstart')
       await setSelectValueAndWait(0, inputKind, 'selectend')
       await waitForXRFrames(2)
-      const lastGridEvent = globalThis.__pascalXRLastGridEvent as string | undefined
+      const lastGridEvent = globalThis.__fabricsXRLastGridEvent as string | undefined
       return lastGridEvent?.startsWith('click:') === true
     }
 
@@ -552,11 +552,11 @@ export function XREmulatorTestHarnessBridge() {
       if (!(await aimAtNodeFace())) return false
       for (let attempt = 0; attempt < 3; attempt += 1) {
         if (attempt > 0 && !(await aimAtNodeFace())) return false
-        globalThis.__pascalXRLastNodeEvent = undefined
+        globalThis.__fabricsXRLastNodeEvent = undefined
         await setSelectValueAndWait(1, inputKind, 'selectstart')
         await setSelectValueAndWait(0, inputKind, 'selectend')
         await waitForXRFrames(2)
-        if (globalThis.__pascalXRLastNodeEvent === `click:${nodeId}`) return true
+        if (globalThis.__fabricsXRLastNodeEvent === `click:${nodeId}`) return true
       }
       return false
     }
@@ -574,7 +574,7 @@ export function XREmulatorTestHarnessBridge() {
       }
       await setSelectValueAndWait(0, inputKind, 'selectend')
       await waitForXRFrames()
-      return globalThis.__pascalXRLastPointerEvent === `click:${names.at(-1)}`
+      return globalThis.__fabricsXRLastPointerEvent === `click:${names.at(-1)}`
     }
 
     const dragNodeTo = async (
@@ -741,7 +741,7 @@ export function XREmulatorTestHarnessBridge() {
         }
       },
       readGrid: () => {
-        const grid = scene.getObjectByName('pascal-editor-grid-input')
+        const grid = scene.getObjectByName('fabrics-editor-grid-input')
         return {
           visible: grid?.visible,
           localPosition: grid?.position.toArray(),
@@ -1057,10 +1057,10 @@ export function XREmulatorTestHarnessBridge() {
               }
             : null,
           history: getHistoryCommandState(),
-          hoveredTarget: globalThis.__pascalXRHoveredTarget,
-          lastGridEvent: globalThis.__pascalXRLastGridEvent,
-          lastNodeEvent: globalThis.__pascalXRLastNodeEvent,
-          lastPointerEvent: globalThis.__pascalXRLastPointerEvent,
+          hoveredTarget: globalThis.__fabricsXRHoveredTarget,
+          lastGridEvent: globalThis.__fabricsXRLastGridEvent,
+          lastNodeEvent: globalThis.__fabricsXRLastNodeEvent,
+          lastPointerEvent: globalThis.__fabricsXRLastPointerEvent,
           levelId: useViewer.getState().selection.levelId,
           mode: useEditor.getState().mode,
           nodeCounts,
@@ -1097,15 +1097,15 @@ export function XREmulatorTestHarnessBridge() {
       },
       version: 1,
     }
-    globalThis.__pascalXRTestHarness = harness
+    globalThis.__fabricsXRTestHarness = harness
     const removeControls = getEmulatedXRDevice() ? mountEmulatorTestControls(harness) : () => undefined
     return () => {
       removeControls()
       emitter.off('node:click', recordNodeClick)
       emitter.off('node:pointerdown', recordNodeDown)
       emitter.off('grid:click', recordGridClick)
-      if (globalThis.__pascalXRTestHarness === harness) {
-        globalThis.__pascalXRTestHarness = undefined
+      if (globalThis.__fabricsXRTestHarness === harness) {
+        globalThis.__fabricsXRTestHarness = undefined
       }
     }
   }, [camera, origin, scene, session])

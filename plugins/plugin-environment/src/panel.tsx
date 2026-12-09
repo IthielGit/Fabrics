@@ -51,7 +51,7 @@ import { getMissingGrassFieldDefaults, GrassFieldNode } from './ground-cover/sch
 import {
   activatePondTool,
   activateGroundCoverTool,
-  activatePascalShortcut,
+  activateFabricsShortcut,
   activateSurfaceMaterialTool,
   activateRiverTool,
   GROUND_COVER_TOOL,
@@ -59,7 +59,7 @@ import {
   RIVER_TOOL,
   SURFACE_MATERIAL_TOOL,
   type GroundCoverToolActionTarget,
-} from './pascal-tool-actions'
+} from './fabrics-tool-actions'
 import PondControls from './pond/controls'
 import RiverControls from './river/controls'
 import { type GroundCoverBrushTool, useEnvironmentStore } from './store'
@@ -226,7 +226,7 @@ export default function EnvironmentPanel() {
   const sculptPondTerrain = () => {
     useEnvironmentStore.getState().resetPondTool()
     useEditor.getState().setTool(null)
-    activatePascalShortcut('terrain')
+    activateFabricsShortcut('terrain')
   }
   const selectEnvironmentTool = (tool: EnvironmentTool) => {
     if (tool === 'ground-cover') {
@@ -244,7 +244,7 @@ export default function EnvironmentPanel() {
       editor.setTool(null)
       editor.setMode('select')
     } else {
-      activatePascalShortcut(tool)
+      activateFabricsShortcut(tool)
     }
   }
   if (activeSection === 'ground-cover') {

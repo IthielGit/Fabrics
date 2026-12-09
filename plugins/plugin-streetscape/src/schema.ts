@@ -410,7 +410,7 @@ export const WallArmLightNode = BaseNode.extend({
   type: nodeType('streetscape:wall-arm-light'),
   position: z.tuple([z.number(), z.number(), z.number()]).default([0, 0, 0]),
   rotation: z.tuple([z.number(), z.number(), z.number()]).default([0, 0, 0]),
-  /** Pascal wall-host metadata. Position is wall-local; `height` owns elevation. */
+  /** Fabrics wall-host metadata. Position is wall-local; `height` owns elevation. */
   wallId: z.string().optional(),
   wallT: z.number().min(0).max(1).optional(),
   side: z.enum(['front', 'back']).optional(),
@@ -433,7 +433,7 @@ export type WallArmLightNode = z.infer<typeof WallArmLightNode>
 export const WallPackLightNode = BaseNode.extend({
   id: objectId('wall-pack-light'),
   type: nodeType('streetscape:wall-pack-light'),
-  /** Pascal wall-host metadata. Position is the exact wall-local cursor anchor. */
+  /** Fabrics wall-host metadata. Position is the exact wall-local cursor anchor. */
   wallId: z.string().optional(),
   wallT: z.number().min(0).max(1).optional(),
   side: z.enum(['front', 'back']).optional(),
@@ -455,7 +455,7 @@ export type WallPackLightNode = z.infer<typeof WallPackLightNode>
 export const TunnelLuminaireNode = BaseNode.extend({
   id: objectId('tunnel-luminaire'),
   type: nodeType('streetscape:tunnel-luminaire'),
-  /** Pascal host contract: this fixture mounts to the underside of a ceiling. */
+  /** Fabrics host contract: this fixture mounts to the underside of a ceiling. */
   attachTo: z.literal('ceiling').default('ceiling'),
   /** The selected ceiling host; null keeps legacy level-hosted scenes readable. */
   ceilingId: z.string().nullable().default(null),

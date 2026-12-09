@@ -1,5 +1,5 @@
 import { Icon as IconifyIcon } from '@iconify/react'
-import { type AnyNodeId, nodeRegistry, useScene, usePascalI18n} from '@fabrics/core'
+import { type AnyNodeId, nodeRegistry, useScene, useEditorI18n} from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import Image from '../../../image'
 import { memo, useCallback, useEffect, useState, useSyncExternalStore } from 'react'
@@ -35,7 +35,7 @@ export const RegistryTreeNode = memo(function RegistryTreeNode({
   depth,
   isLast,
 }: RegistryTreeNodeProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [isEditing, setIsEditing] = useState(false)
   const [expanded, setExpanded] = useState(true)
   const isVisible = useScene((s) => s.nodes[nodeId]?.visible !== false)

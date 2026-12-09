@@ -19,7 +19,7 @@ const STEPS = [
   ['Scripts SQL et règles d’accès (PGlite)', ['run', 'check:sql']],
   ['Doublons de code (jscpd)', ['run', 'check:duplicates']],
   // M24 bis (ADR 0008) : gardes « Fabrics unifié » (unités, nommage, doublons de tout le code, capacités,
-  // valeurs par défaut), en cliquet sur `baseline/unified/` : aucun nouvel écart n'entre.
+  // valeurs par défaut), toutes bloquantes depuis U10 ; seuls les doublons gardent une référence.
   ['Gardes Fabrics unifié', ['run', 'check:unified']],
   // M24 (24.5) : croissance du temps de calcul entre des plans de 500 et 1 000 éléments (pas de seuil
   // en millisecondes, qui dépend de la machine ; les seuils D24-1 : `npm run check:perf`).

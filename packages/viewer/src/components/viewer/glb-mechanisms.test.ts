@@ -14,7 +14,7 @@ describe('baked loop mechanisms', () => {
       [
         'articraft_1',
         identityNode({
-          pascalId: 'articraft_1',
+          sceneNodeId: 'articraft_1',
           kind: 'articraft:asset',
           clips: ['articraft_1: loop'],
         }),
@@ -28,11 +28,11 @@ describe('baked loop mechanisms', () => {
   test('clips another controller plays, openables and nodes without clips are left alone', () => {
     const identity = new Map([
       // procedural playback or an interactive item already drives these
-      ['fan_1', identityNode({ pascalId: 'fan_1', kind: 'item', clips: ['fan_1: loop'] })],
+      ['fan_1', identityNode({ sceneNodeId: 'fan_1', kind: 'item', clips: ['fan_1: loop'] })],
       [
         'procedural_1',
         identityNode({
-          pascalId: 'procedural_1',
+          sceneNodeId: 'procedural_1',
           kind: 'procedural-item',
           clips: ['procedural_1:blade: loop'],
         }),
@@ -40,9 +40,9 @@ describe('baked loop mechanisms', () => {
       // doors, windows, cabinets: toggled by the openable path
       [
         'door_1',
-        identityNode({ pascalId: 'door_1', kind: 'door', openable: true, clips: ['door_1: open'] }),
+        identityNode({ sceneNodeId: 'door_1', kind: 'door', openable: true, clips: ['door_1: open'] }),
       ],
-      ['wall_1', identityNode({ pascalId: 'wall_1', kind: 'wall' })],
+      ['wall_1', identityNode({ sceneNodeId: 'wall_1', kind: 'wall' })],
     ])
     expect(bakedLoopMechanisms(identity, new Set(['fan_1', 'procedural_1'])).size).toBe(0)
   })

@@ -2,14 +2,14 @@ import { describe, expect, test } from 'vitest'
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
 import { z } from 'zod'
 import { SceneBridge } from './bridge/scene-bridge'
-import { createPascalMcpServer } from './server'
+import { createFabricsMcpServer } from './server'
 
-describe('Pascal MCP tool execution', () => {
+describe('Fabrics MCP tool execution', () => {
   test('runs registered tools through the configured executor', async () => {
     const bridge = new SceneBridge()
     bridge.loadDefault()
     const events: string[] = []
-    const server = createPascalMcpServer({
+    const server = createFabricsMcpServer({
       bridge,
       executeTool: async ({ name, signal, execute }) => {
         events.push(`before:${name}`)
@@ -45,7 +45,7 @@ describe('Pascal MCP tool execution', () => {
     const executorStopped = new Promise<void>((resolve) => {
       notifyExecutorStopped = resolve
     })
-    const server = createPascalMcpServer({
+    const server = createFabricsMcpServer({
       bridge,
       executeTool: async ({ name, signal, execute }) => {
         if (name !== 'cancel_probe') return execute()
@@ -93,7 +93,7 @@ describe('Pascal MCP tool execution', () => {
     const bridge = new SceneBridge()
     bridge.loadDefault()
     const executed: string[] = []
-    const server = createPascalMcpServer({
+    const server = createFabricsMcpServer({
       bridge,
       executeTool: async ({ name, execute }) => {
         executed.push(name)
@@ -121,7 +121,7 @@ describe('Pascal MCP tool execution', () => {
     const bridge = new SceneBridge()
     bridge.loadDefault()
     const executed: string[] = []
-    const server = createPascalMcpServer({
+    const server = createFabricsMcpServer({
       bridge,
       executeTool: async ({ name, execute }) => {
         executed.push(name)
@@ -167,7 +167,7 @@ describe('Pascal MCP tool execution', () => {
     const bridge = new SceneBridge()
     bridge.loadDefault()
     const executed: string[] = []
-    const server = createPascalMcpServer({
+    const server = createFabricsMcpServer({
       bridge,
       executeTool: async ({ name, execute }) => {
         executed.push(name)
@@ -223,7 +223,7 @@ describe('what a client reads at connect', () => {
     const bridge = new SceneBridge()
     bridge.loadDefault()
     const line = 'When a tool needs the editor tab in front: ask the user to bring it forward.'
-    const server = createPascalMcpServer({ bridge, instructions: line })
+    const server = createFabricsMcpServer({ bridge, instructions: line })
     const [serverTransport, clientTransport] = InMemoryTransport.createLinkedPair()
     const client = new Client({ name: 'instructions-test', version: '0.0.0' })
     await Promise.all([server.connect(serverTransport), client.connect(clientTransport)])

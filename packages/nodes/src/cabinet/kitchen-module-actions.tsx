@@ -6,7 +6,7 @@ import {
   createSceneApi,
   formatLinearMeasurement,
   runAsSingleSceneHistoryStep,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { ActionButton } from '@fabrics/editor'
@@ -36,7 +36,7 @@ export function KitchenModuleActions({
   run: CabinetNode
   onReplace: (id: CabinetPresetId) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [action, setAction] = useState<'left' | 'right' | 'replace' | null>(null)
   const [presetId, setPresetId] = useState<CabinetPresetId | null>(null)
   const [error, setError] = useState<string | null>(null)

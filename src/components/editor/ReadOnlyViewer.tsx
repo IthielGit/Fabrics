@@ -29,7 +29,7 @@ interface ReadOnlyViewerProps {
 /**
  * Page d'un projet Visuel déjà chargé dans l'éditeur, sans aucun outil de modification. Utilisée par
  * la page de partage public (`/s/…`), par un compte invité en lecture (`/p/…`) et par l'aperçu d'une
- * version (`/p/…/versions/…`). Les plans passent par `src/pascal/PascalReadOnly.tsx` (M19 A7).
+ * version (`/p/…/versions/…`). Les plans passent par `src/editor-host/PlanReadOnly.tsx` (M19 A7).
  */
 export default function ReadOnlyViewer({ banner, aside, comments = false }: ReadOnlyViewerProps = {}) {
   const [asideOpen, setAsideOpen] = useState(true)

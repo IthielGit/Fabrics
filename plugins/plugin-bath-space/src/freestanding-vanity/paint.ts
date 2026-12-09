@@ -57,7 +57,7 @@ export function createSlotPaint(isSlot: (value: unknown) => value is string, def
         previous.push([mesh, mesh.material])
         mesh.material = preview
       })
-      const owned = !preview.userData.__pascalCachedMaterial
+      const owned = !preview.userData.__fabricsCachedMaterial
       if (!previous.length) {
         if (owned) preview.dispose()
         return null

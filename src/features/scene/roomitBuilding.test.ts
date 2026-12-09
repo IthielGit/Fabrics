@@ -1,6 +1,6 @@
 /**
  * M20 20.1b étape 2 — la Villa ROOMIT à deux niveaux (ROOMIT-RDC + ROOMIT-R1) dans une seule scène
- * Pascal : le plan du R+1 se dessine par la même chaîne que le RDC, et l'escalier qui monte du RDC
+ * Fabrics : le plan du R+1 se dessine par la même chaîne que le RDC, et l'escalier qui monte du RDC
  * est dessiné sur le plan du R+1, comme sur la page 6 de la référence.
  */
 import { describe, expect, it } from 'vitest'
@@ -16,11 +16,11 @@ import { computeBuildingMeasurements } from '../measurements/measurements'
 import { EXECUTION_LABELS } from '../../i18n/labels'
 import { getRoofSegmentDeckReach } from '@fabrics/core'
 import { fixtureBuildingScene, type FixtureSpec } from './fixturePlan'
-import { pascalLevelSymbols, pascalRoofStairSymbols } from './view/levelPlanSymbols'
-import { pascalRoofPlan, roofPerimeter } from './view/roofPlanData'
+import { sceneLevelSymbols, sceneRoofStairSymbols } from './view/levelPlanSymbols'
+import { sceneRoofPlan, roofPerimeter } from './view/roofPlanData'
 import { roofPlanDrawing } from '../building/views/roofPlan'
 import { roofChains } from '../dimensioning/roofChains'
-import { pascalQuantitiesOf } from './view/pascalQuantities'
+import { sceneQuantitiesOf } from './view/sceneQuantities'
 import { readPlan } from './view/planReading'
 import type { SceneNodeData } from './sceneTypes'
 
@@ -49,8 +49,8 @@ describe('Villa ROOMIT, RDC + R+1 dans une seule scène', () => {
   })
 
   it('l’escalier qui monte du RDC est dessiné sur le plan du R+1 (mêmes traits que sur le RDC)', () => {
-    const below = pascalLevelSymbols(scene.nodes, 'RDC')!.lines.filter(inBox)
-    const above = pascalLevelSymbols(scene.nodes, 'R1')!.lines.filter(inBox)
+    const below = sceneLevelSymbols(scene.nodes, 'RDC')!.lines.filter(inBox)
+    const above = sceneLevelSymbols(scene.nodes, 'R1')!.lines.filter(inBox)
     expect(below.length).toBeGreaterThan(10)
     expect(above.length).toBe(below.length)
     // L'escalier du RDC reste un seul nœud, dans le RDC (le R+1 n'a que l'escalier d'accès au toit).
@@ -66,12 +66,12 @@ describe('Villa ROOMIT, RDC + R+1 dans une seule scène', () => {
     for (const n of Object.values(nodes)) {
       if (n.type === 'stair-segment') nodes[n.id] = { ...n, height: 0.1 } as SceneNodeData
     }
-    expect(pascalLevelSymbols(nodes, 'R1')!.lines.filter(inBox)).toHaveLength(0)
+    expect(sceneLevelSymbols(nodes, 'R1')!.lines.filter(inBox)).toHaveLength(0)
   })
 
   it('plan du R+1 en Exécution : repères des baies, surfaces des pièces, 21 poteaux', () => {
     const level = view.levels!.find((l) => l.id === 'R1')!
-    const symbols = pascalLevelSymbols(scene.nodes, 'R1')
+    const symbols = sceneLevelSymbols(scene.nodes, 'R1')
     const drawing = levelPlanDrawing(buildBuildingModel(view), level, 125, (f) => planOverlay(view, 'R1', 'execution', EXECUTION_LABELS, f), symbols)!
     const texts = drawing.texts.map((t) => t.text)
     expect(texts).toContain('PP: 200 x 210')
@@ -93,7 +93,7 @@ describe('Villa ROOMIT, RDC + R+1 dans une seule scène', () => {
     expect(table.total).toEqual(['Niveau R+1', '144,36 m²'])
   })
 
-  it('toiture native de Pascal (D20-13 : A) : 4 pans à 1 %, débord 300 mm, contour du R+1 sans le balcon', () => {
+  it('toiture native de Fabrics (D20-13 : A) : 4 pans à 1 %, débord 300 mm, contour du R+1 sans le balcon', () => {
     const segs = Object.values(scene.nodes).filter((n) => n.type === 'roof-segment') as unknown as {
       position: [number, number, number]; rotation: number; width: number; depth: number; pitch: number; roofType: string
     }[]
@@ -116,19 +116,19 @@ describe('Villa ROOMIT, RDC + R+1 dans une seule scène', () => {
     expect([mm(Math.min(...corners.map((c) => c[0]))), mm(Math.min(...corners.map((c) => c[1]))), mm(Math.max(...corners.map((c) => c[0]))), mm(Math.max(...corners.map((c) => c[1])))]).toEqual([-300, -300, 14772, 12772])
   })
 
-  it('escalier d’accès au toit (D20-11 : A) : escalier de Pascal sur le balcon, 2340 × 6389 mm, monte de 3000 mm', () => {
+  it('escalier d’accès au toit (D20-11 : A) : escalier de Fabrics sur le balcon, 2340 × 6389 mm, monte de 3000 mm', () => {
     const stair = Object.values(scene.nodes).find((n) => n.type === 'stair' && n.name === 'ESC_TOIT')!
     expect(stair.parentId).toBe('level_R1')
     const rise = (stair.children ?? []).reduce((sum, id) => sum + ((scene.nodes[id] as { height?: number }).height ?? 0), 0)
     expect(Math.round(rise * 1000)).toBe(3000)
-    const lines = pascalLevelSymbols(scene.nodes, 'R1')!.lines.filter((l) => Math.min(l.x1, l.x2) > 11900 && Math.max(l.y1, l.y2) < 6500)
+    const lines = sceneLevelSymbols(scene.nodes, 'R1')!.lines.filter((l) => Math.min(l.x1, l.x2) > 11900 && Math.max(l.y1, l.y2) < 6500)
     const xs = lines.flatMap((l) => [l.x1, l.x2])
     const ys = lines.flatMap((l) => [l.y1, l.y2])
     expect([Math.round(Math.min(...xs)), Math.round(Math.max(...xs)), Math.round(Math.min(...ys)), Math.round(Math.max(...ys))]).toEqual([11981, 14321, 0, 6389])
   })
 
   it('plan de toiture lu dans les pans : contour réuni à 10 sommets, deux flèches « Pente 1 % » (nord et ouest), escalier d’accès', () => {
-    const plan = pascalRoofPlan(scene.nodes, 'R1')!
+    const plan = sceneRoofPlan(scene.nodes, 'R1')!
     expect(plan.outlines).toHaveLength(1)
     expect(plan.outlines[0].holes).toEqual([])
     const ring = plan.outlines[0].outer.map(([x, y]) => [Math.round(x), Math.round(y)])
@@ -138,17 +138,17 @@ describe('Villa ROOMIT, RDC + R+1 dans une seule scène', () => {
     )
     const arrows = plan.slopes.map((s) => [Math.round(s.dx), Math.round(s.dy), Math.round(s.percent * 1000) / 1000]).sort()
     expect(arrows).toEqual([[-1, 0, 1], [0, -1, 1]].sort())
-    const stair = pascalRoofStairSymbols(scene.nodes, 'R1')!
+    const stair = sceneRoofStairSymbols(scene.nodes, 'R1')!
     expect(stair.lines.length).toBeGreaterThan(10)
     // L'escalier du RDC monte au R+1, pas au toit : il n'est jamais un escalier d'accès au toit.
-    expect(pascalRoofStairSymbols(scene.nodes, 'RDC')).toBeNull()
+    expect(sceneRoofStairSymbols(scene.nodes, 'RDC')).toBeNull()
     const drawing = roofPlanDrawing(plan, { slope: (percent: number) => t('views.roofSlope', { percent: percent.toLocaleString('fr-FR', { maximumFractionDigits: 1 }) }) }, 125, [stair])!
     expect(drawing.texts.map((t) => t.text)).toEqual(['Pente 1 %', 'Pente 1 %'])
     expect(drawing.texts.some((t) => /m²/.test(t.text))).toBe(false)
   })
 
   it('cotes du plan de toiture = page 7 de la référence (cm → mm) : 450 · 778 · 279 et 1507 en haut, 167 · 1140 et 1307 à gauche…', () => {
-    const plan = pascalRoofPlan(scene.nodes, 'R1')!
+    const plan = sceneRoofPlan(scene.nodes, 'R1')!
     const dims = roofChains(plan.outlines)
     const side = (s: string) =>
       dims.filter((d) => d.id.startsWith(`roof-${s}-`)).map((d) => Math.round(Math.hypot(d.points[2] - d.points[0], d.points[3] - d.points[1]) / 10))
@@ -160,7 +160,7 @@ describe('Villa ROOMIT, RDC + R+1 dans une seule scène', () => {
   })
 
   it('métrés de la toiture sur la réunion des pans (D20-15 : A) : 161,12 m² en plan, égouts 18065 mm, rien de compté deux fois', () => {
-    const roofs = pascalQuantitiesOf(scene)!.roofs.filter((r) => r.levelId === 'R1')
+    const roofs = sceneQuantitiesOf(scene)!.roofs.filter((r) => r.levelId === 'R1')
     expect(roofs).toHaveLength(4)
     const plan = roofs.reduce((s, r) => s + r.projectedArea, 0)
     const real = roofs.reduce((s, r) => s + r.realArea, 0)
@@ -175,9 +175,9 @@ describe('Villa ROOMIT, RDC + R+1 dans une seule scène', () => {
   })
 
   it('surfaces de toiture sur demande (D20-10) : tableau lu dans les métrés, mêmes valeurs', () => {
-    const plan = pascalRoofPlan(scene.nodes, 'R1')!
+    const plan = sceneRoofPlan(scene.nodes, 'R1')!
     expect(Math.round(roofPerimeter(plan))).toBe(56288)
-    const pans = pascalQuantitiesOf(scene)!.roofs.filter((r) => r.levelId === 'R1')
+    const pans = sceneQuantitiesOf(scene)!.roofs.filter((r) => r.levelId === 'R1')
     const table = roofAreaTable(pans, roofPerimeter(plan), 'R+1', viewsTexts.roofAreaTable)!
     expect(table.title).toBe('Toiture R+1')
     expect(table.rows.map((r) => r[0])).toEqual(['Pan 1', 'Pan 2', 'Pan 3', 'Pan 4'])

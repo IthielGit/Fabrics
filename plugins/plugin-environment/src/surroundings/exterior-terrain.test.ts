@@ -409,7 +409,7 @@ describe('exterior Terrain sampling', () => {
     }
   })
 
-  test('matches the authoritative Pascal Terrain sample at the Site boundary', () => {
+  test('matches the authoritative Fabrics Terrain sample at the Site boundary', () => {
     const terrain = slopedTerrain()
     const sampler = createExteriorTerrainSampler({
       boundary: TRANSLATED_IRREGULAR_SITE,

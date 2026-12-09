@@ -13,7 +13,7 @@ function expectPoint(actual: Point2, expected: Point2): void {
 }
 
 describe('frontage preview orientation', () => {
-  test('uses the Pascal floorplan convention where world -Z is screen-up', () => {
+  test('uses the Fabrics floorplan convention where world -Z is screen-up', () => {
     expect(sitePointToPreviewPoint([4, -10])).toEqual([4, -10])
     expect(sitePointToPreviewPoint([4, 10])).toEqual([4, 10])
   })

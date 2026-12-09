@@ -90,7 +90,7 @@ function PortaledSiteSurfaces({ siteId, object, objects, children }: SiteSurface
     }
   }, [objects, parent])
   return createPortal(
-    <group matrixAutoUpdate={false} ref={ref} userData={{ kind: 'site', pascalId: siteId }}>
+    <group matrixAutoUpdate={false} ref={ref} userData={{ kind: 'site', sceneNodeId: siteId }}>
       {children}
     </group>,
     scene,
@@ -107,10 +107,10 @@ type BakedSiteSurfaceScope = {
 export function bakedSiteSurfaceScopes(root: Object3D): BakedSiteSurfaceScope[] {
   const groups: BakedSiteSurfaceScope[] = []
   root.traverse((site) => {
-    if (site.userData.kind !== 'site' || !site.userData.pascalId) return
+    if (site.userData.kind !== 'site' || !site.userData.sceneNodeId) return
     const byParent = new Map<Object3D, Object3D[]>()
     const visit = (surface: Object3D) => {
-      if (surface !== site && surface.userData.pascalId) return
+      if (surface !== site && surface.userData.sceneNodeId) return
       // Mixed collective meshes have no per-triangle site ownership: keep the whole draw in the cut.
       if (surface.userData.glbBatch) return
       if ('geometry' in surface && surface.parent) {
@@ -123,7 +123,7 @@ export function bakedSiteSurfaceScopes(root: Object3D): BakedSiteSurfaceScope[] 
     visit(site)
     for (const [parent, objects] of byParent)
       groups.push({
-        siteId: site.userData.pascalId,
+        siteId: site.userData.sceneNodeId,
         parent,
         objects,
       })

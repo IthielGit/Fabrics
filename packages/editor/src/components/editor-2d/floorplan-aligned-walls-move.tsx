@@ -1,6 +1,6 @@
 'use client'
 
-import { useLocale, usePascalI18n } from '@fabrics/core'
+import { useLocale, useEditorI18n } from '@fabrics/core'
 import { useState } from 'react'
 import type { AlignedWallGroup } from '../../lib/aligned-wall-group'
 import { commitAlignedWallsPush } from '../../lib/room-handle-drag'
@@ -16,7 +16,7 @@ import { parseMetricInput } from '../ui/controls/metric-control'
  * typed alone is in the display unit (cm).
  */
 export function FloorplanAlignedWallsMove({ group }: { group: AlignedWallGroup }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const locale = useLocale()
   const { displayUnit, parseUnit } = useLinearDisplay('m', 3)
   const [text, setText] = useState('')

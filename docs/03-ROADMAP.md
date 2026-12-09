@@ -1566,7 +1566,9 @@ du jalon, à verser dans `docs/capabilities.md` et l'ADR 0008 au lot U0).
 - [x] **U9** Interface : composants de base, thème, code recopié et code mort — fait le 2026-12-09 (U9a à U9f) :
       `apps/editor` retiré, nomenclatures et repères D101/W101 de l'éditeur retirés, `next/image` remplacé, un seul
       thème `src/theme.css`, composants de base communs `@fabrics/viewer/primitives`, 4 anciens échecs de tests corrigés
-- [ ] **U10** Renommage final, toutes les gardes bloquantes, gate et essai complet
+- [x] **U10** Renommage final, toutes les gardes bloquantes, gate et essai complet — fait le 2026-12-09 (essai
+      complet de l'utilisateur à faire) : `src/editor-host/`, `PlanEditorPage`, plus de « pascal » hors valeurs figées
+      (`NAMING_FROZEN`), module `cli` retiré, gardes 1, 3, 6 et 7 bloquantes
 
 **Critères d'acceptation** : plus de `packages/pascal/`, `src/pascal/` ni `@pascal-app/*` ; un propriétaire par
 ligne de `capabilities.md` sans « à décider » ; `check:all` vert avec les 8 gardes ; métrés et DQE des plans

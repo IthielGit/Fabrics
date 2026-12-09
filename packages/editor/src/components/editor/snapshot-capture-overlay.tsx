@@ -1,6 +1,6 @@
 'use client'
 
-import { emitter, type SnapshotSavedEvent, usePascalI18n } from '@fabrics/core'
+import { emitter, type SnapshotSavedEvent, useEditorI18n } from '@fabrics/core'
 import { isTypingTarget, SNAPSHOT_MAX_EDGE } from '@fabrics/viewer'
 import { useFirstPersonHud, useIsMobile, WalkthroughCrosshair } from '@fabrics/viewer/ui'
 import {
@@ -166,7 +166,7 @@ const CAMERA_NAV_HINTS: Record<CaptureCameraNav, readonly CameraNavHint[] | null
 }
 
 export function SnapshotCaptureOverlay({ projectId }: { projectId: string }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const isCaptureMode = useEditor((s) => s.isCaptureMode)
   const captureMode = useEditor((s) => s.captureMode)
   const setCaptureMode = useEditor((s) => s.setCaptureMode)
@@ -480,7 +480,7 @@ export function SnapshotCaptureOverlay({ projectId }: { projectId: string }) {
   // and an unlocked wheel keeps scrolling whatever pane it's over.
   useEffect(() => {
     if (!isCaptureMode || cameraNav === 'orbit') return
-    const canvas = document.querySelector<HTMLCanvasElement>('[data-pascal-viewer-3d] canvas')
+    const canvas = document.querySelector<HTMLCanvasElement>('[data-fabrics-viewer-3d] canvas')
     if (!canvas) return
     // `setCaptureFov` rounds to whole degrees; accumulate sub-degree trackpad
     // deltas so slow scrolls still move the lens.

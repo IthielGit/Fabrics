@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { PanelSection, SegmentedControl } from '@fabrics/editor'
 import {
   type CabinetCompartment,
@@ -24,7 +24,7 @@ export function CabinetEssentialControls({
   width: number
   onReplace: (index: number, next: CabinetCompartment) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const entries = stack
     .map((part, index) => ({ part, index }))
     .filter(

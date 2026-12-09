@@ -30,7 +30,7 @@ import MetresWarningList from './MetresWarningList'
 import { VERSION_FILE_SUFFIX, type MetresFormat, type MetresScope, type MetresVersion } from './exportMetres'
 import ExportProgressBar from './ExportProgressBar'
 import { suggestPdfPerLevel } from '../../features/export/levelFiles'
-import { useActivePlanLevelId } from '../../pascal/planLevel'
+import { useActivePlanLevelId } from '../../editor-host/planLevel'
 
 /** Fenêtre « Exporter » : PNG, JPG, PDF et, pour un plan, CSV des métrés. */
 export default function ExportDialog({ onClose }: { onClose: () => void }) {
@@ -75,8 +75,8 @@ function ExportForm({
     return drawing ? { x: 0, y: 0, width: drawing.width, height: drawing.height } : null
   }, [isPlan, planDrawing])
   const measurements = useMemo(
-    () => computeBuildingMeasurements({ elements: document?.elements ?? [], levels: document?.levels, pascalQuantities: document?.pascalQuantities }),
-    [document?.elements, document?.levels, document?.pascalQuantities],
+    () => computeBuildingMeasurements({ elements: document?.elements ?? [], levels: document?.levels, sceneQuantities: document?.sceneQuantities }),
+    [document?.elements, document?.levels, document?.sceneQuantities],
   )
   const hasMeasures = measurements.total.rooms.length > 0 || measurements.total.walls.length > 0
 

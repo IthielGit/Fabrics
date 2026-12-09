@@ -467,7 +467,7 @@ for (const material of [
   ovenHeatElementMaterial,
   ...ovenStatusLightMaterials,
 ]) {
-  material.userData.__pascalCachedMaterial = true
+  material.userData.__fabricsCachedMaterial = true
 }
 
 export function addApplianceHandle(

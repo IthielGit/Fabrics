@@ -1,6 +1,6 @@
 /**
- * Brouillon de commentaire depuis l'éditeur de Pascal (M19 A2c). Dans l'ancien éditeur, on cliquait
- * un point du plan ; dans Pascal, le commentaire se pose sur l'objet sélectionné, ou au milieu du
+ * Brouillon de commentaire depuis l'éditeur de Fabrics (M19 A2c). Dans l'ancien éditeur, on cliquait
+ * un point du plan ; dans Fabrics, le commentaire se pose sur l'objet sélectionné, ou au milieu du
  * plan si rien n'est sélectionné. Fonction pure, sans React.
  */
 import type { CanvasElement, FabricsDocument } from '../../types/document'
@@ -32,8 +32,8 @@ export function elementMiddle(element: CanvasElement): { x: number; y: number } 
 }
 
 /**
- * Cible d'un nouveau commentaire. `selectedNodeId` : premier nœud sélectionné dans Pascal (ou `null`).
- * Un nœud venu d'un plan Fabrics redevient son élément (`elementOfAnchor`) ; un nœud créé dans Pascal
+ * Cible d'un nouveau commentaire. `selectedNodeId` : premier nœud sélectionné dans Fabrics (ou `null`).
+ * Un nœud venu d'un plan Fabrics redevient son élément (`elementOfAnchor`) ; un nœud créé dans Fabrics
  * garde son propre identifiant.
  */
 export function commentDraftTarget(

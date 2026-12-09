@@ -1,4 +1,4 @@
-import { useScene, type ZoneNode, usePascalI18n} from '@fabrics/core'
+import { useScene, type ZoneNode, useEditorI18n} from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { memo, useCallback, useState } from 'react'
 import { ColorDot } from './../../../../../components/ui/primitives/color-dot'
@@ -26,7 +26,7 @@ export const ZoneTreeNode = memo(function ZoneTreeNode({
   depth,
   isLast,
 }: ZoneTreeNodeProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [isEditing, setIsEditing] = useState(false)
   const updateNode = useScene((state) => state.updateNode)
   const isVisible = useScene((s) => s.nodes[nodeId]?.visible !== false)

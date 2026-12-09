@@ -64,7 +64,7 @@ export function applyLandscapePaintedMaterials(
     object.material = material
   })
   if (disposeReplaced) for (const material of replaced) {
-    if (!material.userData.__pascalCachedMaterial) {
+    if (!material.userData.__fabricsCachedMaterial) {
       const map = (material as Material & { map?: { userData: Record<string, unknown>; dispose(): void } }).map
       if (map?.userData.__landscapeOwnedTexture) map.dispose()
       material.dispose()

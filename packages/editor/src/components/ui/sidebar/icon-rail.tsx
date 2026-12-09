@@ -1,6 +1,6 @@
 'use client'
 
-import { type MessageDescriptor, usePascalI18n } from '@fabrics/core'
+import { type MessageDescriptor, useEditorI18n } from '@fabrics/core'
 import { Plus } from 'lucide-react'
 import type { ComponentType, ReactNode } from 'react'
 import {
@@ -56,7 +56,7 @@ export function IconRail({
   extraPanels,
   className,
 }: IconRailProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const regularExtraPanels = extraPanels?.filter((panel) => !panel.pluginId && panel.id !== 'plugins')
   const pluginPanels = extraPanels?.filter((panel) => panel.pluginId)
   const pluginsPanel = extraPanels?.find((panel) => panel.id === 'plugins')

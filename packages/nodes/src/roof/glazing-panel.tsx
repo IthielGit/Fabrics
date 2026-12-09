@@ -9,7 +9,7 @@ import {
   type RoofSegmentNode,
   supportsRoofGlazing,
   useLiveNodeOverrides,
-  usePascalI18n,
+  useEditorI18n,
 } from '@fabrics/core'
 import { PanelSection, SegmentedControl, ToggleControl } from '@fabrics/editor'
 import { useEffect, useMemo } from 'react'
@@ -24,7 +24,7 @@ import { GlazingPanelEditor } from './glazing-panel-editor'
 import { createRoofGlazingPreview } from './glazing-preview'
 
 export function RoofGlazingPanel({ segments }: { segments: readonly RoofSegmentNode[] }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   useLiveNodeOverrides(
     useShallow((state) => segments.map((segment) => state.overrides.get(segment.id))),
   )

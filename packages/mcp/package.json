@@ -1,8 +1,7 @@
 {
   "name": "@fabrics/mcp",
   "version": "1.1.5",
-  "description": "Model Context Protocol server for Pascal 3D editor",
-  "mcpName": "app.pascal/editor",
+  "description": "Model Context Protocol server for Fabrics 3D editor",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -44,7 +43,7 @@
     }
   },
   "bin": {
-    "pascal-mcp": "dist/bin/pascal-mcp.js"
+    "fabrics-mcp": "dist/bin/fabrics-mcp.js"
   },
   "files": [
     "dist",
@@ -54,7 +53,7 @@
   ],
   "scripts": {
     "dev": "tsgo --build --watch",
-    "smoke:node": "node dist/bin/pascal-mcp.js --help"
+    "smoke:node": "node dist/bin/fabrics-mcp.js --help"
   },
   "peerDependencies": {
     "@fabrics/core": "^1.1.5"
@@ -77,18 +76,11 @@
   "keywords": [
     "mcp",
     "model-context-protocol",
-    "pascal",
+    "fabrics",
     "3d",
     "building",
     "editor",
     "ai"
   ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/pascalorg/editor.git",
-    "directory": "packages/mcp"
-  },
-  "license": "MIT",
-  "homepage": "https://editor.pascal.app/docs/developers/mcp",
-  "bugs": "https://github.com/pascalorg/editor/issues"
+  "license": "MIT"
 }

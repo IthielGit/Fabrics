@@ -42,8 +42,8 @@ function axisVector(motion: EvaluatedMotion): THREE.Vector3 {
 function keepJointGroups(object: THREE.Object3D) {
   const rest: THREE.Object3D[] = []
   object.traverse((child) => {
-    if (child.userData.pascalProceduralRest) rest.push(child)
-    if (child.userData.pascalProceduralSplit) child.visible = true
+    if (child.userData.fabricsProceduralRest) rest.push(child)
+    if (child.userData.fabricsProceduralSplit) child.visible = true
   })
   for (const child of rest) child.removeFromParent()
 }

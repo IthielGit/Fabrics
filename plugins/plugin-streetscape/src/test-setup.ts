@@ -9,7 +9,7 @@
 const reactThreeServerRendererMessages = new Set([
   'React does not recognize the `%s` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `%s` instead. If you accidentally passed it from a parent component, remove it from the DOM element.',
   'Received `%s` for a non-boolean attribute `%s`.\n\nIf you want to write it to the DOM, pass a string instead: %s="%s" or %s={value.toString()}.\n\nIf you used to conditionally omit it with %s={condition && value}, pass %s={condition ? value : undefined} instead.',
-  '<%s /> is using incorrect casing. Use PascalCase for React components, or lowercase for HTML elements.',
+  '<%s /> is using incorrect casing. Use UpperCamelCase for React components, or lowercase for HTML elements.',
 ])
 
 const reportConsoleError = console.error.bind(console)

@@ -6,7 +6,7 @@ import {
   RAISE_METRES_PER_STROKE,
   type SiteNode,
   type TerrainVerb,
-  useScene, usePascalI18n,
+  useScene, useEditorI18n,
 } from '@fabrics/core'
 import { formatSceneLength } from '@fabrics/core/units'
 import { Mountain, Pipette } from 'lucide-react'
@@ -55,7 +55,7 @@ const VERB_HINTS: Record<TerrainVerb, MessageDescriptor> = {
  * `MaterialPaintPanel`.
  */
 export function TerrainSculptPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const verb = useEditor((state) => state.terrainVerb)
   const setTerrainVerb = useEditor((state) => state.setTerrainVerb)
   const brush = useEditor((state) => state.terrainBrush)

@@ -6,7 +6,7 @@ import {
   floorPlacedCollides,
   nodeRegistry,
   type TerrainVerb,
-  useScene, usePascalI18n,
+  useScene, useEditorI18n,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
@@ -351,7 +351,7 @@ export function toolHintsOwnPlacing(
 }
 
 export function HelperManager() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const mode = useEditor((s) => s.mode)
   const tool = useEditor((s) => s.tool)
   const terrainVerb = useEditor((s) => s.terrainVerb)

@@ -435,7 +435,7 @@ export function createDistantBirdInstances(plan: DistantBirdFlightPlan): Instanc
     drawCallCount: 1,
     trianglesPerBird: DISTANT_BIRD_TRIANGLES,
     visibleTriangleCount: plan.birds.length * DISTANT_BIRD_TRIANGLES,
-    pascalExport: 'strip',
+    fabricsExport: 'strip',
   }
   updateDistantBirdInstances(mesh, plan, 0)
   return mesh

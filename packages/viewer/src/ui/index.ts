@@ -14,7 +14,7 @@ export {
   FloorplanCompassButton,
   type FloorplanCompassButtonProps,
 } from './components/floorplan-compass-button'
-export { FollowPascalToggle } from './components/follow-pascal-toggle'
+export { FollowAgentToggle } from './components/follow-agent-toggle'
 export { LocalizedHtml } from './components/localized-html'
 export { DaylightMenu, EdgesToggleItem, QualityMenu } from './components/render-settings-menu'
 export { RoomAssemblyMesh } from './components/rooms/room-highlight'
@@ -192,4 +192,4 @@ export {
   publishNavigationSyncPose,
   subscribeNavigationSyncPose,
 } from './store/navigation-sync-pose-store'
-export { FOLLOW_PASCAL_STORAGE_KEY, useFollowPascal } from './store/use-follow-pascal'
+export { FOLLOW_AGENT_STORAGE_KEY, useFollowAgent } from './store/use-follow-agent'

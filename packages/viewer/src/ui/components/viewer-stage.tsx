@@ -158,8 +158,8 @@ export function ViewerStage({
   return (
     <div
       className={cn('relative h-full w-full overflow-hidden bg-neutral-100', className)}
-      data-pascal-navigation-sync={synchronizeNavigation ? 'on' : 'off'}
-      data-pascal-viewer-stage={activeMode}
+      data-fabrics-navigation-sync={synchronizeNavigation ? 'on' : 'off'}
+      data-fabrics-viewer-stage={activeMode}
     >
       {showCompass && compassHost === undefined ? (
         <div className="pointer-events-none absolute inset-0 z-30" ref={setInternalCompassHost} />
@@ -190,7 +190,7 @@ export function ViewerStage({
                 : 'relative h-full min-h-0 w-full min-w-0',
               threeDClassName,
             )}
-            data-pascal-viewer-3d
+            data-fabrics-viewer-3d
           >
             {children}
           </div>

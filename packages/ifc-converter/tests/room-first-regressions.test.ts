@@ -12,12 +12,12 @@ import {
   type ZoneNode,
 } from '@fabrics/core'
 import { migrateRoomZones } from '@fabrics/core/scene-migrations'
-import { convertIfcToPascal } from '../src'
+import { convertIfcToFabrics } from '../src'
 import { boxWalls, IfcBuilder, rectangle } from './ifc-builder'
 import { loadScene } from './load-scene'
 
 // Small synthetic IFC files for importer bugs found in review. IFC plan
-// (x, y) becomes Pascal plan (x, -y).
+// (x, y) becomes Fabrics plan (x, -y).
 
 const wasmPath = `${dirname(fileURLToPath(import.meta.resolve('web-ifc')))}/`
 const quietLog = console.log
@@ -30,7 +30,7 @@ afterAll(() => {
 
 type Nodes = Record<string, AnyNode>
 const convert = async (builder: IfcBuilder) =>
-  (await convertIfcToPascal(new TextEncoder().encode(builder.toString()), undefined, { wasmPath }))
+  (await convertIfcToFabrics(new TextEncoder().encode(builder.toString()), undefined, { wasmPath }))
     .nodes as Nodes
 const ofType = <T extends AnyNode>(nodes: Nodes, type: T['type']) =>
   Object.values(nodes).filter((node): node is T => node.type === type)
@@ -192,14 +192,14 @@ describe('IFC importer regressions', () => {
     expect(mesh).toBeDefined()
   }, 30_000)
 
-  test('imported meshes keep the ids a Pascal export gave them', async () => {
+  test('imported meshes keep the ids a Fabrics export gave them', async () => {
     const builder = new IfcBuilder()
     const kept = builder.furnishing([1, 1])
     const duplicate = builder.furnishing([2, 1])
     const otherType = builder.furnishing([3, 1])
-    builder.pascalIdentity(kept, 'imesh_kept', 'imported-mesh')
-    builder.pascalIdentity(duplicate, 'imesh_kept', 'imported-mesh')
-    builder.pascalIdentity(otherType, 'item_chair', 'item')
+    builder.sceneIdentity(kept, 'imesh_kept', 'imported-mesh')
+    builder.sceneIdentity(duplicate, 'imesh_kept', 'imported-mesh')
+    builder.sceneIdentity(otherType, 'item_chair', 'item')
     const nodes = await convert(builder)
     const meshes = ofType<AnyNode>(nodes, 'imported-mesh')
     const byExpress = (id: number) => meshes.find((mesh) => meta(mesh).expressID === id)!

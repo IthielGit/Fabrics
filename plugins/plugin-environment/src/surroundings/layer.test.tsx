@@ -1,6 +1,6 @@
 import { createTerrainField, SiteNode, useLiveTerrain, useScene } from '@fabrics/core'
 import type { AnyNode } from '@fabrics/core'
-import * as PascalViewer from '@fabrics/viewer'
+import * as FabricsViewer from '@fabrics/viewer'
 import { act, create } from '@react-three/test-renderer'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { Fragment, StrictMode } from 'react'
@@ -32,7 +32,7 @@ else Object.defineProperty(globalThis, 'document', {
 })
 
 vi.doMock('@fabrics/viewer', () => ({
-  ...PascalViewer,
+  ...FabricsViewer,
   useGLTFKTX2: () => ({ scene: new Group() }),
 }))
 vi.doMock('./neighborhood-trees', () => ({
@@ -215,7 +215,7 @@ describe('Surroundings presentation layer', () => {
     const renderer = await create(
       <SurroundingsLayer groundReplacementComponent={Fragment} />,
     )
-    const previousTheme = PascalViewer.useViewer.getState().sceneTheme
+    const previousTheme = FabricsViewer.useViewer.getState().sceneTheme
     await act(async () => {
       await Promise.resolve()
     })
@@ -250,7 +250,7 @@ describe('Surroundings presentation layer', () => {
         }))
       })
       await act(async () => {
-        PascalViewer.useViewer.getState().setSceneTheme(
+        FabricsViewer.useViewer.getState().setSceneTheme(
           previousTheme === 'paper' ? 'studio' : 'paper',
         )
       })
@@ -270,7 +270,7 @@ describe('Surroundings presentation layer', () => {
       expect(groundPosition.version).toBe(groundPositionVersion)
     } finally {
       await act(async () => {
-        PascalViewer.useViewer.getState().setSceneTheme(previousTheme)
+        FabricsViewer.useViewer.getState().setSceneTheme(previousTheme)
       })
       await renderer.unmount()
     }

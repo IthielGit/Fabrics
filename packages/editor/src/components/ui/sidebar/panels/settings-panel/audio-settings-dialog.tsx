@@ -1,4 +1,4 @@
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { Volume2, VolumeX } from 'lucide-react'
 import { Button } from '@fabrics/viewer/ui'
 import {
@@ -13,7 +13,7 @@ import { Slider } from '../../../../../components/ui/slider'
 import { useAudioSettings as useAudio } from '@fabrics/viewer/sfx'
 
 export function AudioSettingsDialog() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const {
     masterVolume,
     sfxVolume,

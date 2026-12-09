@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="640" viewBox="0 0 360 640" role="img" aria-labelledby="map-title map-description">
-<title id="map-title">Outils d’environnement Pascal</title>
+<title id="map-title">Outils d’environnement Fabrics</title>
 <desc id="map-description">Carte illustrée interactive du ciel, de la forêt, du terrain, de l’eau, de la végétation et des chemins.</desc>
 <style>
 .zone { cursor: pointer; outline: none; }

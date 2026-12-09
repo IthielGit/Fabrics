@@ -14,7 +14,7 @@ import {
   beamTopReferencePatch,
   DEFAULT_FRAMING_POST_SIZE,
   formatLinearMeasurement,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -86,7 +86,7 @@ export function beamPliesPatch(beam: Pick<BeamNode, 'width' | 'plies'>, plies: n
  * and posts under it at each end and every 8 ft.
  */
 export default function BeamPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedId = useViewer((state) => state.selection.selectedIds[0])
   const setSelection = useViewer((state) => state.setSelection)
   const unit = useViewer((state) => state.unit)

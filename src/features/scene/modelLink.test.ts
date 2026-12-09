@@ -1,5 +1,5 @@
 /**
- * M20 20.1a étape 4 — lien au modèle : un mur déplacé dans l'éditeur de Pascal met à jour le plan
+ * M20 20.1a étape 4 — lien au modèle : un mur déplacé dans l'éditeur de Fabrics met à jour le plan
  * d'exécution (cotes, étiquettes) et les métrés, sans autre action ; rien du plan n'est enregistré à
  * part de la scène. Exemple ROOMIT-RDC : la cloison SDB_G (entre Séjour et SDB) avance de 500 mm.
  */
@@ -39,8 +39,8 @@ class FakeEditor implements SceneHost {
 const WALL = 'wall_SDB_G__0'
 const SHIFT_M = 0.5
 
-/** Geste dans Pascal : la cloison SDB_G avance de 500 mm vers la SDB, puis Pascal reprend la scène. */
-function movedInPascal(scene: PlanScene): PlanScene {
+/** Geste dans Fabrics : la cloison SDB_G avance de 500 mm vers la SDB, puis Fabrics reprend la scène. */
+function movedInScene(scene: PlanScene): PlanScene {
   const wall = scene.nodes[WALL]
   const start = wall.start as number[]
   const end = wall.end as number[]
@@ -75,7 +75,7 @@ function open() {
   return { editor, binding }
 }
 
-describe('ROOMIT-RDC : le plan suit le modèle Pascal (20.1a étape 4)', () => {
+describe('ROOMIT-RDC : le plan suit le modèle Fabrics (20.1a étape 4)', () => {
   it('avant : SDB 1475 mm de large, 6,47 m² ; Séjour 36,18 m²', async () => {
     const { editor } = open()
     expect(roomWidth(editor.document, 'SDB')).toBe(1475)
@@ -84,9 +84,9 @@ describe('ROOMIT-RDC : le plan suit le modèle Pascal (20.1a étape 4)', () => {
     expect(roomLabel(editor.document, 'SDB').join(' ')).toContain('6,47')
   })
 
-  it('mur déplacé de 500 mm dans Pascal : cote, étiquette et surfaces suivent, sans autre action', async () => {
+  it('mur déplacé de 500 mm dans Fabrics : cote, étiquette et surfaces suivent, sans autre action', async () => {
     const { editor, binding } = open()
-    binding.pushScene(movedInPascal(binding.getScene()!))
+    binding.pushScene(movedInScene(binding.getScene()!))
     const doc = editor.document
     expect(roomWidth(doc, 'SDB')).toBe(975)
     // 500 mm × 4389 mm de hauteur de pièce = 2,19 m² passés de la SDB au Séjour
@@ -98,7 +98,7 @@ describe('ROOMIT-RDC : le plan suit le modèle Pascal (20.1a étape 4)', () => {
 
   it('annuler (Ctrl+Z) remet la cote et les surfaces d’avant', async () => {
     const { editor, binding } = open()
-    binding.pushScene(movedInPascal(binding.getScene()!))
+    binding.pushScene(movedInScene(binding.getScene()!))
     binding.undo()
     expect(roomWidth(editor.document, 'SDB')).toBe(1475)
     expect(roomArea(editor.document, 'SDB')).toBe(6.47)
@@ -106,7 +106,7 @@ describe('ROOMIT-RDC : le plan suit le modèle Pascal (20.1a étape 4)', () => {
 
   it('aucune donnée de plan enregistrée à part : le projet enregistré est la scène seule', async () => {
     const { editor, binding } = open()
-    binding.pushScene(movedInPascal(binding.getScene()!))
+    binding.pushScene(movedInScene(binding.getScene()!))
     const stored = (await toStoredDocument({ kind: 'plan', document: editor.document, scene: binding.getScene()! }))
     expect(Object.keys(stored).sort()).toEqual(['format', 'scene', 'sceneFormat', 'version'])
     const json = JSON.stringify(stored)

@@ -343,7 +343,7 @@ describe('public viewer SFX entry', () => {
     configureViewer({})
     sharedSounds.playSound('menuClick')
     expect(
-      instances.some((s) => s.src === 'https://editor.pascal.app/audios/sfx/menu_click.mp3'),
+      instances.some((s) => s.src === 'http://localhost/audios/sfx/menu_click.mp3'),
     ).toBe(true)
     const previous = [...instances]
     configureViewer({ sfxBaseUrl: 'https://sounds.example/custom/' })

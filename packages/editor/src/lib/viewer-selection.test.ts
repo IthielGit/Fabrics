@@ -539,7 +539,7 @@ test('baked and parametric picks agree for room faces, mezzanine plates, doors, 
     if (cached) return cached
     const node = nodes[id]!
     const group = new Group()
-    group.userData = { pascalId: id, kind: node.type }
+    group.userData = { sceneNodeId: id, kind: node.type }
     identity.set(id, group)
     if (node.parentId) object(node.parentId).add(group)
     if (node.type === 'level') {
@@ -571,7 +571,7 @@ test('baked and parametric picks agree for room faces, mezzanine plates, doors, 
     expect(selected.selectedIds).toEqual(roomId ? [] : [id])
   }
   const foreign = new Group()
-  foreign.userData = { pascalId: 'item_unpublished', kind: 'item', label: 'Unpublished name' }
+  foreign.userData = { sceneNodeId: 'item_unpublished', kind: 'item', label: 'Unpublished name' }
   object(levelId).add(foreign)
   const baked = resolveGlbPick([{ object: foreign, point: new Vector3() }], identity)
   expect(resolveViewerClick(nothing, baked, nodes)).toEqual(nothing)

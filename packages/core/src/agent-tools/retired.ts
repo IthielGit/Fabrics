@@ -2,7 +2,7 @@
  * MCP tools retired into another tool. A retired name is listed by no server and still answered at
  * `tools/call`, wherever an older client or a saved script can send it: `tool_retired`, with the
  * tool that replaced it and how to do the same with that one. A host keeps its own surfaces'
- * retired tools beside these, answered the same way (Pascal's hosted catalogue reads this map).
+ * retired tools beside these, answered the same way (Fabrics's hosted catalogue reads this map).
  */
 
 export type RetiredTool = {

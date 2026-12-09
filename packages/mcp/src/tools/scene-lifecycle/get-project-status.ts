@@ -39,7 +39,7 @@ export function registerGetProjectStatus(server: McpServer, operations: SceneOpe
     {
       title: 'Get project status',
       description:
-        'Authoritative status/debug call for a Pascal project: editor URL, browser-visible version, latest saved version, published version, node count, and graph hash.',
+        'Authoritative status/debug call for a Fabrics project: editor URL, browser-visible version, latest saved version, published version, node count, and graph hash.',
       inputSchema: z.object(getProjectStatusInput),
       outputSchema: z.object(getProjectStatusOutput),
       annotations: DESTRUCTIVE_TOOL_ANNOTATIONS,

@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import type React from 'react'
 import { cn } from '../lib/cn'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../primitives/tooltip'
@@ -20,7 +20,7 @@ export function FloorplanCompassButton({
   needleRef,
   style,
 }: FloorplanCompassButtonProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   // Beside the sky chip (not when moved to the plan's right corner), centre on the docks' row.
   const besideSky = useSkyPanel((s) => s.hosts > 0) && style?.right === undefined
   const label = i18n._({

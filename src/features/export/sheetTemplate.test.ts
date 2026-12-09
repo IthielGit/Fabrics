@@ -15,7 +15,7 @@ import { levelPlanDrawing, PAPER_TEXT_MM } from '../building/views/drawing'
 import { sheetPlanOverlay } from '../dimensioning/planOverlay'
 import { computeBuildingMeasurements } from '../measurements/measurements'
 import { fixtureBuildingScene, type FixtureSpec } from '../scene/fixturePlan'
-import { pascalLevelSymbols } from '../scene/view/levelPlanSymbols'
+import { sceneLevelSymbols } from '../scene/view/levelPlanSymbols'
 import { readPlan } from '../scene/view/planReading'
 import { columnCartoucheCells, SHEET_STATUSES } from './cartouche'
 import { columnArea, columnPrintableArea, columnWidth, planPdfPlacement, SHEET_FORMATS, sheetSize } from './pdfLayout'
@@ -68,7 +68,7 @@ describe('feuille R+1 de ROOMIT au gabarit de la référence (A2 paysage, 1:50)'
   const view = readPlan(scene)
   const level = view.levels!.find((l) => l.id === 'R1')!
   const font = PAPER_TEXT_MM * 50
-  const main = levelPlanDrawing(buildBuildingModel(view), level, font, (f) => sheetPlanOverlay(view, 'R1', 'execution', EXECUTION_LABELS, f), pascalLevelSymbols(scene.nodes, 'R1'))!
+  const main = levelPlanDrawing(buildBuildingModel(view), level, font, (f) => sheetPlanOverlay(view, 'R1', 'execution', EXECUTION_LABELS, f), sceneLevelSymbols(scene.nodes, 'R1'))!
   const metres = computeBuildingMeasurements(view).levels.find((l) => l.level.id === 'R1')!
   const side = withAreaTable({ width: 0, height: 0, polygons: [], lines: [], texts: [] }, levelAreaTable(metres.measurements, 'R+1', viewsTexts.areaTable), font)
   const column = {

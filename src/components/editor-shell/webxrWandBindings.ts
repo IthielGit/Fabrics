@@ -1,7 +1,7 @@
 'use client'
 
 import { useEditor } from '@fabrics/editor'
-import type { PascalXRWandBindings } from '@fabrics/plugin-webxr/editor'
+import type { FabricsXRWandBindings } from '@fabrics/plugin-webxr/editor'
 import {
   activateBuildTool,
   activateModularCabinetTool,
@@ -26,7 +26,7 @@ const english = <T extends { label: { message?: string; id: string } }>(
   label: entry.label.message ?? entry.label.id,
 })
 
-export const webXRWandBindings: PascalXRWandBindings = {
+export const webXRWandBindings: FabricsXRWandBindings = {
   useBuildPalette: useBuildPanelModel,
   useToolOptions: useBuildToolOptions,
   activateBuildTool,

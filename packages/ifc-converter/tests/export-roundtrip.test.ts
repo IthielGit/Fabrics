@@ -15,7 +15,7 @@ import {
   type ZoneNode,
 } from '@fabrics/core'
 import * as WebIFC from 'web-ifc'
-import { convertIfcToPascal, type PascalSceneGraph } from '../src'
+import { convertIfcToFabrics, type FabricsSceneGraph } from '../src'
 import { buildIfcExport, exportSceneToIfc, type IfcMeshPart } from '../src/export'
 import { columnScene, roomWithOpenings, twoLevelScene, wallsOn } from './export-scenes'
 import { expectWellFormedStep } from './export-step-check'
@@ -165,8 +165,8 @@ function triangleCount(modelID: number, expressID: number): number {
   return triangles
 }
 
-async function reimport(text: string): Promise<PascalSceneGraph> {
-  return convertIfcToPascal(new TextEncoder().encode(text), undefined, {
+async function reimport(text: string): Promise<FabricsSceneGraph> {
+  return convertIfcToFabrics(new TextEncoder().encode(text), undefined, {
     simplify: false,
     wasmPath,
   })
@@ -296,7 +296,7 @@ describe('IFC export — room with a door and a window', () => {
     expect(space?.roomNumber).toBe('R01')
     const properties = (space?.metadata as { properties?: Record<string, Record<string, unknown>> })
       ?.properties
-    expect(properties?.Pascal?.NodeType).toBe('zone')
+    expect(properties?.Fabrics?.NodeType).toBe('zone')
   })
 })
 
@@ -403,12 +403,12 @@ describe('IFC export — columns', () => {
 })
 
 describe('IFC export — sample house round trip', () => {
-  let first: PascalSceneGraph
-  let second: PascalSceneGraph
+  let first: FabricsSceneGraph
+  let second: FabricsSceneGraph
   let ifc: string
 
   beforeAll(async () => {
-    first = await convertIfcToPascal(await readFile(sampleHouse), undefined, {
+    first = await convertIfcToFabrics(await readFile(sampleHouse), undefined, {
       simplify: false,
       wasmPath,
     })

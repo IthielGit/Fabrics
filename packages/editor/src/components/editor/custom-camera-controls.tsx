@@ -693,17 +693,17 @@ export const CustomCameraControls = ({
     // camera changes, so a captured instance goes stale.
     if (process.env.NODE_ENV !== 'development') return
     const w = window as typeof window & {
-      __pascalCameraControls?: (() => CameraControlsImpl | null) | null
-      __pascalScene?: (() => unknown) | null
-      __pascalCapture?: (() => Promise<string>) | null
+      __fabricsCameraControls?: (() => CameraControlsImpl | null) | null
+      __fabricsScene?: (() => unknown) | null
+      __fabricsCapture?: (() => Promise<string>) | null
     }
-    w.__pascalCameraControls = () => controls.current
+    w.__fabricsCameraControls = () => controls.current
     // the live three.js scene, for the same tooling (a probe can walk the
     // meshes for an empty geometry the WebGPU validator complains about)
-    w.__pascalScene = () => scene
+    w.__fabricsScene = () => scene
     // a fresh frame read back as a PNG data URL: the canvas is cleared after
     // each presented frame, so a capture has to render and read in one task
-    w.__pascalCapture = async () => {
+    w.__fabricsCapture = async () => {
       const r = gl as unknown as {
         renderAsync?: (s: unknown, c: unknown) => Promise<void>
         render: (s: unknown, c: unknown) => void
@@ -714,9 +714,9 @@ export const CustomCameraControls = ({
       return r.domElement.toDataURL('image/png')
     }
     return () => {
-      w.__pascalCameraControls = null
-      w.__pascalScene = null
-      w.__pascalCapture = null
+      w.__fabricsCameraControls = null
+      w.__fabricsScene = null
+      w.__fabricsCapture = null
     }
   }, [scene, gl, camera])
 

@@ -8,7 +8,7 @@ export const importedMeshRenderDefinition: NodeRenderDefinition<typeof ImportedM
   kind: 'imported-mesh'
 } = {
   kind: 'imported-mesh',
-  extensions: { 'pascal:viewer': { family: 'other' } },
+  extensions: { 'fabrics:viewer': { family: 'other' } },
   schemaVersion: 1,
   schema: ImportedMeshNode,
   category: 'structure',
@@ -33,7 +33,7 @@ export const importedMeshRenderDefinition: NodeRenderDefinition<typeof ImportedM
   floorplan: buildImportedMeshFloorplan,
   presentation: {
     label: 'Imported Mesh',
-    description: 'Geometry preserved from an imported model when no native Pascal shape exists.',
+    description: 'Geometry preserved from an imported model when no native Fabrics shape exists.',
     icon: { kind: 'url', src: '/icons/item.webp' },
     hidden: true,
   },

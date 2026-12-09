@@ -11,7 +11,7 @@ import {
   toggleMechanism,
   toggleMechanismPart,
   useInteractive,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
@@ -102,7 +102,7 @@ export function MechanismButton({
   mechanism: MechanismCapability
   running: boolean
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const label = i18n._({
     id: 'editor.mechanismAction',
     message: '{action, select, close {Close} open {Open} stop {Stop} other {Play}}',
@@ -133,7 +133,7 @@ export function MechanismPartButton({
   part: MechanismPart
   running: boolean
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const label =
     part.icon === 'shutters'
       ? i18n._({
@@ -197,7 +197,7 @@ function MechanismActions() {
 
 /**
  * The buttons kinds add to the action menu for selections holding them
- * (`extensions['pascal:editor/floorplan'].actionMenu.actions`), in 2D and 3D
+ * (`extensions['fabrics:editor/floorplan'].actionMenu.actions`), in 2D and 3D
  * alike, then one per plugin inspector extension of the selected node. Each
  * contribution reads the selection and decides its own visibility.
  */

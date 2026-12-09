@@ -10,7 +10,7 @@ EMPTY_POSITION_GEOMETRY.setAttribute(
 )
 
 function identityId(object: THREE.Object3D): string | null {
-  const id = object.userData.pascalId
+  const id = object.userData.sceneNodeId
   return typeof id === 'string' ? id : null
 }
 

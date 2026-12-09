@@ -18,7 +18,7 @@ import {
 } from '@fabrics/core'
 import { sceneViewBounds, sceneViewPose } from '@fabrics/core/agent-operations'
 import { retractNodes, useViewer } from '@fabrics/viewer'
-import { cameraPoseStore, useFollowPascal } from '@fabrics/viewer/ui'
+import { cameraPoseStore, useFollowAgent } from '@fabrics/viewer/ui'
 import { type Object3D, Vector2, Vector3 } from 'three'
 import {
   resolveRoofSegmentSelectionTarget,
@@ -974,8 +974,8 @@ export function lookAtAsk(askId: string) {
       number,
     ],
   }
-  // The person asked to look: Follow Pascal must not take the camera back while it flies there.
-  useFollowPascal.getState().pause()
+  // The person asked to look: Follow the assistant must not take the camera back while it flies there.
+  useFollowAgent.getState().pause()
   emitter.emit('camera-controls:apply-pose', sceneViewPose(box, {}))
 }
 

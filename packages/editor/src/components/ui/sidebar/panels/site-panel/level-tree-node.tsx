@@ -1,4 +1,4 @@
-import { type LevelNode, useLocale, usePascalI18n, useScene } from '@fabrics/core'
+import { type LevelNode, useLocale, useEditorI18n, useScene } from '@fabrics/core'
 import { markPerfAction, useViewer } from '@fabrics/viewer'
 import { Layers } from 'lucide-react'
 import { memo, useCallback, useState } from 'react'
@@ -19,7 +19,7 @@ export const LevelTreeNode = memo(function LevelTreeNode({
   depth,
   isLast,
 }: LevelTreeNodeProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const locale = useLocale()
   const [expanded, setExpanded] = useState(true)
   const [isEditing, setIsEditing] = useState(false)

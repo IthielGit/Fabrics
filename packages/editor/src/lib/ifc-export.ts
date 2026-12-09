@@ -17,7 +17,7 @@ const PARAMETRIC_KINDS = new Set(['site', 'building', 'level', 'wall', 'ceiling'
 
 function owningNodeId(object: THREE.Object3D): string | null {
   for (let current: THREE.Object3D | null = object; current; current = current.parent) {
-    const id = current.userData?.pascalId
+    const id = current.userData?.sceneNodeId
     if (typeof id === 'string') return id
   }
   return null
@@ -73,8 +73,8 @@ export function collectIfcMeshes(
         ? geometry.groups
         : [{ start: drawStart, count: drawEnd - drawStart, materialIndex: 0 }]
 
-    const roleParts = Array.isArray(mesh.userData.pascalIfcParts)
-      ? mesh.userData.pascalIfcParts.filter(isIfcRolePart)
+    const roleParts = Array.isArray(mesh.userData.fabricsIfcParts)
+      ? mesh.userData.fabricsIfcParts.filter(isIfcRolePart)
       : []
     const semanticGroups = groups.flatMap((group) => {
       const end = group.start + group.count
@@ -105,8 +105,8 @@ export function collectIfcMeshes(
       const owner = typeof surfaceId === 'string' && nodes[surfaceId] ? nodes[surfaceId]! : node
       let role: string | undefined = group.role
       for (let current: THREE.Object3D | null = mesh; current; current = current.parent) {
-        if (role === undefined && typeof current.userData.pascalIfcRole === 'string') {
-          role = current.userData.pascalIfcRole
+        if (role === undefined && typeof current.userData.fabricsIfcRole === 'string') {
+          role = current.userData.fabricsIfcRole
           break
         }
       }

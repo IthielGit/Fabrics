@@ -160,7 +160,7 @@ export function ColumnInspectorOverlay({
       mesh.matrix.copy(matrix)
       mesh.layers.set(OVERLAY_LAYER)
       mesh.raycast = () => {}
-      mesh.userData.pascalExport = 'strip'
+      mesh.userData.fabricsExport = 'strip'
       target.add(mesh)
       object.geometry.computeBoundingBox()
       if (object.geometry.boundingBox)
@@ -189,7 +189,7 @@ export function ColumnInspectorOverlay({
       const line = new LineSegments(dimension, lineMaterial)
       line.layers.set(OVERLAY_LAYER)
       line.raycast = () => {}
-      line.userData.pascalExport = 'strip'
+      line.userData.fabricsExport = 'strip'
       target.add(line)
     }
     return () => {
@@ -207,7 +207,7 @@ export function ColumnInspectorOverlay({
       visible={node.visible}
       ref={overlay}
       dispose={null}
-      userData={{ pascalExport: 'strip' }}
+      userData={{ fabricsExport: 'strip' }}
     />
   )
 }

@@ -54,7 +54,7 @@ export type PasteRefusal = 'no-access' | 'no-copies' | 'failed'
 type Refused = { ids: ReadonlySet<AnyNodeId>; reason: PasteRefusal | null }
 const NONE_REFUSED: Refused = { ids: new Set(), reason: null }
 
-const SYSTEM_CLIPBOARD_KIND = 'pascal.scene-nodes'
+const SYSTEM_CLIPBOARD_KIND = 'fabrics.scene-nodes'
 const SYSTEM_CLIPBOARD_VERSION = 1
 
 const COPYABLE_ROOT_TYPES = new Set<AnyNode['type']>([

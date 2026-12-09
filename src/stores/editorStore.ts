@@ -169,7 +169,7 @@ export function setCollabHistory(history: CollabHistory | null): void {
 }
 
 /**
- * Scène Pascal du projet Plan ouvert (M18, lot C ; ADR 0004, 0005). Elle est le document : l'éditeur
+ * Scène Fabrics du projet Plan ouvert (M18, lot C ; ADR 0004, 0005). Elle est le document : l'éditeur
  * affiche sa vue calculée, chaque modification lui est envoyée, et son historique (`Y.UndoManager`)
  * remplace l'historique local. `null` pour un projet Visuel.
  */
@@ -198,7 +198,7 @@ export function setSharedPlanBinding(binding: SceneBinding | null): void {
 }
 
 /**
- * Scène modifiée dans l'éditeur de Pascal (M19 A2) : écrite dans la scène du projet ouvert (locale ou
+ * Scène modifiée dans l'éditeur de Fabrics (M19 A2) : écrite dans la scène du projet ouvert (locale ou
  * partagée en collaboration). L'enregistrement, les métrés, les commentaires et les versions suivent.
  */
 export function pushPlanScene(scene: PlanScene): void {

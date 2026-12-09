@@ -1,7 +1,7 @@
 /**
  * Dossier de revue unique des gates G3, G4 et G7 (M24, 24.6, D24-6) : `npm run review:dossier`.
  *
- * Pour HOUSE-01 et le petit immeuble IMM-01 (plans passés par la scène Pascal, comme un vrai projet),
+ * Pour HOUSE-01 et le petit immeuble IMM-01 (plans passés par la scène Fabrics, comme un vrai projet),
  * écrit dans `tmp/review-M24/` : la planche de chaque niveau (PDF vectoriel à l'échelle, cotation
  * Exécution, tableau des surfaces), le PDF des métrés Client et Exécution, le classeur XLSX des
  * métrés Exécution et l'IFC. Le DQE n'est pas produit ici : ses prix viennent de la bibliothèque de
@@ -28,7 +28,7 @@ import { building01, house01 } from '../features/scene/migrate/fixtureDocuments'
 import { legacyPlanScene } from '../features/scene/migrate/legacyPlan'
 import { fabricsToScene } from '../features/scene/migrate/fromFabrics'
 import { settleScene } from '../features/scene/settle'
-import { pascalLevelSymbols } from '../features/scene/view/levelPlanSymbols'
+import { sceneLevelSymbols } from '../features/scene/view/levelPlanSymbols'
 import { readPlan } from '../features/scene/view/planReading'
 import { generatePlan } from '../features/testing/planGenerator'
 import { EXECUTION_LABELS } from '../i18n/labels'
@@ -62,14 +62,14 @@ describe.each(PROJECTS)('dossier de revue $key', ({ key, name, document }) => {
     const dir = `${OUT}/${key}`
     mkdirSync(dir, { recursive: true })
 
-    // Planches de niveau : comme l'écran Vues (plan Exécution, symboles de Pascal, tableau des surfaces).
+    // Planches de niveau : comme l'écran Vues (plan Exécution, symboles de Fabrics, tableau des surfaces).
     const model = buildBuildingModel(view)
     const building = prepareMetres(project, { scope: 'building', includeFurniture: true, activeLevelId: null }).building
     for (const [index, level] of (view.levels ?? []).entries()) {
       let written = false
       for (const scale of PREFERRED_SCALES) {
         const font = PAPER_TEXT_MM * scale
-        const plan = levelPlanDrawing(model, level, font, (f) => planOverlay(view, level.id, 'execution', EXECUTION_LABELS, f), pascalLevelSymbols(scene.nodes, level.id))
+        const plan = levelPlanDrawing(model, level, font, (f) => planOverlay(view, level.id, 'execution', EXECUTION_LABELS, f), sceneLevelSymbols(scene.nodes, level.id))
         if (!plan) break
         const metres = building.levels.find((entry) => entry.level.id === level.id)?.measurements
         const drawing = metres ? withAreaTable(plan, levelAreaTable(metres, level.name, viewsTexts.areaTable), font) : plan
@@ -133,7 +133,7 @@ describe.each(PROJECTS)('dossier de revue $key', ({ key, name, document }) => {
       }
     }
 
-    // IFC4 (exportateur de Pascal et ajouts de Fabrics), à ouvrir dans une visionneuse IFC.
+    // IFC4 (exportateur de Fabrics et ajouts de Fabrics), à ouvrir dans une visionneuse IFC.
     const { ifc } = buildFabricsIfc(scene, { projectName: name, labels: { levelSlab: t('export.ifc.levelSlab') }, timestamp: NOW })
     await save(`${dir}/${key}.ifc`, ifc)
   }, 300_000)

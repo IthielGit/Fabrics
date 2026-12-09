@@ -3,17 +3,17 @@ import { readFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { AnyNode, DoorNode, ImportedMeshNode, SlabNode, WallNode } from '@fabrics/core'
-import { convertIfcToPascal, type PascalSceneGraph } from '../src'
+import { convertIfcToFabrics, type FabricsSceneGraph } from '../src'
 
-// Pascal is Y-up and right-handed; IFC is Z-up and right-handed. Seen from
-// above, IFC north (+Y) is Pascal -Z, so an IFC plan point (X, Y) is the
-// Pascal plan point (x, z) = (X, -Y). Mapping +Y to +Z mirrors the model.
+// Fabrics is Y-up and right-handed; IFC is Z-up and right-handed. Seen from
+// above, IFC north (+Y) is Fabrics -Z, so an IFC plan point (X, Y) is the
+// Fabrics plan point (x, z) = (X, -Y). Mapping +Y to +Z mirrors the model.
 const plan = (ifcX: number, ifcY: number): [number, number] => [ifcX, -ifcY]
 
 const fixture = fileURLToPath(new URL('./fixtures/handedness.ifc', import.meta.url))
 const wasmPath = `${dirname(fileURLToPath(import.meta.resolve('web-ifc')))}/`
 
-let scene: PascalSceneGraph
+let scene: FabricsSceneGraph
 
 function named<T extends AnyNode>(type: T['type'], name: string): T {
   const node = Object.values(scene.nodes).find(
@@ -32,7 +32,7 @@ function expectPoint(actual: readonly number[], expected: readonly number[]) {
 
 describe('IFC plan handedness', () => {
   beforeAll(async () => {
-    scene = await convertIfcToPascal(await readFile(fixture), undefined, {
+    scene = await convertIfcToFabrics(await readFile(fixture), undefined, {
       simplify: false,
       wasmPath,
     })
@@ -48,7 +48,7 @@ describe('IFC plan handedness', () => {
 
     // Frame-free statement of the same thing: in IFC, turning from wall A to
     // wall B is counterclockwise seen from above (A x B points up, +Z). In
-    // Pascal, A x B must point up too (+Y), not down.
+    // Fabrics, A x B must point up too (+Y), not down.
     const a = [east.end[0] - east.start[0], 0, east.end[1] - east.start[1]]
     const b = [north.end[0] - north.start[0], 0, north.end[1] - north.start[1]]
     const upComponent = a[2]! * b[0]! - a[0]! * b[2]!

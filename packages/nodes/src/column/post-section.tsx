@@ -14,7 +14,7 @@ import {
   framingPostHeightLimit,
   framingPostSize,
   framingPostTopAt,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { MetricControl, PanelSection, SegmentedControl } from '@fabrics/editor'
@@ -66,7 +66,7 @@ export function FramingPostSection({
   node: ColumnNode
   onUpdate: (updates: Partial<ColumnNode>) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const unit = useViewer((state) => state.unit)
   const metricNotation = useViewer((state) => state.metricNotation)
   const nodes = useScene((state) => state.nodes)

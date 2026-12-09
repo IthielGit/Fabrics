@@ -15,7 +15,7 @@ import { levelPlanDrawing, PAPER_TEXT_MM } from '../building/views/drawing'
 import { lineWeights } from '../building/views/graphicStyles'
 import { sheetPlanOverlay } from '../dimensioning/planOverlay'
 import { fixtureBuildingScene, type FixtureSpec } from '../scene/fixturePlan'
-import { pascalLevelSymbols } from '../scene/view/levelPlanSymbols'
+import { sceneLevelSymbols } from '../scene/view/levelPlanSymbols'
 import { readPlan } from '../scene/view/planReading'
 import { setFontLoader } from './pdfFonts'
 import { printedDrawing } from './printedPdf'
@@ -31,7 +31,7 @@ const planAt = (scale: number) =>
     level,
     PAPER_TEXT_MM * scale,
     (f) => sheetPlanOverlay(view, 'R1', 'execution', EXECUTION_LABELS, f),
-    pascalLevelSymbols(scene.nodes, 'R1'),
+    sceneLevelSymbols(scene.nodes, 'R1'),
   )!
 const layerNames = { ...viewsTexts.visibility.keys, base: t('views.svgBaseLayer') }
 

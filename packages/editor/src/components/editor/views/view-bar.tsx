@@ -1,6 +1,6 @@
 'use client'
 
-import { type MessageDescriptor, type PascalI18n, usePascalI18n } from '@fabrics/core'
+import { type MessageDescriptor, type EditorI18n, useEditorI18n } from '@fabrics/core'
 import { type GroundMode, useViewer } from '@fabrics/viewer'
 import {
   DropdownMenu,
@@ -32,7 +32,7 @@ const IDLE =
 
 /** The views of one pane: its pinned views, the one it shows, and a menu with the rest. */
 /** Built-in views are named by the editor; host and plugin views bring their own label. */
-function viewLabel(view: EditorViewDescriptor, i18n: PascalI18n): string {
+function viewLabel(view: EditorViewDescriptor, i18n: EditorI18n): string {
   if (view.id === VIEW_3D) return i18n._({ id: 'editor.views.view3d', message: '3D' })
   if (view.id === VIEW_2D) return i18n._({ id: 'editor.views.view2d', message: '2D' })
   if (view.id === PLUGINS_VIEW_ID) return i18n._({ id: 'editor.views.plugins', message: 'Plugins' })
@@ -40,7 +40,7 @@ function viewLabel(view: EditorViewDescriptor, i18n: PascalI18n): string {
 }
 
 export function ViewTabs({ pane, className }: { pane: ViewPaneIndex; className?: string }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const layout = useActiveViewLayout()
   const views = useEditorViews()
   const pinnedViews = useEditor((s) => s.pinnedViews)
@@ -175,7 +175,7 @@ const GROUND_MODES = [
  * a level at grade or only partly below it.
  */
 export function GroundModeToggle() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const belowGrade = useViewer((s) => s.belowGrade)
   const gradeStanding = useViewer((s) => s.gradeStanding)
   const groundWindowVeiled = useViewer((s) => s.groundWindowVeiled)
@@ -228,7 +228,7 @@ export function GroundModeToggle() {
 
 /** Split toggle and, split, the swap — at the right end of the last pane's bar. */
 function SplitControls() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const split = useActiveViewLayout().split
   return (
     <div className={GROUP}>
@@ -331,7 +331,7 @@ function MoreViewsMenu({
   current: string
   views: EditorViewDescriptor[]
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const pinnedViews = useEditor((s) => s.pinnedViews)
   const setPaneView = useEditor((s) => s.setPaneView)
   const setViewPinned = useEditor((s) => s.setViewPinned)

@@ -6,7 +6,7 @@ import {
   type RoofNode,
   type RoofSegmentNode,
   sceneRegistry,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { PanelSection, SliderControl } from '@fabrics/editor'
@@ -35,7 +35,7 @@ export function DormerPositionSection({
   previewProp: (updates: Partial<DormerNode>) => void
   commitProp: (updates: Partial<DormerNode>) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const px = node.position[0]
   const py = node.position[1]
   const pz = node.position[2]

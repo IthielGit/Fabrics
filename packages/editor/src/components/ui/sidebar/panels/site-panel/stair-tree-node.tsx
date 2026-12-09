@@ -1,4 +1,4 @@
-import { type AnyNodeId, type StairNode, type StairSegmentNode, useScene, usePascalI18n} from '@fabrics/core'
+import { type AnyNodeId, type StairNode, type StairSegmentNode, useScene, useEditorI18n} from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { AnimatePresence } from 'motion/react'
 import Image from '../../../image'
@@ -21,7 +21,7 @@ export const StairTreeNode = memo(function StairTreeNode({
   depth,
   isLast,
 }: StairTreeNodeProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [isEditing, setIsEditing] = useState(false)
   const [expanded, setExpanded] = useState(false)
   const isVisible = useScene((s) => s.nodes[nodeId]?.visible !== false)
@@ -160,7 +160,7 @@ function StairSegmentTreeNode({
   depth: number
   isLast?: boolean
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [isEditing, setIsEditing] = useState(false)
   const isSelected = useViewer((state) => state.selection.selectedIds.includes(node.id))
   const isHovered = useViewer((state) => state.hoveredId === node.id)

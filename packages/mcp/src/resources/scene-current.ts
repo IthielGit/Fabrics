@@ -2,18 +2,18 @@ import type { McpServer } from '@modelcontextprotocol/server'
 import type { SceneOperations } from '../operations'
 
 /**
- * `pascal://scene/current` — full `{ nodes, rootNodeIds, collections }` snapshot.
+ * `fabrics://scene/current` — full `{ nodes, rootNodeIds, collections }` snapshot.
  *
  * Static URI (not a template). MIME `application/json`.
  */
 export function registerSceneCurrent(server: McpServer, bridge: SceneOperations): void {
   server.registerResource(
     'scene-current',
-    'pascal://scene/current',
+    'fabrics://scene/current',
     {
       title: 'Current scene',
       description:
-        'Complete snapshot of the live Pascal scene: nodes dict, rootNodeIds, collections.',
+        'Complete snapshot of the live Fabrics scene: nodes dict, rootNodeIds, collections.',
       mimeType: 'application/json',
     },
     async (uri) => ({

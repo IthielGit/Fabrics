@@ -15,7 +15,7 @@ const node = (id: string, type: string, parentId: string | null = null) =>
   }) as unknown as AnyNode
 
 function identity(object: THREE.Object3D, id: string) {
-  object.userData = { pascalId: id }
+  object.userData = { sceneNodeId: id }
   return object
 }
 
@@ -152,8 +152,8 @@ test('material groups retain their surface owner and semantic subpart', () => {
   )
   mesh.userData = {
     surfaceNodeIds: [child.id, child.id, owner.id, owner.id, owner.id, owner.id],
-    pascalIfcRole: 'railing',
-    pascalIfcParts: [
+    fabricsIfcRole: 'railing',
+    fabricsIfcParts: [
       { start: 0, count: 6, role: 'railing' },
       { start: 6, count: 30, role: 'handrail' },
     ],

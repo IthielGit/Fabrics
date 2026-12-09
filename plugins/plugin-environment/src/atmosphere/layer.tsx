@@ -22,7 +22,7 @@ export default function AtmosphereLayer(props: AtmosphereLayerProps) {
   const weatherSettings = useEnvironmentStore((state) => state.weatherSettings)
   const installed = useScene(
     (state) =>
-      !state.hasExplicitPluginInstallState || state.installedPlugins.includes('pascal:environment'),
+      !state.hasExplicitPluginInstallState || state.installedPlugins.includes('fabrics:environment'),
   )
   const model = useEnvironmentStore((state) => state.skySettings.provider)
   const weatherActive = weatherRequiresSky(weatherSettings)

@@ -94,7 +94,7 @@ export const pipeConnectTool = {
   runsIn: 'operation' as const,
 }
 export const builtinAgentTools = {
-  pluginId: 'pascal:core',
+  pluginId: 'fabrics:core',
   apiVersion: 1,
   version: '1.1.2',
   tools: [

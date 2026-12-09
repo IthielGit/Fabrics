@@ -118,7 +118,7 @@ export function buildWallSpoutGeometry(n: WallSpoutNode, ctx?: GeometryContext) 
       const finish = spoutFinishProperties[color.toLowerCase()]
       if (finish) {
         mat = mat.clone()
-        delete mat.userData.__pascalCachedMaterial
+        delete mat.userData.__fabricsCachedMaterial
         Object.assign(mat, finish)
       }
       materials.set(slot, mat)

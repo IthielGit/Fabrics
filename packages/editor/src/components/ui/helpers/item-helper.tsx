@@ -1,4 +1,4 @@
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import type { ContinuationContext } from '../../../lib/continuation'
 import type { HudTitle } from '../../../lib/hud-title'
 import type { SnapContext } from '../../../lib/snapping-mode'
@@ -34,7 +34,7 @@ export function ItemHelper({
   extraHints = [],
   replacesPlace = false,
 }: ItemHelperProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <ContextualHelperPanel
       continuationContext={continuationContext}

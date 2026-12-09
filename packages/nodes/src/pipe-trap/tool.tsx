@@ -1,6 +1,6 @@
 'use client'
 
-import { emitter, type GridEvent, PipeTrapNode, usePascalI18n, useScene } from '@fabrics/core'
+import { emitter, type GridEvent, PipeTrapNode, useEditorI18n, useScene } from '@fabrics/core'
 import {
   isGridSnapActive,
   isMagneticSnapActive,
@@ -32,7 +32,7 @@ function snap(value: number, step: number): number {
  * tool then draws the trap arm off the outlet toward the vent.
  */
 const PipeTrapTool = () => {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const activeLevelId = useViewer((s) => s.selection.levelId)
   const toolDefaults = useEditor((s) => s.toolDefaults['pipe-trap'])
   const [cursor, setCursor] = useState<[number, number, number] | null>(null)

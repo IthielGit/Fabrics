@@ -929,7 +929,7 @@ function RiverPointMarker({
           toneMapped={false}
         />
       </mesh>
-      {/* Pascal's main raycaster picks layer 0; only the visuals use the overlay layer. */}
+      {/* Fabrics's main raycaster picks layer 0; only the visuals use the overlay layer. */}
       {onPointerDown ? (
         <mesh
           onPointerDown={onPointerDown}

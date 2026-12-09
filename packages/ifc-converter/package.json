@@ -1,7 +1,7 @@
 {
   "name": "@fabrics/ifc-converter",
   "version": "1.1.5",
-  "description": "IFC → Pascal scene-graph conversion. Pure logic — no DOM, no React.",
+  "description": "IFC → Fabrics scene-graph conversion. Pure logic — no DOM, no React.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -36,12 +36,5 @@
     "@fabrics/typescript-config": "*",
     "typescript": "7.0.2"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/pascalorg/editor.git",
-    "directory": "packages/ifc-converter"
-  },
-  "license": "MIT",
-  "homepage": "https://github.com/pascalorg/editor/tree/main/packages/ifc-converter#readme",
-  "bugs": "https://github.com/pascalorg/editor/issues"
+  "license": "MIT"
 }

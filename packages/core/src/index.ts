@@ -833,7 +833,7 @@ export {
   unregisterLibraryMaterials,
 } from './material-library'
 export * from './node-slots'
-export { matchPascalMaterial, type PascalMaterialHints } from './procedural-items/library-colors'
+export { matchFabricsMaterial, type FabricsMaterialHints } from './procedural-items/library-colors'
 export type {
   FloorPlacedFootprint,
   FloorPlacedFootprintContext,

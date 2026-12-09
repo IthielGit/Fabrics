@@ -14,7 +14,7 @@ import type { SectionLineElement } from '../../types/document'
 import { Button } from '@fabrics/viewer/primitives'
 import ViewDrawing from './ViewDrawing'
 import { useSheetView } from './useSheetView'
-import { useRoofPlans } from '../../pascal/useRoofPlans'
+import { useRoofPlans } from '../../editor-host/useRoofPlans'
 import ViewsPdfDialog from './ViewsPdfDialog'
 
 const CARDINALS: Cardinal[] = ['N', 'E', 'S', 'O']

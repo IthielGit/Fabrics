@@ -96,31 +96,31 @@ describe('AssetUrl', () => {
 
     test('single origin allowlist accepts matching https URL', () => {
       if (!g.process?.env) return // browser-only runtime
-      g.process.env[ALLOWED_ORIGINS_ENV] = 'https://cdn.pascal.app'
-      expect(isValid('https://cdn.pascal.app/a.glb')).toBe(true)
-      expect(isValid('https://cdn.pascal.app/deep/path?q=1')).toBe(true)
+      g.process.env[ALLOWED_ORIGINS_ENV] = 'https://cdn.example.com'
+      expect(isValid('https://cdn.example.com/a.glb')).toBe(true)
+      expect(isValid('https://cdn.example.com/deep/path?q=1')).toBe(true)
     })
 
     test('single origin allowlist rejects non-matching https URL', () => {
       if (!g.process?.env) return
-      g.process.env[ALLOWED_ORIGINS_ENV] = 'https://cdn.pascal.app'
+      g.process.env[ALLOWED_ORIGINS_ENV] = 'https://cdn.example.com'
       expect(isValid('https://cdn.other.com/a.glb')).toBe(false)
       expect(isValid('https://attacker.example.com/x')).toBe(false)
     })
 
     test('multi-origin allowlist accepts any listed origin', () => {
       if (!g.process?.env) return
-      g.process.env[ALLOWED_ORIGINS_ENV] = 'https://cdn.pascal.app, https://assets.pascal.app'
-      expect(isValid('https://cdn.pascal.app/a.glb')).toBe(true)
-      expect(isValid('https://assets.pascal.app/tex.webp')).toBe(true)
+      g.process.env[ALLOWED_ORIGINS_ENV] = 'https://cdn.example.com, https://assets.example.com'
+      expect(isValid('https://cdn.example.com/a.glb')).toBe(true)
+      expect(isValid('https://assets.example.com/tex.webp')).toBe(true)
       expect(isValid('https://third.example.com/x')).toBe(false)
     })
 
     test('allowlist ignores trailing / in URL path (origin match only)', () => {
       if (!g.process?.env) return
-      g.process.env[ALLOWED_ORIGINS_ENV] = 'https://cdn.pascal.app'
-      expect(isValid('https://cdn.pascal.app/')).toBe(true)
-      expect(isValid('https://cdn.pascal.app')).toBe(true)
+      g.process.env[ALLOWED_ORIGINS_ENV] = 'https://cdn.example.com'
+      expect(isValid('https://cdn.example.com/')).toBe(true)
+      expect(isValid('https://cdn.example.com')).toBe(true)
     })
 
     test('empty allowlist behaves like unset', () => {
@@ -131,7 +131,7 @@ describe('AssetUrl', () => {
 
     test('allowlist does not restrict non-https schemes', () => {
       if (!g.process?.env) return
-      g.process.env[ALLOWED_ORIGINS_ENV] = 'https://cdn.pascal.app'
+      g.process.env[ALLOWED_ORIGINS_ENV] = 'https://cdn.example.com'
       // these should still pass because they match earlier scheme-based branches
       expect(isValid('asset://x')).toBe(true)
       expect(isValid('blob:https://example.com/abc')).toBe(true)
@@ -142,7 +142,7 @@ describe('AssetUrl', () => {
 
     test('allowlist cannot be bypassed with a scheme-relative URL', () => {
       if (!g.process?.env) return
-      g.process.env[ALLOWED_ORIGINS_ENV] = 'https://cdn.pascal.app'
+      g.process.env[ALLOWED_ORIGINS_ENV] = 'https://cdn.example.com'
       expect(isValid('//evil.example/x.png')).toBe(false)
       expect(isValid('/\\evil.example/x.png')).toBe(false)
       expect(isValid('/assets/x.png')).toBe(true)
@@ -150,27 +150,27 @@ describe('AssetUrl', () => {
 
     test('allowlist rejects subdomain spoofing', () => {
       if (!g.process?.env) return
-      g.process.env[ALLOWED_ORIGINS_ENV] = 'https://cdn.pascal.app'
-      expect(isValid('https://cdn.pascal.app.evil.com/x')).toBe(false)
-      expect(isValid('https://evil.com/cdn.pascal.app')).toBe(false)
+      g.process.env[ALLOWED_ORIGINS_ENV] = 'https://cdn.example.com'
+      expect(isValid('https://cdn.example.com.evil.com/x')).toBe(false)
+      expect(isValid('https://evil.com/cdn.example.com')).toBe(false)
     })
 
     test('allowlist respects ports', () => {
       if (!g.process?.env) return
-      g.process.env[ALLOWED_ORIGINS_ENV] = 'https://cdn.pascal.app:8443'
-      expect(isValid('https://cdn.pascal.app:8443/x')).toBe(true)
-      expect(isValid('https://cdn.pascal.app/x')).toBe(false)
+      g.process.env[ALLOWED_ORIGINS_ENV] = 'https://cdn.example.com:8443'
+      expect(isValid('https://cdn.example.com:8443/x')).toBe(true)
+      expect(isValid('https://cdn.example.com/x')).toBe(false)
     })
 
     test('entries with a trailing slash, uppercase or :443 still admit scene assets on that CDN', () => {
       if (!g.process?.env) return
       for (const entry of [
-        'https://cdn.pascal.app/',
-        'HTTPS://CDN.PASCAL.APP',
-        'https://cdn.pascal.app:443',
+        'https://cdn.example.com/',
+        'HTTPS://CDN.EXAMPLE.COM',
+        'https://cdn.example.com:443',
       ]) {
         g.process.env[ALLOWED_ORIGINS_ENV] = entry
-        const guide = GuideNode.safeParse({ url: 'https://cdn.pascal.app/plans/ground.png' })
+        const guide = GuideNode.safeParse({ url: 'https://cdn.example.com/plans/ground.png' })
         expect([entry, guide.success]).toEqual([entry, true])
         expect([entry, isValid('https://cdn.other.com/a.glb')]).toEqual([entry, false])
       }
@@ -180,9 +180,9 @@ describe('AssetUrl', () => {
       if (!g.process?.env) return
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
       try {
-        for (const value of ['   ', ' , ', 'cdn.pascal.app']) {
+        for (const value of ['   ', ' , ', 'cdn.example.com']) {
           g.process.env[ALLOWED_ORIGINS_ENV] = value
-          expect([value, isValid('https://cdn.pascal.app/a.glb')]).toEqual([value, false])
+          expect([value, isValid('https://cdn.example.com/a.glb')]).toEqual([value, false])
           expect([value, isValid('asset://x')]).toEqual([value, true])
         }
       } finally {
@@ -279,8 +279,8 @@ describe('allowedOriginsFrom', () => {
       expect([...(allowedOriginsFrom(raw) ?? [])]).toEqual(['https://cdn.example.com'])
       const lines = warn.mock.calls.map((args) => String(args[0]))
       expect(lines).toEqual([
-        '[pascal] asset_allowlist_entry_credentials_dropped {"index":0}',
-        '[pascal] asset_allowlist_entry_ignored {"index":1,"reason":"wildcard_not_supported"}',
+        '[fabrics] asset_allowlist_entry_credentials_dropped {"index":0}',
+        '[fabrics] asset_allowlist_entry_ignored {"index":1,"reason":"wildcard_not_supported"}',
       ])
       for (const line of lines) expect(line).not.toContain('hunter2')
     } finally {
@@ -296,8 +296,8 @@ describe('allowedOriginsFrom', () => {
       allowedOriginsFrom(raw)
       const lines = warn.mock.calls.map((args) => String(args[0]))
       expect(lines).toEqual([
-        '[pascal] asset_allowlist_entry_ignored {"index":1,"reason":"scheme_not_allowed"}',
-        '[pascal] asset_allowlist_entry_ignored {"index":2,"reason":"scheme_not_allowed"}',
+        '[fabrics] asset_allowlist_entry_ignored {"index":1,"reason":"scheme_not_allowed"}',
+        '[fabrics] asset_allowlist_entry_ignored {"index":2,"reason":"scheme_not_allowed"}',
       ])
       for (const line of lines) expect(line).not.toContain('secret')
 
@@ -316,7 +316,7 @@ describe('allowedOriginsFrom', () => {
       expect(allowedOriginsFrom('')).toBeUndefined()
       expect(allowedOriginsFrom('   ')?.size).toBe(0)
       expect(warn.mock.calls.map((args) => String(args[0]))).toEqual([
-        '[pascal] asset_allowlist_has_no_valid_entries: no origin is permitted',
+        '[fabrics] asset_allowlist_has_no_valid_entries: no origin is permitted',
       ])
     } finally {
       warn.mockRestore()
@@ -329,16 +329,16 @@ describe('allowedOriginsFrom', () => {
     const original = g.process.env[ALLOWED_ORIGINS_ENV]
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     try {
-      g.process.env[ALLOWED_ORIGINS_ENV] = 'http://cdn.pascal.app, http://assets.pascal.app'
-      expect(isValid('https://cdn.pascal.app/a.glb')).toBe(false)
-      expect(isValid('https://assets.pascal.app/b.glb')).toBe(false)
+      g.process.env[ALLOWED_ORIGINS_ENV] = 'http://cdn.example.com, http://assets.example.com'
+      expect(isValid('https://cdn.example.com/a.glb')).toBe(false)
+      expect(isValid('https://assets.example.com/b.glb')).toBe(false)
       expect(warn.mock.calls.map((args) => String(args[0]))).toEqual([
-        '[pascal] asset_allowlist_has_no_https_entries: scene asset URLs accept only https: origins, so every one is rejected (safeFetch still fetches the listed http: origins)',
+        '[fabrics] asset_allowlist_has_no_https_entries: scene asset URLs accept only https: origins, so every one is rejected (safeFetch still fetches the listed http: origins)',
       ])
 
       warn.mockClear()
-      g.process.env[ALLOWED_ORIGINS_ENV] = 'http://cdn.pascal.app, https://assets.pascal.app'
-      expect(isValid('https://assets.pascal.app/b.glb')).toBe(true)
+      g.process.env[ALLOWED_ORIGINS_ENV] = 'http://cdn.example.com, https://assets.example.com'
+      expect(isValid('https://assets.example.com/b.glb')).toBe(true)
       expect(warn).not.toHaveBeenCalled()
     } finally {
       warn.mockRestore()

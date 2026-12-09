@@ -4,7 +4,7 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## État actuel
 
-- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes), U1 (doublons visibles), U2 (une seule installation npm, déménagement, `@fabrics/*`), U3 (Vitest + oxlint pour tout le code, bun et Biome retirés), U4 (une seule mise en forme des unités), U5a (écriture directe dans la scène), U5b (objets natifs), U5c (géométrie en double), U5d (pièces et contrôles), U5e (nomenclatures, versions), U5f (lecture du plan), U6 (éditeur de plan unique : exports depuis le dessin des vues, plus de chemin retour, Konva réservé aux Visuels, niveau actif, raccourcis, un seul moteur de cotes), U7 (un seul historique, un seul enregistrement), U8 (un seul catalogue de textes Lingui), U9 (interface : composants de base, thème, code recopié et code mort). Suite : U10, essai à la fin (demande de l'utilisateur) ; mise en ligne à préparer avant l'essai final (commande de build Cloudflare).
+- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes), U1 (doublons visibles), U2 (une seule installation npm, déménagement, `@fabrics/*`), U3 (Vitest + oxlint pour tout le code, bun et Biome retirés), U4 (une seule mise en forme des unités), U5a (écriture directe dans la scène), U5b (objets natifs), U5c (géométrie en double), U5d (pièces et contrôles), U5e (nomenclatures, versions), U5f (lecture du plan), U6 (éditeur de plan unique : exports depuis le dessin des vues, plus de chemin retour, Konva réservé aux Visuels, niveau actif, raccourcis, un seul moteur de cotes), U7 (un seul historique, un seul enregistrement), U8 (un seul catalogue de textes Lingui), U9 (interface : composants de base, thème, code recopié et code mort), U10 (renommage final, gardes bloquantes). Reste : essai complet de l'utilisateur dans le navigateur, puis mise en ligne avec son accord.
 - **Jalon précédent :** M24 Contrôles qualité, performance et sécurité (gate G7), en cours depuis le 2026-11-28 (plan replanifié : `docs/phases/M24-plan.md`, décisions `M24-decisions.md`). Fait : contrôles (24.1), imports et exports sûrs (24.2), ne rien perdre (24.3, sauvegarde, journal d'audit). **Reste** (plan à six sous-lots, `docs/03-ROADMAP.md`) : 24.4 plans d'essai et anti-régression, 24.5 performance (seuils D24-1), 24.6 revue et gate G7. **À faire de l'utilisateur** : lancer `supabase/m24-audit.sql` dans Supabase ; valider D24-1 à D24-9. M23 Bibliothèque de prix et DQE **terminé et validé par l'utilisateur le 2026-11-27 : gate G6 validé** ; contrôle des scripts SQL ajouté à `npm run check:all` (PGlite). M22 Échanges IFC **terminé et validé par l'utilisateur le 2026-11-24** (essai dans le navigateur et HOUSE-01 dans 2 visionneuses : **gate G5 validé**). M21 : sous-lots faits, essai de l'utilisateur OK le 2026-11-24 ; **gate G4 encore ouvert** (revue d'un métreur à faire). M20 : tous les sous-lots faits, essai de l'utilisateur OK le 2026-11-23 ; **gate G3 encore ouvert** (mesure à la règle confirmée et revue d'un professionnel à faire). M19 terminé, **gate G2 validé PASS par l'utilisateur le 2026-11-21**.
 - **Branche :** tout le travail se fait sur la branche `pascal` (commit + push sur `pascal`). `main` est la version en ligne : chaque push la redéploie. On fusionne `pascal` dans `main` seulement avec l'accord explicite de l'utilisateur, après un `npm run check:all` réussi (mises à jour M17 → M24 mises en production le 2026-12-04, correctifs le 2026-12-05).
 - **Lot Performance :** lots 1 et 2 faits (lot 2 le 2026-12-04, essai de l'utilisateur à faire) ; lot 3 remis à plus tard (voir « Idées »).
@@ -54,6 +54,33 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 | M25 Assistant IA (G8) | à faire | |
 
 ## Journal
+
+### 2026-12-09 — M24 bis · U10 Renommage final et gardes bloquantes : fait (essai de l'utilisateur à faire)
+
+- **Renommage.** Plus aucun « pascal » dans le code, les tests, les extensions, les scripts ni les textes :
+  `src/pascal/` → `src/editor-host/`, `PascalEditorPage` → `PlanEditorPage`, `usePascalI18n` → `useEditorI18n`,
+  ponts de la scène en `scene*` (`sceneQuantities`, `sceneTargets`…), suivi de l'assistant en `follow-agent`,
+  textes `fabrics.planEditor.*` (56 fichiers renommés, environ 1 070 modifiés).
+- **Valeurs figées (écart au plan, voulu).** Gardées telles quelles car déjà enregistrées dans des projets ou des
+  fichiers : format `pascal-scene` des projets Plan (Supabase), préfixe des GlobalId IFC, `metadata.pascalNodeId`,
+  graines aléatoires de l'environnement, fournisseur de cartes `pascal-map`, format `pascal-road-network`,
+  ancienne adresse `/p/:id/pascal` (redirigée), notices de droit d'auteur, liens de crédit et paquet npm externe
+  `@pascal-app/lingo`. Liste justifiée : `NAMING_FROZEN` (`scripts/check-unified.mjs`).
+- **IFC.** Le groupe de propriétés d'identité de scène s'appelle `FabricsScene` (Fabrics écrit déjà un groupe
+  `Fabrics` sur les mêmes objets) ; les fichiers exportés avant U10 (groupes `Pascal`, `PascalCollection`) restent
+  lus (`ifc-converter/src/legacy-names.ts`). Référence IFC réécrite : seuls le logiciel, l'organisation et ce nom
+  changent ; identifiants des objets, métrés et DQE identiques.
+- **Fichiers de l'éditeur servis par le site.** Objets 3D, matières, sons et icônes se chargeaient encore depuis
+  le serveur de l'éditeur d'origine ; ils viennent maintenant de `public/` (`assetsOrigin()`).
+- **Retirés.** Module `cli` (client des services hébergés d'origine, utilisé par aucun module), dossier `i18n/` à
+  la racine (plus utilisé), reste Next.js (`BASE_URL`), champs `repository` des modules.
+- **Gardes.** Toutes bloquantes : unités, nommage (étendue aux tests, extensions, scripts), capacités, valeurs
+  par défaut ; doublons sans nouveau clone (référence jscpd réécrite : mêmes blocs, noms changés). Registre des
+  capacités : propriétaires `@fabrics/*` ou `src/`.
+- **Effet visible.** Quelques réglages d'affichage de l'éditeur mémorisés par le navigateur (disposition des
+  panneaux, son coupé…) reviennent une fois à leur valeur par défaut.
+- **Documents.** CLAUDE.md, architecture (nouvelle arborescence), installation, ADR 0008, mémoire.
+- `npm run build`, `npm run lint`, `npm test` (3 310) et `npm run check:unified` passent.
 
 ### 2026-12-09 — M24 bis · U9 Interface : fait
 

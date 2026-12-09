@@ -40,7 +40,7 @@ export async function submitPointAsk(submit: PointAskSubmit): Promise<PointAskSu
     return {
       ok: false,
       code: 'error',
-      message: error instanceof Error ? error.message : 'Pascal could not take this ask.',
+      message: error instanceof Error ? error.message : 'Fabrics could not take this ask.',
     }
   }
 }

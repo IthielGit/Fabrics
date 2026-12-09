@@ -1,13 +1,13 @@
 /**
- * Toitures et escaliers des plans Fabrics ↔ nœuds natifs de Pascal (M19 B6) : visibles et modifiables
- * dans la 3D de Pascal, et toujours métrés par les règles validées de Fabrics.
+ * Toitures et escaliers des plans Fabrics ↔ nœuds natifs de Fabrics (M19 B6) : visibles et modifiables
+ * dans la 3D de Fabrics, et toujours métrés par les règles validées de Fabrics.
  *
  * Aller : un élément devient un nœud `roof` (+ un `roof-segment`) ou `stair` (+ ses `stair-segment`) ;
  * l'élément d'origine est gardé dans `metadata.fabrics.element` (longueurs en m).
- * Retour : l'élément est recalculé depuis la géométrie de Pascal ; s'il n'a pas bougé (à 0,001 mm
+ * Retour : l'élément est recalculé depuis la géométrie de Fabrics ; s'il n'a pas bougé (à 0,001 mm
  * près), l'élément d'origine est rendu tel quel (métrés de référence identiques) ; sinon les nouvelles
  * cotes sont prises. Une forme que Fabrics ne sait pas représenter (mansarde, pan découpé, escalier
- * hélicoïdal…) donne `null` : ses quantités viennent alors de `view/pascalQuantities.ts`.
+ * hélicoïdal…) donne `null` : ses quantités viennent alors de `view/sceneQuantities.ts`.
  */
 import { getRoofSegmentDeckReach, RoofNode, RoofSegmentNode, StairNode, StairSegmentNode } from '@fabrics/core'
 import type { RoofElement, StairElement } from '../../../types/document'
@@ -27,13 +27,13 @@ export interface RoofStairMeta extends FabricsNodeMeta {
   element: Record<string, unknown>
   /** Toiture : signe (x, z) de chaque sommet d'origine dans le repère du pan. */
   corners?: Vec2[]
-  /** Toiture : côté du contour parallèle au faîtage de Pascal. */
+  /** Toiture : côté du contour parallèle au faîtage de Fabrics. */
   ridgeSide?: number
 }
 
 const metaOf = (node: SceneNodeData | undefined) => node?.metadata?.fabrics as RoofStairMeta | undefined
 
-/** Rotation de Pascal (autour de y) : point local (x, z) → plan. */
+/** Rotation de Fabrics (autour de y) : point local (x, z) → plan. */
 function turn(x: number, z: number, yaw: number): Vec2 {
   const c = Math.cos(yaw)
   const s = Math.sin(yaw)
@@ -58,7 +58,7 @@ export function canConvertRoof(el: RoofElement): boolean {
   return el.shape === 'flat' || (el.pitch >= MIN_PITCH && el.pitch <= MAX_PITCH)
 }
 
-export function roofToPascal(
+export function roofToScene(
   el: RoofElement,
   place: { parentId: string; levelHeight: number },
   meta: FabricsNodeMeta,
@@ -75,7 +75,7 @@ export function roofToPascal(
   const center: Vec2 = [(p[0][0] + p[1][0] + p[2][0] + p[3][0]) / 4, (p[0][1] + p[1][1] + p[2][1] + p[3][1]) / 4]
   let yaw = Math.atan2(-(b[1] - a[1]) / width, (b[0] - a[0]) / width)
   const toLocal = (q: Vec2) => turn(q[0] - center[0], q[1] - center[1], -yaw)
-  // Un pan : le côté haut de Fabrics doit être en z négatif (côté haut de Pascal).
+  // Un pan : le côté haut de Fabrics doit être en z négatif (côté haut de Fabrics).
   if (el.shape === 'shed' && toLocal([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2])[1] > 0) yaw += Math.PI
   const corners = p.map((q) => toLocal(q).map((v) => (v >= 0 ? 1 : -1)) as Vec2)
   const d = mmToM(Math.max(0, el.overhang))
@@ -113,7 +113,7 @@ export function roofToPascal(
 const FABRICS_ROOF_SHAPES = new Set(['flat', 'shed', 'gable', 'hip'])
 
 /** Toiture convertie → élément Fabrics ; `null` si ce n'en est pas une, ou si Fabrics ne sait pas la représenter. */
-export function roofFromPascal(roof: SceneNodeData, nodes: Readonly<Record<string, SceneNodeData>>): RoofElement | null {
+export function roofFromScene(roof: SceneNodeData, nodes: Readonly<Record<string, SceneNodeData>>): RoofElement | null {
   const meta = metaOf(roof)
   if (!meta?.element || !meta.corners) return null
   const segments = (roof.children ?? []).map((id) => nodes[id]).filter((n) => n?.type === 'roof-segment')
@@ -165,11 +165,11 @@ function startLocal(el: Pick<StairElement, 'shape' | 'width' | 'length'>) {
 }
 
 /**
- * Escalier → nœud `stair` de Pascal et sa chaîne de volées et de paliers (repère de Pascal : volée
+ * Escalier → nœud `stair` de Fabrics et sa chaîne de volées et de paliers (repère de Fabrics : volée
  * montant vers +z, x vers la gauche de la montée). Droit : une volée. L : volée, palier, volée tournée.
  * U : volée, palier, palier du jour central (s'il y en a un), palier, volée revenant.
  */
-export function stairToPascal(
+export function stairToScene(
   el: StairElement,
   place: { parentId: string; rise: number },
   meta: FabricsNodeMeta,
@@ -221,7 +221,7 @@ export function stairToPascal(
 }
 
 /** Escalier converti → élément Fabrics ; `null` si ce n'en est pas un, ou si sa chaîne n'est pas droite, en L ou en U. */
-export function stairFromPascal(stair: SceneNodeData, nodes: Readonly<Record<string, SceneNodeData>>): StairElement | null {
+export function stairFromScene(stair: SceneNodeData, nodes: Readonly<Record<string, SceneNodeData>>): StairElement | null {
   const meta = metaOf(stair)
   if (!meta?.element || (stair.stairType ?? 'straight') !== 'straight') return null
   const segs = (stair.children ?? []).map((id) => nodes[id]).filter((n) => n?.type === 'stair-segment')
@@ -276,7 +276,7 @@ export function stairFromPascal(stair: SceneNodeData, nodes: Readonly<Record<str
 }
 
 // ---------------------------------------------------------------------------------------------
-// Plans enregistrés avant B6 : nœuds `fabrics:roof` / `fabrics:stair` → nœuds de Pascal
+// Plans enregistrés avant B6 : nœuds `fabrics:roof` / `fabrics:stair` → nœuds de Fabrics
 // ---------------------------------------------------------------------------------------------
 
 /** Altitude (mm), hauteur (mm) et niveau du dessus de chaque niveau de la scène, comme la vue Fabrics. */
@@ -301,7 +301,7 @@ function levelStack(nodes: Readonly<Record<string, SceneNodeData>>) {
 
 /**
  * Toitures (rectangulaires) et escaliers d'un plan enregistré avant B6 remplacés par des nœuds de
- * Pascal, à la même place dans l'arbre ; rien d'autre ne change. Même scène si rien à convertir.
+ * Fabrics, à la même place dans l'arbre ; rien d'autre ne change. Même scène si rien à convertir.
  */
 export function upgradeLegacyRoofsAndStairs(scene: { nodes: Record<string, SceneNodeData>; rootNodeIds: string[] }) {
   const legacy = Object.values(scene.nodes).filter((n) => n.type === 'fabrics:roof' || n.type === 'fabrics:stair')
@@ -323,10 +323,10 @@ export function upgradeLegacyRoofsAndStairs(scene: { nodes: Record<string, Scene
     let created: SceneNodeData[]
     if (type === 'roof') {
       if (!canConvertRoof(element)) continue
-      created = roofToPascal(element, { parentId: old.parentId, levelHeight: mmToM(info?.height ?? 0) }, meta)
+      created = roofToScene(element, { parentId: old.parentId, levelHeight: mmToM(info?.height ?? 0) }, meta)
     } else {
       const rise = info ? (info.above !== undefined ? info.above - info.elevation : info.height) : 2700
-      created = stairToPascal(element, { parentId: old.parentId, rise }, meta)
+      created = stairToScene(element, { parentId: old.parentId, rise }, meta)
     }
     delete nodes[old.id]
     for (const node of created) nodes[node.id] = node

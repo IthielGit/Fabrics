@@ -375,7 +375,7 @@ export default function AtmosphereControls() {
             <p className={META_CLASS}>
               {precipitationActive
                 ? 'Precipitation temporarily supplies its weather sky; the environment sky toggle stays off.'
-                : 'Pascal’s scene theme currently supplies the background.'}
+                : 'Fabrics’s scene theme currently supplies the background.'}
             </p>
           ) : null}
         </section>

@@ -13,7 +13,7 @@ import {
   WallNode as WallSchema,
 } from '@fabrics/core'
 import * as WebIFC from 'web-ifc'
-import { convertIfcToPascal } from '../src'
+import { convertIfcToFabrics } from '../src'
 import { buildIfcExport, ifcGuidFromSeed, isIfcGuid } from '../src/export'
 import { groupedElementsScene } from './export-scenes'
 import { expectWellFormedStep } from './export-step-check'
@@ -146,7 +146,7 @@ describe('Tessellated and grouped elements', () => {
   })
 
   test('re-imports in the same world position through the rotated building', async () => {
-    const scene = await convertIfcToPascal(new TextEncoder().encode(ifc), undefined, {
+    const scene = await convertIfcToFabrics(new TextEncoder().encode(ifc), undefined, {
       simplify: false,
       wasmPath,
     })

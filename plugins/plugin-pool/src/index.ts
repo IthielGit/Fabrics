@@ -21,7 +21,7 @@ import { poolStairDefinition } from './stair/core/definition'
  * hand-maintained union today; the registry derives it post-migration.
  */
 export const poolPlugin: Plugin = {
-  id: 'pascal:pool',
+  id: 'fabrics:pool',
   apiVersion: 1,
   nodes: [
     poolDefinition as unknown as AnyNodeDefinition,
@@ -40,14 +40,14 @@ export const poolPlugin: Plugin = {
 }
 
 export const poolHostPanel: PoolHostPanel = {
-  id: 'pascal:pool:catalog',
+  id: 'fabrics:pool:catalog',
   label: 'Pools',
   icon: { kind: 'url', src: POOL_ICON },
   component: () => import('./editor/panel'),
   pluginId: poolPlugin.id,
   description: 'Design and place swimming pools with animated water.',
   creator: {
-    name: 'Pascal',
+    name: 'Fabrics',
     url: 'https://github.com/pascalorg',
   },
   pluginUrl: 'https://github.com/pascalorg/plugin-pool',

@@ -1,7 +1,7 @@
-import type { PascalI18n } from '@fabrics/core'
+import type { EditorI18n } from '@fabrics/core'
 
 /** Display name of a built-in scene theme; unknown (plugin) themes keep their own name. */
-export function sceneThemeName(id: string, fallback: string, i18n: PascalI18n): string {
+export function sceneThemeName(id: string, fallback: string, i18n: EditorI18n): string {
   if (id === 'studio') return i18n._({ id: 'viewer.theme.studio', message: 'Studio' })
   if (id === 'paper') return i18n._({ id: 'viewer.theme.paper', message: 'Paper' })
   if (id === 'sunset') return i18n._({ id: 'viewer.theme.sunset', message: 'Sunset' })

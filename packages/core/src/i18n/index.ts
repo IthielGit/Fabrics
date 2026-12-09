@@ -13,7 +13,7 @@ export {
   createI18n,
   defaultI18n,
   getLocale,
-  type PascalI18n,
+  type EditorI18n,
   registerCompiledMessages,
   registerMessages,
   setLocale,
@@ -23,4 +23,4 @@ export {
   type TranslationParams,
   translate,
 } from './registry'
-export { PascalI18nProvider, useLocale, usePascalI18n } from './use-translate'
+export { EditorI18nProvider, useLocale, useEditorI18n } from './use-translate'

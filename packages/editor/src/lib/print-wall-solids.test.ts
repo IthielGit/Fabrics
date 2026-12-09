@@ -82,7 +82,7 @@ describe('buildPrintableWallSolids', () => {
     expect(second.status).toBe('ready')
     expect(first.object).not.toBeNull()
     expect(second.object).not.toBeNull()
-    expect(first.object!.userData.pascalId).toBe(wall.id)
+    expect(first.object!.userData.sceneNodeId).toBe(wall.id)
     expectClosedBoxMeshes(first.object!)
 
     const bounds = new THREE.Box3().setFromObject(first.object!)

@@ -13,11 +13,11 @@ import {
 import type { AgentSurface, SceneGraph } from './cases'
 
 /**
- * `add_object`, the one way to author an object Pascal has no type for. Each new object says what
- * it stands in for (its reason, listed by verify_scene), so every one names a gap in Pascal; one
+ * `add_object`, the one way to author an object Fabrics has no type for. Each new object says what
+ * it stands in for (its reason, listed by verify_scene), so every one names a gap in Fabrics; one
  * on a floor shaped like a wall, or like a floor plate with no floor under it (a rug lies over
  * one), is refused with the tool to use; one named
- * after something Pascal builds gets a hint, not a refusal (a word gate once refused "entry door
+ * after something Fabrics builds gets a hint, not a refusal (a word gate once refused "entry door
  * pull handle (brass)", and the agent relabelled it until the label named nothing).
  *
  * The surfaces compile `code` before the operation runs; a case carries what that compile
@@ -214,7 +214,7 @@ const create = (
 ): AddObjectCase => ({
   name,
   scene: floorScene,
-  input: { code: CODE, reason: 'Pascal has no type for it.', ...input },
+  input: { code: CODE, reason: 'Fabrics has no type for it.', ...input },
   compiled: compiledSolid(size, mount, triangles),
   expect,
 })
@@ -225,7 +225,7 @@ export const ADD_OBJECT_CASES: AddObjectCase[] = [
   {
     name: 'an object given no host while the roof level is in view is refused, naming the storey it covers',
     scene: roofedFloorScene,
-    input: { code: CODE, name: 'Side table', reason: 'Pascal has no side table.' },
+    input: { code: CODE, name: 'Side table', reason: 'Fabrics has no side table.' },
     compiled: compiledSolid([0.5, 0.6, 0.5]),
     context: { activeLevelId: 'level_roof' },
     expect: { refusal: 'roof_level', mentions: ['"Side table"', 'level_0'] },
@@ -237,7 +237,7 @@ export const ADD_OBJECT_CASES: AddObjectCase[] = [
     input: {
       code: CODE,
       name: 'Chimney cap',
-      reason: 'Pascal has no chimney cap.',
+      reason: 'Fabrics has no chimney cap.',
       parentId: 'level_roof',
     },
     compiled: compiledSolid([0.6, 0.4, 0.6]),
@@ -248,7 +248,7 @@ export const ADD_OBJECT_CASES: AddObjectCase[] = [
     {
       name: 'Cornice',
       category: 'trim',
-      reason: 'Pascal has no cornice type.',
+      reason: 'Fabrics has no cornice type.',
       position: [3, 2.4, 1],
     },
     [6, 0.3, 0.4],
@@ -258,7 +258,7 @@ export const ADD_OBJECT_CASES: AddObjectCase[] = [
         name: 'Cornice',
         parentId: 'level_0',
         asset: { category: 'trim' },
-        metadata: { reason: 'Pascal has no cornice type.' },
+        metadata: { reason: 'Fabrics has no cornice type.' },
       },
     },
   ),
@@ -279,7 +279,7 @@ export const ADD_OBJECT_CASES: AddObjectCase[] = [
       code: CODE,
       name: 'Library wall',
       category: 'cabinet',
-      reason: 'Pascal has no library wall.',
+      reason: 'Fabrics has no library wall.',
       params: { width: 7.7, display: true },
     },
     compiled: compiledUnmeasured('clone'),
@@ -295,7 +295,7 @@ export const ADD_OBJECT_CASES: AddObjectCase[] = [
       code: CODE,
       name: 'Library wall',
       category: 'cabinet',
-      reason: 'Pascal has no library wall.',
+      reason: 'Fabrics has no library wall.',
     },
     compiled: compiledUnmeasured('json'),
     expect: { refusal: 'unmeasurable_object', mentions: ['"Library wall" cannot be measured'] },
@@ -356,7 +356,7 @@ export const ADD_OBJECT_CASES: AddObjectCase[] = [
       code: CODE,
       name: 'Fringed wool rug',
       category: 'rug',
-      reason: 'Pascal has no rug type.',
+      reason: 'Fabrics has no rug type.',
       position: [3, 0, 2.5],
     },
     compiled: compiledSolid(RUG),
@@ -369,7 +369,7 @@ export const ADD_OBJECT_CASES: AddObjectCase[] = [
       code: CODE,
       name: 'Fringed wool rug',
       category: 'rug',
-      reason: 'Pascal has no rug type.',
+      reason: 'Fabrics has no rug type.',
       position: [0.5, 0, 2.5],
     },
     compiled: compiledSolid(RUG),
@@ -382,7 +382,7 @@ export const ADD_OBJECT_CASES: AddObjectCase[] = [
       code: CODE,
       name: 'Fringed wool rug',
       category: 'rug',
-      reason: 'Pascal has no rug type.',
+      reason: 'Fabrics has no rug type.',
       position: [3, 0, 2.5],
     },
     compiled: compiledSolid(RUG),
@@ -400,7 +400,7 @@ export const ADD_OBJECT_CASES: AddObjectCase[] = [
       code: CODE,
       name: 'Fringed wool rug',
       category: 'rug',
-      reason: 'Pascal has no rug type.',
+      reason: 'Fabrics has no rug type.',
       position: [12, 0, 2.5],
     },
     compiled: compiledSolid(RUG),
@@ -413,7 +413,7 @@ export const ADD_OBJECT_CASES: AddObjectCase[] = [
       code: CODE,
       name: 'Terrace',
       category: 'deck',
-      reason: 'Pascal has no deck type.',
+      reason: 'Fabrics has no deck type.',
       position: [-0.9, 0, 2.5],
     },
     compiled: compiledSolid(RUG),
@@ -435,7 +435,7 @@ export const ADD_OBJECT_CASES: AddObjectCase[] = [
       code: CODE,
       name: 'Fringed wool rug',
       category: 'rug',
-      reason: 'Pascal has no rug type.',
+      reason: 'Fabrics has no rug type.',
       position: [3, 0, 2.5],
     },
     compiled: compiledSolid(RUG),
@@ -448,7 +448,7 @@ export const ADD_OBJECT_CASES: AddObjectCase[] = [
       code: CODE,
       name: 'Fringed wool rug',
       category: 'rug',
-      reason: 'Pascal has no rug type.',
+      reason: 'Fabrics has no rug type.',
       position: [3, 0, 2.5],
     },
     compiled: compiledSolid(RUG),
@@ -468,7 +468,7 @@ export const ADD_OBJECT_CASES: AddObjectCase[] = [
       code: CODE,
       name: 'Fringed wool rug',
       category: 'rug',
-      reason: 'Pascal has no rug type.',
+      reason: 'Fabrics has no rug type.',
       position: [4, 0, 0.7],
     },
     compiled: compiledSolid(RUG),
@@ -486,7 +486,7 @@ export const ADD_OBJECT_CASES: AddObjectCase[] = [
       code: CODE,
       name: 'Fringed wool rug',
       category: 'rug',
-      reason: 'Pascal has no rug type.',
+      reason: 'Fabrics has no rug type.',
       position: [4, 0, 0.7],
       rotation: 90,
     },
@@ -547,10 +547,10 @@ export const ADD_OBJECT_CASES: AddObjectCase[] = [
     expect: { result: { nodeId: 'item_screen' }, node: { rotation: [0, 0, 0], side: 'back' } },
   },
   create(
-    'a name naming a Pascal type is built, with a hint naming the tool for it',
+    'a name naming a Fabrics type is built, with a hint naming the tool for it',
     { name: 'Spiral staircase', category: 'stair' },
     [1.6, 2.8, 1.6],
-    { result: { mount: 'floor' }, mentions: ['is something Pascal builds: create_stair'] },
+    { result: { mount: 'floor' }, mentions: ['is something Fabrics builds: create_stair'] },
   ),
   create(
     'a type word that only qualifies the name is built',

@@ -1,4 +1,4 @@
-import { type AnyNodeId, type ElevatorNode, useScene, usePascalI18n } from '@fabrics/core'
+import { type AnyNodeId, type ElevatorNode, useScene, useEditorI18n } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import Image from '../../../image'
 import { memo, useCallback, useState } from 'react'
@@ -18,7 +18,7 @@ export const ElevatorTreeNode = memo(function ElevatorTreeNode({
   depth,
   isLast,
 }: ElevatorTreeNodeProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [isEditing, setIsEditing] = useState(false)
   const isVisible = useScene((s) => s.nodes[nodeId]?.visible !== false)
   const node = useScene((s) => s.nodes[nodeId] as ElevatorNode | undefined)

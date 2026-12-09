@@ -13,8 +13,8 @@ import { XR_PANEL_RENDER_ORDER, XR_WAND_THEME } from './theme'
 import { useSpatialScroll } from './spatial-scroll'
 
 declare global {
-  var __pascalXRHoveredTarget: string | undefined
-  var __pascalXRLastPointerEvent: string | undefined
+  var __fabricsXRHoveredTarget: string | undefined
+  var __fabricsXRLastPointerEvent: string | undefined
 }
 
 const { accent, accentLine, border, disabled: disabledColor, muted, panel, text } = XR_WAND_THEME
@@ -91,7 +91,7 @@ export function SpatialButton({
           if (useXRPlayerMode.getState().inputLocked) return
           if (scroll) return
           if (process.env.NODE_ENV === 'development') {
-            globalThis.__pascalXRLastPointerEvent = `click:${name ?? ''}`
+            globalThis.__fabricsXRLastPointerEvent = `click:${name ?? ''}`
           }
           if (!disabled) onClick?.()
         }}
@@ -108,7 +108,7 @@ export function SpatialButton({
           }
           event.object.setPointerCapture?.(event.pointerId)
           if (process.env.NODE_ENV === 'development') {
-            globalThis.__pascalXRLastPointerEvent = `down:${name ?? ''}`
+            globalThis.__fabricsXRLastPointerEvent = `down:${name ?? ''}`
           }
           if (!disabled) setPressed(true)
         }}
@@ -116,20 +116,20 @@ export function SpatialButton({
           if (disabled) return
           if (hoverLeaveTimer.current) clearTimeout(hoverLeaveTimer.current)
           setHovered(true)
-          if (process.env.NODE_ENV === 'development') globalThis.__pascalXRHoveredTarget = name
+          if (process.env.NODE_ENV === 'development') globalThis.__fabricsXRHoveredTarget = name
         }}
         onPointerLeave={() => {
           hoverLeaveTimer.current = setTimeout(() => setHovered(false), 75)
           setPressed(false)
-          if (globalThis.__pascalXRHoveredTarget === name) {
-            globalThis.__pascalXRHoveredTarget = undefined
+          if (globalThis.__fabricsXRHoveredTarget === name) {
+            globalThis.__fabricsXRHoveredTarget = undefined
           }
         }}
         onPointerUp={(event) => {
           event.stopPropagation()
           event.object.releasePointerCapture?.(event.pointerId)
           if (process.env.NODE_ENV === 'development') {
-            globalThis.__pascalXRLastPointerEvent = `up:${name ?? ''}`
+            globalThis.__fabricsXRLastPointerEvent = `up:${name ?? ''}`
           }
           setPressed(false)
         }}

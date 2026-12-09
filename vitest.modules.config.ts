@@ -38,7 +38,6 @@ export default mergeConfig(
       // leur version ESM et la même copie de three que le code (Node leur donnerait three en CommonJS).
       server: { deps: { inline: [/@react-three\//, /three-stdlib/, /suspend-react/, /troika-/, /maath/, /meshline/, /three-mesh-bvh/, /@pmndrs\//] } },
       projects: [
-        module('@fabrics/cli', 'packages/cli', ['src/**/*.test.{ts,tsx}']),
         module('@fabrics/core', 'packages/core', ['src/**/*.test.{ts,tsx}'], ['./test-setup.ts']),
         module('@fabrics/editor', 'packages/editor', ['src/**/*.test.{ts,tsx}']),
         module('@fabrics/geometry-script', 'packages/geometry-script', ['**/*.test.{ts,tsx}']),

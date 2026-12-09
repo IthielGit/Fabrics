@@ -13,7 +13,7 @@ import {
   getWallThickness,
   linearControlValueToMeters,
   metersToLinearUnit,
-  usePascalI18n,
+  useEditorI18n,
   type WallNode,
 } from '@fabrics/core'
 import { formatSceneLength } from '@fabrics/core/units'
@@ -134,7 +134,7 @@ function GridSection({
   onCommit: () => void
   onCancel: () => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <PanelSection title={title}>
       <Choice
@@ -273,7 +273,7 @@ export function CurtainWallPanel({
   onCommit,
   onCancel,
 }: Props) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const config = getCurtainWallConfig(node)
   const update = (patch: Partial<CurtainWallConfig>, preview = false) => {
     ;(preview ? onPreview : onUpdate)(getCurtainWallUpdate(node, patch))

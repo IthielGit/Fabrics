@@ -62,7 +62,7 @@ export default function ImportIfcDialog({ onImport, onOpen, onClose }: ImportIfc
       const bytes = new Uint8Array(await file.arrayBuffer())
       const [{ importIfc, importedPlanProject }, { locateWebIfcWasm }, { importReportHasIssues }] = await Promise.all([
         import('../../features/ifc/importIfc'),
-        import('../../pascal/webIfcWasm'),
+        import('../../editor-host/webIfcWasm'),
         import('../../features/ifc/importReport'),
       ])
       const result = await importIfc(bytes, {

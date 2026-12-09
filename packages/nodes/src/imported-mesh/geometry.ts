@@ -37,7 +37,7 @@ function importedMaterial(color: string, opacity: number): MeshStandardMaterial 
       roughness: 0.8,
       side: FrontSide,
     })
-    material.userData.__pascalCachedMaterial = true
+    material.userData.__fabricsCachedMaterial = true
     importedMaterials.set(key, material)
   }
   return material

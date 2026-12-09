@@ -6,16 +6,16 @@ import { filterSectionHits, SECTION_DEFAULTS } from '../../lib/section'
 /** A baked level (raised and shifted, as level stacking moves it) holding a wall, a ceiling and a sofa. */
 function bakedLevel() {
   const level = new THREE.Group()
-  level.userData = { pascalId: 'level_0', kind: 'level' }
+  level.userData = { sceneNodeId: 'level_0', kind: 'level' }
   level.position.set(10, 3, -5)
   const identity = new Map<string, THREE.Object3D>([['level_0', level]])
-  const add = (pascalId: string, kind: string) => {
+  const add = (sceneNodeId: string, kind: string) => {
     const node = new THREE.Group()
-    node.userData = { pascalId, kind }
+    node.userData = { sceneNodeId, kind }
     const mesh = new THREE.Mesh()
     node.add(mesh)
     level.add(node)
-    identity.set(pascalId, node)
+    identity.set(sceneNodeId, node)
     return mesh
   }
   const meshes = {

@@ -1,4 +1,4 @@
-export { usePascalWebXR, PascalWebXRButton } from './inline-session'
+export { usePlanWebXR, FabricsWebXRButton } from './inline-session'
 export {
   didXRButtonPressStart,
   isXRCancelPressed,
@@ -27,10 +27,10 @@ export {
   type EmulatedInputPose,
 } from './testing/emulator-ray'
 export type {
-  PascalXRBuildType,
-  PascalXRMepItem,
-  PascalXRRoofFeature,
-  PascalXRRoofFootprintSource,
-  PascalXRWandBindings,
+  FabricsXRBuildType,
+  FabricsXRMepItem,
+  FabricsXRRoofFeature,
+  FabricsXRRoofFootprintSource,
+  FabricsXRWandBindings,
 } from './wand/bindings'
-export { createPascalXRWandAdapter } from './wand/create-adapter'
+export { createFabricsXRWandAdapter } from './wand/create-adapter'

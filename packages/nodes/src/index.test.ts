@@ -26,7 +26,7 @@ describe('builtinPlugin', () => {
   afterEach(() => restoreRegistry())
 
   test('has the expected manifest shape', () => {
-    expect(builtinPlugin.id).toBe('pascal:core')
+    expect(builtinPlugin.id).toBe('fabrics:core')
     expect(builtinPlugin.apiVersion).toBe(1)
     expect(Array.isArray(builtinPlugin.nodes)).toBe(true)
   })
@@ -62,7 +62,7 @@ describe('builtinPlugin', () => {
     ['full', builtinPlugin],
     ['render', renderPlugin],
   ] as const)('%s entry registers every built-in kind exactly once', async (_entry, plugin) => {
-    expect(plugin.id).toBe('pascal:core')
+    expect(plugin.id).toBe('fabrics:core')
     expect(plugin.apiVersion).toBe(1)
     await loadPlugin(plugin)
     const kinds = plugin.nodes!.map((definition) => definition.kind)
@@ -103,7 +103,7 @@ describe('builtinPlugin', () => {
       expect(render.floorplanSiblingOverrides).toBeUndefined()
       expect(render.tool).toBeUndefined()
       expect(render.parametrics).toBeUndefined()
-      expect(Object.keys(render.extensions ?? {})).toEqual(['pascal:viewer'])
+      expect(Object.keys(render.extensions ?? {})).toEqual(['fabrics:viewer'])
     }
   })
 })
@@ -280,7 +280,7 @@ test.each([
       await loadPlugin(plugin)
       for (const [kind, definition] of nodeRegistry.entries()) {
         expect(expected.has(kind) || excluded.has(kind)).toBe(true)
-        expect(definition.extensions?.['pascal:viewer']).toEqual({
+        expect(definition.extensions?.['fabrics:viewer']).toEqual({
           family: expected.get(kind) ?? null,
         })
         expect(familyForNode({ type: kind } as never)).toBe(expected.get(kind))

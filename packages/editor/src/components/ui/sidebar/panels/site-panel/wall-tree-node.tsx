@@ -1,4 +1,4 @@
-import { type AnyNodeId, useScene, usePascalI18n, type WallNode } from '@fabrics/core'
+import { type AnyNodeId, useScene, useEditorI18n, type WallNode } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import Image from '../../../image'
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
@@ -19,7 +19,7 @@ export const WallTreeNode = memo(function WallTreeNode({
   depth,
   isLast,
 }: WallTreeNodeProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [expanded, setExpanded] = useState(false)
   const [isEditing, setIsEditing] = useState(false)
   const isVisible = useScene((s) => s.nodes[nodeId as AnyNodeId]?.visible !== false)

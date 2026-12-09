@@ -26,7 +26,7 @@ import {
   type StairSlabOpeningMode,
   type StairTopLandingMode,
   type StairType,
-  usePascalI18n,
+  useEditorI18n,
   useRegistryVersion,
   useScene,
 } from '@fabrics/core'
@@ -161,7 +161,7 @@ const STAIR_SLAB_OPENING_OPTIONS: { label: MessageDescriptor; value: StairSlabOp
 const DECK_DESTINATION_MIN_ELEVATION = 0.5
 
 export default function StairPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedId = useViewer((s) => s.selection.selectedIds[0])
   const selectedCount = useViewer((s) => s.selection.selectedIds.length)
   const unit = useViewer((s) => s.unit)

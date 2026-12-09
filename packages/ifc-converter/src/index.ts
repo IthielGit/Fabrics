@@ -46,17 +46,18 @@ export type {
   IfcConversionSimplificationOptions,
   IfcConversionSimplificationStats,
 } from './cleanup'
+import { isSceneIdentityPset } from './legacy-names'
 export { conversionReportHasIssues, type IfcConversionReport } from './geometry-validity'
 
-export type PascalNode = AnyNode
+export type SceneNodeOf = AnyNode
 
-export interface PascalSceneGraph {
+export interface FabricsSceneGraph {
   nodes: Record<AnyNodeId, AnyNode>
   rootNodeIds: AnyNodeId[]
   collections?: Record<string, Collection>
 }
 
-// Pascal's BaseNode.metadata is typed as `Record<string, unknown>` — an
+// Fabrics's BaseNode.metadata is typed as `Record<string, unknown>` — an
 // open object with unchecked values. The converter writes a fixed shape;
 // this typed accessor keeps dot-access ergonomics without spraying `as any`
 // through the post-processing loops. Read-side only — writes still inline
@@ -650,7 +651,7 @@ function wallHeightThicknessFromExtents(
   return null
 }
 
-type PascalPointTransform = (
+type ScenePointTransform = (
   scenePoint: number[],
   levelElevation: number,
 ) => [number, number, number]
@@ -730,7 +731,7 @@ function extractImportedMeshPrimitives(
           ]
           // `GetFlatMesh` does not use the same axes as the STEP placement
           // data read by `resolveWorldTransform`: web-ifc has already mapped
-          // IFC Z-up coordinates to (X, Z, -Y), which is Pascal's Y-up
+          // IFC Z-up coordinates to (X, Z, -Y), which is Fabrics's Y-up
           // right-handed frame. The default preset only removes the origin
           // offset and level elevation; negating the third axis again would
           // mirror the mesh.
@@ -890,20 +891,20 @@ export const VARIANT_PRESETS: Record<string, ConversionOptions> = {
   },
 }
 
-export async function convertIfcToPascal(
+export async function convertIfcToFabrics(
   ifcData: Uint8Array,
   onProgress?: (message: string, percent: number) => void,
   options?: ConversionOptions,
-): Promise<PascalSceneGraph> {
-  return (await convertIfcToPascalWithReport(ifcData, onProgress, options)).scene
+): Promise<FabricsSceneGraph> {
+  return (await convertIfcToFabricsWithReport(ifcData, onProgress, options)).scene
 }
 
-/** `convertIfcToPascal`, plus what the conversion had to skip or replace to finish. */
-export async function convertIfcToPascalWithReport(
+/** `convertIfcToFabrics`, plus what the conversion had to skip or replace to finish. */
+export async function convertIfcToFabricsWithReport(
   ifcData: Uint8Array,
   onProgress?: (message: string, percent: number) => void,
   options?: ConversionOptions,
-): Promise<{ scene: PascalSceneGraph; report: IfcConversionReport }> {
+): Promise<{ scene: FabricsSceneGraph; report: IfcConversionReport }> {
   const report = emptyConversionReport()
   const opts = {
     swapYZ: options?.swapYZ ?? true,
@@ -919,7 +920,7 @@ export async function convertIfcToPascalWithReport(
         : undefined
 
   const progress = (msg: string, pct: number) => {
-    console.log(`[IFC→Pascal] ${msg} (${pct}%)`)
+    console.log(`[IFC→Fabrics] ${msg} (${pct}%)`)
     onProgress?.(msg, pct)
   }
 
@@ -934,9 +935,9 @@ export async function convertIfcToPascalWithReport(
   seedIds(ifcData)
 
   console.log(
-    `[IFC→Pascal] Model opened, ID: ${modelID}, File size: ${(ifcData.length / 1024).toFixed(1)} KB`,
+    `[IFC→Fabrics] Model opened, ID: ${modelID}, File size: ${(ifcData.length / 1024).toFixed(1)} KB`,
   )
-  const nodes: Record<string, PascalNode> = {}
+  const nodes: Record<string, SceneNodeOf> = {}
   const rootNodeIds: string[] = []
 
   function attachNodeToGraph(nodeId: string, parentNodeId: string | null | undefined) {
@@ -980,8 +981,8 @@ export async function convertIfcToPascalWithReport(
   }
 
   // Scene points keep IFC's axis order (plan [0] and [1], vertical [2]), but
-  // the plan's second axis is Pascal z. Pascal is Y-up right-handed, so seen
-  // from above IFC north (+Y) is Pascal -Z: the default preset negates IFC Y
+  // the plan's second axis is Fabrics z. Fabrics is Y-up right-handed, so seen
+  // from above IFC north (+Y) is Fabrics -Z: the default preset negates IFC Y
   // here, once, for every placement-derived wall, opening, slab, roof, space
   // and column. Mapping +Y to +Z mirrors the whole model.
   const planDepthSign = opts.swapYZ ? -1 : 1
@@ -993,7 +994,7 @@ export async function convertIfcToPascalWithReport(
     ]
   }
 
-  const toPascalPoint: PascalPointTransform = (scenePoint, levelElevation) =>
+  const toScenePoint: ScenePointTransform = (scenePoint, levelElevation) =>
     opts.swapYZ
       ? [scenePoint[0]!, scenePoint[2]! - levelElevation, scenePoint[1]!]
       : [scenePoint[0]!, scenePoint[1]!, scenePoint[2]! - levelElevation]
@@ -1051,9 +1052,9 @@ export async function convertIfcToPascalWithReport(
     }
   }
 
-  // Elements a Pascal export wrote carry their node identity in a `Pascal`
+  // Elements a Fabrics export wrote carry their node identity in a `Fabrics`
   // property set; storeys carry their height as the GrossHeight quantity.
-  const pascalIdentity = new Map<number, { id: string; type: string }>()
+  const sceneIdentity = new Map<number, { id: string; type: string }>()
   const grossHeightByExpressId = new Map<number, number>()
   try {
     const relDefines = ifcApi.GetLineIDsWithType(modelID, WebIFC.IFCRELDEFINESBYPROPERTIES)
@@ -1062,7 +1063,7 @@ export async function convertIfcToPascalWithReport(
         const rel = ifcApi.GetLine(modelID, relDefines.get(i))
         if (!rel.RelatedObjects || !rel.RelatingPropertyDefinition?.value) continue
         const definition = ifcApi.GetLine(modelID, rel.RelatingPropertyDefinition.value)
-        if (definition.Name?.value === 'Pascal' && definition.HasProperties) {
+        if (isSceneIdentityPset(definition.Name?.value) && definition.HasProperties) {
           const values: Record<string, unknown> = {}
           for (const ref of definition.HasProperties) {
             const property = ifcApi.GetLine(modelID, ref.value)
@@ -1070,7 +1071,7 @@ export async function convertIfcToPascalWithReport(
           }
           if (typeof values.NodeId !== 'string' || typeof values.NodeType !== 'string') continue
           for (const object of rel.RelatedObjects)
-            pascalIdentity.set(object.value, { id: values.NodeId, type: values.NodeType })
+            sceneIdentity.set(object.value, { id: values.NodeId, type: values.NodeType })
         }
         for (const ref of definition.Quantities ?? []) {
           const quantity = ifcApi.GetLine(modelID, ref.value)
@@ -1085,21 +1086,21 @@ export async function convertIfcToPascalWithReport(
   } catch {
     /* no property rels */
   }
-  // Re-importing a Pascal export keeps each node's id, so the scene keeps its
+  // Re-importing a Fabrics export keeps each node's id, so the scene keeps its
   // identity (links, selections, history) across the round trip.
-  const usedPascalIds = new Set<string>()
+  const usedSceneNodeIds = new Set<string>()
   function nodeIdFor<T extends string>(
     expressId: number,
     kind: T,
     type: string = kind,
   ): `${T}_${string}` {
-    const identity = pascalIdentity.get(expressId)
+    const identity = sceneIdentity.get(expressId)
     if (
       identity?.type === type &&
       identity.id.startsWith(`${kind}_`) &&
-      !usedPascalIds.has(identity.id)
+      !usedSceneNodeIds.has(identity.id)
     ) {
-      usedPascalIds.add(identity.id)
+      usedSceneNodeIds.add(identity.id)
       return identity.id as `${T}_${string}`
     }
     return nextId(kind)
@@ -1118,7 +1119,7 @@ export async function convertIfcToPascalWithReport(
   // Some IFC authoring tools aggregate roof elements under IfcRoof ->
   // IfcBuilding instead of spatially containing them in an IfcBuildingStorey.
   // Infer the most appropriate storey from the element elevation so those
-  // elements still become reachable, level-local Pascal nodes.
+  // elements still become reachable, level-local Fabrics nodes.
   function resolveStoreyForElement(expressId: number): number | null {
     const containedStorey = findStoreyForElement(expressId)
     if (containedStorey != null) return containedStorey
@@ -1292,7 +1293,7 @@ export async function convertIfcToPascalWithReport(
   progress('Processing sites...', 30)
   // Process sites
   const sites = ifcApi.GetLineIDsWithType(modelID, WebIFC.IFCSITE)
-  console.log(`[IFC→Pascal] Found ${sites.size()} sites`)
+  console.log(`[IFC→Fabrics] Found ${sites.size()} sites`)
   for (let i = 0; i < sites.size(); i++) {
     const siteExpressID = sites.get(i)
     const site = ifcApi.GetLine(modelID, siteExpressID)
@@ -1333,7 +1334,7 @@ export async function convertIfcToPascalWithReport(
   progress('Processing buildings...', 40)
   // Process buildings
   const buildings = ifcApi.GetLineIDsWithType(modelID, WebIFC.IFCBUILDING)
-  console.log(`[IFC→Pascal] Found ${buildings.size()} buildings`)
+  console.log(`[IFC→Fabrics] Found ${buildings.size()} buildings`)
   for (let i = 0; i < buildings.size(); i++) {
     const buildingExpressID = buildings.get(i)
     const building = ifcApi.GetLine(modelID, buildingExpressID)
@@ -1369,7 +1370,7 @@ export async function convertIfcToPascalWithReport(
   progress('Processing levels...', 50)
   // Process building storeys (levels)
   const storeys = ifcApi.GetLineIDsWithType(modelID, WebIFC.IFCBUILDINGSTOREY)
-  console.log(`[IFC→Pascal] Found ${storeys.size()} levels`)
+  console.log(`[IFC→Fabrics] Found ${storeys.size()} levels`)
   for (let i = 0; i < storeys.size(); i++) {
     const storeyExpressID = storeys.get(i)
     const storey = ifcApi.GetLine(modelID, storeyExpressID)
@@ -1422,7 +1423,7 @@ export async function convertIfcToPascalWithReport(
     attachNodeToGraph(nodeId, parentNodeId)
   }
 
-  // Pascal stacks levels from their stored heights. Match those heights to
+  // Fabrics stacks levels from their stored heights. Match those heights to
   // IFC storey elevations, while normalizing the lowest IFC storey to y=0.
   const storeysByBuilding = new Map<number | null, number[]>()
   for (let i = 0; i < storeys.size(); i++) {
@@ -1738,7 +1739,7 @@ export async function convertIfcToPascalWithReport(
     Object.values(nodes).filter((node): node is WallNode => node.type === 'wall'),
   )) {
     const expressId = meta(nodes[wallNodeId]).expressID
-    if (expressId === undefined || hostToOpenings.has(expressId) || pascalIdentity.has(expressId))
+    if (expressId === undefined || hostToOpenings.has(expressId) || sceneIdentity.has(expressId))
       continue
     const hostExpressId = meta(host).expressID
     const thickness = (nodes[wallNodeId] as WallNode).thickness ?? 0
@@ -1930,7 +1931,7 @@ export async function convertIfcToPascalWithReport(
   // placement. We recover it by projecting the element's world position
   // onto the nearest wall segment. Anything farther than
   // HOST_WALL_MAX_DIST from every wall is left for the exact imported-mesh
-  // fallback below. A standalone Pascal door/window has wall-local
+  // fallback below. A standalone Fabrics door/window has wall-local
   // coordinates, so putting one at its spatial container's origin silently
   // moves it away from its IFC placement.
   const HOST_WALL_MAX_DIST = 1.0 // metres
@@ -2009,7 +2010,7 @@ export async function convertIfcToPascalWithReport(
       const element = ifcApi.GetLine(modelID, fillId)
       const isDoor = doorExpressIds.has(fillId)
 
-      // A Pascal WindowNode is always hosted vertically in a wall. Roof
+      // A Fabrics WindowNode is always hosted vertically in a wall. Roof
       // windows need their full IFC transform, so leave skylights unmapped
       // here and preserve them as imported mesh geometry below.
       if (!isDoor && String(element.PredefinedType?.value ?? '').toUpperCase() === 'SKYLIGHT') {
@@ -2036,7 +2037,7 @@ export async function convertIfcToPascalWithReport(
       const effWidth = width ?? (isDoor ? 0.9 : 1.0)
       const hosted = scene ? findHostWall(scene[0], scene[1], effWidth) : null
 
-      // Native Pascal openings require a native Pascal wall. Preserve
+      // Native Fabrics openings require a native Fabrics wall. Preserve
       // unhosted openings as exact IFC meshes instead of inventing a
       // wall-local position at [0, 0, 0].
       if (!hosted) continue
@@ -2109,13 +2110,13 @@ export async function convertIfcToPascalWithReport(
 
   // Process slabs
   const slabs = ifcApi.GetLineIDsWithType(modelID, WebIFC.IFCSLAB)
-  console.log(`[IFC→Pascal] Found ${slabs.size()} slabs`)
+  console.log(`[IFC→Fabrics] Found ${slabs.size()} slabs`)
   for (let i = 0; i < slabs.size(); i++) {
     const slabExpressID = slabs.get(i)
     const slab = ifcApi.GetLine(modelID, slabExpressID)
 
     // SlabNode represents a horizontal plan polygon and participates in
-    // Pascal's storey-wide wall-support calculation. Preserve roofs and stair
+    // Fabrics's storey-wide wall-support calculation. Preserve roofs and stair
     // landings as exact meshes: roofs may be sloped, while a local landing is
     // not a storey floor and must not raise adjacent wall bases.
     const hasMesh = importedMeshPrimitivesFor(slabExpressID).length > 0
@@ -2130,7 +2131,7 @@ export async function convertIfcToPascalWithReport(
     } catch {
       // mesh fallback below
     }
-    // A sloped or tilted slab is not a Pascal floor; keep its exact mesh.
+    // A sloped or tilted slab is not a Fabrics floor; keep its exact mesh.
     if (plan?.flat === false && hasMesh) continue
     if (!plan?.polygon) continue
 
@@ -2189,7 +2190,7 @@ export async function convertIfcToPascalWithReport(
     attachNodeToGraph(nodeId, parentNodeId)
   }
 
-  // Ceiling and flooring coverings become Pascal ceilings and floor finishes
+  // Ceiling and flooring coverings become Fabrics ceilings and floor finishes
   // (see room-first.ts). Everything else stays an exact imported mesh.
   const coveringIds = ifcApi.GetLineIDsWithType(modelID, WebIFC.IFCCOVERING)
   for (let i = 0; i < coveringIds.size(); i++) {
@@ -2207,7 +2208,7 @@ export async function convertIfcToPascalWithReport(
       } catch {
         // hull fallback below
       }
-      // A sloped covering is no Pascal ceiling or floor: it keeps its exact mesh.
+      // A sloped covering is no Fabrics ceiling or floor: it keeps its exact mesh.
       if (plan?.flat === false) continue
       let polygon = plan?.polygon ?? null
       if (!polygon) {
@@ -2347,7 +2348,7 @@ export async function convertIfcToPascalWithReport(
       parentId: parentNodeId || null,
       visible: true,
       elevation,
-      // TODO(ifc-fix): Pascal RoofNode is composed of roof-segments. The
+      // TODO(ifc-fix): Fabrics RoofNode is composed of roof-segments. The
       // converter only has the flat polygon + height; pass them through
       // metadata until we map the IFC roof onto the segment-based shape.
       metadata: buildMetadata({
@@ -2400,7 +2401,7 @@ export async function convertIfcToPascalWithReport(
           ? resolveWorldTransform(ifcApi, modelID, col.ObjectPlacement.value)
           : identity()
         const s = worldToScene(transformPoint3(worldMat, [0, 0, 0]))
-        position = toPascalPoint(s, elementLevelElevation(colExpressID))
+        position = toScenePoint(s, elementLevelElevation(colExpressID))
 
         const body = getBodyExtrusionData(ifcApi, modelID, col)
         if (body.depth) height = body.depth * unitFactor
@@ -2466,7 +2467,7 @@ export async function convertIfcToPascalWithReport(
     }
   }
 
-  // Spaces become editable Pascal room zones. Prefer their swept-area
+  // Spaces become editable Fabrics room zones. Prefer their swept-area
   // profile (preserves concavity); fall back to the mesh's plan hull.
   let importedSpaceCount = 0
   try {
@@ -2609,7 +2610,7 @@ export async function convertIfcToPascalWithReport(
         convertedBeamCount++
       } catch (error) {
         skippedBeamCount++
-        console.warn(`[IFC→Pascal] Could not convert beam #${beamExpressID}:`, error)
+        console.warn(`[IFC→Fabrics] Could not convert beam #${beamExpressID}:`, error)
       }
     }
   }
@@ -2694,16 +2695,16 @@ export async function convertIfcToPascalWithReport(
     }
   }
 
-  // Pascal-authored nodes are already Pascal geometry: cleanup leaves them be.
+  // Fabrics-authored nodes are already Fabrics geometry: cleanup leaves them be.
   for (const node of Object.values(nodes)) {
     const m = meta(node)
-    const identity = m.expressID === undefined ? undefined : pascalIdentity.get(m.expressID)
+    const identity = m.expressID === undefined ? undefined : sceneIdentity.get(m.expressID)
     if (identity) m.pascalNodeId = identity.id
   }
 
   // Post-process: extract property sets and materials
   const elementExpressIds = new Set<number>()
-  const expressIdToNode = new Map<number, PascalNode>()
+  const expressIdToNode = new Map<number, SceneNodeOf>()
   for (const node of Object.values(nodes)) {
     const m = meta(node)
     if (m.expressID != null) {
@@ -2931,11 +2932,11 @@ export async function convertIfcToPascalWithReport(
     simplificationStats.removedDuplicateOpenings > 0 ||
     simplificationStats.joinedWallEnds > 0
   ) {
-    console.log('[IFC→Pascal] Simplification:', simplificationStats)
+    console.log('[IFC→Fabrics] Simplification:', simplificationStats)
   }
 
   const roomFirstStats = applyRoomFirstStructure(nodes, wallBodySides)
-  console.log('[IFC→Pascal] Room-first structure:', roomFirstStats)
+  console.log('[IFC→Fabrics] Room-first structure:', roomFirstStats)
 
   fitSitePolygons()
 
@@ -2945,8 +2946,8 @@ export async function convertIfcToPascalWithReport(
   progress('Building scene graph...', 95)
 
   const totalNodes = Object.keys(nodes).length
-  console.log(`[IFC→Pascal] Conversion complete! Generated ${totalNodes} nodes`)
-  console.log(`[IFC→Pascal] Node breakdown:`, {
+  console.log(`[IFC→Fabrics] Conversion complete! Generated ${totalNodes} nodes`)
+  console.log(`[IFC→Fabrics] Node breakdown:`, {
     sites: Object.values(nodes).filter((n) => n.type === 'site').length,
     buildings: Object.values(nodes).filter((n) => n.type === 'building').length,
     levels: Object.values(nodes).filter((n) => n.type === 'level').length,

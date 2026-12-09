@@ -245,7 +245,7 @@ export function buildBuildingModel(
   const roofs: RoofPrism[] = []
   const rooms = doc.elements.filter((el): el is RoomElement => el.type === 'room' && !el.hidden)
   // Toitures dessinées (visibles) et murs de chaque niveau, pour l'épaisseur des pignons.
-  // Toitures de Pascal dérivées (M20 20.1c) comprises : elles couvrent leurs pièces comme les autres.
+  // Toitures de Fabrics dérivées (M20 20.1c) comprises : elles couvrent leurs pièces comme les autres.
   const nativeRoofs = doc.nativeRoofs ?? []
   const roofElements = [...doc.elements.filter((el): el is RoofElement => el.type === 'roof' && !el.hidden), ...nativeRoofs]
   const wallsOfLevel = (levelId: string) =>

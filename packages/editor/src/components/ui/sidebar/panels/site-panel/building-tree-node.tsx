@@ -1,4 +1,4 @@
-import { type BuildingNode, useScene, usePascalI18n } from '@fabrics/core'
+import { type BuildingNode, useScene, useEditorI18n } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { Building2, Plus } from 'lucide-react'
 import { memo, useState } from 'react'
@@ -23,7 +23,7 @@ export const BuildingTreeNode = memo(function BuildingTreeNode({
   depth,
   isLast,
 }: BuildingTreeNodeProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [expanded, setExpanded] = useState(true)
   const isVisible = useScene((s) => s.nodes[nodeId]?.visible !== false)
   const name = useScene((s) => s.nodes[nodeId]?.name)

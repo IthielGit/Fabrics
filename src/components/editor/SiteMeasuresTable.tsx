@@ -10,7 +10,7 @@ const ROW = 'border-t border-slate-100'
 
 /**
  * Terrain et implantation (M19 B4) : parcelle, emprise au sol, recul, relief et altitudes des niveaux,
- * lus dans la scène Pascal du projet ouvert (`features/scene/siteMeasures.ts`).
+ * lus dans la scène Fabrics du projet ouvert (`features/scene/siteMeasures.ts`).
  */
 export default function SiteMeasuresTable() {
   const scene = useEditorStore((state) => state.project?.scene ?? null)

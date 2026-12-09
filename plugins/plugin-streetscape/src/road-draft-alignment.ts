@@ -14,7 +14,7 @@ function samePlanPoint(a: RoadPoint, b: RoadPoint, epsilon = 1e-5): boolean {
 	return Math.abs(a[0] - b[0]) <= epsilon && Math.abs(a[2] - b[2]) <= epsilon;
 }
 
-/** Add semantic road endpoints to Pascal's normal alignment-anchor pool. */
+/** Add semantic road endpoints to Fabrics's normal alignment-anchor pool. */
 export function roadEndpointAlignmentAnchors(
 	graph: RoadNetworkGraph,
 	options: RoadEndpointAlignmentOptions,

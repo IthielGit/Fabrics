@@ -3,7 +3,7 @@ import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
 import { compileGeometryScript } from '@fabrics/geometry-script'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { createSceneOperations } from '../operations'
-import { createPascalMcpServer } from '../server'
+import { createFabricsMcpServer } from '../server'
 import type { GeometryScriptHost } from './add-object'
 
 // Layer 2 of 3: author_scene through a real client, with the real compiler behind the host.
@@ -131,7 +131,7 @@ const payload = {
 
 /**
  * A floor of four boards over the bounds of the room's floor, run 0.3 m past them, and one more
- * wholly outside it, laid from y = 0, the floor's surface: Pascal cuts them to the floor.
+ * wholly outside it, laid from y = 0, the floor's surface: Fabrics cuts them to the floor.
  */
 const BOARDS = `export default function build({ THREE, params }) {
   const xs = params.polygon.map((p) => p[0]), zs = params.polygon.map((p) => p[1])
@@ -267,7 +267,7 @@ describe('author_scene (MCP)', () => {
     const operations = createSceneOperations({ bridge })
     operations.loadDefault()
     bridge.setActiveScene({ id: 'scene_test', name: 'Test' } as never)
-    const server = createPascalMcpServer({ operations, geometryScripts: host, betweenSteps })
+    const server = createFabricsMcpServer({ operations, geometryScripts: host, betweenSteps })
     const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair()
     const connected = new Client({ name: 'test', version: '0' })
     await Promise.all([server.connect(serverTransport), connected.connect(clientTransport)])

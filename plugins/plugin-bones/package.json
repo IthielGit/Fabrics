@@ -2,7 +2,7 @@
   "name": "@fabrics/plugin-bones",
   "version": "0.1.0",
   "private": true,
-  "description": "Bones — structural framing for Pascal. Dimensional lumber members today; full wall/floor/roof framing inference (studs, plates, headers, joists, rafters) from any Pascal house next.",
+  "description": "Bones — structural framing for Fabrics. Dimensional lumber members today; full wall/floor/roof framing inference (studs, plates, headers, joists, rafters) from any Fabrics house next.",
   "license": "MIT",
   "type": "module",
   "main": "./src/index.ts",
@@ -12,9 +12,5 @@
       "types": "./src/index.ts",
       "default": "./src/index.ts"
     }
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/pascalorg/plugin-bones.git"
   }
 }

@@ -22,7 +22,7 @@ test('six head shapes have finite geometry and spray-face nozzles at dimension l
             for (const value of o.geometry.getAttribute(key).array)
               expect(Number.isFinite(value)).toBe(true)
           o.geometry.dispose()
-          if (!Array.isArray(o.material) && !o.material.userData.__pascalCachedMaterial)
+          if (!Array.isArray(o.material) && !o.material.userData.__fabricsCachedMaterial)
             o.material.dispose()
         }
       })

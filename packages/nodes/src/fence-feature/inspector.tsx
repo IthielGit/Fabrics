@@ -8,7 +8,7 @@ import {
   fenceFeatureData,
   fenceWithFeatures,
   getFenceCenterlineLength,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { ActionButton, SliderControl, ToggleControl } from '@fabrics/editor'
@@ -23,7 +23,7 @@ export function FenceFeatureEditor({
   node: FenceFeatureNode
   onUpdate: (patch: Partial<FenceFeatureNode>) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [blocked, setBlocked] = useState(false)
   const parentId = child.parentId as AnyNodeId | undefined
   const parent = useScene((s) => (parentId ? s.nodes[parentId] : undefined))

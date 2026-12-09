@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n, useScene } from '@fabrics/core'
+import { useEditorI18n, useScene } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
@@ -128,7 +128,7 @@ function BubbleView({
   exiting: boolean
   fold: boolean
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const wrap = useRef<HTMLDivElement>(null)
   const bub = useRef<HTMLDivElement>(null)
   const tail = useRef<HTMLSpanElement>(null)
@@ -384,7 +384,7 @@ function BubbleView({
   return (
     <div className="pa-bwrap" ref={wrap}>
       <div
-        aria-label={i18n._({ id: 'editor.pointAsk.bubble.askPascal', message: 'Ask Pascal' })}
+        aria-label={i18n._({ id: 'editor.pointAsk.bubble.askAssistant', message: 'Ask the assistant' })}
         className="pa-bub"
         ref={bub}
         role="dialog"
@@ -474,8 +474,8 @@ function BubbleView({
             // biome-ignore lint/performance/noImgElement: a data URL the capture just made
             <img
               alt={i18n._({
-                id: 'editor.pointAsk.bubble.whatPascalWillSee',
-                message: 'What Pascal will see',
+                id: 'editor.pointAsk.bubble.whatAssistantWillSee',
+                message: 'What Fabrics will see',
               })}
               className="pa-thumb"
               src={bubble.crop.dataUrl}
@@ -494,7 +494,7 @@ function BubbleView({
           }}
         >
           <textarea
-            aria-label={i18n._({ id: 'editor.pointAsk.bubble.askPascal', message: 'Ask Pascal' })}
+            aria-label={i18n._({ id: 'editor.pointAsk.bubble.askAssistant', message: 'Ask the assistant' })}
             onChange={(event) => patch({ draft: event.target.value, error: null })}
             onKeyDown={(event) => {
               if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {

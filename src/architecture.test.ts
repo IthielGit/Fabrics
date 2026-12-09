@@ -1,13 +1,13 @@
 /**
  * Test d'architecture (M17, mécanisme anti-duplication du roadmap).
  *
- * 1. Le code de Fabrics (`src/`) n'importe Pascal que par les exports publics de ses paquets
+ * 1. Le code de Fabrics (`src/`) n'importe Fabrics que par les exports publics de ses paquets
  *    (`@fabrics/*`), jamais par un chemin vers `packages/`, `apps/`, `plugins/` ni vers leur `src/`.
  * 2. Aucun module retiré (voir `docs/adr/0003-doublons.md`) n'est importé. La liste grandit à
  *    chaque retrait (M19 : vue 3D de Fabrics, M22 : export IFC de Fabrics, M24 bis U1 : `pdfkit` et
- *    les exports PDF de Pascal `exportSheetsToPdf` / `exportFloorplanPdf`).
+ *    les exports PDF de Fabrics `exportSheetsToPdf` / `exportFloorplanPdf`).
  * 3. Lot Performance 2 : l'accueil (tout ce que `main.tsx` importe sans `import()`) ne charge ni le
- *    moteur de Pascal ni three.js ; l'éditeur et les conversions de scène viennent à la demande.
+ *    moteur de Fabrics ni three.js ; l'éditeur et les conversions de scène viennent à la demande.
  */
 import { describe, expect, it } from 'vitest'
 
@@ -20,11 +20,11 @@ const SOURCES = import.meta.glob<string>(['./**/*.{ts,tsx}', '!./**/*.test.{ts,t
 
 /** Modules retirés : motif d'import interdit et raison (ADR). */
 const RETIRED: readonly { pattern: RegExp; reason: string }[] = [
-  { pattern: /features\/export\/ifc$/, reason: 'M22 (D22-4) : export IFC2x3 de Fabrics remplacé par l’exportateur IFC4 de Pascal' },
+  { pattern: /features\/export\/ifc$/, reason: 'M22 (D22-4) : export IFC2x3 de Fabrics remplacé par l’exportateur IFC4 de Fabrics' },
   { pattern: /^pdfkit(?:\/|$)/, reason: 'M24 bis U1 (ADR 0007) : un seul export PDF de plan, celui de Fabrics (jsPDF, src/features/export)' },
 ]
 
-/** Exports PDF de Pascal retirés (M24 bis U1, ADR 0007) : aucun fichier de `src/` ne doit les nommer. */
+/** Exports PDF de Fabrics retirés (M24 bis U1, ADR 0007) : aucun fichier de `src/` ne doit les nommer. */
 const RETIRED_PDF_EXPORTS = /\b(?:exportSheetsToPdf|exportFloorplanPdf)\b/
 
 const IMPORT = /(?:import|export)\s[^'"]*?from\s*['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]\s*\)/g
@@ -40,7 +40,7 @@ describe('architecture de Fabrics', () => {
     expect(files.length).toBeGreaterThan(100)
   })
 
-  it("n'importe jamais le code interne de Pascal par un chemin", () => {
+  it("n'importe jamais le code interne de Fabrics par un chemin", () => {
     const offenders = files.flatMap(([file, text]) =>
       importsOf(text)
         .filter((spec) => /^(?:\.\.\/)+(?:packages|apps|plugins)\/|@fabrics\/[^/]+\/src\b/.test(spec))
@@ -49,16 +49,16 @@ describe('architecture de Fabrics', () => {
     expect(offenders).toEqual([])
   })
 
-  // M18 (ADR 0004) : un seul point d'entrée vers la scène Pascal, `src/features/scene/`.
-  // M19 : `src/i18n/` (système de traduction de Pascal, A1) et `src/pascal/` (branchement de l'éditeur, A2).
+  // M18 (ADR 0004) : un seul point d'entrée vers la scène Fabrics, `src/features/scene/`.
+  // M19 : `src/i18n/` (système de traduction de Fabrics, A1) et `src/editor-host/` (branchement de l'éditeur, A2).
   // M24 bis (U4) : sauf `@fabrics/core/units`, la mise en forme unique des unités, permise partout,
   // (U5c, B7) `@fabrics/core/defaults`, les valeurs par défaut partagées, et (U5e, B14)
   // `@fabrics/core/values`, l'égalité de valeurs unique, et (U6, C9) `@fabrics/core/shortcuts`, la table
   // unique des raccourcis. (U9) La coque de l'éditeur (`src/components/editor-shell/`, ex-`apps/editor`) aussi.
-  it("n'importe @fabrics/core que depuis src/features/scene/, src/i18n/, src/pascal/ et la coque de l'éditeur", () => {
+  it("n'importe @fabrics/core que depuis src/features/scene/, src/i18n/, src/editor-host/ et la coque de l'éditeur", () => {
     const offenders = files.flatMap(([file, text]) =>
       importsOf(text)
-        .filter((spec) => spec.startsWith('@fabrics/core') && spec !== '@fabrics/core/units' && spec !== '@fabrics/core/defaults' && spec !== '@fabrics/core/values' && spec !== '@fabrics/core/shortcuts' && !file.startsWith('./features/scene/') && !file.startsWith('./i18n/') && !file.startsWith('./pascal/') && !file.startsWith('./components/editor-shell/'))
+        .filter((spec) => spec.startsWith('@fabrics/core') && spec !== '@fabrics/core/units' && spec !== '@fabrics/core/defaults' && spec !== '@fabrics/core/values' && spec !== '@fabrics/core/shortcuts' && !file.startsWith('./features/scene/') && !file.startsWith('./i18n/') && !file.startsWith('./editor-host/') && !file.startsWith('./components/editor-shell/'))
         .map((spec) => `${file} → ${spec}`),
     )
     expect(offenders).toEqual([])
@@ -152,7 +152,7 @@ describe('architecture de Fabrics', () => {
     expect(offenders).toEqual([])
   })
 
-  it("n'utilise pas les exports PDF de Pascal retirés (exportSheetsToPdf, exportFloorplanPdf)", () => {
+  it("n'utilise pas les exports PDF de Fabrics retirés (exportSheetsToPdf, exportFloorplanPdf)", () => {
     const offenders = files.filter(([, text]) => RETIRED_PDF_EXPORTS.test(text)).map(([file]) => file)
     expect(offenders).toEqual([])
   })
@@ -171,11 +171,11 @@ function resolveRelative(from: string, spec: string): string | undefined {
   return [base, `${base}.ts`, `${base}.tsx`, `${base}/index.ts`, `${base}/index.tsx`].find((candidate) => candidate in SOURCES)
 }
 
-/** Moteur de Pascal et 3D : interdits à l'accueil. Les traductions seules (`@fabrics/core/i18n`) sont permises. */
+/** Moteur de Fabrics et 3D : interdits à l'accueil. Les traductions seules (`@fabrics/core/i18n`) sont permises. */
 const ENGINE = /^(?:@fabrics\/(?:core|editor|viewer|nodes|plugin-[a-z-]+)|three|three\/.*|@react-three\/.*)$/
 
 describe('poids de l’accueil (lot Performance 2)', () => {
-  it('ce que main.tsx charge sans import() ne contient ni le moteur de Pascal ni three.js', () => {
+  it('ce que main.tsx charge sans import() ne contient ni le moteur de Fabrics ni three.js', () => {
     const seen = new Set<string>()
     const parent = new Map<string, string>()
     const queue = ['./main.tsx']

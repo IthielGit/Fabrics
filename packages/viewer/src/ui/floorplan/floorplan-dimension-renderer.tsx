@@ -1,7 +1,7 @@
 'use client'
 
 import type { FloorplanGeometry, FloorplanPoint } from '@fabrics/core'
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { createContext, useContext } from 'react'
 import { resolveFloorplanLabelAngle } from './floorplan-label-angle'
 
@@ -553,7 +553,7 @@ function DimensionLabel({
   /** Draws the "override" badge when the value could not drive geometry. */
   overridden?: boolean
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const width = Math.max(fontSize, text.length * fontSize * LABEL_CHARACTER_WIDTH_RATIO)
   const plateWidth = width + fontSize * 0.5
   const plateHeight = fontSize * 1.2

@@ -878,7 +878,7 @@ describe('room drill-down state through the mounted selection manager', () => {
         kind === 'wall'
           ? ({
               ...get(kind),
-              extensions: { 'pascal:editor/floorplan': { planHitSelectsNode: true } },
+              extensions: { 'fabrics:editor/floorplan': { planHitSelectsNode: true } },
             } as AnyNodeDefinition)
           : get(kind)) as typeof nodeRegistry.get)
       try {

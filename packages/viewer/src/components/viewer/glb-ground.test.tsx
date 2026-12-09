@@ -31,7 +31,7 @@ test('baked daylight ground survives walls X-ray while the parcel hides, with an
     nodeRegistry._register({
       kind,
       schemaVersion: 1,
-      extensions: { 'pascal:viewer': { family } },
+      extensions: { 'fabrics:viewer': { family } },
     } as never)
   const site = SiteNode.parse({ id: 'site_baked_ground' })
   const wall = WallNode.parse({
@@ -46,9 +46,9 @@ test('baked daylight ground survives walls X-ray while the parcel hides, with an
     scene: 0,
     scenes: [{ nodes: [0] }],
     nodes: [
-      { name: 'site', extras: { pascalId: site.id, kind: 'site' }, children: [1, 2] },
+      { name: 'site', extras: { sceneNodeId: site.id, kind: 'site' }, children: [1, 2] },
       { name: 'parcel', mesh: 0 },
-      { name: 'wall', mesh: 0, extras: { pascalId: wall.id, kind: 'wall' } },
+      { name: 'wall', mesh: 0, extras: { sceneNodeId: wall.id, kind: 'wall' } },
     ],
     meshes: [{ primitives: [{ attributes: { POSITION: 0 } }] }],
     buffers: [

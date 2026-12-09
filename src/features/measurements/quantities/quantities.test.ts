@@ -181,7 +181,7 @@ describe('règles versionnées (M21, 21.2)', () => {
     expect(takeoffSettingsOf({ thresholds: { masonry: 250_000, paint: -1 } }).thresholds).toEqual({ masonry: 250_000, plaster: 0, paint: 0 })
   })
 
-  it('les seuils passent par la scène Pascal en m² et reviennent en mm²', () => {
+  it('les seuils passent par la scène Fabrics en m² et reviennent en mm²', () => {
     const { document } = g4Wall()
     const full = { ...createExamplePlanProject(new Date('2026-11-17T00:00:00Z')).document }
     full.plan = { ...full.plan!, takeoff: { thresholds: { masonry: 500_000, plaster: 250_000 } } }
@@ -220,7 +220,7 @@ const TOTALS: [QuantityCode, keyof Measurements['totals']][] = [
 describe.each([
   ['plan d’exemple', createExamplePlanProject],
   ['grande maison', createLargeHouseProject],
-])('%s passé par la scène Pascal : quantités = métrés actuels', (_name, create) => {
+])('%s passé par la scène Fabrics : quantités = métrés actuels', (_name, create) => {
   const scene = settleScene(fabricsToScene(create(new Date('2026-11-17T00:00:00Z')).document).scene)
   const document = readPlan(scene)
   const building = computeBuildingMeasurements(document)

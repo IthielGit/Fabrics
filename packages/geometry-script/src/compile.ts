@@ -37,7 +37,7 @@ export type GeometryScriptCompileInput = {
    * `params` beside its declared ones, and as `inputs`; they are not among the returned params,
    * which the scene keeps. A build given them is in the host's frame, so it is not re-origined for
    * its mount, and it is cut to the floor's polygon or the face's outline, less their holes: the
-   * module lays out, Pascal clips.
+   * module lays out, Fabrics clips.
    */
   inputs?: Record<string, unknown>
   /** Also write the manifest's `shape`: what the build occupies in plan at each height, for the usage checks. */
@@ -352,7 +352,7 @@ function readGlow(value: unknown, id: string) {
 /**
  * Reads the naming conventions into the manifest and rewrites the output so
  * they survive glTF: GLTFLoader strips ':' from node names, so convention ids
- * move to `userData.pascal`, materials get `slot_<id>` names, and lights
+ * move to `userData.fabrics`, materials get `slot_<id>` names, and lights
  * become manifest entries the item light system drives.
  */
 function readConventions(root: THREE.Object3D) {
@@ -378,7 +378,7 @@ function readConventions(root: THREE.Object3D) {
         label: typeof userData.label === 'string' ? userData.label : undefined,
         type: typeof userData.type === 'string' ? slugify(userData.type) || undefined : undefined,
       })
-      userData.pascal = { ...(userData.pascal as object), part: partId }
+      userData.fabrics = { ...(userData.fabrics as object), part: partId }
       object.name = `part_${partId}`
     }
     const anchorId = conventionId(object.name, 'anchor:')
@@ -500,7 +500,7 @@ const SURFACE_MAX_COUNT = 32
 
 function partOf(object: THREE.Object3D): string | undefined {
   for (let p: THREE.Object3D | null = object; p; p = p.parent) {
-    const part = (p.userData.pascal as { part?: string } | undefined)?.part
+    const part = (p.userData.fabrics as { part?: string } | undefined)?.part
     if (part) return part
   }
   return undefined
@@ -732,7 +732,7 @@ function weldVertices(root: THREE.Object3D) {
 function mergeByPartAndMaterial(root: THREE.Object3D, animated: Set<THREE.Object3D>) {
   const owner = (mesh: THREE.Object3D): THREE.Object3D => {
     for (let p = mesh.parent; p; p = p.parent) {
-      if ((p.userData.pascal as { part?: string } | undefined)?.part || p === root) return p
+      if ((p.userData.fabrics as { part?: string } | undefined)?.part || p === root) return p
     }
     return root
   }
@@ -1036,7 +1036,7 @@ export async function finishBuild({
   usageShape?: boolean
 }): Promise<GeometryScriptCompileOutput> {
   const root = new THREE.Group()
-  root.name = 'pascal_script_root'
+  root.name = 'fabrics_script_root'
   root.add(built)
   expandInstances(root)
   // A build that is itself an InstancedMesh has given its place to its group.

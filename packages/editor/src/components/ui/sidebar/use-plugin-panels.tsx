@@ -1,7 +1,7 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import { type IconRef, useScene, usePascalI18n } from '@fabrics/core'
+import { type IconRef, useScene, useEditorI18n } from '@fabrics/core'
 import { Plus } from 'lucide-react'
 import {
   type ComponentType,
@@ -64,7 +64,7 @@ function renderIconRef(ref: IconRef): ReactNode {
 }
 
 function PluginPanelCrashed({ label }: { label: string }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <div className="flex flex-col gap-2 p-4 text-sm">
       <p className="font-medium text-sidebar-foreground">{i18n._({ id: 'editor.sidebar.usePluginPanels.labelPluginCrashed', message: '"{label}" plugin crashed', values: { label } })}</p>
@@ -85,7 +85,7 @@ function resolvePanelComponent(panel: EditorHostPanel): ComponentType {
   if (cached) return cached
   const Lazy = lazy(panel.component)
   const Wrapped: ComponentType = () => {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return ((
     <ErrorBoundary fallback={<PluginPanelCrashed label={panel.label} />}>
       <Suspense fallback={<div className="p-4 text-sidebar-foreground/50 text-sm">{i18n._({ id: 'editor.sidebar.usePluginPanels.loading', message: 'Loading…' })}</div>}>
@@ -111,7 +111,7 @@ function resolvePanelComponent(panel: EditorHostPanel): ComponentType {
  * authoring panel like Nature doesn't ride into the studio rail.
  */
 export function useHostPanels(hostPanels?: ExtraPanel[]): ExtraPanel[] {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const registered = useSyncExternalStore(
     editorHostPanelRegistry.subscribe,
     editorHostPanelRegistry.getSnapshot,

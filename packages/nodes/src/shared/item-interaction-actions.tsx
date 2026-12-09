@@ -3,7 +3,7 @@ import {
   type AnyNodeId,
   nodeMechanism,
   useInteractive,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { ActionMenuButton } from '@fabrics/editor'
@@ -16,7 +16,7 @@ import { itemHasLights, itemLightsOn, toggleItemLights } from './item-interactio
  * comes from the action menu's `capabilities.mechanism` button.
  */
 export default function ItemInteractionActions() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selected = useViewer((s) => s.selection.selectedIds)
   const node = useScene((s) =>
     selected.length === 1 ? s.nodes[selected[0] as AnyNodeId] : undefined,

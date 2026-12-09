@@ -1,4 +1,4 @@
-/** M19 B6 — Dalles de Pascal dans les métrés : surface moins trémies, épaisseur, volume. */
+/** M19 B6 — Dalles de Fabrics dans les métrés : surface moins trémies, épaisseur, volume. */
 import { FloorOpeningNode, SlabNode } from '@fabrics/core'
 import { describe, expect, it } from 'vitest'
 import type { FabricsDocument } from '../../types/document'
@@ -37,7 +37,7 @@ describe('slabMeasures', () => {
     expect(m.elevation).toBe(50)
     expect(m.volume / 1e9).toBeCloseTo(3.68, 9) // 23 × 0,16 m³
   })
-  it('M22 : une trémie de Pascal posée sur le plancher est déduite de la dalle, sans double compte', () => {
+  it('M22 : une trémie de Fabrics posée sur le plancher est déduite de la dalle, sans double compte', () => {
     const slab = SlabNode.parse({
       id: 'slab_plancher', parentId: 'level_L0', name: 'Plancher', thickness: 0.2, elevation: 0,
       polygon: [[0, 0], [6, 0], [6, 4], [0, 4]],

@@ -36,7 +36,7 @@ export const roadNetworkDefinition: RoadNetworkDefinition = {
 	category: "structure",
 	snapProfile: "structural",
 	extensions: {
-		"pascal:editor/floorplan": {
+		"fabrics:editor/floorplan": {
 			tool: () => import("./road-network-floorplan-tool"),
 			availableModes: ["default", "expert"],
 			preferredView: "3d",

@@ -1,5 +1,5 @@
 {
-  "format": "pascal-road-network",
+  "format": "fabrics-road-network",
   "version": 1,
   "graph": {
     "graphNodes": {

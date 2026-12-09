@@ -7,8 +7,8 @@ import {
 } from '../../utils/measurement-format'
 
 /** The `def.floorplan` contract every plan host shares: context extensions and geometry metadata. */
-export const FLOORPLAN_GEOMETRY_METADATA_KEY = 'pascal:editor/floorplan'
-export const FLOORPLAN_CONTEXT_EXTENSION_KEY = 'pascal:editor/floorplan'
+export const FLOORPLAN_GEOMETRY_METADATA_KEY = 'fabrics:editor/floorplan'
+export const FLOORPLAN_CONTEXT_EXTENSION_KEY = 'fabrics:editor/floorplan'
 
 export type FloorplanRenderPurpose = 'edit' | 'document'
 export type FloorplanMetricNotation = 'meters' | 'centimeters' | 'millimeters'

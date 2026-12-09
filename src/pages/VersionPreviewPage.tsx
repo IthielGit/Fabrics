@@ -18,8 +18,8 @@ import { formatVersionDate } from '../i18n/formatters'
 import { useEditorStore } from '../stores/editorStore'
 import { useVersionPreviewStore } from '../stores/versionPreviewStore'
 
-// M19 A2d : un projet Plan s'affiche dans l'éditeur de Pascal (chargé à la demande, il est lourd).
-const PascalReadOnly = lazy(() => import('../pascal/PascalReadOnly'))
+// M19 A2d : un projet Plan s'affiche dans l'éditeur de Fabrics (chargé à la demande, il est lourd).
+const PlanReadOnly = lazy(() => import('../editor-host/PlanReadOnly'))
 
 interface Loaded {
   key: string
@@ -171,7 +171,7 @@ export default function VersionPreviewPage() {
   if (useEditorStore.getState().project?.kind === 'plan') {
     return (
       <Suspense fallback={<p className="editor-shell p-8 text-muted-foreground">{t('common.loading')}</p>}>
-        <PascalReadOnly banner={banner} history canName={loaded.canName ?? false} versionId={versionId} />
+        <PlanReadOnly banner={banner} history canName={loaded.canName ?? false} versionId={versionId} />
       </Suspense>
     )
   }

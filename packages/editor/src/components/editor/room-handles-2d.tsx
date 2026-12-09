@@ -8,7 +8,7 @@ import {
   nodeRegistry,
   type Point,
   roomDrawnFloor,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { MEASUREMENT_FLOORPLAN_COLOR, useViewer } from '@fabrics/viewer'
@@ -72,7 +72,7 @@ function signed(text: string, value: number) {
  * 3D elevation handle's clamp and commit, one undo step a click.
  */
 export function RoomFloorHeightStepper({ zoneId }: { zoneId: string }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const nodes = useScene((s) => s.nodes)
   const unit = useViewer((s) => s.unit)
   const metricNotation = useViewer((s) => s.metricNotation)

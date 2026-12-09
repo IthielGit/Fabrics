@@ -4,7 +4,7 @@ import type { StructuralGridNode } from './schema'
 
 export const structuralGridEditContribution: NodeEditContribution<typeof StructuralGridNode> = {
   extensions: {
-    'pascal:editor/floorplan': {
+    'fabrics:editor/floorplan': {
       tool: () => import('./floorplan-tool'),
       availableModes: ['expert'],
       preferredView: '2d',

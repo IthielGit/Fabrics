@@ -265,7 +265,7 @@ describe('WallBatchSystem capture holds', () => {
 
 test('merged wall batches are stripped from GLB exports', () => {
   const { batch } = setupBatchedLevel()
-  expect(batch.userData.pascalExport).toBe('strip')
+  expect(batch.userData.fabricsExport).toBe('strip')
 })
 
 test('wall batches keep waiting for pending neighbours even after the dirty census is clean', () => {

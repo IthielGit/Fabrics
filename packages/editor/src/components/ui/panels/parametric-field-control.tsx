@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import type { AnyNode, ParamField } from '@fabrics/core'
 import { SegmentedControl } from '../controls/segmented-control'
 import { SliderControl } from '../controls/slider-control'
@@ -23,7 +23,7 @@ export function ParametricFieldControl({
   onChange,
   onCommit,
 }: ParametricFieldControlProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const key = String(field.key)
 
   switch (field.kind) {

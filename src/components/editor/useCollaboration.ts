@@ -12,7 +12,7 @@ import { supabase } from '../../lib/supabase'
 import { useAuthStore } from '../../stores/authStore'
 import { useCollabStore } from '../../stores/collabStore'
 import { setCollabHistory, setSharedPlanBinding, useEditorStore } from '../../stores/editorStore'
-import { getActivePlanLevelId, onPlanLevelChange } from '../../pascal/planLevel'
+import { getActivePlanLevelId, onPlanLevelChange } from '../../editor-host/planLevel'
 
 const ROOM_BASE = collabRoomBase(import.meta.env.VITE_COLLAB_URL as string | undefined)
 
@@ -68,7 +68,7 @@ export function useCollaboration(projectId: string | undefined, ready: boolean) 
         getSavedAt: () => editor.getState().project?.updatedAt ?? null,
         onHistoryChange: (canUndo, canRedo) => useCollabStore.getState().setHistory(canUndo, canRedo),
       }
-      // M18 (lot E) : un projet Plan partage sa scène Pascal ; un projet Visuel, son document.
+      // M18 (lot E) : un projet Plan partage sa scène Fabrics ; un projet Visuel, son document.
       const isPlan = editor.getState().project?.kind === 'plan'
       const shared = isPlan
         ? new SceneBinding(ydoc, {

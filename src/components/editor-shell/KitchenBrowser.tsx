@@ -1,6 +1,6 @@
 'use client'
 
-import { type AnyNodeId, emitter, resolveLevelId, usePascalI18n, useScene } from '@fabrics/core'
+import { type AnyNodeId, emitter, resolveLevelId, useEditorI18n, useScene } from '@fabrics/core'
 import { useCommandPalette, useCommandRegistry, useEditor } from '@fabrics/editor'
 import {
   beginKitchenPlacement,
@@ -34,7 +34,7 @@ function focusKitchenItem(id: AnyNodeId) {
 }
 
 export function KitchenBrowser({ query = '' }: { query?: string }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const defaults = useEditor((state) => state.toolDefaults.cabinet)
   const mode = useEditor((state) => state.mode)
   // Read the scene only while a query asks for placed items.
@@ -105,7 +105,7 @@ export function KitchenBrowser({ query = '' }: { query?: string }) {
 }
 
 export function KitchenCommands() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   // The commands bake translated labels; a locale or catalog change re-registers them.
   const catalogVersion = i18n.getVersion()
   const register = useCommandRegistry((state) => state.register)

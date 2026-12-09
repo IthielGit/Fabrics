@@ -5,7 +5,7 @@ import { t } from '../../i18n/t'
 const HEAD = 'px-1 py-1 text-left text-xs font-medium text-slate-500'
 const NUMBER = 'px-1 py-1 text-right tabular-nums'
 
-/** Nom lisible d'une couche : son matériau (ou son rôle) en français, sinon le mot de Pascal. */
+/** Nom lisible d'une couche : son matériau (ou son rôle) en français, sinon le mot de Fabrics. */
 function layerLabel(layer: { role: string; material: string | null }): string {
   const role = t(`measurements.layerRoles.${layer.role}`) ?? layer.role
   if (!layer.material) return role
@@ -13,7 +13,7 @@ function layerLabel(layer: { role: string; material: string | null }): string {
 }
 
 /**
- * Quantités par couche des murs composés dans Pascal (M19 B3), regroupées par couche identique
+ * Quantités par couche des murs composés dans Fabrics (M19 B3), regroupées par couche identique
  * (rôle, matériau, épaisseur). Rien si aucun mur n'a de composition.
  */
 export default function WallLayersTable({ walls }: { walls: readonly { layers?: readonly WallLayerMeasure[] }[] }) {

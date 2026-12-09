@@ -35,7 +35,7 @@ export function rotateVectorXYZ(
   ]
 }
 
-/** Convert model-local metric sockets to Pascal's level-local, inch-sized port contract. */
+/** Convert model-local metric sockets to Fabrics's level-local, inch-sized port contract. */
 export function connectionPorts(
   node: TransformNode,
   localPorts: readonly LocalConnectionPort[],

@@ -5,13 +5,13 @@ import jointCabinetJson from '../../../core/src/procedural-items/__fixtures__/jo
 import airHandlerJson from '../../../core/src/procedural-items/__fixtures__/trial-e2-air-handler.json'
 import louverJson from '../../../core/src/procedural-items/__fixtures__/trial-e5-louver.json'
 import { SceneBridge } from '../bridge/scene-bridge'
-import { createPascalMcpServer } from '../server'
+import { createFabricsMcpServer } from '../server'
 
 async function connect() {
   const bridge = new SceneBridge()
   bridge.setScene({}, [])
   bridge.loadDefault()
-  const server = createPascalMcpServer({ bridge })
+  const server = createFabricsMcpServer({ bridge })
   const [serverTransport, clientTransport] = InMemoryTransport.createLinkedPair()
   const client = new Client({ name: 'validate-design-test', version: '0.0.0' })
   await Promise.all([server.connect(serverTransport), client.connect(clientTransport)])
@@ -74,7 +74,7 @@ describe('validate_design', () => {
     expect(broken.structuredContent).toMatchObject({
       valid: false,
       diagnostics: [{ code: 'invalid_json' }],
-      schemaUri: 'pascal://schema/design',
+      schemaUri: 'fabrics://schema/design',
       example: DESIGN_EXAMPLE,
     })
     const blind = await client.callTool({
@@ -102,12 +102,12 @@ describe('validate_design', () => {
   })
 })
 
-describe('pascal://schema/design', () => {
+describe('fabrics://schema/design', () => {
   test('serves the schema, rules and an example that validate_design accepts', async () => {
     const { client } = await connect()
     const listed = await client.listResources()
-    expect(listed.resources.map((r) => r.uri)).toContain('pascal://schema/design')
-    const read = await client.readResource({ uri: 'pascal://schema/design' })
+    expect(listed.resources.map((r) => r.uri)).toContain('fabrics://schema/design')
+    const read = await client.readResource({ uri: 'fabrics://schema/design' })
     const content = read.contents[0] as { mimeType?: string; text?: string }
     expect(content.mimeType).toBe('application/json')
     const payload = JSON.parse(content.text ?? '{}')

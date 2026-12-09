@@ -20,7 +20,7 @@ import { MeshLambertNodeMaterial, MeshStandardNodeMaterial } from 'three/webgpu'
 import { resolveCdnUrl } from './asset-url'
 import { isKtx2Url, ktx2Loader, whenKtx2Ready } from './ktx2-loader'
 import { getSceneTheme } from './scene-themes'
-import { stampPascalTextureRef } from './texture-reference'
+import { stampFabricsTextureRef } from './texture-reference'
 
 export type RenderShading = 'solid' | 'rendered'
 export type ColorPreset = 'clay' | 'white' | 'mono' | 'blueprint'
@@ -96,7 +96,7 @@ export const glassMaterial = new MeshLambertNodeMaterial({
   opacity: 0.35,
   side: THREE.FrontSide,
 })
-glassMaterial.userData.__pascalCachedMaterial = true
+glassMaterial.userData.__fabricsCachedMaterial = true
 
 function resolveNodeMaterialSide(side: THREE.Side): THREE.Side {
   return side === THREE.DoubleSide ? THREE.FrontSide : side
@@ -276,7 +276,7 @@ function getTexture(
   texture.offset.set(...textureOffset(textureConfig))
   texture.updateMatrix()
   texture.colorSpace = slot === 'map' ? THREE.SRGBColorSpace : THREE.NoColorSpace
-  stampPascalTextureRef(texture, {
+  stampFabricsTextureRef(texture, {
     kind: 'project-asset',
     src: resolvedUrl,
     slot,
@@ -318,7 +318,7 @@ function applyTextureProperties(
 }
 
 function setTextureCacheKey(texture: THREE.Texture, cacheKey: string): THREE.Texture {
-  texture.userData.pascalTextureCacheKey = cacheKey
+  texture.userData.fabricsTextureCacheKey = cacheKey
   return texture
 }
 
@@ -342,7 +342,7 @@ function getPresetTexture(
 
   const texture = loadTexture(resolvedPath, cacheKey)
   applyTextureProperties(texture, props, slot)
-  stampPascalTextureRef(texture, {
+  stampFabricsTextureRef(texture, {
     kind: 'material',
     src: resolvedPath,
     slot: slot ?? 'map',
@@ -358,7 +358,7 @@ function createAssignedTexture(
   slot?: TextureSlot,
 ): THREE.Texture {
   const texture = source.clone()
-  const cacheKey = source.userData.pascalTextureCacheKey
+  const cacheKey = source.userData.fabricsTextureCacheKey
   if (typeof cacheKey === 'string') {
     setTextureCacheKey(texture, cacheKey)
   }
@@ -407,7 +407,7 @@ async function loadPresetTexture(
   const promise = load
     .then((texture) => {
       applyTextureProperties(texture, props, slot)
-      stampPascalTextureRef(texture, {
+      stampFabricsTextureRef(texture, {
         kind: 'material',
         src: resolvedPath,
         slot: slot ?? 'map',
@@ -452,7 +452,7 @@ function queueTextureAssignment(
   const resolvedPath = resolveCdnUrl(path) ?? path
   const cacheKey = getPresetTextureCacheKey(resolvedPath, props, slot)
 
-  if (textureMaterial[slot]?.userData.pascalTextureCacheKey === cacheKey) {
+  if (textureMaterial[slot]?.userData.fabricsTextureCacheKey === cacheKey) {
     applyTextureProperties(textureMaterial[slot], props, slot)
     return
   }
@@ -607,7 +607,7 @@ export function createMaterialFromPreset(
     shading === 'solid' ? new MeshLambertNodeMaterial() : new MeshStandardNodeMaterial()
   applyMaterialPresetToMaterials(material, preset)
   maybeApplyGlassFresnel(material)
-  material.userData.__pascalCachedMaterial = true
+  material.userData.__fabricsCachedMaterial = true
   materialCache.set(cacheKey, material)
   return material
 }
@@ -672,7 +672,7 @@ export function createMaterial(
 
   // Explicit source transparency keeps its opacity; the glass preset owns this styling.
   if (glassPreset) maybeApplyGlassFresnel(threeMaterial)
-  threeMaterial.userData.__pascalCachedMaterial = true
+  threeMaterial.userData.__fabricsCachedMaterial = true
   materialCache.set(cacheKey, threeMaterial)
   return threeMaterial
 }
@@ -783,7 +783,7 @@ function cachedDefaultMaterial(
   if (cached) return cached
 
   const material = createDefaultMaterial(color, roughness, shading, side)
-  material.userData.__pascalCachedMaterial = true
+  material.userData.__fabricsCachedMaterial = true
   defaultMaterialCache.set(cacheKey, material)
   return material
 }
@@ -820,7 +820,7 @@ export function createSurfaceRoleMaterial(
           side: resolvedSide,
         })
 
-  material.userData.__pascalCachedMaterial = true
+  material.userData.__fabricsCachedMaterial = true
   surfaceRoleMaterialCache.set(cacheKey, material)
   return material
 }

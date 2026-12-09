@@ -236,13 +236,13 @@ test.each(['x', 'y', 'z'] as const)(
     const { isSectionObject } = await import('./section-group')
     const root = new Group()
     const site = new Group()
-    site.userData = { kind: 'site', pascalId: 'site_baked_cut' }
+    site.userData = { kind: 'site', sceneNodeId: 'site_baked_cut' }
     site.position.set(4, 0, 2)
     const ground = new Mesh(new BoxGeometry(1000, 1, 1000))
     ground.userData[SITE_GROUND] = 'solid'
     const line = new Mesh()
     const tree = new Group()
-    tree.userData = { kind: 'item', pascalId: 'item_tree' }
+    tree.userData = { kind: 'item', sceneNodeId: 'item_tree' }
     tree.position.set(3, 2, 1)
     const canopy = new Mesh(new BoxGeometry(2, 4, 2))
     tree.add(canopy)
@@ -304,11 +304,11 @@ test.each(['baked', 'live'] as const)(
     const { Group, Mesh } = await import('three')
     const root = new Group()
     const site = new Group()
-    site.userData = { kind: 'site', pascalId: 'site_rerender' }
+    site.userData = { kind: 'site', sceneNodeId: 'site_rerender' }
     const ground = new Mesh()
     const horizon = new Mesh()
     const tree = new Group()
-    tree.userData = { kind: 'item', pascalId: 'item_rerender' }
+    tree.userData = { kind: 'item', sceneNodeId: 'item_rerender' }
     ground.add(tree)
     if (mode === 'baked') site.add(ground, horizon)
     root.add(site)
@@ -440,7 +440,7 @@ test.each([false, true])(
     } = await import('../../index')
     const root = new Group()
     const site = siteMesh ? new Mesh(new BoxGeometry()) : new Group()
-    site.userData = { kind: 'site', pascalId: 'site_nested' }
+    site.userData = { kind: 'site', sceneNodeId: 'site_nested' }
     if (siteMesh) site.userData[SITE_GROUND] = 'solid'
     const ground = new Mesh(new BoxGeometry())
     ground.userData[SITE_GROUND] = 'solid'
@@ -448,7 +448,7 @@ test.each([false, true])(
     veil.userData[SITE_GROUND] = 'veil'
     veil.visible = false
     const tree = new Group()
-    tree.userData = { kind: 'item', pascalId: 'item_nested_tree' }
+    tree.userData = { kind: 'item', sceneNodeId: 'item_nested_tree' }
     const canopy = new Mesh(new BoxGeometry())
     tree.add(canopy)
     site.add(ground, veil)
@@ -584,7 +584,7 @@ test('a mixed site and non-site collective mesh stays in the cut', async () => {
   const { Group, Mesh, BoxGeometry } = await import('three')
   const root = new Group()
   const site = new Group()
-  site.userData = { kind: 'site', pascalId: 'site_mixed' }
+  site.userData = { kind: 'site', sceneNodeId: 'site_mixed' }
   // The retained batch has one draw and no per-triangle semantic ownership.
   const mixed = new Mesh(new BoxGeometry())
   mixed.userData.glbBatch = true

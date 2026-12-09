@@ -1,7 +1,7 @@
 /**
  * M19 B5 — Cas difficiles : jonctions, collisions, ouvertures, épaisseur nulle ou invalide.
  *
- * Deux défenses : les commandes de Pascal refusent une géométrie impossible (`setWallGeometry`), et
+ * Deux défenses : les commandes de Fabrics refusent une géométrie impossible (`setWallGeometry`), et
  * les métrés de Fabrics signalent ce qui est quand même dans la scène (murs importés, anciens plans,
  * nœuds modifiés à la main), sans jamais compter deux fois ni produire une valeur négative.
  */
@@ -50,7 +50,7 @@ const wall = (id: string, start: [number, number], end: [number, number], thickn
 describe('épaisseur nulle ou invalide, longueur nulle', () => {
   const scene = sceneWith(wall('wall_ok', [0, 0], [4, 0]))
 
-  it('la commande de Pascal refuse une épaisseur nulle et un mur de longueur nulle', () => {
+  it('la commande de Fabrics refuse une épaisseur nulle et un mur de longueur nulle', () => {
     expect(() => setWallGeometry(scene.nodes as never, { wallId: 'wall_ok', thickness: 0, mintId })).toThrow(/Invalid wall geometry/)
     expect(() => setWallGeometry(scene.nodes as never, { wallId: 'wall_ok', end: [0, 0], mintId })).toThrow(/Invalid wall geometry/)
   })
@@ -61,7 +61,7 @@ describe('épaisseur nulle ou invalide, longueur nulle', () => {
     expect(warnings.map((w) => w.kind)).toContain('wallInvalidThickness')
   })
 
-  it('un mur de Pascal réduit à un point est retiré par Pascal au chargement : aucun élément fantôme', () => {
+  it('un mur de Fabrics réduit à un point est retiré par Fabrics au chargement : aucun élément fantôme', () => {
     const dot = sceneWith(wall('wall_dot', [1, 1], [1, 1]))
     expect(dot.nodes.wall_dot).toBeUndefined()
     expect(report(dot).m.walls).toEqual([])
@@ -73,11 +73,11 @@ describe('épaisseur nulle ou invalide, longueur nulle', () => {
       id: 'old', levelId: 'L0', type: 'wall', name: 'Ancien', rotation: 0, opacity: 1, locked: false, hidden: false,
       x: 0, y: 0, points: [1000, 1000, 1000, 1000], thickness: 200, height: 2500, fill: '#475569',
     })
-    // Avant le chargement par Pascal (document seul) : compté à zéro et signalé.
+    // Avant le chargement par Fabrics (document seul) : compté à zéro et signalé.
     const building = computeBuildingMeasurements(plan)
     expect(building.levels[0].measurements.walls[0]).toMatchObject({ length: 0, wallArea: 0, volume: 0 })
     expect(metresWarnings(plan, building).map((w) => w.kind)).toContain('wallZeroLength')
-    // Par la scène : Pascal ne garde pas un mur sans longueur ; les totaux ne changent pas.
+    // Par la scène : Fabrics ne garde pas un mur sans longueur ; les totaux ne changent pas.
     const { m } = report(settleScene(fabricsToScene(plan).scene))
     expect(m.totals.wallArea).toBe(0)
     expect(m.totals.wallVolume).toBe(0)

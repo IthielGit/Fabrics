@@ -51,7 +51,7 @@ function solo(doc = example()) {
   return { editor, binding }
 }
 
-describe('SceneBinding : la scène Pascal est le document', () => {
+describe('SceneBinding : la scène Fabrics est le document', () => {
   it('écrit la scène du plan dans le Y.Doc à l’ouverture, sans changer ce qu’affiche l’éditeur', () => {
     const doc = example()
     const { editor, binding } = solo(doc)
@@ -98,7 +98,7 @@ describe('SceneBinding : la scène Pascal est le document', () => {
     expect(editor.document.elements.find((el) => el.id === 'nouveau-mur')).toMatchObject({ id: 'nouveau-mur', points: [0, 0, 3000, 0] })
   })
 
-  it('une pièce fermée par des murs suit son mur déplacé (modèle de pièces de Pascal)', () => {
+  it('une pièce fermée par des murs suit son mur déplacé (modèle de pièces de Fabrics)', () => {
     const { editor, binding } = solo()
     const doc = editor.document
     const sejour = doc.elements.find((el): el is RoomElement => el.type === 'room' && el.name === 'Séjour')!
@@ -153,8 +153,8 @@ describe('SceneBinding : deux éditeurs sur la même scène', () => {
   })
 })
 
-describe('SceneBinding.pushScene : scène venue de l’éditeur de Pascal (M19 A2)', () => {
-  /** Même scène, premier mur déplacé de `dx` m (comme un geste dans Pascal). */
+describe('SceneBinding.pushScene : scène venue de l’éditeur de Fabrics (M19 A2)', () => {
+  /** Même scène, premier mur déplacé de `dx` m (comme un geste dans Fabrics). */
   function movedScene(binding: SceneBinding, wallId: string, dx: number) {
     const scene = binding.getScene()!
     const id = `wall_${wallId}__0`

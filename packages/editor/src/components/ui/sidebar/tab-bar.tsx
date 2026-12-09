@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { type ReactNode, useId } from 'react'
 import { triggerSFX } from './../../../lib/sfx-bus'
@@ -102,7 +102,7 @@ export function SideMenu({
   menuHidden,
   onToggle,
 }: SideMenuProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const contentId = useId()
   const toggleLabel = menuHidden
     ? i18n._({ id: 'editor.sidebar.sideMenu.showLabel', message: 'Show menu' })

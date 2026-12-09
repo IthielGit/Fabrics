@@ -6,7 +6,7 @@ import jointCabinetJson from '../../../core/src/procedural-items/__fixtures__/jo
 import airHandlerJson from '../../../core/src/procedural-items/__fixtures__/trial-e2-air-handler.json'
 import louverJson from '../../../core/src/procedural-items/__fixtures__/trial-e5-louver.json'
 import { SceneBridge } from '../bridge/scene-bridge'
-import { createPascalMcpServer } from '../server'
+import { createFabricsMcpServer } from '../server'
 
 const vase = {
   ...DESIGN_EXAMPLE,
@@ -54,7 +54,7 @@ async function connect() {
     ],
   })
   bridge.createNode(ceiling, level.id)
-  const server = createPascalMcpServer({ bridge })
+  const server = createFabricsMcpServer({ bridge })
   const [serverTransport, clientTransport] = InMemoryTransport.createLinkedPair()
   const client = new Client({ name: 'place-design-test', version: '0.0.0' })
   await Promise.all([server.connect(serverTransport), client.connect(clientTransport)])

@@ -50,7 +50,7 @@ export function IrrigationPlacement({ activeLevelId, selectNode, isCameraDraggin
     const finish = () => {
       const editor = useEditor.getState()
       editor.setTool(null); editor.setMode('select'); editor.setPhase('building')
-      editor.setActiveSidebarPanel('pascal:landscape:landscape')
+      editor.setActiveSidebarPanel('fabrics:landscape:landscape')
     }
     const resolve = (event: PlacementEvent) => {
       const point = new Vector3(...event.position)

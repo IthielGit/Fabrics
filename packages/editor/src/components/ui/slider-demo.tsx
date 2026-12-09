@@ -1,11 +1,11 @@
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import NumberFlow from '@number-flow/react'
 import { useState } from 'react'
 
 import { Slider } from './../../components/ui/slider'
 
 export function SliderDemo() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [value, setValue] = useState<number[]>([28.1])
 
   return (

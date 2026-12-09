@@ -1,7 +1,7 @@
 {
   "name": "@fabrics/nodes",
   "version": "1.1.5",
-  "description": "Built-in node bundles for the Pascal 3D editor — one folder per kind, exported as `builtinPlugin`",
+  "description": "Built-in node bundles for the Fabrics 3D editor — one folder per kind, exported as `builtinPlugin`",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -67,19 +67,12 @@
     "typescript": "7.0.2"
   },
   "keywords": [
-    "pascal",
+    "fabrics",
     "3d",
     "editor",
     "node-registry"
   ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/pascalorg/editor.git",
-    "directory": "packages/nodes"
-  },
   "license": "MIT",
-  "homepage": "https://github.com/pascalorg/editor/tree/main/packages/nodes#readme",
-  "bugs": "https://github.com/pascalorg/editor/issues",
   "peerDependenciesMeta": {
     "@fabrics/editor": {
       "optional": true

@@ -175,7 +175,7 @@ export function createSnowFieldResources(
   mesh.frustumCulled = false
   mesh.raycast = NO_RAYCAST
   mesh.userData = {
-    pascalExport: 'strip',
+    fabricsExport: 'strip',
     flakeCapacity: FLAKE_COUNT,
     snowRadius: SNOW_RADIUS,
     snowHeight: SNOW_HEIGHT,

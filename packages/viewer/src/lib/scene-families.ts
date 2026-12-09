@@ -28,7 +28,7 @@ export const VIEWER_FAMILIES = [
  */
 export function familyForNode(node: AnyNode, draws?: boolean): string | undefined {
   const definition = nodeRegistry.get(node.type)
-  const viewer = definition?.extensions?.['pascal:viewer'] as { family?: string | null } | undefined
+  const viewer = definition?.extensions?.['fabrics:viewer'] as { family?: string | null } | undefined
   if (viewer?.family === null) return undefined
   if (typeof viewer?.family === 'string') return viewer.family
   return (draws ?? (!definition || Boolean(definition.geometry || definition.renderer)))

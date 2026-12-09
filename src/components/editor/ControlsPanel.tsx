@@ -6,7 +6,7 @@ import { controlAdvice, controlText } from './controlText'
 import { canFixWarning, fixButtonText, fixWarning, focusWarning } from './warningActions'
 import { useGuideStore } from '../../stores/guideStore'
 import { usePlanControls } from './usePlanControls'
-import { useActivePlanLevelId } from '../../pascal/planLevel'
+import { useActivePlanLevelId } from '../../editor-host/planLevel'
 
 /** Nombre de lignes montrées par groupe avant « … autres points ». */
 const MAX_SHOWN = 25

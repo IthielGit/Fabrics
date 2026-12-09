@@ -11,11 +11,11 @@ export const DESIGN_MODULE_MAX_BYTES = 400 * 1024
 /** A design built: its scene, world matrices updated. */
 export type BuiltDesign = {
   scene: THREE.Scene
-  /** `addons.<name>` the design asked for that Pascal's compiler does not carry. */
+  /** `addons.<name>` the design asked for that Fabrics's compiler does not carry. */
   missingAddons: string[]
 }
 
-/** What `addons` holds: the three.js addons Pascal's compiler carries. */
+/** What `addons` holds: the three.js addons Fabrics's compiler carries. */
 const ADDONS: Record<string, unknown> = {
   ...(LIB.BufferGeometryUtils as Record<string, unknown>),
   ...(LIB.ParametricFunctions as Record<string, unknown>),
@@ -45,7 +45,7 @@ export function loadModule(code: string, what: string) {
 }
 
 /**
- * Builds the design as Pascal runs it: its `build`, by name or as its default, is called with
+ * Builds the design as Fabrics runs it: its `build`, by name or as its default, is called with
  * `{ THREE, scene, addons }`; it adds to the scene, or returns a group, which is added.
  */
 export async function buildDesign(code: string): Promise<BuiltDesign> {

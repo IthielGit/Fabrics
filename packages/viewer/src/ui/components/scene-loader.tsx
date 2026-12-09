@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { useEffect, useState } from 'react'
 import { cn } from '../lib/cn'
 import { Button } from '../primitives/button'
@@ -51,7 +51,7 @@ interface SceneLoadFailedProps {
  * project (prod scene-wipe class, 2026-09-02).
  */
 export function SceneLoadFailed({ className, onRetry }: SceneLoadFailedProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <div
       className={cn(

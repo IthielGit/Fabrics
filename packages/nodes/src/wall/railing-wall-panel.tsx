@@ -7,7 +7,7 @@ import {
   RAILING_GUARD_HEIGHT_TALL,
   RAILING_SPHERE_LIMIT,
   type RailingWallConfig,
-  usePascalI18n,
+  useEditorI18n,
   type WallNode,
 } from '@fabrics/core'
 import {
@@ -45,7 +45,7 @@ type Props = {
  * on an imperial plan, where feet would show a 1½ in baluster as 0.13.
  */
 export function RailingWallPanel({ node, unit, onUpdate, onPreview, onCommit, onCancel }: Props) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const config = getRailingWallConfig(node)
   const height = getRailingWallHeight(node)
   const imperial = unit === 'imperial'

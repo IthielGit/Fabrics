@@ -309,7 +309,7 @@ describe('slab body', () => {
     withModel(ifc, (modelID) => {
       const [slabId] = idsOf(modelID, WebIFC.IFCSLAB)
       const ys = elementMesh(modelID, slabId!).vertices.map(([, y]) => y!)
-      // Pascal z = −0.05 (the wall's outer face) is IFC Y = +0.05.
+      // Fabrics z = −0.05 (the wall's outer face) is IFC Y = +0.05.
       expect(Math.max(...ys)).toBeCloseTo(0.05, 4)
     })
   })

@@ -19,7 +19,7 @@ const ALLOWED_SCHEMES = ['artifact:', 'asset:', 'blob:', 'https:', 'data:image/'
  * origin is permitted; when set, only listed origins are, and a value with no
  * valid entry (whitespace only, every entry malformed) permits no `https:` origin.
  */
-export const ALLOWED_ORIGINS_ENV = 'PASCAL_ALLOWED_ASSET_ORIGINS'
+export const ALLOWED_ORIGINS_ENV = 'FABRICS_ALLOWED_ASSET_ORIGINS'
 
 export type AllowedOriginIssue = {
   /** Position of the entry in the comma-separated list, from 0. */
@@ -92,17 +92,17 @@ export function allowedOriginsFrom(raw: string | undefined): ReadonlySet<string>
   for (const issue of issues) {
     if (issue.reason === 'credentials_dropped') {
       console.warn(
-        `[pascal] asset_allowlist_entry_credentials_dropped ${JSON.stringify({ index: issue.index })}`,
+        `[fabrics] asset_allowlist_entry_credentials_dropped ${JSON.stringify({ index: issue.index })}`,
       )
     } else {
-      console.warn(`[pascal] asset_allowlist_entry_ignored ${JSON.stringify(issue)}`)
+      console.warn(`[fabrics] asset_allowlist_entry_ignored ${JSON.stringify(issue)}`)
     }
   }
   if (origins.size === 0) {
-    console.warn('[pascal] asset_allowlist_has_no_valid_entries: no origin is permitted')
+    console.warn('[fabrics] asset_allowlist_has_no_valid_entries: no origin is permitted')
   } else if (![...origins].some((origin) => origin.startsWith('https://'))) {
     console.warn(
-      '[pascal] asset_allowlist_has_no_https_entries: scene asset URLs accept only https: origins, so every one is rejected (safeFetch still fetches the listed http: origins)',
+      '[fabrics] asset_allowlist_has_no_https_entries: scene asset URLs accept only https: origins, so every one is rejected (safeFetch still fetches the listed http: origins)',
     )
   }
   allowlistCache = { raw, origins }

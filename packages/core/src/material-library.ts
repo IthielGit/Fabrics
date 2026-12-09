@@ -15,13 +15,13 @@ export {
   type MaterialSurface,
 } from './material-kinds'
 
-export type MaterialSource = 'pascal' | 'community' | 'mine' | 'workspace'
+export type MaterialSource = 'fabrics' | 'community' | 'mine' | 'workspace'
 
 export type MaterialCatalogItem = {
   id: string
   label: string
   category: MaterialCategory
-  /** Origin of the entry. Absent = 'pascal' (all static catalog entries). */
+  /** Origin of the entry. Absent = 'fabrics' (all static catalog entries). */
   source?: MaterialSource
   /**
    * Where this finish is appropriate. Absent = universal (e.g. flat colors).

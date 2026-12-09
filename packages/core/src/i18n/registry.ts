@@ -19,7 +19,7 @@ export type TranslationMessages = Record<string, TranslationMessage>
 export type CompiledTranslationMessages = Messages
 
 const catalogs = new Map<string, Messages>([['en', { ...englishFormattingFallback }]])
-const scopes = new Set<PascalI18n>()
+const scopes = new Set<EditorI18n>()
 const warnedMissingKeys = new Set<string>()
 
 function emptyMessages(): Messages {
@@ -97,13 +97,13 @@ function warnMissing(key: string, requestedLocale: string): void {
 }
 
 /**
- * A request- or editor-local locale selection over Pascal's shared message
+ * A request- or editor-local locale selection over Fabrics's shared message
  * registry. Message parsing, interpolation, and ICU selection are delegated to
  * private Lingui instances.
  *
  * @experimental Unreleased API; signatures may change before the first i18n release.
  */
-export class PascalI18n {
+export class EditorI18n {
   readonly i18n: LinguiI18n
   private readonly englishI18n: LinguiI18n
   private readonly listeners = new Set<() => void>()
@@ -207,12 +207,12 @@ export class PascalI18n {
 }
 
 /**
- * Create an isolated locale scope backed by the shared Pascal message packs.
+ * Create an isolated locale scope backed by the shared Fabrics message packs.
  *
  * @experimental Unreleased API; signatures may change before the first i18n release.
  */
-export function createI18n(options: { locale?: string } = {}): PascalI18n {
-  return new PascalI18n(options.locale)
+export function createI18n(options: { locale?: string } = {}): EditorI18n {
+  return new EditorI18n(options.locale)
 }
 
 /** @experimental Unreleased API; signatures may change before the first i18n release. */

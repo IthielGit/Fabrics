@@ -6,8 +6,8 @@ import {
   type BuildingNode,
   resolveBuildingForLevel,
   runAsSingleSceneHistoryStep,
-  useScene, usePascalI18n,
-  type PascalI18n,
+  useScene, useEditorI18n,
+  type EditorI18n,
 } from '@fabrics/core'
 import { unwrapCorner, windowMergeOffer } from '@fabrics/core/building'
 import { useViewer } from '@fabrics/viewer'
@@ -58,7 +58,7 @@ function mergeRefusalNote(
   refusal: { code: string; details: Record<string, unknown> },
   nodes: Record<string, AnyNode>,
   length: (meters: number) => string,
-  i18n: PascalI18n,
+  i18n: EditorI18n,
 ): string {
   const { blockingId, limit } = refusal.details as { blockingId?: string; limit?: number }
   const reach = length(limit ?? 0)
@@ -133,7 +133,7 @@ function mergeRefusalNote(
  * Unwrap instead; two that cannot join, the reason.
  */
 function MergeWindowsAction() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedIds = useViewer((s) => s.selection.selectedIds)
   const nodes = useScene((s) => s.nodes)
   const readOnly = useScene((s) => s.readOnly)
@@ -200,7 +200,7 @@ function MergeWindowsAction() {
 }
 
 export function MultiSelectionActions() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedIds = useViewer((s) => s.selection.selectedIds)
   const sessionGroups = useSessionGroups((s) => s.groups)
   const sceneNodes = useScene((s) => s.nodes)
@@ -266,7 +266,7 @@ export function MultiSelectionActions() {
  * Docked multi-selection panel. Includes Group / Ungroup for session selection sets.
  */
 export function MultiSelectionPanel({ footer }: { footer?: React.ReactNode }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedIds = useViewer((s) => s.selection.selectedIds)
   const setSelection = useViewer((s) => s.setSelection)
   const sessionGroups = useSessionGroups((s) => s.groups)

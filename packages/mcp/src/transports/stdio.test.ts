@@ -12,7 +12,7 @@ import {
 import { getDefaultEnvironment, StdioClientTransport } from '@modelcontextprotocol/client/stdio'
 import { type AnyNode, WallNode } from '@fabrics/core/schema'
 import { SceneBridge } from '../bridge/scene-bridge'
-import { createPascalMcpServer } from '../server'
+import { createFabricsMcpServer } from '../server'
 import { connectStdio } from './stdio'
 
 const MODERN = '2026-07-28'
@@ -27,7 +27,7 @@ function createServer() {
   const bridge = new SceneBridge()
   bridge.setScene({}, [])
   bridge.loadDefault()
-  return createPascalMcpServer({ bridge })
+  return createFabricsMcpServer({ bridge })
 }
 
 async function expectServed(client: Client, options: ClientOptions) {
@@ -103,12 +103,12 @@ describe('connectStdio', () => {
   })
 })
 
-describe('pascal-mcp --stdio', () => {
-  const bin = fileURLToPath(new URL('../bin/pascal-mcp.ts', import.meta.url))
+describe('fabrics-mcp --stdio', () => {
+  const bin = fileURLToPath(new URL('../bin/fabrics-mcp.ts', import.meta.url))
   let dataDir: string
 
   beforeAll(async () => {
-    dataDir = await mkdtemp(join(tmpdir(), 'pascal-mcp-stdio-'))
+    dataDir = await mkdtemp(join(tmpdir(), 'fabrics-mcp-stdio-'))
   })
 
   afterAll(async () => {
@@ -120,7 +120,7 @@ describe('pascal-mcp --stdio', () => {
       const transport = new StdioClientTransport({
         command: process.execPath,
         args: [bin, '--stdio'],
-        env: { ...getDefaultEnvironment(), PASCAL_DATA_DIR: dataDir },
+        env: { ...getDefaultEnvironment(), FABRICS_DATA_DIR: dataDir },
         stderr: 'ignore',
       })
       const client = new Client({ name: 'stdio-process-test-client', version: '0.0.0' }, options)

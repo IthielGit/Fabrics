@@ -13,7 +13,7 @@ import {
   viewSceneTool,
 } from '@fabrics/core/agent-tools'
 import { SceneBridge } from '../bridge/scene-bridge'
-import { createPascalMcpServer } from '../server'
+import { createFabricsMcpServer } from '../server'
 import { SqliteSceneStore } from '../storage/sqlite-scene-store'
 
 const TOOL_POLICIES = [
@@ -170,9 +170,9 @@ describe('MCP tool annotations', () => {
     const bridge = new SceneBridge()
     bridge.setScene({}, [])
     bridge.loadDefault()
-    const directory = mkdtempSync(join(tmpdir(), 'pascal-mcp-annotations-'))
-    const store = new SqliteSceneStore({ databasePath: join(directory, 'pascal.db') })
-    const server = createPascalMcpServer({ bridge, store })
+    const directory = mkdtempSync(join(tmpdir(), 'fabrics-mcp-annotations-'))
+    const store = new SqliteSceneStore({ databasePath: join(directory, 'fabrics.db') })
+    const server = createFabricsMcpServer({ bridge, store })
     const [serverTransport, clientTransport] = InMemoryTransport.createLinkedPair()
     const client = new Client({ name: 'annotation-test-client', version: '0.0.0' })
     await Promise.all([server.connect(serverTransport), client.connect(clientTransport)])
@@ -213,9 +213,9 @@ describe('MCP tool input schemas', () => {
     const bridge = new SceneBridge()
     bridge.setScene({}, [])
     bridge.loadDefault()
-    const directory = mkdtempSync(join(tmpdir(), 'pascal-mcp-schemas-'))
-    const store = new SqliteSceneStore({ databasePath: join(directory, 'pascal.db') })
-    const server = createPascalMcpServer({ bridge, store })
+    const directory = mkdtempSync(join(tmpdir(), 'fabrics-mcp-schemas-'))
+    const store = new SqliteSceneStore({ databasePath: join(directory, 'fabrics.db') })
+    const server = createFabricsMcpServer({ bridge, store })
     const [serverTransport, clientTransport] = InMemoryTransport.createLinkedPair()
     const client = new Client({ name: 'schema-test-client', version: '0.0.0' })
     await Promise.all([server.connect(serverTransport), client.connect(clientTransport)])
@@ -251,13 +251,13 @@ describe('MCP tool descriptions', () => {
     const bridge = new SceneBridge()
     bridge.setScene({}, [])
     bridge.loadDefault()
-    const directory = mkdtempSync(join(tmpdir(), 'pascal-mcp-descriptions-'))
-    const store = new SqliteSceneStore({ databasePath: join(directory, 'pascal.db') })
+    const directory = mkdtempSync(join(tmpdir(), 'fabrics-mcp-descriptions-'))
+    const store = new SqliteSceneStore({ databasePath: join(directory, 'fabrics.db') })
     // The hosted service and file tools register only with their executors; listing calls neither.
     const unused = async () => {
       throw new Error('not used while listing tools')
     }
-    const server = createPascalMcpServer({ bridge, store, services: unused, files: unused })
+    const server = createFabricsMcpServer({ bridge, store, services: unused, files: unused })
     const [serverTransport, clientTransport] = InMemoryTransport.createLinkedPair()
     const client = new Client({ name: 'description-test-client', version: '0.0.0' })
     await Promise.all([server.connect(serverTransport), client.connect(clientTransport)])

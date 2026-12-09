@@ -1,5 +1,5 @@
 /**
- * DQE d'un vrai plan, en passant par la scène Pascal comme un projet (même chemin que le gate G4).
+ * DQE d'un vrai plan, en passant par la scène Fabrics comme un projet (même chemin que le gate G4).
  * Mur de 5 000 mm × 3 000 mm, 200 mm, maçonnerie, une fenêtre de 1 000 × 1 200 mm.
  */
 import { describe, expect, it } from 'vitest'
@@ -28,7 +28,7 @@ function rule(id: string, patch: Partial<PricingRule>): PricingRule {
   return { id, libraryId: 'lib', name: id, quantityCode: 'wall.netArea', filter: EMPTY_FILTER, workItemId: null, wasteBp: 0, enabled: true, position: 0, updatedByEmail: '', updatedAt: '', ...patch }
 }
 
-describe('projectEstimate (plan via la scène Pascal)', () => {
+describe('projectEstimate (plan via la scène Fabrics)', () => {
   const scene = settleScene(fabricsToScene(planDocument(levels, elements)).scene)
   const document = readPlan(scene)
 

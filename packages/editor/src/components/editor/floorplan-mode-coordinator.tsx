@@ -1,6 +1,6 @@
 'use client'
 
-import { emitter, nodeRegistry, usePascalI18n } from '@fabrics/core'
+import { emitter, nodeRegistry, useEditorI18n } from '@fabrics/core'
 import { X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { getFloorplanNodeExtension } from '../../lib/floorplan/floorplan-extension'
@@ -13,7 +13,7 @@ function getToolLabel(tool: string): string {
 }
 
 export function FloorplanModeCoordinator() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const editorMode = useEditor((state) => state.mode)
   const tool = useEditor((state) => state.tool)
   const floorplanMode = useFloorplanMode((state) => state.mode)

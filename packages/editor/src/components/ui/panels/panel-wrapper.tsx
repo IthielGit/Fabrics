@@ -4,7 +4,7 @@ import {
   type AnyNode,
   type AnyNodeId,
   type InspectorExtension,
-  useScene, usePascalI18n,
+  useScene, useEditorI18n,
 } from '@fabrics/core'
 import { ChevronDown, ChevronLeft, GripHorizontal, RotateCcw, X } from 'lucide-react'
 import {
@@ -117,7 +117,7 @@ export function PanelWrapper({
   className,
   width = 320, // default width
 }: PanelWrapperProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const isMobile = useIsMobile()
   const inStack = useInRightStack()
   const contextFooter = useContext(InspectorFooterContext)
@@ -518,7 +518,7 @@ function InspectorExtensionContent({
   extension: InspectorExtension
   nodeId: AnyNodeId
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const node = useScene((s) => s.nodes[nodeId])
   if (!node) return null
   const Extension = resolveExtensionComponent(extension)

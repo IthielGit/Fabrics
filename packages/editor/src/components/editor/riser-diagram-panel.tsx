@@ -4,9 +4,9 @@ import {
   type AnyNode,
   type AnyNodeId,
   buildRiserDiagram,
-  type PascalI18n,
+  type EditorI18n,
   type RiserMarker,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
@@ -42,7 +42,7 @@ export function RiserDiagramPanel() {
 }
 
 function RiserDiagramContent() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const setRiserOpen = useEditor((s) => s.setRiserOpen)
   const nodes = useScene((s) => s.nodes)
   const selectedIds = useViewer((s) => s.selection.selectedIds)
@@ -177,7 +177,7 @@ function RiserDiagramContent() {
 }
 
 /** Core's marker labels are English ("2\" P-trap"); the panel words them in the UI language. */
-function markerLabel(marker: RiserMarker, nodes: Record<string, AnyNode>, i18n: PascalI18n) {
+function markerLabel(marker: RiserMarker, nodes: Record<string, AnyNode>, i18n: EditorI18n) {
   const node = nodes[marker.nodeId]
   if (marker.kind === 'fitting' && node?.type === 'pipe-fitting')
     return i18n._(inspectorOptionDescriptor(node.fittingType))

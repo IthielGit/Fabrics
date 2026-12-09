@@ -36,7 +36,7 @@ const context = {
     .regex(/^[a-z0-9-]+:[a-z0-9-]+$/)
     .optional()
     .describe(
-      "The installed Pascal plugin whose service grant this request uses: a plugin's own agent names it (get_scene.installedPlugins or the host's plugin list; an ID is not permission). Omit it to act as the person in Pascal's own Studio, which offers Studio media only.",
+      "The installed Fabrics plugin whose service grant this request uses: a plugin's own agent names it (get_scene.installedPlugins or the host's plugin list; an ID is not permission). Omit it to act as the person in Fabrics's own Studio, which offers Studio media only.",
     ),
   projectId: z
     .string()
@@ -53,7 +53,7 @@ const maxCredits = z
   .nonnegative()
   .max(Number.MAX_SAFE_INTEGER)
   .describe(
-    'The maximum Pascal credits approved for this operation. Read list_pascal_services for the price; the gateway refuses a higher charge.',
+    'The maximum Fabrics credits approved for this operation. Read list_fabrics_services for the price; the gateway refuses a higher charge.',
   )
 
 const readAnnotations = {
@@ -72,12 +72,12 @@ const resultAnnotations = {
   openWorldHint: true,
 }
 
-export const listPascalServicesTool = {
-  name: 'list_pascal_services',
+export const listFabricsServicesTool = {
+  name: 'list_fabrics_services',
   action: 'catalog',
-  title: 'List Pascal services',
+  title: 'List Fabrics services',
   description:
-    "List the hosted services this project may use, current prices and available media models: those of an installed plugin, or without pluginId Pascal's own Studio and its default models. This lookup is free. Discoverability does not grant permission or spend credits.",
+    "List the hosted services this project may use, current prices and available media models: those of an installed plugin, or without pluginId Fabrics's own Studio and its default models. This lookup is free. Discoverability does not grant permission or spend credits.",
   input: context,
   annotations: readAnnotations,
 } as const
@@ -87,7 +87,7 @@ export const pullSiteDataTool = {
   action: 'site.pull',
   title: 'Pull site context',
   description:
-    'Retrieve sourced parcel, terrain/elevation, flood, wetlands and other selected site context for a hosted project. Uses the fixed Pascal credit price from list_pascal_services, bounded by maxCredits. Keep pullKey for retries. Returns a retained operation; use get_site_pull while running or to reopen it free. Partial coverage and unknowns remain explicit. Does not edit the scene.',
+    'Retrieve sourced parcel, terrain/elevation, flood, wetlands and other selected site context for a hosted project. Uses the fixed Fabrics credit price from list_fabrics_services, bounded by maxCredits. Keep pullKey for retries. Returns a retained operation; use get_site_pull while running or to reopen it free. Partial coverage and unknowns remain explicit. Does not edit the scene.',
   input: {
     ...context,
     ...siteContextInput,
@@ -122,7 +122,7 @@ export const generateStudioMediaTool = {
   action: 'studio.generate',
   title: 'Generate project media',
   description:
-    "Render an image, material or video of the project with a model from list_pascal_services, charged to this project's Pascal wallet. A call without quoteToken answers a quote (status 'quote': the model, settings, sources and the exact credits) and charges nothing: tell the person what it costs and ask before rendering, then call again with the same input and the quote's quoteToken to submit. When the person said the cost doesn't matter, pass confirm: false with maxCredits to submit at once. A submission answers a job to read with get_studio_generation. Sources are project snapshot or render ids, or a view_scene viewId (type 'view': the frame you looked at, kept in the project's Studio gallery once it is rendered); a source that is gone is refused, never dropped. Keep generationKey for retries: the same key and input never charge twice. Does not edit the scene.",
+    "Render an image, material or video of the project with a model from list_fabrics_services, charged to this project's Fabrics wallet. A call without quoteToken answers a quote (status 'quote': the model, settings, sources and the exact credits) and charges nothing: tell the person what it costs and ask before rendering, then call again with the same input and the quote's quoteToken to submit. When the person said the cost doesn't matter, pass confirm: false with maxCredits to submit at once. A submission answers a job to read with get_studio_generation. Sources are project snapshot or render ids, or a view_scene viewId (type 'view': the frame you looked at, kept in the project's Studio gallery once it is rendered); a source that is gone is refused, never dropped. Keep generationKey for retries: the same key and input never charge twice. Does not edit the scene.",
   input: {
     ...context,
     modelId: z.string().min(1).max(100),
@@ -207,7 +207,7 @@ export const getStudioGenerationTool = {
 
 /** Released hosted operations; workflow implementation and admission belong to the host. */
 export const HOSTED_SERVICE_TOOL_CONTRACTS = [
-  listPascalServicesTool,
+  listFabricsServicesTool,
   pullSiteDataTool,
   getSitePullTool,
   generateStudioMediaTool,

@@ -1,6 +1,6 @@
 /**
  * Dimensional lumber catalog. Nominal US sizes with *actual* (dressed)
- * dimensions in meters — a "2x4" is really 1.5" × 3.5". Pascal scenes are
+ * dimensions in meters — a "2x4" is really 1.5" × 3.5". Fabrics scenes are
  * metric, so everything downstream (renderer, footprints, future takeoffs)
  * works off these actual dimensions.
  */

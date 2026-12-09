@@ -23,7 +23,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@fabrics/viewer/primitives'
-import { getAreaUnitLabel, type LinearUnit, squareMetersToAreaUnit, type MessageDescriptor, usePascalI18n } from '@fabrics/core'
+import { getAreaUnitLabel, type LinearUnit, squareMetersToAreaUnit, type MessageDescriptor, useEditorI18n } from '@fabrics/core'
 
 export type PendingImport = {
   fileName: string
@@ -90,7 +90,7 @@ function formatFloorArea(m2: number, unit: LinearUnit): string {
 }
 
 export function LoadBuildDialog({ pending, onCancel, onConfirm }: Props) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [showAllWarnings, setShowAllWarnings] = useState(false)
   const [showSchemaIssues, setShowSchemaIssues] = useState(false)
   const unit = useViewer((state) => state.unit)

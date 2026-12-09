@@ -8,7 +8,7 @@ import {
   roomDrawnFloor,
   roomFloorElevation,
   sceneRegistry,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { MEASUREMENT_ACTIVE_COLOR, useViewer } from '@fabrics/viewer'
@@ -435,7 +435,7 @@ function RoomDimensionLines3D({
   /** Hides the labels while keeping their drei `Html` roots mounted. */
   hidden?: boolean
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const unit = useViewer((s) => s.unit)
   const metricNotation = useViewer((s) => s.metricNotation)
   const editAllowed = useDimensionEditAllowed()
@@ -539,7 +539,7 @@ function DimensionValueInput({
   unit: 'metric' | 'imperial'
   wallId: string
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [draft, setDraft] = useState(initial)
   const [error, setError] = useState<string | null>(null)
   const commit = () => {
@@ -695,7 +695,7 @@ function MezzanineEdgeArrow({
 }
 
 export function RoomHandleDragPreview3D() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const drag = useRoomHandleDrag((s) => s.drag)
   const unit = useViewer((s) => s.unit)
   const metricNotation = useViewer((s) => s.metricNotation)

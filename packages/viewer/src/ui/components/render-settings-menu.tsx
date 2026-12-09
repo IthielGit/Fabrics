@@ -1,6 +1,6 @@
 'use client'
 
-import { type PascalI18n, usePascalI18n, useScene } from '@fabrics/core'
+import { type EditorI18n, useEditorI18n, useScene } from '@fabrics/core'
 import {
   ArrowDownLeft,
   Check,
@@ -35,7 +35,7 @@ import { openSkyPanel, useSkyPanel, weatherIcon } from './sky-control'
  * - `EdgesToggleItem` (monochrome): ink edges on or off.
  */
 
-function timeOptions(i18n: PascalI18n) {
+function timeOptions(i18n: EditorI18n) {
   return [
     {
       id: 'dawn',
@@ -65,7 +65,7 @@ function timeOptions(i18n: PascalI18n) {
   ] as const satisfies readonly { id: TimeOfDay; icon: typeof Sun; name: string }[]
 }
 
-function weatherOptions(i18n: PascalI18n) {
+function weatherOptions(i18n: EditorI18n) {
   return [
     { id: 'clear', name: i18n._({ id: 'viewer.daylight.weather.clear', message: 'Clear' }) },
     { id: 'fair', name: i18n._({ id: 'viewer.daylight.weather.fair', message: 'Fair' }) },
@@ -77,7 +77,7 @@ function weatherOptions(i18n: PascalI18n) {
   ] as const satisfies readonly { id: Weather; name: string }[]
 }
 
-function qualityOptions(i18n: PascalI18n) {
+function qualityOptions(i18n: EditorI18n) {
   return [
     {
       id: 'low',
@@ -111,7 +111,7 @@ export function QualityMenu({
 }: {
   subContentClassName?: string
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const quality = useViewer((s) => s.renderQuality)
   const choice = useViewer((s) => s.renderQualityChoice)
   const qualities = qualityOptions(i18n)
@@ -162,7 +162,7 @@ export function DaylightMenu({
 }: {
   subContentClassName?: string
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const timeOfDay = useViewer((s) => s.timeOfDay)
   const weather = useViewer((s) => s.weather)
   const deviceLocation = useViewer((s) => s.deviceLocation)
@@ -274,7 +274,7 @@ export function DaylightMenu({
 
 /** Ink edges on (soft) or off. The menu stays open on toggle. */
 export function EdgesToggleItem() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const on = useViewer((s) => s.edges !== 'off')
   return (
     <DropdownMenuItem

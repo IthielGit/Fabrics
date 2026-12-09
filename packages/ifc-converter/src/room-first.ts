@@ -19,7 +19,7 @@ import { migrateRoomZones } from '@fabrics/core/scene-migrations'
 import { nextId } from './ids'
 
 /**
- * Maps IFC floors, finishes, ceilings and open-plan spaces onto Pascal's
+ * Maps IFC floors, finishes, ceilings and open-plan spaces onto Fabrics's
  * room-first structure. The importer only writes intent — room zones with
  * seeds, separators, floor-plate templates, floor/ceiling links — and the
  * scene load migrations (M3 room adoption, M4 plates) plus the structure
@@ -100,7 +100,7 @@ function detach(nodes: SceneNodes, id: string) {
 
 /**
  * Walls are processed on their body centrelines; an IFC reference line on a
- * wall face comes back here as Pascal `justification` (a = body left of the
+ * wall face comes back here as Fabrics `justification` (a = body left of the
  * directed line, b = right), with start/end on that face line.
  *
  * The wall graph joins walls where their reference endpoints meet, so each
@@ -278,7 +278,7 @@ function wallLines(nodes: SceneNodes, levelId: string): (Line & { thickness: num
 }
 
 /**
- * IFC separates open-plan spaces with virtual boundaries Pascal cannot read.
+ * IFC separates open-plan spaces with virtual boundaries Fabrics cannot read.
  * Two spaces that fall in one wall face and border each other along an
  * edge get a separator on the midline of that border, run on to the walls.
  */
@@ -662,7 +662,7 @@ function dominantTop(entries: { top: number; weight: number }[]): number | undef
 }
 
 /**
- * Level floors: IFC floors that line up with the level's rooms become Pascal
+ * Level floors: IFC floors that line up with the level's rooms become Fabrics
  * room floors (base plate templates the kernel re-derives from the rooms,
  * carrying the IFC thickness and walking surface); thin finish slabs on them
  * become the rooms' floor finish. Everything else stays a hand-drawn slab.
@@ -926,7 +926,7 @@ function manualHolesWithin(
 /**
  * IFC ceiling coverings become the ceilings of the rooms they cover, at the
  * covering's underside. When the file models ceilings, a room without one
- * has none; a file without any keeps Pascal's default room ceilings, except
+ * has none; a file without any keeps Fabrics's default room ceilings, except
  * for rooms the IFC gave no floor either (foundation cells, voids).
  */
 function assignCeilings(nodes: SceneNodes, rooms: PreviewRoom[], stats: RoomFirstStats) {

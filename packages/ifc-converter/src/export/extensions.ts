@@ -3,7 +3,7 @@ import { type StepRef, type StepValue, typed } from './step'
 
 /**
  * Host additions to an IFC export (Fabrics, M22): property sets, quantity
- * sets and classification references, keyed by Pascal node id. Values are in
+ * sets and classification references, keyed by Fabrics node id. Values are in
  * the file's SI units (m, m², m³). Each set lands on every IFC product written
  * for its node; nodes that wrote no product are listed in `unmatched`.
  */

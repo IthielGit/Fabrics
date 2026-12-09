@@ -1,7 +1,7 @@
 import type { DoorNode } from '@fabrics/core'
 
 /**
- * Pascal door family → IfcDoorTypeOperationEnum. The inverse of
+ * Fabrics door family → IfcDoorTypeOperationEnum. The inverse of
  * `doorStyleFromIfcOperation` (door-semantics.ts), so an exported door
  * re-imports as the same family.
  */

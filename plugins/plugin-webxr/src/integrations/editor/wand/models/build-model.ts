@@ -1,17 +1,17 @@
 'use client'
 
 import { getPageWithPinnedFirst, useXRWandPanelSettings, type XRWandBuildItem, type XRWandBuildModel } from '../../../../xr/wand'
-import type { PascalXRWandBindings } from '../bindings'
-import { usePascalXRWandItemsModel } from './items-model'
+import type { FabricsXRWandBindings } from '../bindings'
+import { useFabricsXRWandItemsModel } from './items-model'
 
 const ITEMS_PER_PAGE = 12
 
-export function usePascalXRWandBuildModel(bindings: PascalXRWandBindings, options?: { separateItems?: boolean }): XRWandBuildModel {
+export function useFabricsXRWandBuildModel(bindings: FabricsXRWandBindings, options?: { separateItems?: boolean }): XRWandBuildModel {
   const model = bindings.useBuildPalette()
   const mainPage = useXRWandPanelSettings((state) => state.buildMainPage)
   const section = useXRWandPanelSettings((state) => state.buildSection)
   const setNavigation = useXRWandPanelSettings((state) => state.setBuildNavigation)
-  const catalog = usePascalXRWandItemsModel(bindings)
+  const catalog = useFabricsXRWandItemsModel(bindings)
   const select: XRWandBuildItem = {
     id: 'select', label: 'Select', icon: { src: '/icons/select.webp' },
     onSelect: () => { bindings.activateSelectMode(); setNavigation('main', mainPage) },

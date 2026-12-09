@@ -41,7 +41,7 @@ describe('contrôles qualité (M21, 21.7)', () => {
   it('propriété manquante : mur sans matériau ni composition (EDGE-01 « missing-material »)', () => {
     const wall = wallOf([0, 0, 4000, 0], { material: undefined })
     expect(kinds([wall])).toEqual(['wallNoMaterial'])
-    // Une composition venue de Pascal suffit.
+    // Une composition venue de Fabrics suffit.
     expect(kinds([{ ...wall, layers: [{ id: 'l1', role: 'structure', thickness: 200 }] }])).toEqual([])
   })
 

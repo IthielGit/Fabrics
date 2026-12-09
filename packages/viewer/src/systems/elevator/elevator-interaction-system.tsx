@@ -65,7 +65,7 @@ export function pickElevatorButton(
     if (
       !(object instanceof Mesh) ||
       getElevatorButtonData(object) ||
-      object.userData.pascalExport === 'strip'
+      object.userData.fabricsExport === 'strip'
     )
       return
     if (

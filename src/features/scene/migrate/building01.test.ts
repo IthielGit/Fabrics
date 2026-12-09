@@ -1,6 +1,6 @@
 /**
  * Épreuve « petit immeuble R+3 » (M24, 24.4) : valeurs calculées à la main dans
- * `fixtures/IMM-01/spec.json`, vérifiées sur le plan passé par la scène Pascal.
+ * `fixtures/IMM-01/spec.json`, vérifiées sur le plan passé par la scène Fabrics.
  */
 import { describe, expect, it } from 'vitest'
 import { computeBuildingMeasurements } from '../../measurements/measurements'
@@ -14,7 +14,7 @@ import { fabricsToScene } from './fromFabrics'
 const m2 = (mm2: number) => Math.round(mm2 / 1e4) / 100
 const m3 = (mm3: number) => Math.round(mm3 / 1e6) / 1000
 
-describe('IMM-01 (petit immeuble R+3) passé par la scène Pascal', () => {
+describe('IMM-01 (petit immeuble R+3) passé par la scène Fabrics', () => {
   const s = spec('IMM-01')
   const scene = settleScene(fabricsToScene(building01()).scene)
   const doc = readPlan(scene)

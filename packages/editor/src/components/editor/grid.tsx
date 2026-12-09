@@ -20,7 +20,7 @@ import { getActiveGridPose } from '../../lib/world-grid-snap'
 import useEditor, { getActiveSnapContext, isGridSnapActive } from '../../store/use-editor'
 import { getMovingNode } from '../../store/use-interaction-scope'
 
-export const EDITOR_GRID_INPUT_NAME = 'pascal-editor-grid-input'
+export const EDITOR_GRID_INPUT_NAME = 'fabrics-editor-grid-input'
 
 // Reveal radius (m) of the cursor-local grid patch shown while placing/moving in
 // grid-snap mode — much tighter than the idle reveal so only the area you're

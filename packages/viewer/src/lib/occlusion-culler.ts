@@ -64,7 +64,7 @@ export type OcclusionCuller = {
   dispose(): void
 }
 
-type Extras = { kind?: string; pascalId?: string }
+type Extras = { kind?: string; sceneNodeId?: string }
 
 /** The 12 triangles of a box, as corner indices (bit 0: x, bit 1: y, bit 2: z), wound outward. */
 const BOX_TRIANGLES = [
@@ -732,7 +732,7 @@ function occluderShape(
 function kindOf(mesh: THREE.Object3D): string | undefined {
   for (let x: THREE.Object3D | null = mesh; x; x = x.parent) {
     const extras = x.userData as Extras
-    if (extras.pascalId && extras.kind !== 'level') return extras.kind
+    if (extras.sceneNodeId && extras.kind !== 'level') return extras.kind
   }
   return undefined
 }

@@ -17,10 +17,6 @@
       "default": "./src/integrations/editor/index.ts"
     }
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/sudhir9297/webxr-pascal-plugin.git"
-  },
   "dependencies": {
     "@iwer/devui": "2.3.0",
     "iwer": "2.3.0",

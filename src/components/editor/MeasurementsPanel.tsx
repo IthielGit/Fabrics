@@ -11,7 +11,7 @@ import { formatArea, formatLength, formatVolume } from '../../features/units/for
 import { t } from '../../i18n/t'
 import { measurementsCsvTexts, measurementsClientTexts } from '../../i18n/labels'
 import { useT } from '../../i18n/useT'
-import { useActivePlanLevelId, showPlanLevel } from '../../pascal/planLevel'
+import { useActivePlanLevelId, showPlanLevel } from '../../editor-host/planLevel'
 import { useEditorStore } from '../../stores/editorStore'
 import { Button } from '@fabrics/viewer/primitives'
 import { SEGMENTED_BAR, segmentClass } from '../ui/segmented'
@@ -66,7 +66,7 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
   const isPlan = useEditorStore((state) => state.project?.kind === 'plan')
   const elements = useEditorStore((state) => state.project?.document.elements)
   const levels = useEditorStore((state) => state.project?.document.levels)
-  const pascalQuantities = useEditorStore((state) => state.project?.document.pascalQuantities)
+  const sceneQuantities = useEditorStore((state) => state.project?.document.sceneQuantities)
   const activeLevelId = useActivePlanLevelId()
   const selectedIds = useEditorStore((state) => state.selectedIds)
   const setSelection = useEditorStore((state) => state.setSelection)
@@ -78,9 +78,9 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
   // se met à jour d'abord ; les métrés suivent sans bloquer la frappe ni le glisser.
   const deferredElements = useDeferredValue(elements)
   const deferredLevels = useDeferredValue(levels)
-  const deferredQuantities = useDeferredValue(pascalQuantities)
+  const deferredQuantities = useDeferredValue(sceneQuantities)
   const building = useMemo(
-    () => computeBuildingMeasurements({ elements: deferredElements ?? [], levels: deferredLevels, pascalQuantities: deferredQuantities }),
+    () => computeBuildingMeasurements({ elements: deferredElements ?? [], levels: deferredLevels, sceneQuantities: deferredQuantities }),
     [deferredElements, deferredLevels, deferredQuantities],
   )
   // Surfaces douteuses (superpositions, trémies, espace non couvert entre les murs) : signalées, jamais corrigées.

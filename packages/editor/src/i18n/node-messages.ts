@@ -1,4 +1,4 @@
-import type { MessageDescriptor, PascalI18n } from '@fabrics/core'
+import type { MessageDescriptor, EditorI18n } from '@fabrics/core'
 import { prettifyEnumValue, prettifyKey } from '../components/ui/panels/parametric-field-utils'
 
 /**
@@ -84,7 +84,7 @@ export function toolHintChipDescriptor(
   return { descriptor: toolHintDescriptor(label) }
 }
 
-export function toolHintChipLabel(value: string, label: string, i18n: PascalI18n): string {
+export function toolHintChipLabel(value: string, label: string, i18n: EditorI18n): string {
   const { descriptor, values } = toolHintChipDescriptor(value, label)
   return i18n._({ ...descriptor, values })
 }
@@ -150,20 +150,20 @@ export function inspectorOptionDescriptor(value: string): MessageDescriptor {
   return inspectorMessage('option', prettifyEnumValue(value))
 }
 
-export function nodeLabel(kind: string, english: string, i18n: PascalI18n): string {
+export function nodeLabel(kind: string, english: string, i18n: EditorI18n): string {
   return i18n._(nodeLabelDescriptor(kind, english))
 }
 
-export function toolHintLabel(english: string, i18n: PascalI18n): string {
+export function toolHintLabel(english: string, i18n: EditorI18n): string {
   return i18n._(toolHintDescriptor(english))
 }
 
-export function toolHintKey(key: string, i18n: PascalI18n): string {
+export function toolHintKey(key: string, i18n: EditorI18n): string {
   const descriptor = toolHintKeyDescriptor(key)
   return descriptor ? i18n._(descriptor) : key
 }
 
 /** Hint text from a descriptor (editor copy) or English definition copy. */
-export function hintText(value: MessageDescriptor | string, i18n: PascalI18n): string {
+export function hintText(value: MessageDescriptor | string, i18n: EditorI18n): string {
   return typeof value === 'string' ? toolHintLabel(value, i18n) : i18n._(value)
 }

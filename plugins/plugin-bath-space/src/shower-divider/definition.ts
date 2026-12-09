@@ -74,7 +74,7 @@ export const showerDividerDefinition: NodeDefinition<typeof ShowerDividerNode> =
   ],
   tool: () => import('./tool'),
   extensions: {
-    'pascal:editor/floorplan': { tool: () => import('./floorplan-tool') },
+    'fabrics:editor/floorplan': { tool: () => import('./floorplan-tool') },
   },
   parametrics: { groups: [], customPanel: () => import('./inspector') },
   floorplan: (n, ctx) => {

@@ -4,7 +4,7 @@ import {
   type AnyNodeId,
   useLiveNodeOverrides,
   useScene,
-  type WallFaceRegion, usePascalI18n,
+  type WallFaceRegion, useEditorI18n,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { Trash2 } from 'lucide-react'
@@ -25,7 +25,7 @@ const ROW_ACTION_CLASS =
 
 /** The wall panel's "Paint regions" section: one row per region, select or delete. */
 export function WallPaintRegionList({ wallId }: { wallId: string }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const nodes = useScene((state) => state.nodes)
   const materials = useScene((state) => state.materials)
   const unit = useViewer((state) => state.unit)

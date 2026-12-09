@@ -243,7 +243,7 @@ export function buildFenceGeometry(
     const pivot = new Group()
     pivot.position.set(leaf.hinge.x, 0, leaf.hinge.z)
     pivot.rotation.y = leaf.rotationY
-    pivot.userData.pascalFenceGateLeaf = { openRotationY: leaf.openRotationY }
+    pivot.userData.sceneFenceGateLeaf = { openRotationY: leaf.openRotationY }
     const mesh = new Mesh(
       leaf.geometry,
       getFenceSlotMaterial(

@@ -60,7 +60,7 @@ export type PanelRow = { section?: string } & (
     }
 )
 
-export const PANEL_MODEL_EXTENSION = 'pascal:editor/panel-model'
+export const PANEL_MODEL_EXTENSION = 'fabrics:editor/panel-model'
 
 /**
  * A control the multi-selection inspector renders for every selected node of

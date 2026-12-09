@@ -5,7 +5,7 @@ import {
   type GridEvent,
   HvacEquipmentNode,
   resolveSupportSlabPatch,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -42,7 +42,7 @@ function snap(value: number, step: number): number {
  * inspector after placement.
  */
 const HvacEquipmentTool = () => {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const activeLevelId = useViewer((s) => s.selection.levelId)
   const toolDefaults = useEditor((s) => s.toolDefaults['hvac-equipment'])
   const [cursor, setCursor] = useState<[number, number, number] | null>(null)

@@ -7,7 +7,7 @@ import { TreeNode, TREE_KIND } from './domain/schema'
 export const treeDefinition: NodeDefinition<typeof TreeNode> = {
   kind: TREE_KIND,
   schemaVersion: 1,
-  extensions: { 'pascal:editor/floorplan': { directDrag: true, tool: () => import('./editor/floorplan-tool') } },
+  extensions: { 'fabrics:editor/floorplan': { directDrag: true, tool: () => import('./editor/floorplan-tool') } },
   schema: TreeNode,
   category: 'furnish',
   snapProfile: 'item',

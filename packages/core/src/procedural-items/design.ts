@@ -29,7 +29,7 @@ const ISSUE_LIMIT = 20
 const LIST_LIMIT = 16
 
 /** The MCP resource serving `describeDesignSchema`. */
-export const DESIGN_SCHEMA_URI = 'pascal://schema/design'
+export const DESIGN_SCHEMA_URI = 'fabrics://schema/design'
 
 const vec2 = z.tuple([z.number(), z.number()])
 const vec3 = z.tuple([z.number(), z.number(), z.number()])
@@ -318,7 +318,7 @@ function designJsonSchema(): Record<string, unknown> {
         'A floor design leaves mounting out: it stands on the floor at y = 0. Wall-side and ceiling designs name their reference, a surface without part (see the mounting rules).',
     })
     jsonSchema = {
-      title: 'Pascal design',
+      title: 'Fabrics design',
       description:
         'A procedural design: parameters, material slots and parts made of box, roundedBox, cylinder and ellipsoid shapes, and in version 2 extrude and revolve shapes, part trees and joints. Validation enforces rules this schema cannot express and is the authority.',
       ...(z.toJSONSchema(RecipeSchema, { io: 'input', metadata: registry }) as Record<

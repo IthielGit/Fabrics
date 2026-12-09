@@ -56,7 +56,7 @@ export const poolSpilloverDefinition: NodeDefinition<typeof PoolSpilloverNode> =
   distributionRole: 'run',
   snapProfile: 'item',
   extensions: {
-    'pascal:editor/floorplan': {
+    'fabrics:editor/floorplan': {
       tool: () => import('../editor/floorplan-tool'),
     },
   },

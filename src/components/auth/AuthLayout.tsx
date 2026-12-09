@@ -7,7 +7,7 @@ interface AuthLayoutProps {
   children: ReactNode
 }
 
-/** Cadre commun des pages de connexion : carte centrée sur la coque sombre, d'après `app/login/page.tsx` de Pascal. */
+/** Cadre commun des pages de connexion : carte centrée sur la coque sombre, d'après `app/login/page.tsx` de Fabrics. */
 export default function AuthLayout({ title, intro, children }: AuthLayoutProps) {
   return (
     <AppCard className="max-w-md">

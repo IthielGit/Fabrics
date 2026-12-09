@@ -362,8 +362,8 @@ test('GlbScene resolves replace renderers through its sceneNodes', async () => {
     scene: 0,
     scenes: [{ nodes: [0] }],
     nodes: [
-      { name: 'level', children: [1], extras: { pascalId: level.id, kind: 'level' } },
-      { name: 'meadow', extras: { pascalId: meadow.id, kind: 'fixture:meadow' } },
+      { name: 'level', children: [1], extras: { sceneNodeId: level.id, kind: 'level' } },
+      { name: 'meadow', extras: { sceneNodeId: meadow.id, kind: 'fixture:meadow' } },
     ],
   }
   const url = `data:model/gltf+json;base64,${Buffer.from(JSON.stringify(gltf)).toString('base64')}`
@@ -417,7 +417,7 @@ test('GlbScene filters registered stripped plugin geometry against supplied node
     asset: { version: '2.0' },
     scene: 0,
     scenes: [{ nodes: [0] }],
-    nodes: [{ name: 'strip-level', extras: { pascalId: level.id, kind: 'level' } }],
+    nodes: [{ name: 'strip-level', extras: { sceneNodeId: level.id, kind: 'level' } }],
   }
   const url = `data:model/gltf+json;base64,${Buffer.from(JSON.stringify(gltf)).toString('base64')}`
   const previousDocument = globalThis.document

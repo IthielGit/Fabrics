@@ -1,8 +1,8 @@
 import { buildBuildingModel } from '../building/model'
 import { PAPER_TEXT_MM, type Drawing } from '../building/views/drawing'
 import type { PlanScene } from '../scene/sceneTypes'
-import { pascalLevelSymbols, pascalRoofStairSymbols } from '../scene/view/levelPlanSymbols'
-import { pascalRoofPlan } from '../scene/view/roofPlanData'
+import { sceneLevelSymbols, sceneRoofStairSymbols } from '../scene/view/levelPlanSymbols'
+import { sceneRoofPlan } from '../scene/view/roofPlanData'
 import { t } from '../../i18n/t'
 import type { FabricsDocument, SectionLineElement, SheetSetSettings } from '../../types/document'
 import { sheetView, type SheetContext, type SheetTab } from './sheetViews'
@@ -10,7 +10,7 @@ import { sheetView, type SheetContext, type SheetTab } from './sheetViews'
 /**
  * Jeu de feuilles d'un projet Plan (M20 20.7) : la liste des feuilles numérotées, leur empreinte, et la
  * comparaison de deux jeux (une version et la précédente). Rien n'est enregistré à part : le jeu d'une
- * version se recalcule depuis son document (scène Pascal, D79), donc il est figé avec elle.
+ * version se recalcule depuis son document (scène Fabrics, D79), donc il est figé avec elle.
  */
 
 export interface SheetEntry {
@@ -139,8 +139,8 @@ export function compareSheetSets(previous: readonly SheetSnapshot[], next: reado
 }
 
 /**
- * Jeu de feuilles d'un état enregistré du projet (une version, M20 20.7) : document et scène Pascal
- * (sans scène, ni escaliers ni mobilier de Pascal, ni toiture). Numéros de la version.
+ * Jeu de feuilles d'un état enregistré du projet (une version, M20 20.7) : document et scène Fabrics
+ * (sans scène, ni escaliers ni mobilier de Fabrics, ni toiture). Numéros de la version.
  */
 export function sheetSnapshotsOf(document: FabricsDocument, scene: PlanScene | null): SheetSnapshot[] {
   const nodes = scene?.nodes
@@ -153,10 +153,10 @@ export function sheetSnapshotsOf(document: FabricsDocument, scene: PlanScene | n
       model: buildBuildingModel({ elements: document.elements, levels: document.levels, plan: document.plan, nativeRoofs: document.nativeRoofs }),
       document,
       sections,
-      levelSymbols: (levelId) => (nodes ? pascalLevelSymbols(nodes, levelId) : null),
+      levelSymbols: (levelId) => (nodes ? sceneLevelSymbols(nodes, levelId) : null),
       roofPlans: (levelId) => {
-        const plan = nodes ? pascalRoofPlan(nodes, levelId) : null
-        return plan && nodes ? { plan, stair: pascalRoofStairSymbols(nodes, levelId) } : null
+        const plan = nodes ? sceneRoofPlan(nodes, levelId) : null
+        return plan && nodes ? { plan, stair: sceneRoofStairSymbols(nodes, levelId) } : null
       },
       sheetDimensioning: {},
       roofAreas: true,

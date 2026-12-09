@@ -22,7 +22,7 @@ import {
   runAsSingleSceneHistoryStep,
   terrainSupportLift,
   useLiveNodeOverrides,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
   WALL_ASSEMBLY_PRESETS,
   WALL_CHAIR_RAIL_DEFAULT,
@@ -148,7 +148,7 @@ const WALL_TRIM_PROFILE_OPTIONS: Record<
 }
 
 export default function WallPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedId = useViewer((s) => s.selection.selectedIds[0])
   const unit = useViewer((s) => s.unit)
   const setSelection = useViewer((s) => s.setSelection)
@@ -624,7 +624,7 @@ export default function WallPanel() {
  * its code to read and a way to take it off, back to the face's own finish.
  */
 function WallFaceScriptSection({ wallId }: { wallId: string }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const shas = useScene(
     useShallow((scene) => {
       const wall = scene.nodes[wallId as AnyNodeId]
@@ -647,7 +647,7 @@ function WallFaceScriptSection({ wallId }: { wallId: string }) {
 }
 
 function WallFaceScriptRow({ face, sha, wallId }: { face: WallFace; sha: string; wallId: string }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [code, setCode] = useState<{ sha: string; text: string } | null>(null)
   const [open, setOpen] = useState(false)
   const unreadable = i18n._({
@@ -732,7 +732,7 @@ function WallTrimSection({
   unitLabel: string
   wallHeightMeters: number
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const updateTrim = (patch: Partial<NonNullable<WallNode['skirting']>>) =>
     onUpdate(wallTrimPatch(node, trimKey, patch))
   const profileOptions = WALL_TRIM_PROFILE_OPTIONS[trimKey]
@@ -967,7 +967,7 @@ function WallAssemblySection({
   onUpdate: (updates: Partial<WallNode>) => void
   unit: 'metric' | 'imperial'
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const stack = node.assembly
   // The cladding / sheathing / framing / interior editor works on the WS5 view
   // of the F2 stack; a stack it cannot express is listed read-only.

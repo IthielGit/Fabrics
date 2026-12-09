@@ -66,7 +66,7 @@ const railingMeshes = (root: Object3D) =>
 function walkingLine(root: Object3D) {
   let line: import('three').Line | undefined
   root.traverse((object) => {
-    if ((object as import('three').Line).isLine && object.userData.pascalExport === 'strip')
+    if ((object as import('three').Line).isLine && object.userData.fabricsExport === 'strip')
       line = object as import('three').Line
   })
   return line
@@ -382,7 +382,7 @@ test('selected walking lines share geometry with the core path and stay out of p
     }
     expect(line.layers.isEnabled(OVERLAY_LAYER)).toBe(true)
     expect(line.layers.isEnabled(0)).toBe(false)
-    expect(line.userData.pascalExport).toBe('strip')
+    expect(line.userData.fabricsExport).toBe('strip')
     let disposals = 0
     line.geometry.addEventListener('dispose', () => disposals++)
     await act(async () =>
@@ -523,7 +523,7 @@ test('arc construction renders finite finished bodies and continuous metre UVs f
           }
         })
         expect(meshes).toBeGreaterThan(0)
-        expect(root.userData.pascalExportRefusal).toBeNull()
+        expect(root.userData.fabricsExportRefusal).toBeNull()
         await renderer.unmount()
         renderer = undefined
       }
@@ -589,7 +589,7 @@ test('continuous guard styles batch painted geometry and independently mount han
           expect(Array.from(mesh.geometry.getAttribute('uv').array).every(Number.isFinite)).toBe(
             true,
           )
-          expect(mesh.userData.pascalIfcRole).toBe('railing')
+          expect(mesh.userData.fabricsIfcRole).toBe('railing')
         }
         if (railingStyle === 'glass') {
           const glass = meshes.find((mesh) => mesh.userData.slotId === 'infill')!

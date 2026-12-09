@@ -7,9 +7,9 @@ import * as WebIFC from 'web-ifc'
 import {
   type ConversionOptions,
   conversionReportHasIssues,
-  convertIfcToPascal,
-  convertIfcToPascalWithReport,
-  type PascalSceneGraph,
+  convertIfcToFabrics,
+  convertIfcToFabricsWithReport,
+  type FabricsSceneGraph,
 } from '../src'
 
 const fixturesDirectory = fileURLToPath(
@@ -26,14 +26,14 @@ async function convertFixture(
   const data = transform
     ? new TextEncoder().encode(transform(new TextDecoder().decode(source)))
     : source
-  return convertIfcToPascal(data, undefined, { simplify: false, wasmPath, ...options })
+  return convertIfcToFabrics(data, undefined, { simplify: false, wasmPath, ...options })
 }
 
 function metadata(node: AnyNode): Record<string, unknown> {
   return (node.metadata ?? {}) as Record<string, unknown>
 }
 
-function importedMeshes(scene: PascalSceneGraph): ImportedMeshNode[] {
+function importedMeshes(scene: FabricsSceneGraph): ImportedMeshNode[] {
   return Object.values(scene.nodes).filter(
     (node): node is ImportedMeshNode => node.type === 'imported-mesh',
   )
@@ -61,7 +61,7 @@ function importedMeshPlanBounds(meshes: ImportedMeshNode[], secondPlanAxis = 2):
   return bounds
 }
 
-function wallPlanBounds(scene: PascalSceneGraph): PlanBounds {
+function wallPlanBounds(scene: FabricsSceneGraph): PlanBounds {
   const walls = Object.values(scene.nodes).filter((node): node is WallNode => node.type === 'wall')
   return walls.reduce<PlanBounds>(
     (bounds, wall) => {
@@ -82,13 +82,13 @@ function wallPlanBounds(scene: PascalSceneGraph): PlanBounds {
   )
 }
 
-let openHouse: Promise<PascalSceneGraph> | undefined
+let openHouse: Promise<FabricsSceneGraph> | undefined
 function openHouseScene() {
   openHouse ??= convertFixture('04-ifc-open-house.ifc')
   return openHouse
 }
 
-let openHouseWithoutAxisSwap: Promise<PascalSceneGraph> | undefined
+let openHouseWithoutAxisSwap: Promise<FabricsSceneGraph> | undefined
 function openHouseWithoutAxisSwapScene() {
   openHouseWithoutAxisSwap ??= convertFixture('04-ifc-open-house.ifc', undefined, {
     swapYZ: false,
@@ -96,7 +96,7 @@ function openHouseWithoutAxisSwapScene() {
   return openHouseWithoutAxisSwap
 }
 
-let openHouseWithoutStorey: Promise<PascalSceneGraph> | undefined
+let openHouseWithoutStorey: Promise<FabricsSceneGraph> | undefined
 function openHouseWithoutStoreyScene() {
   openHouseWithoutStorey ??= convertFixture('04-ifc-open-house.ifc', (source) =>
     source.replace('IFCBUILDINGSTOREY(', 'IFCBUILDINGELEMENTPROXY('),
@@ -104,7 +104,7 @@ function openHouseWithoutStoreyScene() {
   return openHouseWithoutStorey
 }
 
-function reachableNodeIds(scene: PascalSceneGraph): Set<string> {
+function reachableNodeIds(scene: FabricsSceneGraph): Set<string> {
   const reachable = new Set<string>()
   const visit = (nodeId: string) => {
     if (reachable.has(nodeId)) return
@@ -118,13 +118,13 @@ function reachableNodeIds(scene: PascalSceneGraph): Set<string> {
   return reachable
 }
 
-let duplex: Promise<PascalSceneGraph> | undefined
+let duplex: Promise<FabricsSceneGraph> | undefined
 function duplexScene() {
   duplex ??= convertFixture('01-duplex.ifc')
   return duplex
 }
 
-let duplexWithoutAxisSwap: Promise<PascalSceneGraph> | undefined
+let duplexWithoutAxisSwap: Promise<FabricsSceneGraph> | undefined
 function duplexWithoutAxisSwapScene() {
   duplexWithoutAxisSwap ??= convertFixture('01-duplex.ifc', undefined, {
     swapYZ: false,
@@ -132,7 +132,7 @@ function duplexWithoutAxisSwapScene() {
   return duplexWithoutAxisSwap
 }
 
-let duplexWithMissingSpaceName: Promise<PascalSceneGraph> | undefined
+let duplexWithMissingSpaceName: Promise<FabricsSceneGraph> | undefined
 function duplexWithMissingSpaceNameScene() {
   duplexWithMissingSpaceName ??= convertFixture('01-duplex.ifc', (source) =>
     source.replace(
@@ -144,7 +144,7 @@ function duplexWithMissingSpaceNameScene() {
 }
 
 const longRoomNumber = 'ROOM-NUMBER-THAT-IS-LONGER-THAN-THIRTY-TWO-CHARACTERS'
-let duplexWithLongRoomNumber: Promise<PascalSceneGraph> | undefined
+let duplexWithLongRoomNumber: Promise<FabricsSceneGraph> | undefined
 function duplexWithLongRoomNumberScene() {
   duplexWithLongRoomNumber ??= convertFixture('01-duplex.ifc', (source) =>
     source.replace(
@@ -254,7 +254,7 @@ describe('IFC imported mesh conversion', () => {
     ).toHaveLength(2)
   }, 30_000)
 
-  test('keeps a zone when its IFC room number exceeds the Pascal limit', async () => {
+  test('keeps a zone when its IFC room number exceeds the Fabrics limit', async () => {
     const scene = await duplexWithLongRoomNumberScene()
     const zones = Object.values(scene.nodes).filter(
       (node): node is ZoneNode => node.type === 'zone' && metadata(node).ifcType === 'IFCSPACE',
@@ -277,14 +277,14 @@ describe('IFC geometry with an unreadable number', () => {
       await readFile(`${fixturesDirectory}04-ifc-open-house.ifc`),
     )
     expect(source).toContain(point)
-    return convertIfcToPascalWithReport(
+    return convertIfcToFabricsWithReport(
       new TextEncoder().encode(source.replace(point, overflowed)),
       undefined,
       { simplify: false, wasmPath },
     )
   }
 
-  function nodesFor(scene: PascalSceneGraph, expressID: number) {
+  function nodesFor(scene: FabricsSceneGraph, expressID: number) {
     return Object.values(scene.nodes).filter((node) => metadata(node).expressID === expressID)
   }
 
@@ -334,8 +334,8 @@ describe('IFC geometry with an unreadable number', () => {
   test('a vertex whose normal is NaN keeps its triangles, its normal recomputed', async () => {
     const source = await readFile(`${fixturesDirectory}04-ifc-open-house.ifc`)
     const convert = () =>
-      convertIfcToPascalWithReport(source, undefined, { simplify: false, wasmPath })
-    const triangles = (scene: PascalSceneGraph) =>
+      convertIfcToFabricsWithReport(source, undefined, { simplify: false, wasmPath })
+    const triangles = (scene: FabricsSceneGraph) =>
       importedMeshes(scene).map((mesh) => [
         metadata(mesh).expressID,
         mesh.primitives.reduce((sum, primitive) => sum + primitive.indices.length / 3, 0),
@@ -369,7 +369,7 @@ describe('IFC geometry with an unreadable number', () => {
     expect(kept).toBeGreaterThan(0)
     expect(broken.report.replaced.normals).toBeGreaterThanOrEqual(kept)
     // Flat faces: the area-weighted normal is the face's own, as web-ifc gave it.
-    const normalsOf = (scene: PascalSceneGraph) =>
+    const normalsOf = (scene: FabricsSceneGraph) =>
       importedMeshes(scene).map((mesh) => mesh.primitives.map((p) => p.normals))
     expect(normalsOf(broken.scene)).toEqual(normalsOf(clean.scene))
     expect(triangles(broken.scene)).toEqual(triangles(clean.scene))
@@ -400,9 +400,9 @@ describe('IFC geometry with an unreadable number', () => {
       }
       return vertices
     })
-    let collapsed: Awaited<ReturnType<typeof convertIfcToPascalWithReport>>
+    let collapsed: Awaited<ReturnType<typeof convertIfcToFabricsWithReport>>
     try {
-      collapsed = await convertIfcToPascalWithReport(source, undefined, {
+      collapsed = await convertIfcToFabricsWithReport(source, undefined, {
         simplify: false,
         wasmPath,
       })
@@ -420,7 +420,7 @@ describe('IFC geometry with an unreadable number', () => {
 
   test('a clean file reports nothing', async () => {
     const source = await readFile(`${fixturesDirectory}04-ifc-open-house.ifc`)
-    const { report } = await convertIfcToPascalWithReport(source, undefined, {
+    const { report } = await convertIfcToFabricsWithReport(source, undefined, {
       simplify: false,
       wasmPath,
     })

@@ -1,38 +1,37 @@
-// Gardes statiques de M24 bis « Fabrics unifié » (ADR 0008) : `npm run check:unified`
-// (`-- --update` pour réécrire les références après une correction).
+// Gardes statiques de M24 bis « Fabrics unifié » (ADR 0008) : `npm run check:unified`.
 //
-// Chaque garde compte des écarts (fichier → nombre, ou capacité → problème) et les compare à sa référence
-// dans `baseline/unified/` : c'est un cliquet. Un écart nouveau ou en hausse bloque tout de suite ; un
-// écart corrigé est signalé et la référence doit être réécrite (commit séparé). Les écarts d'aujourd'hui
-// sont donc tolérés le temps de leur lot, mais aucun nouveau ne peut entrer.
+// Toutes bloquantes depuis U10 : zéro écart exigé. Seule la garde des doublons garde une référence
+// (`baseline/unified/jscpd-baseline.json`, réécrite par `-- --update`) : les répétitions d'aujourd'hui y
+// sont listées, aucune nouvelle ne peut entrer.
 //
 //   1. unités       : longueur mise en forme à la main (`toFixed(…) + ' m'`, `${x} cm`…) hors de la
-//                     fonction unique `packages/core/src/units/format.ts` (bloquante dès U4 : 0 écart) ;
-//   3. nommage      : « pascal » dans le code, les noms de fichiers et les textes d'interface ;
+//                     fonction unique `packages/core/src/units/format.ts` ;
+//   3. nommage      : « pascal » dans le code, les tests, les extensions, les scripts, les noms de fichiers
+//                     et les textes d'interface, hors valeurs figées justifiées ;
 //   5. doublons     : jscpd sur `src/` et tous les modules (`fail-on-new-clones`) ;
 //   6. capacités    : `docs/capabilities.md`, un seul propriétaire par ligne, sans « à décider », fichiers
 //                     cités existants ;
 //   7. défauts      : une valeur par défaut (épaisseur de mur, hauteur de niveau…) définie une seule fois,
-//                     dans `packages/core/src/defaults.ts` (bloquante dès U5c : 0 écart).
+//                     dans `packages/core/src/defaults.ts`.
 //
 // Les gardes 2 (affichage réel, `check:display`), 4 (imports, `src/architecture.test.ts`) et 8 (baseline
 // des métrés et du DQE, `src/baseline`) ont leur propre test.
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
 const repo = join(import.meta.dirname, '..')
 const UPDATE = process.argv.includes('--update')
 const REF_DIR = join(repo, 'baseline/unified')
-const PASCAL_PACKAGES = 'packages'
+const MODULE_DIR = 'packages'
 /** Codes de couleur du terminal (caractère d'échappement 27, puis « [ … m »). */
 const ANSI_COLOR = new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`, 'g')
 
 /** Les sources de l'application et de tous les modules (sans tests, jeux d'essai ni fichiers compilés). */
 const SOURCE_ROOTS = [
   'src',
-  ...readdirSync(join(repo, PASCAL_PACKAGES))
-    .map((name) => `${PASCAL_PACKAGES}/${name}/src`)
+  ...readdirSync(join(repo, MODULE_DIR))
+    .map((name) => `${MODULE_DIR}/${name}/src`)
     .filter((dir) => existsSync(join(repo, dir))),
 ]
 const SKIPPED_DIRS = new Set(['node_modules', 'dist', '__fixtures__', '__tests__', 'test-utils'])
@@ -110,18 +109,67 @@ function unitsGuard() {
 
 // --- Garde 3 : nommage ---------------------------------------------------------------------------------
 
-/** Exceptions permanentes : la notice de licence et l'historique ne sont pas parcourus ; le code oui. */
+/**
+ * Bloquante depuis U10 (M24 bis) : aucun « pascal » dans le code, les tests, les noms de fichiers ni les
+ * textes d'interface. La notice de licence (`THIRD_PARTY_NOTICES.md`) et l'historique (`docs/`) ne sont
+ * pas parcourus. Seules restent les valeurs figées ci-dessous, chacune justifiée : les changer casserait
+ * des projets, des fichiers ou des liens déjà existants.
+ */
+const NAMING_FROZEN = [
+  // Notices de droit d'auteur des fichiers repris (licence MIT) : jamais modifiées.
+  /Copyright \(c\) \d{4} Pascal[\w .]*/g,
+  // Format des projets Plan enregistrés dans Supabase (lu et écrit tel quel).
+  /'pascal-scene'/g,
+  // Ancienne adresse de l'éditeur d'un projet, redirigée vers la nouvelle.
+  /\/p\/:projectId\/pascal\b/g,
+  // Bibliothèque externe de lecture des quantités tapées (nom du paquet npm).
+  /@pascal-app\/lingo/g,
+  // Liens de crédit vers les dépôts et la documentation des auteurs d'origine (licence MIT).
+  /[\w.:/-]*(?:pascal\.app|pascalorg|pascal-plugin|pascal-viewer\.app)[\w./#-]*/g,
+  // Service de cartes externe « Pascal Map » (fournisseur enregistré dans le terrain : `geocodedBy`).
+  /'pascal-map'|Pascal Map/g,
+  // Graines aléatoires de l'environnement : les changer redessinerait le quartier des projets existants.
+  /'pascal-(?:suburbs|neighborhood-v1|outer-neighborhood-v1|shrub|parked-car)'/g,
+  // Format d'échange des réseaux de routes exportés par les utilisateurs.
+  /'pascal-road-network'/g,
+  // Préfixe des identifiants IFC (GlobalId) : le changer renumérote tous les objets des fichiers réexportés.
+  /`pascal:\$\{seed\}`/g,
+  // Métadonnée enregistrée sur les objets importés d'un IFC.
+  /pascalNodeId/g,
+]
+/** Fichier des noms IFC hérités (lus à l'import des fichiers exportés avant U10). */
+const NAMING_FROZEN_FILES = new Set(['packages/ifc-converter/src/legacy-names.ts'])
+
+function walkWithTests(dir, extensions, out = []) {
+  for (const name of readdirSync(join(repo, dir))) {
+    const path = `${dir}/${name}`
+    if (statSync(join(repo, path)).isDirectory()) {
+      if (name !== 'node_modules' && name !== 'dist') walkWithTests(path, extensions, out)
+    } else if (extensions.some((ext) => name.endsWith(ext)) && !GENERATED.has(path)) out.push(path)
+  }
+  return out
+}
+
+/** Le code, plus les extensions (`plugins/*`) et les scripts du dépôt. */
+const NAMING_ROOTS = [
+  ...SOURCE_ROOTS,
+  ...readdirSync(join(repo, 'plugins')).map((name) => `plugins/${name}`),
+  'scripts',
+]
+const NAMING_SELF = 'scripts/check-unified.mjs' // cette garde cite les anciens noms qu'elle interdit
+
 const NAMING_FILES = [
-  ...SOURCE_ROOTS.flatMap((dir) => walk(dir, ['.ts', '.tsx', '.css'])),
+  ...NAMING_ROOTS.flatMap((dir) => walkWithTests(dir, ['.ts', '.tsx', '.mts', '.mjs', '.css', '.json', '.svg'])),
   'src/locales/fr.po',
-].filter((file) => existsSync(join(repo, file)))
+].filter((file) => existsSync(join(repo, file)) && !NAMING_FROZEN_FILES.has(file) && file !== NAMING_SELF)
 
 function namingGuard() {
   const counts = {}
   for (const file of NAMING_FILES) {
     // Seul le nom du fichier compte ici, pas les dossiers qui le contiennent.
     const name = file.split('/').pop()
-    const n = (read(file).match(/pascal/gi)?.length ?? 0) + (/pascal/i.test(name) ? 1 : 0)
+    const text = NAMING_FROZEN.reduce((t, pattern) => t.replace(pattern, ''), read(file))
+    const n = (text.match(/pascal/gi)?.length ?? 0) + (/pascal/i.test(name) ? 1 : 0)
     if (n) counts[file] = n
   }
   return counts
@@ -160,7 +208,7 @@ const PATH_BASES = [
   'src/features/',
   ...readdirSync(join(repo, 'src/features')).map((name) => `src/features/${name}/`),
   'src/components/editor-shell/',
-  `${PASCAL_PACKAGES}/`,
+  `${MODULE_DIR}/`,
   ...SOURCE_ROOTS.filter((dir) => dir !== 'src').flatMap((dir) => [`${dir}/`, `${dir}/lib/`]),
 ]
 
@@ -220,30 +268,7 @@ function defaultsGuard() {
 
 // --- Cliquet commun ------------------------------------------------------------------------------------
 
-function ratchet(name, file, current) {
-  const path = join(REF_DIR, file)
-  const total = Object.values(current).reduce((a, b) => a + b, 0)
-  if (UPDATE || !existsSync(path)) {
-    writeFileSync(path, `${JSON.stringify({ total, deviations: current }, null, 2)}\n`)
-    console.log(`✓ ${name} : référence écrite (${total} écart(s) connu(s))`)
-    return true
-  }
-  const known = JSON.parse(readFileSync(path, 'utf8')).deviations
-  const worse = Object.entries(current).filter(([key, n]) => n > (known[key] ?? 0))
-  const better = Object.entries(known).filter(([key, n]) => (current[key] ?? 0) < n)
-  if (better.length) {
-    console.log(`  ${name} : ${better.length} écart(s) corrigé(s), lancer \`npm run check:unified -- --update\`.`)
-  }
-  if (worse.length) {
-    console.log(`✗ ${name} : ${worse.length} écart(s) nouveau(x) ou en hausse :`)
-    for (const [key, n] of worse) console.log(`    - ${key} : ${n} (référence ${known[key] ?? 0})`)
-    return false
-  }
-  console.log(`✓ ${name} : aucun nouvel écart (${total} connu(s), à corriger dans leur lot)`)
-  return true
-}
-
-/** Garde sans référence : zéro écart exigé, `--update` n'y change rien (garde 1 depuis U4, garde 7 depuis U5c). */
+/** Zéro écart exigé, `--update` n'y change rien (garde 1 depuis U4, 7 depuis U5c, 3 et 6 depuis U10). */
 function strict(name, current) {
   const found = Object.entries(current)
   if (!found.length) {
@@ -258,8 +283,8 @@ function strict(name, current) {
 mkdirSync(REF_DIR, { recursive: true })
 const results = [
   strict('Garde 1, unités', unitsGuard()),
-  ratchet('Garde 3, nommage', 'naming.json', namingGuard()),
-  ratchet('Garde 6, capacités', 'capabilities.json', capabilitiesGuard()),
+  strict('Garde 3, nommage', namingGuard()),
+  strict('Garde 6, capacités', capabilitiesGuard()),
   strict('Garde 7, valeurs par défaut', defaultsGuard()),
 ]
 const duplicates = duplicatesGuard()

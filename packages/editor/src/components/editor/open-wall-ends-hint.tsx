@@ -1,6 +1,6 @@
 'use client'
 
-import { type AnyNodeId, emitter, type OpenWallEnd, usePascalI18n } from '@fabrics/core'
+import { type AnyNodeId, emitter, type OpenWallEnd, useEditorI18n } from '@fabrics/core'
 import { MEASUREMENT_DANGLING_COLOR } from '@fabrics/viewer'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -8,7 +8,7 @@ import { openWallEndsSummary } from '../../lib/floorplan/open-wall-ends'
 
 // The viewer area holds the floor plan and the 3D view side by side, so its
 // top centre clears both views' corner controls in 2D, 3D and split alike.
-const viewerArea = () => document.querySelector('[data-pascal-viewer-3d]')?.parentElement ?? null
+const viewerArea = () => document.querySelector('[data-fabrics-viewer-3d]')?.parentElement ?? null
 
 // The views slide in and out without resizing, so the anchor's box is read
 // per frame while the hint is up, like the Join pill's anchor.
@@ -45,7 +45,7 @@ export function OpenWallEndsHint({
   ends: readonly OpenWallEnd[]
   onShow: (end: OpenWallEnd) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const anchor = useViewerAreaTopCenter()
   const [cursor, setCursor] = useState(0)
   const joinable = ends.filter((end) => end.candidate)

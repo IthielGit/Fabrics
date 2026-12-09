@@ -1,5 +1,5 @@
 /**
- * Import IFC contrôlé (M22, 22.4) : bilan de ce que la conversion de Pascal a fait de chaque objet du
+ * Import IFC contrôlé (M22, 22.4) : bilan de ce que la conversion de Fabrics a fait de chaque objet du
  * fichier, pour que rien ne disparaisse ni ne change en silence (gate G5). La conversion n'est pas
  * modifiée : le fichier est relu ici (texte STEP) et comparé à la scène obtenue, objet par objet, par
  * le GlobalId que la conversion garde (`metadata.globalId`). Fonctions pures.
@@ -13,7 +13,7 @@ export interface IfcObject {
   name: string
 }
 
-/** Ce que la conversion de Pascal a signalé (`IfcConversionReport`). */
+/** Ce que la conversion de Fabrics a signalé (`IfcConversionReport`). */
 export interface ConversionIssues {
   skippedGeometry: { transforms: number; vertices: number; triangles: number; primitives: number; elements: number }
   replaced: { unitFactor: boolean; originOffset: boolean; levelElevations: number; normals: number }
@@ -36,7 +36,7 @@ export interface IfcImportReport {
 /** Classes IFC qui ne sont pas des objets du bâtiment (relations, propriétés, types, groupes…). */
 const NOT_OBJECT = /^IFC(REL[A-Z]+|PROPERTYSET|ELEMENTQUANTITY|PROJECT|PROJECTLIBRARY|GROUP|ZONE|SYSTEM|[A-Z]*SYSTEM|TASK|PROCEDURE|ACTOR|ACTIONREQUEST|COSTITEM|COSTSCHEDULE|WORKPLAN|WORKSCHEDULE|PERMIT|APPROVAL|INVENTORY|ASSET|STRUCTURALANALYSISMODEL|PERMEABLECOVERINGPROPERTIES|[A-Z]+TYPE|[A-Z]+STYLE|[A-Z]*PROPERTIES|PROPERTYTEMPLATE|PROPERTYSETTEMPLATE|[A-Z]*CONTEXT)$/
 const GUID = /^[0-3][0-9A-Za-z_$]{21}$/
-/** Nœuds de forme seule (forme 3D reprise telle quelle par la conversion de Pascal). */
+/** Nœuds de forme seule (forme 3D reprise telle quelle par la conversion de Fabrics). */
 const SHAPE_ONLY_TYPES = new Set(['imported-mesh', 'block'])
 
 /** Texte STEP `'…'` → texte (apostrophes doublées, `\X2\…\X0\` en UTF-16, `\X\hh` en ISO 8859-1). */
@@ -116,7 +116,7 @@ export function ifcObjects(text: string): { objects: IfcObject[]; filledOpenings
   return { objects, filledOpenings }
 }
 
-/** Bilan de l'import d'un fichier IFC en scène Pascal. */
+/** Bilan de l'import d'un fichier IFC en scène Fabrics. */
 export function ifcImportReport(
   ifcText: string,
   nodes: Readonly<Record<string, SceneNodeData>>,

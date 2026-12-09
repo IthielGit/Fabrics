@@ -1,6 +1,6 @@
 'use client'
 
-import { type PascalI18n, usePascalI18n } from '@fabrics/core'
+import { type EditorI18n, useEditorI18n } from '@fabrics/core'
 import { ChevronRight } from 'lucide-react'
 import { type ComponentPropsWithoutRef, type ReactNode, useEffect, useState } from 'react'
 import { cn } from '../../../lib/utils'
@@ -41,7 +41,7 @@ export function BuildPanelSection({
   )
 }
 
-const ADVANCED_OPEN_KEY = 'pascal-build-advanced-open'
+const ADVANCED_OPEN_KEY = 'fabrics-build-advanced-open'
 
 function readAdvancedOpen(): boolean {
   try {
@@ -75,7 +75,7 @@ export function BuildPanelAdvancedSection({
   description?: string
   hint?: string
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [open, setOpen] = useState(false)
   useEffect(() => setOpen(readAdvancedOpen()), [])
   useEffect(() => {
@@ -196,7 +196,7 @@ export function BuildToolTile({
   )
 }
 
-const CAPTION_LEAD_MARKER = '__PASCAL_CAPTION_LEAD__'
+const CAPTION_LEAD_MARKER = '__FABRICS_CAPTION_LEAD__'
 
 /** The line under the Rooms tiles: what the armed shape does, lead in bold. */
 export function BuildPanelCaption({ caption, lead }: { caption: string; lead?: string }) {
@@ -235,7 +235,7 @@ export function BuildPanelRoomsSection({
   /** Extra attributes per tile (e.g. a host's guide-target hook). */
   tileProps?: (variant: WallDrawVariant) => Record<string, string | undefined>
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const active = WALL_DRAW_VARIANTS.find((variant) => variant.id === activeVariant)
   const activeMessages = active ? roomVariantMessages(active.id, i18n) : null
   return (
@@ -285,7 +285,7 @@ export function BuildPanelRoomsSection({
   )
 }
 
-function roomVariantMessages(variant: WallDrawVariant, i18n: PascalI18n) {
+function roomVariantMessages(variant: WallDrawVariant, i18n: EditorI18n) {
   if (variant === 'rectangle') {
     return {
       label: i18n._({
@@ -334,7 +334,7 @@ function roomVariantMessages(variant: WallDrawVariant, i18n: PascalI18n) {
   }
 }
 
-function wallKindHelp(kind: WallKind, i18n: PascalI18n): string {
+function wallKindHelp(kind: WallKind, i18n: EditorI18n): string {
   if (kind === 'invisible') {
     return i18n._({
       id: 'editor.buildPanel.rooms.wallKinds.invisibleHelp',
@@ -358,7 +358,7 @@ function wallKindHelp(kind: WallKind, i18n: PascalI18n): string {
 
 /** What the armed Walls variant draws: a plain wall, an invisible wall or a railing. */
 function BuildPanelWallKinds() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const kind = useWallKind()
   return (
     <div

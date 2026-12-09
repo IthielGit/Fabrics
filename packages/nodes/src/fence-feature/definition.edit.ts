@@ -65,7 +65,7 @@ export const fenceGateEditContribution: NodeEditContribution<
     },
   },
   extensions: {
-    'pascal:editor/floorplan': {
+    'fabrics:editor/floorplan': {
       actionMenu: { actions: () => import('./actions') },
     } satisfies FloorplanNodeExtension<FenceFeatureNode>,
   },

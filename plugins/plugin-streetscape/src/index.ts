@@ -63,14 +63,14 @@ type PluginHostPanel = {
 }
 
 /**
- * The Pascal Streetscape plugin manifest — the entire public surface of this
+ * The Fabrics Streetscape plugin manifest — the entire public surface of this
  * package. A host loads it through the same `loadPlugin` path the built-ins use:
  * streetscape node kinds plus one left-rail panel (`Streetscape`). The cast
  * mirrors the built-in bundle: `AnyNodeDefinition` is the hand-maintained union
  * today; the registry derives it post-migration.
  */
 export const streetscapePlugin: Plugin = {
-  id: 'pascal:streetscape',
+  id: 'fabrics:streetscape',
   apiVersion: 1,
   nodes: [
     roadNetworkDefinition as unknown as AnyNodeDefinition,
@@ -115,14 +115,14 @@ export const streetscapePlugin: Plugin = {
 }
 
 export const streetscapeHostPanel: PluginHostPanel = {
-  id: 'pascal:streetscape:streetscape',
+  id: 'fabrics:streetscape:streetscape',
   label: 'Streetscape',
   icon: { kind: 'url', src: STREETSCAPE_ICON },
   component: () => import('./presets-panel'),
   pluginId: streetscapePlugin.id,
   description: 'Procedural systems and assets for building complete outdoor streetscapes.',
   creator: {
-    name: 'Pascal',
+    name: 'Fabrics',
     url: 'https://github.com/sudhir9297',
   },
   pluginUrl: 'https://github.com/pascalorg/plugin-streetscape',

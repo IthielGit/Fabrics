@@ -2,7 +2,7 @@ import * as Bun from 'bun'
 import { describe, expect, test } from 'vitest'
 
 describe('plugin-owned XR wand', () => {
-  test('does not depend on Pascal editor modules', async () => {
+  test('does not depend on Fabrics editor modules', async () => {
     const files = [
       'build-panel.tsx',
       'paint-panel.tsx',

@@ -1160,7 +1160,7 @@ describe('a building away from the origin', () => {
   })
 })
 
-// Follow Pascal looks at an opening from the way it faces; the agent's own view of it takes the same side.
+// Follow the assistant looks at an opening from the way it faces; the agent's own view of it takes the same side.
 describe('which way an opening faces', () => {
   test('outward, in the site plan, whichever way its wall was drawn', () => {
     for (const outside of ['back', 'front'] as const) {

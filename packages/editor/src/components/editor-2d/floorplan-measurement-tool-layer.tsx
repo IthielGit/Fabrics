@@ -26,7 +26,7 @@ import {
   nodeRegistry,
   parseLinearMeasurementInput,
   useLocale,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -642,7 +642,7 @@ function FloorplanExtrusionControl({
   sceneRotationDeg: number
   unitsPerPixel: number
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const unit = useViewer((state) => state.unit)
   const locale = useLocale()
   const extrusionHeight = useMeasurementDraft((state) => state.extrusionHeight)
@@ -773,7 +773,7 @@ function FloorplanExtrusionControl({
 }
 
 export function FloorplanMeasurementToolLayer() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const groupRef = useRef<SVGGElement>(null)
   const vertexGesture = useRef<{
     pointerId: number

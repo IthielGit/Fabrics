@@ -6,7 +6,7 @@ import {
   type GridEvent,
   type LinesetNode,
   LiquidLineNode,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -265,7 +265,7 @@ function tracePath(target: FollowTarget): Vec3[] | null {
 }
 
 const LiquidLineTool = () => {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const activeLevelId = useViewer((s) => s.selection.levelId)
   const unit = useViewer((s) => s.unit)
   const follow = useLiquidLineToolOptions((s) => s.follow)

@@ -4,7 +4,7 @@ import {
   type UnitNode,
   unitWarnings,
   useScene,
-  type ZoneNode, usePascalI18n,
+  type ZoneNode, useEditorI18n,
   useLocale,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
@@ -43,7 +43,7 @@ export const UnitZoneRow = memo(function UnitZoneRow({
   isLast,
   onRemove,
 }: UnitZoneRowProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const locale = useLocale()
   const zone = useScene((s) => s.nodes[zoneId] as ZoneNode | undefined)
   const levelLabel = useScene((s) => {
@@ -124,7 +124,7 @@ export const UnitTreeNode = memo(function UnitTreeNode({
   depth,
   isLast,
 }: UnitTreeNodeProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const unitId = nodeId as UnitNode['id']
   const [isEditing, setIsEditing] = useState(false)
   const [expanded, setExpanded] = useState(false)

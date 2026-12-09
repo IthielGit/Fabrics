@@ -96,7 +96,7 @@ export const wallEditContribution: NodeEditContribution<typeof WallNode> = {
         return { face: 'end' }
       },
     } satisfies DraftingSurfaceExtension,
-    'pascal:editor/floorplan': {
+    'fabrics:editor/floorplan': {
       tool: () => import('./floorplan-tool'),
       reshapeLayers: { split: () => import('./split-floorplan-layer') },
       contextualDimensions: buildWallContextualDimensions,

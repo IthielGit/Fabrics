@@ -66,7 +66,7 @@ export function importRoadNetworkGraph(source: string): RoadNetworkSemanticGraph
 
   const parsed = RoadNetworkExchange.safeParse(value)
   if (!parsed.success) {
-    throw new Error('This is not a supported Pascal road-network exchange file.')
+    throw new Error('This is not a supported Fabrics road-network exchange file.')
   }
 
   const graph = RoadNetworkSemanticGraph.parse({

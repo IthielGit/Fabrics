@@ -1,6 +1,6 @@
 'use client'
 
-import { area, useScene, usePascalI18n } from '@fabrics/core'
+import { area, useScene, useEditorI18n } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { useMemo } from 'react'
 import {
@@ -29,7 +29,7 @@ export function RoomOpeningsField({
   zoneId: string
   surface: OpeningSurface
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const nodes = useScene((scene) => scene.nodes)
   const unit = useViewer((s) => s.unit)
   const readOnly = useScene((scene) => scene.readOnly)

@@ -146,7 +146,7 @@ export function roofPlanOutline(roof: Pick<RoofElement, 'points' | 'overhang'>):
 export function computeRoof(
   roof: Pick<RoofElement, 'points' | 'shape' | 'pitch' | 'overhang' | 'ridgeEdge'>,
   baseY: number,
-  /** Plus petite pente acceptée (degrés) ; une toiture dérivée de Pascal accepte toute pente > 0 (M20 20.1c). */
+  /** Plus petite pente acceptée (degrés) ; une toiture dérivée de Fabrics accepte toute pente > 0 (M20 20.1c). */
   minPitch: number = MIN_PITCH,
 ): RoofResult {
   const outline = toPoints([...roof.points])

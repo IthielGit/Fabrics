@@ -15,7 +15,7 @@ import {
   GeometryArtifactManifest,
   LevelNode,
 } from '@fabrics/core/schema'
-import { createPascalMcpServer } from '@fabrics/mcp/server'
+import { createFabricsMcpServer } from '@fabrics/mcp/server'
 import { z } from 'zod'
 import {
   AGENT_TOOL_CASES,
@@ -38,7 +38,7 @@ type Result = {
 
 test('hosted file tools work through MCP without loading a scene and preserve access refusals', async () => {
   const calls: unknown[] = []
-  const server = createPascalMcpServer({
+  const server = createFabricsMcpServer({
     bridge: new SceneBridge(),
     files: async (request) => {
       calls.push(request)

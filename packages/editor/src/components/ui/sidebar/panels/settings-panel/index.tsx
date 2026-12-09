@@ -14,7 +14,7 @@ import {
   type ParsedBuildJson,
   useRegistryVersion,
   useScene,
-  validateBuildJson, usePascalI18n,
+  validateBuildJson, useEditorI18n,
   type MessageDescriptor,
 } from '@fabrics/core'
 import { useViewer, viewerPresentationRegistry } from '@fabrics/viewer'
@@ -309,7 +309,7 @@ export function InterfaceThemeRow({
   onChange: (value: InterfaceTheme) => void
   value: InterfaceTheme
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const labelId = useId()
   return (
     <div className="flex flex-col gap-2 py-1 @sm:flex-row @sm:items-center @sm:justify-between @sm:gap-4">
@@ -357,7 +357,7 @@ export interface SettingsPanelProps {
 }
 
 function FloorSettingsSection() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedBuildingId = useViewer((state) => state.selection.buildingId)
   const selectedLevelId = useViewer((state) => state.selection.levelId)
   const setSelection = useViewer((state) => state.setSelection)
@@ -477,7 +477,7 @@ export function SettingsPanel({
   onVisibilityChange,
   preferences,
 }: SettingsPanelProps = {}) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const fileInputRef = useRef<HTMLInputElement>(null)
   const copyResetTimeoutRef = useRef<number | null>(null)
   const nodes = useScene((state) => state.nodes)

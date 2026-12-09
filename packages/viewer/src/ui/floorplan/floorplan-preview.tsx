@@ -13,7 +13,7 @@ import {
   isNodeKindEnabled,
   nodeRegistry,
   useLocale,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
   worldToFloorplanLocalPoint,
 } from '@fabrics/core'
@@ -305,7 +305,7 @@ export function FloorplanPreview({
   showLevelSelector = true,
   synchronizeNavigation = false,
 }: FloorplanPreviewProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const locale = useLocale()
   const storeNodes = useScene((state) => (scene ? EMPTY_PREVIEW_NODES : state.nodes))
   const storeInstalledPlugins = useScene((state) =>

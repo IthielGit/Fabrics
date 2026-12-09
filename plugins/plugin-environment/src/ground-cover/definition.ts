@@ -23,7 +23,7 @@ type GrassFieldDefinition = Omit<
     }
     floorplanScope: 'site'
     extensions: {
-      'pascal:editor/floorplan': FloorplanNodeExtension
+      'fabrics:editor/floorplan': FloorplanNodeExtension
     }
   }
 
@@ -74,7 +74,7 @@ export const grassFieldDefinition: GrassFieldDefinition = {
   system: { module: () => import('./system'), priority: 1 },
   tool: () => import('./tool'),
   extensions: {
-    'pascal:editor/floorplan': {
+    'fabrics:editor/floorplan': {
       tool: () => import('./floorplan-tool'),
       availableModes: ['default', 'expert'],
     },
@@ -86,7 +86,7 @@ export const grassFieldDefinition: GrassFieldDefinition = {
 
   presentation: {
     label: 'Ground Cover',
-    description: 'Prototype GPU ground cover transferred from the Pascal Nature plugin.',
+    description: 'Prototype GPU ground cover transferred from the Fabrics Nature plugin.',
     icon: { kind: 'iconify', name: 'lucide:wheat' },
     paletteSection: 'furnish',
     hidden: true,

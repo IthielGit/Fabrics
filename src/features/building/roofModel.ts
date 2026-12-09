@@ -101,7 +101,7 @@ export function buildRoofParts(
   level: Level,
   walls: readonly WallElement[],
   defaultWallThickness: number,
-  /** Plus petite pente acceptée (degrés) : toutes pour une toiture dérivée de Pascal (M20 20.1c). */
+  /** Plus petite pente acceptée (degrés) : toutes pour une toiture dérivée de Fabrics (M20 20.1c). */
   minPitch?: number,
 ): RoofParts {
   const empty: RoofParts = { prisms: [], slabs: [] }

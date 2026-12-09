@@ -20,9 +20,6 @@
       "path": "./packages/mcp"
     },
     {
-      "path": "./packages/cli"
-    },
-    {
       "path": "./tsconfig.app.json"
     },
     {

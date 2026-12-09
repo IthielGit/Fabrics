@@ -16,7 +16,7 @@ import {
   temporarilyVeilGround,
 } from './site-surfaces'
 
-// Live renderers register refs, never pascalId. Hosted items can sit under a wall mesh.
+// Live renderers register refs, never sceneNodeId. Hosted items can sit under a wall mesh.
 function LiveNode({
   id,
   type,
@@ -125,7 +125,7 @@ test('live capture ownership and veiling preserve every building draw through se
     expect(names(siteSurfaces())).toEqual(['horizon', 'lot', 'outline'])
   }
   try {
-    renderer.scene.instance.traverse((object) => expect(object.userData.pascalId).toBeUndefined())
+    renderer.scene.instance.traverse((object) => expect(object.userData.sceneNodeId).toBeUndefined())
     check()
     for (const sectionEnabled of [true, false, true, false]) {
       await act(async () => useViewer.getState().setSectionEnabled(sectionEnabled))

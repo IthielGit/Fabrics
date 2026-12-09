@@ -68,7 +68,7 @@ function roomFixture(path: 'live' | 'baked') {
   const building = new Group()
   building.position.set(6, 1.5, -4)
   building.rotation.y = 0.35
-  building.userData = { kind: 'building', pascalId: 'building_rooms' }
+  building.userData = { kind: 'building', sceneNodeId: 'building_rooms' }
   root.add(building)
   const buildingNode = BuildingNode.parse({ id: 'building_rooms', position: [6, 1.5, -4] })
   const nodes: Record<string, unknown> = { [buildingNode.id]: buildingNode }
@@ -77,10 +77,10 @@ function roomFixture(path: 'live' | 'baked') {
   const levels: Group[] = []
   const lamps: Group[] = []
   const add = (id: string, type: string, object: Group | Mesh, parent: Group, extra = {}) => {
-    object.userData = { ...object.userData, kind: type, pascalId: id, ...extra }
+    object.userData = { ...object.userData, kind: type, sceneNodeId: id, ...extra }
     parent.add(object)
     objects.set(id, object)
-    nodes[id] ??= { id, type, parentId: parent.userData.pascalId, ...extra }
+    nodes[id] ??= { id, type, parentId: parent.userData.sceneNodeId, ...extra }
     return object
   }
   const box = (w: number, h: number, d: number, x: number, y: number, z: number) => {
@@ -133,7 +133,7 @@ function roomFixture(path: 'live' | 'baked') {
     }
     // Live useRegistry does not stamp baked identity metadata on any descendant.
     root.traverse((object) => {
-      delete object.userData.pascalId
+      delete object.userData.sceneNodeId
       delete object.userData.kind
     })
   } else useScene.setState({ nodes: {}, dirtyNodes: new Set() })

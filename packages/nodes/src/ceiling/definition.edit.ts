@@ -114,7 +114,7 @@ export const ceilingEditContribution: NodeEditContribution<typeof CeilingNode> =
       kind: 'ceiling',
       raycast: 'underside',
     } satisfies DraftingSurfaceExtension,
-    'pascal:editor/floorplan': {
+    'fabrics:editor/floorplan': {
       selectionCounterparts: sameOutlineSurfaceCounterparts,
     } satisfies FloorplanNodeExtension,
     [PANEL_MODEL_EXTENSION]: ceilingPanelModel,

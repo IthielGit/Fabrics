@@ -16,7 +16,7 @@ describe('road drafting cursor', () => {
   test('uses host angle-ray mode with a visible directional guide', () => {
     const source = readFileSync(new URL('./road-network-tool.tsx', import.meta.url), 'utf8')
 
-    expect(source).toContain('import * as PascalEditor')
+    expect(source).toContain('import * as FabricsEditor')
     expect(source).toContain('hostSnapApi.isAngleSnapActive?.()')
     expect(source).toContain('snapRoadPointAlongAngleRay(')
     expect(source).toContain('name="road-angle-snap-ray"')

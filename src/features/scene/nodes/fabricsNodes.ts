@@ -1,14 +1,14 @@
 /**
- * Types de nœuds propres à Fabrics dans la scène Pascal (plan M18, point 4 A ; ADR 0004 § 6).
+ * Types de nœuds propres à Fabrics dans la scène Fabrics (plan M18, point 4 A ; ADR 0004 § 6).
  *
- * Éléments de Fabrics que Pascal n'a pas, ou dont la géométrie ne correspond pas encore à un nœud
- * Pascal (toiture à contour libre, escalier en L / U, cheminée sans versant, plateforme : une dalle
- * Pascal porterait les murs et remonterait les portes posées dessus). Ils sont déclarés par
- * `registerNode`, le mécanisme d'extension de Pascal : aucun fichier de Pascal n'est modifié, et
- * Pascal garde ces nœuds au chargement, à la validation et à l'enregistrement.
+ * Éléments de Fabrics que Fabrics n'a pas, ou dont la géométrie ne correspond pas encore à un nœud
+ * Fabrics (toiture à contour libre, escalier en L / U, cheminée sans versant, plateforme : une dalle
+ * Fabrics porterait les murs et remonterait les portes posées dessus). Ils sont déclarés par
+ * `registerNode`, le mécanisme d'extension de Fabrics : aucun fichier de Fabrics n'est modifié, et
+ * Fabrics garde ces nœuds au chargement, à la validation et à l'enregistrement.
  *
  * Le champ `element` porte les propriétés de l'élément Fabrics, longueurs en mètres (voir
- * `migrate/lengthFields.ts`). Toiture, escalier, cheminée et plateforme deviendront des nœuds natifs de Pascal
+ * `migrate/lengthFields.ts`). Toiture, escalier, cheminée et plateforme deviendront des nœuds natifs de Fabrics
  * quand ses outils remplaceront ceux de Fabrics (M19, lot B).
  */
 import { BaseNode, nodeType, objectId, registerNode, type AnyNodeDefinition } from '@fabrics/core'
@@ -31,7 +31,7 @@ export const FABRICS_NODE_KINDS = {
 export type FabricsNodeSourceType = keyof typeof FABRICS_NODE_KINDS
 export type FabricsNodeKind = (typeof FABRICS_NODE_KINDS)[FabricsNodeSourceType]
 
-/** Préfixe des identifiants (règle de Pascal : `<préfixe>_<id>`). */
+/** Préfixe des identifiants (règle de Fabrics : `<préfixe>_<id>`). */
 export const FABRICS_NODE_PREFIX: Record<FabricsNodeKind, string> = {
   'fabrics:section': 'fxsection',
   'fabrics:roof': 'fxroof',
@@ -61,12 +61,12 @@ export const FABRICS_NODE_SCHEMAS = {
 
 let registered = false
 
-/** Déclare les types Fabrics auprès du registre de Pascal (une seule fois). */
+/** Déclare les types Fabrics auprès du registre de Fabrics (une seule fois). */
 export function registerFabricsNodes(): void {
   if (registered) return
   registered = true
   for (const [kind, schema] of Object.entries(FABRICS_NODE_SCHEMAS)) {
-    // Même conversion que les greffons de Pascal (`plugin-v1-conformance.test.ts`) : l'API v1 ne peut
+    // Même conversion que les greffons de Fabrics (`plugin-v1-conformance.test.ts`) : l'API v1 ne peut
     // pas typer un nœud hors de l'union fermée `AnyNode`.
     registerNode({
       kind,

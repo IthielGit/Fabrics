@@ -1,6 +1,6 @@
 'use client'
 
-import { type AnyNodeId, type WindowNode, useScene, usePascalI18n } from '@fabrics/core'
+import { type AnyNodeId, type WindowNode, useScene, useEditorI18n } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import Image from '../../../image'
 import { memo, useCallback, useState } from 'react'
@@ -21,7 +21,7 @@ export const WindowTreeNode = memo(function WindowTreeNode({
   depth,
   isLast,
 }: WindowTreeNodeProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [isEditing, setIsEditing] = useState(false)
   const isVisible = useScene((s) => s.nodes[nodeId as AnyNodeId]?.visible !== false)
   const node = useScene((s) => s.nodes[nodeId] as WindowNode | undefined)

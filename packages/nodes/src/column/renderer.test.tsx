@@ -295,7 +295,7 @@ test('inspector hover isolates the named part without changing materials, pickin
           (original) => original.userData.slotId === 'base' && original.geometry === mesh.geometry,
         ),
       ).toBe(true)
-      expect(mesh.userData.pascalExport).toBe('strip')
+      expect(mesh.userData.fabricsExport).toBe('strip')
       const hits: ReturnType<Raycaster['intersectObject']> = []
       mesh.raycast(new Raycaster(), hits)
       expect(hits).toHaveLength(0)

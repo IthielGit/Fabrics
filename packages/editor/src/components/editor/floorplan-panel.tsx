@@ -63,7 +63,7 @@ import {
   useLiveNodeOverrides,
   useLiveTransforms,
   useLocale,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
   type WallNode,
   WallNode as WallNodeSchema,
@@ -332,7 +332,7 @@ const FLOORPLAN_MINOR_GRID_STROKE_WIDTH = 0.14
 const FLOORPLAN_MAJOR_GRID_STROKE_WIDTH = 0.26
 const FLOORPLAN_WALL_THICKNESS_SCALE = 1.18
 const FLOORPLAN_MAX_EXTRA_THICKNESS = 0.035
-const FLOORPLAN_PANEL_LAYOUT_STORAGE_KEY = 'pascal-editor-floorplan-panel-layout'
+const FLOORPLAN_PANEL_LAYOUT_STORAGE_KEY = 'fabrics-editor-floorplan-panel-layout'
 const EMPTY_WALL_MITER_DATA = calculateLevelMiters([])
 const EDITOR_CURSOR = "url('/cursor.svg') 4 2, default"
 const FLOORPLAN_CURSOR_INDICATOR_LINE_HEIGHT = 18
@@ -3401,7 +3401,7 @@ function FloorplanReferenceScaleDraftLine({
   unit: 'metric' | 'imperial'
   unitsPerPixel: number
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const cursor = useFloorplanDraftPreview((s) => s.cursorPoint)
   const metricNotation = useViewer((state) => state.metricNotation)
   if (!cursor) {
@@ -3559,7 +3559,7 @@ function FloorplanGuideHandleHint({
   rotationModifierPressed: boolean
   showScaleHint: boolean
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   if (!anchor) {
     return null
   }
@@ -4948,7 +4948,7 @@ export function FloorplanPanel({
   compassHost?: HTMLElement | null
   floorplanSceneSlot?: ReactNode
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   useFloorplanCameraSyncBridge()
   const locale = useLocale()
   const viewportHostRef = useRef<HTMLDivElement>(null)
@@ -11818,7 +11818,7 @@ export function FloorplanPanel({
           // panel, so pan/zoom is preserved across the toggle.
           <svg
             className="h-full w-full touch-none"
-            data-pascal-floorplan-2d
+            data-fabrics-floorplan-2d
             onClick={isMarqueeSelectionToolActive ? undefined : handleSvgClick}
             onContextMenu={(event) => event.preventDefault()}
             onDoubleClick={isMarqueeSelectionToolActive ? undefined : handleBackgroundDoubleClick}

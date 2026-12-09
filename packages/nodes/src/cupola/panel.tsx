@@ -6,7 +6,7 @@ import {
   getActiveRoofHeight,
   type RoofSegmentNode,
   useLiveNodeOverrides,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -31,7 +31,7 @@ import type { CupolaNode } from './schema'
  * flow the placement tool uses. Mirrors the box-vent panel.
  */
 export default function CupolaPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedId = useViewer((s) => s.selection.selectedIds[0])
   const setSelection = useViewer((s) => s.setSelection)
   const updateNode = useScene((s) => s.updateNode)

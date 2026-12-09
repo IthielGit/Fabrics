@@ -1,5 +1,5 @@
 /**
- * M22, 22.1 : l'exportateur de Pascal écrit pour chaque nœud la classe IFC de la table `classes.ts`.
+ * M22, 22.1 : l'exportateur de Fabrics écrit pour chaque nœud la classe IFC de la table `classes.ts`.
  * Les formes 3D de la vue (toitures, escaliers, mobilier) sont remplacées ici par un triangle.
  */
 import { describe, expect, it } from 'vitest'

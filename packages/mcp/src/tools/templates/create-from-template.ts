@@ -77,7 +77,7 @@ export function registerCreateFromTemplate(server: McpServer, bridge: SceneOpera
     {
       title: 'Create scene from template',
       description:
-        'Instantiate a seed Pascal scene template into the bridge. Regenerates all ids before applying. When `save: true` and a SceneStore is wired, also persists the new scene and returns the SceneMeta.',
+        'Instantiate a seed Fabrics scene template into the bridge. Regenerates all ids before applying. When `save: true` and a SceneStore is wired, also persists the new scene and returns the SceneMeta.',
       inputSchema: z.object(createFromTemplateInput),
       outputSchema: z.object(createFromTemplateOutput),
       annotations: DESTRUCTIVE_TOOL_ANNOTATIONS,

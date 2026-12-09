@@ -8,7 +8,7 @@ import {
   type GridEvent,
   PipeSegmentNode,
   sceneRegistry,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -103,7 +103,7 @@ function pathAabb(path: readonly Vec3[], r: number): Aabb2D {
  * Wired via `def.affordanceTools.move`.
  */
 export const MovePipeSegmentTool: React.FC<{ node: AnyNode }> = ({ node }) => {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const pipe = node as PipeSegmentNode
   const originalPathRef = useRef<Vec3[]>(pipe.path.map((p) => [...p] as Vec3))
 

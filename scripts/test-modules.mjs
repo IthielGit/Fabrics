@@ -1,5 +1,5 @@
 // Tests des modules (`packages/*`, `plugins/*`) sous Vitest :
-// `npm run test:modules` (M24 bis, U3 : remplace `test:pascal` et `bun test`).
+// `npm run test:modules` (M24 bis, U3 : remplace `test:fabrics` et `bun test`).
 //
 // Lance `vitest run --config vitest.modules.config.ts`, puis compare la liste des tests en échec à la
 // référence `baseline/module-tests/known-failures.json` (chaque échec connu y est expliqué) :

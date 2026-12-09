@@ -12,7 +12,7 @@ import {
   resolveLevelId,
   sceneRegistry,
   useLiveNodeOverrides,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -157,7 +157,7 @@ function MeasurementEditHandle({
 }
 
 function MeasurementEditGuide({ guide }: { guide: MeasurementAxisGuide }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const geometry = useMemo(() => {
     const next = new BufferGeometry()
     next.setAttribute('position', new Float32BufferAttribute([...guide.from, ...guide.to], 3))

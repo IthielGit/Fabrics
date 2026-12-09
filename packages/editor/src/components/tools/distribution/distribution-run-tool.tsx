@@ -5,7 +5,7 @@ import {
   emitter,
   type GridEvent,
   sceneRegistry,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -1315,7 +1315,7 @@ export function DistributionRunCursor({
   onLengthInputChange?: (value: string) => void
   onDirectionSelect?: (direction: RunPoint) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const lengthFieldRef = useRef<HTMLInputElement>(null)
   useEffect(() => {
     if (start && routingMode !== 'vertical') lengthFieldRef.current?.focus()

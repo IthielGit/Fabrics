@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n, useScene } from '@fabrics/core'
+import { useEditorI18n, useScene } from '@fabrics/core'
 import { Button } from '@fabrics/viewer/ui'
 import {
   Check,
@@ -102,7 +102,7 @@ function PluginIcon({ panel, size }: { panel: EditorHostPanel; size: 'md' | 'lg'
 }
 
 function StatusLine({ entry, projectName }: { entry: PluginEntry; projectName?: string }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <span className="flex min-w-0 items-center gap-1.5 text-muted-foreground text-xs">
       {entry.installed && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-foreground/80" />}
@@ -159,7 +159,7 @@ function PluginCard({
   onOpen: () => void
   onInstall: () => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const { panel } = entry
   return (
     <div
@@ -248,7 +248,7 @@ function PluginDetail({
   /** Opens the plugin's panel; absent when it has none in this workspace. */
   onOpen?: () => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const { panel } = entry
   const credits = creditsLabel(context.credits)
   return (
@@ -367,8 +367,8 @@ function PluginDetail({
         ) : (
           <p className="rounded-xl border border-border/60 border-dashed px-3.5 py-3 text-muted-foreground text-sm">
             {i18n._({
-              id: 'editor.views.pluginsView.runsInTheEditorNoPascal',
-              message: 'Runs in the editor. No Pascal services, no outside accounts.',
+              id: 'editor.views.pluginsView.runsInTheEditorNoFabrics',
+              message: 'Runs in the editor. No Fabrics services, no outside accounts.',
             })}
           </p>
         )}
@@ -445,7 +445,7 @@ function PluginDetail({
  * room to read like one.
  */
 export function PluginsView() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const panels = useRegistry(editorHostPanelRegistry)
   const installLocks = useRegistry(pluginInstallLocks)
   const context = useRegistry(pluginDirectoryContext)

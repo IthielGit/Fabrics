@@ -31,7 +31,7 @@ describe('editor standing scene adapter', () => {
         aimDirection: new Vector3(0, -1, 0),
       }),
     ).not.toBeNull()
-    ground.userData.pascalExport = 'strip'
+    ground.userData.fabricsExport = 'strip'
     expect(
       collectStandingScene(
         root,

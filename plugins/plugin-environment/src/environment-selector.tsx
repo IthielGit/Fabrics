@@ -49,7 +49,7 @@ const ENVIRONMENT_TOOL_DESCRIPTIONS: Record<EnvironmentTool, string> = {
   'ground-cover': 'Paint grass, flowers, and low vegetation.',
   atmosphere: 'Adjust the sky, lighting, and atmosphere.',
   surroundings: 'Configure roads and the neighborhood beyond the site.',
-  build: 'Open Pascal building tools.',
+  build: 'Open Fabrics building tools.',
   terrain: 'Raise, lower, flatten, and smooth the terrain.',
   path: 'Paint terrain-conforming surface materials.',
   water: 'Create and adjust ponds and water levels.',
@@ -177,7 +177,7 @@ export default function EnvironmentSelector({
     svg.style.width = '100%'
     svg.setAttribute('role', 'group')
     svg.removeAttribute('aria-labelledby')
-    svg.setAttribute('aria-label', 'Pascal Environment tools')
+    svg.setAttribute('aria-label', 'Fabrics Environment tools')
     svg.setAttribute('aria-describedby', 'map-description')
 
     svg.querySelector('#map-title')?.remove()

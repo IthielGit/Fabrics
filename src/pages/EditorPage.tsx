@@ -28,7 +28,7 @@ export default function EditorPage({ isOwner = true }: EditorPageProps) {
   const { projectId } = useParams()
   useEditorShortcuts()
   useAutosave()
-  // M19 A4 : l'éditeur Visuel porte les couleurs de Pascal (thème sombre) ; sur <body> aussi, pour les
+  // M19 A4 : l'éditeur Visuel porte les couleurs de Fabrics (thème sombre) ; sur <body> aussi, pour les
   // menus et fenêtres affichés hors de la page.
   useEffect(() => {
     const classes = ['dark', 'editor-tokens', 'fabrics-on-dark']

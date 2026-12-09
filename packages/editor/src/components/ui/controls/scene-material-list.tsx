@@ -6,7 +6,7 @@ import {
   type SceneMaterial,
   type SceneMaterialId,
   toSceneMaterialRef,
-  useScene, usePascalI18n,
+  useScene, useEditorI18n,
 } from '@fabrics/core'
 import { Copy, Paintbrush, Pencil, Trash2 } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
@@ -80,7 +80,7 @@ function SceneMaterialRow({
   removeSceneMaterial: ReturnType<typeof useScene.getState>['removeSceneMaterial']
   armMaterialPaint: ReturnType<typeof useEditor.getState>['armMaterialPaint']
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   // A freshly-created material (via "+ Custom") mounts with its editor open.
   const [isEditingMaterial, setIsEditingMaterial] = useState(autoEdit)
   const [draftName, setDraftName] = useState(sceneMaterial.name)

@@ -1,4 +1,4 @@
-import { getProjectFileSink, usePascalI18n } from '@fabrics/core'
+import { getProjectFileSink, useEditorI18n } from '@fabrics/core'
 import { downloadProjectFile } from '../../../../../lib/download-project-file'
 import { AlertTriangle, Printer } from 'lucide-react'
 import { useState } from 'react'
@@ -67,7 +67,7 @@ export async function preparePrintExport(
 }
 
 export function PrintExportButton({ onlyVisible }: { onlyVisible: boolean }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const modelExport = useEditor((state) => state.modelExport)
   const [exportingFormat, setExportingFormat] = useState<PrintModelExportFormat | null>(null)
   const [error, setError] = useState<string | null>(null)

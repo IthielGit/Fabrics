@@ -103,6 +103,6 @@ export function buildWallHungBasinGeometry(raw: WallHungBasinNode, ctx?: Geometr
     lip.position.set(0, 0.02, node.depth / 2 - 0.015)
   }
   addWallBasinPlumbing(group, node, ceramic, hardware)
-  if (!node.plumbingEnabled && !node.overflowEnabled && !hardware.userData.__pascalCachedMaterial) hardware.dispose()
+  if (!node.plumbingEnabled && !node.overflowEnabled && !hardware.userData.__fabricsCachedMaterial) hardware.dispose()
   return group
 }

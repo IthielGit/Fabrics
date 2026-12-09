@@ -30,7 +30,7 @@ import type { SceneViewHost } from './tools/view-scene'
 import { registerVisionTools } from './tools/vision'
 import { version } from './version'
 
-export type PascalMcpToolExecutor = <Result>(input: {
+export type FabricsMcpToolExecutor = <Result>(input: {
   name: string
   /** The call's parsed arguments; undefined for a tool without inputs. */
   arguments: unknown
@@ -38,7 +38,7 @@ export type PascalMcpToolExecutor = <Result>(input: {
   execute: () => Promise<Result>
 }) => Promise<Result>
 
-export type CreatePascalMcpServerOptions = {
+export type CreateFabricsMcpServerOptions = {
   bridge: SceneBridge
   operations?: SceneOperations
   /** Required for persistence tools. Hosted apps and CLIs inject their own store. */
@@ -50,7 +50,7 @@ export type CreatePascalMcpServerOptions = {
    * Tool renames fail closed because the SDK registration lifecycle cannot safely rename twice.
    * Experimental task-based tool registrations are outside this hook.
    */
-  executeTool?: PascalMcpToolExecutor
+  executeTool?: FabricsMcpToolExecutor
   /**
    * The items search_assets, place_items and furnish_room draw from: a list, or a source each call
    * reads what it needs of (the hosted app's published library); without it, a small built-in list.
@@ -76,12 +76,12 @@ export type CreatePascalMcpServerOptions = {
   instructions?: string
 }
 
-export function createPascalMcpServer(opts: CreatePascalMcpServerOptions): McpServer {
+export function createFabricsMcpServer(opts: CreateFabricsMcpServerOptions): McpServer {
   // A client shows these before the agent's first call.
   const server = new McpServer(
-    { name: opts.name ?? 'pascal-mcp-server', version: opts.version ?? version },
+    { name: opts.name ?? 'fabrics-mcp-server', version: opts.version ?? version },
     {
-      instructions: `Pascal builds and edits 3D buildings; the agent guide is the resource pascal://agent-guide.${opts.instructions ? `\n${opts.instructions}` : ''}`,
+      instructions: `Fabrics builds and edits 3D buildings; the agent guide is the resource fabrics://agent-guide.${opts.instructions ? `\n${opts.instructions}` : ''}`,
     },
   )
   answerInvalidInputWithCode(server)
@@ -144,11 +144,11 @@ function answerInvalidInputWithCode(server: McpServer): void {
  */
 function recordingWhatToolsMake(
   operations: SceneOperations,
-  outer: PascalMcpToolExecutor | undefined,
-): PascalMcpToolExecutor | undefined {
+  outer: FabricsMcpToolExecutor | undefined,
+): FabricsMcpToolExecutor | undefined {
   const session = operations.agentSession
   if (!session) return outer
-  const recording: PascalMcpToolExecutor = (input) =>
+  const recording: FabricsMcpToolExecutor = (input) =>
     recordMade(
       {
         // What the tool made is bookkeeping, not what it read: the scene as stored.
@@ -181,7 +181,7 @@ function installSceneScope(server: McpServer, operations: SceneOperations): void
     )) as McpServer['registerTool']
 }
 
-function installToolExecutor(server: McpServer, executeTool: PascalMcpToolExecutor): void {
+function installToolExecutor(server: McpServer, executeTool: FabricsMcpToolExecutor): void {
   const registerTool = server.registerTool.bind(server) as (
     name: string,
     config: unknown,
@@ -198,7 +198,7 @@ type RuntimeToolCallback = (...args: unknown[]) => unknown
 function wrapToolCallback(
   name: string,
   callback: RuntimeToolCallback,
-  executeTool: PascalMcpToolExecutor,
+  executeTool: FabricsMcpToolExecutor,
 ): RuntimeToolCallback {
   return (...args) =>
     executeTool({
@@ -213,7 +213,7 @@ function wrapRegisteredTool(
   registration: RegisteredTool,
   initialName: string,
   initialCallback: RuntimeToolCallback,
-  executeTool: PascalMcpToolExecutor,
+  executeTool: FabricsMcpToolExecutor,
 ): RegisteredTool {
   let currentCallback = initialCallback
   const update = registration.update.bind(registration) as (

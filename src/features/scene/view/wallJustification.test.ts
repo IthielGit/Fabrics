@@ -24,7 +24,7 @@ function emptyPlan(): FabricsDocument {
   }
 }
 
-/** Un mur de Pascal de 2000 mm, trait de (0 ; 0) à (2 ; 0), 220 mm, corps côté `a` (vers +z). */
+/** Un mur de Fabrics de 2000 mm, trait de (0 ; 0) à (2 ; 0), 220 mm, corps côté `a` (vers +z). */
 function withJustifiedWall(): PlanScene {
   const scene = settleScene(fabricsToScene(emptyPlan()).scene)
   const wall = WallNode.parse({

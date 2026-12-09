@@ -4,9 +4,9 @@ import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 
 /** Persisted volume and playback preferences shared across tabs. */
-export const AUDIO_SETTINGS_STORAGE_KEY = 'pascal-audio-settings'
+export const AUDIO_SETTINGS_STORAGE_KEY = 'fabrics-audio-settings'
 /** Per-tab session mute and the local preference inherited by new tabs. */
-export const AUDIO_MUTED_STORAGE_KEY = 'pascal-audio-muted'
+export const AUDIO_MUTED_STORAGE_KEY = 'fabrics-audio-muted'
 
 interface AudioState {
   masterVolume: number

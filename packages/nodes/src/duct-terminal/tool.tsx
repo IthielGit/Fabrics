@@ -12,7 +12,7 @@ import {
   resolveLevelId,
   resolveSupportSlabPatch,
   sceneRegistry,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
   type WallEvent,
 } from '@fabrics/core'
@@ -163,7 +163,7 @@ function resolvePortSnap(
  * yaw ±45°; wall yaw is fixed by the wall it mates to.
  */
 const DuctTerminalTool = () => {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const { camera, gl } = useThree()
   const activeLevelId = useViewer((s) => s.selection.levelId)
   const toolDefaults = useEditor((s) => s.toolDefaults['duct-terminal'])

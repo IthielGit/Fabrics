@@ -61,7 +61,7 @@ describe('semantic road-network exchange', () => {
 
   test('rejects unrelated, malformed, and topologically invalid payloads', () => {
     expect(() => importRoadNetworkGraph('not json')).toThrow('valid road-network JSON')
-    expect(() => importRoadNetworkGraph('{}')).toThrow('supported Pascal road-network')
+    expect(() => importRoadNetworkGraph('{}')).toThrow('supported Fabrics road-network')
 
     const envelope = JSON.parse(exportRoadNetworkGraph(sampleNetwork()))
     const edge = Object.values(envelope.graph.edges)[0] as { endNodeId: string }

@@ -45,7 +45,7 @@ export default function ShowerHoseSystem({ sceneApi }: { sceneApi: SceneApi }) {
             if (o instanceof Mesh) {
               o.geometry.dispose()
               for (const m of (Array.isArray(o.material) ? o.material : [o.material]) as Material[])
-                if (!m.userData.__pascalCachedMaterial) m.dispose()
+                if (!m.userData.__fabricsCachedMaterial) m.dispose()
             }
           })
           root.remove(child)

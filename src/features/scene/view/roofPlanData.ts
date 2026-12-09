@@ -1,5 +1,5 @@
 /**
- * Données du plan de toiture d'un niveau (M20 20.1b, D20-13), lues dans les toitures natives de Pascal :
+ * Données du plan de toiture d'un niveau (M20 20.1b, D20-13), lues dans les toitures natives de Fabrics :
  * contour de la toiture (réunion des pans, débords compris) et une flèche de pente par sens de
  * descente. Tout en mm, dans le repère du plan. La pente n'est jamais saisie : elle vient du `pitch`
  * des pans.
@@ -27,7 +27,7 @@ export interface RoofPlanData {
   slopes: RoofSlopeArrow[]
 }
 
-/** Même rotation que Pascal (`roofFromPascal`) : x' = c·x + s·z, z' = −s·x + c·z. */
+/** Même rotation que Fabrics (`roofFromScene`) : x' = c·x + s·z, z' = −s·x + c·z. */
 function turn(x: number, z: number, yaw: number): Pt {
   const c = Math.cos(yaw)
   const s = Math.sin(yaw)
@@ -42,7 +42,7 @@ interface SegmentPlan {
   percent: number
 }
 
-/** Emprise d'un pan de Pascal (débords compris), 4 coins en mm dans l'ordre de son repère : (−x,−z), (+x,−z), (+x,+z), (−x,+z). */
+/** Emprise d'un pan de Fabrics (débords compris), 4 coins en mm dans l'ordre de son repère : (−x,−z), (+x,−z), (+x,+z), (−x,+z). */
 export function segmentDeckCorners(roof: SceneNodeData, seg: SceneNodeData): Pt[] | null {
   return segmentPlan(roof, seg)?.corners ?? null
 }
@@ -66,7 +66,7 @@ function segmentPlan(roof: SceneNodeData, seg: SceneNodeData): SegmentPlan | nul
   const corners = ([[-hx, -hz], [hx, -hz], [hx, hz], [-hx, hz]] as Pt[]).map(world)
   const kind = seg.roofType as string
   const pitch = kind === 'flat' ? 0 : ((seg.pitch as number | undefined) ?? 0)
-  // Un pan « un pan » de Pascal descend vers son +z local.
+  // Un pan « un pan » de Fabrics descend vers son +z local.
   const down = turn(0, 1, segYaw + roofYaw)
   return {
     corners,
@@ -77,8 +77,8 @@ function segmentPlan(roof: SceneNodeData, seg: SceneNodeData): SegmentPlan | nul
   }
 }
 
-/** Plan de toiture d'un niveau Fabrics ; `null` si le niveau n'a pas de toiture de Pascal. */
-export function pascalRoofPlan(nodes: Readonly<Record<string, SceneNodeData>>, fabricsLevelId: string): RoofPlanData | null {
+/** Plan de toiture d'un niveau Fabrics ; `null` si le niveau n'a pas de toiture de Fabrics. */
+export function sceneRoofPlan(nodes: Readonly<Record<string, SceneNodeData>>, fabricsLevelId: string): RoofPlanData | null {
   const levelId = levelNodeIdOf(nodes, fabricsLevelId)
   if (!levelId) return null
   const plans: SegmentPlan[] = []

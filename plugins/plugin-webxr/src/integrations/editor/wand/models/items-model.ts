@@ -4,7 +4,7 @@ import { useEditor } from '@fabrics/editor'
 import { CATALOG_ITEMS } from '@fabrics/editor/catalog'
 import { useViewer } from '@fabrics/viewer'
 import type { XRWandBuildItem, XRWandItemsModel } from '../../../../xr/wand'
-import type { PascalXRWandBindings } from '../bindings'
+import type { FabricsXRWandBindings } from '../bindings'
 
 const furnishTools = [
   { catalogCategory: 'furniture', label: 'Furniture', iconSrc: '/icons/couch.webp' },
@@ -14,7 +14,7 @@ const furnishTools = [
   { catalogCategory: 'outdoor', label: 'Outdoor', iconSrc: '/icons/tree.webp' },
 ] as const
 
-export function usePascalXRWandItemsModel(_bindings: PascalXRWandBindings, category?: (typeof furnishTools)[number]['catalogCategory']): XRWandBuildItem[] {
+export function useFabricsXRWandItemsModel(_bindings: FabricsXRWandBindings, category?: (typeof furnishTools)[number]['catalogCategory']): XRWandBuildItem[] {
   const selectedItem = useEditor((state) => state.selectedItem)
   return CATALOG_ITEMS.filter((item) => !category || item.category === category).map((item) => ({
     active: selectedItem?.src === item.src,
@@ -31,10 +31,10 @@ export function usePascalXRWandItemsModel(_bindings: PascalXRWandBindings, categ
   }))
 }
 
-export function usePascalXRWandItemsPanelModel(bindings: PascalXRWandBindings): XRWandItemsModel {
+export function useFabricsXRWandItemsPanelModel(bindings: FabricsXRWandBindings): XRWandItemsModel {
   const catalogCategory = useEditor((state) => state.catalogCategory)
   const categoryId = furnishTools.find((category) => category.catalogCategory === catalogCategory)?.catalogCategory ?? furnishTools[0]!.catalogCategory
-  const items = usePascalXRWandItemsModel(bindings, categoryId)
+  const items = useFabricsXRWandItemsModel(bindings, categoryId)
   return {
     categoryId,
     items,

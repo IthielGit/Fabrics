@@ -10,9 +10,9 @@ import {
   type NominalLumber,
   PANEL_THICKNESSES,
   type PanelKind,
-  type PascalI18n,
+  type EditorI18n,
   PLASTER_THICKNESS,
-  usePascalI18n,
+  useEditorI18n,
   WOOD_PLANK_THICKNESS,
 } from '@fabrics/core'
 import { formatSceneLength } from '@fabrics/core/units'
@@ -110,7 +110,7 @@ export function BuildUpReadout({ label, value }: { label: string; value: string 
 }
 
 /** A spacing on centre, as the viewer's unit names it: `16" o.c.` or `406 mm o.c.`. */
-export function formatSpacing(metres: number, unit: LinearUnit, i18n: PascalI18n): string {
+export function formatSpacing(metres: number, unit: LinearUnit, i18n: EditorI18n): string {
   const spacing =
     unit === 'imperial' ? formatLayerThickness(metres, unit) : formatSceneLength(metres)
   return i18n._({
@@ -196,7 +196,7 @@ export function FramingSizeFields({
   sizeLabel: string
   unit: LinearUnit
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <>
       <SelectControl
@@ -232,7 +232,7 @@ export function PanelFields({
   optional?: boolean
   unit: LinearUnit
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <>
       <SelectControl
@@ -275,7 +275,7 @@ export function InsulationFields({
   onChange: (layer: { kind: InsulationKind; thickness: number } | undefined) => void
   unit: LinearUnit
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <>
       <SelectControl
@@ -316,7 +316,7 @@ export function FinishFields({
   onChange: (layer: { kind: InteriorFinishKind; thickness: number } | undefined) => void
   unit: LinearUnit
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <>
       <SelectControl

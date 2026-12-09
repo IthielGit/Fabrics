@@ -1,5 +1,5 @@
 'use client'
-import { type AnyNodeId, type StairNode, usePascalI18n, useScene } from '@fabrics/core'
+import { type AnyNodeId, type StairNode, useEditorI18n, useScene } from '@fabrics/core'
 import { MetricControl, SegmentedControl, ToggleControl } from '@fabrics/editor'
 
 const MODES = [
@@ -18,7 +18,7 @@ export function StairRailingControls({
   node: StairNode
   onChange: (patch: Partial<StairNode>) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const config = node.handrail
   return (
     <div className="space-y-3">

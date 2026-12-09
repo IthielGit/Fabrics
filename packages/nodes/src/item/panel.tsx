@@ -5,7 +5,7 @@ import {
   getScaledDimensions,
   type ItemNode,
   scriptImages,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -37,7 +37,7 @@ import { AuthoredParams } from './authored-params'
  * (see the wiki / plan recipe).
  */
 export default function ItemPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedId = useViewer((s) => s.selection.selectedIds[0])
   const setSelection = useViewer((s) => s.setSelection)
   const deleteNode = useScene((s) => s.deleteNode)
@@ -368,7 +368,7 @@ function TiltSlider({
   node: ItemNode
   onUpdate: (updates: Partial<ItemNode>) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <SliderControl
       label={

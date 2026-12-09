@@ -24,7 +24,7 @@ import useViewer from '../store/use-viewer'
 import { BATCHED_LAYER } from './layers'
 import {
   choosePointerEvents,
-  createPascalPointerEvents,
+  createFabricsPointerEvents,
   hasMaterialsForGroups,
   markPureRaycast,
 } from './pointer-events'
@@ -305,7 +305,7 @@ async function differential(
 ) {
   const stock = await fixture(reference)
   await run(stock)
-  const cached = await fixture(createPascalPointerEvents)
+  const cached = await fixture(createFabricsPointerEvents)
   await run(cached)
   expect(cached.trace).toEqual(stock.trace)
   return { stock, cached }
@@ -398,7 +398,7 @@ describe('R3F 9.8.2 pointer-event differential', () => {
       else process.env.NODE_ENV = original
     })
     process.env.NODE_ENV = 'development'
-    const f = await fixture(createPascalPointerEvents)
+    const f = await fixture(createFabricsPointerEvents)
     warn.mockClear()
     expect(probeWindow.__pointerEvents).toBeUndefined()
     const mesh = f.mesh('handle')
@@ -448,7 +448,7 @@ describe('R3F 9.8.2 pointer-event differential', () => {
     }
     const stock = await fixture(stockEvents)
     run(stock, false)
-    const cached = await fixture(createPascalPointerEvents)
+    const cached = await fixture(createFabricsPointerEvents)
     run(cached, true)
     expect(cached.trace).toEqual(stock.trace)
     expect(cached.calls.get('a')).toBe(3)
@@ -646,7 +646,7 @@ describe('R3F 9.8.2 pointer-event differential', () => {
   })
 
   test('a mesh missing a material for one of its groups is skipped, not thrown on', async () => {
-    const f = await fixture(createPascalPointerEvents)
+    const f = await fixture(createFabricsPointerEvents)
     const broken = f.mesh('broken')
     f.mesh('good')
     const material = new THREE.MeshBasicMaterial()
@@ -1431,7 +1431,7 @@ describe('R3F 9.8.2 pointer-event differential', () => {
 test('a section removes near hits before object deduplication so the far face receives pointer events', async () => {
   const { ClippingGroup } = await import('three/webgpu')
   const { SectionGroup } = await import('../components/viewer/section-group')
-  const f = await fixture(createPascalPointerEvents)
+  const f = await fixture(createFabricsPointerEvents)
   const previous = useViewer.getState()
   cleanups.push(() => useViewer.setState(previous, true))
   useViewer.setState({

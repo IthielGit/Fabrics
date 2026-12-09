@@ -1,6 +1,6 @@
 /**
  * M20 20.1b — exemple ROOMIT-R1 : le R+1 de la Villa ROOMIT (page 6 du dossier de référence de
- * l'utilisateur), relevé au mm dans le PDF vectoriel, passé par la scène Pascal. Les surfaces des
+ * l'utilisateur), relevé au mm dans le PDF vectoriel, passé par la scène Fabrics. Les surfaces des
  * métrés sont comparées au tableau « Pièces Niveau R+1 » de la référence ; le total inclut le balcon
  * (D20-10 : A). Valeurs attendues : `fixtures/ROOMIT-R1/spec.json` ; relevé : `fixtures/ROOMIT-R1/README.md`.
  */
@@ -9,7 +9,7 @@ import spec from '../../../fixtures/ROOMIT-R1/spec.json'
 import { computeBuildingMeasurements } from '../measurements/measurements'
 import { metresWarnings } from '../measurements/warnings'
 import { fixtureScene, type FixtureSpec } from './fixturePlan'
-import { pascalLevelSymbols } from './view/levelPlanSymbols'
+import { sceneLevelSymbols } from './view/levelPlanSymbols'
 import { readPlan } from './view/planReading'
 
 const m2 = (mm2: number) => Math.round(mm2 / 1e4) / 100
@@ -19,7 +19,7 @@ const view = readPlan(scene)
 const metres = computeBuildingMeasurements(view)
 const level = metres.levels[0].measurements
 
-describe('ROOMIT-R1 : R+1 de la Villa ROOMIT passé par la scène Pascal', () => {
+describe('ROOMIT-R1 : R+1 de la Villa ROOMIT passé par la scène Fabrics', () => {
   it('les 11 pièces, les ouvertures et les murs sont dans la scène', () => {
     const zones = Object.values(scene.nodes).filter((n) => n.type === 'zone').map((n) => n.name)
     expect(zones.sort()).toEqual(spec.rooms.map((r) => r.name).sort())
@@ -61,7 +61,7 @@ describe('ROOMIT-R1 : R+1 de la Villa ROOMIT passé par la scène Pascal', () =>
   })
 
   it('mobilier et 21 poteaux dessinés sur le plan de niveau (l’escalier vient du RDC : roomitBuilding.test.ts)', () => {
-    const symbols = pascalLevelSymbols(scene.nodes, spec.level.id)
+    const symbols = sceneLevelSymbols(scene.nodes, spec.level.id)
     expect(symbols).not.toBeNull()
     expect(symbols!.cutPolygons).toHaveLength(spec.columns.length)
     expect(spec.columns).toHaveLength(21)

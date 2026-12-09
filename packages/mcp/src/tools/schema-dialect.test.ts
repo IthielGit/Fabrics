@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
 import { SceneBridge } from '../bridge/scene-bridge'
-import { createPascalMcpServer } from '../server'
+import { createFabricsMcpServer } from '../server'
 
 const DIALECT_2020_12 = 'https://json-schema.org/draft/2020-12/schema'
 
@@ -10,7 +10,7 @@ async function listRawSchemas() {
   bridge.setScene({}, [])
   bridge.loadDefault()
 
-  const server = createPascalMcpServer({ bridge })
+  const server = createFabricsMcpServer({ bridge })
   const [srvT, cliT] = InMemoryTransport.createLinkedPair()
   const client = new Client({ name: 'schema-dialect', version: '0.0.0' })
   await Promise.all([server.connect(srvT), client.connect(cliT)])

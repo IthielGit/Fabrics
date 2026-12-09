@@ -1,7 +1,7 @@
 'use client'
 
 import type { AnyNodeId, CollectionId } from '@fabrics/core'
-import { useScene, usePascalI18n } from '@fabrics/core'
+import { useScene, useEditorI18n } from '@fabrics/core'
 import {
   Check,
   ChevronDown,
@@ -36,7 +36,7 @@ interface CollectionsPopoverProps {
 }
 
 export function CollectionsPopover({ nodeIds, children }: CollectionsPopoverProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const collections = useScene((s) => s.collections)
   const nodes = useScene((s) => s.nodes)
   const createCollection = useScene((s) => s.createCollection)

@@ -1,4 +1,4 @@
-import type { MessageDescriptor, PascalI18n } from '@fabrics/core'
+import type { MessageDescriptor, EditorI18n } from '@fabrics/core'
 
 /**
  * Display names of the cited wall assembly presets (`WALL_ASSEMBLY_PRESETS`), by preset id.
@@ -49,7 +49,7 @@ const WALL_PRESET_LABELS: Record<string, MessageDescriptor> = {
 
 /** The translated name of a preset, or its own `label` when it has none (project wall types). */
 export function wallPresetLabel(
-  i18n: PascalI18n,
+  i18n: EditorI18n,
   preset: { id: string; label: string },
 ): string {
   const descriptor = WALL_PRESET_LABELS[preset.id]

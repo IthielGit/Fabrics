@@ -10,7 +10,7 @@ const boundary = [
 
 test('natural grass occupies tile interiors instead of repeated diagonal rows', () => {
   for (const presetId of ['open-meadow', 'woodland-edge'] as const) {
-    const context = { boundary, seed: 'pascal', presetId, heightAt: () => 0 }
+    const context = { boundary, seed: 'fabrics', presetId, heightAt: () => 0 }
     const plan = deriveNaturalVegetationPlan(context)
     let diagonalCount = 0
     let edgeCount = 0

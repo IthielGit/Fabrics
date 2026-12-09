@@ -1,12 +1,12 @@
 'use client'
 
-import { type AnyNodeId, emitter, usePascalI18n, useScene } from '@fabrics/core'
+import { type AnyNodeId, emitter, useEditorI18n, useScene } from '@fabrics/core'
 import { useMemo } from 'react'
 import { planRunHangerSlots, type SupportedRun } from './run-hangers'
 import SystemCheckPanel from './system-check-panel'
 
 export default function RunHangerInspector({ node }: { node: SupportedRun }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const nodes = useScene((state) => state.nodes)
   const slots = useMemo(() => planRunHangerSlots(node, nodes), [node, nodes])
   if (!node.autoHangers) return <SystemCheckPanel nodeId={node.id} nodes={nodes} />

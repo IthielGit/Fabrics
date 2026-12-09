@@ -313,7 +313,7 @@ export default function ProceduralRenderer({ node }: { node: ProceduralItemNode 
   useLayoutEffect(
     () => () => {
       for (const material of materials.values())
-        if (!material.userData.__pascalCachedMaterial) material.dispose()
+        if (!material.userData.__fabricsCachedMaterial) material.dispose()
     },
     [materials],
   )
@@ -368,7 +368,7 @@ export default function ProceduralRenderer({ node }: { node: ProceduralItemNode 
   return (
     <group
       ref={ref}
-      userData={{ pascalId: node.id }}
+      userData={{ sceneNodeId: node.id }}
       position={position}
       rotation={rotation}
       visible={effective.visible}
@@ -376,12 +376,12 @@ export default function ProceduralRenderer({ node }: { node: ProceduralItemNode 
     >
       {meshes.rest.length ? (
         <>
-          <group ref={restRef} userData={{ pascalProceduralRest: true }}>
+          <group ref={restRef} userData={{ fabricsProceduralRest: true }}>
             {meshes.rest.map(({ mesh }) => (
               <primitive key={mesh.uuid} object={mesh} dispose={null} />
             ))}
           </group>
-          <group ref={splitRef} userData={{ pascalProceduralSplit: true }} visible={false}>
+          <group ref={splitRef} userData={{ fabricsProceduralSplit: true }} visible={false}>
             {split}
           </group>
         </>

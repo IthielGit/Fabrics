@@ -150,7 +150,7 @@ export const itemEditContribution: NodeEditContribution<typeof ItemNode> = {
   snapProfile: 'item',
   facingIndicator: true,
   extensions: {
-    'pascal:editor/floorplan': {
+    'fabrics:editor/floorplan': {
       contextualDimensions: buildItemContextualDimensions,
       actionMenu: { actions: () => import('../shared/item-interaction-actions') },
     } satisfies FloorplanNodeExtension<ItemNodeType>,

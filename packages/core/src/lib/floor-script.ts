@@ -21,7 +21,7 @@ type SceneNodes = Readonly<Record<string, AnyNode>>
  * What a floor script is built for, in metres: a room's walking floor (its outline inside the wall
  * faces, on its floor plate) or a standalone slab's top, as `polygon` with its `holes`, in the
  * level's plan x/z. The build's y = 0 is the floor's surface: the module lays its boards from there
- * up, Pascal stands the build on the plate's or the slab's top (`floorScriptSurface`,
+ * up, Fabrics stands the build on the plate's or the slab's top (`floorScriptSurface`,
  * `slabScriptSurface`) and cuts it to the polygon less its holes. A floor raised or lowered moves
  * the build without running the module again.
  */
@@ -128,7 +128,7 @@ export function floorScriptInputs(nodes: SceneNodes, zoneId: string): FloorScrip
 }
 
 /**
- * A floor plate Pascal builds from rooms has no surface script of its own: each room's floor script
+ * A floor plate Fabrics builds from rooms has no surface script of its own: each room's floor script
  * builds there. Any other slab (a terrace, a platform, a plinth) is built for its own outline.
  */
 export function slabSurfaceScriptInputs(

@@ -83,7 +83,7 @@ test('custom layouts and extreme grids have finite geometry, positive openings a
       expect(frames).toBe(1)
       expect(root.children).toHaveLength(2)
       for (const material of materials)
-        if (!material.userData.__pascalCachedMaterial) material.dispose()
+        if (!material.userData.__fabricsCachedMaterial) material.dispose()
       expect(ShowerDividerNode.parse(JSON.parse(JSON.stringify(n)))).toEqual(n)
     }
 })

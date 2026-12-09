@@ -6,7 +6,7 @@ import {
   getLevelAbove,
   getLevelBelow,
   getLevelDisplayName,
-  useScene, usePascalI18n,
+  useScene, useEditorI18n,
 } from '@fabrics/core'
 import { buildExteriorWallCopy, levelExteriorWalls } from '@fabrics/core/building'
 import { useViewer } from '@fabrics/viewer'
@@ -77,7 +77,7 @@ export function acceptExteriorWallCopy(offer: Offer): number {
  * way: it goes when answered or when another level is picked, and hides once the level has walls.
  */
 export function LevelWallCopyPrompt() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const offer = useLevelWallCopyOffer((state) => state.offer)
   const activeLevelId = useViewer((state) => state.selection.levelId)
   const sourceName = useScene((state) => {

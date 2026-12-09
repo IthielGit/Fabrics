@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core/i18n'
+import { useEditorI18n } from '@fabrics/core/i18n'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { XIcon } from 'lucide-react'
 import type * as React from 'react'
@@ -50,7 +50,7 @@ function DialogContent({
   /** Élément où la fenêtre est affichée (par défaut <body>) : celui d'un écran clair ou sombre garde son thème. */
   container?: HTMLElement | null
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <DialogPortal container={container} data-slot="dialog-portal">
       <DialogOverlay />

@@ -259,7 +259,7 @@ export function GroundPit({
           geometry={wallGeometry}
           material={wall}
           raycast={noopRaycast}
-          userData={{ groundPit: 'walls', pascalExport: 'strip' }}
+          userData={{ groundPit: 'walls', fabricsExport: 'strip' }}
           visible={eyeAbove}
         />
       )}
@@ -269,7 +269,7 @@ export function GroundPit({
           geometry={floorGeometry}
           material={floor}
           raycast={noopRaycast}
-          userData={{ groundPit: 'floor', pascalExport: 'strip' }}
+          userData={{ groundPit: 'floor', fabricsExport: 'strip' }}
           visible={eyeAbove}
         />
       )}

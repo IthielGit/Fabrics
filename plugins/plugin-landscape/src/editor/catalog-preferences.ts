@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 
 type Preferences = { recent: string[] }
 const empty: Preferences = { recent: [] }
-const storageKey = 'pascal:landscape:catalog'
+const storageKey = 'fabrics:landscape:catalog'
 
 export function useCatalogPreferences() {
   const [preferences, setPreferences] = useState<Preferences>(empty)

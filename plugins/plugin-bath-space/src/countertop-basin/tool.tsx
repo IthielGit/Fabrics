@@ -148,7 +148,7 @@ export default function CountertopBasinTool({ undermount = false, dropIn = false
       mesh.geometry.dispose()
       materials.add(mesh.material as Material)
     })
-    for (const material of materials) if (!material.userData.__pascalCachedMaterial) material.dispose()
+    for (const material of materials) if (!material.userData.__fabricsCachedMaterial) material.dispose()
   }, [preview])
 
   const level = levelId ? sceneRegistry.nodes.get(levelId) : undefined

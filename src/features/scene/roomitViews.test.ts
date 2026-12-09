@@ -1,5 +1,5 @@
 /**
- * M20 20.1c — coupes et façades branchées sur la scène Pascal. La toiture native de Pascal (4 pans à
+ * M20 20.1c — coupes et façades branchées sur la scène Fabrics. La toiture native de Fabrics (4 pans à
  * 1 %, D20-13) est dessinée par les façades et coupes de Fabrics (toitures dérivées, hors métrés) ;
  * une seule cote « Faîtage » pour des pans voisins ; critère du gate G3 : un étage de 2500 mm mesure
  * 50 mm sur une façade imprimée à 1:50 (PDF relu).
@@ -20,13 +20,13 @@ const scene = fixtureBuildingScene([rdc, r1] as unknown as FixtureSpec[])
 const view = readPlan(scene)
 const model = buildBuildingModel(view)
 
-describe('ROOMIT : façades et coupes avec la toiture de Pascal', () => {
-  it('les 4 pans de Pascal deviennent des toitures dérivées du modèle, hors métrés et hors scène', () => {
+describe('ROOMIT : façades et coupes avec la toiture de Fabrics', () => {
+  it('les 4 pans de Fabrics deviennent des toitures dérivées du modèle, hors métrés et hors scène', () => {
     expect(view.nativeRoofs).toHaveLength(4)
     expect(view.nativeRoofs!.every((r) => r.levelId === 'R1' && r.shape === 'shed' && r.overhang === 300)).toBe(true)
     expect(view.elements.some((el) => el.type === 'roof')).toBe(false)
     expect(model.roofs.length).toBeGreaterThan(0)
-    // Métrés de toiture : seulement ceux de Pascal (4 pans), pas de doublon par les toitures dérivées.
+    // Métrés de toiture : seulement ceux de Fabrics (4 pans), pas de doublon par les toitures dérivées.
     const r1Metres = computeBuildingMeasurements(view).levels.find((l) => l.level.id === 'R1')!.measurements
     expect(r1Metres.roofs).toHaveLength(4)
   })

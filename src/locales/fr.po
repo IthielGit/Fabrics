@@ -6,7 +6,7 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: fr\n"
 
-msgid "app.appShell.pascalHome"
+msgid "app.appShell.planHome"
 msgstr "Accueil"
 
 msgid "app.buildTab.addGate"
@@ -645,13 +645,13 @@ msgstr "Supprimer"
 msgid "editor.actionMenu.controlModes.select"
 msgstr "Sélectionner"
 
-msgid "editor.actionMenu.followPascalPill.resumeFollowing"
+msgid "editor.actionMenu.followAgentPill.resumeFollowing"
 msgstr "Reprendre le suivi"
 
-msgid "editor.actionMenu.followPascalToggle.off"
+msgid "editor.actionMenu.followAgentToggle.off"
 msgstr "Suivre l’assistant : désactivé"
 
-msgid "editor.actionMenu.followPascalToggle.on"
+msgid "editor.actionMenu.followAgentToggle.on"
 msgstr "Suivre l’assistant : activé"
 
 msgid "editor.actionMenu.furnishTools.appliance"
@@ -4680,7 +4680,7 @@ msgstr "Longueur"
 msgid "editor.placementTyping.offset"
 msgstr "Décalage"
 
-msgid "editor.pointAsk.bubble.askPascal"
+msgid "editor.pointAsk.bubble.askAssistant"
 msgstr "Demander à l’assistant"
 
 msgid "editor.pointAsk.bubble.dictate"
@@ -4707,10 +4707,10 @@ msgstr "Envoyer"
 msgid "editor.pointAsk.bubble.stopDictating"
 msgstr "Arrêter la dictée"
 
-msgid "editor.pointAsk.bubble.whatPascalWillSee"
+msgid "editor.pointAsk.bubble.whatAssistantWillSee"
 msgstr "Ce que l’assistant verra"
 
-msgid "editor.pointAsk.hoverChip.pascalIsWorkingOnThis"
+msgid "editor.pointAsk.hoverChip.assistantIsWorkingOnThis"
 msgstr "L’assistant travaille dessus"
 
 msgid "editor.pointAsk.hoverChip.theWall"
@@ -4722,7 +4722,7 @@ msgstr "Avant"
 msgid "editor.pointAsk.modePill.escToLeave"
 msgstr "· Échap pour quitter"
 
-msgid "editor.pointAsk.modePill.pointAtAnythingToAskPascal"
+msgid "editor.pointAsk.modePill.pointAtAnythingToAskAssistant"
 msgstr "Pointez n’importe quoi pour demander à l’assistant"
 
 msgid "editor.pointAsk.pins.after"
@@ -4746,7 +4746,7 @@ msgstr "Rétablir"
 msgid "editor.pointAsk.pins.seeWhy"
 msgstr "Voir pourquoi"
 
-msgid "editor.pointAsk.pins.sentToPascal"
+msgid "editor.pointAsk.pins.sentToAssistant"
 msgstr "Envoyé à l’assistant"
 
 msgid "editor.pointAsk.pins.showingBefore"
@@ -5655,7 +5655,7 @@ msgstr "Vous seul pouvez le voir."
 msgid "editor.sidebar.panels.settingsPanel.optionalStaticSurroundingsAreIncludedOnly"
 msgstr "Les environnements statiques facultatifs ne sont inclus que dans GLB et USDZ."
 
-msgid "editor.sidebar.panels.settingsPanel.pascalAddOnForBlender"
+msgid "editor.sidebar.panels.settingsPanel.fabricsAddOnForBlender"
 msgstr "Module pour Blender"
 
 msgid "editor.sidebar.panels.settingsPanel.preferences"
@@ -6723,7 +6723,7 @@ msgstr "Catégorie"
 msgid "editor.views.pluginsView.closeDetails"
 msgstr "Fermer les détails"
 
-msgid "editor.views.pluginsView.createAPascalPlugin"
+msgid "editor.views.pluginsView.createAFabricsPlugin"
 msgstr "Créer un module"
 
 msgid "editor.views.pluginsView.credits"
@@ -6774,7 +6774,7 @@ msgstr "Catégories de modules"
 msgid "editor.views.pluginsView.plugins"
 msgstr "Modules"
 
-msgid "editor.views.pluginsView.runsInTheEditorNoPascal"
+msgid "editor.views.pluginsView.runsInTheEditorNoFabrics"
 msgstr "S’exécute dans l’éditeur. Aucun service en ligne, aucun compte extérieur."
 
 msgid "editor.views.pluginsView.searchPlugins"
@@ -18690,73 +18690,73 @@ msgstr "px"
 msgid "fabrics.pageSize.width"
 msgstr "Largeur"
 
-msgid "fabrics.pascalEditor.duplicateIds"
+msgid "fabrics.planEditor.duplicateIds"
 msgstr "Ce plan ne peut pas être ouvert : deux de ses éléments portent le même identifiant, et ses métrés compteraient certains éléments deux fois. Rien n’a été modifié. Le fichier du projet est abîmé : gardez-le tel quel et signalez-le ; une version précédente pourra être restaurée."
 
-msgid "fabrics.pascalEditor.enterVr"
+msgid "fabrics.planEditor.enterVr"
 msgstr "Entrer en réalité virtuelle"
 
-msgid "fabrics.pascalEditor.export"
+msgid "fabrics.planEditor.export"
 msgstr "Exporter"
 
-msgid "fabrics.pascalEditor.loadError"
+msgid "fabrics.planEditor.loadError"
 msgstr "Impossible de charger ce projet."
 
-msgid "fabrics.pascalEditor.madeWith"
+msgid "fabrics.planEditor.madeWith"
 msgstr "Créé avec Fabrics"
 
-msgid "fabrics.pascalEditor.notFound"
+msgid "fabrics.planEditor.notFound"
 msgstr "Ce projet n’existe pas ou n’est plus accessible."
 
-msgid "fabrics.pascalEditor.readOnlyBadge"
+msgid "fabrics.planEditor.readOnlyBadge"
 msgstr "Lecture seule"
 
-msgid "fabrics.pascalEditor.renameHint"
+msgid "fabrics.planEditor.renameHint"
 msgstr "Cliquez pour renommer le projet"
 
-msgid "fabrics.pascalEditor.share"
+msgid "fabrics.planEditor.share"
 msgstr "Partager"
 
-msgid "fabrics.pascalEditor.tabBuild"
+msgid "fabrics.planEditor.tabBuild"
 msgstr "Construire"
 
-msgid "fabrics.pascalEditor.tabComments"
+msgid "fabrics.planEditor.tabComments"
 msgstr "Commentaires"
 
-msgid "fabrics.pascalEditor.tabControls"
+msgid "fabrics.planEditor.tabControls"
 msgstr "Contrôles"
 
-msgid "fabrics.pascalEditor.tabDqe"
+msgid "fabrics.planEditor.tabDqe"
 msgstr "DQE"
 
-msgid "fabrics.pascalEditor.tabHistory"
+msgid "fabrics.planEditor.tabHistory"
 msgstr "Historique"
 
-msgid "fabrics.pascalEditor.tabItems"
+msgid "fabrics.planEditor.tabItems"
 msgstr "Objets"
 
-msgid "fabrics.pascalEditor.tabJournal"
+msgid "fabrics.planEditor.tabJournal"
 msgstr "Journal"
 
-msgid "fabrics.pascalEditor.tabMetres"
+msgid "fabrics.planEditor.tabMetres"
 msgstr "Métrés"
 
-msgid "fabrics.pascalEditor.tabPaint"
+msgid "fabrics.planEditor.tabPaint"
 msgstr "Peinture"
 
-msgid "fabrics.pascalEditor.tabScene"
+msgid "fabrics.planEditor.tabScene"
 msgstr "Scène"
 
-msgid "fabrics.pascalEditor.tabSettings"
+msgid "fabrics.planEditor.tabSettings"
 msgstr "Paramètres"
 
-msgid "fabrics.pascalEditor.unavailableTitle"
+msgid "fabrics.planEditor.unavailableTitle"
 msgstr "Éditeur indisponible"
 
-msgid "fabrics.pascalEditor.views"
+msgid "fabrics.planEditor.views"
 msgstr "Vues"
 
-msgid "fabrics.pascalEditor.viewsHint"
+msgid "fabrics.planEditor.viewsHint"
 msgstr "Façades, coupes et planche du plan"
 
 msgid "fabrics.planCheck.badge"

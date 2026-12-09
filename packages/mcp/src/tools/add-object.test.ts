@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Client } from '@modelcontextprotocol/client'
 import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server'
-import { PASCAL_TYPES } from '@fabrics/core/agent-operations'
+import { FABRICS_TYPES } from '@fabrics/core/agent-operations'
 import {
   type AnyNodeId,
   type CompiledGeometryScript,
@@ -15,7 +15,7 @@ import {
 import { ADD_OBJECT_CASES } from '../../../core/src/agent-operations/__fixtures__/add-object-cases'
 import { SceneBridge } from '../bridge/scene-bridge'
 import { createSceneOperations } from '../operations'
-import { createPascalMcpServer } from '../server'
+import { createFabricsMcpServer } from '../server'
 import { SqliteSceneStore } from '../storage/sqlite-scene-store'
 import { type GeometryScriptHost, registerAddObject, registerGetSource } from './add-object'
 
@@ -89,17 +89,17 @@ describe('add_object over MCP', () => {
 
 // A hint that names a tool the server does not offer sends the agent to a call that fails.
 test('every tool an add_object hint names is one the server offers', async () => {
-  const directory = mkdtempSync(join(tmpdir(), 'pascal-mcp-hints-'))
-  const server = createPascalMcpServer({
+  const directory = mkdtempSync(join(tmpdir(), 'fabrics-mcp-hints-'))
+  const server = createFabricsMcpServer({
     bridge: new SceneBridge(),
-    store: new SqliteSceneStore({ databasePath: join(directory, 'pascal.db') }),
+    store: new SqliteSceneStore({ databasePath: join(directory, 'fabrics.db') }),
   })
   const [serverTransport, clientTransport] = InMemoryTransport.createLinkedPair()
   const client = new Client({ name: 'hint-test-client', version: '0.0.0' })
   await Promise.all([server.connect(serverTransport), client.connect(clientTransport)])
   try {
     const offered = new Set((await client.listTools()).tools.map((tool) => tool.name))
-    const named = PASCAL_TYPES.flatMap(([, hint]) => hint.match(/\b[a-z]+(?:_[a-z]+)+\b/g) ?? [])
+    const named = FABRICS_TYPES.flatMap(([, hint]) => hint.match(/\b[a-z]+(?:_[a-z]+)+\b/g) ?? [])
     expect(named.length).toBeGreaterThan(0)
     expect(named.filter((name) => !offered.has(name))).toEqual([])
   } finally {

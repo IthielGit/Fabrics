@@ -1,7 +1,7 @@
 # ADR 0008 — Fabrics unifié : plus de distinction Fabrics / Pascal
 
 - Statut : **accepté** (choix de l'utilisateur, 2026-12-05, décisions D83 à D87)
-- Jalon : M24 bis (avant M25)
+- Jalon : M24 bis (avant M25) ; lots U0 à U10 faits le 2026-12-09 (essai de l'utilisateur à faire)
 - Remplace l'ADR 0002. Complète l'ADR 0003 (un seul système de textes : Lingui ; un seul jeu d'outils).
   Clôt l'ADR 0004 (la transition vers l'éditeur unique s'achève en M24 bis).
 
@@ -70,3 +70,15 @@ Elle passe en mode bloquant au plus tard dans le lot qui supprime ces écarts.
   `package.json`, puis les écarts sont mesurés avant de supprimer Bun.
 - Les projets enregistrés dans Supabase passent par des migrations au chargement (numéro de version),
   jamais par une réécriture en masse sans l'accord de l'utilisateur.
+
+## Mise en œuvre (U10, 2026-12-09)
+
+- Plus aucun « pascal » dans le code, les tests, les extensions ni les textes : garde 3 bloquante. Restent des
+  valeurs déjà enregistrées dans des projets ou des fichiers, qu'on ne renomme jamais (format `pascal-scene`
+  dans Supabase, préfixe des GlobalId IFC, `metadata.pascalNodeId`, graines de l'environnement, `pascal-map`,
+  `pascal-road-network`, groupes IFC hérités `Pascal` / `PascalCollection` encore lus à l'import), les notices
+  de droit d'auteur, les liens de crédit et le paquet npm externe `@pascal-app/lingo`. Liste justifiée :
+  `NAMING_FROZEN` dans `scripts/check-unified.mjs`.
+- Le module `cli` (client des services hébergés du projet d'origine, utilisé par aucun module) est retiré.
+- Les fichiers de l'éditeur (objets 3D, matières, sons, icônes) sont servis par le site lui-même.
+

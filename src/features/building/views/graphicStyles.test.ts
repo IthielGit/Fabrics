@@ -10,7 +10,7 @@ import { EXECUTION_LABELS } from '../../../i18n/labels'
 import { sheetPlanOverlay } from '../../dimensioning/planOverlay'
 import { printedDrawing } from '../../export/printedPdf'
 import { fixtureBuildingScene, type FixtureSpec } from '../../scene/fixturePlan'
-import { pascalLevelSymbols } from '../../scene/view/levelPlanSymbols'
+import { sceneLevelSymbols } from '../../scene/view/levelPlanSymbols'
 import { readPlan } from '../../scene/view/planReading'
 import { buildBuildingModel } from '../model'
 import { levelPlanDrawing, PAPER_TEXT_MM, type Drawing, type PlanOverlay } from './drawing'
@@ -61,7 +61,7 @@ describe('catégories et visibilité', () => {
     level,
     font,
     (f) => sheetPlanOverlay(view, 'R1', 'execution', EXECUTION_LABELS, f),
-    pascalLevelSymbols(scene.nodes, 'R1'),
+    sceneLevelSymbols(scene.nodes, 'R1'),
   )!
   const all = [...plan.polygons, ...plan.lines, ...plan.texts]
   const count = (d: Drawing, category: string) =>
@@ -138,7 +138,7 @@ describe('catégories et visibilité', () => {
     expect(at50.widths.has(0.25)).toBe(true)
     const masked = plan.texts.filter((t) => t.mask).length
     expect(at50.filledRects).toBeGreaterThanOrEqual(masked)
-    const small = levelPlanDrawing(buildBuildingModel(view), level, PAPER_TEXT_MM * 100, undefined, pascalLevelSymbols(scene.nodes, 'R1'))!
+    const small = levelPlanDrawing(buildBuildingModel(view), level, PAPER_TEXT_MM * 100, undefined, sceneLevelSymbols(scene.nodes, 'R1'))!
     const at100 = await pdfOps((await printedDrawing(small, 'a2', 'landscape', 100)).blob)
     expect(at100.widths.has(0.35)).toBe(true)
     expect(at100.widths.has(0.18)).toBe(true)

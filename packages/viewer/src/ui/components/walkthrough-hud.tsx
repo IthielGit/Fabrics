@@ -1,6 +1,6 @@
 'use client'
 
-import { type MessageDescriptor, usePascalI18n } from '@fabrics/core'
+import { type MessageDescriptor, useEditorI18n } from '@fabrics/core'
 import { type ReactNode, useMemo } from 'react'
 import type { WalkthroughInteract, WalkthroughSeenInteract } from '../../store/use-first-person-hud'
 import useViewer from '../../store/use-viewer'
@@ -87,7 +87,7 @@ export function WalkthroughHud({
   onExit,
   children,
 }: WalkthroughHudProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const touch = useViewer((state) => state.walkthroughInputMode === 'touch')
   const kbdClass = 'rounded border border-border/60 bg-white/10 px-1.5 py-0.5 font-mono text-[10px]'
   const pillClass =
@@ -199,7 +199,7 @@ export function WalkthroughHud({
 
 /** The drone's key strip: the movement controls of the viewer's `DroneController`. */
 function useDroneHints(): readonly WalkthroughHint[] {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return useMemo(
     () => [
       {
@@ -242,6 +242,6 @@ export function DroneHud({
 
 /** The room the walker is in, in the UI language (the scene keeps its stored name). */
 function WalkthroughZoneName({ name }: { name: string }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return displayRoomName(name, i18n)
 }

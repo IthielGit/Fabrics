@@ -30,7 +30,7 @@ export type HiddenReason =
  * recomputed from the one snapshot taken when the first reason arrived, and
  * handed back only when the last one leaves.
  */
-const HOLD = Symbol('pascal:scene-visibility:hold')
+const HOLD = Symbol('fabrics:scene-visibility:hold')
 
 /** `applied`: the mask this hold last wrote, so a re-hide that changes nothing can return early. */
 type Hold = { original: number; reasons: Set<HiddenReason>; applied?: number }

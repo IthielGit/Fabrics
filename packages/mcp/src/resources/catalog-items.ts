@@ -10,7 +10,7 @@ const NOTE =
   'A fixture this catalog lacks (a wall light, a house number) is built as a design: place_design.'
 
 /**
- * `pascal://catalog/items` — the items place_items draws from: the host's library when it passes
+ * `fabrics://catalog/items` — the items place_items draws from: the host's library when it passes
  * one, else a dependency-free built-in subset, so headless agents can still place furniture. A
  * library kept elsewhere is listed by its first items and its size, never whole.
  */
@@ -21,7 +21,7 @@ export function registerCatalogItems(
 ): void {
   server.registerResource(
     'catalog-items',
-    'pascal://catalog/items',
+    'fabrics://catalog/items',
     {
       title: 'Item catalog',
       description: "Placeable items: the host's library when it has one, else a built-in subset.",

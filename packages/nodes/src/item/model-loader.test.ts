@@ -99,10 +99,10 @@ describe('ItemGLTFLoader', () => {
     )
     const imported = (gltf.scene.children[0] as Mesh).material as MeshBasicMaterial
     const lit = (gltf.scene.children[1] as Mesh).material as MeshBasicMaterial
-    expect(imported.userData.pascalImportedUnlit).toBe(true)
-    expect(imported.clone().userData.pascalImportedUnlit).toBe(true)
-    expect(lit.userData.pascalImportedUnlit).toBeUndefined()
-    expect(new MeshBasicMaterial().userData.pascalImportedUnlit).toBeUndefined()
+    expect(imported.userData.fabricsImportedUnlit).toBe(true)
+    expect(imported.clone().userData.fabricsImportedUnlit).toBe(true)
+    expect(lit.userData.fabricsImportedUnlit).toBeUndefined()
+    expect(new MeshBasicMaterial().userData.fabricsImportedUnlit).toBeUndefined()
   })
 
   test('resolves missing responses as an unavailable item instead of rejecting', async () => {

@@ -1,6 +1,6 @@
 'use client'
 
-import { formatNumber, parseLocalizedNumber, useLocale, useScene, usePascalI18n } from '@fabrics/core'
+import { formatNumber, parseLocalizedNumber, useLocale, useScene, useEditorI18n } from '@fabrics/core'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { lingoUnitSpec, measurementHint, parseMeasurement } from '../../../lib/measurement-parser'
 import { useLinearDisplay } from '../../../lib/use-linear-display'
@@ -71,7 +71,7 @@ export function SliderControl({
   restoreOnCommit = true,
   mixed = false,
 }: SliderControlProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const locale = useLocale()
   // Values and bounds stay in meters; gestures and input use the displayed unit.
   const { displayUnit, parseUnit, precision, minPrecision, step, toDisplay, toStored } =

@@ -15,7 +15,7 @@ import { compileSemanticPrintShellWithManifold } from './print-shell-compiler-ma
 function identityIds(root: THREE.Object3D): string[] {
   const ids: string[] = []
   root.traverse((object) => {
-    if (typeof object.userData.pascalId === 'string') ids.push(object.userData.pascalId)
+    if (typeof object.userData.sceneNodeId === 'string') ids.push(object.userData.sceneNodeId)
   })
   return ids.sort()
 }
@@ -23,7 +23,7 @@ function identityIds(root: THREE.Object3D): string[] {
 function objectByIdentity(root: THREE.Object3D, id: string): THREE.Object3D {
   let match: THREE.Object3D | null = null
   root.traverse((object) => {
-    if (object.userData.pascalId === id) match = object
+    if (object.userData.sceneNodeId === id) match = object
   })
   if (!match) throw new Error(`Missing prepared object ${id}`)
   return match
@@ -64,7 +64,7 @@ function packageObjectSizes(data: Uint8Array): Array<{ name: string; size: THREE
   const vertices = asArray(mesh.vertices.vertex)
   const metadata = asArray<Record<string, string>>(model.metadata)
   const partManifest = JSON.parse(
-    metadata.find((entry) => entry.name === 'Pascal.PartManifest')!['#text']!,
+    metadata.find((entry) => entry.name === 'Fabrics.PartManifest')!['#text']!,
   ) as Array<{ name: string; vertexStart: number; vertexCount: number }>
   return partManifest.map((part) => {
     const bounds = new THREE.Box3()

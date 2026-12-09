@@ -1687,7 +1687,7 @@ const useEditor = create<EditorState>()(
       setModelExport: (modelExport) => set({ modelExport }),
     }),
     {
-      name: 'pascal-editor-ui-preferences',
+      name: 'fabrics-editor-ui-preferences',
       storage: hydrationGatedStorage((): boolean => useEditor.persist.hasHydrated()),
       merge: (persistedState, currentState) => {
         const uiState = editorUiStateOnOpen(persistedState as Partial<PersistedEditorState>)

@@ -46,7 +46,7 @@ describe('a Blender build', () => {
     expect(manifest.bounds.min[1]).toBeCloseTo(0, 3)
   })
 
-  test("both doors swing in the one clip, which survives Pascal's export", async () => {
+  test("both doors swing in the one clip, which survives Fabrics's export", async () => {
     const compiled = await compileBlenderBuild({
       code,
       params: { width: 1.5 },
@@ -75,10 +75,10 @@ describe('a Blender build', () => {
   })
 })
 
-const BLENDER = process.env.PASCAL_BLENDER ?? '/Applications/Blender.app/Contents/MacOS/Blender'
+const BLENDER = process.env.FABRICS_BLENDER ?? '/Applications/Blender.app/Contents/MacOS/Blender'
 
 describe.skipIf(!existsSync(BLENDER))('a local Blender', () => {
-  test('runs the module and clamps params as Pascal does', async () => {
+  test('runs the module and clamps params as Fabrics does', async () => {
     const run = await runBlenderLocally({ blender: BLENDER, code, params: { width: 9 } })
     expect(run.resolved).toEqual({ width: 2.4 })
     const compiled = await compileBlenderBuild({ code, params: { width: 9 }, run })

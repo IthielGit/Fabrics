@@ -1,5 +1,5 @@
 import { Icon } from '@iconify/react'
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import type * as React from 'react'
 
 import { toolHintKey } from '../../../i18n/node-messages'
@@ -72,7 +72,7 @@ function ShortcutToken({ className, displayValue, value, ...props }: ShortcutTok
   const isCommand = COMMAND_VALUES.has(value)
   const isShift = value === 'Shift'
   const commandDisplay = IS_MAC ? '⌘' : 'Ctrl'
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const commandLabel = toolHintKey(IS_MAC ? 'Command' : 'Control', i18n)
   const mouseLabel = mouseShortcut ? toolHintKey(mouseShortcut.label, i18n) : undefined
   const shown = displayValue ?? toolHintKey(value, i18n)

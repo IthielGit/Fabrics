@@ -3,7 +3,7 @@ import { poolHostPanel, poolPlugin, PoolInletNode, PoolNode, PoolSharedJointNode
 
 describe('Swimming pool plugin manifest', () => {
   test('exports the stable plugin identity and node kinds', () => {
-    expect(poolPlugin.id).toBe('pascal:pool')
+    expect(poolPlugin.id).toBe('fabrics:pool')
     expect(poolPlugin.apiVersion).toBe(1)
     expect(poolPlugin.nodes?.map((definition) => definition.kind)).toEqual(['pool:pool', 'pool:skimmer', 'pool:valve', 'pool:pump', 'pool:filter', 'pool:heater', 'pool:shared-joint', 'pool:spillover', 'pool:drain', 'pool:inlet', 'pool:waterfall', 'pool:stair'])
   })

@@ -7,7 +7,7 @@ import {
   type GridEvent,
   PipeFittingNode,
   PipeSegmentNode,
-  usePascalI18n,
+  useEditorI18n,
 } from '@fabrics/core'
 import {
   CursorSphere,
@@ -208,7 +208,7 @@ export function resolvePlacement(
  * node happens to be selected.
  */
 const PipeFittingTool = () => {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const { activeLevelId, sceneApi, selectNode } = useRegistryToolContext()
   const [placement, setPlacement] = useState<Placement | null>(null)
   const toolDefaults = useEditor((s) => s.toolDefaults['pipe-fitting'])

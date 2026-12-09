@@ -10,13 +10,13 @@ import { toggleXRPlayerMode, useXRPlayerMode, XR_PLAYER_MODES } from '../../xr/m
 import { XRFloatingWorkspace } from '../../xr/wand'
 import { XREditorInputBridge } from './input/editor-input-bridge'
 import { XREmulatorTestHarnessBridge } from './testing/emulator-test-harness'
-import type { PascalXRWandBindings } from './wand/bindings'
+import type { FabricsXRWandBindings } from './wand/bindings'
 import type { XRQualityPreset } from '../../xr/frame-loop'
-import { createPascalXRWandAdapter } from './wand/create-adapter'
-import { collectPascalStandingScene } from './standing-scene'
+import { createFabricsXRWandAdapter } from './wand/create-adapter'
+import { collectFabricsStandingScene } from './standing-scene'
 
-export function usePascalWebXR(
-  bindings: PascalXRWandBindings,
+export function usePlanWebXR(
+  bindings: FabricsXRWandBindings,
   qualityPreset: XRQualityPreset = 'balanced',
 ) {
   const feature = useWebXRSession(qualityPreset)
@@ -55,7 +55,7 @@ export function usePascalWebXR(
 
   const immersive = useMemo(() => {
     if (!session || runtime.status !== 'ready') return undefined
-    const adapter = createPascalXRWandAdapter(bindings)
+    const adapter = createFabricsXRWandAdapter(bindings)
     return createWebXRViewerSession(
       runtime.store,
       session,
@@ -68,18 +68,18 @@ export function usePascalWebXR(
       fail,
       <XRFloatingWorkspace adapter={adapter} />,
       qualityPreset,
-      collectPascalStandingScene,
+      collectFabricsStandingScene,
     )
   }, [bindings, fail, qualityPreset, runtime, session])
 
   return { ...feature, immersive }
 }
 
-export function PascalWebXRButton({
+export function FabricsWebXRButton({
   feature,
   className,
 }: {
-  feature: ReturnType<typeof usePascalWebXR>
+  feature: ReturnType<typeof usePlanWebXR>
   className?: string
 }) {
   const mode = useXRPlayerMode((state) => state.mode)

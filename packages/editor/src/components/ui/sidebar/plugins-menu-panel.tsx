@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { LayoutGrid } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { showSidebarPanel } from '../../../lib/sidebar-panel'
@@ -15,7 +15,7 @@ export type PluginsMenuEntry = { id: string; label: string; icon?: ReactNode }
  * panel in this column, and the directory to add more.
  */
 export function PluginsMenuPanel({ plugins }: { plugins: readonly PluginsMenuEntry[] }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <div className="flex flex-col gap-0.5 p-2">
       {plugins.length === 0 ? (

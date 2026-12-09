@@ -418,7 +418,7 @@ describe('author_scene', () => {
     for (const id of listed) expect(after[id]?.metadata?.authorSceneBase).toBeDefined()
   })
 
-  describe('a revision after Pascal rebuilt what it derives', () => {
+  describe('a revision after Fabrics rebuilt what it derives', () => {
     const floor = (script: string, artifact: string): CompiledGeometryScript => ({
       ...bed,
       sha256: artifact.repeat(64),
@@ -521,7 +521,7 @@ describe('author_scene', () => {
       expect(typed(revised, 'ceiling').polygon).not.toEqual(typed(scene, 'ceiling').polygon)
     })
 
-    test('removes a room whose ceiling and floor Pascal rebuilt', () => {
+    test('removes a room whose ceiling and floor Fabrics rebuilt', () => {
       const scene = rebuilt(convert(scaffold(), withFloorCode(bedroom), floor('b', 'a')))
       const revised = convert(scene, opened())
       expect(typed(revised, 'zone')).toBeUndefined()

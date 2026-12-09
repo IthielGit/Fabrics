@@ -10,7 +10,7 @@ import WallPanelSketch from './WallPanelSketch'
 
 type WallWarning = Extract<MetresWarning, { kind: 'wallNoMaterial' }>
 
-/** Compositions de Pascal (noms français de sa liste « Préréglage ») et le mur qu'elles décrivent. */
+/** Compositions de Fabrics (noms français de sa liste « Préréglage ») et le mur qu'elles décrivent. */
 const PRESETS = [
   { wall: 'guide.wall.s4.cmuExterior', label: 'Mur extérieur en parpaing 19,4 cm — enduit' },
   { wall: 'guide.wall.s4.cmuInterior', label: 'Mur en parpaing 19,4 cm — doublage plaque de plâtre' },

@@ -376,8 +376,8 @@ function collectColliderGeometriesFromNode(
     // so they must not collide either (see isEffectivelyVisible). An idle joint
     // tree draws a merged rest pose that includes its moving parts; its hidden
     // split group holds the same static parts apart from them.
-    if (object.userData.pascalProceduralRest) return
-    if (!object.visible && !object.userData.pascalProceduralSplit) return
+    if (object.userData.fabricsProceduralRest) return
+    if (!object.visible && !object.userData.fabricsProceduralSplit) return
     if (object.userData.proceduralMotion) return
 
     if (

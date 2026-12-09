@@ -228,7 +228,7 @@ export default function EdgingTool() {
       if (mode !== 'freehand' || event.button !== 0 || !latestRaw || useViewer.getState().cameraDragging) return
       const target = event.target
       if (!(target instanceof HTMLCanvasElement) &&
-        !(target instanceof SVGElement && target.closest('svg[data-pascal-floorplan-2d]'))) return
+        !(target instanceof SVGElement && target.closest('svg[data-fabrics-floorplan-2d]'))) return
       event.preventDefault()
       event.stopPropagation()
       dragging = true

@@ -6,7 +6,7 @@ import {
   linearControlValueToMeters,
   type MessageDescriptor,
   metersToLinearUnit,
-  usePascalI18n,
+  useEditorI18n,
 } from '@fabrics/core'
 import { PanelSection, SegmentedControl, SelectControl, SliderControl } from '@fabrics/editor'
 import { useViewer } from '@fabrics/viewer'
@@ -85,7 +85,7 @@ export function GlazingGridControls({
   grids: readonly CurtainGrid[]
   preview: Preview
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const unit = useViewer((state) => state.unit)
   const patch = useCallback(
     (data: Partial<CurtainGrid>, commit = false) => {
@@ -222,7 +222,7 @@ export function GlazingColor({
   mixed: boolean
   preview: Preview
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <label className="flex h-10 items-center justify-between gap-2 rounded-lg border border-border/50 bg-[#2C2C2E] px-3 text-xs">
       <span className="text-muted-foreground">{label}</span>

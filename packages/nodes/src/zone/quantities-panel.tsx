@@ -8,7 +8,7 @@ import {
   formatVolumeLabel,
   type UnitNode,
   useLiveNodeOverrides,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
   type ZoneNode,
   type ZoneQuantityValue,
@@ -38,7 +38,7 @@ function ZonePlanSketch({
   polygon: readonly Point2D[]
   unit: 'metric' | 'imperial'
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   if (polygon.length < 3) {
     return (
       <div className="flex h-28 items-center justify-center rounded-md border border-border/50 text-muted-foreground text-xs">
@@ -151,7 +151,7 @@ function QuantityRow({
   label: string
   quantity: ZoneQuantityValue
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <div className="rounded-md border border-border/50 bg-background/35 px-2.5 py-2">
       <div className="flex items-baseline gap-2">
@@ -171,7 +171,7 @@ function QuantityRow({
 }
 
 function ZoneUnitPanel({ zone }: { zone: ZoneNode }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const units = useScene(useShallow((state) => buildingUnitsForZone(zone, (id) => state.nodes[id])))
   if (units.length === 0) return null
 
@@ -218,7 +218,7 @@ const noRoomQuantities = (_zoneId: string | null): RoomQuantities | null => null
 const available = (value: number): ZoneQuantityValue => ({ status: 'available', value })
 
 export default function ZoneQuantitiesPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedZoneId = useViewer((state) => state.selection.zoneId)
   // Area, perimeter, floor and volume: the host's metrés when it has them (one owner per number).
   const useRoomQuantities = getRoomQuantitiesSource() ?? noRoomQuantities

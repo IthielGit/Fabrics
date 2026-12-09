@@ -6,7 +6,7 @@ import {
   nodeRegistry,
   type ParamField,
   type ParametricDescriptor,
-  useScene, usePascalI18n,
+  useScene, useEditorI18n,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { useCallback, useMemo } from 'react'
@@ -37,7 +37,7 @@ import { formatSelectionBreakdown } from './selection-breakdown'
 import { inspectorGroupDescriptor } from '../../../i18n/node-messages'
 
 export function MultiParametricInspector({ footer }: { footer?: React.ReactNode }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedIds = useViewer((s) => s.selection.selectedIds)
   const setSelection = useViewer((s) => s.setSelection)
   const nodeIds = useScene(

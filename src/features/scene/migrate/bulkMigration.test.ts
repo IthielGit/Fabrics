@@ -24,7 +24,7 @@ describe('migration de la base (plan M18, point 3 B)', () => {
   it('laisse intact et signale un plan dont une pièce changerait de surface', async () => {
     const project = createExamplePlanProject(NOW)
     const doc = project.document
-    // Une pièce tracée sur la moitié d'un espace fermé : Pascal l'étendrait à tout l'espace (ADR 0006).
+    // Une pièce tracée sur la moitié d'un espace fermé : Fabrics l'étendrait à tout l'espace (ADR 0006).
     const sejour = doc.elements.find((el): el is RoomElement => el.type === 'room' && el.name === 'Séjour')!
     const xs = sejour.points.filter((_, i) => i % 2 === 0)
     const ys = sejour.points.filter((_, i) => i % 2 === 1)

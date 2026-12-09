@@ -1,7 +1,7 @@
 import { ChevronDown } from 'lucide-react'
 import { useT } from '../../i18n/useT'
 
-/** Croquis du panneau « Mur » de Pascal, la liste « Préréglage » entourée : montre où cliquer. */
+/** Croquis du panneau « Mur » de Fabrics, la liste « Préréglage » entourée : montre où cliquer. */
 export default function WallPanelSketch() {
   const t = useT()
   return (

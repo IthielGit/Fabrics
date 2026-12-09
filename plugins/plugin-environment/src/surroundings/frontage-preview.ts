@@ -8,7 +8,7 @@ export type FrontagePreviewViewBox = Readonly<{
   y: number
 }>
 
-// Pascal floorplans use their local Y axis as world Z. With SVG Y increasing
+// Fabrics floorplans use their local Y axis as world Z. With SVG Y increasing
 // downward, world -Z therefore appears at the top without negating Z.
 export function sitePointToPreviewPoint([x, z]: Point2): Point2 {
   return [x, z]

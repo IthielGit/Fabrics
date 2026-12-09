@@ -106,7 +106,7 @@ function proceduralRotateHandle(): HandleDescriptor<ProceduralItemNode> {
 export const proceduralItemEditContribution: NodeEditContribution<typeof ProceduralItemNode> = {
   snapProfile: 'item',
   extensions: {
-    'pascal:editor/floorplan': {
+    'fabrics:editor/floorplan': {
       directDrag: true,
       actionMenu: { actions: () => import('../shared/item-interaction-actions') },
     },

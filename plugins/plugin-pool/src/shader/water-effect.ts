@@ -447,7 +447,7 @@ export class PoolWaterEffect {
 
   private createWaterMaterial() {
     const material = new MeshBasicNodeMaterial({
-      // Keep a real water colour as the base material fallback. Pascal's
+      // Keep a real water colour as the base material fallback. Fabrics's
       // WebGPU node pipeline can reject an advanced viewport/depth node on
       // some render paths; the previous implicit white default then made the
       // excavated opening look as if the ground plane still covered it.
@@ -551,7 +551,7 @@ export class PoolWaterEffect {
     const sky = this.atmosphere
       ? this.atmosphere.reflectionRadiance(reflectedDirection)
       : mix(color('#d8eef9'), color('#1260a6'), smoothstep(-0.1, 0.8, reflectedDirection.y))
-    // Distort Pascal's opaque scene copy with the animated normal field. This
+    // Distort Fabrics's opaque scene copy with the animated normal field. This
     // gives the water a moving screen-space reflection without a nested
     // reflector render, which is incompatible with the host's multisampled
     // WebGPU depth target.

@@ -2,7 +2,7 @@ import {
   type AnyNode,
   roomFloorChoices as coreRoomFloorChoices,
   levelFootprints,
-  type PascalI18n,
+  type EditorI18n,
   roomDrawnFloor,
   type SlabNode,
   type ZoneNode,
@@ -117,7 +117,7 @@ export function roomBuiltOn(nodes: Nodes, zoneId: string): RoomBuiltOnModel | nu
 export function separateFloorSummary(
   model: { current: { name: string }; shared: { name: string } | null; offset: number | null },
   length: (meters: number) => string,
-  i18n: PascalI18n,
+  i18n: EditorI18n,
 ): string {
   const { current, shared, offset } = model
   if (!shared || offset === null) return current.name

@@ -31,7 +31,7 @@ const METERS_PER_DEGREE = 111320
 const MERGE_DISTANCE_M = 0.05
 
 /**
- * OSM stores wikipedia links as `language:Article_title`, while Pascal's scene
+ * OSM stores wikipedia links as `language:Article_title`, while Fabrics's scene
  * validator treats a `wikipedia` field as a URL. Convert the OSM convention at
  * the ingestion boundary so otherwise valid imports remain persistable.
  */

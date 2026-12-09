@@ -81,7 +81,7 @@ export type PinRecord = {
   model: PinModel
   /** The spot in the world at send, so the pin shows where it was planted when its target is gone. */
   anchor: [number, number, number]
-  /** The same spot in the first target's own frame, so it rides along when Pascal moves the element. */
+  /** The same spot in the first target's own frame, so it rides along when Fabrics moves the element. */
   local: { nodeId: string; offset: [number, number, number] } | null
   /** "Window · Kitchen, north wall": the chat chip's words. */
   label: string
@@ -111,12 +111,12 @@ type PointAskState = {
   pinOrder: string[]
   /** The host's "Playful touches" setting: false turns the flash, ripples and sounds off. */
   playful: boolean
-  /** Pascal is on a turn, so a new ask will wait its turn (the Send button says Queue). */
+  /** Fabrics is on a turn, so a new ask will wait its turn (the Send button says Queue). */
   busy: boolean
   /**
    * Messages already wait in the chat's queue, or are held there after an error: a new ask goes
    * behind them (the Send button says Queue) though no turn runs. Apart from `busy`, which says a
-   * turn runs and ends Follow Pascal and settles the pins.
+   * turn runs and ends Follow the assistant and settles the pins.
    */
   behindQueue: boolean
   /** The pin whose card is open (hover or focus of the pin, or its own 4 s opening). */

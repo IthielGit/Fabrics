@@ -1,8 +1,8 @@
 /**
  * Jeu d'échange pour comparer le quantitatif avec un IFC (M21, 21.6, D21-7) : nos quantités
  * géométriques par élément, en unités SI (m, m², m³) comme IfcOpenShell, et le lien entre les nœuds
- * de la scène Pascal (propriété `Pascal.NodeId` de l'IFC) et les éléments Fabrics.
- * Le fichier IFC4 est produit par l'exportateur de Pascal ; la comparaison est faite par
+ * de la scène Fabrics (propriété `Fabrics.NodeId` de l'IFC) et les éléments Fabrics.
+ * Le fichier IFC4 est produit par l'exportateur de Fabrics ; la comparaison est faite par
  * `tools/ifc/compare_quantities.py`. Fonction pure.
  */
 import type { FabricsDocument } from '../../../types/document'

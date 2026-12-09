@@ -1,5 +1,5 @@
 /**
- * Commentaires ancrés sur les nœuds de la scène Pascal (M18, lot E ; plan, point 5 A).
+ * Commentaires ancrés sur les nœuds de la scène Fabrics (M18, lot E ; plan, point 5 A).
  *
  * Un commentaire posé sur un élément d'un projet Plan est enregistré sur l'identifiant du nœud qui
  * le porte (`wall_<id>__0`, `door_<id>`, `zone_<id>`…). Un mur à plusieurs côtés : le premier côté.

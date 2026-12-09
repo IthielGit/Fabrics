@@ -4,7 +4,7 @@ import {
   type AnyNode,
   type SpawnNode,
   useLiveTransforms,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -21,7 +21,7 @@ import { Move, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 
 export default function SpawnPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedId = useViewer((s) => s.selection.selectedIds[0])
   const setSelection = useViewer((s) => s.setSelection)
   const updateNode = useScene((s) => s.updateNode)

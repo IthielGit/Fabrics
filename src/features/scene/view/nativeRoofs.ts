@@ -1,18 +1,18 @@
 /**
- * Toitures de Pascal en toitures de Fabrics **dérivées** (M20 20.1c), pour que les façades et coupes
+ * Toitures de Fabrics en toitures de Fabrics **dérivées** (M20 20.1c), pour que les façades et coupes
  * de Fabrics les dessinent : un élément par pan (rectangle sur l'axe des murs, débord, forme, pente).
- * Seulement pour les toitures que `roofFromPascal` ne sait pas reprendre (plusieurs pans, pente sous
+ * Seulement pour les toitures que `roofFromScene` ne sait pas reprendre (plusieurs pans, pente sous
  * 1°…). Jamais enregistrées ni comptées dans les métrés.
  */
 import { getRoofSegmentDeckReach } from '@fabrics/core'
 import type { RoofElement } from '../../../types/document'
-import { roofFromPascal } from '../migrate/roofStairNodes'
+import { roofFromScene } from '../migrate/roofStairNodes'
 import type { SceneNodeData } from '../sceneTypes'
 import { fabricsLevelIdOf } from '../sceneLevels'
 
 const SHAPES = new Set(['flat', 'shed', 'gable', 'hip'])
 
-/** Même rotation que Pascal : x' = c·x + s·z, z' = −s·x + c·z. */
+/** Même rotation que Fabrics : x' = c·x + s·z, z' = −s·x + c·z. */
 function turn(x: number, z: number, yaw: number): [number, number] {
   const c = Math.cos(yaw)
   const s = Math.sin(yaw)
@@ -23,7 +23,7 @@ export function nativeRoofElements(nodes: Readonly<Record<string, SceneNodeData>
   const out: RoofElement[] = []
   for (const roof of Object.values(nodes)) {
     if (roof.type !== 'roof' || roof.visible === false) continue
-    if (roofFromPascal(roof, nodes)) continue // toiture que Fabrics reprend déjà comme élément
+    if (roofFromScene(roof, nodes)) continue // toiture que Fabrics reprend déjà comme élément
     const levelId = fabricsLevelIdOf(roof, nodes)
     const roofPos = (roof.position as [number, number, number] | undefined) ?? [0, 0, 0]
     const roofYaw = (roof.rotation as number | undefined) ?? 0
@@ -37,7 +37,7 @@ export function nativeRoofElements(nodes: Readonly<Record<string, SceneNodeData>
       const segPos = (seg.position as [number, number, number] | undefined) ?? [0, 0, 0]
       const segYaw = (seg.rotation as number | undefined) ?? 0
       // Coins sur l'axe des murs, dans l'ordre (−x,−z), (+x,−z), (+x,+z), (−x,+z) : le côté 0 est le côté
-      // haut d'un pan de Pascal (il descend vers +z) et le faîtage d'un deux-pans lui est parallèle.
+      // haut d'un pan de Fabrics (il descend vers +z) et le faîtage d'un deux-pans lui est parallèle.
       const points = ([[-1, -1], [1, -1], [1, 1], [-1, 1]] as const).flatMap(([sx, sz]) => {
         const [rx, rz] = turn((sx * width) / 2, (sz * depth) / 2, segYaw)
         const [wx, wz] = turn(segPos[0] + rx, segPos[2] + rz, roofYaw)

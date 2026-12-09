@@ -36,7 +36,7 @@ describe('floorplanToDrawing', () => {
       { kind: 'polygon', points: [[0, 0], [1, 0], [1, 1]], fill: '#262626', stroke: 'none' },
       // contour de marche épais, tireté
       { kind: 'line', x1: 0, y1: 0, x2: 0, y2: 1, stroke: '#171717', strokeWidth: 0.025, strokeDasharray: '5 4' },
-      // nez de marche de Pascal : bande sombre de 40 mm → filet sur son axe
+      // nez de marche de Fabrics : bande sombre de 40 mm → filet sur son axe
       { kind: 'polygon', points: [[0, 2], [0.85, 2], [0.85, 2.04], [0, 2.04]], fill: '#262626', stroke: 'none' },
       // étiquette anglaise : non reprise
       { kind: 'text', x: 0, y: 0, text: 'WC', fontSize: 0.1 },

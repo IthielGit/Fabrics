@@ -88,7 +88,7 @@ describe('buildPrintableRoofSegmentSolids', () => {
     const result = buildPrintableRoofSegmentSolids(node)
 
     expect(result.status).toBe('ready')
-    expect(result.object?.userData.pascalId).toBe(node.id)
+    expect(result.object?.userData.sceneNodeId).toBe(node.id)
     expect(result.object?.position.toArray()).toEqual(node.position)
     expect(result.object?.rotation.y).toBeCloseTo(node.rotation)
 

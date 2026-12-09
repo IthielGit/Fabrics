@@ -46,8 +46,8 @@ export function PointAskLayer() {
   // chat and plays its statuses, so the scene side can be driven without a model.
   useEffect(() => {
     if (process.env.NODE_ENV !== 'development') return
-    const w = window as typeof window & { __pascalPointAskTest?: unknown }
-    w.__pascalPointAskTest = {
+    const w = window as typeof window & { __fabricsPointAskTest?: unknown }
+    w.__fabricsPointAskTest = {
       register: registerPointAskHandler,
       status: (status: PointAskStatus) => emitter.emit('point-ask:status', status),
       store: usePointAsk,
@@ -57,7 +57,7 @@ export function PointAskLayer() {
       reveal: subscribeRevealEvents,
     }
     return () => {
-      w.__pascalPointAskTest = undefined
+      w.__fabricsPointAskTest = undefined
     }
   }, [])
 

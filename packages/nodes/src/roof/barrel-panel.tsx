@@ -8,7 +8,7 @@ import {
   metersToLinearUnit,
   type RoofSegmentNode,
   useLiveNodeOverrides,
-  usePascalI18n,
+  useEditorI18n,
 } from '@fabrics/core'
 import { PanelSection, SliderControl } from '@fabrics/editor'
 import { useViewer } from '@fabrics/viewer'
@@ -16,7 +16,7 @@ import { useEffect, useMemo } from 'react'
 import { createRoofGlazingPreview } from './glazing-preview'
 
 export function BarrelRoofPanel({ node: stored }: { node: RoofSegmentNode }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   useLiveNodeOverrides((state) => state.overrides.get(stored.id))
   const node = getEffectiveNode(stored)
   const unit = useViewer((state) => state.unit)

@@ -19,7 +19,7 @@ function dispose(group: Group) {
     object.geometry.dispose()
     materials.add(object.material)
   })
-  for (const material of materials) if (!Array.isArray(material) && !material.userData.__pascalCachedMaterial) material.dispose()
+  for (const material of materials) if (!Array.isArray(material) && !material.userData.__fabricsCachedMaterial) material.dispose()
 }
 
 describe('freestanding vanity model', () => {

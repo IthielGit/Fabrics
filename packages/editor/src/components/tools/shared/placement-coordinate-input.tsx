@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { type PlacementTypingField, usePlacementTyping } from '../../../store/use-placement-typing'
 
 export type PlacementCoordinateInputProps = {
@@ -15,7 +15,7 @@ export type PlacementCoordinateInputProps = {
  * competing for focus. Clicking a field makes it the active one.
  */
 export function PlacementCoordinateInput({ placeholders }: PlacementCoordinateInputProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const isActive = usePlacementTyping((state) => state.isActive)
   const labels = usePlacementTyping((state) => state.labels)
   const fields = usePlacementTyping((state) => state.fields)

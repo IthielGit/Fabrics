@@ -162,6 +162,6 @@ export function geometrySection(
       meshes.flatMap((mesh) => (Array.isArray(mesh.material) ? mesh.material : [mesh.material])),
     )
     for (const material of materials)
-      if (!material.userData.__pascalCachedMaterial) material.dispose()
+      if (!material.userData.__fabricsCachedMaterial) material.dispose()
   }
 }

@@ -12,7 +12,7 @@ import {
   GeometryArtifactManifest,
 } from '@fabrics/core/schema'
 import { SceneBridge } from '../bridge/scene-bridge'
-import { createPascalMcpServer } from '../server'
+import { createFabricsMcpServer } from '../server'
 import { SqliteSceneStore } from '../storage/sqlite-scene-store'
 import type { GeometryScriptHost } from './add-object'
 
@@ -163,15 +163,15 @@ describe('the design brief over MCP', () => {
   }
 
   beforeEach(async () => {
-    directory = mkdtempSync(join(tmpdir(), 'pascal-mcp-brief-'))
+    directory = mkdtempSync(join(tmpdir(), 'fabrics-mcp-brief-'))
     compiles = 0
     bridge = new SceneBridge()
     bridge.setScene({}, [])
     bridge.loadDefault()
     bridge.setActiveScene({ id: 'scene_brief', name: 'Brief' } as never)
-    const server = createPascalMcpServer({
+    const server = createFabricsMcpServer({
       bridge,
-      store: (store = new SqliteSceneStore({ databasePath: join(directory, 'pascal.db') })),
+      store: (store = new SqliteSceneStore({ databasePath: join(directory, 'fabrics.db') })),
       geometryScripts: host,
       catalog,
     })

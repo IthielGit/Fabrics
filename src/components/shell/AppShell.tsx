@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useT } from '../../i18n/useT'
 
-/** Coque sombre des pages hors éditeur (accueil, connexion, réglages), d'après `app-shell.tsx` de Pascal. */
+/** Coque sombre des pages hors éditeur (accueil, connexion, réglages), d'après `app-shell.tsx` de Fabrics. */
 export function AppShell({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={clsx('editor-shell font-sans', className)}>{children}</div>
 }
@@ -34,7 +34,7 @@ export function AppHeader({ children }: { children?: ReactNode }) {
   )
 }
 
-/** Carte centrée des pages à usage unique (connexion, nouveau mot de passe), d'après `AppCard` de Pascal. */
+/** Carte centrée des pages à usage unique (connexion, nouveau mot de passe), d'après `AppCard` de Fabrics. */
 export function AppCard({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <AppShell className="flex items-center justify-center p-6">

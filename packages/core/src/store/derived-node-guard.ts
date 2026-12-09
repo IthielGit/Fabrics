@@ -24,7 +24,7 @@ import type { SurfaceHoleMetadata } from '../schema/nodes/surface-hole-metadata'
  * can mint a write that bypasses the guard — the sanctioned entry points
  * (`applyStructureReconciliation`, `detachDerivedNode`) hold it instead.
  */
-export const DERIVED_WRITER_TOKEN: unique symbol = Symbol('pascal.derived-writer')
+export const DERIVED_WRITER_TOKEN: unique symbol = Symbol('fabrics.derived-writer')
 
 export type DerivedWriteOptions = {
   /** Internal capability. Only core's reconciler paths can supply it. */
@@ -85,7 +85,7 @@ export function reconcilerOwnedFields(node: DerivedSurfaceNode): readonly string
   return [...PROTECTED_FIELDS[node.type], 'openingIds', 'holes', 'holeMetadata']
 }
 
-/** The holes a person cut into a surface, as against those Pascal cuts for rooms, openings and stairs. */
+/** The holes a person cut into a surface, as against those Fabrics cuts for rooms, openings and stairs. */
 export function manualSurfaceHoles(node: AnyNode) {
   const surface = node as { holes?: unknown; holeMetadata?: unknown }
   const holes = (surface.holes ?? []) as unknown[]

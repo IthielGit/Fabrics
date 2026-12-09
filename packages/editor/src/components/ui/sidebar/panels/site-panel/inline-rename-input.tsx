@@ -1,4 +1,4 @@
-import { type AnyNodeId, usePascalI18n, useScene } from '@fabrics/core'
+import { type AnyNodeId, useEditorI18n, useScene } from '@fabrics/core'
 import { Pencil } from 'lucide-react'
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { displayRoomName } from '@fabrics/viewer/ui'
@@ -49,7 +49,7 @@ export const RoomRenameInput = memo(function RoomRenameInput({
   nodeId,
   ...props
 }: Omit<InlineRenameInputProps, 'editableName' | 'displayName'>) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const stored = useScene((s) => s.nodes[nodeId]?.name)
   const handleRename = useCallback(
     (next: string | undefined) => commitTreeRoomRename(nodeId, next, i18n),
@@ -74,7 +74,7 @@ export const InlineRenameField = memo(function InlineRenameField({
   className,
   onStartEditing,
 }: InlineRenameFieldProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [value, setValue] = useState(name || '')
   const inputRef = useRef<HTMLInputElement>(null)
   const inputSize = Math.max((value || defaultName).length, 1)

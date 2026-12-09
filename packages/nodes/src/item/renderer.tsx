@@ -35,7 +35,7 @@ import {
   resolveCdnUrl,
   resolveMaterialRef,
   ScriptedClips,
-  stampPascalTextureRef,
+  stampFabricsTextureRef,
   useClipActions,
   useItemLightPool,
   useNodeEvents,
@@ -94,7 +94,7 @@ type CapturedMultiItemMaterialData = {
 type CapturedItemMaterialData = CapturedSingleItemMaterialData | CapturedMultiItemMaterialData
 
 type ItemMeshUserData = Mesh['userData'] & {
-  pascalItemMaterialCapture?: CapturedItemMaterialData
+  fabricsItemMaterialCapture?: CapturedItemMaterialData
   slotId?: string | null | (string | null)[]
 }
 
@@ -104,7 +104,7 @@ const getAuthoredSlotId = (material: Material): string | null =>
   isSlotMaterialName(material.name) ? deriveSlotId(material.name) : null
 
 function curatedRefFromMaterial(material: Material): string | undefined {
-  const raw = (material.userData as { pascal_material?: unknown }).pascal_material
+  const raw = (material.userData as { fabrics_material?: unknown }).fabrics_material
   if (typeof raw !== 'string' || raw.length === 0) return undefined
   if (raw.startsWith(LIBRARY_MATERIAL_REF_PREFIX) || raw.startsWith(SCENE_MATERIAL_REF_PREFIX)) {
     return raw
@@ -114,7 +114,7 @@ function curatedRefFromMaterial(material: Material): string | undefined {
 
 const captureItemMeshMaterials = (mesh: Mesh): CapturedItemMaterialData => {
   const userData = mesh.userData as ItemMeshUserData
-  const captured = userData.pascalItemMaterialCapture
+  const captured = userData.fabricsItemMaterialCapture
   if (captured?.captured) {
     userData.slotId = captured.slotIds
     return captured
@@ -130,7 +130,7 @@ const captureItemMeshMaterials = (mesh: Mesh): CapturedItemMaterialData => {
       curatedRefs,
       slotIds,
     }
-    userData.pascalItemMaterialCapture = next
+    userData.fabricsItemMaterialCapture = next
     userData.slotId = slotIds
     return next
   }
@@ -143,7 +143,7 @@ const captureItemMeshMaterials = (mesh: Mesh): CapturedItemMaterialData => {
     curatedRefs: curatedRef,
     slotIds: slotId,
   }
-  userData.pascalItemMaterialCapture = next
+  userData.fabricsItemMaterialCapture = next
   userData.slotId = slotId
   return next
 }
@@ -191,7 +191,7 @@ const resolveItemMaterial = (
 ): Material => {
   // Monochrome (textures off): collapse to the themed furnishing clay colour.
   if (!textures) return createSurfaceRoleMaterial('furnishing', colorPreset)
-  // Authored material names do not opt an asset into a Pascal preset.
+  // Authored material names do not opt an asset into a Fabrics preset.
   if (slotId != null) {
     const override = resolveMaterialRef(nodeSlots?.[slotId], sceneMaterials, shading)
     if (override) return override
@@ -303,7 +303,7 @@ function stampItemTextureReferences(gltf: LoadedItemGltf, src: string) {
         const imageIndex = getItemTextureImageIndex(gltf, texture)
         if (imageIndex === null) continue
         if (
-          stampPascalTextureRef(texture, {
+          stampFabricsTextureRef(texture, {
             kind: 'item-glb',
             src,
             slot,

@@ -1,11 +1,11 @@
 /**
- * M19 B6 — Quantités des toitures de Pascal : mêmes valeurs que Fabrics pour ses quatre formes, même
- * forme que Pascal pour toutes (hauteurs comparées point par point), calcul à la main du comble brisé.
+ * M19 B6 — Quantités des toitures de Fabrics : mêmes valeurs que Fabrics pour ses quatre formes, même
+ * forme que Fabrics pour toutes (hauteurs comparées point par point), calcul à la main du comble brisé.
  */
 import { getActiveRoofHeight, getRoofSegmentSurfaceY, RoofSegmentNode } from '@fabrics/core'
 import { describe, expect, it } from 'vitest'
 import { computeRoof } from '../building/roof'
-import { type PascalRoofKind, type RoofSegmentSpec, roofQuantities, roofSurfaceHeight } from './roofQuantities'
+import { type SceneRoofKind, type RoofSegmentSpec, roofQuantities, roofSurfaceHeight } from './roofQuantities'
 
 const RATIOS = {
   gambrelLowerWidthRatio: 0.5,
@@ -18,7 +18,7 @@ const RATIOS = {
   dutchGabletRake: 0.48,
 }
 
-const spec = (kind: PascalRoofKind, width: number, depth: number, pitch: number, reach = 0): RoofSegmentSpec => ({
+const spec = (kind: SceneRoofKind, width: number, depth: number, pitch: number, reach = 0): RoofSegmentSpec => ({
   kind, width, depth, pitch, reachX: reach, reachZ: reach, ...RATIOS,
 })
 
@@ -43,8 +43,8 @@ describe('mêmes quantités que Fabrics (plat, un pan, deux pans, croupe)', () =
   })
 })
 
-describe('même forme que Pascal', () => {
-  const node = (kind: PascalRoofKind, width = 8, depth = 6, pitch = 40) =>
+describe('même forme que Fabrics', () => {
+  const node = (kind: SceneRoofKind, width = 8, depth = 6, pitch = 40) =>
     RoofSegmentNode.parse({ roofType: kind, width, depth, pitch, overhang: 0, wallThickness: 0 })
 
   it.each(['shed', 'gable', 'hip', 'gambrel', 'mansard'] as const)('%s : hauteurs identiques point par point', (kind) => {
@@ -53,9 +53,9 @@ describe('même forme que Pascal', () => {
     const ref = [0.37, -1.1] as const
     for (let x = -3.9; x <= 3.9; x += 0.6) {
       for (let z = -2.9; z <= 2.9; z += 0.45) {
-        const pascal = getRoofSegmentSurfaceY(n, x, z) - getRoofSegmentSurfaceY(n, ref[0], ref[1])
+        const fabrics = getRoofSegmentSurfaceY(n, x, z) - getRoofSegmentSurfaceY(n, ref[0], ref[1])
         const ours = roofSurfaceHeight(s, x, z) - roofSurfaceHeight(s, ref[0], ref[1])
-        expect(ours, `${kind} (${x.toFixed(2)}, ${z.toFixed(2)})`).toBeCloseTo(pascal, 6)
+        expect(ours, `${kind} (${x.toFixed(2)}, ${z.toFixed(2)})`).toBeCloseTo(fabrics, 6)
       }
     }
   })

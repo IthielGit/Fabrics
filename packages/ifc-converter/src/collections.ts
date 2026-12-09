@@ -7,6 +7,7 @@ import {
   type CollectionTemplateId,
   generateCollectionId,
 } from '@fabrics/core'
+import { isCollectionPset } from './legacy-names'
 import * as WebIFC from 'web-ifc'
 
 export function importCollections(
@@ -23,7 +24,7 @@ export function importCollections(
     const rel = api.GetLine(modelID, definitions.get(i))
     if (!rel.RelatingPropertyDefinition?.value) continue
     const definition = api.GetLine(modelID, rel.RelatingPropertyDefinition.value)
-    if (definition?.Name?.value !== 'PascalCollection') continue
+    if (!isCollectionPset(definition?.Name?.value)) continue
     const values: Record<string, unknown> = {}
     for (const ref of definition.HasProperties ?? []) {
       const property = api.GetLine(modelID, ref.value)

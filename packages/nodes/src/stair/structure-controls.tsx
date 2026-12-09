@@ -4,7 +4,7 @@ import {
   type AnyNodeId,
   formatLinearMeasurement,
   type MessageDescriptor,
-  type PascalI18n,
+  type EditorI18n,
   resolveStairStringerLayout,
   resolveStairStructure,
   STAIR_STRINGER_SPACINGS_IN,
@@ -13,7 +13,7 @@ import {
   StairStructure,
   type StairStructureType,
   type StairTreadStock,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { MetricControl, SelectControl } from '@fabrics/editor'
@@ -82,7 +82,7 @@ const choiceValue = (choice: Choice): boolean | undefined =>
 function stringerLayoutLine(
   layout: { count: number; steel: boolean; auto: boolean },
   spacing: string,
-  i18n: PascalI18n,
+  i18n: EditorI18n,
 ): string {
   const values = { count: layout.count, spacing }
   let line: string
@@ -138,7 +138,7 @@ export function StairStructureControls({
   segments: readonly StairSegmentNode[]
   onUpdate: (patch: Partial<StairNode>) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const unit = useViewer((state) => state.unit)
   const metricNotation = useViewer((state) => state.metricNotation)
   const resolved = resolveStairStructure(node)

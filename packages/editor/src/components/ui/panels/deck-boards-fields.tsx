@@ -12,7 +12,7 @@ import {
   inchFractionLabel,
   type MessageDescriptor,
   setZoneIntent,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import type { ReactNode } from 'react'
@@ -69,7 +69,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
  * along the house on beams square to it under boards run out from it.
  */
 export function DeckBoardsFields({ zoneId }: { zoneId: string }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const deck = useScene(
     useShallow((scene) => {
       const zone = scene.nodes[zoneId as AnyNodeId]

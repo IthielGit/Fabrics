@@ -52,15 +52,15 @@ export interface SheetView {
   parts?: (fontMm?: number, version?: DimensioningMode) => { main: Drawing | null; side: Drawing | null }
 }
 
-/** Ce dont les vues ont besoin : document, modèle 3D, scène de Pascal (lue par fonctions) et réglages de l'écran. */
+/** Ce dont les vues ont besoin : document, modèle 3D, scène de Fabrics (lue par fonctions) et réglages de l'écran. */
 export interface SheetContext {
   model: BuildingModel
-  document: Pick<FabricsDocument, 'elements' | 'levels' | 'plan' | 'pascalQuantities'>
+  document: Pick<FabricsDocument, 'elements' | 'levels' | 'plan' | 'sceneQuantities'>
   /** Traits de coupe, triés par repère. */
   sections: readonly SectionLineElement[]
-  /** Escaliers, mobilier et poteaux de Pascal d'un niveau (ADR 0007). */
+  /** Escaliers, mobilier et poteaux de Fabrics d'un niveau (ADR 0007). */
   levelSymbols: (levelId: string) => PlanOverlay | null
-  /** Plan de toiture d'un niveau (M20 20.1b) ; `null` sans toiture de Pascal. */
+  /** Plan de toiture d'un niveau (M20 20.1b) ; `null` sans toiture de Fabrics. */
   roofPlans: (levelId: string) => { plan: RoofPlanData; stair: PlanOverlay | null } | null
   sheetDimensioning: Readonly<Record<string, DimensioningMode>>
   roofAreas: boolean
@@ -80,12 +80,12 @@ export function sheetView(tab: SheetTab, ctx: SheetContext): SheetView {
   const { model, sections, levelSymbols, roofPlans, sheetDimensioning, roofAreas } = ctx
   const levels = ctx.document.levels
   const elements = ctx.document.elements
-  const pascalQuantities = ctx.document.pascalQuantities
+  const sceneQuantities = ctx.document.sceneQuantities
   const northAngle = ctx.document.plan?.northAngle ?? 0
   const allLevels = levels ?? []
   if (tab.kind === 'schedules') {
     // Nomenclatures (M20 20.3) : tirées des métrés, comme l'onglet Métrés.
-    const document = { elements: elements ?? [], levels: allLevels, pascalQuantities }
+    const document = { elements: elements ?? [], levels: allLevels, sceneQuantities }
     const labels = { ...viewsTexts.schedule, kinds: measurementsCsvTexts.kinds, styles: measurementsCsvTexts.styles }
     return {
       title: t('views.schedules'),
@@ -102,7 +102,7 @@ export function sheetView(tab: SheetTab, ctx: SheetContext): SheetView {
     // Plan de plafond (M20 20.3) : murs du niveau, cotes du niveau, hauteur sous plafond et faux plafond par pièce.
     const level = allLevels.find((l) => l.id === tab.levelId)
     if (!level) return { title: '', note: '', build: () => null, emptyText: t('views.levelMissing'), kind: '' }
-    const document = { elements: elements ?? [], levels: allLevels, pascalQuantities }
+    const document = { elements: elements ?? [], levels: allLevels, sceneQuantities }
     return {
       title: t('views.ceilingPlan', { level: level.name }),
       note: t('views.ceilingPlanNote'),
@@ -130,7 +130,7 @@ export function sheetView(tab: SheetTab, ctx: SheetContext): SheetView {
     // Surfaces de toiture sur demande (D20-10) : valeurs des métrés, pans comptés sur leur réunion (D20-15).
     const roofTable = () =>
       roofAreas
-        ? roofAreaTable((pascalQuantities?.roofs ?? []).filter((r) => r.levelId === level.id), roofPerimeter(roof.plan), level.name, viewsTexts.roofAreaTable)
+        ? roofAreaTable((sceneQuantities?.roofs ?? []).filter((r) => r.levelId === level.id), roofPerimeter(roof.plan), level.name, viewsTexts.roofAreaTable)
         : null
     const roofParts = (fontMm?: number) => {
       const main = roofPlanDrawing(roof.plan, { slope: (percent: number) => t('views.roofSlope', { percent: percent.toLocaleString('fr-FR', { maximumFractionDigits: 1 }) }) }, fontMm, [

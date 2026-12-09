@@ -19,8 +19,8 @@ import { planOverlay } from '../dimensioning/planOverlay'
 import { roofChains } from '../dimensioning/roofChains'
 import { computeBuildingMeasurements } from '../measurements/measurements'
 import { fixtureBuildingScene, type FixtureSpec } from '../scene/fixturePlan'
-import { pascalLevelSymbols, pascalRoofStairSymbols } from '../scene/view/levelPlanSymbols'
-import { pascalRoofPlan } from '../scene/view/roofPlanData'
+import { sceneLevelSymbols, sceneRoofStairSymbols } from '../scene/view/levelPlanSymbols'
+import { sceneRoofPlan } from '../scene/view/roofPlanData'
 import { readPlan } from '../scene/view/planReading'
 import { length, printedDrawing, TOLERANCE_MM } from './printedPdf'
 
@@ -31,16 +31,16 @@ const level = view.levels!.find((l) => l.id === 'R1')!
 /** Plan du R+1 en Exécution avec son tableau des surfaces, comme l'onglet « Plan de niveau R+1 ». */
 function r1Drawing(scale: number): Drawing {
   const font = PAPER_TEXT_MM * scale
-  const plan = levelPlanDrawing(buildBuildingModel(view), level, font, (f) => planOverlay(view, 'R1', 'execution', EXECUTION_LABELS, f), pascalLevelSymbols(scene.nodes, 'R1'))!
+  const plan = levelPlanDrawing(buildBuildingModel(view), level, font, (f) => planOverlay(view, 'R1', 'execution', EXECUTION_LABELS, f), sceneLevelSymbols(scene.nodes, 'R1'))!
   const metres = computeBuildingMeasurements(view).levels.find((l) => l.level.id === 'R1')!
   return withAreaTable(plan, levelAreaTable(metres.measurements, level.name, viewsTexts.areaTable), font)
 }
 
 /** Plan de toiture avec ses cotes et l'escalier d'accès, comme l'onglet « Plan de toiture R+1 ». */
 function roofDrawing(scale: number): Drawing {
-  const plan = pascalRoofPlan(scene.nodes, 'R1')!
+  const plan = sceneRoofPlan(scene.nodes, 'R1')!
   return roofPlanDrawing(plan, { slope: (percent: number) => t('views.roofSlope', { percent: percent.toLocaleString('fr-FR', { maximumFractionDigits: 1 }) }) }, PAPER_TEXT_MM * scale, [
-    pascalRoofStairSymbols(scene.nodes, 'R1'),
+    sceneRoofStairSymbols(scene.nodes, 'R1'),
     (f) => annotationGraphics({ dimensions: roofChains(plan.outlines), labels: [] }, f),
   ])!
 }

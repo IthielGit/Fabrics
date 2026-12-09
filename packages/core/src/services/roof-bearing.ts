@@ -28,7 +28,7 @@ type Nodes = Readonly<Record<string, AnyNode>>
 
 const r3 = (value: number) => Math.round(value * 1000) / 1000
 
-/** Pascal's plan rotation: positive turns local +z toward +x (the roof, stair and item convention). */
+/** Fabrics's plan rotation: positive turns local +z toward +x (the roof, stair and item convention). */
 function rot(x: number, z: number, angle: number): Vec2 {
   const c = Math.cos(angle)
   const s = Math.sin(angle)

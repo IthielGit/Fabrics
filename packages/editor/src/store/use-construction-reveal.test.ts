@@ -44,7 +44,7 @@ describe('the construction animation preference', () => {
       chosen: true,
       speed: 1,
     })
-    expect(CONSTRUCTION_REVEAL_STORAGE_KEY).not.toBe('pascal-audio-settings')
+    expect(CONSTRUCTION_REVEAL_STORAGE_KEY).not.toBe('fabrics-audio-settings')
   })
 
   test('restores a saved level, and an unknown one falls back to full', async () => {

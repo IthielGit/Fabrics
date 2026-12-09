@@ -37,7 +37,7 @@ export const saveSceneInput = {
     .boolean()
     .optional()
     .describe(
-      "Hosted Pascal: also publish this checkpoint, making it the version the project's viewers see. Only when the user asks to publish.",
+      "Hosted Fabrics: also publish this checkpoint, making it the version the project's viewers see. Only when the user asks to publish.",
     ),
   thumbnail: z.string().url().optional(),
   includeCurrentScene: z

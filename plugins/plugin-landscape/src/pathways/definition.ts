@@ -21,7 +21,7 @@ export const pathwayDefinition: NodeDefinition<typeof PathwayNode> = {
   schema: PathwayNode,
   category: 'structure',
   extensions: {
-    'pascal:editor/floorplan': {
+    'fabrics:editor/floorplan': {
       tool: () => import('./editor/floorplan-tool'),
       preferredView: '3d',
     },

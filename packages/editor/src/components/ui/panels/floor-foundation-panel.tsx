@@ -11,10 +11,10 @@ import {
   type LevelNode,
   MIN_GROUND_FLOOR_THICKNESS,
   MIN_SLAB_THICKNESS,
-  type PascalI18n,
+  type EditorI18n,
   type SlabNode,
   useLocale,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
@@ -81,7 +81,7 @@ export function FloorSection({
   thickness: number
   thicknessLabel: string
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const base = 100
   const foundation = !supported && raised ? Math.min(40, 14 + foundationHeight * 30) : 0
   const band = Math.max(7, Math.min(16, thickness * 60))
@@ -310,7 +310,7 @@ type Notice = {
   together: { ids: string[]; patch: FloorFoundationPatch; lower: boolean } | null
 }
 
-export function moveTogetherLabel(count: number, lower: boolean, i18n: PascalI18n) {
+export function moveTogetherLabel(count: number, lower: boolean, i18n: EditorI18n) {
   const values = { count, number: String(count) }
   return lower
     ? i18n._({
@@ -329,7 +329,7 @@ export function moveTogetherLabel(count: number, lower: boolean, i18n: PascalI18
 export function floorPlateKicker(
   nodes: Record<string, AnyNode>,
   plate: SlabNode,
-  i18n: PascalI18n,
+  i18n: EditorI18n,
   locale: string,
 ): string {
   const level = plate.parentId ? nodes[plate.parentId] : undefined
@@ -396,7 +396,7 @@ export function floorFoundationModel(nodes: Record<string, AnyNode>, plate: Slab
  * the building live and lands as one undo step.
  */
 export function FloorFoundationPanel({ node, onClose }: { node: SlabNode; onClose: () => void }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const locale = useLocale()
   const nodes = useScene((state) => state.nodes)
   const unit = useViewer((s) => s.unit)

@@ -13,7 +13,7 @@ import {
  * Floor-plan export helpers shared by the sheet geometry collector
  * (`sheet-export.ts`).
  *
- * Fabrics (M24 bis, U1, A1): Pascal's pdfkit floor-plan PDF export
+ * Fabrics (M24 bis, U1, A1): Fabrics's pdfkit floor-plan PDF export
  * (`exportFloorplanPdf`) was removed — Fabrics keeps a single plan PDF export,
  * its own (`src/features/export`). Only the headless helpers remain.
  *

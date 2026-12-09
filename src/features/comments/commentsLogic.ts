@@ -53,7 +53,7 @@ export function rowToComment(row: CommentRow): Comment {
     authorId: row.author_id,
     parentId: row.parent_id,
     levelId: row.level_id,
-    // M18 : ancre sur un nœud de la scène Pascal → élément affiché par l'éditeur.
+    // M18 : ancre sur un nœud de la scène Fabrics → élément affiché par l'éditeur.
     elementId: row.element_id === null ? null : commentElementOf(row.element_id),
     x: row.x,
     y: row.y,

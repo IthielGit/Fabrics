@@ -1,6 +1,6 @@
 /**
- * M19 B6 — Toitures et escaliers des plans Fabrics convertis en nœuds de Pascal : même place en 3D
- * que sur le plan, aller-retour exact, et modification dans Pascal reprise par les métrés.
+ * M19 B6 — Toitures et escaliers des plans Fabrics convertis en nœuds de Fabrics : même place en 3D
+ * que sur le plan, aller-retour exact, et modification dans Fabrics reprise par les métrés.
  */
 import { computeSegmentTransforms, getRoofSegmentSurfaceY, rotateXZ, useScene } from '@fabrics/core'
 import { describe, expect, it } from 'vitest'
@@ -31,8 +31,8 @@ function stair(over: Partial<StairElement>): StairElement {
   return { ...BASE, id: 'S', type: 'stair', name: 'Escalier', x: 1000, y: 2000, rotation: 0, shape: 'straight', width: 1000, length: 3500, voidMargin: 50, ...over }
 }
 
-/** Sommets des volées et paliers de Pascal dans le plan (mm). */
-function pascalStairCorners(scene: PlanScene, id: string): [number, number][] {
+/** Sommets des volées et paliers de Fabrics dans le plan (mm). */
+function sceneStairCorners(scene: PlanScene, id: string): [number, number][] {
   const node = scene.nodes[`stair_${id}`]
   const segs = (node.children ?? []).map((c) => scene.nodes[c]) as never[]
   const transforms = computeSegmentTransforms(segs)
@@ -62,15 +62,15 @@ describe('escaliers convertis', () => {
     ['en L retourné, tourné de 90°', { shape: 'l', length: 2000, length2: 1800, mirrored: true, rotation: 90 }],
     ['en U avec jour', { shape: 'u', length: 1800, length2: 1800, gap: 200 }],
     ['en U retourné sans jour', { shape: 'u', length: 1800, length2: 1600, gap: 0, mirrored: true, rotation: -30 }],
-  ] as const)('%s : volées et paliers de Pascal sur l’emprise du plan, aller-retour exact', (_, over) => {
+  ] as const)('%s : volées et paliers de Fabrics sur l’emprise du plan, aller-retour exact', (_, over) => {
     const el = stair(over as Partial<StairElement>)
     const doc = plan(el)
     const scene = sceneOf(doc)
     expect(scene.nodes.stair_S.type).toBe('stair')
     const footprint = stairFootprint(el)
-    const corners = pascalStairCorners(scene, 'S')
+    const corners = sceneStairCorners(scene, 'S')
     for (const c of corners) expect(inside(c, footprint), `${c}`).toBe(true)
-    // Les quatre coins extrêmes de l'emprise sont atteints par les volées et paliers de Pascal.
+    // Les quatre coins extrêmes de l'emprise sont atteints par les volées et paliers de Fabrics.
     const xs = corners.map((c) => c[0])
     const ys = corners.map((c) => c[1])
     expect(Math.min(...xs)).toBeCloseTo(Math.min(...footprint.map((p) => p.x)), 0)
@@ -78,7 +78,7 @@ describe('escaliers convertis', () => {
     expect(readPlan(scene)).toStrictEqual(doc)
   })
 
-  it('escalier élargi dans Pascal (1000 → 1200 mm) : emmarchement repris par les métrés', () => {
+  it('escalier élargi dans Fabrics (1000 → 1200 mm) : emmarchement repris par les métrés', () => {
     const scene = sceneOf(plan(stair({})))
     settleScene(scene)
     const seg = (scene.nodes.stair_S.children ?? [])[0]
@@ -114,7 +114,7 @@ describe('toitures converties', () => {
     expect(readPlan(scene)).toStrictEqual(doc)
   })
 
-  it('un pan : le côté haut de Fabrics est le côté haut de Pascal', () => {
+  it('un pan : le côté haut de Fabrics est le côté haut de Fabrics', () => {
     const scene = sceneOf(plan(roof({ shape: 'shed', ridgeEdge: 2 })))
     const seg = scene.nodes.rseg_R as never
     // Côté haut : y = 6000 (côté 2) ; en repère local, z négatif doit être le plus haut.
@@ -125,7 +125,7 @@ describe('toitures converties', () => {
     expect(getRoofSegmentSurfaceY(seg, x, z)).toBeGreaterThan(getRoofSegmentSurfaceY(seg, -x, -z))
   })
 
-  it('pente changée dans Pascal (35° → 45°) : surface réelle recalculée par les règles de Fabrics', () => {
+  it('pente changée dans Fabrics (35° → 45°) : surface réelle recalculée par les règles de Fabrics', () => {
     const scene = sceneOf(plan(roof({})))
     settleScene(scene)
     useScene.getState().updateNode('rseg_R' as never, { pitch: 45 } as never)
@@ -133,12 +133,12 @@ describe('toitures converties', () => {
     const edited = settleScene({ nodes: s.nodes as unknown as PlanScene['nodes'], rootNodeIds: [...(s.rootNodeIds as string[])] })
     const [m] = computeBuildingMeasurements(readPlan(edited)).levels[1].measurements.roofs
     expect(m.pitch).toBe(45)
-    // 9000 × 7000 mm au sol ÷ cos 45° ; le débord reste 500 mm en plan seulement si Pascal le garde le long de la pente.
+    // 9000 × 7000 mm au sol ÷ cos 45° ; le débord reste 500 mm en plan seulement si Fabrics le garde le long de la pente.
     expect(m.projectedArea).toBeGreaterThan(0)
     expect(m.realArea / m.projectedArea).toBeCloseTo(Math.SQRT2, 6)
   })
 
-  it('toiture changée en mansarde dans Pascal : comptée par les formules de Pascal, gardée dans la scène', () => {
+  it('toiture changée en mansarde dans Fabrics : comptée par les formules de Fabrics, gardée dans la scène', () => {
     const scene = sceneOf(plan(roof({})))
     const nodes: Record<string, SceneNodeData> = { ...scene.nodes, rseg_R: { ...scene.nodes.rseg_R, roofType: 'mansard' } }
     const edited = settleScene({ nodes, rootNodeIds: scene.rootNodeIds })

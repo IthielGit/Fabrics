@@ -4,7 +4,7 @@ import {
   type DoorNode,
   openingCasingWidth,
   resolveOpeningCasingHost,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
   type WindowNode,
 } from '@fabrics/core'
@@ -33,7 +33,7 @@ export function OpeningCasingSection({
   node: DoorNode | WindowNode
   onUpdate: (patch: CasingPatch) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   // Its own component, so the whole scene it reads for the face names
   // re-renders this section alone, not the panel around it.
   const nodes = useScene((state) => state.nodes)

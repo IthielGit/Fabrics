@@ -1,5 +1,5 @@
 /**
- * Quantités exactes d'un pan de toiture de Pascal (M19 B6), comme `building/roof.ts` de Fabrics :
+ * Quantités exactes d'un pan de toiture de Fabrics (M19 B6), comme `building/roof.ts` de Fabrics :
  * surface au sol, surface réelle des versants, faîtage, égouts, arêtiers, pignons. Fonction pure, en
  * mètres (le passage en mm se fait à la lecture).
  *
@@ -9,14 +9,14 @@
  * obtenu exactement par découpes successives. Surface réelle d'un pan = surface en plan × √(1 + pente²).
  * Faîtages, arêtiers et égouts sont les côtés de ces pans. Cône et voûte : formules fermées.
  *
- * Repère du pan (celui de Pascal) : x le long de la largeur `width`, z le long de la profondeur
+ * Repère du pan (celui de Fabrics) : x le long de la largeur `width`, z le long de la profondeur
  * `depth`, centré ; les versants principaux descendent vers ±z (faîtage parallèle à x).
  */
 
-export type PascalRoofKind = 'flat' | 'shed' | 'gable' | 'hip' | 'gambrel' | 'mansard' | 'dutch' | 'conical' | 'barrel'
+export type SceneRoofKind = 'flat' | 'shed' | 'gable' | 'hip' | 'gambrel' | 'mansard' | 'dutch' | 'conical' | 'barrel'
 
 export interface RoofSegmentSpec {
-  kind: PascalRoofKind
+  kind: SceneRoofKind
   /** Emprise sur l'axe des murs (m). */
   width: number
   depth: number
@@ -33,7 +33,7 @@ export interface RoofSegmentSpec {
   dutchHipHeightRatio: number
   dutchWaistLengthRatio: number
   dutchGabletRake: number
-  /** Voûte : flèche (m) ; absente = demi-portée ÷ 2 (règle de Pascal). */
+  /** Voûte : flèche (m) ; absente = demi-portée ÷ 2 (règle de Fabrics). */
   barrelRise?: number
   /** Cône : angle balayé (radians) ; absent = cône entier. */
   conicalSweep?: number
@@ -266,7 +266,7 @@ export function roofQuantities(spec: RoofSegmentSpec): RoofQuantities {
   }
 }
 
-/** Hauteur de la toiture au point (x, z) sur l'emprise, pour comparer au modèle de Pascal (tests). */
+/** Hauteur de la toiture au point (x, z) sur l'emprise, pour comparer au modèle de Fabrics (tests). */
 export function roofSurfaceHeight(spec: RoofSegmentSpec, x: number, z: number): number {
   const a = spec.width / 2
   const b = spec.depth / 2

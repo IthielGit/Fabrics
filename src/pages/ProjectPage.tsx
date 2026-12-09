@@ -8,12 +8,12 @@ import { fetchMyRole } from '../features/sharing/membersApi'
 import type { ProjectRole } from '../features/sharing/membersLogic'
 import { t } from '../i18n/t'
 import { useAuthStore } from '../stores/authStore'
-import { EditorPage, PascalEditorPage, SharedProjectPage } from './lazyPages'
+import { EditorPage, PlanEditorPage, SharedProjectPage } from './lazyPages'
 
 /**
  * Porte d'entrée de `/p/:projectId` : cherche le rôle de la personne sur le projet, puis ouvre
  * l'éditeur (propriétaire ou éditeur invité) ou la lecture seule (lecteur invité). Depuis M19 A3,
- * l'éditeur est celui de Pascal pour un plan ; l'ancien reste à `/p/:projectId/ancien` jusqu'en A7.
+ * l'éditeur est celui de Fabrics pour un plan ; l'ancien reste à `/p/:projectId/ancien` jusqu'en A7.
  *
  * Si le rôle est inconnu (projet pas encore envoyé au compte, réseau coupé), on ouvre l'éditeur :
  * c'est le cas d'un projet créé hors connexion, qui n'existe encore que dans la file d'attente
@@ -36,8 +36,8 @@ export default function ProjectPage() {
     const roleRequest: Promise<ProjectRole | null> = peekCreated(projectId)
       ? Promise.resolve('owner')
       : fetchMyRole(projectId)
-    // Type du projet (plan → éditeur de Pascal, visuel → son éditeur) : connu par la création ou la
-    // liste de l'accueil, sinon lu dans le dépôt. Évite de charger l'éditeur de Pascal pour un visuel.
+    // Type du projet (plan → éditeur de Fabrics, visuel → son éditeur) : connu par la création ou la
+    // liste de l'accueil, sinon lu dans le dépôt. Évite de charger l'éditeur de Fabrics pour un visuel.
     const knownKind: ProjectKind | undefined =
       peekCreated(projectId)?.kind ?? useProjectsStore.getState().projects.find((p) => p.id === projectId)?.kind
     const kindRequest: Promise<ProjectKind> = knownKind
@@ -57,6 +57,6 @@ export default function ProjectPage() {
   }
   if (found.role === 'viewer') return <SharedProjectPage projectId={projectId} />
   if (found.kind === 'design') return <EditorPage isOwner={found.role !== 'editor'} />
-  // M19 A3 : un projet Plan s'ouvre dans l'éditeur de Pascal (un Visuel garde son propre éditeur).
-  return <PascalEditorPage isOwner={found.role !== 'editor'} />
+  // M19 A3 : un projet Plan s'ouvre dans l'éditeur de Fabrics (un Visuel garde son propre éditeur).
+  return <PlanEditorPage isOwner={found.role !== 'editor'} />
 }

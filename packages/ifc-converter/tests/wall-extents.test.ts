@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { WallNode } from '@fabrics/core'
-import { convertIfcToPascal } from '../src'
+import { convertIfcToFabrics } from '../src'
 
 const fixture = fileURLToPath(new URL('./fixtures/wall-extents.ifc', import.meta.url))
 const wasmPath = `${dirname(fileURLToPath(import.meta.resolve('web-ifc')))}/`
@@ -17,7 +17,7 @@ for (const [swapYZ, name] of [true, false].flatMap((swap) =>
   ['Brep wall', 'Mapped wall'].map((wall) => [swap, wall] as const),
 )) {
   test(`${name} keeps its measured height and thickness (swapYZ: ${swapYZ})`, async () => {
-    const scene = await convertIfcToPascal(await readFile(fixture), undefined, {
+    const scene = await convertIfcToFabrics(await readFile(fixture), undefined, {
       simplify: false,
       swapYZ,
       wasmPath,

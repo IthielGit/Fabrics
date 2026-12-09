@@ -243,7 +243,7 @@ export async function compileObjectOnHost(
   bridge: SceneOperations,
   args: Omit<AddObjectInput, 'compiled'>,
 ): Promise<CompiledGeometryScript> {
-  if (!host) refuse('scripts_unavailable', 'This Pascal server cannot run geometry scripts.')
+  if (!host) refuse('scripts_unavailable', 'This Fabrics server cannot run geometry scripts.')
   const scene = bridge.getActiveScene()
   if (!scene)
     refuse(
@@ -276,7 +276,7 @@ export function registerAddObject(
         if (refusal) return refusalResult(refusal)
       }
       if (!host) {
-        return toolError('This Pascal server cannot run geometry scripts.', {
+        return toolError('This Fabrics server cannot run geometry scripts.', {
           code: 'scripts_unavailable',
         })
       }
@@ -349,7 +349,7 @@ async function startPiece(
 ) {
   if (!makers)
     return toolError(
-      'This Pascal server cannot make objects from words: pass the module as code.',
+      'This Fabrics server cannot make objects from words: pass the module as code.',
       {
         code: 'pieces_unavailable',
       },
@@ -404,7 +404,7 @@ export function registerGetSource(
     },
     async ({ nodeId, face }: { nodeId: string; face?: 'a' | 'b' }) => {
       if (!host) {
-        return toolError('This Pascal server cannot read geometry scripts.', {
+        return toolError('This Fabrics server cannot read geometry scripts.', {
           code: 'scripts_unavailable',
         })
       }

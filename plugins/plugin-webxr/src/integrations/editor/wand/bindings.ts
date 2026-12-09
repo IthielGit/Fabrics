@@ -2,7 +2,7 @@ import type { RoofType } from '@fabrics/core'
 import type { FloorplanMode } from '@fabrics/editor'
 import type { XRWandBuildModel } from '../../../xr/wand/adapter'
 
-export type PascalXRBuildType = {
+export type FabricsXRBuildType = {
   iconSrc: string
   id: string
   kind?: string
@@ -11,21 +11,21 @@ export type PascalXRBuildType = {
   paletteOrder?: number
 }
 
-export type PascalXRMepItem = {
+export type FabricsXRMepItem = {
   iconSrc: string
   id: string
   kind: string
   label: string
 }
 
-export type PascalXRRoofFeature = {
+export type FabricsXRRoofFeature = {
   iconSrc: string
   id: string
   kind?: string
   label: string
 }
 
-export type PascalXRRoofFootprintSource = 'draw' | 'room' | 'walls'
+export type FabricsXRRoofFootprintSource = 'draw' | 'room' | 'walls'
 
 export type PanelToolOption = {
   id: string
@@ -35,23 +35,23 @@ export type PanelToolOption = {
   set: (value: string) => void
 }
 
-export type PascalXRWandBindings = {
+export type FabricsXRWandBindings = {
   useBuildPalette: () => XRWandBuildModel
   useToolOptions: () => PanelToolOption[]
   activateBuildTool: (kind: string) => void
   activateModularCabinetTool: () => void
   activatePaintMode: () => void
-  activateRoofFeatureTool: (feature: PascalXRRoofFeature) => void
-  activateRoofFootprintSource: (source: PascalXRRoofFootprintSource) => void
+  activateRoofFeatureTool: (feature: FabricsXRRoofFeature) => void
+  activateRoofFootprintSource: (source: FabricsXRRoofFootprintSource) => void
   activateRoofType: (roofType: RoofType) => void
   activateSelectMode: () => void
   activateTerrainSculptMode: () => void
-  collectBuildTypes: (floorplanMode: FloorplanMode) => PascalXRBuildType[]
-  collectRoofFeatures: () => PascalXRRoofFeature[]
+  collectBuildTypes: (floorplanMode: FloorplanMode) => FabricsXRBuildType[]
+  collectRoofFeatures: () => FabricsXRRoofFeature[]
   getRoofFootprintSources: (roofType: RoofType) => readonly {
     label: string
-    value: PascalXRRoofFootprintSource
+    value: FabricsXRRoofFootprintSource
   }[]
   roofTypeOptions: ReadonlyArray<{ label: string; value: RoofType }>
-  xrMepItems: readonly PascalXRMepItem[]
+  xrMepItems: readonly FabricsXRMepItem[]
 }

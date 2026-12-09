@@ -11,10 +11,10 @@ import {
   cascadeDirty,
   createSceneApi,
   formatLinearMeasurement,
-  type PascalI18n,
+  type EditorI18n,
   resolveLevelId,
   runAsSingleSceneHistoryStep,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -162,7 +162,7 @@ const HANDLE_POSITION_OPTIONS = [
   { value: 'center', label: /* i18n */ { id: 'node.cabinet.runPanel.center', message: 'Center' } },
 ] as const
 
-function moduleSummary(module: CabinetModuleNodeType, i18n: PascalI18n) {
+function moduleSummary(module: CabinetModuleNodeType, i18n: EditorI18n) {
   if ((module.cabinetType ?? 'base') === 'tall')
     return i18n._({ id: 'node.cabinet.runPanel.summaryTall', message: 'Tall cabinet' })
   const stack = stackForCabinet(module)
@@ -514,7 +514,7 @@ export function CabinetRunPanel({
   modules: CabinetModuleNodeType[]
   onClose: () => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const setSelection = useViewer((s) => s.setSelection)
   const planningNodeList = useScene(
     useShallow((state) =>

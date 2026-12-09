@@ -1,6 +1,6 @@
 /**
- * Escaliers et objets du catalogue de Pascal d'un niveau, prêts pour le plan de niveau de Fabrics
- * (ADR 0007). La géométrie vient de Pascal (`collectSheetGeometry`, réglages d'un document, sans
+ * Escaliers et objets du catalogue de Fabrics d'un niveau, prêts pour le plan de niveau de Fabrics
+ * (ADR 0007). La géométrie vient de Fabrics (`collectSheetGeometry`, réglages d'un document, sans
  * annotations) ; la conversion est faite par `floorplanToDrawing`.
  */
 import { type AnyNode, type AnyNodeDefinition, type AnyNodeId, nodeRegistry, registerNode } from '@fabrics/core'
@@ -11,8 +11,8 @@ import { tagOverlay } from '../../building/views/graphicStyles'
 import type { SceneNodeData } from '../sceneTypes'
 import { floorplanToDrawing, mergeSymbols, type PlanSymbols } from './planSymbols'
 
-/** Types de nœuds dessinés par Pascal sur les feuilles de Fabrics. */
-export const PASCAL_DRAWN_TYPES: ReadonlySet<string> = new Set(['stair', 'item', 'column'])
+/** Types de nœuds dessinés par Fabrics sur les feuilles de Fabrics. */
+export const FABRICS_DRAWN_TYPES: ReadonlySet<string> = new Set(['stair', 'item', 'column'])
 
 /** Types dessinés en matière coupée (noir plein, sur les murs). */
 const CUT_TYPES: ReadonlySet<string> = new Set(['column'])
@@ -34,8 +34,8 @@ const NO_ANNOTATIONS = {
 } as const
 
 /**
- * Types de nœuds de Pascal (escalier, objet…) : enregistrés au démarrage de l'éditeur
- * (`src/pascal/bootstrap.ts`) ; ici aussi pour les exports et les tests lancés sans l'éditeur.
+ * Types de nœuds de Fabrics (escalier, objet…) : enregistrés au démarrage de l'éditeur
+ * (`src/editor-host/bootstrap.ts`) ; ici aussi pour les exports et les tests lancés sans l'éditeur.
  */
 function ensureBuiltinNodes(): void {
   for (const def of builtinPlugin.nodes ?? []) {
@@ -53,13 +53,13 @@ export function levelNodeIdOf(nodes: Readonly<Record<string, SceneNodeData>>, fa
   return null
 }
 
-/** Montée d'un escalier de Pascal (m) : somme des hauteurs de ses volées. */
+/** Montée d'un escalier de Fabrics (m) : somme des hauteurs de ses volées. */
 function stairRise(nodes: Readonly<Record<string, SceneNodeData>>, stair: SceneNodeData): number {
   return (stair.children ?? []).reduce((sum, id) => sum + (((nodes[id] as { height?: number } | undefined)?.height) ?? 0), 0)
 }
 
 /**
- * Niveau directement en dessous (nœud de niveau de Pascal, même parent, rang `level` juste inférieur).
+ * Niveau directement en dessous (nœud de niveau de Fabrics, même parent, rang `level` juste inférieur).
  */
 function levelBelow(nodes: Readonly<Record<string, SceneNodeData>>, levelId: string): SceneNodeData | null {
   const rank = (n: SceneNodeData) => (n as unknown as { level?: number }).level
@@ -102,10 +102,10 @@ function arrivingStairIds(nodes: Readonly<Record<string, SceneNodeData>>, levelI
 }
 
 /**
- * Symboles des escaliers et objets de Pascal d'un niveau Fabrics, en mm, plus les escaliers qui
+ * Symboles des escaliers et objets de Fabrics d'un niveau Fabrics, en mm, plus les escaliers qui
  * arrivent du niveau du dessous ; `null` s'il n'y en a pas.
  */
-export function pascalLevelSymbols(nodes: Readonly<Record<string, SceneNodeData>>, fabricsLevelId: string): PlanSymbols | null {
+export function sceneLevelSymbols(nodes: Readonly<Record<string, SceneNodeData>>, fabricsLevelId: string): PlanSymbols | null {
   const levelId = levelNodeIdOf(nodes, fabricsLevelId)
   if (!levelId) return null
   ensureBuiltinNodes()
@@ -119,7 +119,7 @@ export function pascalLevelSymbols(nodes: Readonly<Record<string, SceneNodeData>
       unit: 'metric',
       metricNotation: 'centimeters',
     })
-  const entries = collect(levelId, (node) => PASCAL_DRAWN_TYPES.has(node.type))
+  const entries = collect(levelId, (node) => FABRICS_DRAWN_TYPES.has(node.type))
   const arriving = arrivingStairIds(nodes, levelId)
   if (arriving.size > 0) {
     const below = levelBelow(nodes, levelId)!
@@ -134,7 +134,7 @@ export function pascalLevelSymbols(nodes: Readonly<Record<string, SceneNodeData>
  * jusqu'en haut du niveau (au moins 90 % de sa hauteur) sans arriver sur un niveau au-dessus (pas de
  * `toLevelId`, pas de niveau directement au-dessus). Dessinés comme sur le plan de niveau ; `null` s'il n'y en a pas.
  */
-export function pascalRoofStairSymbols(nodes: Readonly<Record<string, SceneNodeData>>, fabricsLevelId: string): PlanSymbols | null {
+export function sceneRoofStairSymbols(nodes: Readonly<Record<string, SceneNodeData>>, fabricsLevelId: string): PlanSymbols | null {
   const levelId = levelNodeIdOf(nodes, fabricsLevelId)
   if (!levelId) return null
   const height = (nodes[levelId] as { height?: number }).height ?? 0

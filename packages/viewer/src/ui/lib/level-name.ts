@@ -1,4 +1,4 @@
-import { getDefaultLevelName, levelDisplayNumber, type PascalI18n } from '@fabrics/core'
+import { getDefaultLevelName, levelDisplayNumber, type EditorI18n } from '@fabrics/core'
 
 type DisplayLevel = {
   level?: number
@@ -14,7 +14,7 @@ export function authoredLevelName(level: DisplayLevel): string | undefined {
     : undefined
 }
 
-export function localizedLevelName(level: DisplayLevel, i18n: PascalI18n, locale: string): string {
+export function localizedLevelName(level: DisplayLevel, i18n: EditorI18n, locale: string): string {
   const levelNumber = level.level ?? 0
   const authoredName = authoredLevelName(level)
   if (authoredName) return authoredName

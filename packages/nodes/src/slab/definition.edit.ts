@@ -260,7 +260,7 @@ export const slabEditContribution: NodeEditContribution<typeof SlabNode> = {
     [DRAFTING_SURFACE_EXTENSION_KEY]: {
       kind: 'slab',
     } satisfies DraftingSurfaceExtension,
-    'pascal:editor/floorplan': {
+    'fabrics:editor/floorplan': {
       selectionCounterparts: sameOutlineSurfaceCounterparts,
     } satisfies FloorplanNodeExtension,
   },

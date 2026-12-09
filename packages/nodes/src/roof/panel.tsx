@@ -12,7 +12,7 @@ import {
   getSegmentSlopeFrame,
   isRoofOnStoreyWalls,
   type LevelNode,
-  type PascalI18n,
+  type EditorI18n,
   planRoofsOffStorey,
   type RidgeVentNode,
   type RoofNode,
@@ -23,7 +23,7 @@ import {
   type SolarPanelNode,
   type TurbineVentNode,
   useLocale,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -49,7 +49,7 @@ import { RoofGlazingPanel } from '../roof/glazing-panel'
 import { commitSeatedRoofEdit } from './roof-level-target'
 
 export default function RoofPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const locale = useLocale()
   const [ventType, setVentType] = useState<'box-vent' | 'ridge-vent' | 'turbine-vent'>('box-vent')
   const selectedId = useViewer((s) => s.selection.selectedIds[0])
@@ -761,6 +761,6 @@ export default function RoofPanel() {
 }
 
 /** "Chimney 2": a list row for an element without a name of its own. */
-function numberedName(kind: string, number: number, i18n: PascalI18n): string {
+function numberedName(kind: string, number: number, i18n: EditorI18n): string {
   return i18n._({ id: 'node.numberedName', message: '{kind} {number}', values: { kind, number } })
 }

@@ -1,5 +1,5 @@
 import type { AnyNode, WallNode } from '@fabrics/core'
-import { isPascalAuthored } from './cleanup'
+import { isSceneAuthored } from './cleanup'
 import { nextId } from './ids'
 
 type SceneNodes = Record<string, AnyNode>
@@ -7,7 +7,7 @@ type Point = [number, number]
 
 /**
  * Revit (and most IFC exporters) stop a wall axis at the neighbour's face, not
- * its centreline, so Pascal's wall graph sees open corners and rooms never
+ * its centreline, so Fabrics's wall graph sees open corners and rooms never
  * close. Each straight wall end moves along its own axis to the nearest
  * neighbour centreline it clearly meant to meet (L and T joins).
  */
@@ -94,7 +94,7 @@ const MAX_CLADDING_THICKNESS = 0.035
  * Walls that only line or hide inside another wall: tiles, skirtings and thin
  * facings exported as IfcWall along a real wall's face, shorter walls laid
  * face to face along or running through a longer one, and walls whose body
- * lies entirely inside a thicker parallel wall. As Pascal walls they carve
+ * lies entirely inside a thicker parallel wall. As Fabrics walls they carve
  * sliver rooms or keep corners from closing, so they stay exact meshes.
  */
 export function redundantWallIds(walls: readonly WallNode[]): Map<string, WallNode> {
@@ -181,7 +181,7 @@ export function joinWallEnds(
   const moves: { segment: Segment; atEnd: boolean; move: number }[] = []
   for (const level of byLevel.values()) {
     for (const segment of level) {
-      if (isPascalAuthored(segment.wall)) continue
+      if (isSceneAuthored(segment.wall)) continue
       for (const atEnd of [false, true]) {
         const point = atEnd ? segment.end : segment.start
         let best: { move: number; score: number } | null = null
@@ -282,7 +282,7 @@ function joinInLineEnds(nodes: SceneNodes, original: readonly Segment[]): number
   let joined = 0
   for (const segment of current) {
     // Turning a wall would carry its doors and windows off their IFC place.
-    if (!segment || isPascalAuthored(segment.wall)) continue
+    if (!segment || isSceneAuthored(segment.wall)) continue
     for (const atEnd of [false, true]) {
       const point = atEnd ? segment.end : segment.start
       if (onCentreline(point, segment)) continue
@@ -340,7 +340,7 @@ export function splitCrossingWalls(nodes: SceneNodes): number {
       .filter((segment): segment is Segment => segment !== null)
     outer: for (const a of segments)
       for (const b of segments) {
-        if (a === b || a.wall.parentId !== b.wall.parentId || isPascalAuthored(a.wall)) continue
+        if (a === b || a.wall.parentId !== b.wall.parentId || isSceneAuthored(a.wall)) continue
         if (a.thickness > b.thickness || (a.thickness === b.thickness && a.wall.id > b.wall.id))
           continue
         const denominator = cross(a.dir, b.dir)

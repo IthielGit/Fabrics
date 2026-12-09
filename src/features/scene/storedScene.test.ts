@@ -1,5 +1,5 @@
 /**
- * M18, lot D : un projet Plan est enregistré par sa scène Pascal, et elle seule ; il se rouvre avec
+ * M18, lot D : un projet Plan est enregistré par sa scène Fabrics, et elle seule ; il se rouvre avec
  * les mêmes métrés (critère G1 : au mm et au centième de m² près).
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -29,7 +29,7 @@ const NOW = new Date('2026-11-18T00:00:00Z')
 
 beforeEach(() => idb.clear())
 
-describe('enregistrement d’un projet Plan (scène Pascal)', () => {
+describe('enregistrement d’un projet Plan (scène Fabrics)', () => {
   it('enregistre la scène, jamais la vue ; un projet Visuel garde son document', async () => {
     const plan = createExamplePlanProject(NOW)
     const stored = (await toStoredProject(plan))

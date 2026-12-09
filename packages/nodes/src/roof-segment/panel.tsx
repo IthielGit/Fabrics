@@ -23,7 +23,7 @@ import {
   roofBuildUpPatch,
   roofSegmentEaveProfile,
   roofTypeHasRakes,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -145,7 +145,7 @@ function metadataRecord(metadata: unknown): Record<string, unknown> {
 }
 
 export default function RoofSegmentPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedId = useViewer((s) => s.selection.selectedIds[0])
   const setSelection = useViewer((s) => s.setSelection)
   const showTrimPlanes = useInteractionScope(

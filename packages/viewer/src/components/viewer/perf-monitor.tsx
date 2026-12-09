@@ -238,9 +238,9 @@ export const PerfMonitor = () => {
         }
       },
     }
-    ;(window as any).__pascalPerf = probe
+    ;(window as any).__fabricsPerf = probe
     return () => {
-      if ((window as any).__pascalPerf === probe) delete (window as any).__pascalPerf
+      if ((window as any).__fabricsPerf === probe) delete (window as any).__fabricsPerf
     }
   }, [getThree])
   useEffect(() => {

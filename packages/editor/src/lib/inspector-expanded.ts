@@ -7,7 +7,7 @@ import type { InspectorCardMode } from './inspector-card-mode'
 // rehydrate after the first render, too late for a panel that opens with the
 // editor. Storage can be missing or refuse (private windows, blocked site
 // data); the panel then opens folded, as it always has.
-const STORAGE_KEY = 'pascal-editor:inspector-expanded'
+const STORAGE_KEY = 'fabrics-editor:inspector-expanded'
 
 function readExpanded(): boolean {
   try {

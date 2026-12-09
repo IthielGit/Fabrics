@@ -1,6 +1,6 @@
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 export function UnsupportedGpuViewerFallback() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <div
       style={{
@@ -38,7 +38,7 @@ export function UnsupportedGpuViewerFallback() {
           {i18n._({
             id: 'viewer.unsupportedGpuFallback.thisBrowserOrEnvironmentCouldNot',
             message:
-              'This browser or environment could not initialize WebGPU or WebGL, so Pascal cannot render the 3D scene here. Try opening the editor in a browser with hardware acceleration enabled.',
+              'This browser or environment could not initialize WebGPU or WebGL, so Fabrics cannot render the 3D scene here. Try opening the editor in a browser with hardware acceleration enabled.',
           })}
         </p>
       </div>

@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { ActionButton, ActionGroup, PanelSection } from '@fabrics/editor'
 import { Copy, Move, Trash2 } from 'lucide-react'
 
@@ -17,7 +17,7 @@ export function DormerActionsSection({
   onDuplicate: () => void
   onDelete: () => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <PanelSection
       title={i18n._({ id: 'node.dormer.panelActionsSection.actions', message: 'Actions' })}

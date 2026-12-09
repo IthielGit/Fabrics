@@ -1,7 +1,7 @@
 import type { NodeDefinition } from '@fabrics/core'
 import type { ContextualShortcutHint } from './contextual-help'
 
-export const CONTEXTUAL_HELP_NODE_EXTENSION_KEY = 'pascal:editor/contextual-help'
+export const CONTEXTUAL_HELP_NODE_EXTENSION_KEY = 'fabrics:editor/contextual-help'
 
 export type ContextualHelpNodeExtension = {
   subscribe: (onChange: () => void) => () => void

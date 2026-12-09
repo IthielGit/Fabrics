@@ -15,7 +15,7 @@ beforeEach(() => {
     nodeRegistry._register({
       kind,
       schemaVersion: 1,
-      extensions: { 'pascal:viewer': { family } },
+      extensions: { 'fabrics:viewer': { family } },
     } as never)
   }
   nodeRegistry._register({ kind: 'test:mesh', schemaVersion: 1, geometry: {} } as never)
@@ -67,7 +67,7 @@ test('a hidden site hides only its own family, preserving its visible buildings'
   nodeRegistry._register({
     kind: 'site',
     schemaVersion: 1,
-    extensions: { 'pascal:viewer': { family: 'site' } },
+    extensions: { 'fabrics:viewer': { family: 'site' } },
   } as never)
   const scene = graph()
   scene.nodes.root = { ...scene.nodes.root!, type: 'site', visible: false } as AnyNode

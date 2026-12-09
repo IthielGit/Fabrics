@@ -336,7 +336,7 @@ export function runShortcutCommand(command: ShortcutCommand, isVersionPreviewMod
       void pasteSelectionAndPickUp()
       return
     case 'rotate':
-      // RO: the R already turned the selection in Pascal's handler.
+      // RO: the R already turned the selection in Fabrics's handler.
       return
     case 'delete-selection':
       deleteSelection()
@@ -920,9 +920,9 @@ export const useKeyboard = ({
         }
       }
     }
-    // Fabrics (D82): single letters and Revit codes, read before Pascal's handler.
+    // Fabrics (D82): single letters and Revit codes, read before Fabrics's handler.
     // A code-starting letter (W, D, P, G, Z) waits `SINGLE_DELAY_MS` for its second
-    // letter; R, C and S act at once in Pascal's handler and leave the code window open.
+    // letter; R, C and S act at once in Fabrics's handler and leave the code window open.
     let pendingPrefix: PendingPrefix | null = null
     let pendingTimer: ReturnType<typeof setTimeout> | null = null
     const dropPending = () => {

@@ -758,7 +758,7 @@ function ExportPlansButton({
       className="flex w-full flex-col items-center gap-0.5 rounded-lg bg-primary px-3 py-2.5 font-semibold text-primary-foreground text-sm shadow-sm transition-transform hover:scale-[1.02] active:scale-[0.99]"
       onClick={() => {
         const sheets = buildPlanSet(result.members, result.fixtures, {
-          projectName: document.title.split('—')[0]?.trim() || 'Pascal project',
+          projectName: document.title.split('—')[0]?.trim() || 'Fabrics project',
           levelName,
           // resolved state code — raw 'AUTO' printed on sheets (quality C1)
           jurisdiction: result.jurisdiction,

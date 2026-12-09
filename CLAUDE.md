@@ -11,19 +11,16 @@ puis lis les documents de `docs/` dans l'ordre indiqué ci-dessous.
 2. **Plan** (`kind: "plan"`) — plan de pièce ou de bâtiment **à l'échelle réelle** : murs, pièces,
    cotes. L'application calcule automatiquement les **métrés** (surfaces, périmètres, longueurs).
 
-**Depuis le 2026-11-17 (D75 à D80) : Fabrics + Pascal Editor + amélioration.** Fabrics garde ses
-fonctions (métrés Client / Exécution, Supabase, collaboration, historique, commentaires, partage,
-projets Visuel) ; on y intègre **tout ce qu'on peut de Pascal Editor**, **interface et prise en
-main comprises** (D80 : accueil, éditeur, réglages, import, connexion de Pascal, en restant sur
-Vite) (open source MIT, clone local
-`C:\Users\My PC\Documents\Projects\BIM Project`) pour viser des livrables de qualité comparable à
-Revit : plans professionnels, métrés traçables, IFC, **DQE chiffré** (autorisé depuis D76) et
-assistant IA. La **scène Pascal** est l'unique source de vérité des projets Plan (D79).
+**Historique.** Le 2026-11-17 (D75 à D80), Fabrics a intégré l'éditeur open source Pascal Editor
+(licence MIT, notice dans `THIRD_PARTY_NOTICES.md`), interface comprise, pour viser des livrables de
+qualité comparable à Revit : plans professionnels, métrés traçables, IFC, **DQE chiffré** (autorisé
+depuis D76) et assistant IA. La **scène** est l'unique source de vérité des projets Plan (D79).
 
-**Depuis le 2026-12-05 (D83 à D87, ADR 0008) : Fabrics unifié.** Il n'y a plus de distinction entre
-Fabrics et Pascal. Tout le code devient du code Fabrics, avec un seul propriétaire par capacité, un
-seul jeu d'outils (npm, Vitest, oxlint), un seul système de textes (Lingui), et des gardes
-automatiques contre les doublons. Le passage se fait au jalon M24 bis, lots U0 à U10.
+**Depuis M24 bis (D83 à D87, ADR 0008, terminé le 2026-12-09) : un seul Fabrics.** Tout le code est du
+code Fabrics, sans lien avec le projet d'origine (D84 : aucune reprise de ses mises à jour). Un seul
+propriétaire par capacité (`docs/capabilities.md`), un seul jeu d'outils (npm, Vitest, oxlint), un seul
+système de textes (Lingui), et des gardes automatiques bloquantes contre les doublons, les unités écrites
+à la main et le retour du nom « pascal » dans le code (`npm run check:unified`).
 
 ## Ordre de lecture des documents
 
@@ -40,7 +37,7 @@ automatiques contre les doublons. Le passage se fait au jalon M24 bis, lots U0 �
 | — | `supabase/schema.sql` | Schéma de base de données (jalon M13 uniquement) |
 | — | `docs/capabilities.md` | Registre unique des capacités (à partir de M17) : un module propriétaire par capacité |
 | — | `docs/regression-checklist.md` | Liste de non-régression (à partir de M17) |
-| — | `docs/adr/0008-fabrics-unifie.md` | Fabrics unifié (M24 bis) : plus de distinction Fabrics / Pascal |
+| — | `docs/adr/0008-fabrics-unifie.md` | Fabrics unifié (M24 bis) : un seul code, un propriétaire par capacité |
 
 Il n'existe **qu'un seul roadmap** : `docs/03-ROADMAP.md`. Aucun autre fichier ne doit en tenir lieu.
 
@@ -74,9 +71,9 @@ L'utilisateur part de zéro sur VS Code. Il ne lit pas forcément le code.
    redéploie la production (Cloudflare Pages). On ne fusionne `pascal` dans `main` (puis push)
    **qu'avec l'accord explicite de l'utilisateur**, après un `npm run check:all` réussi ; jamais de
    commit direct sur `main`. Pas d'autre branche de fonctionnalité ni de worktree.
-   (Les mises à jour Pascal M17 → M24 ont été déclarées terminées et mises en production le 2026-12-04.)
+   (Le nom de la branche `pascal` est historique : M17 → M24 mis en production le 2026-12-04.)
 6. **Dépendances.** N'utilise que les bibliothèques listées dans `docs/02-ARCHITECTURE.md`. Les
-   paquets de Pascal et leurs dépendances sont acceptés en bloc (D78). Pour en ajouter une autre,
+   dépendances déjà présentes dans les modules `packages/*` et `plugins/*` sont acceptées (D78). Pour en ajouter une autre,
    demande d'abord en expliquant pourquoi.
 7. **Pas d'invention de périmètre.** Si une fonctionnalité n'est pas dans le jalon en cours,
    note-la dans la section « Idées » de `docs/PROGRESS.md` au lieu de la coder.
@@ -93,13 +90,13 @@ L'utilisateur part de zéro sur VS Code. Il ne lit pas forcément le code.
 - Les fichiers IFC d'exemple de Pascal ne servent qu'aux tests locaux (leur README l'exige).
 - Les médias importés par l'utilisateur restent sa propriété : on ne les rend jamais publics.
 
-## Règles globales Fabrics + Pascal (à partir de M17)
+## Règles globales (à partir de M17)
 
 - **Ne pas dupliquer** le moteur, les vues, les outils ni l'interface sans décision documentée (ADR).
   Suivre RÉUTILISER → ÉTENDRE → REMPLACER et le mécanisme anti-duplication de `docs/03-ROADMAP.md`.
 - **Ne jamais annoncer « qualité Revit »** sur la seule base d'une démo : comparaisons chiffrées,
   sorties imprimables, audit des données et revue d'un praticien BIM.
-- **Une seule source de vérité** (scène Pascal, D79) et des identifiants stables : vues 2D, 3D,
+- **Une seule source de vérité** (la scène, D79) et des identifiants stables : vues 2D, 3D,
   nomenclatures, métrés et DQE en dérivent.
 - **Métrés et montants déterministes et traçables**, jamais estimés par l'IA. **Aucun prix inventé** :
   les prix viennent de la bibliothèque de prix de l'utilisateur ; montants exacts, pas de flottants.
@@ -134,17 +131,21 @@ L'utilisateur part de zéro sur VS Code. Il ne lit pas forcément le code.
   affichage, champ de saisie, cote, export et texte d'interface, présents et futurs. Un nombre saisi
   sans unité est en cm (`mm` et `m` restent acceptés s'ils sont écrits). Détail dans
   `docs/02-ARCHITECTURE.md` (« Unités et échelle »). Le **stockage ne change pas** : mm côté Fabrics,
-  **mètres** dans la scène Pascal (D79) ; la conversion se fait à l'affichage et à la saisie,
+  **mètres** dans la scène (D79) ; la conversion se fait à l'affichage et à la saisie,
   l'utilisateur ne voit jamais de mètres ni de mm.
   **Seule exception (D23-17, choix de l'utilisateur le 2026-11-26)** : dans le DQE et ses exports,
   la quantité d'un poste s'écrit dans l'unité de ce poste (`12,50 ml × 8 500,0 Ar/ml`), comme dans les
   devis du BTP. Plans, métrés, cotes et nomenclatures restent en cm.
-- Modules `packages/*` (`@fabrics/*`), `apps/editor` et `plugins/*` (venus de Pascal, déménagés au lot
-  U2 de M24 bis, ADR 0008) : c'est du code Fabrics comme `src/`. Depuis le lot U3, mêmes outils que
-  `src/` : oxlint (`npm run lint`, qui porte aussi le sens des dépendances entre modules) et Vitest
-  (`npm run test:modules`) ; bun et Biome ont disparu. Les règles
-  propres à Pascal **ne s'appliquent plus** (PR, dépendances, publication, règles E-001…) ; l'ancien
-  journal des modifications est archivé dans `docs/history/pascal-changes.md`.
+- Modules `packages/*` (`@fabrics/core`, `editor`, `nodes`, `viewer`, `ifc-converter`, `mcp`,
+  `geometry-script`) et extensions `plugins/*` : du code Fabrics comme `src/`, avec les mêmes outils
+  (oxlint, qui porte aussi le sens des dépendances entre modules, et Vitest via `npm run test:modules`).
+  L'application monte l'éditeur du plan depuis `src/editor-host/` (page `src/pages/PlanEditorPage.tsx`).
+  Les anciennes règles du projet d'origine ne s'appliquent plus ; son journal est archivé dans
+  `docs/history/pascal-changes.md`.
+- **Nommage** : jamais « pascal » dans un identifiant, un fichier, un test ou un texte (garde 3, bloquante).
+  Seules restent quelques valeurs figées, déjà enregistrées dans des projets ou des fichiers (format
+  `pascal-scene` des projets Plan, préfixe des GlobalId IFC, graines de l'environnement…) ; leur liste et
+  leur raison sont dans `scripts/check-unified.mjs` (`NAMING_FROZEN`). Ne jamais les renommer.
 - Identifiants : `crypto.randomUUID()`.
 - Styles : Tailwind CSS uniquement.
 
@@ -156,7 +157,7 @@ npm run build    # vérification TypeScript + build de production
 npm run lint     # oxlint
 npm test         # Vitest (à partir du jalon M1)
 # À partir de M17 :
-npm run test:modules  # tests des modules packages/*, plugins/*, apps/editor (Vitest, comparés à leur référence)
+npm run test:modules  # tests des modules packages/* et plugins/* (Vitest, comparés à leur référence)
 npm run check:all     # tout : build, lint, tests, références, doublons
 ```
 

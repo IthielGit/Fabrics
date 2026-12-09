@@ -117,7 +117,7 @@ function mappedObjectSummary(counts: OsmPointAssetCounts): string {
 
 function fitOpenFloorplanToWidth(viewWidth: number) {
 	const floorplan = document.querySelector<SVGSVGElement>(
-		'svg[data-pascal-floorplan-2d="true"]',
+		'svg[data-fabrics-floorplan-2d="true"]',
 	)
 	if (!floorplan) return
 

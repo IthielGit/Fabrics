@@ -2,7 +2,7 @@
   "name": "@fabrics/plugin-trees",
   "version": "0.1.0",
   "private": true,
-  "description": "First-party example Pascal editor plugin — a procedural trees node with a presets rail panel. Structurally identical to a third-party plugin (peer-deps on @fabrics/*).",
+  "description": "First-party example Fabrics editor plugin — a procedural trees node with a presets rail panel. Structurally identical to a third-party plugin (peer-deps on @fabrics/*).",
   "license": "MIT",
   "type": "module",
   "main": "./src/index.ts",
@@ -12,10 +12,6 @@
       "types": "./src/index.ts",
       "default": "./src/index.ts"
     }
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/pascalorg/plugin-trees.git"
   },
   "dependencies": {
     "@dgreenheck/ez-tree": "^1.1.0"

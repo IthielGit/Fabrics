@@ -1,11 +1,12 @@
 import { afterEach, expect, test } from 'vitest'
 import {
+  assetsOrigin,
   configureKtx2Support,
   configureViewer,
   getViewerConfig,
   resolveAssetUrl,
   resolveCdnUrl,
-  stampPascalTextureRef,
+  stampFabricsTextureRef,
 } from '@fabrics/viewer'
 import { Texture } from 'three'
 
@@ -20,7 +21,7 @@ test('asset and storage origins resolve at call time after configuration changes
   expect(await resolveAssetUrl('model.glb')).toBe('https://assets.example/one/model.glb')
   const texture = new Texture()
   const stamp = (origin: string) =>
-    stampPascalTextureRef(texture, {
+    stampFabricsTextureRef(texture, {
       kind: 'material',
       slot: 'map',
       src: `${origin}/storage/v1/object/public/materials/wood.ktx2`,
@@ -56,7 +57,7 @@ test('unconfigured URL resolution works without a browser process polyfill', () 
   const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'process')!
   try {
     Reflect.deleteProperty(globalThis, 'process')
-    expect(resolveCdnUrl('/model.glb')).toBe('https://editor.pascal.app/model.glb')
+    expect(resolveCdnUrl('/model.glb')).toBe(`${assetsOrigin()}/model.glb`)
     expect(getViewerConfig().storageUrl).toBeUndefined()
   } finally {
     Object.defineProperty(globalThis, 'process', descriptor)

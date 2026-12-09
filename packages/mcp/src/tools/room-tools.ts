@@ -64,7 +64,7 @@ async function rebuildOpening(
   },
 ) {
   if (!host)
-    return toolError('This Pascal server cannot run geometry scripts.', {
+    return toolError('This Fabrics server cannot run geometry scripts.', {
       code: 'scripts_unavailable',
     })
   const scene = bridge.getActiveScene()
@@ -130,7 +130,7 @@ async function compileOpeningScript(
   if (!input.code) return {}
   if (!host)
     return {
-      error: toolError('This Pascal server cannot run geometry scripts; use the fields.', {
+      error: toolError('This Fabrics server cannot run geometry scripts; use the fields.', {
         code: 'scripts_unavailable',
       }),
     }

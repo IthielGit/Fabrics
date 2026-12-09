@@ -506,7 +506,7 @@ export function planDimensionDrive(args: {
 }
 
 /**
- * Pascal has no first-class node lock — `guideUi.locked` is UI state for
+ * Fabrics has no first-class node lock — `guideUi.locked` is UI state for
  * reference guides only. `metadata.locked` is the convention used here, so a
  * future lock feature can set it and driving will refuse without a change.
  */

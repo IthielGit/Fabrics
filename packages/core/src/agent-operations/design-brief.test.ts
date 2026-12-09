@@ -928,7 +928,7 @@ describe('a source other than open quotes the request', () => {
     )
     expect(named('catalog', 'avec le catalogue', 'meuble la chambre avec le catalogue')).toBeNull()
     expect(
-      named('catalog', 'depuis la bibliothèque Pascal', 'Depuis la Bibliothèque Pascal, meuble'),
+      named('catalog', 'depuis la bibliothèque Fabrics', 'Depuis la Bibliothèque Fabrics, meuble'),
     ).toBeNull()
     expect(
       named('catalog', 'from the item library', 'furnish it with a sofa from the item library'),
@@ -940,7 +940,7 @@ describe('a source other than open quotes the request', () => {
     expect(named('catalog', 'from the store', 'a kitchen like the one from the store')).toBe(
       'source_not_named',
     )
-    expect(named('catalog', 'Pascal’s items please', "use Pascal's items please")).toBeNull()
+    expect(named('catalog', 'Fabrics’s items please', "use Fabrics's items please")).toBeNull()
     expect(named('catalog', 'catalog', 'a catalog')).toBe('source_not_named')
     expect(named('existing', 'garde mes meubles actuels', 'garde mes meubles actuels')).toBeNull()
     expect(named('existing', 'ce qu’il y a déjà', 'Ce qu’il y a déjà')).toBeNull()

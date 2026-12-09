@@ -37,7 +37,7 @@ export default function ShowerValveTool({ node: source }: { node?: ShowerValveNo
     root.traverse((o) => {
       if (o instanceof Mesh) {
         const original = o.material as Material
-        const material = original.userData.__pascalCachedMaterial ? original.clone() : original
+        const material = original.userData.__fabricsCachedMaterial ? original.clone() : original
         material.transparent = true
         material.opacity = 0.5
         material.depthWrite = false

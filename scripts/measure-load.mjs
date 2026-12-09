@@ -1,7 +1,7 @@
 // Mesure du chargement (lot Performance 2 « Alléger ») : `npm run measure:load` (`-- --dev` ou `-- --prod`
 // pour un seul mode). Fabrics est lancé en mode local (sans compte Supabase), puis Chromium (playwright-core,
 // dépendance de développement de la racine) ouvre trois parcours : l'accueil, « Nouveau plan », la maison d'exemple.
-// Pour chacun : fichiers téléchargés, poids du JavaScript, présence du moteur de Pascal, plus long blocage de
+// Pour chacun : fichiers téléchargés, poids du JavaScript, présence du moteur de Fabrics, plus long blocage de
 // la page (« long task » du navigateur) et temps jusqu'à l'éditeur prêt.
 //
 // Mesure indicative, hors de `check:all` : les durées varient avec la machine (voir M24, 24.5). Le contrôle
@@ -24,8 +24,8 @@ const ONLY_DEV = process.argv.includes('--dev')
 const ONLY_PROD = process.argv.includes('--prod')
 const ANSI_COLOR = new RegExp(`${String.fromCharCode(27)}\\[[0-9;]*m`, 'g')
 const LOCAL_ENV = { ...process.env, VITE_SUPABASE_URL: '', VITE_SUPABASE_ANON_KEY: '', FABRICS_VITE_CACHE: 'tmp/vite-measure' }
-/** Fichiers du moteur de Pascal et de three.js : l'accueil ne doit en charger aucun (lot 2). */
-const ENGINE_FILE = /assets\/(pascal|three)-|@fabrics_(core|editor|viewer|nodes)\.js|three\.(module|core|webgpu)|\/packages\/(core|editor|viewer|nodes)\//
+/** Fichiers du moteur de Fabrics et de three.js : l'accueil ne doit en charger aucun (lot 2). */
+const ENGINE_FILE = /assets\/(fabrics|three)-|@fabrics_(core|editor|viewer|nodes)\.js|three\.(module|core|webgpu)|\/packages\/(core|editor|viewer|nodes)\//
 
 function run(command, env) {
   const result = spawnSync(command, { cwd: repo, env, shell: true, stdio: 'inherit' })
@@ -113,7 +113,7 @@ async function measureHome(browser, base) {
   return result
 }
 
-/** Depuis l'accueil chargé : clic, puis attente de l'éditeur (barre latérale de Pascal et 3D). */
+/** Depuis l'accueil chargé : clic, puis attente de l'éditeur (barre latérale de Fabrics et 3D). */
 async function measureOpen(browser, base, button) {
   const { context, page, files } = await newTrackedPage(browser)
   await page.goto(base, { waitUntil: 'load', timeout: 300_000 })

@@ -9,10 +9,10 @@ export const CURRENT_DOCUMENT_VERSION: FabricsDocument['version'] = 4
 /** Document Fabrics tel qu'il peut être lu depuis le stockage : version quelconque. */
 export type StoredDocument = Omit<FabricsDocument, 'version'> & { version: number }
 
-/** Projet tel qu'enregistré : document Fabrics (Visuel, ancien plan) ou scène Pascal (plan, M18). */
+/** Projet tel qu'enregistré : document Fabrics (Visuel, ancien plan) ou scène Fabrics (plan, M18). */
 export type StoredProject = Omit<Project, 'document' | 'scene'> & { document: StoredDocument | SceneDocument }
 
-/** Projet à enregistrer : un projet Plan l'est par sa scène Pascal (M18, ADR 0001), jamais par sa vue. */
+/** Projet à enregistrer : un projet Plan l'est par sa scène Fabrics (M18, ADR 0001), jamais par sa vue. */
 export async function toStoredProject(project: Project): Promise<StoredProject> {
   const { scene: _scene, ...rest } = project
   return { ...rest, document: await toStoredDocument(project) }
@@ -34,7 +34,7 @@ export class UnsupportedDocumentVersionError extends Error {
  * Ne modifie pas le document reçu : renvoie une copie si une migration est nécessaire.
  */
 export async function migrateDocument(document: StoredDocument | SceneDocument): Promise<FabricsDocument> {
-  // M18 : un plan enregistré en scène Pascal s'affiche par sa vue calculée (ADR 0004).
+  // M18 : un plan enregistré en scène Fabrics s'affiche par sa vue calculée (ADR 0004).
   if (isSceneDocument(document)) return viewOfStoredScene(document)
   return migrateFabricsDocument(document)
 }

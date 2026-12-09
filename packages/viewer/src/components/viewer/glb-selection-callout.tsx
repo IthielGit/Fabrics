@@ -25,7 +25,7 @@ import {
 } from './selection-callout'
 
 type BakedExtras = {
-  pascalId?: string
+  sceneNodeId?: string
   kind?: string
   label?: string
   shutters?: boolean
@@ -78,7 +78,7 @@ export function GlbSelectionCallout({
   const opening = (node ?? { type: extras.kind ?? 'item' }) as CalloutActionInput
 
   const actions: CalloutAction[] = []
-  const item = items?.find((candidate) => candidate.pascalId === id)
+  const item = items?.find((candidate) => candidate.sceneNodeId === id)
   if (item?.procedural) {
     actions.push(
       ...proceduralActions(
@@ -93,8 +93,8 @@ export function GlbSelectionCallout({
       ...interactiveActions(
         title,
         item.interactive,
-        interactive.items[item.pascalId]?.controlValues,
-        (index, value) => useInteractive.getState().setControlValue(item.pascalId, index, value),
+        interactive.items[item.sceneNodeId]?.controlValues,
+        (index, value) => useInteractive.getState().setControlValue(item.sceneNodeId, index, value),
         opening,
       ),
     )

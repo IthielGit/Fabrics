@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
 import { BuildingNode, LevelNode } from '@fabrics/core/schema'
 import { SceneBridge } from '../bridge/scene-bridge'
-import { createPascalMcpServer } from '../server'
+import { createFabricsMcpServer } from '../server'
 
 type Result = {
   isError?: boolean
@@ -24,7 +24,7 @@ async function served(pause?: (bridge: SceneBridge) => Promise<void>) {
   const building = BuildingNode.parse({ id: 'building_main', children: [level.id] })
   const bridge = new SceneBridge()
   bridge.setScene({ [building.id]: building, [level.id]: level }, [building.id] as never)
-  const server = createPascalMcpServer({
+  const server = createFabricsMcpServer({
     bridge,
     ...(pause && { betweenSteps: () => pause(bridge) }),
   })

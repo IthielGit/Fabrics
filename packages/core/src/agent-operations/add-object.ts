@@ -109,10 +109,10 @@ function scriptAsset(
 }
 
 /**
- * Words that name what Pascal already builds, with the tool that builds it. An object named so is
+ * Words that name what Fabrics already builds, with the tool that builds it. An object named so is
  * built with a hint naming that tool: authored objects are for what has no type.
  */
-export const PASCAL_TYPES: [RegExp, string][] = [
+export const FABRICS_TYPES: [RegExp, string][] = [
   [/\bwalls?\b/i, 'walls: add_wall'],
   [
     /\b(slabs?|floor plates?|floors?)\b/i,
@@ -137,14 +137,14 @@ function headWord(label: string) {
 }
 
 /**
- * The tool for an object named after something Pascal builds: an invitation, not a gate. A word
+ * The tool for an object named after something Fabrics builds: an invitation, not a gate. A word
  * gate taught evasion: refused "entry door pull handle (brass)", the agent relabelled it "brass
  * pull bars", and the label stopped naming the gap.
  */
 function typeHint(input: AddObjectInput): string | undefined {
   for (const label of [input.name, input.category]) {
-    const named = label && PASCAL_TYPES.find(([word]) => word.test(headWord(label)))
-    if (named) return `"${label}" is something Pascal builds: ${named[1]}.`
+    const named = label && FABRICS_TYPES.find(([word]) => word.test(headWord(label)))
+    if (named) return `"${label}" is something Fabrics builds: ${named[1]}.`
   }
   return undefined
 }
@@ -195,7 +195,7 @@ function shareOverFloor(
 
 /**
  * A floor object that is a plain box with a wall's size, or a floor plate with no floor under it, is
- * refused: Pascal builds those, and rooms, openings and facades only work with its own. Production
+ * refused: Fabrics builds those, and rooms, openings and facades only work with its own. Production
  * saw whole houses of plain custom solids, nothing editable as walls, rooms or doors. A flat object
  * over a floor the level already has is furniture, a rug: the scene decides, not its name.
  */
@@ -296,7 +296,7 @@ export function planPiece(
   input: Omit<AddObjectInput, 'compiled'> & { piece: ObjectPiece; language?: unknown },
 ): PlannedPiece {
   if (input.code)
-    refuse('piece_with_code', 'Pass code or piece, not both: piece has Pascal write the module.')
+    refuse('piece_with_code', 'Pass code or piece, not both: piece has Fabrics write the module.')
   if (input.nodeId)
     refuse(
       'piece_on_edit',

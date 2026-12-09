@@ -4,7 +4,7 @@ import {
   type AnyNodeId,
   isFenceFeatureNode,
   RoofType as RoofTypeSchema,
-  usePascalI18n,
+  useEditorI18n,
   useRegistryVersion,
   useScene,
 } from '@fabrics/core'
@@ -66,7 +66,7 @@ const subscribeToClientMount = () => () => {}
  * with the kind's own `def.defaults()`. Painting has its own rail panel.
  */
 export function BuildTab() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [mepOpen, setMepOpen] = useState(false)
   const [kitchenOpen, setKitchenOpen] = useState(false)
   const [buildSearch, setBuildSearch] = useState('')

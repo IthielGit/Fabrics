@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { usePerfActionReceipts } from '../../lib/perf-actions'
@@ -11,7 +11,7 @@ import { usePerfStats } from '../../lib/perf-panel-store'
 // and made the old overlay drift with the camera). Portal to <body> so no
 // ancestor transform/overflow can capture it.
 
-const STORAGE_KEY = 'pascal-perf-panel'
+const STORAGE_KEY = 'fabrics-perf-panel'
 const PANEL_WIDTH = 248
 
 type PanelPlacement = { x: number; y: number; docked: 'left' | 'right' | null }
@@ -72,7 +72,7 @@ const OLDER_ACTION_LINES = 2
  * started another one, or it blew the settle budget).
  */
 const LastAction = () => {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [latest, ...older] = usePerfActionReceipts()
   if (!latest) return null
   return (
@@ -110,7 +110,7 @@ const LastAction = () => {
 }
 
 export const PerfPanel = () => {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const stats = usePerfStats()
   const [placement, setPlacement] = useState<PanelPlacement>(loadPlacement)
   const dragRef = useRef<{ pointerId: number; dx: number; dy: number } | null>(null)
@@ -161,7 +161,7 @@ export const PerfPanel = () => {
     const side = placement.docked
     return createPortal(
       <button
-        data-pascal-perf-panel="docked"
+        data-fabrics-perf-panel="docked"
         onClick={() => setPlacement((p) => ({ ...p, docked: null }))}
         style={{
           position: 'fixed',
@@ -197,7 +197,7 @@ export const PerfPanel = () => {
 
   return createPortal(
     <div
-      data-pascal-perf-panel="open"
+      data-fabrics-perf-panel="open"
       ref={panelRef}
       style={{
         position: 'fixed',

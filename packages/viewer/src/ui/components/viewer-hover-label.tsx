@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n, useScene } from '@fabrics/core'
+import { useEditorI18n, useScene } from '@fabrics/core'
 import useViewer from '../../store/use-viewer'
 import { nodeDisplayLabel } from '../lib/node-display-label'
 import type { DescriptorTranslator } from '../lib/room-name-messages'
@@ -24,7 +24,7 @@ export function viewerHoverLabel(
  * the parametric scene store unless the surface passes its own graph.
  */
 export function ViewerHoverLabel({ nodes: nodesProp }: { nodes?: ViewerNodes }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const sceneNodes = useScene((s) => s.nodes)
   const nodes = nodesProp ?? sceneNodes
   const label = useViewer((s) =>

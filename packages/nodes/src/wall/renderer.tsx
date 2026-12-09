@@ -228,7 +228,7 @@ const WallRenderer = ({ node }: { node: WallNode }) => {
     >
       <mesh
         name="curtain-wall-shadow"
-        userData={{ pascalExport: 'strip' }}
+        userData={{ fabricsExport: 'strip' }}
         geometry={shadowPlaceholderGeometry}
         layers={SHADOW_ONLY_LAYER}
         castShadow

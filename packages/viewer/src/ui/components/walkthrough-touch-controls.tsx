@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { useEffect, useMemo, useRef } from 'react'
 import { useWalkthroughInputLifecycle } from '../../hooks/use-walkthrough-input-lifecycle'
 import { createWalkthroughInput, onWalkthroughInputClear } from '../../lib/walkthrough-input'
@@ -20,7 +20,7 @@ export function WalkthroughTouchControls(props: WalkthroughTouchControlsProps) {
 }
 
 function TouchSession({ className }: WalkthroughTouchControlsProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const target = useFirstPersonHud((state) => state.interact)
   const shuttersInView = useFirstPersonHud((state) => state.shuttersInView)
   const canClose = useFirstPersonHud((state) => state.canClose)

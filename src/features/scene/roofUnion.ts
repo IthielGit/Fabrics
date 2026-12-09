@@ -1,5 +1,5 @@
 /**
- * Toiture de plusieurs pans de Pascal comptée sur la réunion de ses pans (M20 20.1b, D20-15 : A).
+ * Toiture de plusieurs pans de Fabrics comptée sur la réunion de ses pans (M20 20.1b, D20-15 : A).
  *
  * Les débords de deux pans voisins se recouvrent : compter chaque pan entier compte ces bandes deux
  * fois. Règle : chaque morceau du toit appartient au **premier pan** (ordre de la toiture) qui le

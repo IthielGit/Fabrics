@@ -261,7 +261,7 @@ function planRole(prism: Prism, cutV: number): PlanRole | null {
     case 'slab':
     case 'platform':
       return 'floor'
-    // Escaliers : dessinés avec la géométrie de plan de Pascal (ADR 0007), pas par leurs marches 3D.
+    // Escaliers : dessinés avec la géométrie de plan de Fabrics (ADR 0007), pas par leurs marches 3D.
     case 'step':
       return null
     case 'wall':
@@ -290,7 +290,7 @@ export interface PlanOverlay {
   texts: DrawText[]
   /** Fonds (masques blancs des objets), peints sur les sols et sous les murs coupés. */
   polygons?: DrawPolygon[]
-  /** Matière coupée posée sur les murs (poteaux de Pascal, noir plein), peinte par-dessus les murs coupés. */
+  /** Matière coupée posée sur les murs (poteaux de Fabrics, noir plein), peinte par-dessus les murs coupés. */
   cutPolygons?: DrawPolygon[]
 }
 
@@ -300,8 +300,8 @@ export function levelPlanDrawing(
   fontMm?: number,
   /** Cotes à ajouter (M10 ter lot B), construites avec la hauteur de texte du dessin. */
   overlay?: (fontMm: number) => PlanOverlay | null,
-  /** Escaliers et mobilier de Pascal du niveau (ADR 0007), en coordonnées du plan. */
-  symbolsOfPascal?: PlanOverlay | null,
+  /** Escaliers et mobilier de Fabrics du niveau (ADR 0007), en coordonnées du plan. */
+  symbolsOfScene?: PlanOverlay | null,
 ): Drawing | null {
   const cutV = level.elevation + PLAN_CUT_HEIGHT
   const items = prismsOf(model)
@@ -335,7 +335,7 @@ export function levelPlanDrawing(
       maxY = Math.max(maxY, p.y)
     }
   }
-  for (const p of [...[...(symbolsOfPascal?.polygons ?? []), ...(symbolsOfPascal?.cutPolygons ?? [])].flatMap((q) => q.points), ...(symbolsOfPascal?.lines ?? []).flatMap((l) => [[l.x1, l.y1], [l.x2, l.y2]] as [number, number][])]) {
+  for (const p of [...[...(symbolsOfScene?.polygons ?? []), ...(symbolsOfScene?.cutPolygons ?? [])].flatMap((q) => q.points), ...(symbolsOfScene?.lines ?? []).flatMap((l) => [[l.x1, l.y1], [l.x2, l.y2]] as [number, number][])]) {
     minX = Math.min(minX, p[0])
     maxX = Math.max(maxX, p[0])
     minY = Math.min(minY, p[1])
@@ -382,17 +382,17 @@ export function levelPlanDrawing(
   const dy = margin - minY
   const at = (p: { x: number; y: number }): [number, number] => [p.x + dx, p.y + dy]
   const shift = (l: DrawLine): DrawLine => ({ ...l, x1: l.x1 + dx, x2: l.x2 + dx, y1: l.y1 + dy, y2: l.y2 + dy })
-  // Masques des objets de Pascal : sur les sols, sous les allèges, vitres et murs coupés.
+  // Masques des objets de Fabrics : sur les sols, sous les allèges, vitres et murs coupés.
   const firstAbove = items.findIndex((item) => item.role !== 'floor')
-  const masks: DrawPolygon[] = (symbolsOfPascal?.polygons ?? []).map((q) => ({
+  const masks: DrawPolygon[] = (symbolsOfScene?.polygons ?? []).map((q) => ({
     ...q,
     points: q.points.map(([x, y]) => [x + dx, y + dy] as [number, number]),
   }))
   polygons.splice(firstAbove < 0 ? polygons.length : firstAbove, 0, ...masks)
   for (let k = 0; k < cutIndices.length; k++) if (cutIndices[k] >= firstAbove && firstAbove >= 0) cutIndices[k] += masks.length
   for (let k = 0; k < hatchedIndices.length; k++) if (hatchedIndices[k] >= firstAbove && firstAbove >= 0) hatchedIndices[k] += masks.length
-  // Poteaux de Pascal : noir plein, par-dessus les murs coupés (hachurés ou non).
-  for (const q of symbolsOfPascal?.cutPolygons ?? []) {
+  // Poteaux de Fabrics : noir plein, par-dessus les murs coupés (hachurés ou non).
+  for (const q of symbolsOfScene?.cutPolygons ?? []) {
     polygons.push({ ...q, points: q.points.map(([x, y]) => [x + dx, y + dy] as [number, number]) })
   }
   const symbolLines: DrawLine[] = []
@@ -415,7 +415,7 @@ export function levelPlanDrawing(
     height: maxY - minY + margin * 2,
     polygons,
     lines: [
-      ...(symbolsOfPascal?.lines ?? []).map(shift),
+      ...(symbolsOfScene?.lines ?? []).map(shift),
       ...hatchedOutline(polygons, cutIndices, hatchedIndices).map((l) => ({ ...l, category: 'walls' as const })),
       ...symbolLines,
       ...(extra?.lines ?? []).map(shift),

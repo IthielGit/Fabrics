@@ -21,7 +21,7 @@ import {
   type StairSegmentNode,
   useScene,
   type WallNode,
-  type WindowNode, usePascalI18n,
+  type WindowNode, useEditorI18n,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { useCallback, useEffect, useMemo, useState } from 'react'
@@ -109,7 +109,7 @@ function MobilePanelLayer({
   panel: React.ReactNode
   isReference: boolean
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const setSelection = useViewer((s) => s.setSelection)
   const setSelectedReferenceId = useEditor((s) => s.setSelectedReferenceId)
   const setMovingNode = useEditor((s) => s.setMovingNode)
@@ -183,7 +183,7 @@ function MobileMultiPanelLayer({
   panel: React.ReactNode
   type: string | null
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [isSheetOpen, setIsSheetOpen] = useState(false)
   const display = type ? getTypeDisplay(type, i18n) : { icon: '/icons/select.webp', label: i18n._({ id: 'editor.panels.panelManager.selection', message: 'Selection' }) }
   const title = breakdown || display.label

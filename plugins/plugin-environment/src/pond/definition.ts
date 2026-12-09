@@ -51,7 +51,7 @@ export const pondDefinition: PondDefinition = {
   system: { module: () => import('./system'), priority: 1 },
   tool: () => import('./tool'),
   extensions: {
-    'pascal:editor/floorplan': {
+    'fabrics:editor/floorplan': {
       tool: () => import('./floorplan-tool'),
       availableModes: ['default', 'expert'],
     } satisfies FloorplanNodeExtension,

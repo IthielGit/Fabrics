@@ -312,7 +312,6 @@ Cochée le 2026-11-27 : l'utilisateur confirme que chaque effet fonctionne comme
 | Import IFC (web-ifc) | Auto : `packages/ifc-converter` (107 tests) |
 | Exports GLB, USDZ, STL, OBJ, 3MF ; PDF des plans avec nomenclatures | Auto : `packages/editor` ; Nav. |
 | Serveur MCP (≈ 80 outils), stockage des scènes | Auto : `packages/mcp` |
-| CLI `pascal` | Auto : `packages/cli` (14 échecs connus sous Windows) |
 | Script de géométrie | Auto : `packages/geometry-script` |
 | Traductions (Lingui, 5 langues dont le français) | Auto : tests `scripts/i18n*.test.ts` de la racine de Pascal |
 

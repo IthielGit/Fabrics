@@ -1,4 +1,4 @@
-import { type MessageDescriptor, usePascalI18n } from '@fabrics/core'
+import { type MessageDescriptor, useEditorI18n } from '@fabrics/core'
 import { Keyboard } from 'lucide-react'
 import { Button } from '@fabrics/viewer/ui'
 import {
@@ -330,7 +330,7 @@ function ShortcutKeys({ keys }: { keys: readonly string[] }) {
 }
 
 export function KeyboardShortcutsDialog() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <Dialog>
       <DialogTrigger asChild>

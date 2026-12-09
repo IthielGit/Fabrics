@@ -12,7 +12,7 @@ export function usePlanControls(levelId: string | null = null): ControlItem[] {
   const isPlan = useEditorStore((state) => state.project?.kind === 'plan')
   const elements = useEditorStore((state) => state.project?.document.elements)
   const levels = useEditorStore((state) => state.project?.document.levels)
-  const pascalQuantities = useEditorStore((state) => state.project?.document.pascalQuantities)
+  const sceneQuantities = useEditorStore((state) => state.project?.document.sceneQuantities)
   const dqe = useProjectEstimate()
   const estimate = dqe.live?.estimate ?? null
 
@@ -20,7 +20,7 @@ export function usePlanControls(levelId: string | null = null): ControlItem[] {
   const deferredElements = useDeferredValue(elements)
   return useMemo(() => {
     if (!isPlan || !deferredElements) return []
-    const document = { elements: deferredElements, levels, pascalQuantities }
+    const document = { elements: deferredElements, levels, sceneQuantities }
     return planControls({ document, building: computeBuildingMeasurements(document), levelId, estimate })
-  }, [isPlan, deferredElements, levels, pascalQuantities, levelId, estimate])
+  }, [isPlan, deferredElements, levels, sceneQuantities, levelId, estimate])
 }

@@ -9,7 +9,7 @@ export const measurementEditContribution: NodeEditContribution<typeof Measuremen
   snapProfile: 'structural',
   floorplanDependencies: (node) => measurementReferenceNodeIds(node.measurement),
   extensions: {
-    'pascal:editor/floorplan': {
+    'fabrics:editor/floorplan': {
       referencedSelectionAnnotationRole: 'measurement',
     } satisfies FloorplanNodeExtension,
   },

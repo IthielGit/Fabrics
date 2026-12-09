@@ -105,7 +105,7 @@ function stubGlassPanel() {
     const scene = new Group()
     const material = new MeshStandardMaterial()
     material.name = 'slot_panel'
-    material.userData.pascal_material = 'preset-glass'
+    material.userData.fabrics_material = 'preset-glass'
     const pane = new Mesh(new BoxGeometry(1, 2, 0.02), material)
     pane.name = 'panel'
     scene.add(pane)

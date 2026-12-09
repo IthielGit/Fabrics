@@ -107,7 +107,7 @@ function slopeArrow(s: RoofPlanInput['slopes'][number], font: number, label: str
 }
 
 /**
- * Dessin du plan de toiture. `extras` : escalier d'accès (traits de Pascal) et cotes (fonction de la
+ * Dessin du plan de toiture. `extras` : escalier d'accès (traits de Fabrics) et cotes (fonction de la
  * hauteur de texte), en coordonnées du plan. `null` si rien à dessiner.
  */
 export function roofPlanDrawing(

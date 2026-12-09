@@ -40,15 +40,15 @@ import { type ScriptedClipActions, ScriptedClips } from '../../systems/interacti
 import { type PooledLight, PooledLights } from '../../systems/item-light/pooled-lights'
 
 /** An interactive item recovered from the scene graph so the baked GLB can be
- *  re-lit / re-animated by joining on `pascalId`. The GLB carries the geometry
+ *  re-lit / re-animated by joining on `sceneNodeId`. The GLB carries the geometry
  *  + identity; the effects + controls live in the DB scene graph (no sidecar). */
 export type GlbInteractiveItem = {
-  pascalId: AnyNodeId
+  sceneNodeId: AnyNodeId
   label: string
   /** Item height (world units) for placing the controls overlay above it. */
   height: number
   interactive: Interactive
-  /** Built from a script: its clips keep the script's names (`<pascalId>: <name>`
+  /** Built from a script: its clips keep the script's names (`<sceneNodeId>: <name>`
    *  in the GLB) and its toggles start at their own defaults. */
   scripted?: boolean
   localScale?: [number, number, number]
@@ -80,7 +80,7 @@ export function buildGlbInteractiveItems(
       const evaluation = evaluateRecipe(procedural.recipe, procedural.parameters)
       if (!evaluation.lights.length && !evaluation.motions.length) continue
       items.push({
-        pascalId: id as AnyNodeId,
+        sceneNodeId: id as AnyNodeId,
         label: procedural.name ?? id,
         height: evaluation.max[1],
         interactive: { controls: [], effects: [] },
@@ -100,7 +100,7 @@ export function buildGlbInteractiveItems(
       if (!interactive) continue
       const [, height] = scriptedSize(scripted.source.manifest)
       items.push({
-        pascalId: id as AnyNodeId,
+        sceneNodeId: id as AnyNodeId,
         label:
           scripted.name ??
           (scripted.type === 'item'
@@ -123,7 +123,7 @@ export function buildGlbInteractiveItems(
     const dims = node.asset?.dimensions ?? [1, 1, 1]
     const scaleY = node.scale?.[1] ?? 1
     items.push({
-      pascalId: id as AnyNodeId,
+      sceneNodeId: id as AnyNodeId,
       label: node.asset?.name ?? id,
       height: (dims[1] ?? 1) * scaleY,
       interactive,
@@ -138,7 +138,7 @@ export function buildGlbLightRegs(
 ): GlbLightReg[] {
   const regs: GlbLightReg[] = []
   for (const item of items) {
-    const object = identity.get(item.pascalId)
+    const object = identity.get(item.sceneNodeId)
     if (!object) continue
     if (item.procedural) {
       const groups = new Map<string, Object3D>()
@@ -154,8 +154,8 @@ export function buildGlbLightRegs(
         for (let group = motion; group && group !== object; group = group.parent ?? undefined)
           if (group.userData.proceduralMotion) local.sub(group.position)
         regs.push({
-          key: `${item.pascalId}:procedural:${light.id}`,
-          nodeId: item.pascalId,
+          key: `${item.sceneNodeId}:procedural:${light.id}`,
+          nodeId: item.sceneNodeId,
           object,
           color: light.color,
           distance: light.distance,
@@ -167,7 +167,7 @@ export function buildGlbLightRegs(
           },
           getIntensity: () => light.intensity,
           isOn: () =>
-            useInteractive.getState().procedural[item.pascalId]?.lightsOn ??
+            useInteractive.getState().procedural[item.sceneNodeId]?.lightsOn ??
             useInteractive.getState().lampDefault,
           levelId: findLevelId(object),
         })
@@ -180,8 +180,8 @@ export function buildGlbLightRegs(
     item.interactive.effects.forEach((effect, index) => {
       if (effect.kind !== 'light') return
       regs.push({
-        key: `${item.pascalId}:${index}`,
-        nodeId: item.pascalId,
+        key: `${item.sceneNodeId}:${index}`,
+        nodeId: item.sceneNodeId,
         object,
         color: effect.color,
         distance: effect.distance ?? 0,
@@ -211,14 +211,14 @@ export function buildGlbLightRegs(
           return true
         },
         getIntensity: () => {
-          const values = useInteractive.getState().items[item.pascalId]?.controlValues
+          const values = useInteractive.getState().items[item.sceneNodeId]?.controlValues
           const raw = slider ? ((values?.[sliderIndex] as number) ?? slider.min) : 1
           const fraction =
             slider && slider.max > slider.min ? (raw - slider.min) / (slider.max - slider.min) : 1
           return MathUtils.lerp(effect.intensityRange[0], effect.intensityRange[1], fraction)
         },
         isOn: () => {
-          const values = useInteractive.getState().items[item.pascalId]?.controlValues
+          const values = useInteractive.getState().items[item.sceneNodeId]?.controlValues
           return toggleIndex < 0 || Boolean(values?.[toggleIndex])
         },
         levelId: findLevelId(object),
@@ -232,7 +232,7 @@ export function buildGlbLightRegs(
  * Re-creates the item-driven interactivity the parametric viewer has — pooled
  * lights, ambient animation, and the controls overlay — on top of a baked GLB.
  * Effects come from the DB scene graph (`items`); world transforms come from the
- * baked Object3Ds (`identity`), joined on `pascalId`. Nothing is stamped into
+ * baked Object3Ds (`identity`), joined on `sceneNodeId`. Nothing is stamped into
  * the GLB itself, so the artifact stays integrator-clean.
  */
 export function GlbInteractive({
@@ -243,7 +243,7 @@ export function GlbInteractive({
   items: GlbInteractiveItem[]
   identity: Map<string, Object3D>
   /** Baked animation actions keyed by clip name — ambient item loops play from
-   *  `<pascalId>: loop`. */
+   *  `<sceneNodeId>: loop`. */
   actions: Record<string, AnimationAction | null>
 }) {
   const scene = useThree((state) => state.scene)
@@ -257,19 +257,19 @@ export function GlbInteractive({
   useEffect(() => {
     const store = useInteractive.getState()
     for (const item of items) {
-      store.initItem(item.pascalId, item.interactive, true)
+      store.initItem(item.sceneNodeId, item.interactive, true)
       if (item.scripted) continue
       const lampIndex = item.interactive.effects.some((effect) => effect.kind === 'light')
         ? item.interactive.controls.findIndex((control) => control.kind === 'toggle')
         : -1
       item.interactive.controls.forEach((control, index) => {
         if (control.kind === 'toggle' && index !== lampIndex)
-          store.setControlValue(item.pascalId, index, true)
+          store.setControlValue(item.sceneNodeId, index, true)
       })
     }
     return () => {
       const store = useInteractive.getState()
-      for (const item of items) store.removeItem(item.pascalId)
+      for (const item of items) store.removeItem(item.sceneNodeId)
     }
   }, [items])
 
@@ -285,17 +285,17 @@ export function GlbInteractive({
       <GlbItemLights regs={lightRegs} />
       {animationItems.map((item) =>
         item.scripted ? (
-          <GlbScriptedClips actions={actions} item={item} key={item.pascalId} />
+          <GlbScriptedClips actions={actions} item={item} key={item.sceneNodeId} />
         ) : (
-          <GlbItemAnimation actions={actions} item={item} key={item.pascalId} />
+          <GlbItemAnimation actions={actions} item={item} key={item.sceneNodeId} />
         ),
       )}
       {items
         .filter((item) => item.procedural?.lights.length)
         .map((item) => {
-          const object = identity.get(item.pascalId)
+          const object = identity.get(item.sceneNodeId)
           return object ? (
-            <GlbProceduralEmission item={item} key={item.pascalId} object={object} />
+            <GlbProceduralEmission item={item} key={item.sceneNodeId} object={object} />
           ) : null
         })}
     </>
@@ -308,7 +308,7 @@ function GlbProceduralEmission({ item, object }: { item: GlbInteractiveItem; obj
     const restore = decorateProceduralEmission(object, lights, true)
     const update = () => {
       const on =
-        useInteractive.getState().procedural[item.pascalId]?.lightsOn ??
+        useInteractive.getState().procedural[item.sceneNodeId]?.lightsOn ??
         useInteractive.getState().lampDefault
       const slots = new Set(lights.map((light) => light.emissiveSlot).filter(Boolean))
       for (const mesh of proceduralSlotMeshes(object, slots as Set<string>)) {
@@ -319,7 +319,7 @@ function GlbProceduralEmission({ item, object }: { item: GlbInteractiveItem; obj
     update()
     const unsubscribe = useInteractive.subscribe((state, previous) => {
       if (
-        state.procedural[item.pascalId] !== previous.procedural[item.pascalId] ||
+        state.procedural[item.sceneNodeId] !== previous.procedural[item.sceneNodeId] ||
         state.lampDefault !== previous.lampDefault
       )
         update()
@@ -348,12 +348,12 @@ export type GlbLightReg = PooledLight & {
 
 const _quaternion = new Quaternion()
 
-/** The nearest level-identity ancestor's pascalId, for the level factor. */
+/** The nearest level-identity ancestor's sceneNodeId, for the level factor. */
 function findLevelId(object: Object3D): string | null {
   let cur: Object3D | null = object
   while (cur) {
-    const ud = cur.userData as { kind?: string; pascalId?: string }
-    if (ud.kind === 'level' && ud.pascalId) return ud.pascalId
+    const ud = cur.userData as { kind?: string; sceneNodeId?: string }
+    if (ud.kind === 'level' && ud.sceneNodeId) return ud.sceneNodeId
     cur = cur.parent
   }
   return null
@@ -400,12 +400,12 @@ function GlbItemAnimation({
   item: GlbInteractiveItem
   actions: Record<string, AnimationAction | null>
 }) {
-  const values = useInteractive(useShallow((s) => s.items[item.pascalId]?.controlValues))
+  const values = useInteractive(useShallow((s) => s.items[item.sceneNodeId]?.controlValues))
   const toggleIndex = item.interactive.controls.findIndex((c) => c.kind === 'toggle')
   const isOn = toggleIndex >= 0 ? Boolean(values?.[toggleIndex] ?? true) : true
 
   useEffect(() => {
-    const action = actions[`${item.pascalId}: loop`]
+    const action = actions[`${item.sceneNodeId}: loop`]
     if (!action) return
     action.loop = LoopRepeat
     action.clampWhenFinished = false
@@ -416,7 +416,7 @@ function GlbItemAnimation({
     } else {
       action.stop()
     }
-  }, [actions, item.pascalId, isOn])
+  }, [actions, item.sceneNodeId, isOn])
 
   return null
 }
@@ -433,7 +433,7 @@ function GlbScriptedClips({
   // drei creates each action on first read, once the scene root is mounted, so
   // forward reads instead of copying the actions during render.
   const scriptActions = useMemo(() => {
-    const prefix = `${item.pascalId}: `
+    const prefix = `${item.sceneNodeId}: `
     const forwarded: ScriptedClipActions = {}
     for (const name of Object.keys(actions)) {
       if (!name.startsWith(prefix)) continue
@@ -443,8 +443,8 @@ function GlbScriptedClips({
       })
     }
     return forwarded
-  }, [actions, item.pascalId])
+  }, [actions, item.sceneNodeId])
   return (
-    <ScriptedClips actions={scriptActions} interactive={item.interactive} nodeId={item.pascalId} />
+    <ScriptedClips actions={scriptActions} interactive={item.interactive} nodeId={item.sceneNodeId} />
   )
 }

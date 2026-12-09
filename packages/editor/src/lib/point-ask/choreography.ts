@@ -1,6 +1,6 @@
 // The numbers Point and ask moves by, in one place: the direction's tokens
 // (chat-juice-direction.md), the choreography section of point-and-ask-spec.md, and where the two
-// differ, the prototype's (pascal-builds.html), which the owner played and called the bar.
+// differ, the prototype's (fabrics-builds.html), which the owner played and called the bar.
 
 export const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)'
 export const EASE_IN_OUT = 'cubic-bezier(0.77, 0, 0.175, 1)'

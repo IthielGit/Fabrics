@@ -248,7 +248,7 @@ describe('room assembly geometry', () => {
     const room = roomAt(new RoomSelectionIndex(levelId).update(nodes), [2, 2])
     const meshes = room.boundaryWallIds.map((id) => {
       const mesh = new Mesh(new BoxGeometry(), new MeshBasicMaterial())
-      mesh.userData = { batched: true, pascalId: id }
+      mesh.userData = { batched: true, sceneNodeId: id }
       sceneRegistry.nodes.set(id, mesh)
       return {
         mesh,

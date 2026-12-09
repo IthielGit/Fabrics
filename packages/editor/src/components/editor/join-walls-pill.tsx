@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { Link2 } from 'lucide-react'
 
 /**
@@ -19,7 +19,7 @@ export function JoinWallsPill({
   onJoin: () => void
   refusal: string | null
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <div
       className="pointer-events-auto flex items-center gap-1 whitespace-nowrap rounded-full border border-border bg-background/95 p-1 text-xs shadow-xl backdrop-blur-md"

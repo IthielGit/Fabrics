@@ -11,7 +11,7 @@ import { cn } from './../../../lib/utils'
 import useEditor from './../../../store/use-editor'
 import { CameraActions } from './camera-actions'
 import { ControlModes } from './control-modes'
-import { FollowPascalPill } from './follow-pascal-pill'
+import { FollowAgentPill } from './follow-agent-pill'
 import { type ActionMenuPlacement, ActionMenuPlacementProvider } from '@fabrics/viewer/ui'
 import { SecondaryToggles } from './view-toggles'
 
@@ -64,7 +64,7 @@ export function ActionMenu({
   return (
     <ActionMenuPlacementProvider value={effectivePlacement}>
       <TooltipProvider>
-        <FollowPascalPill />
+        <FollowAgentPill />
         <motion.div
           data-surface="tool-dock"
           className={cn(

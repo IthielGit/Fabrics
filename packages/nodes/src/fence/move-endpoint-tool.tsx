@@ -6,7 +6,7 @@ import {
   formatAngleRadians,
   type GridEvent,
   getWallCurveLength,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
   type WallNode,
 } from '@fabrics/core'
@@ -96,7 +96,7 @@ function pickAngleLabel(args: {
 }
 
 export const MoveFenceEndpointTool: React.FC<{ target: MovingFenceEndpoint }> = ({ target }) => {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const fenceId = target.fence.id
   const endpoint = target.endpoint
   const initialPoint: FencePlanPoint =

@@ -1,6 +1,6 @@
 /**
  * Gate G4 (M21, 21.8) : les critères d'acceptation de `docs/03-ROADMAP.md`, réunis ici. Tout passe
- * par la scène Pascal, comme un vrai projet.
+ * par la scène Fabrics, comme un vrai projet.
  *
  * Ouverture qui dépasse du mur (option A choisie par l'utilisateur le 2026-11-24, critère précisé
  * dans le roadmap) : en longueur, rejet sans déduction (décision 1 d'EDGE-01) ; en hauteur, seule la

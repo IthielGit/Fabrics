@@ -32,7 +32,7 @@ function dispose(group: ReturnType<typeof buildBathtubGeometry>) {
         ? object.material
         : [object.material]
       for (const material of materials)
-        if (!material.userData.__pascalCachedMaterial) material.dispose()
+        if (!material.userData.__fabricsCachedMaterial) material.dispose()
     }
   })
 }

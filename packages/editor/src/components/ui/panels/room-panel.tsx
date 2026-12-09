@@ -6,8 +6,8 @@ import {
   area,
   runAsSingleSceneHistoryStep,
   useScene,
-  type ZoneNode, usePascalI18n,
-  type PascalI18n,
+  type ZoneNode, useEditorI18n,
+  type EditorI18n,
   useLocale,
 } from '@fabrics/core'
 import { type SceneChanges, setRoomFloorScript } from '@fabrics/core/agent-operations'
@@ -68,7 +68,7 @@ import { localizedRoomNameSections } from '../../../lib/room-name-messages'
 export function roomKicker(
   nodes: Record<string, AnyNode>,
   zoneId: string,
-  i18n: PascalI18n,
+  i18n: EditorI18n,
   locale: string,
   options: { mezzanine?: boolean; open?: boolean } = {},
 ): string {
@@ -103,7 +103,7 @@ export function RoomPanel({
   room: RoomSelectionRecord
   onClose?: () => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const locale = useLocale()
   const nodes = useScene((state) => state.nodes)
   const catalogVersion = i18n.getVersion()
@@ -156,7 +156,7 @@ export function RoomPanel({
  * needs no closed outline — its name, its unit, deleting it.
  */
 export function OpenRoomPanel({ zoneId, onClose }: { zoneId: string; onClose: () => void }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const locale = useLocale()
   const nodes = useScene((state) => state.nodes)
   const catalogVersion = i18n.getVersion()
@@ -214,7 +214,7 @@ export function OpenRoomPanel({ zoneId, onClose }: { zoneId: string; onClose: ()
 
 /** "Unit: Flat A ›" — which unit the room belongs to; change it, add it to one, or take it out. */
 export function RoomUnitRow({ zoneId }: { zoneId: string }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const nodes = useScene((scene) => scene.nodes)
   const { buildingId, units, current } = useMemo(() => zoneUnits(nodes, zoneId), [nodes, zoneId])
   if (!buildingId) return null
@@ -309,7 +309,7 @@ export function ScriptedFinishRow({
   remove,
   ...attributes
 }: { sha: string; remove: () => SceneChanges | undefined } & Record<`data-${string}`, string>) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [code, setCode] = useState<{ sha: string; text: string } | null>(null)
   const [open, setOpen] = useState(false)
   const unreadable = i18n._({
@@ -363,7 +363,7 @@ export function ScriptedFinishRow({
 
 /** "2 doors · 3 windows" (the level is in the kicker). */
 function RoomSubline({ room }: { room: RoomSelectionRecord }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const counts = useScene((scene) => {
     const walls = new Set(room.boundaryWallIds)
     let doors = 0
@@ -403,7 +403,7 @@ function ringPerimeter(ring: readonly (readonly [number, number])[]) {
 
 /** Area, perimeter and inside height, in the user's units. */
 function RoomStats({ room }: { room: RoomSelectionRecord }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const unit = useViewer((s) => s.unit)
   const metricNotation = useViewer((s) => s.metricNotation)
   const nodes = useScene((scene) => scene.nodes)
@@ -444,7 +444,7 @@ function RoomStats({ room }: { room: RoomSelectionRecord }) {
  * it when there is headroom. No walls of its own, so no walls row.
  */
 function MezzanineRows({ room }: { room: RoomSelectionRecord }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const zoneId = room.zoneId
   const nodes = useScene((scene) => scene.nodes)
   const unit = useViewer((s) => s.unit)
@@ -545,7 +545,7 @@ function MezzanineRows({ room }: { room: RoomSelectionRecord }) {
  * the label tint, never a finish (finishes are painted).
  */
 function RoomColorDot({ zoneId }: { zoneId: string }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const color = useScene((state) => {
     const zone = state.nodes[zoneId as AnyNodeId]
     return zone?.type === 'zone' ? zone.color : undefined
@@ -579,7 +579,7 @@ function RoomName({
   sections: readonly RoomNameSection[]
   mezzanine: boolean
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const nodes = useScene((state) => state.nodes)
   // The field shows the name in the UI language; the scene keeps what was stored.
   const display = displayRoomName(name, i18n)
@@ -868,7 +868,7 @@ function RoomName({
 }
 
 function RoomNameOptionLabel({ option }: { option: RoomNameOption }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   if (option.kind === 'typed') {
     return (
       <span className="min-w-0 flex-1 truncate">

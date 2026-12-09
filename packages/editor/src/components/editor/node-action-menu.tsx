@@ -1,7 +1,7 @@
 'use client'
 
 import { Icon } from '@iconify/react'
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import {
   Copy,
   Group,
@@ -69,7 +69,7 @@ export function NodeActionMenu({
   deleteLabel,
   deleteDisabledReason,
 }: NodeActionMenuProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <div
       className="pointer-events-auto flex items-center gap-1 rounded-lg border border-border bg-background/95 p-1 shadow-xl backdrop-blur-md"

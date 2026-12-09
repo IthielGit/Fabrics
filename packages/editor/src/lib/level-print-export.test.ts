@@ -288,9 +288,9 @@ describe('per-level print STL export', () => {
   test('uses the asynchronous shell compiler before exporting a level part', async () => {
     const root = new THREE.Group()
     const building = new THREE.Group()
-    building.userData = { pascalId: 'building_roof-print' }
+    building.userData = { sceneNodeId: 'building_roof-print' }
     const level = new THREE.Group()
-    level.userData = { pascalId: 'level_roof-print' }
+    level.userData = { sceneNodeId: 'level_roof-print' }
     const roof = RoofSegmentNode.parse({
       id: 'rseg_level-print',
       parentId: 'level_roof-print',
@@ -305,7 +305,7 @@ describe('per-level print STL export', () => {
       shingleThickness: 0.05,
     })
     const roofRoot = new THREE.Group()
-    roofRoot.userData = { pascalId: roof.id }
+    roofRoot.userData = { sceneNodeId: roof.id }
     roofRoot.add(new THREE.Mesh(generateRoofSegmentGeometry(roof)))
     root.add(building)
     building.add(level)
@@ -420,7 +420,7 @@ describe('per-level print STL export', () => {
     const items = asArray<Record<string, string>>(model.build.item)
     const metadata = asArray<Record<string, string>>(model.metadata)
     const partManifest = JSON.parse(
-      metadata.find((entry) => entry.name === 'Pascal.PartManifest')!['#text']!,
+      metadata.find((entry) => entry.name === 'Fabrics.PartManifest')!['#text']!,
     ) as Array<{
       name: string
       vertexStart: number
@@ -437,7 +437,7 @@ describe('per-level print STL export', () => {
 
     expect(Object.keys(files)).toEqual(['[Content_Types].xml', '_rels/.rels', '3D/3dmodel.model'])
     expect(model.unit).toBe('millimeter')
-    expect(object.name).toBe('Pascal level parts')
+    expect(object.name).toBe('Fabrics level parts')
     expect(partManifest.map((part) => part.name)).toEqual([
       '00 Plinth',
       '01 Ground & Entry',

@@ -78,7 +78,7 @@ import {
 
 describe('Streetscape plugin manifest', () => {
   test('exports the stable plugin identity and node kinds', () => {
-    expect(streetscapePlugin.id).toBe('pascal:streetscape')
+    expect(streetscapePlugin.id).toBe('fabrics:streetscape')
     expect(streetscapePlugin.apiVersion).toBe(1)
     expect(streetscapePlugin.nodes?.map((definition) => definition.kind)).toEqual([
       'streetscape:road-network',
@@ -689,7 +689,7 @@ describe('Streetscape plugin manifest', () => {
     }
   })
 
-  test('registers the architectural wall arm as a Pascal wall-hosted node', () => {
+  test('registers the architectural wall arm as a Fabrics wall-hosted node', () => {
     const definition = streetscapePlugin.nodes?.find(
       (candidate) => candidate.kind === 'streetscape:wall-arm-light',
     ) as any
@@ -701,7 +701,7 @@ describe('Streetscape plugin manifest', () => {
     )).toBe(false)
   })
 
-  test('registers the wall pack as a cursor-positioned Pascal wall-hosted node', () => {
+  test('registers the wall pack as a cursor-positioned Fabrics wall-hosted node', () => {
     const definition = streetscapePlugin.nodes?.find(
       (candidate) => candidate.kind === 'streetscape:wall-pack-light',
     ) as any
@@ -721,7 +721,7 @@ describe('Streetscape plugin manifest', () => {
     expect(definition?.capabilities.floorPlaced.applies(attached)).toBe(false)
   })
 
-  test('registers the tunnel luminaire as a Pascal ceiling-hosted node', () => {
+  test('registers the tunnel luminaire as a Fabrics ceiling-hosted node', () => {
     const definition = streetscapePlugin.nodes?.find(
       (candidate) => candidate.kind === 'streetscape:tunnel-luminaire',
     ) as any
@@ -743,7 +743,7 @@ describe('Streetscape plugin manifest', () => {
     expect(heightField?.visibleIf(attached)).toBe(false)
   })
 
-  test('registers the canopy light as a compact Pascal ceiling-hosted node', () => {
+  test('registers the canopy light as a compact Fabrics ceiling-hosted node', () => {
     const definition = streetscapePlugin.nodes?.find(
       (candidate) => candidate.kind === 'streetscape:canopy-soffit-light',
     ) as any

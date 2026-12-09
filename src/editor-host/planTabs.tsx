@@ -1,0 +1,76 @@
+import { BuildTab } from '@shell/BuildTab'
+import { Hammer, Layers, Package, Palette, Settings } from 'lucide-react'
+import type { ComponentType, ReactNode } from 'react'
+import type { Translate } from '../i18n/useT'
+import PaintPanel from './PaintPanel'
+import { BuiltInPanel, EditorItemsPanel } from './PlanTabPanels'
+
+export interface PlanTab {
+  id: string
+  label: string
+  icon: ReactNode
+  mobileIcon: ReactNode
+  mobileDefaultSnap?: number
+  component: ComponentType
+}
+
+/** Icône d'onglet de Fabrics (fichiers `public/icons` de Fabrics, servis par Fabrics). */
+function railIcon(name: string): ReactNode {
+  return <img alt="" className="h-8 w-8 object-contain" height={32} src={`/icons/${name}.webp`} width={32} />
+}
+
+/**
+ * Onglets de la barre latérale de Fabrics (M19 A5), d'après `scene-loader.tsx` de Fabrics : Scène,
+ * Peinture, Objets et Paramètres (rendu, animation de construction, sons…). Les onglets de Fabrics
+ * (Métrés, Commentaires, Historique) se placent entre Objets et Paramètres.
+ * « Construire » (M19 B1) : palette d'outils de l'application Fabrics reprise telle quelle (murs,
+ * dalles, plafonds, toits, escaliers, portes, fenêtres, cotes, terrain…), sans outil Fabrics en double.
+ */
+export function planTabs(t: Translate): { leading: PlanTab[]; trailing: PlanTab[] } {
+  return {
+    leading: [
+      {
+        id: 'site',
+        label: t('planEditor.tabScene'),
+        icon: railIcon('scene'),
+        mobileIcon: <Layers className="h-5 w-5" />,
+        mobileDefaultSnap: 0.5,
+        component: BuiltInPanel,
+      },
+      {
+        id: 'build',
+        label: t('planEditor.tabBuild'),
+        icon: railIcon('build'),
+        mobileIcon: <Hammer className="h-5 w-5" />,
+        mobileDefaultSnap: 0.5,
+        component: BuildTab,
+      },
+      {
+        id: 'paint',
+        label: t('planEditor.tabPaint'),
+        icon: railIcon('paint'),
+        mobileIcon: <Palette className="h-5 w-5" />,
+        mobileDefaultSnap: 0.5,
+        component: PaintPanel,
+      },
+      {
+        id: 'items',
+        label: t('planEditor.tabItems'),
+        icon: railIcon('couch'),
+        mobileIcon: <Package className="h-5 w-5" />,
+        mobileDefaultSnap: 0.5,
+        component: EditorItemsPanel,
+      },
+    ],
+    trailing: [
+      {
+        id: 'settings',
+        label: t('planEditor.tabSettings'),
+        icon: railIcon('settings'),
+        mobileIcon: <Settings className="h-5 w-5" />,
+        mobileDefaultSnap: 0.5,
+        component: BuiltInPanel,
+      },
+    ],
+  }
+}

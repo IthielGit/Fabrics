@@ -4,7 +4,7 @@ import { Icon as IconifyIcon } from '@iconify/react'
 import {
   getMeasurementDisplayDefaults,
   type MessageDescriptor,
-  usePascalI18n,
+  useEditorI18n,
 } from '@fabrics/core'
 import {
   DaylightMenu,
@@ -72,7 +72,7 @@ const TOOLBAR_BTN =
   'flex w-8 items-center justify-center text-muted-foreground/80 transition-colors hover:bg-white/8 hover:text-foreground/90'
 
 function requestWalkthroughPointerLock() {
-  const canvas = document.querySelector<HTMLCanvasElement>('[data-pascal-viewer-3d] canvas')
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-fabrics-viewer-3d] canvas')
   if (!canvas) return
 
   if (!canvas.hasAttribute('tabindex')) {
@@ -179,7 +179,7 @@ const FLOORPLAN_MODE_OPTIONS = [
 ] as const
 
 function CollapseSidebarButton() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const isCollapsed = useSidebarStore((state) => state.isCollapsed)
   const setIsCollapsed = useSidebarStore((state) => state.setIsCollapsed)
 
@@ -218,7 +218,7 @@ function CollapseSidebarButton() {
 }
 
 function LevelModeToggle() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const levelMode = useViewer((state) => state.levelMode)
   const setLevelMode = useViewer((state) => state.setLevelMode)
   const isDefault = levelMode === 'stacked' || levelMode === 'manual'
@@ -270,7 +270,7 @@ function LevelModeToggle() {
 }
 
 function WallModeToggle() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const wallMode = useViewer((state) => state.wallMode)
   const setWallMode = useViewer((state) => state.setWallMode)
   const config = wallModeConfig[wallMode] ?? wallModeConfig.cutaway!
@@ -400,7 +400,7 @@ function ShownIcon({ shown }: { shown: boolean }) {
 }
 
 function DisplayMenu() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const layout = displayMenuLayout(useEditor(visibleScene))
   const levelId = useViewer((state) => state.selection.levelId)
   const { shown: showCeilings, setShown: setShowCeilings } = useCeilingsSetting(levelId)
@@ -852,7 +852,7 @@ function DisplayMenu() {
 }
 
 function WalkthroughButton() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const isFirstPersonMode = useEditor((state) => state.isFirstPersonMode)
   const setFirstPersonMode = useEditor((state) => state.setFirstPersonMode)
   const handleClick = useCallback(() => {
@@ -882,7 +882,7 @@ function WalkthroughButton() {
 }
 
 function PreviewButton() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <ToolbarTooltip
       label={i18n._({ id: 'app.viewerToolbar.previewMode', message: 'Preview mode' })}
@@ -950,7 +950,7 @@ export function EditorViewerToolbarRight({
   vrDisabled?: boolean
   vrLabel?: string
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const label =
     vrLabel ??
     (vrActive

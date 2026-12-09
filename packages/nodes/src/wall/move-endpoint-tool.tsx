@@ -14,7 +14,7 @@ import {
   resolveMovedWallSupportSlabPatch,
   runAsSingleSceneHistoryStep,
   useLiveNodeOverrides,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
   type WallNode,
 } from '@fabrics/core'
@@ -185,7 +185,7 @@ function getLinkedWallUpdates(
 }
 
 export const MoveWallEndpointTool: React.FC<{ target: MovingWallEndpoint }> = ({ target }) => {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const previousGridPosRef = useRef<WallPlanPoint | null>(null)
   const altPressedRef = useRef(false)
   const nodeIdRef = useRef(target.wall.id)

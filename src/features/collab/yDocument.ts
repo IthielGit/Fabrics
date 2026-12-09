@@ -132,7 +132,7 @@ export function applyDocumentDiff(
 }
 
 /** Écrit les clés d'un objet « plat » (une valeur JSON par clé) qui diffèrent de `previous`.
- * Partagée avec la scène Pascal (`scene/yScene.ts`, M18). */
+ * Partagée avec la scène Fabrics (`scene/yScene.ts`, M18). */
 export function syncFlatMap(map: Y.Map<Json>, previous: object | undefined, next: object | undefined): void {
   const before = (previous ?? {}) as Record<string, Json>
   const after = (next ?? {}) as Record<string, Json>

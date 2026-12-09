@@ -3,7 +3,7 @@
  *
  * Runs a full MCP client/server pair over the in-memory transport inside a
  * single Bun process. Useful for agent frameworks and tests that want to
- * drive Pascal without spawning a subprocess.
+ * drive Fabrics without spawning a subprocess.
  *
  * Compile with the package's `tsc --build`, or run directly with Bun:
  *
@@ -11,14 +11,14 @@
  */
 
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
-import { createPascalMcpServer, SceneBridge } from '@fabrics/mcp'
+import { createFabricsMcpServer, SceneBridge } from '@fabrics/mcp'
 
 async function main(): Promise<void> {
   // 1. Spin up the headless bridge. `loadDefault()` seeds a Site → Building →
   //    Level stack so the client has something to query immediately.
   const bridge = new SceneBridge()
   bridge.loadDefault()
-  const server = createPascalMcpServer({ bridge })
+  const server = createFabricsMcpServer({ bridge })
 
   // 2. Link the server to an in-memory client. Exactly the same API surface
   //    as the stdio / HTTP transports, but without any process boundary.

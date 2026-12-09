@@ -421,7 +421,7 @@ function paintVertexColorAtlasPage(
 
   context.putImageData(image, 0, 0)
   const texture = new THREE.CanvasTexture(canvas)
-  texture.name = 'pascal_vertex_color_atlas'
+  texture.name = 'fabrics_vertex_color_atlas'
   texture.channel = VERTEX_COLOR_UV_CHANNEL
   texture.colorSpace = THREE.SRGBColorSpace
   texture.flipY = true
@@ -519,7 +519,7 @@ function bakeVertexColors(root: THREE.Object3D, preserveDeformations = false): b
     const originalGeometry = mesh.geometry
     const baked = buildVertexColorAtlas(originalGeometry, materials, relocatedUvChannel)
     mesh.geometry = baked.geometry
-    if (baked.clampedHdr) mesh.userData.pascalHdrVertexColor = 'clamped-to-portable-range'
+    if (baked.clampedHdr) mesh.userData.fabricsHdrVertexColor = 'clamped-to-portable-range'
     clampedHdr ||= baked.clampedHdr
     const relocatedTextures = new Map<THREE.Texture, THREE.Texture>()
     const converted = baked.pages.flatMap((page) => {
@@ -976,7 +976,7 @@ export function normalizeViewerArtifactMaterials(
 
 /** Where the portable GLB conversion parks the authored opacity of glass it
  * rewrote as transmission, so formats without transmission can fall back. */
-export const GLASS_OPACITY_USERDATA = 'pascalGlassOpacity'
+export const GLASS_OPACITY_USERDATA = 'fabricsGlassOpacity'
 
 function cloneMaterialForUsdz(material: THREE.Material): THREE.Material {
   const clone = material.clone()

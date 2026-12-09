@@ -374,7 +374,7 @@ function mergeLevel(levelId: string, excludedNodeIds: ReadonlySet<string> = EMPT
 
     const mesh = new Mesh(batch.geometry, canonical)
     mesh.name = 'wall-batch'
-    mesh.userData.pascalExport = 'strip'
+    mesh.userData.fabricsExport = 'strip'
     mesh.castShadow = true
     mesh.receiveShadow = true
     mesh.matrixAutoUpdate = false

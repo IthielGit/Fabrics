@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { ANIMATION_SPEEDS, type AnimationSpeed, normalizeAnimationSpeed } from '@fabrics/viewer'
 import useConstructionReveal from '../../../../../store/use-construction-reveal'
 import { SegmentedControl } from '../../../controls/segmented-control'
@@ -9,7 +9,7 @@ const label = (speed: AnimationSpeed) => `×${speed}`
 
 /** How fast what the AI builds plays: ×0.5 to ×2, for the Full and Framing animations and their undo. */
 export function AnimationSpeedSetting() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const level = useConstructionReveal((state) => state.level)
   const speed = useConstructionReveal((state) => state.speed)
   const setSpeed = useConstructionReveal((state) => state.setSpeed)

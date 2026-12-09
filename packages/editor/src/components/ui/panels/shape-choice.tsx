@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { Pentagon, Square } from 'lucide-react'
 import { cn } from '../../../lib/utils'
 
@@ -33,7 +33,7 @@ export function ShapeChoice({
   /** `data-shape-choice` hook for tests and proofs. */
   data?: string
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <div
       className={cn('flex min-h-7 flex-wrap items-center justify-between gap-2', className)}

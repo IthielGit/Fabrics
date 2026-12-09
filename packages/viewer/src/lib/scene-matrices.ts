@@ -58,7 +58,7 @@ type Memo = {
 }
 type Memoized = Object3D & { [MEMO]?: Memo }
 
-const MEMO = Symbol('pascal:scene-matrices')
+const MEMO = Symbol('fabrics:scene-matrices')
 
 type ShadowLight = Light & { shadow?: LightShadow }
 

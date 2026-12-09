@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@fabrics/viewer/ui'
 import type { MouseEventHandler, ReactNode } from 'react'
 import { toolHintKey } from '../../i18n/node-messages'
@@ -39,7 +39,7 @@ export function ActionMenuButton({
   pressed?: boolean
   children: ReactNode
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <Tooltip>
       <TooltipTrigger asChild>

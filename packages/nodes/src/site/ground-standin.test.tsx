@@ -105,7 +105,7 @@ test.each([false, true])(
     nodeRegistry._register({
       kind: 'site',
       schemaVersion: 1,
-      extensions: { 'pascal:viewer': { family: 'site' } },
+      extensions: { 'fabrics:viewer': { family: 'site' } },
     } as never)
     setHouse(false)
     showGroundFloor()
@@ -125,7 +125,7 @@ test.each([false, true])(
         await act(async () => useViewer.setState({ sectionEnabled, xrayFamily: null }))
         await renderer.advanceFrames(2, 0.05)
         const ground = siteGround()
-        const horizon = ground.solid.find((mesh) => mesh.userData.pascalExport === 'strip')!
+        const horizon = ground.solid.find((mesh) => mesh.userData.fabricsExport === 'strip')!
         const veil = ground.veil.find(
           (mesh) => (mesh as Mesh).geometry === (horizon as Mesh).geometry,
         )!
@@ -283,7 +283,7 @@ test.each(['x', 'y', 'z'] as const)(
         ),
       ).toBeLessThan(0)
       const ground = surfaces(scene, 'solid')
-      const horizon = ground.filter((mesh) => mesh.userData.pascalExport === 'strip')
+      const horizon = ground.filter((mesh) => mesh.userData.fabricsExport === 'strip')
       expect(horizon).toHaveLength(1)
       expect(horizon.every((mesh) => !isInside(mesh))).toBe(true)
       expect(
@@ -298,7 +298,7 @@ test.each(['x', 'y', 'z'] as const)(
       await act(async () => useViewer.getState().setExporting(true))
       // The exporter clones the model root after this commit, with the full lot under its site.
       const exportedGround = surfaces(scope, 'solid').filter(
-        (mesh) => mesh.userData.pascalExport !== 'strip',
+        (mesh) => mesh.userData.fabricsExport !== 'strip',
       )
       expect(exportedGround).toHaveLength(1)
       await act(async () => useViewer.getState().setExporting(false))
@@ -328,7 +328,7 @@ test('default site surfaces keep the original parent chain and child order', asy
         path,
         kind: object.type,
         ground: object.userData[SITE_GROUND],
-        export: object.userData.pascalExport,
+        export: object.userData.fabricsExport,
         order: object.renderOrder,
       })
       object.children.forEach((child, i) => {

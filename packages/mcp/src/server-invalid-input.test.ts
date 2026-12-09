@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Client, InMemoryTransport } from '@modelcontextprotocol/client'
 import { SceneBridge } from './bridge/scene-bridge'
-import { createPascalMcpServer } from './server'
+import { createFabricsMcpServer } from './server'
 import { SqliteSceneStore } from './storage/sqlite-scene-store'
 
 // Arguments a schema rejects are refused with a code, as the chat refuses them (invalid_input):
@@ -16,9 +16,9 @@ describe('arguments a tool’s schema rejects', () => {
     bridge.setScene({}, [])
     bridge.loadDefault()
     const store = new SqliteSceneStore({
-      databasePath: join(mkdtempSync(join(tmpdir(), 'pascal-mcp-invalid-')), 'pascal.db'),
+      databasePath: join(mkdtempSync(join(tmpdir(), 'fabrics-mcp-invalid-')), 'fabrics.db'),
     })
-    const server = createPascalMcpServer({ bridge, store })
+    const server = createFabricsMcpServer({ bridge, store })
     const [serverTransport, clientTransport] = InMemoryTransport.createLinkedPair()
     const client = new Client({ name: 'invalid-input-test', version: '0.0.0' })
     await Promise.all([server.connect(serverTransport), client.connect(clientTransport)])

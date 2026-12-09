@@ -215,7 +215,7 @@ function addSolid(
   const mesh = new THREE.Mesh(geometry)
   mesh.name = `print-wall-solid-${index}`
   mesh.position.set((joinedLeft + joinedRight) / 2, (bottom + top) / 2, 0)
-  mesh.userData = { pascalId: wallId }
+  mesh.userData = { sceneNodeId: wallId }
   root.add(mesh)
 }
 
@@ -283,7 +283,7 @@ export function buildPrintableWallSolids(
 
   const root = new THREE.Group()
   root.name = 'print-wall-solids'
-  root.userData = { pascalId: node.id }
+  root.userData = { sceneNodeId: node.id }
   root.position.set(node.start[0], 0, node.start[1])
   root.rotation.y = -Math.atan2(dz, dx)
 

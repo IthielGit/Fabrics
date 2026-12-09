@@ -6,7 +6,7 @@ import {
   emitter,
   roomFloorElevation,
   sceneRegistry,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
   type ZoneNode,
 } from '@fabrics/core'
@@ -150,7 +150,7 @@ function RoomPill({
   view: '2d' | '3d'
   elements: Map<string, HTMLElement>
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const zone = useLabelZone(entry.zoneId)
   // A pill that disappears under the cursor (its click selected something)
   // fires no leave: end the hover it set.
@@ -172,7 +172,7 @@ function RoomPill({
 }
 
 function RoomDetail({ entry, view }: { entry: RoomLabelEntry; view: '2d' | '3d' }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const zone = useLabelZone(entry.zoneId)
   if (!zone) return null
   return (

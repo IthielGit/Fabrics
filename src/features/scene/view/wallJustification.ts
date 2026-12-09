@@ -1,5 +1,5 @@
 /**
- * Murs de Pascal tracés « face extérieure sur le trait » (correctif du 2026-12-04) : le trait enregistré
+ * Murs de Fabrics tracés « face extérieure sur le trait » (correctif du 2026-12-04) : le trait enregistré
  * (`start` → `end`) est alors une face du mur, et son corps est d'un seul côté (`justification` `a` ou
  * `b`). La vue de Fabrics, ses métrés et ses exports lisent un mur à son axe : on décale le trait d'une
  * demi-épaisseur pour la vue (`getWallBodyCenterOffset` du moteur, U5c B7), et on fait l'inverse quand

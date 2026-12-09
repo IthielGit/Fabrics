@@ -17,8 +17,8 @@ import {
 import LoginPage from './pages/LoginPage'
 import { useAuthStore } from './stores/authStore'
 
-/** Anciennes adresses (essai de Pascal en A2, ancien éditeur) : tout plan s'ouvre à `/p/:projectId`. */
-function PascalRedirect() {
+/** Anciennes adresses (essai de Fabrics en A2, ancien éditeur) : tout plan s'ouvre à `/p/:projectId`. */
+function PlanRedirect() {
   const { projectId = '' } = useParams()
   return <Navigate to={`/p/${encodeURIComponent(projectId)}`} replace />
 }
@@ -35,9 +35,9 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/reglages" element={<SettingsPage />} />
           <Route path="/p/:projectId" element={<ProjectPage />} />
-          {/* Ancienne adresse de secours de l'ancien éditeur : une seule version, celle de Pascal. */}
-          <Route path="/p/:projectId/ancien" element={<PascalRedirect />} />
-          <Route path="/p/:projectId/pascal" element={<PascalRedirect />} />
+          {/* Ancienne adresse de secours de l'ancien éditeur : une seule version, celle de Fabrics. */}
+          <Route path="/p/:projectId/ancien" element={<PlanRedirect />} />
+          <Route path="/p/:projectId/pascal" element={<PlanRedirect />} />
           <Route path="/p/:projectId/versions/:versionId" element={<VersionPreviewPage />} />
           <Route path="/i/:token" element={<InvitePage />} />
           <Route path="/prix" element={<PriceLibraryPage />} />

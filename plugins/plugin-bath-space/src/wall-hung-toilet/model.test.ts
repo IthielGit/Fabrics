@@ -13,7 +13,7 @@ function dispose(root: ReturnType<typeof buildWallHungToiletGeometry>) {
       o.geometry.dispose()
       if (
         !Array.isArray(o.material) &&
-        !o.material.userData.__pascalCachedMaterial
+        !o.material.userData.__fabricsCachedMaterial
       )
         o.material.dispose()
     }

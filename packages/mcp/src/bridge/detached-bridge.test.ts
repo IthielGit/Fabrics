@@ -24,7 +24,7 @@ import {
   WallNode,
 } from '@fabrics/core/schema'
 import { createSceneOperations, type SceneOperations } from '../operations'
-import { createPascalMcpServer } from '../server'
+import { createFabricsMcpServer } from '../server'
 import { SqliteSceneStore } from '../storage/sqlite-scene-store'
 import type { GeometryScriptHost } from '../tools/add-object'
 import { registerSharedTools } from '../tools/shared-tools'
@@ -59,7 +59,7 @@ function detached(effectId: string, from: SceneSnapshot = snapshot()) {
   })
 }
 
-async function connect(server: ReturnType<typeof createPascalMcpServer>) {
+async function connect(server: ReturnType<typeof createFabricsMcpServer>) {
   const [serverTransport, clientTransport] = InMemoryTransport.createLinkedPair()
   const client = new Client({ name: 'test-client', version: '0.0.0' })
   await Promise.all([server.connect(serverTransport), client.connect(clientTransport)])
@@ -163,7 +163,7 @@ describe('every MCP tool on a detached scene', () => {
         beyond: 'none: the test places what the request names.',
       },
     })
-    const client = await connect(createPascalMcpServer({ bridge, geometryScripts: host }))
+    const client = await connect(createFabricsMcpServer({ bridge, geometryScripts: host }))
     const calls = [
       ['create_unit', { buildingId: 'building_b', name: 'Flat' }],
       ['create_roof', { levelId: 'level_g', width: 6, depth: 4 }],
@@ -269,7 +269,7 @@ describe('SceneOperations without runInScene', () => {
     }) as SceneOperations
     const bridge = new SceneBridge()
     bridge.setScene(snapshot().nodes as never, snapshot().rootNodeIds as never)
-    const client = await connect(createPascalMcpServer({ bridge, operations: custom }))
+    const client = await connect(createFabricsMcpServer({ bridge, operations: custom }))
     const result = await client.callTool({
       name: 'add_wall',
       arguments: { levelId: 'level_g', start: [0, 0], end: [3, 0] },
@@ -374,7 +374,7 @@ describe('SceneBridge writes on a detached scene', () => {
 
   test('so does an MCP tool call: recording what it made reads no more of the scene', async () => {
     await readsOf(async (bridge) => {
-      const client = await connect(createPascalMcpServer({ bridge }))
+      const client = await connect(createFabricsMcpServer({ bridge }))
       const result = await client.callTool({
         name: 'apply_patch',
         arguments: { patches: [{ op: 'update', id: 'item_a', data: { name: 'North' } }] },
@@ -389,7 +389,7 @@ describe('SceneBridge export', () => {
     const base = {
       ...snapshot(),
       materials: { mat_red: { id: 'mat_red', name: 'Red', material: { color: '#ff0000' } } },
-      installedPlugins: ['pascal:test'],
+      installedPlugins: ['fabrics:test'],
     } as unknown as SceneSnapshot
     const scene = detached('effect_export', base)
     const exported = new SceneBridge({ runtime: scene }).exportJSON() as Record<string, unknown>
@@ -403,11 +403,11 @@ describe('SceneBridge export', () => {
 
 describe('store-only operations', () => {
   test('serve their tools: the scene scope needs no bridge', async () => {
-    const directory = mkdtempSync(join(tmpdir(), 'pascal-store-only-'))
+    const directory = mkdtempSync(join(tmpdir(), 'fabrics-store-only-'))
     const operations = createSceneOperations({
-      store: new SqliteSceneStore({ databasePath: join(directory, 'pascal.db') }),
+      store: new SqliteSceneStore({ databasePath: join(directory, 'fabrics.db') }),
     })
-    const client = await connect(createPascalMcpServer({ bridge: new SceneBridge(), operations }))
+    const client = await connect(createFabricsMcpServer({ bridge: new SceneBridge(), operations }))
     const result = await client.callTool({ name: 'list_scenes', arguments: {} })
     expect(result.isError, JSON.stringify(result.content)).toBeFalsy()
   })

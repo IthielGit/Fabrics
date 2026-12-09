@@ -10,7 +10,7 @@ import {
   type RoofSegmentNode,
   sceneRegistry,
   useLiveNodeOverrides,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -60,7 +60,7 @@ const CHIMNEY_STYLE_LABELS: Record<ChimneyPresetKey, MessageDescriptor> = {
 }
 
 export default function ChimneyPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [chimneyType, setChimneyType] = useState<ChimneyType>('cap')
   const selectedId = useViewer((s) => s.selection.selectedIds[0])
   const setSelection = useViewer((s) => s.setSelection)

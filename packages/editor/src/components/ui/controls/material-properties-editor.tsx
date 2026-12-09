@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import type { MaterialProperties, MaterialSchema } from '@fabrics/core'
 import { Input } from '../primitives/input'
 import { SliderControl } from './slider-control'
@@ -21,7 +21,7 @@ export function MaterialPropertiesEditor({
   value: MaterialSchema
   onChange: (next: MaterialSchema) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const currentProps = value.properties ?? DEFAULT_MATERIAL_PROPERTIES
 
   const updateMaterial = (

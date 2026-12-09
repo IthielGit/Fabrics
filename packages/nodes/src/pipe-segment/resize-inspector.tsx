@@ -3,14 +3,14 @@ import {
   type AnyNodeId,
   formatNumber,
   type PipeSegmentNode,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { useState } from 'react'
 import { resizePipe } from './resize-operation'
 
 export default function PipeResizeInspector({ node }: { node: PipeSegmentNode }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [diameter, setDiameter] = useState(node.diameter)
   const [scope, setScope] = useState<'segment' | 'branch'>('segment')
   const [message, setMessage] = useState('')

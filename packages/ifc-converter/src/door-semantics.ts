@@ -13,7 +13,7 @@ const glazedSegments: DoorNode['segments'] = [
   },
 ]
 
-/** Map standardized IfcDoor operation values to Pascal door families. */
+/** Map standardized IfcDoor operation values to Fabrics door families. */
 export function doorStyleFromIfcOperation(operationType: unknown): DoorStyle {
   const operation = String(operationType ?? '').toUpperCase()
   const leafCount = operation.startsWith('DOUBLE_DOOR') ? 2 : 1

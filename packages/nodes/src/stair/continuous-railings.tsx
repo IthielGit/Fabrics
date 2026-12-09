@@ -169,7 +169,7 @@ function buildRails(
     ) - guardCount
   const metal = merge(parts)
   if (metal)
-    metal.userData.pascalIfcParts = [
+    metal.userData.fabricsIfcParts = [
       ...(guardCount ? [{ start: 0, count: guardCount, role: 'railing' }] : []),
       ...(handrailCount ? [{ start: guardCount, count: handrailCount, role: 'handrail' }] : []),
     ]
@@ -231,7 +231,7 @@ export function ContinuousStairRailings({
     [stair, shading, textures, colorPreset, sceneMaterials],
   )
   return (
-    <group name="stair-continuous-railing" userData={{ pascalIfcRole: 'railing' }}>
+    <group name="stair-continuous-railing" userData={{ fabricsIfcRole: 'railing' }}>
       {geometry[0] ? (
         <mesh
           dispose={null}
@@ -242,8 +242,8 @@ export function ContinuousStairRailings({
           receiveShadow
           userData={{
             slotId: 'railing',
-            pascalIfcRole: 'railing',
-            pascalIfcParts: geometry[0].userData.pascalIfcParts,
+            fabricsIfcRole: 'railing',
+            fabricsIfcParts: geometry[0].userData.fabricsIfcParts,
           }}
         />
       ) : null}
@@ -255,7 +255,7 @@ export function ContinuousStairRailings({
           material={glass}
           castShadow
           receiveShadow
-          userData={{ slotId: 'infill', pascalIfcRole: 'railing' }}
+          userData={{ slotId: 'infill', fabricsIfcRole: 'railing' }}
         />
       ) : null}
     </group>

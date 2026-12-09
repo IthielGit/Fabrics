@@ -1,14 +1,14 @@
 'use client'
 
-import { emitter, usePascalI18n } from '@fabrics/core'
+import { emitter, useEditorI18n } from '@fabrics/core'
 import Image from '../image'
 import useEditor from '../../../store/use-editor'
 import { visibleScene } from '../../../store/view-layout'
 import { ActionButton } from '@fabrics/viewer/ui'
-import { FollowPascalToggle } from '@fabrics/viewer/ui'
+import { FollowAgentToggle } from '@fabrics/viewer/ui'
 
 export function CameraActions({ hideOrbit = false }: { hideOrbit?: boolean }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   // Orbit stays useful in 2D-only (it spins the synced floorplan view), but
   // top view only tilts the hidden 3D camera — pointless without the canvas.
   const is2dOnly = useEditor((s) => visibleScene(s) === '2d')
@@ -65,8 +65,8 @@ export function CameraActions({ hideOrbit = false }: { hideOrbit?: boolean }) {
         </>
       )}
 
-      {/* Follow Pascal */}
-      {!is2dOnly && <FollowPascalToggle />}
+      {/* Follow the assistant */}
+      {!is2dOnly && <FollowAgentToggle />}
 
       {/* Top View */}
       {!is2dOnly && (

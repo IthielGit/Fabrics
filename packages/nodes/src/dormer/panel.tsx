@@ -10,7 +10,7 @@ import {
   type RoofNode,
   type RoofSegmentNode,
   useLiveNodeOverrides,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
   WindowNode,
 } from '@fabrics/core'
@@ -59,7 +59,7 @@ const SECTION_OPTIONS: Array<{ label: MessageDescriptor; value: DormerSection }>
 ]
 
 export default function DormerPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [section, setSection] = useState<DormerSection>('dormer')
   const selectedId = useViewer((s) => s.selection.selectedIds[0])
   const setSelection = useViewer((s) => s.setSelection)

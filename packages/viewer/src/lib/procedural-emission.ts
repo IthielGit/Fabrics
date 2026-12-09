@@ -13,7 +13,7 @@ export function cloneWithProceduralEmission(
   on: boolean,
 ): Material {
   const clone = material.clone() as EmissiveMaterial
-  clone.userData = { ...clone.userData, __pascalCachedMaterial: false }
+  clone.userData = { ...clone.userData, __fabricsCachedMaterial: false }
   if (clone.emissive) clone.emissive.set(color)
   if ('emissiveIntensity' in clone) clone.emissiveIntensity = on ? 1 : 0
   if ('emissiveMap' in clone) clone.emissiveMap = null
@@ -28,9 +28,9 @@ export function setProceduralEmission(material: Material, on: boolean): void {
 
 export function proceduralSlotMeshes(root: Object3D, slots: Set<string>): Mesh[] {
   const meshes: Mesh[] = []
-  const owner = root.userData.pascalId
+  const owner = root.userData.sceneNodeId
   const visit = (object: Object3D) => {
-    if (object !== root && object.userData.pascalId && object.userData.pascalId !== owner) return
+    if (object !== root && object.userData.sceneNodeId && object.userData.sceneNodeId !== owner) return
     const mesh = object as Mesh
     if (mesh.isMesh && slots.has(mesh.userData.slotId)) meshes.push(mesh)
     for (const child of object.children) visit(child)

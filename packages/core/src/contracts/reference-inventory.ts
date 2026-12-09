@@ -987,7 +987,7 @@ export const METADATA_REFERENCES: readonly ExistingReference[] = [
   }),
   meta('pascalNodeId', {
     ...policy('source', 'content', 'freeze', 'strip'),
-    note: 'Import provenance: the Pascal node id an IFC element carried in its Pascal property set, so a re-import keeps identity.',
+    note: 'Import provenance: the Fabrics node id an IFC element carried in its Fabrics property set, so a re-import keeps identity.',
   }),
   meta('sourceIds[]', {
     ...policy('source', 'content', 'freeze', 'strip'),
@@ -1029,10 +1029,6 @@ export const METADATA_NON_REFERENCES: readonly { path: string; reason: string }[
   ...described(
     "An artifact's kind as the MCP host stores it (item, window, door, column): artifact metadata, not a node's.",
     ['kind'],
-  ),
-  ...described(
-    "The CLI's Architect API request metadata (`pascal architect run`): the project the turn targets and its credit cap, sent to the API, never stored on a node.",
-    ['pascal_max_credits', 'project_id'],
   ),
   ...described('Flag, enum, number or tag; names nothing.', [
     'annotationObstacle',
@@ -1125,10 +1121,6 @@ export const METADATA_NON_REFERENCES: readonly { path: string; reason: string }[
   ]),
   ...described('Print-export artifact metadata, not scene-node metadata.', ['status']),
   ...described('Script build provenance metadata, not scene-node metadata.', ['mount']),
-  ...described(
-    'Architect run request metadata the CLI sends to and reads back from the Responses API (hosted project id, credit cap), not scene-node metadata.',
-    ['pascal_max_credits', 'project_id'],
-  ),
   ...described('Derived floorplan drawing metadata, not scene-node metadata.', [
     'at',
     'buildingId',
@@ -1148,7 +1140,7 @@ export const METADATA_NON_REFERENCES: readonly { path: string; reason: string }[
     'streetNames',
     'terrainSample',
   ]),
-  ...described('Registry extension key, not scene-node metadata.', ['pascal:editor/floorplan']),
+  ...described('Registry extension key, not scene-node metadata.', ['fabrics:editor/floorplan']),
   ...described('An authored object: what it stands in for, as add_object was told.', ['reason']),
   ...described('Balcony state: a snapshot, flag or label; names nothing.', [
     'balcony.options',

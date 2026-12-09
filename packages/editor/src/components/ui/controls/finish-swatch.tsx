@@ -7,8 +7,8 @@ import {
   getMaterialSwatch,
   getSceneMaterialIdFromRef,
   nodeRegistry,
-  type PascalI18n,
-  usePascalI18n,
+  type EditorI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { useState } from 'react'
@@ -20,19 +20,19 @@ type Swatch = { label: string; color: string | null; image: string | null; tinte
 
 /** How a finish reference reads in a panel: its catalog tile, its colour, or its scene material. */
 function useFinishSwatch(ref: string | undefined, fallback: string): Swatch {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const materials = useScene((state) => state.materials)
   if (!ref) return { ...describe(fallback, materials, i18n), label: defaultLabel(i18n) }
   return describe(ref, materials, i18n)
 }
 
-const defaultLabel = (i18n: PascalI18n) =>
+const defaultLabel = (i18n: EditorI18n) =>
   i18n._({ id: 'editor.controls.finishSwatch.default', message: 'Default' })
 
 function describe(
   ref: string,
   materials: ReturnType<typeof useScene.getState>['materials'],
-  i18n: PascalI18n,
+  i18n: EditorI18n,
 ) {
   const library = getCatalogMaterialById(getLibraryMaterialIdFromRef(ref) ?? undefined)
   if (library) {
@@ -86,7 +86,7 @@ export function FinishSwatch({
   /** Tooltip on the row. */
   hint?: string
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [open, setOpen] = useState(false)
   const swatch = useFinishSwatch(value, fallback)
   return (

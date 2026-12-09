@@ -1,5 +1,5 @@
 'use client'
-import { type AnyNodeId, useLiveNodeOverrides, usePascalI18n, useScene } from '@fabrics/core'
+import { type AnyNodeId, useLiveNodeOverrides, useEditorI18n, useScene } from '@fabrics/core'
 import {
   ProceduralItemNode,
   snapParameters,
@@ -22,7 +22,7 @@ export function ProceduralInspector({
   partId: string | null
   onPartChange: (id: string | null) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const committed = useScene((s) => s.nodes[nodeId as AnyNodeId]) as unknown as
     | ProceduralItemNode
     | undefined
@@ -216,7 +216,7 @@ function ProceduralPanel({ node }: { node: ProceduralItemNode }) {
 }
 
 function ProceduralPlacementControls({ node }: { node: ProceduralItemNode }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [error, setError] = useState('')
   const update = (patch: Partial<ProceduralItemNode>) => {
     try {

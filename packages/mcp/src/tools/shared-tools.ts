@@ -143,7 +143,7 @@ type SharedTool = OperationTool & {
 const jsonObject = z.record(z.string(), z.unknown())
 
 function refuseScripts(): never {
-  refuse('scripts_unavailable', 'This Pascal server cannot run geometry scripts.')
+  refuse('scripts_unavailable', 'This Fabrics server cannot run geometry scripts.')
 }
 
 /** What the scene holds after a mutating call (core achievedChanges). */

@@ -1,6 +1,6 @@
 'use client'
 
-import { type AnyNodeId, type DuctSegmentNode, usePascalI18n, useScene } from '@fabrics/core'
+import { type AnyNodeId, type DuctSegmentNode, useEditorI18n, useScene } from '@fabrics/core'
 import { useMemo, useState } from 'react'
 import RunHangerInspector from '../shared/run-hanger-inspector'
 import { type DuctEditInput, editDuct } from './edit-operation'
@@ -18,7 +18,7 @@ export default function DuctEditInspector({ node }: { node: DuctSegmentNode }) {
 }
 
 function DuctEditForm({ node }: { node: DuctSegmentNode }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const nodes = useScene((state) => state.nodes)
   const [input, setInput] = useState<DuctEditInput>({
     nodeId: node.id,

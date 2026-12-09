@@ -1,6 +1,6 @@
 'use client'
 
-import { type AssetInput, type MessageDescriptor, usePascalI18n } from '@fabrics/core'
+import { type AssetInput, type MessageDescriptor, useEditorI18n } from '@fabrics/core'
 import { Root as TooltipRoot } from '@radix-ui/react-tooltip'
 import NextImage from '../../../image'
 import { useMemo, useState } from 'react'
@@ -64,7 +64,7 @@ export function FunctionTreePanel({
   leadingTile?: React.ReactNode
   emptyState?: React.ReactNode
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [activeRootSlug, setActiveRootSlug] = useState<string | null>(
     functionTree[0]?.slug ?? null,
   )

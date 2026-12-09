@@ -2,7 +2,7 @@ import { noticeText } from '../../../lib/floor-region-session'
 import {
   formatLinearMeasurement,
   type MessageDescriptor,
-  usePascalI18n,
+  useEditorI18n,
 } from '@fabrics/core'
 import { Icon } from '@iconify/react'
 import type { ToolHint } from '@fabrics/core'
@@ -192,7 +192,7 @@ function nextGridSnapStep(step: GridSnapStep): GridSnapStep {
 // The active interaction's snapping controls, scoped to its context (wall / item
 // / polygon) so each action shows only the modes that make sense for it.
 function SnappingChips({ context }: { context: SnapContext }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const snappingMode = useEditor((s) => s.snappingModeByContext[context])
   const setSnappingMode = useEditor((s) => s.setSnappingMode)
   const gridSnapStep = useEditor((s) => s.gridSnapStep)
@@ -246,7 +246,7 @@ function SnappingChips({ context }: { context: SnapContext }) {
 // the tool itself) cycles it.
 function ToolHintChipRow({ hint }: { hint: ToolHint & { chip: NonNullable<ToolHint['chip']> } }) {
   const { chip } = hint
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const value = useSyncExternalStore(chip.subscribe, chip.value, chip.value)
   const english = chip.labels[value]
   const label = english
@@ -265,7 +265,7 @@ function ToolHintChipRow({ hint }: { hint: ToolHint & { chip: NonNullable<ToolHi
 }
 
 function ContinuationChip({ context }: { context: ContinuationContext }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const mode = useEditor((s) => s.getContinuation(context))
   const cycleContinuation = useEditor((s) => s.cycleContinuation)
   const profile = CONTINUATION_PROFILES[context]
@@ -290,7 +290,7 @@ function ContinuationChip({ context }: { context: ContinuationContext }) {
 }
 
 function FenceContinuationChips() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const mode = useEditor((s) => s.getContinuation('fence'))
   const setContinuation = useEditor((s) => s.setContinuation)
   const curveStarted = useFenceCurveDraft((s) => s.pointCount > 0)
@@ -358,7 +358,7 @@ const PAINT_SCOPE_ICONS: Record<PaintScope, string> = {
 // Why the last paint click did nothing (a surface that has no finish of its
 // own to paint), in the same "!" row the region gestures use for a refusal.
 function PaintNotice() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const notice = usePaintRegionMode((s) => s.notice)
   // Leaving the painter forgets it.
   useEffect(() => () => usePaintRegionMode.getState().setNotice(null), [])
@@ -369,7 +369,7 @@ function PaintNotice() {
 // derived `paintHover` (scopes + labels), so it works for any kind without a
 // per-target table.
 function PaintScopeChip() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   // What the cursor is over (that's what the next click paints). `null` when not
   // over a paintable surface — including an item with no slots.
   const paintHover = useEditor((s) => s.paintHover)
@@ -460,7 +460,7 @@ function PaintScopeChip() {
 
 // The tool in hand: its icon, name and arming key, over a hairline.
 function HudHeader({ title }: { title: HudTitle }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const kind = title.kind
     ? nodeLabel(title.kind.kind, title.kind.english, i18n).toLocaleLowerCase(i18n.getLocale())
     : undefined
@@ -492,7 +492,7 @@ const isEscHint = (hint: ContextualShortcutHint) =>
 const isNoteHint = (hint: ContextualShortcutHint) => hint.keys.length === 1 && hint.keys[0] === '!'
 
 function HintRow({ hint }: { hint: ContextualShortcutHint }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <div className={cn(ROW_CLASS, 'items-start')}>
       <ShortcutSequence active={hint.active} keys={hint.keys} />
@@ -541,7 +541,7 @@ export function ContextualHelperPanel({
   // A warning about what is in hand (a floor item in a door's way), in the "!" row.
   notice?: string | null
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const inStack = useInRightStack()
   const [showAllHints, setShowAllHints] = useState(false)
   const hintsId = useId()

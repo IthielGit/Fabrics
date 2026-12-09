@@ -15,7 +15,7 @@ import { buildingUnitsForZone } from './unit-membership'
 export const zoneEditContribution: NodeEditContribution<typeof ZoneNode> = {
   snapProfile: 'structural',
   extensions: {
-    'pascal:editor/floorplan': {
+    'fabrics:editor/floorplan': {
       contextualDimensions: buildZoneContextualDimensions,
     } satisfies FloorplanNodeExtension<ZoneNode>,
   },

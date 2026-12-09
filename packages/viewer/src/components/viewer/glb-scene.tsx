@@ -15,7 +15,7 @@ import {
   type SurfaceRole,
   sceneRegistry,
   useInteractive,
-  usePascalI18n,
+  useEditorI18n,
 } from '@fabrics/core'
 import {
   type EvaluatedMotion,
@@ -91,7 +91,7 @@ const ROLE_BY_KIND: Record<string, SurfaceRole> = {
 
 /**
  * A pointer on the baked building, handed to the host's selection rules: the
- * baked node under it (its `pascalId`) and the hit in its level's local XZ,
+ * baked node under it (its `sceneNodeId`) and the hit in its level's local XZ,
  * or null for empty space.
  */
 export type GlbPickEvent = {
@@ -131,8 +131,8 @@ type GlbZoneEntry = {
   centroid: [number, number]
 }
 
-type PascalExtras = {
-  pascalId?: string
+type FabricsExtras = {
+  sceneNodeId?: string
   kind?: string
   label?: string
   shutters?: boolean
@@ -178,16 +178,16 @@ type HitCandidate = {
 function findIdentityAncestor(object: THREE.Object3D): THREE.Object3D | null {
   let current: THREE.Object3D | null = object
   while (current) {
-    if ((current.userData as PascalExtras).pascalId) return current
+    if ((current.userData as FabricsExtras).sceneNodeId) return current
     current = current.parent
   }
   return null
 }
 
-function findProceduralMotionAncestor(object: THREE.Object3D): PascalExtras['proceduralMotion'] {
+function findProceduralMotionAncestor(object: THREE.Object3D): FabricsExtras['proceduralMotion'] {
   let current: THREE.Object3D | null = object
   while (current) {
-    const motion = (current.userData as PascalExtras).proceduralMotion
+    const motion = (current.userData as FabricsExtras).proceduralMotion
     if (motion) return motion
     current = current.parent
   }
@@ -197,8 +197,8 @@ function findProceduralMotionAncestor(object: THREE.Object3D): PascalExtras['pro
 function findAncestorLevelId(object: THREE.Object3D): string | null {
   let current = object.parent
   while (current) {
-    const extras = current.userData as PascalExtras
-    if (extras.kind === 'level' && extras.pascalId) return extras.pascalId
+    const extras = current.userData as FabricsExtras
+    if (extras.kind === 'level' && extras.sceneNodeId) return extras.sceneNodeId
     current = current.parent
   }
   return null
@@ -234,8 +234,8 @@ export function resolveGlbPick(
   | null {
   for (const hit of hits) {
     const node = findIdentityAncestor(hit.object)
-    const extras = node?.userData as PascalExtras | undefined
-    if (!(node && extras?.pascalId) || PASS_THROUGH_KINDS.has(extras.kind ?? '')) continue
+    const extras = node?.userData as FabricsExtras | undefined
+    if (!(node && extras?.sceneNodeId) || PASS_THROUGH_KINDS.has(extras.kind ?? '')) continue
     const levelId = findAncestorLevelId(node)
     const level = levelId ? identity.get(levelId) : undefined
     if (level && !level.visible) continue
@@ -250,7 +250,7 @@ export function resolveGlbPick(
       .clone()
       .applyNormalMatrix(new THREE.Matrix3().getNormalMatrix(hit.object.matrixWorld))
     return {
-      nodeId: extras.pascalId,
+      nodeId: extras.sceneNodeId,
       point,
       hitObject: hit.object,
       worldPosition: hit.point.toArray(),
@@ -293,7 +293,7 @@ export function GlbScene({
   outlineSync?: boolean
   renderCallout?: (props: SelectionCalloutProps) => ReactNode
   /** Light / animation effects + controls recovered from the DB scene graph,
-   *  joined to the baked nodes by `pascalId` to re-light + re-animate the GLB. */
+   *  joined to the baked nodes by `sceneNodeId` to re-light + re-animate the GLB. */
   interactiveItems?: GlbInteractiveItem[]
   /** Scan / guide nodes from the scene graph, re-added at runtime (they're
    *  stripped from the bake). Already filtered by the privacy flags upstream. */
@@ -301,7 +301,7 @@ export function GlbScene({
   /** `bake: 'replace'` nodes (e.g. plugin trees): baked static but re-rendered
    *  live here via their `bakeReplaceRenderer`; the baked meshes are hidden. */
   replaceNodes?: AnyNode[]
-  /** pascalId → baked object, so the host can place room pills and frame nodes. */
+  /** sceneNodeId → baked object, so the host can place room pills and frame nodes. */
   onObjectsChange?: (objects: ReadonlyMap<string, THREE.Object3D>) => void
   /** Clicks and hovers on the building; without it the scene is look-only. */
   onPick?: (event: GlbPickEvent) => void
@@ -311,7 +311,7 @@ export function GlbScene({
    *  parent and siblings. A stable reference. */
   sceneNodes?: Readonly<Record<string, AnyNode>>
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const gltf = useGLTFKTX2(url) as unknown as {
     scene: THREE.Group
     animations: THREE.AnimationClip[]
@@ -334,9 +334,9 @@ export function GlbScene({
       }
     >()
     gltf.scene.traverse((object) => {
-      const extras = object.userData as PascalExtras
-      if (extras.kind === 'procedural-item' && extras.pascalId && !byNode.has(extras.pascalId))
-        byNode.set(extras.pascalId, { motions: [], clips: new Map() })
+      const extras = object.userData as FabricsExtras
+      if (extras.kind === 'procedural-item' && extras.sceneNodeId && !byNode.has(extras.sceneNodeId))
+        byNode.set(extras.sceneNodeId, { motions: [], clips: new Map() })
       const motion = extras.proceduralMotion
       if (!motion?.clip) return
       const clip = gltf.animations.find((entry) => entry.name === motion.clip)
@@ -452,7 +452,7 @@ export function GlbScene({
   // (`userData.__bakedMaterial`) so it survives the cached GLTF across remounts.
   useEffect(() => {
     gltf.scene.traverse((object) => {
-      const role = ROLE_BY_KIND[(object.userData as PascalExtras).kind ?? '']
+      const role = ROLE_BY_KIND[(object.userData as FabricsExtras).kind ?? '']
       if (!role) return
       object.traverse((child) => {
         const mesh = child as THREE.Mesh
@@ -472,7 +472,7 @@ export function GlbScene({
   // opaque with cut-out textures (square dark leaves): alpha-test it.
   useEffect(() => {
     gltf.scene.traverse((object) => {
-      if (!(object.userData as PascalExtras).kind?.startsWith('trees:')) return
+      if (!(object.userData as FabricsExtras).kind?.startsWith('trees:')) return
       object.traverse((child) => {
         const mesh = child as THREE.Mesh
         if (!mesh.isMesh) return
@@ -548,7 +548,7 @@ export function GlbScene({
     let buildingNode: THREE.Object3D | null = null
     let siteNode: THREE.Object3D | null = null
     gltf.scene.traverse((object) => {
-      const extras = object.userData as PascalExtras
+      const extras = object.userData as FabricsExtras
       // The spawn marker is an authoring-only node (walkthrough start pose); it
       // should never render in the viewer. Its transform still feeds the
       // walkthrough controller — visibility doesn't affect that.
@@ -556,8 +556,8 @@ export function GlbScene({
         object.visible = false
         return
       }
-      if (!extras.pascalId) return
-      objects.set(extras.pascalId, object)
+      if (!extras.sceneNodeId) return
+      objects.set(extras.sceneNodeId, object)
       // `bake: 'replace'` kinds are baked as static geometry (portable), but a
       // loaded plugin re-renders them live from the scene graph — hide the frozen
       // baked mesh so only the live one shows. Gated on the registry, so with no
@@ -568,7 +568,7 @@ export function GlbScene({
       if (extras.kind === 'ceiling' || extras.kind === 'roof') occluderNodes.push(object)
       if (extras.kind === 'level') {
         floors.push({
-          id: extras.pascalId,
+          id: extras.sceneNodeId,
           node: object,
           baseY: bakedLevelBaseY(object),
         })
@@ -578,12 +578,12 @@ export function GlbScene({
         const holes = extras.holes ?? []
         const centroid = polygonInteriorPoint({ polygon, holes })
         zoneList.push({
-          id: extras.pascalId,
+          id: extras.sceneNodeId,
           node: object,
           levelId: findAncestorLevelId(object),
           polygon,
           holes,
-          label: extras.label ?? extras.pascalId,
+          label: extras.label ?? extras.sceneNodeId,
           color: extras.color ?? '#3b82f6',
           centroid,
         })
@@ -608,7 +608,7 @@ export function GlbScene({
         identity,
         new Set([
           ...proceduralPlayback.entries.keys(),
-          ...(interactiveItems ?? []).map((item) => item.pascalId),
+          ...(interactiveItems ?? []).map((item) => item.sceneNodeId),
         ]),
       ),
     [identity, proceduralPlayback, interactiveItems],
@@ -622,7 +622,7 @@ export function GlbScene({
     const meshes: THREE.Mesh[] = []
     const walk = (node: THREE.Object3D) => {
       for (const child of node.children) {
-        if ((child.userData as PascalExtras).pascalId) continue // hosted item — keep visible
+        if ((child.userData as FabricsExtras).sceneNodeId) continue // hosted item — keep visible
         if ((child as THREE.Mesh).isMesh) meshes.push(child as THREE.Mesh)
         walk(child)
       }
@@ -638,7 +638,7 @@ export function GlbScene({
   // belong to the host's navigation (`camera-controls:frame`), never to a click.
   useEffect(() => {
     if (!controls) return
-    const bookmark = (rootNode?.userData as PascalExtras | undefined)?.camera
+    const bookmark = (rootNode?.userData as FabricsExtras | undefined)?.camera
     if (bookmark) {
       const { position: p, target: t } = bookmark
       controls.setLookAt(p[0], p[1], p[2], t[0], t[1], t[2], true)
@@ -689,7 +689,7 @@ export function GlbScene({
       }
     }
     const merge = mergeBakedStatic(gltf.scene, (kind) => ROLE_BY_KIND[kind ?? ''], {
-      keepIds: new Set((interactiveItems ?? []).map((item) => item.pascalId)),
+      keepIds: new Set((interactiveItems ?? []).map((item) => item.sceneNodeId)),
       animated,
     })
     const { textures: texturesNow, sceneTheme: themeNow } = useViewer.getState()
@@ -719,7 +719,7 @@ export function GlbScene({
       rootScene,
       (object) => {
         owners ??= new Map([...sceneRegistry.nodes].map(([id, root]) => [root, id]))
-        const id = owners.get(object) ?? (object.userData as PascalExtras).pascalId
+        const id = owners.get(object) ?? (object.userData as FabricsExtras).sceneNodeId
         return id ? sceneNodes?.[id] : undefined
       },
       state,
@@ -871,7 +871,7 @@ export function GlbScene({
   useEffect(() => {
     const scriptedPrefixes = (interactiveItems ?? [])
       .filter((item) => item.scripted)
-      .map((item) => `${item.pascalId}: `)
+      .map((item) => `${item.sceneNodeId}: `)
     for (const [name, action] of Object.entries(actions)) {
       if (!action) continue
       if (proceduralPlayback.actions.has(name)) continue
@@ -916,17 +916,17 @@ export function GlbScene({
   }, [actions, loopMechanisms])
   // Items the walkthrough operates through their toggles; others fall through to loop clips.
   const toggleableItem = useCallback(
-    (pascalId: string | undefined) =>
+    (sceneNodeId: string | undefined) =>
       interactiveItems?.find(
         (item) =>
-          item.pascalId === pascalId &&
+          item.sceneNodeId === sceneNodeId &&
           item.interactive.controls.some((control) => control.kind === 'toggle'),
       ),
     [interactiveItems],
   )
   const toggleLoopMechanism = useCallback(
     (identityNode: THREE.Object3D) => {
-      const id = (identityNode.userData as PascalExtras).pascalId as AnyNodeId | undefined
+      const id = (identityNode.userData as FabricsExtras).sceneNodeId as AnyNodeId | undefined
       if (!(id && loopMechanisms.has(id))) return false
       const state = useInteractive.getState()
       state.setMechanism(id, !state.mechanisms[id])
@@ -943,14 +943,14 @@ export function GlbScene({
   const isOpen = useCallback((id: string) => openIds.current.has(id), [])
   const toggleProcedural = useCallback(
     (hit: THREE.Object3D, identityNode: THREE.Object3D) => {
-      const extras = identityNode.userData as PascalExtras
+      const extras = identityNode.userData as FabricsExtras
       if (extras.kind !== 'procedural-item') return false
       const part = findProceduralMotionAncestor(hit)
       if (part?.clip) {
         useInteractive.getState().toggleProceduralPart(part.nodeId as AnyNodeId, part.partId)
         return true
       }
-      const nodeId = extras.pascalId as string
+      const nodeId = extras.sceneNodeId as string
       const entry = proceduralPlayback.entries.get(nodeId)
       if (!entry) return false
       const parts = [...new Set(entry.controller.motions.map((motion) => motion.partId))]
@@ -968,12 +968,12 @@ export function GlbScene({
   )
   const toggleOpenable = useCallback(
     (node: THREE.Object3D) => {
-      const extras = node.userData as PascalExtras
+      const extras = node.userData as FabricsExtras
       const clipName = extras.clips?.find((name) => name.endsWith(': open'))
       if (!extras.openable || !clipName) return
       const action = actions[clipName]
       if (!action) return
-      const id = extras.pascalId as string
+      const id = extras.sceneNodeId as string
       const willOpen = !openIds.current.has(id)
       action.enabled = true
       action.paused = false
@@ -1041,7 +1041,7 @@ export function GlbScene({
     const hovered = state.hoveredId ? identity.get(state.hoveredId) : undefined
     if (
       hovered &&
-      (hovered.userData as PascalExtras).kind !== 'zone' &&
+      (hovered.userData as FabricsExtras).kind !== 'zone' &&
       !outliner.selectedObjects.includes(hovered)
     ) {
       outliner.hoveredObjects.push(hovered)
@@ -1068,7 +1068,7 @@ export function GlbScene({
       if (_walkPos.y >= level.baseY - 0.5) floor = level
       else break
     }
-    const floorLabel = floor ? ((floor.node.userData as PascalExtras).label ?? floor.id) : null
+    const floorLabel = floor ? ((floor.node.userData as FabricsExtras).label ?? floor.id) : null
     const zone = floor ? zoneAtPoint(_walkPos, floor.id) : null
 
     _reticleRaycaster.far = Math.max(WALK_REACH, bakedWalkthroughSettings.seeDistance)
@@ -1082,20 +1082,20 @@ export function GlbScene({
     let door: { label: string; isOpen: boolean; verb?: string } | null = null
     if (hit) {
       const node = findIdentityAncestor(hit.object)
-      const extras = node?.userData as PascalExtras | undefined
+      const extras = node?.userData as FabricsExtras | undefined
       const lightOnly =
-        extras?.pascalId &&
+        extras?.sceneNodeId &&
         interactiveItems?.some(
           (item) =>
-            item.pascalId === extras.pascalId &&
+            item.sceneNodeId === extras.sceneNodeId &&
             item.procedural?.lights.length &&
             operableParts(item.procedural.recipe ?? { parts: item.procedural.parts }).length === 0,
         )
-      const item = toggleableItem(extras?.pascalId)
+      const item = toggleableItem(extras?.sceneNodeId)
       if (node && extras?.kind === 'procedural-item' && (extras.clips?.length || lightOnly)) {
         doorNode = { hit: hit.object, node }
         const part = findProceduralMotionAncestor(hit.object)
-        const state = useInteractive.getState().procedural[extras.pascalId as AnyNodeId]
+        const state = useInteractive.getState().procedural[extras.sceneNodeId as AnyNodeId]
         const isOpen = lightOnly
           ? (state?.lightsOn ?? useInteractive.getState().lampDefault)
           : part
@@ -1113,22 +1113,22 @@ export function GlbScene({
           isOpen,
           verb: lightOnly || isSpin ? (isOpen ? 'turn off' : 'turn on') : isOpen ? 'close' : 'open',
         }
-        doorId = `${extras.pascalId}:${part?.partId ?? 'all'}`
+        doorId = `${extras.sceneNodeId}:${part?.partId ?? 'all'}`
       } else if (node && item) {
         doorNode = { hit: hit.object, node }
-        doorId = item.pascalId
-        const prompt = itemPrompt(item.pascalId, item.label, item.interactive)
+        doorId = item.sceneNodeId
+        const prompt = itemPrompt(item.sceneNodeId, item.label, item.interactive)
         door = { label: prompt.label, isOpen: prompt.isOn, verb: prompt.verb }
       } else if (node && extras?.openable && extras.clips?.length) {
         doorNode = { hit: hit.object, node }
-        doorId = extras.pascalId as string
+        doorId = extras.sceneNodeId as string
         door = {
           label: extras.label ?? i18n._({ id: 'viewer.glbScene.door', message: 'Door' }),
           isOpen: openIds.current.has(doorId),
         }
-      } else if (node && extras?.pascalId && loopMechanisms.has(extras.pascalId)) {
+      } else if (node && extras?.sceneNodeId && loopMechanisms.has(extras.sceneNodeId)) {
         doorNode = { hit: hit.object, node }
-        doorId = extras.pascalId
+        doorId = extras.sceneNodeId
         const isOpen = Boolean(useInteractive.getState().mechanisms[doorId as AnyNodeId])
         door = {
           label: extras.label ?? i18n._({ id: 'viewer.glbScene.item', message: 'Item' }),
@@ -1139,7 +1139,7 @@ export function GlbScene({
     }
     if (hit && !doorNode) {
       const node = findIdentityAncestor(hit.object)
-      if ((node?.userData as PascalExtras | undefined)?.shutters && node)
+      if ((node?.userData as FabricsExtras | undefined)?.shutters && node)
         doorNode = { hit: hit.object, node }
     }
     const inReach = !!hit && hit.distance <= WALK_REACH
@@ -1148,7 +1148,7 @@ export function GlbScene({
         ? {
             label: door.label,
             verb: door.verb ?? (door.isOpen ? 'close' : 'open'),
-            kind: (doorNode?.node.userData as PascalExtras | undefined)?.kind ?? 'item',
+            kind: (doorNode?.node.userData as FabricsExtras | undefined)?.kind ?? 'item',
             distance: hit.distance,
           }
         : null
@@ -1159,7 +1159,7 @@ export function GlbScene({
     useFirstPersonHud.getState().setHud({
       seenInteract,
       shuttersInView:
-        inReach && Boolean((doorNode?.node.userData as PascalExtras | undefined)?.shutters),
+        inReach && Boolean((doorNode?.node.userData as FabricsExtras | undefined)?.shutters),
       canClose: false,
       zoneLabel: zone?.label ?? null,
       floorLabel,
@@ -1186,12 +1186,12 @@ export function GlbScene({
         return
       }
       const prompt = walkPromptRef.current
-      const extras = target.node.userData as PascalExtras
+      const extras = target.node.userData as FabricsExtras
       const switches = prompt?.verb !== undefined && !['open', 'close'].includes(prompt.verb)
       const sound = switches
         ? OPEN_SOUNDS.switch
         : openingSound(
-            (extras.pascalId && sceneNodes?.[extras.pascalId]) || { type: extras.kind ?? 'door' },
+            (extras.sceneNodeId && sceneNodes?.[extras.sceneNodeId]) || { type: extras.kind ?? 'door' },
           )
       const play = (settled?: Promise<void>, as: CalloutSound = sound) => {
         if (!prompt) return
@@ -1203,10 +1203,10 @@ export function GlbScene({
         if (as.swing) emitter.emit('interaction:sound', as.swing)
         void settled.then(() => emitter.emit('interaction:sound', as.off))
       }
-      const item = toggleableItem(extras.pascalId)
+      const item = toggleableItem(extras.sceneNodeId)
       if (item) {
         play()
-        operateItem(item.pascalId, item.interactive)
+        operateItem(item.sceneNodeId, item.interactive)
         return
       }
       if (toggleProcedural(target.hit, target.node)) {
@@ -1215,7 +1215,7 @@ export function GlbScene({
         if (switches) play()
         else
           play(
-            proceduralSettled(extras.pascalId as AnyNodeId),
+            proceduralSettled(extras.sceneNodeId as AnyNodeId),
             sliding ? OPEN_SOUNDS.drawer : OPEN_SOUNDS.panel,
           )
       } else if (toggleLoopMechanism(target.node)) play()
@@ -1363,7 +1363,7 @@ export function GlbScene({
           onPointerOut={handlePointerOut}
         />
         {/* Re-light + re-animate the baked artifact from the DB scene graph,
-          joined to the baked nodes by pascalId. */}
+          joined to the baked nodes by sceneNodeId. */}
         {interactiveItems?.length ? (
           <GlbInteractive actions={actions} identity={identity} items={interactiveItems} />
         ) : null}
@@ -1393,7 +1393,7 @@ export function GlbScene({
 }
 
 function playShutterSound(node: THREE.Object3D) {
-  const id = (node.userData as PascalExtras).pascalId as AnyNodeId | undefined
+  const id = (node.userData as FabricsExtras).sceneNodeId as AnyNodeId | undefined
   const open = id && useInteractive.getState().mechanismParts[`${id}:shutters`]
   emitter.emit('interaction:sound', open ? OPEN_SOUNDS.shutters.off : OPEN_SOUNDS.shutters.on)
 }
@@ -1449,11 +1449,11 @@ function GlbDaylightGround({ scopes }: { scopes: ReturnType<typeof bakedSiteSurf
     const parcel = createDaylightGroundMaterial(false, { color: DAYLIGHT_PARCEL })
     const swapped: [THREE.Mesh, THREE.Material | THREE.Material[]][] = []
     for (const { parent, objects } of scopes) {
-      if ((parent.userData as PascalExtras).kind !== 'site') continue
+      if ((parent.userData as FabricsExtras).kind !== 'site') continue
       for (const child of objects) {
         const mesh = child as THREE.Mesh
         const material = mesh.material as THREE.Material | undefined
-        if (!mesh.isMesh || (mesh.userData as PascalExtras).pascalId || !material) continue
+        if (!mesh.isMesh || (mesh.userData as FabricsExtras).sceneNodeId || !material) continue
         if (Array.isArray(material) || material.transparent) continue
         swapped.push([mesh, mesh.material])
         mesh.material = parcel
@@ -1490,7 +1490,7 @@ function GlbDaylightGround({ scopes }: { scopes: ReturnType<typeof bakedSiteSurf
 
 /** Match the walkthrough HUD's secondary key prompt, without requiring host wiring. */
 function GlbShuttersPrompt() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <Html fullscreen style={{ pointerEvents: 'none' }}>
       <div className="dark pointer-events-none absolute top-1/2 left-1/2 mt-16 -translate-x-1/2 whitespace-nowrap text-foreground">

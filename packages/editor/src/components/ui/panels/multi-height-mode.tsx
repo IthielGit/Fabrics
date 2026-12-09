@@ -11,7 +11,7 @@ import {
   resolveCeilingHeight,
   terrainSupportLift,
   useScene,
-  type WallNode, usePascalI18n,
+  type WallNode, useEditorI18n,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { useCallback } from 'react'
@@ -99,7 +99,7 @@ export function MultiHeightModeField({
   max?: number
   step?: number
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const unit = useViewer((s) => s.unit)
   const metricNotation = useViewer((s) => s.metricNotation)
   const mode = useScene(useShallow((s) => reduceHeightBoundMode(nodeIds, s.nodes)))

@@ -4,7 +4,7 @@ import {
   type BuildingNode,
   getLevelDisplayName,
   type LevelNode,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
@@ -26,7 +26,7 @@ const rowClass = (selected: boolean) =>
  * capture). A level shows itself and the levels below it, as while editing.
  */
 export function CaptureLevelPicker() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const captureLevelId = useEditor((s) => s.captureLevelId)
   const setCaptureLevel = useEditor((s) => s.setCaptureLevel)
   const buildingId = useViewer((s) => s.selection.buildingId)

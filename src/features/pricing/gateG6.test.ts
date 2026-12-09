@@ -1,6 +1,6 @@
 /**
  * Gate G6 (M23, 23.8) : les critères d'acceptation de `docs/03-ROADMAP.md`, réunis ici. Le plan passe
- * par la scène Pascal, comme un vrai projet ; les prix viennent d'une bibliothèque (jamais inventés).
+ * par la scène Fabrics, comme un vrai projet ; les prix viennent d'une bibliothèque (jamais inventés).
  *
  * 1. 13,11 m² × 45 000,0 Ar/m² (prix d'exemple) = 589 950 Ar → 590 000 Ar HT.
  * 2. Même révision + même bordereau = même DQE.

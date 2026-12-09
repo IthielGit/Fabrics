@@ -21,13 +21,13 @@ import type {
 import { dimensionOffset, furnitureCorner, roundMm } from '../migrate/geometry'
 import { LENGTH_FIELDS, lengthsToMillimetres } from '../migrate/lengthFields'
 import { FABRICS_NODE_PREFIX } from '../nodes/fabricsNodes'
-import { roofFromPascal, stairFromPascal } from '../migrate/roofStairNodes'
-import { pascalDisplayName } from './pascalDisplayName'
-import { pascalQuantitiesOf } from './pascalQuantities'
+import { roofFromScene, stairFromScene } from '../migrate/roofStairNodes'
+import { sceneDisplayName } from './sceneDisplayName'
+import { sceneQuantitiesOf } from './sceneQuantities'
 import { nativeRoofElements } from './nativeRoofs'
 import { roomClearOutlines } from './roomClearFloor'
 import { BUILDING_ID, type FabricsNodeMeta, type PlanScene, type SceneNodeData } from '../sceneTypes'
-import { mToMm, northAngleOfRotation, pascalRotationToDegrees, planPointsToFlat, takeoffFromScene } from '../units'
+import { mToMm, northAngleOfRotation, sceneRotationToDegrees, planPointsToFlat, takeoffFromScene } from '../units'
 import { levelNodeOf } from '../sceneLevels'
 import { wallAxisOf } from './wallJustification'
 
@@ -41,7 +41,7 @@ function metaOf(node: SceneNodeData | undefined): FabricsNodeMeta | undefined {
 }
 
 /**
- * Nœuds natifs de Pascal (dessinés avec ses outils, M19 B2) lus comme éléments Fabrics : murs, portes,
+ * Nœuds natifs de Fabrics (dessinés avec ses outils, M19 B2) lus comme éléments Fabrics : murs, portes,
  * fenêtres et pièces. Sans `metadata.fabrics`, ils prennent l'identifiant du nœud et se rangent après
  * les éléments venus de Fabrics, dans l'ordre de la scène. Toitures, escaliers, dalles… natifs : pas
  * encore lus (voir `docs/phases/M19-report.md`).
@@ -53,18 +53,18 @@ export function isNativeElementNode(node: SceneNodeData): boolean {
 }
 
 /**
- * Noms par défaut que Pascal écrit en anglais dans son code (« Wall 1 », « Door 2 »…). Pour un nœud
+ * Noms par défaut que Fabrics écrit en anglais dans son code (« Wall 1 », « Door 2 »…). Pour un nœud
  * natif, ils sont laissés vides : les noms automatiques de Fabrics (« Mur 1 ») les remplacent.
  */
-const PASCAL_DEFAULT_NAME = /^(Wall|Door|Window|Room|Zone|Level) \d+$/
+const FABRICS_DEFAULT_NAME = /^(Wall|Door|Window|Room|Zone|Level) \d+$/
 
 export function nativeElementName(node: SceneNodeData): string {
   const name = node.name ?? ''
-  // Autres noms anglais de Pascal (pièces de son catalogue : « Bedroom 2 ») : en français (M19 B7).
-  return PASCAL_DEFAULT_NAME.test(name) ? '' : pascalDisplayName(name)
+  // Autres noms anglais de Fabrics (pièces de son catalogue : « Bedroom 2 ») : en français (M19 B7).
+  return FABRICS_DEFAULT_NAME.test(name) ? '' : sceneDisplayName(name)
 }
 
-/** Couches du corps d'un mur (composition de Pascal, m) en mm ; rien si le mur n'a pas de composition. */
+/** Couches du corps d'un mur (composition de Fabrics, m) en mm ; rien si le mur n'a pas de composition. */
 function wallLayersOf(node: SceneNodeData): { layers?: WallLayer[] } {
   const assembly = node.assembly as { layers?: { id: string; role: string; material?: string; thickness: number }[] } | undefined
   if (!assembly?.layers?.length) return {}
@@ -76,7 +76,7 @@ function wallLayersOf(node: SceneNodeData): { layers?: WallLayer[] } {
 }
 
 /**
- * Matériau de coupe d'un mur d'après sa composition de Pascal (M20 20.1a) : celui de sa couche porteuse
+ * Matériau de coupe d'un mur d'après sa composition de Fabrics (M20 20.1a) : celui de sa couche porteuse
  * (`core`, sinon la première couche `structure`). Sur les plans, un mur coupé avec un matériau est
  * hachuré selon ce matériau ; sans composition ou matériau reconnu : rien (noir plein, D20-2).
  */
@@ -94,7 +94,7 @@ export function wallMaterialOfAssembly(assembly: unknown): { material?: WallMate
 /** Rang des éléments natifs : après tous ceux de Fabrics (dont le rang est leur place dans le plan). */
 const NATIVE_ORDER_BASE = 1_000_000
 
-/** Couleurs par défaut d'un mur et d'une pièce dessinés dans Pascal (celles des outils de Fabrics). */
+/** Couleurs par défaut d'un mur et d'une pièce dessinés dans Fabrics (celles des outils de Fabrics). */
 const NATIVE_WALL_FILL = '#475569'
 const NATIVE_ROOM_PROPS = { fill: 'rgba(99, 102, 241, 0.18)', showLabel: true }
 
@@ -124,7 +124,7 @@ export function readPlan(scene: PlanScene): FabricsDocument {
   }
 
   // --- Niveaux ---
-  // Un niveau ajouté dans Pascal (sans `metadata.fabrics`) se place selon son numéro de niveau.
+  // Un niveau ajouté dans Fabrics (sans `metadata.fabrics`) se place selon son numéro de niveau.
   const levelNodes = Object.values(nodes)
     .filter((n) => n.type === 'level' && !(metaOf(n) as { synthetic?: boolean } | undefined)?.synthetic)
     .sort((a, b) => {
@@ -155,7 +155,7 @@ export function readPlan(scene: PlanScene): FabricsDocument {
     return level ? (metaOf(level)?.id ?? level.id) : undefined
   }
 
-  /** Propriétés Fabrics d'un nœud : les siennes, ou celles déduites d'un nœud natif de Pascal. */
+  /** Propriétés Fabrics d'un nœud : les siennes, ou celles déduites d'un nœud natif de Fabrics. */
   let nativeRank = 0
   const nativeMeta = (node: SceneNodeData): FabricsNodeMeta => {
     const order = NATIVE_ORDER_BASE + nativeRank++
@@ -201,7 +201,7 @@ export function readPlan(scene: PlanScene): FabricsDocument {
         push(openingOf(node, meta))
         break
       case 'zone': {
-        // Pièce fermée par des murs : son sol intérieur (modèle de Pascal) ; sinon le contour tracé.
+        // Pièce fermée par des murs : son sol intérieur (modèle de Fabrics) ; sinon le contour tracé.
         const outline = clearOutlines.get(node.id) ?? (node.polygon as Vec2[])
         push({ ...baseOf(node, meta), type: 'room', points: planPointsToFlat(outline), ...props } as CanvasElement)
         break
@@ -211,7 +211,7 @@ export function readPlan(scene: PlanScene): FabricsDocument {
         const position = node.position as Vec3
         const width = mToMm(asset.dimensions[0])
         const depth = mToMm(asset.dimensions[2])
-        const rotation = pascalRotationToDegrees((node.rotation as Vec3)[1])
+        const rotation = sceneRotationToDegrees((node.rotation as Vec3)[1])
         const [x, y] = furnitureCorner(mToMm(position[0]), mToMm(position[2]), width, depth, rotation)
         push({ ...baseOf(node, meta), x, y, rotation, type: 'furniture', symbol: asset.id, width, depth, ...props } as CanvasElement)
         break
@@ -242,14 +242,14 @@ export function readPlan(scene: PlanScene): FabricsDocument {
         } as CanvasElement)
         break
       }
-      // Toitures et escaliers convertis (M19 B6) : élément recalculé depuis la géométrie de Pascal.
+      // Toitures et escaliers convertis (M19 B6) : élément recalculé depuis la géométrie de Fabrics.
       case 'roof': {
-        const roof = roofFromPascal(node, nodes)
+        const roof = roofFromScene(node, nodes)
         if (roof) push({ ...roof, ...defined({ levelId: levelIdOf(node) }) } as CanvasElement)
         break
       }
       case 'stair': {
-        const stair = stairFromPascal(node, nodes)
+        const stair = stairFromScene(node, nodes)
         if (stair) push({ ...stair, ...defined({ levelId: levelIdOf(node) }) } as CanvasElement)
         break
       }
@@ -284,7 +284,7 @@ export function readPlan(scene: PlanScene): FabricsDocument {
       ...(baseOf(first, meta) as Omit<WallElement, 'type' | 'points' | 'thickness' | 'height' | 'fill'>),
       type: 'wall',
       points,
-      // Mur de Pascal sans épaisseur ni hauteur : celles de son panneau (0,1 m, hauteur du niveau).
+      // Mur de Fabrics sans épaisseur ni hauteur : celles de son panneau (0,1 m, hauteur du niveau).
       thickness: mToMm((first.thickness as number | undefined) ?? DEFAULT_WALL_THICKNESS),
       height:
         first.height === undefined || first.height === null
@@ -316,9 +316,9 @@ export function readPlan(scene: PlanScene): FabricsDocument {
     elements: elements.map((e) => e.element),
     plan,
     levels: settings.levelsAbsent ? undefined : levels,
-    // Toitures et escaliers dessinés dans Pascal (M19 B6) : leurs quantités, pour les métrés.
-    pascalQuantities: pascalQuantitiesOf(scene),
-    // Toitures de Pascal dessinées par les façades et coupes (M20 20.1c), hors métrés.
+    // Toitures et escaliers dessinés dans Fabrics (M19 B6) : leurs quantités, pour les métrés.
+    sceneQuantities: sceneQuantitiesOf(scene),
+    // Toitures de Fabrics dessinées par les façades et coupes (M20 20.1c), hors métrés.
     nativeRoofs: (() => {
       const roofs = nativeRoofElements(scene.nodes)
       return roofs.length > 0 ? roofs : undefined

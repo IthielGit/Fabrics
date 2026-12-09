@@ -30,7 +30,7 @@ test('the ?perf probe exposes history and selection while PerfMonitor is mounted
   if (!hadWindow) (globalThis as { window?: unknown }).window = globalThis
   const renderer = await create(<PerfMonitor />)
   try {
-    const probe = (globalThis as { __pascalPerf?: Probe }).__pascalPerf
+    const probe = (globalThis as { __fabricsPerf?: Probe }).__fabricsPerf
     expect(probe).toBeDefined()
     expect(probe!.history()).toMatchObject({ past: 0, future: 0, tracking: true, pauseDepth: 0 })
 
@@ -41,7 +41,7 @@ test('the ?perf probe exposes history and selection while PerfMonitor is mounted
     })
   } finally {
     await renderer.unmount()
-    expect((globalThis as { __pascalPerf?: Probe }).__pascalPerf).toBeUndefined()
+    expect((globalThis as { __fabricsPerf?: Probe }).__fabricsPerf).toBeUndefined()
     if (!hadWindow) delete (globalThis as { window?: unknown }).window
   }
 })

@@ -2,10 +2,10 @@
 
 import {
   type LevelNode,
-  type PascalI18n,
+  type EditorI18n,
   sceneRegistry,
   useLocale,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { ArrowLeft, ChevronRight, Layers } from 'lucide-react'
@@ -58,7 +58,7 @@ export type ViewerSceneHeaderProps = {
   linkComponent?: ComponentType<ViewerLinkProps>
 }
 
-function sectionTitle(kind: ViewerSidebarSection['kind'], i18n: PascalI18n): string {
+function sectionTitle(kind: ViewerSidebarSection['kind'], i18n: EditorI18n): string {
   if (kind === 'units') return i18n._({ id: 'viewer.header.units', message: 'Units' })
   if (kind === 'rooms') return i18n._({ id: 'viewer.header.rooms', message: 'Rooms' })
   return i18n._({ id: 'viewer.header.zones', message: 'Zones' })
@@ -81,7 +81,7 @@ export const ViewerSceneHeader = ({
   source: sourceProp,
   linkComponent: Link = PlainLink,
 }: ViewerSceneHeaderProps) => {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const catalogVersion = i18n.getVersion()
   const locale = useLocale()
   const sceneNodes = useScene((s) => s.nodes)

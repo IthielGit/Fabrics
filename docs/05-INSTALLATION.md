@@ -68,14 +68,13 @@ Ne colle jamais une clé secrète dans la conversation ni dans un fichier versio
 uniquement dans `.env.local` (et dans les réglages de Cloudflare). Seule la clé **anon** de
 Supabase est utilisée par l'application.
 
-## Outils Pascal (à partir de M17)
+## Outils des modules (à partir de M17)
 
-Depuis M17, le dépôt contient le code venu de Pascal Editor (modules `packages/*`, `apps/editor`,
-`plugins/*`). Il faut en plus :
+Depuis M17, le dépôt contient des modules (`packages/*`, `plugins/*`). Il faut en plus :
 
 | Outil | Version | Installation (terminal de VS Code, PowerShell) | Vérifier |
 |---|---|---|---|
-| Node.js | **≥ 26.12.1** (ou 24.22.1) : Pascal refuse les versions plus anciennes | `winget upgrade --id OpenJS.NodeJS.LTS` | `node -v` → `v26.13.1` |
+| Node.js | **≥ 26.12.1** (ou 24.22.1) : les modules refusent les versions plus anciennes | `winget upgrade --id OpenJS.NodeJS.LTS` | `node -v` → `v26.13.1` |
 | Python | 3.11 ou plus (contrôle des fichiers IFC) | https://www.python.org/downloads/ | `python --version` |
 
 Après une installation, **fermer puis rouvrir VS Code** pour que les nouvelles commandes soient
@@ -89,15 +88,12 @@ npm run check:all        # tout vérifier : build, lint, tests Vitest (applicati
 Depuis le lot U3 de M24 bis (2026-12-06), **Bun n'est plus nécessaire** du tout : les tests des modules
 tournent sous Vitest (`npm run test:modules`) et le lint sous oxlint.
 
-```bash
-```
-
 Depuis le 2026-12-05 (M24 bis, lot U2a), **une seule installation** suffit : `npm install` installe
-aussi les modules (`packages/*`, `plugins/*`, `apps/editor`) et applique
+aussi les modules (`packages/*`, `plugins/*`) et applique
 les correctifs de `patches/` (`three`, `three-bvh-csg`, `iwer`) par `node scripts/apply-patches.mjs`.
 Il n'y a plus de `npm run install:pascal` ni de `npm run build:pascal` : `npm run dev` lit directement le
-code source de Pascal (une modification est prise en compte au rechargement, sans `--force`), et
-`npm run build` compile ses paquets avec le reste.
+code source des modules (une modification est prise en compte au rechargement, sans `--force`), et
+`npm run build` compile les modules avec le reste.
 
 Les versions des dépendances sont figées par `package-lock.json` et les `overrides` de `package.json`
 (reprises du `bun.lock` de Pascal au lot U2a ; ce fichier a disparu au lot U2b).
@@ -108,7 +104,7 @@ Contrôle IFC avec IfcOpenShell (facultatif, environnement Python séparé) :
 python -m venv tools/ifc/.venv
 tools/ifc/.venv/Scripts/python.exe -m pip install -r tools/ifc/requirements.txt
 tools/ifc/.venv/Scripts/python.exe -I tools/ifc/validate.py baseline/fabrics/example/export.ifc
-npm run check:ifc-quantities   # M21 : compare le quantitatif avec l'IFC4 de Pascal relu par IfcOpenShell
+npm run check:ifc-quantities   # M21 : compare le quantitatif avec l'IFC4 exporté relu par IfcOpenShell
 npm run check:ifc              # M22 (gate G5) : schéma, IDS, quantités ↔ géométrie, niveaux, matériaux, Uniclass
 ```
 
@@ -118,7 +114,7 @@ npm run check:ifc              # M22 (gate G5) : schéma, IDS, quantités ↔ g�
 
 ## Mise en ligne de M18 : base de données et Cloudflare Pages
 
-À partir de M18, un projet Plan est enregistré sous forme de scène Pascal. Le 2026-11-18, les
+À partir de M18, un projet Plan est enregistré sous forme de scène (format `pascal-scene`, nom figé). Le 2026-11-18, les
 projets tests de la base ont été supprimés avant la mise en ligne ; il n'y a donc **pas de
 conversion à lancer**. Le script `npm run migrate:plans` reste dans le dépôt, mais il ne doit pas
 être lancé tant qu'il existe des projets à convertir.
@@ -128,10 +124,10 @@ Supabase tant que M18 n'est pas validé. Ne les supprime qu'avec l'accord de l'u
 
 ### Commande de build de Cloudflare Pages
 
-Depuis M18, l'application importe Pascal. Depuis le lot U2a de M24 bis (2026-12-05), Bun n'est plus
+Depuis M18, l'application importe les modules `packages/*`. Depuis le lot U2a de M24 bis (2026-12-05), Bun n'est plus
 nécessaire pour la mise en ligne : Cloudflare Pages installe tout avec npm (il lance lui-même
 `npm clean-install` quand il trouve `package-lock.json`, ce qui applique aussi les correctifs), et
-`npm run build` compile Pascal avec l'application. Dans Cloudflare → Workers & Pages → fabrics →
+`npm run build` compile les modules avec l'application. Dans Cloudflare → Workers & Pages → fabrics →
 Settings → Builds, règle (le projet Pages est celui de `https://fabrics-8zd.pages.dev`) :
 
 | Réglage | Valeur |
@@ -140,12 +136,9 @@ Settings → Builds, règle (le projet Pages est celui de `https://fabrics-8zd.p
 | Build output directory | `dist` |
 | Variable `NODE_VERSION` | `26.13.1` |
 
-**À changer à la main dans Cloudflare** (personne ne l'a encore fait) : l'ancienne commande
-(`npm install -g bun@1.4.4 && npm run install:pascal && npm run build:pascal && npm run build`)
-échouerait, `install:pascal` et `build:pascal` n'existant plus. Si le journal de Cloudflare montre que
-l'installation automatique n'a pas eu lieu, utiliser `npm ci && npm run build`. Cette commande n'a pas
-encore été essayée sur Cloudflare : surveiller le premier déploiement (correctifs appliqués avec `git`,
-compilation des paquets de Pascal par `tsc -b`) ; s'il échoue, le signaler et ne pas le relancer en boucle.
+Réglage changé par l'utilisateur le 2026-12-06 ; les aperçus (Preview) viennent de la branche `pascal`.
+Avant de déclarer bon un correctif de build, l'essayer sur un clone neuf (`git clone`, puis
+`npm ci && npm run build`, sans aucun dossier `dist` local), comme le fait Cloudflare.
 
 ## Journal d'audit (M24) : script à lancer dans Supabase
 

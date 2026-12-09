@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import React, { Component, type ErrorInfo, type ReactNode } from 'react'
 
 interface Props {
@@ -14,7 +14,7 @@ interface State {
 }
 
 function DefaultErrorFallback({ message, onRetry }: { message?: string; onRetry: () => void }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <div className="flex h-screen w-screen flex-col items-center justify-center bg-[#1b1c1f] p-4 text-white">
       <h2 className="mb-4 font-bold text-red-400 text-xl">

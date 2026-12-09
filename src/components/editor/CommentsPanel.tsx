@@ -26,9 +26,9 @@ const FILTERS: ThreadFilter[] = ['open', 'resolved', 'all']
  * récemment commenté au plus ancien. Cliquer un fil l'ouvre et centre le plan sur son épingle.
  */
 interface CommentsPanelProps {
-  /** Éditeur de Pascal (M19 A2c) : « Nouveau » ouvre un brouillon ici au lieu de l'outil de pose. */
+  /** Éditeur de Fabrics (M19 A2c) : « Nouveau » ouvre un brouillon ici au lieu de l'outil de pose. */
   onNew?: () => void
-  /** Bulle de saisie affichée en tête du panneau (éditeur de Pascal). */
+  /** Bulle de saisie affichée en tête du panneau (éditeur de Fabrics). */
   composer?: ReactNode
 }
 

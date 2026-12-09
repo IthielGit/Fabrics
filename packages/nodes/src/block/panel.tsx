@@ -11,7 +11,7 @@ import {
   parseMaterialColor,
   parseMaterialRef,
   type SceneMaterialId,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -90,7 +90,7 @@ function materialRefPreview(
 }
 
 export default function BlockPanel() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const selectedId = useViewer((state) => state.selection.selectedIds[0])
   const setViewerSelection = useViewer((state) => state.setSelection)
   const node = useScene((state) => {

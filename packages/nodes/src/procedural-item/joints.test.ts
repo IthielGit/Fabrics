@@ -18,10 +18,10 @@ import { buildProceduralGeometry } from './geometry'
 function renderTree(node: ProceduralItemNode, motions: EvaluatedMotion[]) {
   const root = new THREE.Group()
   const rest = new THREE.Group()
-  rest.userData.pascalProceduralRest = true
+  rest.userData.fabricsProceduralRest = true
   rest.add(new THREE.Mesh())
   const split = new THREE.Group()
-  split.userData.pascalProceduralSplit = true
+  split.userData.fabricsProceduralSplit = true
   split.visible = false
   root.add(rest, split)
   const groups = new Map<string, THREE.Group>()

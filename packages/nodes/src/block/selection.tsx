@@ -7,7 +7,7 @@ import {
   type BlockTopology,
   emitter,
   sceneRegistry,
-  usePascalI18n,
+  useEditorI18n,
 } from '@fabrics/core'
 import {
   cn,
@@ -1455,7 +1455,7 @@ function LastOperationPanel({
   onClose: () => void
   onRepeat: () => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <div
       aria-label={i18n._({
@@ -1529,7 +1529,7 @@ function BlockEditor({
   target: Object3D
   mirrorTarget: boolean
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const { camera, gl } = useThree()
   const topologyPreview = useMemo(
     () => createBlockTopologyPreview(node.id, sceneApi),

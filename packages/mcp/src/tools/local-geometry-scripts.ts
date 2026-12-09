@@ -9,17 +9,17 @@ import type { GeometryScriptHost } from './add-object'
 
 /**
  * Local compile is opt-in: a separate process is not an untrusted-code sandbox.
- * three.js modules need PASCAL_SERVER_SCRIPT_COMPILE=1; bpy modules run in the
- * Blender binary PASCAL_BLENDER names.
+ * three.js modules need FABRICS_SERVER_SCRIPT_COMPILE=1; bpy modules run in the
+ * Blender binary FABRICS_BLENDER names.
  */
 export function localGeometryScripts(projectPath: string): GeometryScriptHost {
   const artifacts = new DiskArtifactStore(projectPath)
   return {
     compile: async (input) => {
       if (input.language === 'bpy') {
-        const blender = process.env.PASCAL_BLENDER
+        const blender = process.env.FABRICS_BLENDER
         if (!blender)
-          throw new Error('bpy scripts need PASCAL_BLENDER, the path to a Blender binary')
+          throw new Error('bpy scripts need FABRICS_BLENDER, the path to a Blender binary')
         const run = await runBlenderLocally({ blender, code: input.code, params: input.params })
         const { glb, ...compiled } = await compileBlenderBuild({
           ...input,
@@ -28,8 +28,8 @@ export function localGeometryScripts(projectPath: string): GeometryScriptHost {
         })
         return { ...compiled, glb: new Uint8Array(glb) }
       }
-      if (process.env.PASCAL_SERVER_SCRIPT_COMPILE !== '1') {
-        throw new Error('Local script compilation requires PASCAL_SERVER_SCRIPT_COMPILE=1')
+      if (process.env.FABRICS_SERVER_SCRIPT_COMPILE !== '1') {
+        throw new Error('Local script compilation requires FABRICS_SERVER_SCRIPT_COMPILE=1')
       }
       return new Promise((resolve, reject) => {
         const child = spawn(

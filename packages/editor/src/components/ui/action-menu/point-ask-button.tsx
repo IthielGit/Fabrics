@@ -1,6 +1,6 @@
 'use client'
 
-import { useHasPointAskHandler, usePascalI18n } from '@fabrics/core'
+import { useHasPointAskHandler, useEditorI18n } from '@fabrics/core'
 import { canPoint, enterPointMode, leavePointMode } from '../../../lib/point-ask/session'
 import { cn } from '../../../lib/utils'
 import useEditor from '../../../store/use-editor'
@@ -9,12 +9,12 @@ import { isViewVisible, VIEW_3D } from '../../../store/view-layout'
 import { ActionButton } from '@fabrics/viewer/ui'
 
 /**
- * Point and ask (key C): the toolbar's way into the mode where hovering names what Pascal would
+ * Point and ask (key C): the toolbar's way into the mode where hovering names what Fabrics would
  * be told about and a click opens a bubble to ask. Offered only where a host answers asks. In
  * the 2D plan and the walkthrough it is disabled and says so (v1 works in the 3D view).
  */
 export function PointAskButton() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const available = useHasPointAskHandler()
   const active = usePointAsk((s) => s.active)
   const sceneVisible = useEditor((s) => isViewVisible(s, VIEW_3D))

@@ -1,6 +1,6 @@
 'use client'
 
-import { type SceneMaterialId, type MessageDescriptor, usePascalI18n } from '@fabrics/core'
+import { type SceneMaterialId, type MessageDescriptor, useEditorI18n } from '@fabrics/core'
 import { Eraser, PaintBucket, Pentagon, Pipette, Plus, Square } from 'lucide-react'
 import { useState } from 'react'
 import { useMaterialPaintPanelModel } from '../../../lib/material-paint-panel-model'
@@ -69,7 +69,7 @@ const PAINT_MODE_OPTIONS: { value: PaintMode; label: MessageDescriptor; icon: ty
  * on, so nothing here needs a colour first.
  */
 function PaintModeControl() {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const painting = useEditor((s) => s.mode === 'material-paint')
   const mode = usePaintRegionMode((s) => s.mode)
   const select = (next: PaintMode) => {
@@ -110,7 +110,7 @@ function PaintModeControl() {
 }
 
 export function MaterialPaintPanel({ onCreateMaterialRequest }: MaterialPaintPanelProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const painting = useEditor((s) => s.mode === 'material-paint')
   const erasing = usePaintRegionMode((s) => s.mode) === 'erase' && painting
   const {

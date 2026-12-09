@@ -1,6 +1,6 @@
 'use client'
 
-import { type MessageDescriptor, usePascalI18n } from '@fabrics/core'
+import { type MessageDescriptor, useEditorI18n } from '@fabrics/core'
 import { SegmentedControl, SliderControl, ToggleControl } from '@fabrics/editor'
 import { ArrowDown, ArrowUp, FlipHorizontal2, Minus, Plus, Trash } from 'lucide-react'
 import {
@@ -189,7 +189,7 @@ function Stepper({
   min: number
   max: number
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <div className="flex items-center justify-between rounded-lg border border-border/30 bg-black/3 dark:bg-black/10 px-2 py-1.5">
       <span className="text-[11px] font-medium text-muted-foreground">{label}</span>
@@ -237,7 +237,7 @@ function CompartmentTypeControl({
   includeHood?: boolean
   wallCabinet?: boolean
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const options = wallCabinet
     ? WALL_COMPARTMENT_TYPE_CONTROL_OPTIONS
     : includeHood
@@ -296,7 +296,7 @@ export function CompartmentCard({
   allowHood?: boolean
   wallCabinet?: boolean
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const type = compartment.type as CabinetCompartmentType
   const isFridge = isFridgeCompartmentType(type)
   const isHood = isHoodCompartmentType(type)

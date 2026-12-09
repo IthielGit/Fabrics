@@ -2,7 +2,7 @@ import { centerViewOn } from '../../features/geometry/navigation'
 import { pinPosition, type CommentThread } from '../../features/comments/commentsLogic'
 import { pxPerUnit } from '../../features/units/scale'
 import { useCommentsStore } from '../../stores/commentsStore'
-import { showPlanLevel } from '../../pascal/planLevel'
+import { showPlanLevel } from '../../editor-host/planLevel'
 import { useEditorStore } from '../../stores/editorStore'
 
 /**

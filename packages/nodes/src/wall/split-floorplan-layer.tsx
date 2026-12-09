@@ -57,7 +57,7 @@ export default function WallSplitFloorplanLayer(_props: FloorplanToolContext) {
   const color = wallSplitMarkerColor(preview.valid)
   const cut = preview.frames[0]?.point
   return (
-    <g data-testid="pascal-split-marker-2d" pointerEvents="none">
+    <g data-testid="fabrics-split-marker-2d" pointerEvents="none">
       {snap?.kind === 'alignment' && cut && (
         <line
           stroke="#818cf8"

@@ -1,8 +1,8 @@
 /**
- * Plan Fabrics (`FabricsDocument`, mm) → scène Pascal (m). Fonction pure (plan M18, lot B).
+ * Plan Fabrics (`FabricsDocument`, mm) → scène Fabrics (m). Fonction pure (plan M18, lot B).
  *
  * Correspondance (plan M18 § 1) :
- * - niveaux → `level` (dans `site` → `building`), altitudes empilées comme Pascal ;
+ * - niveaux → `level` (dans `site` → `building`), altitudes empilées comme Fabrics ;
  * - mur à N côtés → N `wall` (un par côté, point 5 A : le repère reste celui du tracé d'origine) ;
  * - porte → `door`, fenêtre et baie → `window`, enfants du côté de mur qui les porte ;
  * - pièce → `zone`, mobilier → `item`, axe → `structural-grid`,
@@ -10,7 +10,7 @@
  * - coupe, toiture, escalier, cheminée, plateforme, textes, formes, images et fonds DXF → nœuds Fabrics
  *   (`nodes/fabricsNodes.ts`).
  *
- * Rien n'est perdu : ce que Pascal ne porte pas va dans `metadata.fabrics`, et la lecture du plan (`view/planReading.ts`) rend
+ * Rien n'est perdu : ce que Fabrics ne porte pas va dans `metadata.fabrics`, et la lecture du plan (`view/planReading.ts`) rend
  * le document d'origine (test d'aller-retour). Les anomalies sont signalées dans `issues`, jamais
  * corrigées en silence (EDGE-01).
  */
@@ -45,11 +45,11 @@ import {
   type PlanScene,
   type SceneNodeData,
 } from '../sceneTypes'
-import { degreesToPascalRotation, flatToPlanPoints, mmToM, northRotationOfAngle, takeoffToScene } from '../units'
+import { degreesToSceneRotation, flatToPlanPoints, mmToM, northRotationOfAngle, takeoffToScene } from '../units'
 import { LENGTH_FIELDS, lengthsToMetres } from './lengthFields'
 import { dimensionFrame, furnitureCentre } from './geometry'
 import { nodeIdOf } from './nodeIds'
-import { canConvertRoof, roofToPascal, stairToPascal } from './roofStairNodes'
+import { canConvertRoof, roofToScene, stairToScene } from './roofStairNodes'
 import { levelAboveOf } from '../../stairs/stairs'
 
 export interface FabricsToSceneResult {
@@ -62,7 +62,7 @@ function defined<T extends Record<string, unknown>>(value: T): Partial<T> {
   return Object.fromEntries(Object.entries(value).filter(([, v]) => v !== undefined)) as Partial<T>
 }
 
-/** Valeur d'un nœud validé par Pascal, vue comme une donnée de scène. */
+/** Valeur d'un nœud validé par Fabrics, vue comme une donnée de scène. */
 function asData(node: unknown): SceneNodeData {
   return node as SceneNodeData
 }
@@ -225,11 +225,11 @@ export function fabricsToScene(doc: FabricsDocument): FabricsToSceneResult {
       case 'dimension':
         add(asData(dimensionNode(el, common, meta)))
         return
-      // Toitures et escaliers (M19 B6) : nœuds natifs de Pascal, l'élément d'origine gardé avec eux.
+      // Toitures et escaliers (M19 B6) : nœuds natifs de Fabrics, l'élément d'origine gardé avec eux.
       case 'roof':
         if (canConvertRoof(el)) {
           const level = doc.levels?.find((l) => l.id === el.levelId)
-          const [roof, ...segments] = roofToPascal(el, { parentId, levelHeight: mmToM(level?.height ?? 0) }, defined({ id: el.id, order, levelId }) as FabricsNodeMeta)
+          const [roof, ...segments] = roofToScene(el, { parentId, levelHeight: mmToM(level?.height ?? 0) }, defined({ id: el.id, order, levelId }) as FabricsNodeMeta)
           add({ ...roof, children: [] })
           for (const segment of segments) add(segment)
           return
@@ -239,13 +239,13 @@ export function fabricsToScene(doc: FabricsDocument): FabricsToSceneResult {
         const level = doc.levels?.find((l) => l.id === el.levelId)
         const above = levelAboveOf(doc.levels, el.levelId)
         const rise = above && level ? above.elevation - level.elevation : (level?.height ?? 2700)
-        const [stair, ...segments] = stairToPascal(el, { parentId, rise }, defined({ id: el.id, order, levelId }) as FabricsNodeMeta)
+        const [stair, ...segments] = stairToScene(el, { parentId, rise }, defined({ id: el.id, order, levelId }) as FabricsNodeMeta)
         add({ ...stair, children: [] })
         for (const segment of segments) add(segment)
         return
       }
     }
-    // Autres éléments (et toiture que Pascal ne peut pas porter) : nœud propre à Fabrics.
+    // Autres éléments (et toiture que Fabrics ne peut pas porter) : nœud propre à Fabrics.
     const kind = FABRICS_NODE_KINDS[el.type as keyof typeof FABRICS_NODE_KINDS]
     const { id, name, hidden, ...rest } = el
     void name
@@ -347,13 +347,13 @@ type Meta = (extra?: Partial<FabricsNodeMeta>) => Record<string, unknown>
 function furnitureNode(el: FurnitureElement, common: Common, meta: { fabrics: Record<string, unknown> }) {
   const [cx, cy] = furnitureCentre(el.x, el.y, el.width, el.depth, el.rotation)
   const { base, ...rest } = meta.fabrics as { base?: Record<string, unknown> }
-  // Position et rotation sont portées par Pascal : seuls l'opacité et le verrou restent dans `base`.
+  // Position et rotation sont portées par Fabrics : seuls l'opacité et le verrou restent dans `base`.
   const fabrics = { ...rest, base: defined({ opacity: base?.opacity, locked: base?.locked }), props: defined({ mirrored: el.mirrored }) }
   return ItemNode.parse({
     ...common,
     id: nodeIdOf('item', el.id),
     position: [mmToM(cx), 0, mmToM(cy)],
-    rotation: [0, degreesToPascalRotation(el.rotation), 0],
+    rotation: [0, degreesToSceneRotation(el.rotation), 0],
     asset: {
       id: el.symbol,
       category: 'fabrics',
@@ -374,7 +374,7 @@ function axisNode(el: AxisElement, common: Common, meta: Meta) {
     id: nodeIdOf('structural-grid', el.id),
     start: [mmToM(x1), mmToM(y1)],
     end: [mmToM(x2), mmToM(y2)],
-    // Pascal exige 1 à 12 caractères sans espace autour : sinon l'étiquette d'origine est gardée à part.
+    // Fabrics exige 1 à 12 caractères sans espace autour : sinon l'étiquette d'origine est gardée à part.
     label: valid ? el.label : '?',
     metadata: meta(valid ? {} : { props: { label: el.label } }),
   })

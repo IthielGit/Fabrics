@@ -1,7 +1,7 @@
 {
   "name": "@fabrics/geometry-script",
   "version": "1.1.5",
-  "description": "Compiles AI-authored three.js and Blender (bpy) geometry scripts into GLB artifacts with a Pascal manifest. Runs in a browser worker, Bun or Node — no DOM, no React.",
+  "description": "Compiles AI-authored three.js and Blender (bpy) geometry scripts into GLB artifacts with a Fabrics manifest. Runs in a browser worker, Bun or Node — no DOM, no React.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -69,12 +69,5 @@
     "@types/three": "^0.187",
     "typescript": "7.0.2"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/pascalorg/editor.git",
-    "directory": "packages/geometry-script"
-  },
-  "license": "MIT",
-  "homepage": "https://github.com/pascalorg/editor/tree/main/packages/geometry-script#readme",
-  "bugs": "https://github.com/pascalorg/editor/issues"
+  "license": "MIT"
 }

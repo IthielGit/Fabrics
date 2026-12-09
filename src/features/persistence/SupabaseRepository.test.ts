@@ -199,7 +199,7 @@ describe('cloudMapping', () => {
   it('assetPath et unusedAssetIds', async () => {
     expect(assetPath('u1', 'x')).toBe('u1/x')
     expect(unusedAssetIds([image('a'), image('b')], [{ elements: [image('b')] }])).toEqual(['a'])
-    // M18 : une image utilisée par un plan enregistré en scène Pascal est aussi gardée.
+    // M18 : une image utilisée par un plan enregistré en scène Fabrics est aussi gardée.
     const scene = {
       format: 'pascal-scene' as const,
       version: 5 as const,

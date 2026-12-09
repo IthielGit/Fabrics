@@ -11,7 +11,7 @@ import {
   roomFloorElevation,
   type StructureNodes,
   sceneRegistry,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -145,7 +145,7 @@ export function roomDeleteBlockedReason(nodes: StructureNodes, zoneId: string) {
  * Delete.
  */
 export function RoomActionMenu({ room }: { room: RoomSelectionRecord }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const zoneId = room.zoneId
   const levelId = room.key.levelId
   const nodes = useScene((s) => s.nodes)

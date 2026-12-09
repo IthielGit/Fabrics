@@ -65,7 +65,7 @@ export function PlantPlacement({ activeLevelId, selectNode, isCameraDragging = n
     const finish = () => {
       const editor = useEditor.getState()
       editor.setTool(null); editor.setMode('select'); editor.setPhase('building')
-      editor.setActiveSidebarPanel('pascal:landscape:landscape')
+      editor.setActiveSidebarPanel('fabrics:landscape:landscape')
     }
     const resolve = (event: PlacementEvent) => {
       const point = new Vector3(...event.position)
@@ -115,7 +115,7 @@ export function PlantPlacement({ activeLevelId, selectNode, isCameraDragging = n
       // The host grid raycast supplies the fresh 3D pointer-down position.
       // Document capture runs before that raycast and may still hold an old cursor.
       if (target instanceof HTMLCanvasElement && event.eventPhase === Event.CAPTURING_PHASE) return
-      if (!(target instanceof HTMLCanvasElement) && !(target instanceof SVGElement && target.closest('svg[data-pascal-floorplan-2d]'))) return
+      if (!(target instanceof HTMLCanvasElement) && !(target instanceof SVGElement && target.closest('svg[data-fabrics-floorplan-2d]'))) return
       const node = resolve(last)
       const rawSize = Number(useEditor.getState().toolDefaults[kind]?.landscapeBrushSize ?? (family === 'tree' ? 5 : 1))
       const size = Number.isFinite(rawSize) ? Math.max(0.1, Math.min(10, rawSize)) : 1

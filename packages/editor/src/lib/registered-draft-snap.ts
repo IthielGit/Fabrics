@@ -1,6 +1,6 @@
 import { nodeRegistry } from '@fabrics/core'
 
-export const REGISTERED_DRAFT_SNAP_EXTENSION = 'pascal:editor/draft-snap'
+export const REGISTERED_DRAFT_SNAP_EXTENSION = 'fabrics:editor/draft-snap'
 
 export function snapRegisteredDraftPoint<TArgs, TResult>(
   kind: string,

@@ -1,7 +1,7 @@
 /**
- * Dalles de Pascal dans les métrés (M19 B6), à part des murs (recommandation de l'utilisateur) :
+ * Dalles de Fabrics dans les métrés (M19 B6), à part des murs (recommandation de l'utilisateur) :
  * surface (contour moins trémies), périmètre, épaisseur, altitude du dessus, volume. Lues dans la
- * scène ; fonction pure. M22 : les trémies dessinées dans Pascal (nœuds `floor-opening`, posées sur le
+ * scène ; fonction pure. M22 : les trémies dessinées dans Fabrics (nœuds `floor-opening`, posées sur le
  * plancher) sont déduites de la dalle de leur niveau, pour la partie qui la recouvre (sans compter deux
  * fois un trou de la dalle). Limite : les trémies tracées au plafond (`drawnOn: 'ceiling'`) ne sont pas
  * encore déduites de la dalle du dessus. Longueurs en mm, surfaces en mm², volumes en mm³.
@@ -19,9 +19,9 @@ type Pt = readonly [number, number]
 export interface SlabMeasure {
   id: string
   name: string
-  /** Niveau Fabrics de la dalle (identifiant du niveau Fabrics, ou du nœud de niveau de Pascal). */
+  /** Niveau Fabrics de la dalle (identifiant du niveau Fabrics, ou du nœud de niveau de Fabrics). */
   levelId: string | null
-  /** Rôle de Pascal : dalle de base, estrade, dalle en creux (`null` : dalle simple). */
+  /** Rôle de Fabrics : dalle de base, estrade, dalle en creux (`null` : dalle simple). */
   role: string | null
   /** Surface : contour moins trémies, en mm². */
   area: number
@@ -44,7 +44,7 @@ const ringOf = (points: readonly Pt[]): [number, number][] => points.map(([x, z]
 /** Dalles de la scène, dans l'ordre de la scène. */
 export function slabMeasures(scene: PlanScene): SlabMeasure[] {
   const out: SlabMeasure[] = []
-  // Trémies de Pascal posées sur le plancher, par nœud de niveau.
+  // Trémies de Fabrics posées sur le plancher, par nœud de niveau.
   const openingsByLevel = new Map<string, [number, number][][]>()
   for (const node of Object.values(scene.nodes)) {
     if (node.type !== 'floor-opening' || node.drawnOn === 'ceiling' || !node.parentId) continue

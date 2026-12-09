@@ -7,7 +7,7 @@ import {
   ceilingBuildUpThickness,
   LUMBER_DEPTH,
   type MessageDescriptor,
-  usePascalI18n,
+  useEditorI18n,
 } from '@fabrics/core'
 import { PanelSection, SelectControl } from '@fabrics/editor'
 import {
@@ -63,7 +63,7 @@ export function CeilingBuildUpSection({
   onUpdate: (patch: Partial<CeilingNode>) => void
   unit: 'metric' | 'imperial'
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const buildUp = node.buildUp
   const edit = (change: Partial<CeilingBuildUp>) => {
     if (buildUp) onUpdate({ buildUp: editedBuildUp(buildUp, change) })

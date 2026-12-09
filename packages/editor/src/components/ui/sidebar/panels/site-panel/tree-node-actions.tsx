@@ -1,4 +1,4 @@
-import { type AnyNodeId, emitter, useScene, usePascalI18n } from '@fabrics/core'
+import { type AnyNodeId, emitter, useScene, useEditorI18n } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { Camera, Eye, EyeOff, Trash2 } from 'lucide-react'
 import { memo, useState } from 'react'
@@ -13,7 +13,7 @@ interface TreeNodeActionsProps {
 }
 
 export const TreeNodeActions = memo(function TreeNodeActions({ nodeId }: TreeNodeActionsProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [open, setOpen] = useState(false)
   const updateNode = useScene((state) => state.updateNode)
   const updateNodes = useScene((state) => state.updateNodes)

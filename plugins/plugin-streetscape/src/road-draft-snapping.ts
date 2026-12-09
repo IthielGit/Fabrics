@@ -1,6 +1,6 @@
 export type RoadPlanPoint = readonly [number, number]
 
-/** Matches Pascal's directional drafting increment (15 degrees). */
+/** Matches Fabrics's directional drafting increment (15 degrees). */
 export const ROAD_ANGLE_SNAP_STEP = Math.PI / 12
 
 function snapScalar(value: number, step: number): number {

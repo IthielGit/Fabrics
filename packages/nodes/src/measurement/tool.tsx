@@ -25,7 +25,7 @@ import {
   parseLinearMeasurementInput,
   sceneRegistry,
   useLocale,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -1231,7 +1231,7 @@ function DraftLabel({
 }
 
 function DraftExtrusionControl({ position }: { position: Vector3 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const unit = useViewer((state) => state.unit)
   const locale = useLocale()
   const extrusionHeight = useMeasurementDraft((state) => state.extrusionHeight)

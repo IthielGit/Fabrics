@@ -9,7 +9,7 @@ import type { InteractionScope } from './scope'
 type RegisteredDraftingConfig = NonNullable<AnyNodeDefinition['drafting']>
 type SurfaceHit = NonNullable<GridEvent['surfaceHit']>
 
-export const DRAFTING_SURFACE_EXTENSION_KEY = 'pascal:editor/drafting-surface'
+export const DRAFTING_SURFACE_EXTENSION_KEY = 'fabrics:editor/drafting-surface'
 
 export type DraftingSurfaceExtension = {
   kind: SurfaceHit['kind']

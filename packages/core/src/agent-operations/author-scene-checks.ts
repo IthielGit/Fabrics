@@ -116,7 +116,7 @@ const listed = (findings: readonly Finding[]) =>
 type Opening = { kind?: string; type?: string; code?: string; name?: string }
 type Item = { id: string; name?: string; code?: string; piece?: string }
 
-/** Moves: its own module carries an `open` clip, or Pascal's type for it opens. */
+/** Moves: its own module carries an `open` clip, or Fabrics's type for it opens. */
 const moves = (o: Opening) =>
   o.code
     ? OPEN_CLIP.test(o.code)
@@ -297,7 +297,7 @@ export function authorSceneChecks(args: {
           ...buried.map((slab) => `${slab} is buried under the floor.`),
           ...(objectDefects.length
             ? [
-                `Pascal refused ${plural(objectDefects.length, 'object')}: ${listed(objectDefects)}.`,
+                `Fabrics refused ${plural(objectDefects.length, 'object')}: ${listed(objectDefects)}.`,
               ]
             : []),
         ].join(' ') || 'Every object and slab is written, none buried or written as loose debris.',
@@ -328,7 +328,7 @@ export function authorSceneChecks(args: {
       id: 'levels',
       passed: empty.length === 0,
       detail: empty.length
-        ? `${empty.map((level) => `"${level.name}"`).join(', ')} ${empty.length === 1 ? 'holds' : 'hold'} no rooms or walls: a level is a storey. The ground, terraces, paths and foundations belong to the ground level (Pascal draws the site and the foundations); move what stands there onto it.`
+        ? `${empty.map((level) => `"${level.name}"`).join(', ')} ${empty.length === 1 ? 'holds' : 'hold'} no rooms or walls: a level is a storey. The ground, terraces, paths and foundations belong to the ground level (Fabrics draws the site and the foundations); move what stands there onto it.`
         : `Every level holds rooms or walls (${plural(payload.levels.length, 'level')}).`,
     },
     {
@@ -350,7 +350,7 @@ export function authorSceneChecks(args: {
       id: 'refused',
       passed: rest.length === 0,
       detail: rest.length
-        ? `Pascal refused ${plural(rest.length, 'other part')}: ${listed(rest)}.`
+        ? `Fabrics refused ${plural(rest.length, 'other part')}: ${listed(rest)}.`
         : 'Nothing else was refused.',
     },
   ]

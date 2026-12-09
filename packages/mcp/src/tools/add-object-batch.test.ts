@@ -12,7 +12,7 @@ import {
   LevelNode,
 } from '@fabrics/core/schema'
 import { SceneBridge } from '../bridge/scene-bridge'
-import { createPascalMcpServer } from '../server'
+import { createFabricsMcpServer } from '../server'
 import { SqliteSceneStore } from '../storage/sqlite-scene-store'
 import type { GeometryScriptHost } from './add-object'
 
@@ -87,9 +87,9 @@ describe('add_object in run_batch over MCP', () => {
   }
 
   async function connect(geometryScripts?: GeometryScriptHost) {
-    const server = createPascalMcpServer({
+    const server = createFabricsMcpServer({
       bridge,
-      store: (store = new SqliteSceneStore({ databasePath: join(directory, 'pascal.db') })),
+      store: (store = new SqliteSceneStore({ databasePath: join(directory, 'fabrics.db') })),
       ...(geometryScripts ? { geometryScripts } : {}),
     })
     const [serverTransport, clientTransport] = InMemoryTransport.createLinkedPair()
@@ -98,7 +98,7 @@ describe('add_object in run_batch over MCP', () => {
   }
 
   beforeEach(() => {
-    directory = mkdtempSync(join(tmpdir(), 'pascal-mcp-batch-objects-'))
+    directory = mkdtempSync(join(tmpdir(), 'fabrics-mcp-batch-objects-'))
     bridge = new SceneBridge()
     compiles = []
     const { nodes, rootNodeIds } = floorWithScreen()

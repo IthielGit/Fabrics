@@ -1,7 +1,7 @@
 'use client'
 
 import type { WindowNode } from '@fabrics/core'
-import { usePascalI18n } from '@fabrics/core'
+import { useEditorI18n } from '@fabrics/core'
 import { formatSceneLength } from '@fabrics/core/units'
 import { ActionButton, PanelSection } from '@fabrics/editor'
 import { Move, Pencil, Plus } from 'lucide-react'
@@ -19,7 +19,7 @@ export function DormerWindowsSection({
   onEdit: (window: WindowNode) => void
   onMove: (window: WindowNode) => void
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const windowName = (window: WindowNode, index: number) =>
     window.name ||
     i18n._({

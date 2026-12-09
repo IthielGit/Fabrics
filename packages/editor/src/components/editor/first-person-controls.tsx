@@ -1,6 +1,6 @@
 'use client'
 
-import { usePascalI18n, useScene } from '@fabrics/core'
+import { useEditorI18n, useScene } from '@fabrics/core'
 import { LiveWalkthroughController, useFirstPersonHud, useViewer } from '@fabrics/viewer'
 import { DroneHud, WalkthroughHud } from '@fabrics/viewer/ui'
 import { useCallback } from 'react'
@@ -29,7 +29,7 @@ export function FirstPersonControls() {
 }
 
 export const FirstPersonOverlay = ({ onExit }: { onExit: () => void }) => {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const hasPlacedSpawn = useScene((state) =>
     Object.values(state.nodes).some((node) => node.type === 'spawn'),
   )

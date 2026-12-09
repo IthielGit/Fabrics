@@ -5,7 +5,7 @@ import {
   roofFaceOf,
   useRegistryVersion,
   useScene,
-  usePascalI18n,
+  useEditorI18n,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { AnimatePresence } from 'motion/react'
@@ -31,7 +31,7 @@ export const RoofTreeNode = memo(function RoofTreeNode({
   depth,
   isLast,
 }: RoofTreeNodeProps) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [isEditing, setIsEditing] = useState(false)
   const [expanded, setExpanded] = useState(false)
   const isVisible = useScene((s) => s.nodes[nodeId]?.visible !== false)
@@ -204,7 +204,7 @@ function RoofSegmentTreeNode({
   depth: number
   isLast?: boolean
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const [isEditing, setIsEditing] = useState(false)
   const [expanded, setExpanded] = useState(true)
   const accessoryIds = useScene(

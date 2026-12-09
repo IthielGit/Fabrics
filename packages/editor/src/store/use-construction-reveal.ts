@@ -17,7 +17,7 @@ export const CONSTRUCTION_REVEAL_LEVELS: readonly ConstructionRevealLevel[] = [
   'framing',
 ]
 
-export const CONSTRUCTION_REVEAL_STORAGE_KEY = 'pascal-construction-reveal'
+export const CONSTRUCTION_REVEAL_STORAGE_KEY = 'fabrics-construction-reveal'
 
 /**
  * The kind the Framing level draws: it plays only in a project where this kind is registered and

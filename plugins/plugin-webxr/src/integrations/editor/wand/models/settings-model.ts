@@ -53,8 +53,8 @@ import {
   type XRSettingRow,
   type XRSettingsContext,
 } from './settings-descriptors'
-import type { PascalXRWandBindings } from '../bindings'
-import { usePascalXRWandTerrainModel } from './terrain-model'
+import type { FabricsXRWandBindings } from '../bindings'
+import { useFabricsXRWandTerrainModel } from './terrain-model'
 
 import { nestedSettingsRows } from './nested-settings'
 import { linkedSettingsRows } from './linked-settings'
@@ -215,13 +215,13 @@ function registryRowModel(
   }
 }
 
-export function usePascalXRWandSettingsModel(
-  bindings: PascalXRWandBindings,
+export function useFabricsXRWandSettingsModel(
+  bindings: FabricsXRWandBindings,
   options?: XRWandSettingsOptions,
 ): XRWandSettingsModel {
   const pageSize = options?.pageSize ?? ROWS_PER_PAGE
   const session = useXR((state) => state.session)
-  const terrainModel = usePascalXRWandTerrainModel()
+  const terrainModel = useFabricsXRWandTerrainModel()
   const paginationKey = useXRWandPanelSettings((state) => state.settingsContextKey)
   const paginationPage = useXRWandPanelSettings((state) => state.settingsPage)
   const setSettingsNavigation = useXRWandPanelSettings((state) => state.setSettingsNavigation)

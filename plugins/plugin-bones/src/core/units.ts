@@ -1,5 +1,5 @@
 /**
- * Unit helpers. Pascal scenes are metric (meters); US framing vocabulary is
+ * Unit helpers. Fabrics scenes are metric (meters); US framing vocabulary is
  * imperial. Engines compute in meters; UI formats imperial-first.
  */
 

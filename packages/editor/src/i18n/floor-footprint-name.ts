@@ -1,7 +1,7 @@
 import {
   type AnyNode,
   floorFootprintNaming,
-  type PascalI18n,
+  type EditorI18n,
   type SlabNode,
 } from '@fabrics/core'
 import { displayRoomName } from '@fabrics/viewer/ui'
@@ -10,7 +10,7 @@ import { displayRoomName } from '@fabrics/viewer/ui'
 export function localizedFloorFootprintName(
   nodes: Readonly<Record<string, AnyNode>>,
   plate: SlabNode,
-  i18n: PascalI18n,
+  i18n: EditorI18n,
 ): string {
   const naming = floorFootprintNaming(nodes, plate)
   switch (naming.kind) {

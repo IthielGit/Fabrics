@@ -21,7 +21,7 @@ import {
 import { buildDoorPreviewMesh, DoorSystem, poseDoorMovingParts } from './door-system'
 
 function swingLeaves(mesh: THREE.Object3D) {
-  return mesh.children.filter((child) => child.userData.pascalSwingLeaf)
+  return mesh.children.filter((child) => child.userData.sceneSwingLeaf)
 }
 
 function handles(leaf: THREE.Object3D) {

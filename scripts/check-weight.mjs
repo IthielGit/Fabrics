@@ -4,14 +4,14 @@
 //
 // L'accueil charge d'office le script d'entrée de `dist/index.html`, ses fichiers préchargés et tout ce
 // qu'ils importent sans `import()`. Ce total doit rester sous le budget et ne contenir ni three.js ni le
-// moteur de Pascal (ceux-ci viennent avec l'éditeur, à la demande).
+// moteur de Fabrics (ceux-ci viennent avec l'éditeur, à la demande).
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const DIST = join(import.meta.dirname, '..', process.argv[2] ?? 'dist')
 /** JavaScript de l'accueil, non compressé (1,0 Mo mesuré le 2026-12-04, contre 10,4 Mo avant le lot 2). */
 const HOME_BUDGET_BYTES = 1_500_000
-/** Signes du moteur : nom des fichiers de three.js, message d'erreur du registre de Pascal. */
+/** Signes du moteur : nom des fichiers de three.js, message d'erreur du registre de Fabrics. */
 const ENGINE_NAME = /^three\.(module|core|webgpu)-/
 const ENGINE_TEXT = ['[registry] plugin "', 'THREE.WebGLRenderer']
 const STATIC_IMPORT = /(?:import|from)\s*["']\.\/([^"']+\.js)["']/g

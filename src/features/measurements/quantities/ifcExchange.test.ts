@@ -1,6 +1,6 @@
 /**
  * Comparaison du quantitatif avec un IFC (M21, 21.6, D21-7). Le fichier IFC4 est produit par
- * l'exportateur de Pascal (`ifc-converter`, chargé depuis ses sources : il ne sera branché dans
+ * l'exportateur de Fabrics (`ifc-converter`, chargé depuis ses sources : il ne sera branché dans
  * l'application qu'en M22). Ici : chaque élément quantifié se retrouve dans l'IFC.
  *
  * Avec `FABRICS_IFC_EXCHANGE_DIR`, le test écrit aussi pour chaque jeu `<nom>.ifc` et
@@ -23,7 +23,7 @@ interface IfcExporter {
   exportSceneToIfc: (input: { nodes: Record<string, unknown>; timestamp?: Date; projectName?: string }) => string
 }
 
-// Chargé par un chemin calculé : TypeScript ne vérifie pas le code de Pascal avec les règles de Fabrics.
+// Chargé par un chemin calculé : TypeScript ne vérifie pas le code de Fabrics avec les règles de Fabrics.
 const EXPORTER = ['..', '..', '..', '..', 'packages', 'ifc-converter', 'src', 'export', 'index.ts'].join('/')
 const loadExporter = () => import(/* @vite-ignore */ EXPORTER) as Promise<IfcExporter>
 
@@ -37,12 +37,12 @@ const SETS: [string, () => FabricsDocument][] = [
 
 const OUT = process.env.FABRICS_IFC_EXCHANGE_DIR
 
-describe.each(SETS)('jeu d’échange %s : quantitatif ↔ IFC4 de Pascal', (name, create) => {
+describe.each(SETS)('jeu d’échange %s : quantitatif ↔ IFC4 de Fabrics', (name, create) => {
   const scene: PlanScene = settleScene(fabricsToScene(create()).scene)
   const document = readPlan(scene)
   const set = exchangeSet(name, document, scene)
 
-  it('chaque mur, ouverture et pièce quantifié se retrouve dans l’IFC (propriété Pascal.NodeId)', async () => {
+  it('chaque mur, ouverture et pièce quantifié se retrouve dans l’IFC (propriété Fabrics.NodeId)', async () => {
     const { exportSceneToIfc } = await loadExporter()
     const ifc = exportSceneToIfc({ nodes: scene.nodes, timestamp: NOW, projectName: name })
     const exported = new Set([...ifc.matchAll(/IFCIDENTIFIER\('([^']+)'\)/g)].map((m) => m[1]))

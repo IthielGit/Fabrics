@@ -1,9 +1,9 @@
-import { type AnyNodeId, usePascalI18n, useScene } from '@fabrics/core'
+import { type AnyNodeId, useEditorI18n, useScene } from '@fabrics/core'
 import { ActionButton } from '@fabrics/editor'
 import { useGeometryStatus } from '@fabrics/viewer'
 
 export function RoofGeometryNotice({ ids }: { ids: readonly AnyNodeId[] }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const failures = useGeometryStatus((state) => state.failures)
   const failedId = ids.find((id) => failures.has(id))
   if (!failedId) return null

@@ -1,12 +1,12 @@
 /**
- * Format enregistré d'un projet Plan à partir de M18 (plan M18, lot D) : la scène Pascal, et elle
+ * Format enregistré d'un projet Plan à partir de M18 (plan M18, lot D) : la scène Fabrics, et elle
  * seule (ADR 0001). Les projets Visuel gardent leur `FabricsDocument`.
  *
  * `version: 5` suit les versions de `FabricsDocument` (1 à 4) : une ancienne version de Fabrics qui
  * ouvre ce document le refuse proprement (« version plus récente »), sans l'écraser.
  *
  * Lot Performance 2 : ce fichier reste léger (l'accueil et l'enregistrement l'importent). Les deux
- * conversions, qui tirent le moteur de Pascal, sont chargées à la demande (`import()` dynamique) :
+ * conversions, qui tirent le moteur de Fabrics, sont chargées à la demande (`import()` dynamique) :
  * `toStoredDocument` (ancien plan sans scène) et `viewOfStoredScene`. `architecture.test.ts` le vérifie.
  */
 import type { CanvasElement, FabricsDocument, Project } from '../../types/document'
@@ -35,7 +35,7 @@ export async function toStoredDocument(project: Pick<Project, 'kind' | 'document
   return sceneDocumentOf(scene)
 }
 
-/** Document enregistré d'une scène Pascal. */
+/** Document enregistré d'une scène Fabrics. */
 export function sceneDocumentOf(scene: PlanScene): SceneDocument {
   return { format: 'pascal-scene', version: SCENE_DOCUMENT_VERSION, sceneFormat: SCENE_FORMAT, scene }
 }

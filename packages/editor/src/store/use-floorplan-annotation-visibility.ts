@@ -75,7 +75,7 @@ const useFloorplanAnnotationVisibility = create<FloorplanAnnotationVisibilitySta
       reset: () => set(defaultState()),
     }),
     {
-      name: 'pascal-floorplan-annotation-visibility',
+      name: 'fabrics-floorplan-annotation-visibility',
       merge: (persistedState, currentState) => ({
         ...currentState,
         ...normalizeFloorplanAnnotationState(persistedState),

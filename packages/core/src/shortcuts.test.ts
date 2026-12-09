@@ -67,7 +67,7 @@ describe('Fabrics shortcuts (D82)', () => {
     expect(late.flush).toBeNull()
   })
 
-  test('R, C and S act in Pascal at once and keep the code window open', () => {
+  test('R, C and S act in Fabrics at once and keep the code window open', () => {
     const r = decideLetter(null, 'r', 0)
     expect(r.decision.kind).toBe('pass')
     expect(r.next).toEqual({ key: 'r', at: 0, deferred: null })
@@ -83,7 +83,7 @@ describe('Fabrics shortcuts (D82)', () => {
     expect(decideLetter(s.next, 't', 100).decision).toEqual({ kind: 'code', command: 'stair' })
   })
 
-  test('letters that are neither ours nor a prefix pass to Pascal (E, T)', () => {
+  test('letters that are neither ours nor a prefix pass to Fabrics (E, T)', () => {
     expect(decideLetter(null, 'e', 0)).toEqual({
       decision: { kind: 'pass' },
       flush: null,

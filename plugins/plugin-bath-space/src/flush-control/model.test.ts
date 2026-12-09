@@ -44,7 +44,7 @@ const dispose = (root: ReturnType<typeof buildFlushControlGeometry>) =>
       o.geometry.dispose()
       if (
         !Array.isArray(o.material) &&
-        !o.material.userData.__pascalCachedMaterial
+        !o.material.userData.__fabricsCachedMaterial
       )
         o.material.dispose()
     }

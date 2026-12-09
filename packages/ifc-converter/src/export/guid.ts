@@ -62,7 +62,7 @@ export function compressGuidBytes(bytes: Uint8Array): string {
   return out
 }
 
-/** Deterministic IFC GlobalId for a seed (a Pascal node id plus an optional role suffix). */
+/** Deterministic IFC GlobalId for a seed (a Fabrics node id plus an optional role suffix). */
 export function ifcGuidFromSeed(seed: string): string {
   return compressGuidBytes(hash128(`pascal:${seed}`))
 }

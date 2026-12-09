@@ -23,19 +23,19 @@ export interface FixtureSpec {
     sillHeight: number
   }[]
   rooms: { name: string; polygon: number[] }[]
-  /** Lignes de séparation de pièces de Pascal (limite sans mur, comme dans Revit), `[x1, y1, x2, y2]` en mm. */
+  /** Lignes de séparation de pièces de Fabrics (limite sans mur, comme dans Revit), `[x1, y1, x2, y2]` en mm. */
   separators?: { ref: string; line: [number, number, number, number] }[]
-  /** Escaliers au format de Fabrics (convertis en escaliers de Pascal), mm. */
+  /** Escaliers au format de Fabrics (convertis en escaliers de Fabrics), mm. */
   stairs?: { ref: string; x: number; y: number; rotation?: number; shape: 'straight' | 'l' | 'u'; width: number; length: number; length2?: number; mirrored?: boolean }[]
   /**
-   * Objets du catalogue de Pascal (nœuds `item` natifs) : centre `x`, `y` (mm), rotation (degrés),
+   * Objets du catalogue de Fabrics (nœuds `item` natifs) : centre `x`, `y` (mm), rotation (degrés),
    * identifiant et nom d'objet du catalogue (ils décident du symbole de plan), largeur × hauteur × profondeur (mm).
    */
-  /** Poteaux de Pascal (section carrée ou rectangulaire), centre `x`, `y` et `width` × `depth` en mm. */
+  /** Poteaux de Fabrics (section carrée ou rectangulaire), centre `x`, `y` et `width` × `depth` en mm. */
   columns?: { ref: string; x: number; y: number; width: number; depth: number }[]
   items?: { ref: string; assetId: string; name: string; x: number; y: number; rotation?: number; size: [number, number, number] }[]
   /**
-   * Toitures natives de Pascal (D20-13), posées en haut des murs du niveau : pans « un pan » sur des
+   * Toitures natives de Fabrics (D20-13), posées en haut des murs du niveau : pans « un pan » sur des
    * rectangles de murs `[x0, y0, x1, y1]` (mm, nu extérieur), débord `overhang` (mm) de tous les côtés,
    * pente `slopePercent` (%), sens de la descente `downhill` (N, S, E, O, nord = haut de la feuille).
    */
@@ -47,7 +47,7 @@ export interface FixtureSpec {
   }[]
 }
 
-/** Rotation d'un pan « un pan » de Pascal pour qu'il descende vers ce côté (sa pente descend vers son +z local). */
+/** Rotation d'un pan « un pan » de Fabrics pour qu'il descende vers ce côté (sa pente descend vers son +z local). */
 const DOWNHILL_YAW: Record<'N' | 'S' | 'E' | 'O', number> = { S: 0, N: Math.PI, E: Math.PI / 2, O: -Math.PI / 2 }
 
 const BASE = { rotation: 0, opacity: 1, locked: false, hidden: false, x: 0, y: 0 }
@@ -92,8 +92,8 @@ export function fixturePlan(s: FixtureSpec): FabricsDocument {
 }
 
 /**
- * Scène Pascal de l'exemple, chargée comme dans l'éditeur (`settleScene`). Les séparations de pièces,
- * poteaux et objets du catalogue n'existent que dans Pascal : ils sont ajoutés au niveau comme le ferait son outil.
+ * Scène Fabrics de l'exemple, chargée comme dans l'éditeur (`settleScene`). Les séparations de pièces,
+ * poteaux et objets du catalogue n'existent que dans Fabrics : ils sont ajoutés au niveau comme le ferait son outil.
  */
 export function fixtureScene(s: FixtureSpec): PlanScene {
   return sceneOf([s], false)

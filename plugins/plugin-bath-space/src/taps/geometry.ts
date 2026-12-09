@@ -312,7 +312,7 @@ export function buildTapGeometry(node: TapNode, ctx?: GeometryContext): Group {
       resolved.set(slot, material)
     }
     for (const original of Array.isArray(object.material) ? object.material : [object.material])
-      if (!original.userData.__pascalCachedMaterial) originals.add(original as MeshStandardMaterial)
+      if (!original.userData.__fabricsCachedMaterial) originals.add(original as MeshStandardMaterial)
     object.material = material
     object.userData.__fromGeometry = true
     object.userData.slotId = slot

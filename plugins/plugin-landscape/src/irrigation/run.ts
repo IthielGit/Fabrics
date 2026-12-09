@@ -175,7 +175,7 @@ export const irrigationRunDefinition: NodeDefinition<typeof IrrigationRunNode> =
   floorplanMoveTarget: irrigationEquipmentMove,
   floorplanAffordances: { 'irrigation-handle': createIrrigationHandleAffordance() },
   affordanceTools: { selection: () => import('./selection') },
-  extensions: { 'pascal:editor/floorplan': { directDrag: true, tool: () => import('./pipe-floorplan-tool') } },
+  extensions: { 'fabrics:editor/floorplan': { directDrag: true, tool: () => import('./pipe-floorplan-tool') } },
   toolHints: [{ key: 'Click', label: 'Start at a socket or pipe' }, { key: 'Click again', label: 'Connect and continue' }, { key: 'Esc', label: 'Finish drawing' }],
   defaults: () => { const { id: _id, type: _type, ...defaults } = IrrigationRunNode.parse({}); return defaults },
   capabilities: { selectable: { hitVolume: 'mesh' }, deletable: true, duplicable: true,

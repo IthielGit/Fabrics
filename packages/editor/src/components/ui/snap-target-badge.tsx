@@ -1,4 +1,4 @@
-import { type AnyNode, type AssetInput, type MessageDescriptor, usePascalI18n } from '@fabrics/core'
+import { type AnyNode, type AssetInput, type MessageDescriptor, useEditorI18n } from '@fabrics/core'
 import { isProceduralItem } from '@fabrics/core/procedural-items'
 import type { ReactNode } from 'react'
 import { cn } from '../../lib/utils'
@@ -53,7 +53,7 @@ export function SnapTargetBadge({
   size?: SnapTargetBadgeSize
   target: SnapTarget
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   return (
     <span
       className={cn(

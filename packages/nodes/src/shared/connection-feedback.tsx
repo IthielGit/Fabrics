@@ -1,6 +1,6 @@
 'use client'
 
-import { type AnyNodeId, usePascalI18n } from '@fabrics/core'
+import { type AnyNodeId, useEditorI18n } from '@fabrics/core'
 import {
   EDITOR_LAYER,
   isAngleSnapActive,
@@ -38,7 +38,7 @@ export function ConnectionFeedback({
   screen?: PortScreenPoint | null
   target?: ScenePort | null
 }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   useEditor((state) => state.snappingModeByContext)
   if (
     !point ||

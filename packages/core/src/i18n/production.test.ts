@@ -12,7 +12,7 @@ test('viewer English formats in production without a provider or catalog registr
       `
         import { createElement } from 'react'
         import { renderToStaticMarkup } from 'react-dom/server'
-        import { createI18n, defaultI18n, usePascalI18n } from ${JSON.stringify(registry)}
+        import { createI18n, defaultI18n, useEditorI18n } from ${JSON.stringify(registry)}
         if (import.meta.env?.DEV) throw new Error('Development mode is enabled')
         const format = (i18n) => [
           i18n._({
@@ -38,7 +38,7 @@ test('viewer English formats in production without a provider or catalog registr
           i18n._({ id: 'viewer.camera.topView', message: 'Top view' }),
         ]
         function ViewerMessages() {
-          return createElement('button', null, format(usePascalI18n()).join(' / '))
+          return createElement('button', null, format(useEditorI18n()).join(' / '))
         }
         console.log(renderToStaticMarkup(createElement(ViewerMessages)))
         console.log(JSON.stringify(format(createI18n({ locale: 'fr' }))))

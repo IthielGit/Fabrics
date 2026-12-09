@@ -8,7 +8,7 @@ import {
   type SlabNode,
   sceneRegistry,
   upperFloorHeightControl,
-  usePascalI18n,
+  useEditorI18n,
   useScene,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
@@ -81,7 +81,7 @@ export function FootprintHeightHandle() {
 }
 
 function FootprintHeightArrows({ plate }: { plate: SlabNode }) {
-  const i18n = usePascalI18n()
+  const i18n = useEditorI18n()
   const { camera, raycaster, gl } = useThree()
   const zoom = useHandleScale()
   const unit = useViewer((s) => s.unit)

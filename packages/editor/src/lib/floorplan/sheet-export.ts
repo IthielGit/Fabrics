@@ -9,7 +9,7 @@
  * editor's global one. It returns the same `FloorplanGeometry` trees the 2D
  * editor draws, so a sheet viewport and the 2D editor cannot drift.
  *
- * Fabrics (M24 bis, U1, A1): Pascal's pdfkit multi-sheet PDF writer
+ * Fabrics (M24 bis, U1, A1): Fabrics's pdfkit multi-sheet PDF writer
  * (`exportSheetsToPdf`) was removed — Fabrics keeps a single plan PDF export,
  * its own (`src/features/export`).
  *

@@ -13,7 +13,7 @@ import { Button } from '@fabrics/viewer/primitives'
 import { controlGuideContent, controlGuideKind } from './controlGuides'
 import GuideCard, { type GuideStep } from './GuideCard'
 
-/** Onglet DQE de l'éditeur (`PascalEditorPage`). */
+/** Onglet DQE de l'éditeur (`PlanEditorPage`). */
 const DQE_TAB_ID = 'fabrics-dqe'
 
 /**

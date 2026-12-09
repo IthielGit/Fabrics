@@ -286,7 +286,7 @@ export function liveDoorOpenness(id: string): number {
 
 type BakedExtras = {
   kind?: string
-  pascalId?: string
+  sceneNodeId?: string
   polygon?: [number, number][]
   holes?: [number, number][][]
   /** Open to the outside — stamped by the GLB export (core `isOpenAirRoom`). */
@@ -318,7 +318,7 @@ export function bakedRoomScene(root: Object3D, virtualLampsOn: boolean): RoomSce
         break
       case 'window':
       case 'door':
-        openings.push({ object, kind: extras.kind, id: extras.pascalId ?? object.uuid })
+        openings.push({ object, kind: extras.kind, id: extras.sceneNodeId ?? object.uuid })
         break
     }
   })
@@ -345,7 +345,7 @@ export function bakedRoomScene(root: Object3D, virtualLampsOn: boolean): RoomSce
         return [point.x, point.z] as [number, number]
       })
     zones.push({
-      id: (object.userData as BakedExtras).pascalId ?? object.uuid,
+      id: (object.userData as BakedExtras).sceneNodeId ?? object.uuid,
       polygon: toWorld(polygon),
       holes: (holes ?? []).filter((hole) => hole.length >= 3).map(toWorld),
       levelIndex: level.index,
@@ -456,8 +456,8 @@ export function syncLampEmitters(): void {
       if (!root) continue
       let meshes = emissiveMeshes(root)
       for (let parent = root.parent; !meshes.length && parent; parent = parent.parent) {
-        const extras = parent.userData as { pascalId?: string; kind?: string }
-        if (extras.pascalId || registered.has(parent)) {
+        const extras = parent.userData as { sceneNodeId?: string; kind?: string }
+        if (extras.sceneNodeId || registered.has(parent)) {
           if (extras.kind === undefined || extras.kind === 'item') meshes = emissiveMeshes(parent)
           break
         }

@@ -1,5 +1,5 @@
 /**
- * Roof framing engine — pure functions: Pascal roof-segment nodes → rafters,
+ * Roof framing engine — pure functions: Fabrics roof-segment nodes → rafters,
  * ridge, hips, ceiling joists, collar ties (+ hurricane ties in high-wind
  * jurisdictions).
  *

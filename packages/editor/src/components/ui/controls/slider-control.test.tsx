@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { createI18n, getLocale, PascalI18nProvider, setLocale } from '@fabrics/core'
+import { createI18n, getLocale, EditorI18nProvider, setLocale } from '@fabrics/core'
 import { renderToString } from 'react-dom/server'
 import { parseSliderBareValue, SliderControl } from './slider-control'
 
@@ -8,9 +8,9 @@ test('slider numbers use the scoped locale for display and parsing while the glo
   const i18n = createI18n({ locale: 'fr' })
   try {
     const html = renderToString(
-      <PascalI18nProvider i18n={i18n}>
+      <EditorI18nProvider i18n={i18n}>
         <SliderControl label="Length" onChange={() => {}} precision={2} value={2.75} />
-      </PascalI18nProvider>,
+      </EditorI18nProvider>,
     )
 
     expect(getLocale()).toBe('en')
