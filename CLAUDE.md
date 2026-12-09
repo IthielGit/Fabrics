@@ -120,8 +120,9 @@ L'utilisateur part de zéro sur VS Code. Il ne lit pas forcément le code.
 - Code (variables, fonctions, fichiers) en **anglais** ; interface utilisateur en **français**.
   Système de traduction : **Lingui seul** (ADR 0003, D86), **un seul catalogue français**
   `src/locales/fr.po` (depuis U8 de M24 bis). Tout nouveau texte y est ajouté (`msgid "fabrics.…"`),
-  puis `npm run i18n` recompile `src/locales/fr.ts` (le test `src/i18n/catalog.test.ts` vérifie qu'il est
-  à jour et que chaque identifiant demandé existe). Dans le code : `t('id')` / `tList('id')`
+  puis `npm run i18n` recompile `src/locales/fr.ts` (textes de l'application, chargés par l'accueil) et
+  `fr-editor.ts` (textes de l'éditeur, chargés avec lui) ; le test `src/i18n/catalog.test.ts` vérifie qu'ils sont
+  à jour et que chaque identifiant demandé existe. Dans le code : `t('id')` / `tList('id')`
   (`src/i18n/t.ts`), `useT()` dans un composant ; jamais de texte écrit en dur.
 - Logique métier (géométrie, métrés, unités) dans `src/features/*/` en **fonctions pures**,
   testées avec Vitest. Aucun calcul de métré dans un composant React.

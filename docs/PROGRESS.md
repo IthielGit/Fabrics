@@ -79,6 +79,10 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
   capacités : propriétaires `@fabrics/*` ou `src/`.
 - **Effet visible.** Quelques réglages d'affichage de l'éditeur mémorisés par le navigateur (disposition des
   panneaux, son coupé…) reviennent une fois à leur valeur par défaut.
+- **Poids de l'accueil.** `check:all` a relevé 1,66 Mo de JavaScript à l'accueil (budget 1,50 Mo) : depuis U8, le
+  catalogue complet des textes (645 Ko) y était chargé. `npm run i18n` le partage maintenant en deux fichiers tirés
+  du même `fr.po` : `fr.ts` (application, accueil) et `fr-editor.ts` (éditeur, chargé avec lui par
+  `src/i18n/editorCatalog.ts`). Accueil : 1,36 Mo.
 - **Documents.** CLAUDE.md, architecture (nouvelle arborescence), installation, ADR 0008, mémoire.
 - `npm run build`, `npm run lint`, `npm test` (3 310) et `npm run check:unified` passent.
 

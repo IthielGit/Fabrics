@@ -121,5 +121,9 @@ export default defineConfig({
   // collab-server/ a ses propres dépendances et ses propres tests (npm test dans ce dossier).
   // packages/, apps/, plugins/, tooling/ et scripts/i18n* : leurs tests tournent avec `npm run test:modules` (vitest.modules.config.ts).
   // `tmp/` : brouillons hors de Git (jamais lancés par la CI).
-  test: { exclude: [...configDefaults.exclude, 'collab-server/**', 'packages/**', 'plugins/**', 'tooling/**', 'tmp/**'] },
+  test: {
+    exclude: [...configDefaults.exclude, 'collab-server/**', 'packages/**', 'plugins/**', 'tooling/**', 'tmp/**'],
+    // Les tests ont le catalogue complet : textes de l'application et de l'éditeur (chargé à part dans le site).
+    setupFiles: ['src/i18n/editorCatalog.ts'],
+  },
 })

@@ -4,10 +4,13 @@ import { join, resolve } from 'node:path'
 import { compileMessageOrThrow } from '@lingui/message-utils/compileMessage'
 import { parsePo } from 'pofile-ts'
 import { describe, expect, it } from 'vitest'
-import { messages } from '../locales/fr'
+import { messages as appMessages } from '../locales/fr'
+import { messages as editorMessages } from '../locales/fr-editor'
 import { hasMessage, t, tList } from './t'
 
 const root = resolve(__dirname, '../..')
+/** Les deux fichiers compilés (application, éditeur) réunis : tout `fr.po`. */
+const messages = { ...appMessages, ...editorMessages }
 
 function sourceFiles(dir: string, out: string[] = []): string[] {
   for (const name of readdirSync(dir)) {
@@ -27,11 +30,14 @@ describe('catalogue des textes', () => {
     expect(tList('hints.wall.tips').length).toBeGreaterThan(1)
   })
 
-  it('le fichier compilé est à jour avec fr.po (sinon : npm run i18n)', () => {
+  it('les fichiers compilés sont à jour avec fr.po (sinon : npm run i18n)', () => {
     const po = parsePo(readFileSync(resolve(root, 'src/locales/fr.po'), 'utf8'))
     const fromPo = Object.fromEntries(po.items.map((item) => [item.msgid, compileMessageOrThrow(item.msgstr[0] ?? '')]))
     expect(Object.keys(messages).sort()).toEqual(Object.keys(fromPo).sort())
     for (const [id, compiled] of Object.entries(fromPo)) expect(messages[id], id).toEqual(compiled)
+    // L'accueil ne charge que `fr.ts` : aucun texte de l'éditeur n'y est, aucun texte n'est dans les deux.
+    expect(Object.keys(appMessages).filter((id) => /^(editor|node|core)\./.test(id) && !id.startsWith('editor.primitives.'))).toEqual([])
+    expect(Object.keys(appMessages).filter((id) => Object.hasOwn(editorMessages, id))).toEqual([])
   })
 
   it('chaque texte demandé par le code existe dans le catalogue', () => {

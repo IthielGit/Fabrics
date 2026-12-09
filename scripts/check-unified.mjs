@@ -36,8 +36,8 @@ const SOURCE_ROOTS = [
 ]
 const SKIPPED_DIRS = new Set(['node_modules', 'dist', '__fixtures__', '__tests__', 'test-utils'])
 const isTest = (path) => /\.(test|spec|bench)\.[cm]?[jt]sx?$/.test(path)
-/** Fichiers compilés (le catalogue `src/locales/fr.ts` est produit par `npm run i18n` depuis `fr.po`). */
-const GENERATED = new Set(['src/locales/fr.ts'])
+/** Fichiers compilés (catalogue `src/locales/fr.ts` et `fr-editor.ts`, produits par `npm run i18n` depuis `fr.po`). */
+const GENERATED = new Set(['src/locales/fr.ts', 'src/locales/fr-editor.ts'])
 
 function walk(dir, extensions, out = []) {
   for (const name of readdirSync(join(repo, dir))) {

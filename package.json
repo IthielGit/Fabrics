@@ -8,7 +8,7 @@
     "build": "node scripts/build-sandbox.mjs && tsc -b && vite build",
     "lint": "oxlint",
     "test": "vitest run",
-    "i18n": "lingui compile",
+    "i18n": "lingui compile && node scripts/split-catalog.mjs",
     "postinstall": "node scripts/apply-patches.mjs && node scripts/build-sandbox.mjs",
     "check:duplicates": "jscpd",
     "check:unified": "node scripts/check-unified.mjs",

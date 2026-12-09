@@ -1,5 +1,6 @@
-// Démarrage de l'éditeur de Fabrics dans Fabrics, d'après `apps/editor/lib/bootstrap.ts` de Fabrics :
-// nœuds intégrés, modules d'extension, réglages du moteur de rendu, catalogues de langues.
+// Démarrage de l'éditeur du plan dans l'application : textes de l'éditeur, nœuds intégrés, modules
+// d'extension, réglages du moteur de rendu.
+import '../i18n/editorCatalog'
 import {
   type AnyNodeDefinition,
   discoverPlugins,
