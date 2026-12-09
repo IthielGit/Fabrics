@@ -1,48 +1,13 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { cpSync, createReadStream, existsSync, readFileSync, statSync } from 'node:fs'
-import { extname, join, normalize, resolve } from 'node:path'
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { Alias, Plugin } from 'vite'
 import { configDefaults, defineConfig } from 'vitest/config'
 
-// Fichiers publics de Pascal (icônes, objets, matières, sons, HDRI) : son code les demande à la racine
-// du site (`/icons/…`, `/material/…`). Servis depuis `apps/editor/public` en
-// développement, copiés dans `dist` au build : pas de doublon de 29 Mo dans le dépôt (M19 A2).
-const PASCAL_PUBLIC = fileURLToPath(new URL('./apps/editor/public', import.meta.url))
-const PASCAL_PUBLIC_DIRS = ['icons', 'items', 'material', 'audios', 'hdri', 'demos', 'fonts']
-const CONTENT_TYPES: Record<string, string> = {
-  '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml',
-  '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.ogg': 'audio/ogg', '.hdr': 'application/octet-stream',
-  '.glb': 'model/gltf-binary', '.json': 'application/json', '.ttf': 'font/ttf', '.woff': 'font/woff',
-  '.ktx2': 'image/ktx2', '.bin': 'application/octet-stream',
-}
-function pascalPublicFiles() {
-  let outDir = fileURLToPath(new URL('./dist', import.meta.url))
-  return {
-    name: 'fabrics-pascal-public',
-    configResolved(config: { root: string; build: { outDir: string } }) {
-      outDir = resolve(config.root, config.build.outDir)
-    },
-    configureServer(server: { middlewares: { use: (fn: (req: { url?: string }, res: never, next: () => void) => void) => void } }) {
-      server.middlewares.use((req, res, next) => {
-        const path = decodeURIComponent((req.url ?? '').split('?')[0])
-        const dir = path.split('/')[1] ?? ''
-        const file = normalize(join(PASCAL_PUBLIC, path))
-        if (!PASCAL_PUBLIC_DIRS.includes(dir) || !file.startsWith(PASCAL_PUBLIC) || !existsSync(file) || !statSync(file).isFile()) return next()
-        const out = res as unknown as { setHeader: (k: string, v: string) => void }
-        out.setHeader('Content-Type', CONTENT_TYPES[extname(file).toLowerCase()] ?? 'application/octet-stream')
-        createReadStream(file).pipe(res as never)
-      })
-    },
-    closeBundle() {
-      for (const dir of PASCAL_PUBLIC_DIRS) {
-        const from = join(PASCAL_PUBLIC, dir)
-        if (existsSync(from)) cpSync(from, join(outDir, dir), { recursive: true, force: false })
-      }
-    },
-  }
-}
+// Fichiers publics de l'éditeur (icônes, objets, matières, sons, HDRI) : dans `public/`, servis et copiés
+// par Vite (M24 bis U9 ; avant : `apps/editor/public`).
 
 // Paquets de Pascal (workspaces npm, M24 bis U2a) : Vite lit directement leurs sources TypeScript, sans
 // `build:pascal` ni pré-regroupement. Chaque entrée `exports` d'un paquet (`./dist/x/index.js`) devient un
@@ -125,7 +90,7 @@ export default defineConfig({
   // Cache des modules préparés : un autre dossier pour le serveur de mesure (`scripts/measure-load.mjs`),
   // afin de ne pas refaire celui du `npm run dev` de l'utilisateur.
   cacheDir: process.env.FABRICS_VITE_CACHE ?? 'node_modules/.vite',
-  plugins: [react(), tailwindcss(), pascalPublicFiles(), geometrySandbox()],
+  plugins: [react(), tailwindcss(), geometrySandbox()],
   resolve: {
     // Paquets de Pascal : `next/image` → simple <img>, sans serveur Next.js.
     alias: [
@@ -141,15 +106,10 @@ export default defineConfig({
         find: /^web-ifc\/(web-ifc(?:-mt)?\.wasm)(\?.*)?$/,
         replacement: `${fileURLToPath(new URL('./node_modules/web-ifc/', import.meta.url))}$1$2`,
       },
-      // Composants de l'application Pascal repris tels quels (barre de vue, M19 A5) ; leurs imports
-      // `@/…` désignent cette application (Fabrics n'utilise pas `@/`).
+      // Coque de l'éditeur (barre de vue, onglet Construire, réalité virtuelle) : `src/components/editor-shell/`.
       {
-        find: /^@fabrics-host\/(.*)$/,
-        replacement: `${fileURLToPath(new URL('./apps/editor/components/', import.meta.url))}$1`,
-      },
-      {
-        find: /^@\/(.*)$/,
-        replacement: `${fileURLToPath(new URL('./apps/editor/', import.meta.url))}$1`,
+        find: /^@shell\/(.*)$/,
+        replacement: `${fileURLToPath(new URL('./src/components/editor-shell/', import.meta.url))}$1`,
       },
       // Modules d'extension (arbres, environnement, piscine, réalité virtuelle…, M19 A5, U2b) : plugins/.
       {
@@ -167,5 +127,5 @@ export default defineConfig({
   // collab-server/ a ses propres dépendances et ses propres tests (npm test dans ce dossier).
   // packages/, apps/, plugins/, tooling/ et scripts/i18n* : leurs tests tournent avec `npm run test:modules` (vitest.modules.config.ts).
   // `tmp/` : brouillons hors de Git (jamais lancés par la CI).
-  test: { exclude: [...configDefaults.exclude, 'collab-server/**', 'packages/**', 'apps/**', 'plugins/**', 'tooling/**', 'scripts/i18n*.test.ts', 'tmp/**'] },
+  test: { exclude: [...configDefaults.exclude, 'collab-server/**', 'packages/**', 'plugins/**', 'tooling/**', 'tmp/**'] },
 })

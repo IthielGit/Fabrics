@@ -3,7 +3,7 @@ import { configDefaults, defineConfig, mergeConfig } from 'vitest/config'
 import viteConfig from './vite.config.ts'
 
 /**
- * Tests des modules (`packages/*`, `apps/editor`, `plugins/*`) sous Vitest
+ * Tests des modules (`packages/*`, `plugins/*`) sous Vitest
  * (M24 bis, U3 : remplace `bun test`). `npm run test:modules`. Mêmes alias que l'application : chaque
  * `@fabrics/*` est lu dans ses sources. Un projet par module, pour garder ses fichiers de préparation.
  */
@@ -46,7 +46,6 @@ export default mergeConfig(
         module('@fabrics/mcp', 'packages/mcp', ['**/*.test.{ts,tsx}']),
         module('@fabrics/nodes', 'packages/nodes', ['**/*.test.{ts,tsx}'], ['./test-setup.ts']),
         module('@fabrics/viewer', 'packages/viewer', ['src/**/*.test.{ts,tsx}']),
-        module('apps/editor', 'apps/editor', ['lib/**/*.test.{ts,tsx}', 'proxy.test.ts']),
         // Les tests de géométrie des extensions (sanitaires…) parcourent toutes les tailles : 60 s.
         { ...module('plugins', 'plugins', ['**/*.test.{ts,tsx}']), test: { ...module('plugins', 'plugins', ['**/*.test.{ts,tsx}']).test, testTimeout: 60_000 } },
         module('tooling', 'tooling', ['**/*.test.ts']),

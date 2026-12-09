@@ -1,5 +1,5 @@
 import { Editor, showSidebarPanel } from '@fabrics/editor'
-import { EditorViewerToolbarLeft, EditorViewerToolbarRight } from '@fabrics-host/viewer-toolbar'
+import { EditorViewerToolbarLeft, EditorViewerToolbarRight } from '@shell/ViewerToolbar'
 import { Calculator, Coins, History, ListChecks, MessageSquare, ScrollText } from 'lucide-react'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type ComponentType } from 'react'
 import { Link, useParams } from 'react-router'

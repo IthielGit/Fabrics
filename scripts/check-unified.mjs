@@ -159,7 +159,7 @@ const PATH_BASES = [
   'src/',
   'src/features/',
   ...readdirSync(join(repo, 'src/features')).map((name) => `src/features/${name}/`),
-  'apps/editor/',
+  'src/components/editor-shell/',
   `${PASCAL_PACKAGES}/`,
   ...SOURCE_ROOTS.filter((dir) => dir !== 'src').flatMap((dir) => [`${dir}/`, `${dir}/lib/`]),
 ]

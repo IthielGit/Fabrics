@@ -1,0 +1,52 @@
+'use client'
+
+import { useEditor } from '@fabrics/editor'
+import type { PascalXRWandBindings } from '@fabrics/plugin-webxr/editor'
+import {
+  activateBuildTool,
+  activateModularCabinetTool,
+  activatePaintMode,
+  activateRoofFeatureTool,
+  activateRoofFootprintSource,
+  activateRoofType,
+  activateSelectMode,
+  activateTerrainSculptMode,
+  collectBuildTypes,
+  collectRoofFeatures,
+  MEP_ITEMS,
+} from './buildPalette'
+import { useBuildPanelModel, useBuildToolOptions } from './buildPanelModel'
+import { getRoofFootprintSources, ROOF_TYPE_OPTIONS } from './buildTabState'
+
+// The XR plugin takes plain labels and renders them itself, so it receives the English source.
+const english = <T extends { label: { message?: string; id: string } }>(
+  entry: T,
+): Omit<T, 'label'> & { label: string } => ({
+  ...entry,
+  label: entry.label.message ?? entry.label.id,
+})
+
+export const webXRWandBindings: PascalXRWandBindings = {
+  useBuildPalette: useBuildPanelModel,
+  useToolOptions: useBuildToolOptions,
+  activateBuildTool,
+  activateModularCabinetTool,
+  activatePaintMode,
+  activateRoofFeatureTool,
+  activateRoofFootprintSource,
+  activateRoofType,
+  activateSelectMode: () => {
+    activateSelectMode()
+    useEditor.getState().setTool(null)
+  },
+  activateTerrainSculptMode,
+  collectBuildTypes: (floorplanMode) => collectBuildTypes(floorplanMode).map(english),
+  collectRoofFeatures: () => collectRoofFeatures().map(english),
+  getRoofFootprintSources: (roofType) =>
+    getRoofFootprintSources(roofType).map((source) => ({
+      value: source.value,
+      label: source.label.message,
+    })),
+  roofTypeOptions: ROOF_TYPE_OPTIONS.map(english),
+  xrMepItems: MEP_ITEMS.map(english),
+}

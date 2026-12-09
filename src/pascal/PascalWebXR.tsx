@@ -1,6 +1,6 @@
 import { PascalWebXRButton } from '@fabrics/plugin-webxr/editor'
 import { useEffect } from 'react'
-import { useWebXRFeature, WebXRFeatureRuntime } from '@fabrics-host/webxr-feature-gate'
+import { useWebXRFeature, WebXRFeatureRuntime } from '@shell/WebXRFeatureGate'
 
 /** Fonction de réalité virtuelle en cours (session, entrée, sortie), telle que l'expose le module WebXR de Pascal. */
 export type WebXRFeature = NonNullable<ReturnType<typeof useWebXRFeature>>

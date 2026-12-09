@@ -1,4 +1,4 @@
-import { BuildTab } from '@fabrics-host/build-tab'
+import { BuildTab } from '@shell/BuildTab'
 import { Hammer, Layers, Package, Palette, Settings } from 'lucide-react'
 import type { ComponentType, ReactNode } from 'react'
 import type { Translate } from '../i18n/useT'

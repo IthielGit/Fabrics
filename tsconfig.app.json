@@ -34,13 +34,14 @@
       "@fabrics/editor": ["./src/pascal/editor-types.d.ts"],
       "@fabrics/editor/*": ["./src/pascal/editor-types.d.ts"],
       "@fabrics/nodes": ["./packages/nodes/dist/index.d.ts"],
-      "@fabrics-host/*": ["./src/pascal/host-types.d.ts"],
       "@fabrics/plugin-*": ["./src/pascal/plugin-types.d.ts"],
+      "@shell/*": ["./src/pascal/shell-types.d.ts"],
       "@fabrics/plugin-webxr": ["./src/pascal/plugin-types.d.ts"],
       "@fabrics/plugin-webxr/editor": ["./src/pascal/plugin-types.d.ts"]
     }
   },
   "include": ["src"],
+  "exclude": ["src/components/editor-shell"],
   "references": [
     { "path": "./packages/core" },
     { "path": "./packages/viewer" },

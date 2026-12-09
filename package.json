@@ -97,7 +97,6 @@
     "plugins/plugin-streetscape",
     "plugins/plugin-trees",
     "plugins/plugin-webxr",
-    "apps/editor",
     "tooling/typescript"
   ],
   "overrides": {

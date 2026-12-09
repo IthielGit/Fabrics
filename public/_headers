@@ -3,7 +3,7 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Fichiers de Pascal (icônes, objets, matières, sons, ciel) : stables, gardés un jour puis revérifiés en arrière-plan.
+# Fichiers de l’éditeur (icônes, objets, matières, sons, ciel) : stables, gardés un jour puis revérifiés en arrière-plan.
 /icons/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /items/*

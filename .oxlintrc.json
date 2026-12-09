@@ -29,10 +29,9 @@
     {
       "files": [
         "packages/**",
-        "apps/**",
+        "src/components/editor-shell/**",
         "plugins/**",
         "tooling/**",
-        "scripts/i18n*.ts",
         "fixtures/viewer-live/**"
       ],
       "rules": {
