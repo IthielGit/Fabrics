@@ -804,8 +804,10 @@ describe('createWallOnCurrentLevel', () => {
   })
 
   test('a wall drawn exactly over one built the same is refused', () => {
-    expect(createWallOnCurrentLevel([0, 0], [4, 0])).toBeNull()
-    expect(levelWalls()).toHaveLength(1)
+    // Both drawn with the tool, so both get its construction (the seed wall is bare).
+    expect(createWallOnCurrentLevel([0, 3], [4, 3])).not.toBeNull()
+    expect(createWallOnCurrentLevel([0, 3], [4, 3])).toBeNull()
+    expect(levelWalls()).toHaveLength(2)
   })
 
   test('a wall drawn on along part of another takes that stretch over', () => {

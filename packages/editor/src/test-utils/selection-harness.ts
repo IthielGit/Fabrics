@@ -6,6 +6,7 @@ import * as THREE from 'three'
 import useEditor from '../store/use-editor'
 import useInteractionScope from '../store/use-interaction-scope'
 import useSessionGroups from '../store/use-session-groups'
+import { PageWindow } from './page-window'
 
 extend({
   Group: THREE.Group,
@@ -34,7 +35,7 @@ export async function withSelectionHarness(
   const actGlobal = globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean }
   const previousAct = actGlobal.IS_REACT_ACT_ENVIRONMENT
   actGlobal.IS_REACT_ACT_ENVIRONMENT = true
-  globalThis.window = new EventTarget() as Window & typeof globalThis
+  globalThis.window = new PageWindow() as unknown as Window & typeof globalThis
   globalThis.requestAnimationFrame = () => 0
   const canvas = Object.assign(new EventTarget(), {
     style: { cursor: '' },

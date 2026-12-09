@@ -23,6 +23,7 @@ import { getRoomSelectionIndex } from '../hooks/use-selected-room'
 import useEditor from '../store/use-editor'
 import useInteractionScope from '../store/use-interaction-scope'
 import { installImmediateAnimationFrames } from '../test-utils/immediate-animation-frames'
+import { PageWindow } from '../test-utils/page-window'
 import { withSelectionHarness } from '../test-utils/selection-harness'
 import { useGestureLifecycleOwner } from './gesture-lifecycle'
 import {
@@ -86,7 +87,7 @@ beforeEach(() => {
     stubbed.push('document')
   }
   if (!globalThis.window) {
-    globalThis.window = new EventTarget() as Window & typeof globalThis
+    globalThis.window = new PageWindow() as unknown as Window & typeof globalThis
     stubbed.push('window')
   }
   useInteractionScope.getState().end()
