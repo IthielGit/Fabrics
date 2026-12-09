@@ -13,7 +13,7 @@ import {
   createWallElement,
 } from '../documents/elements'
 import { createLevel } from '../documents/levels'
-import { EXECUTION_LABELS } from '../../i18n/dimensioningLabels'
+import { EXECUTION_LABELS } from '../../i18n/labels'
 import type { DxfEntity } from './dxf'
 import { DXF_LAYERS, levelDxf, levelDxfEntities } from './dxfPlan'
 

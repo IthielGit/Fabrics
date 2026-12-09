@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { CanvasElement, OpeningElement, RoomElement, WallElement } from '../../types/document'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
+import { measurementsClientTexts, measurementsCsvTexts, measurementsExecutionTexts } from '../../i18n/labels'
 import { createRoofElement } from '../documents/elements'
 import { buildClientTables, hasLivingAreaDifference, roomDimensionsText } from './clientView'
 import { measurementsToCsv, measurementsToFlatCsv } from './csv'
@@ -20,7 +21,7 @@ const opening = (id: string, kind: OpeningElement['kind']): OpeningElement => ({
   ...BASE, id, name: id, type: 'opening', kind, wallId: 'w', segmentIndex: 0, offset: 2000,
   width: 900, height: 2100, sillHeight: 0, hinge: 'start', side: 'left', levelId: 'L0',
 })
-const build = (elements: CanvasElement[]) => buildClientTables(computeBuildingMeasurements({ levels: [L0], elements }), fr.measurements.client)
+const build = (elements: CanvasElement[]) => buildClientTables(computeBuildingMeasurements({ levels: [L0], elements }), measurementsClientTexts)
 
 describe('présentation Client', () => {
   it('une chambre de 4000 × 3000 : nom, dimensions, périmètre, hauteur sous plafond et 12,00 m²', () => {
@@ -70,7 +71,7 @@ describe('présentation Client', () => {
         { ...room('e', sq), name: '', levelId: 'L1' },
       ],
     })
-    const rooms = buildClientTables(building, fr.measurements.client).find((t) => t.id === 'client-rooms')
+    const rooms = buildClientTables(building, measurementsClientTexts).find((t) => t.id === 'client-rooms')
     expect(rooms?.rows.map((r) => cellText(r[1]))).toEqual(['Pièce 1', 'Chambre', 'Chambre', 'Pièce 2', 'Pièce 1'])
   })
 
@@ -80,15 +81,15 @@ describe('présentation Client', () => {
       levels: [L0, L1],
       elements: [room('Salon', [0, 0, 4000, 0, 4000, 3000, 0, 3000])],
     })
-    const client = buildClientTables(building, fr.measurements.client).find((t) => t.id === 'client-levels')
+    const client = buildClientTables(building, measurementsClientTexts).find((t) => t.id === 'client-levels')
     expect(client?.rows.map((r) => cellText(r[0]))).toEqual(['Rez'])
-    const execution = buildExecutionTables(building, fr.measurements.csv, [], fr.measurements.execution)
+    const execution = buildExecutionTables(building, measurementsCsvTexts, [], measurementsExecutionTexts)
     expect(JSON.stringify(execution)).toContain('Étage')
   })
 
   it('un seul niveau exporté : la ligne de total dit « Total du niveau »', () => {
     const building = computeBuildingMeasurements({ levels: [L0], elements: [room('Salon', [0, 0, 4000, 0, 4000, 3000, 0, 3000])] })
-    const levels = buildClientTables(building, fr.measurements.client, 'level').find((t) => t.id === 'client-levels')
+    const levels = buildClientTables(building, measurementsClientTexts, 'level').find((t) => t.id === 'client-levels')
     expect(cellText(levels?.total?.[0] ?? '')).toBe('Total du niveau')
   })
 
@@ -96,7 +97,7 @@ describe('présentation Client', () => {
     const L1 = { ...L0, id: 'L1', name: 'Étage', elevation: 2900 }
     const upper = { ...room('Suite', [0, 0, 2000, 0, 2000, 2000, 0, 2000]), levelId: 'L1' }
     const building = computeBuildingMeasurements({ levels: [L0, L1], elements: [room('Salon', [0, 0, 4000, 0, 4000, 3000, 0, 3000]), upper] })
-    const levels = buildClientTables(building, fr.measurements.client).find((t) => t.id === 'client-levels')
+    const levels = buildClientTables(building, measurementsClientTexts).find((t) => t.id === 'client-levels')
     expect(levels?.total?.map(cellText)[1]).toBe('16,00')
   })
 })
@@ -107,7 +108,7 @@ describe('présentation Exécution', () => {
       levels: [L0],
       elements: [wall, opening('p', 'door'), room('Salon', [0, 0, 4000, 0, 4000, 3000, 0, 3000])],
     })
-    const tables = buildExecutionTables(building, fr.measurements.csv, [], fr.measurements.execution)
+    const tables = buildExecutionTables(building, measurementsCsvTexts, [], measurementsExecutionTexts)
     const ids = tables.map((t) => t.id)
     expect(ids).toContain('walls')
     expect(ids).toContain('openings')
@@ -119,16 +120,16 @@ describe('présentation Exécution', () => {
   })
 
   it('la mention des repères est dans la note Technique, pas dans la version Client', () => {
-    const technical = fr.measurements.csv.meta?.noteValue ?? ''
+    const technical = t('measurements.csv.meta.noteValue') ?? ''
     expect(technical).toContain('Repères valables à la date du document')
-    expect(fr.measurements.client.pdfNote).not.toContain('Repères')
+    expect(t('measurements.client.pdfNote')).not.toContain('Repères')
   })
 
   it('aucun prix, montant ni devis dans les deux versions', () => {
     const building = computeBuildingMeasurements({ levels: [L0], elements: [wall, room('Salon', [0, 0, 4000, 0, 4000, 3000, 0, 3000])] })
     const all = [
-      ...buildClientTables(building, fr.measurements.client),
-      ...buildExecutionTables(building, fr.measurements.csv, [], fr.measurements.execution),
+      ...buildClientTables(building, measurementsClientTexts),
+      ...buildExecutionTables(building, measurementsCsvTexts, [], measurementsExecutionTexts),
     ]
     const text = all.flatMap((t) => [t.title, ...t.columns.map((c) => c.header), ...t.rows.flat().map(cellText)]).join(' ').toLowerCase()
     expect(/prix|devis|montant|€|ariary/.test(text.replace('aucun prix ni devis', ''))).toBe(false)
@@ -136,7 +137,7 @@ describe('présentation Exécution', () => {
 
   it('la version Client en CSV ne contient ni murs ni volumes', () => {
     const building = computeBuildingMeasurements({ levels: [L0], elements: [wall, room('Salon', [0, 0, 4000, 0, 4000, 3000, 0, 3000])] })
-    const csv = measurementsToCsv(building, fr.measurements.csv, [], undefined, buildClientTables(building, fr.measurements.client))
+    const csv = measurementsToCsv(building, measurementsCsvTexts, [], undefined, buildClientTables(building, measurementsClientTexts))
     expect(csv).toContain('Vos pièces')
     expect(csv).toContain('Salon;400 × 300;1400;250;12,00')
     expect(csv).not.toContain('Murs')
@@ -154,8 +155,8 @@ describe('tableau Plafonds', () => {
 
   it('une chambre de 4000 × 3000 sous une dalle à +2650 : 12,00 m² et 265 cm, en Client et en Technique', () => {
     const b = building([chambre])
-    const client = buildClientTables(b, fr.measurements.client).find((t) => t.id === 'ceilings')
-    const technical = buildExecutionTables(b, fr.measurements.csv, [], fr.measurements.execution).find(
+    const client = buildClientTables(b, measurementsClientTexts).find((t) => t.id === 'ceilings')
+    const technical = buildExecutionTables(b, measurementsCsvTexts, [], measurementsExecutionTexts).find(
       (t) => t.id === 'ceilings',
     )
     for (const table of [client, technical]) {
@@ -166,8 +167,8 @@ describe('tableau Plafonds', () => {
   })
 
   it('un faux plafond ajoute une ligne sans changer le total ; une pièce sans l’option ne change pas', () => {
-    const plain = buildClientTables(building([chambre]), fr.measurements.client).find((t) => t.id === 'ceilings')!
-    const withFalse = buildClientTables(building([{ ...chambre, falseCeiling: true }]), fr.measurements.client).find(
+    const plain = buildClientTables(building([chambre]), measurementsClientTexts).find((t) => t.id === 'ceilings')!
+    const withFalse = buildClientTables(building([{ ...chambre, falseCeiling: true }]), measurementsClientTexts).find(
       (t) => t.id === 'ceilings',
     )!
     expect(plain.rows).toHaveLength(1)
@@ -177,11 +178,11 @@ describe('tableau Plafonds', () => {
   })
 
   it('pas de pièce : pas de tableau Plafonds', () => {
-    expect(buildClientTables(building([wall]), fr.measurements.client).some((t) => t.id === 'ceilings')).toBe(false)
+    expect(buildClientTables(building([wall]), measurementsClientTexts).some((t) => t.id === 'ceilings')).toBe(false)
   })
 
   it('le CSV à plat donne la hauteur sous plafond et le faux plafond', () => {
-    const csv = measurementsToFlatCsv(building([{ ...chambre, falseCeiling: true }]), fr.measurements.csv)
+    const csv = measurementsToFlatCsv(building([{ ...chambre, falseCeiling: true }]), measurementsCsvTexts)
     expect(csv).toContain('Hauteur sous plafond')
     expect(csv).toContain('Faux plafond')
   })
@@ -200,26 +201,26 @@ describe('surface habitable dans la version Client', () => {
   it('sans pièce basse, la colonne n’apparaît pas : les tableaux sont inchangés', () => {
     const tables = build([room('Chambre', [0, 0, 4000, 0, 4000, 3000, 0, 3000])])
     const rooms = tables.find((t) => t.id === 'client-rooms')
-    expect(rooms?.columns.map((c) => c.header)).not.toContain(fr.measurements.client.livingArea)
+    expect(rooms?.columns.map((c) => c.header)).not.toContain(t('measurements.client.livingArea'))
     expect(hasLivingAreaDifference(computeBuildingMeasurements({ levels: [L0], elements: [room('C', rect)] }))).toBe(false)
   })
 
   it('sous un toit à 45° : la colonne apparaît dans « Vos pièces » et dans le récapitulatif', () => {
-    const tables = buildClientTables(buildAttic(45), fr.measurements.client)
+    const tables = buildClientTables(buildAttic(45), measurementsClientTexts)
     const rooms = tables.find((t) => t.id === 'client-rooms')!
-    expect(rooms.columns.at(-1)?.header).toBe(fr.measurements.client.livingArea)
+    expect(rooms.columns.at(-1)?.header).toBe(t('measurements.client.livingArea'))
     // 48 m² au sol, 2 bandes de 8000 × 1000 mm sous 1800 mm : 32 m² habitables.
     expect(rooms.rows[0].map(cellText).slice(-2)).toEqual(['48,00', '32,00'])
     expect(rooms.total?.map(cellText).slice(-2)).toEqual(['48,00', '32,00'])
     const levels = tables.find((t) => t.id === 'client-levels')!
-    expect(levels.columns.map((c) => c.header)).toContain(fr.measurements.client.livingArea)
+    expect(levels.columns.map((c) => c.header)).toContain(t('measurements.client.livingArea'))
     expect(levels.total?.map(cellText)).toEqual(['Bâtiment', '48,00', '32,00', '0', '0', '0'])
   })
 
   it('le CSV Client contient la colonne quand elle s’affiche', () => {
     const building = buildAttic(45)
-    const csv = measurementsToCsv(building, fr.measurements.csv, [], undefined, buildClientTables(building, fr.measurements.client))
-    expect(csv).toContain(fr.measurements.client.livingArea)
+    const csv = measurementsToCsv(building, measurementsCsvTexts, [], undefined, buildClientTables(building, measurementsClientTexts))
+    expect(csv).toContain(t('measurements.client.livingArea'))
     expect(csv).toContain('32,00')
   })
 

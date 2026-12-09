@@ -1,7 +1,7 @@
 import clsx from 'clsx'
 import { CircleAlert, CircleCheck, Info, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useEditorStore } from '../../stores/editorStore'
 
 const AUTO_DISMISS_MS = 8000
@@ -43,7 +43,7 @@ export default function Notice() {
       <button
         type="button"
         onClick={() => setNotice(null)}
-        aria-label={fr.notices.dismiss}
+        aria-label={t('notices.dismiss')}
         className={clsx('rounded p-0.5', hover)}
       >
         <X size={16} />

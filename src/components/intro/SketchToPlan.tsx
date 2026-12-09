@@ -3,7 +3,7 @@ import { ChevronsLeftRight } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { measureDemoRooms, type DemoRoomId } from '../../features/intro/demoPlan'
 import { DEMO_FAULT, DIVIDER_AT, ROOM_SEQUENCE, type HeroMode } from '../../features/intro/heroModes'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import FaultPill from './FaultPill'
 import HeroModeTabs from './HeroModeTabs'
 import MeasuresCard from './MeasuresCard'
@@ -205,10 +205,10 @@ export default function SketchToPlan() {
         </div>
 
         <span className={`pointer-events-none absolute top-3 left-3 bg-white px-3 py-1 text-xs font-medium text-slate-700 shadow-sm ring-1 ring-slate-900/5 transition-opacity duration-300 lg:top-6 lg:left-6 lg:text-sm ${value < 12 ? 'opacity-0' : ''}`}>
-          {fr.intro.sketchLabel}
+          {t('intro.sketchLabel')}
         </span>
         <span className="pointer-events-none absolute top-3 right-3 bg-indigo-600 px-3 py-1 text-xs font-medium text-white shadow-sm lg:top-6 lg:right-6 lg:text-sm">
-          {fr.intro.planLabel}
+          {t('intro.planLabel')}
         </span>
 
         <input
@@ -224,8 +224,8 @@ export default function SketchToPlan() {
           }}
           onPointerDown={takeOver}
           onKeyDown={takeOver}
-          aria-label={fr.intro.compareLabel}
-          aria-valuetext={fr.intro.compareValue(shown)}
+          aria-label={t('intro.compareLabel')}
+          aria-valuetext={t('intro.compareValue', { percent: shown })}
           className="peer absolute inset-0 z-30 h-full w-full cursor-ew-resize appearance-none bg-transparent opacity-0 [&::-moz-range-thumb]:h-full [&::-moz-range-thumb]:w-1 [&::-webkit-slider-thumb]:h-full [&::-webkit-slider-thumb]:w-1 [&::-webkit-slider-thumb]:appearance-none"
         />
 

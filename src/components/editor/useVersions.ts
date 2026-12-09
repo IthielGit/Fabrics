@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { listProjectPeople, listVersions } from '../../features/versions/versionsApi'
 import type { ProjectPerson, ProjectVersion } from '../../features/versions/versionsLogic'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useEditorStore } from '../../stores/editorStore'
 
 /** Relecture régulière tant que le panneau est ouvert (les autres personnes enregistrent aussi). */
@@ -35,7 +35,7 @@ export function useVersions(projectId: string | undefined): VersionsState {
     try {
       const [nextVersions, nextPeople] = await Promise.all([
         listVersions(projectId),
-        listProjectPeople(projectId, fr.history.unknownAuthor),
+        listProjectPeople(projectId, t('history.unknownAuthor')),
       ])
       if (id !== request.current) return
       setVersions(nextVersions)

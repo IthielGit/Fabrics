@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
 import Button from '../components/ui/Button'
 import { acceptInvite } from '../features/sharing/membersApi'
-import { fr } from '../i18n/fr'
+import { t } from '../i18n/t'
 import { cloudEnabled } from '../lib/supabase'
 
 type View =
@@ -51,22 +51,21 @@ export default function InvitePage() {
     }
   }, [token, attempt])
 
-  const t = fr.invitePage
 
   if (!cloudEnabled || !token) {
     return (
-      <Frame title={t.unavailableTitle}>
-        <p className="text-sm text-slate-600">{t.notAvailableHere}</p>
+      <Frame title={t('invitePage.unavailableTitle')}>
+        <p className="text-sm text-slate-600">{t('invitePage.notAvailableHere')}</p>
       </Frame>
     )
   }
   if (view.type === 'joined') return <Navigate to={`/p/${view.projectId}`} replace />
-  if (view.type === 'loading') return <p className="p-8 text-slate-500">{t.loading}</p>
+  if (view.type === 'loading') return <p className="p-8 text-slate-500">{t('invitePage.loading')}</p>
   if (view.type === 'error') {
     return (
-      <Frame title={t.unavailableTitle}>
+      <Frame title={t('invitePage.unavailableTitle')}>
         <p role="alert" className="text-sm text-slate-600">
-          {t.errorText}
+          {t('invitePage.errorText')}
         </p>
         <Button
           className="mt-4"
@@ -75,16 +74,16 @@ export default function InvitePage() {
             setAttempt((n) => n + 1)
           }}
         >
-          {fr.common.retry}
+          {t('common.retry')}
         </Button>
       </Frame>
     )
   }
   return (
-    <Frame title={t.unavailableTitle}>
-      <p className="text-sm leading-relaxed text-slate-600">{t.unavailableText}</p>
+    <Frame title={t('invitePage.unavailableTitle')}>
+      <p className="text-sm leading-relaxed text-slate-600">{t('invitePage.unavailableText')}</p>
       <Link to="/" className="mt-4 inline-block text-indigo-600 underline">
-        {t.backToHome}
+        {t('invitePage.backToHome')}
       </Link>
     </Frame>
   )

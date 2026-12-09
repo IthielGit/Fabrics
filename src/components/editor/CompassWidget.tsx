@@ -1,7 +1,7 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { angleFromPointer, snapCompassAngle } from '../../features/building/compass'
 import { normalizeNorthAngle } from '../../features/building/north'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useCompassStore } from '../../stores/compassStore'
 import { useEditorStore } from '../../stores/editorStore'
 
@@ -13,10 +13,10 @@ const LETTER_RADIUS = 38
 const TICKS = Array.from({ length: 12 }, (_, i) => i * 30)
 
 const CARDINALS = [
-  { label: fr.viewer3d.cardinal.north, degrees: 0, accent: true },
-  { label: fr.viewer3d.cardinal.east, degrees: 90, accent: false },
-  { label: fr.viewer3d.cardinal.south, degrees: 180, accent: false },
-  { label: fr.viewer3d.cardinal.west, degrees: 270, accent: false },
+  { label: t('viewer3d.cardinal.north'), degrees: 0, accent: true },
+  { label: t('viewer3d.cardinal.east'), degrees: 90, accent: false },
+  { label: t('viewer3d.cardinal.south'), degrees: 180, accent: false },
+  { label: t('viewer3d.cardinal.west'), degrees: 270, accent: false },
 ]
 
 /**
@@ -84,7 +84,7 @@ export default function CompassWidget() {
 
   return (
     <div className="absolute bottom-full left-0 z-30 mb-2 flex flex-col items-center gap-1 rounded-xl border border-slate-200 bg-white p-2 text-slate-700 shadow-lg">
-      <span className="text-xs font-medium text-slate-500">{fr.compass.label}</span>
+      <span className="text-xs font-medium text-slate-500">{t('compass.label')}</span>
       <svg
         ref={svgRef}
         width={SIZE}
@@ -92,11 +92,11 @@ export default function CompassWidget() {
         viewBox={`${-HALF} ${-HALF} ${SIZE} ${SIZE}`}
         role="slider"
         tabIndex={0}
-        aria-label={fr.compass.label}
+        aria-label={t('compass.label')}
         aria-valuemin={0}
         aria-valuemax={359}
         aria-valuenow={shown}
-        aria-valuetext={fr.compass.value(shown)}
+        aria-valuetext={t('compass.value', { degrees: shown })}
         className="cursor-grab touch-none select-none rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-500 active:cursor-grabbing"
         onPointerDown={handleDown}
         onPointerMove={handleMove}
@@ -105,7 +105,7 @@ export default function CompassWidget() {
         onDoubleClick={() => updatePlanSettings({ northAngle: 0 })}
         onKeyDown={handleKey}
       >
-        <title>{fr.compass.help}</title>
+        <title>{t('compass.help')}</title>
         <circle r={HALF - 2} fill="#f8fafc" stroke="#94a3b8" strokeWidth={1.5} />
         {/* Tout ce qui est dans ce groupe tourne avec le nord ; les lettres se redressent. */}
         <g transform={`rotate(${shown})`}>
@@ -148,7 +148,7 @@ export default function CompassWidget() {
         </g>
       </svg>
       <span className="text-xs tabular-nums" aria-live="polite">
-        {fr.compass.value(shown)}
+        {t('compass.value', { degrees: shown })}
       </span>
     </div>
   )

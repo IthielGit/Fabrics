@@ -12,7 +12,7 @@ import { settleScene } from '../scene/settle'
 import { buildFabricsIfc } from './exportIfc'
 import { importedPlanProject, importIfc } from './importIfc'
 import { decodeStepString, importReportHasIssues, importReportSections, stepArguments } from './importReport'
-import { fr } from '../../i18n/fr'
+import { importIfcTexts } from '../../i18n/labels'
 
 const WASM = `${process.cwd()}/node_modules/web-ifc/`.split(String.fromCharCode(92)).join('/')
 const FIXTURES = 'packages/ifc-converter/tests/fixtures'
@@ -79,7 +79,7 @@ describe('fichiers d’autres logiciels (essais de Pascal)', () => {
     expect(text).toContain('Lavabo')
     const { report } = await importIfc(encode(text), { wasmPath: WASM })
     expect(report.missing).toEqual([{ globalId: '1AbCdEfGhIjKlMnOpQrStU', entity: 'IFCSANITARYTERMINAL', name: 'Lavabo' }])
-    const sections = importReportSections(report, fr.importIfc)
+    const sections = importReportSections(report, importIfcTexts)
     expect(sections.some((s) => s.tone === 'warning' && s.items.some((i) => i.includes('Lavabo') && i.includes('1AbCdEfGhIjKlMnOpQrStU')))).toBe(true)
   }, 60000)
 })

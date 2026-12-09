@@ -1,11 +1,11 @@
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import type { Project } from '../../types/document'
 
 const dayFormat = new Intl.DateTimeFormat('fr', { day: 'numeric', month: 'short' })
 const timeFormat = new Intl.DateTimeFormat('fr', { hour: '2-digit', minute: '2-digit' })
 
 /** Anciens noms par défaut, identiques pour tous les projets : on les remplace à l'affichage. */
-const LEGACY_DEFAULT_NAMES = new Set<string>([fr.projects.defaultPlanName, fr.projects.defaultDesignName])
+const LEGACY_DEFAULT_NAMES = new Set<string>([t('projects.defaultPlanName'), t('projects.defaultDesignName')])
 
 /**
  * Nom donné à un nouveau projet : « Plan du 16 nov. à 14:32 ». Si ce nom existe déjà
@@ -16,7 +16,7 @@ export function defaultProjectName(
   date: Date,
   existingNames: readonly string[] = [],
 ): string {
-  const base = fr.projects.datedName(kind === 'plan', dayFormat.format(date), timeFormat.format(date))
+  const base = t('projects.datedName', { kind: (kind === 'plan') ? 'plan' : 'design', day: dayFormat.format(date), time: timeFormat.format(date) })
   return uniqueName(base, existingNames)
 }
 

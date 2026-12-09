@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { logAuditEvent } from '../../features/audit/auditApi'
 import { readBackup, restoredProject, type BackupReadResult } from '../../features/backup/backup'
 import { repository } from '../../features/persistence/repository'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { usePricingStore } from '../../stores/pricingStore'
 import type { Project } from '../../types/document'
 import Button from '../ui/Button'
@@ -28,13 +28,12 @@ async function restoreEstimate(result: Extract<BackupReadResult, { ok: true }>, 
 /** Restaure une sauvegarde `.fabrics` en nouvelle copie (M24, 24.3, D24-3) ; l'original n'est jamais touché. */
 export default function RestoreBackupDialog({ onImport, onOpen, onClose }: RestoreBackupDialogProps) {
   const [step, setStep] = useState<Step>({ type: 'choose' })
-  const t = fr.backup
 
   const handleFile = async (file: File) => {
     setStep({ type: 'working' })
     try {
       const result = await readBackup(new Uint8Array(await file.arrayBuffer()))
-      if (!result.ok) return setStep({ type: 'choose', error: t.refused[result.reason] })
+      if (!result.ok) return setStep({ type: 'choose', error: t(`backup.refused.${result.reason}`) })
       for (const [id, bytes] of Object.entries(result.assets)) await repository.putAsset(id, new Blob([bytes as Uint8Array<ArrayBuffer>]))
       const copy = restoredProject(result.project)
       const projectId = await onImport(copy)
@@ -43,15 +42,15 @@ export default function RestoreBackupDialog({ onImport, onOpen, onClose }: Resto
       setStep({ type: 'done', projectId, name: copy.name })
     } catch (error) {
       console.error('Restauration échouée', error)
-      setStep({ type: 'choose', error: t.refused.damaged })
+      setStep({ type: 'choose', error: t('backup.refused.damaged') })
     }
   }
 
   if (step.type === 'working') {
     return (
-      <Modal title={t.restoreTitle} onClose={() => {}}>
+      <Modal title={t('backup.restoreTitle')} onClose={() => {}}>
         <p role="status" className="text-sm text-muted-foreground">
-          {t.working}
+          {t('backup.working')}
         </p>
       </Modal>
     )
@@ -59,15 +58,15 @@ export default function RestoreBackupDialog({ onImport, onOpen, onClose }: Resto
 
   if (step.type === 'done') {
     return (
-      <Modal title={t.restoreTitle} onClose={onClose}>
+      <Modal title={t('backup.restoreTitle')} onClose={onClose}>
         <p role="status" className="text-sm">
-          {t.done(step.name)}
+          {t('backup.done', { name: step.name })}
         </p>
-        <p className="mt-2 text-xs text-muted-foreground">{t.estimateNote}</p>
+        <p className="mt-2 text-xs text-muted-foreground">{t('backup.estimateNote')}</p>
         <div className="mt-6 flex justify-end gap-2">
-          <Button onClick={onClose}>{fr.common.close}</Button>
+          <Button onClick={onClose}>{t('common.close')}</Button>
           <Button variant="primary" onClick={() => onOpen(step.projectId)}>
-            {t.open}
+            {t('backup.open')}
           </Button>
         </div>
       </Modal>
@@ -75,15 +74,15 @@ export default function RestoreBackupDialog({ onImport, onOpen, onClose }: Resto
   }
 
   return (
-    <Modal title={t.restoreTitle} onClose={onClose}>
-      <p className="text-sm text-muted-foreground">{t.restoreIntro}</p>
+    <Modal title={t('backup.restoreTitle')} onClose={onClose}>
+      <p className="text-sm text-muted-foreground">{t('backup.restoreIntro')}</p>
       {step.error && (
         <p role="alert" className="mt-2 text-sm text-destructive">
           {step.error}
         </p>
       )}
       <label className="mt-4 inline-flex cursor-pointer items-center rounded-md border px-3 py-2 text-sm hover:bg-accent">
-        {t.choose}
+        {t('backup.choose')}
         <input
           type="file"
           accept=".fabrics"
@@ -96,7 +95,7 @@ export default function RestoreBackupDialog({ onImport, onOpen, onClose }: Resto
         />
       </label>
       <div className="mt-6 flex justify-end">
-        <Button onClick={onClose}>{fr.common.cancel}</Button>
+        <Button onClick={onClose}>{t('common.cancel')}</Button>
       </div>
     </Modal>
   )

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { importLocalProjects, type ImportResult } from '../../features/persistence/importLocal'
 import { markImportAsked } from '../../features/persistence/importPrompt'
 import { localRepository, repository } from '../../features/persistence/repository'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import Button from '../ui/Button'
 import Modal from '../ui/Modal'
 
@@ -18,7 +18,6 @@ type Step = { type: 'ask' } | { type: 'working'; done: number; total: number } |
 /** Propose de copier dans le compte les projets du navigateur, à la première connexion. */
 export default function ImportLocalDialog({ userId, count, onClose }: ImportLocalDialogProps) {
   const [step, setStep] = useState<Step>({ type: 'ask' })
-  const t = fr.auth.importLocal
 
   const handleImport = async () => {
     setStep({ type: 'working', done: 0, total: count })
@@ -37,9 +36,9 @@ export default function ImportLocalDialog({ userId, count, onClose }: ImportLoca
 
   if (step.type === 'working') {
     return (
-      <Modal title={t.title} onClose={() => {}}>
+      <Modal title={t('auth.importLocal.title')} onClose={() => {}}>
         <p role="status" className="text-sm text-muted-foreground">
-          {t.progress(step.done, step.total)}
+          {t('auth.importLocal.progress', { done: step.done, total: step.total })}
         </p>
       </Modal>
     )
@@ -48,15 +47,15 @@ export default function ImportLocalDialog({ userId, count, onClose }: ImportLoca
   if (step.type === 'done') {
     const { imported, skipped, failed } = step.result
     return (
-      <Modal title={t.resultTitle} onClose={() => onClose(imported > 0)}>
+      <Modal title={t('auth.importLocal.resultTitle')} onClose={() => onClose(imported > 0)}>
         <div role="status" className="space-y-1 text-sm text-foreground">
-          {imported > 0 && <p>{t.imported(imported)}</p>}
-          {skipped > 0 && <p>{t.skipped(skipped)}</p>}
-          {failed > 0 && <p className="text-destructive">{t.failed(failed)}</p>}
+          {imported > 0 && <p>{t('auth.importLocal.imported', { count: imported })}</p>}
+          {skipped > 0 && <p>{t('auth.importLocal.skipped', { count: skipped })}</p>}
+          {failed > 0 && <p className="text-destructive">{t('auth.importLocal.failed', { count: failed })}</p>}
         </div>
         <div className="mt-6 flex justify-end">
           <Button variant="primary" onClick={() => onClose(imported > 0)}>
-            {fr.common.close}
+            {t('common.close')}
           </Button>
         </div>
       </Modal>
@@ -64,12 +63,12 @@ export default function ImportLocalDialog({ userId, count, onClose }: ImportLoca
   }
 
   return (
-    <Modal title={t.title} onClose={() => onClose(false)}>
-      <p className="text-sm text-muted-foreground">{t.message(count)}</p>
+    <Modal title={t('auth.importLocal.title')} onClose={() => onClose(false)}>
+      <p className="text-sm text-muted-foreground">{t('auth.importLocal.message', { count })}</p>
       <div className="mt-6 flex justify-end gap-2">
-        <Button onClick={handleDecline}>{t.decline}</Button>
+        <Button onClick={handleDecline}>{t('auth.importLocal.decline')}</Button>
         <Button variant="primary" onClick={() => void handleImport()}>
-          {t.importAction}
+          {t('auth.importLocal.importAction')}
         </Button>
       </div>
     </Modal>

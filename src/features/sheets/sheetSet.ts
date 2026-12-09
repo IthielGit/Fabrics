@@ -3,7 +3,7 @@ import { PAPER_TEXT_MM, type Drawing } from '../building/views/drawing'
 import type { PlanScene } from '../scene/sceneTypes'
 import { pascalLevelSymbols, pascalRoofStairSymbols } from '../scene/view/levelPlanSymbols'
 import { pascalRoofPlan } from '../scene/view/roofPlanData'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import type { FabricsDocument, SectionLineElement, SheetSetSettings } from '../../types/document'
 import { sheetView, type SheetContext, type SheetTab } from './sheetViews'
 
@@ -49,13 +49,13 @@ export const DEFAULT_SHEET_SET: SheetSetSettings = { issuer: '', revision: '0', 
 export function sheetSet(ctx: Pick<SheetContext, 'document' | 'sections' | 'roofPlans'>, numbers: Readonly<Record<string, string>> = {}): SheetEntry[] {
   const levels = [...(ctx.document.levels ?? [])].sort((a, b) => a.elevation - b.elevation)
   const items: { tab: SheetTab; title: string }[] = [
-    ...levels.map((l) => ({ tab: { kind: 'level', levelId: l.id } as SheetTab, title: fr.views.levelPlan(l.name) })),
-    ...levels.filter((l) => ctx.roofPlans(l.id) !== null).map((l) => ({ tab: { kind: 'roof', levelId: l.id } as SheetTab, title: fr.views.roofPlan(l.name) })),
-    ...levels.map((l) => ({ tab: { kind: 'ceiling', levelId: l.id } as SheetTab, title: fr.views.ceilingPlan(l.name) })),
-    ...(['N', 'E', 'S', 'O'] as const).map((cardinal) => ({ tab: { kind: 'elevation', cardinal } as SheetTab, title: fr.views.elevation[cardinal] })),
-    ...ctx.sections.map((s) => ({ tab: { kind: 'section', sectionId: s.id } as SheetTab, title: fr.views.section(s.label) })),
-    { tab: { kind: 'schedules' }, title: fr.views.schedules },
-    { tab: { kind: 'sheet' }, title: fr.views.sheet },
+    ...levels.map((l) => ({ tab: { kind: 'level', levelId: l.id } as SheetTab, title: t('views.levelPlan', { name: l.name }) })),
+    ...levels.filter((l) => ctx.roofPlans(l.id) !== null).map((l) => ({ tab: { kind: 'roof', levelId: l.id } as SheetTab, title: t('views.roofPlan', { level: l.name }) })),
+    ...levels.map((l) => ({ tab: { kind: 'ceiling', levelId: l.id } as SheetTab, title: t('views.ceilingPlan', { level: l.name }) })),
+    ...(['N', 'E', 'S', 'O'] as const).map((cardinal) => ({ tab: { kind: 'elevation', cardinal } as SheetTab, title: t(`views.elevation.${cardinal}`) })),
+    ...ctx.sections.map((s) => ({ tab: { kind: 'section', sectionId: s.id } as SheetTab, title: t('views.section', { label: s.label }) })),
+    { tab: { kind: 'schedules' }, title: t('views.schedules') },
+    { tab: { kind: 'sheet' }, title: t('views.sheet') },
   ]
   return items.map(({ tab, title }, index) => {
     const key = sheetKey(tab)

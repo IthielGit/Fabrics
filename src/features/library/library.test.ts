@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fr } from '../../i18n/fr'
+import { t, tList } from '../../i18n/t'
 import { applyNodeTransform } from '../geometry/transform'
 import { createFurnitureElement } from '../documents/elements'
 import { getSymbol, SYMBOLS } from './catalog'
@@ -246,14 +246,13 @@ describe('objet posé sur le plan', () => {
 describe('textes du catalogue', () => {
   it('chaque objet a un nom français et des mots-clés dans fr.ts', () => {
     for (const symbol of SYMBOLS) {
-      const text = fr.library.symbols[symbol.id]
-      expect(text?.name, symbol.id).toBeTruthy()
-      expect(text?.keywords.length, symbol.id).toBeGreaterThan(0)
+      expect(t(`library.symbols.${symbol.id}.name`), symbol.id).toBeTruthy()
+      expect(tList(`library.symbols.${symbol.id}.keywords`).length, symbol.id).toBeGreaterThan(0)
     }
   })
 
   it('chaque catégorie utilisée a un intitulé', () => {
-    for (const symbol of SYMBOLS) expect(fr.library.categories[symbol.category]).toBeTruthy()
+    for (const symbol of SYMBOLS) expect(t(`library.categories.${symbol.category}`)).toBeTruthy()
   })
 })
 

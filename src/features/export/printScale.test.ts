@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest'
 import spec from '../../../fixtures/ROOMIT-RDC/spec.json'
-import { EXECUTION_LABELS } from '../../i18n/dimensioningLabels'
+import { EXECUTION_LABELS } from '../../i18n/labels'
 import { buildBuildingModel } from '../building/model'
 import { levelPlanDrawing, PAPER_TEXT_MM, type Drawing } from '../building/views/drawing'
 import { planOverlay } from '../dimensioning/planOverlay'

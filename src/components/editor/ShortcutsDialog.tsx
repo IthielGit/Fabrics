@@ -1,4 +1,5 @@
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
+import { shortcutsTexts } from '../../i18n/labels'
 import { useHelpStore } from '../../stores/helpStore'
 import Modal from '../ui/Modal'
 
@@ -9,9 +10,9 @@ export default function ShortcutsDialog() {
   if (!open) return null
 
   return (
-    <Modal title={fr.shortcuts.title} onClose={() => setOpen(false)}>
+    <Modal title={t('shortcuts.title')} onClose={() => setOpen(false)}>
       <div className="max-h-[70vh] space-y-4 overflow-y-auto pr-1">
-        {fr.shortcuts.sections.map((section) => (
+        {shortcutsTexts.sections.map((section) => (
           <section key={section.title}>
             <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
               {section.title}

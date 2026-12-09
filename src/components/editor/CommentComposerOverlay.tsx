@@ -2,7 +2,7 @@ import { Loader2 } from 'lucide-react'
 import { useState, type KeyboardEvent } from 'react'
 import { createComment } from '../../features/comments/commentsApi'
 import { MAX_COMMENT_LENGTH, normalizeCommentBody } from '../../features/comments/commentsLogic'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useCommentsStore, type CommentDraft } from '../../stores/commentsStore'
 import { useEditorStore } from '../../stores/editorStore'
 import Button from '../ui/Button'
@@ -98,7 +98,7 @@ function Composer({ draft, projectId, scale, stagePosition, size, inline }: Comp
 
   return (
     <form
-      aria-label={fr.comments.composerLabel}
+      aria-label={t('comments.composerLabel')}
       onSubmit={(event) => {
         event.preventDefault()
         void send()
@@ -110,7 +110,7 @@ function Composer({ draft, projectId, scale, stagePosition, size, inline }: Comp
       }
       style={inline ? undefined : { left, top, width: WIDTH }}
     >
-      {targetName && <p className="truncate text-xs text-slate-600">{fr.comments.onElement(targetName)}</p>}
+      {targetName && <p className="truncate text-xs text-slate-600">{t('comments.onElement', { name: targetName })}</p>}
       <textarea
         autoFocus
         value={text}
@@ -118,29 +118,29 @@ function Composer({ draft, projectId, scale, stagePosition, size, inline }: Comp
         onKeyDown={onKeyDown}
         maxLength={MAX_COMMENT_LENGTH}
         rows={3}
-        placeholder={fr.comments.placeholder}
-        aria-label={fr.comments.textLabel}
+        placeholder={t('comments.placeholder')}
+        aria-label={t('comments.textLabel')}
         disabled={sending}
         className="w-full resize-none rounded-md border border-slate-300 px-2 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
       />
       {text.length >= COUNTER_FROM && (
-        <p className="text-right text-xs text-slate-600">{fr.comments.counter(text.length, MAX_COMMENT_LENGTH)}</p>
+        <p className="text-right text-xs text-slate-600">{t('comments.counter', { count: text.length, max: MAX_COMMENT_LENGTH })}</p>
       )}
       {failed && (
         <p role="alert" className="text-xs text-red-700">
-          {fr.comments.sendError}
+          {t('comments.sendError')}
         </p>
       )}
       <div className="flex items-center justify-end gap-2">
         <Button onClick={closeDraft} disabled={sending} className="px-3 py-1.5">
-          {fr.common.cancel}
+          {t('common.cancel')}
         </Button>
         <Button type="submit" variant="primary" disabled={!body || sending} className="px-3 py-1.5">
           {sending && <Loader2 size={14} className="animate-spin" aria-hidden="true" />}
-          {fr.comments.send}
+          {t('comments.send')}
         </Button>
       </div>
-      <p className="text-xs text-slate-500">{fr.comments.keysHint}</p>
+      <p className="text-xs text-slate-500">{t('comments.keysHint')}</p>
     </form>
   )
 }

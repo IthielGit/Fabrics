@@ -2,7 +2,7 @@ import { Loader2, SendHorizontal } from 'lucide-react'
 import { useState, type KeyboardEvent } from 'react'
 import { createReply } from '../../features/comments/commentsApi'
 import { MAX_COMMENT_LENGTH, normalizeCommentBody } from '../../features/comments/commentsLogic'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useCommentsStore } from '../../stores/commentsStore'
 import Button from '../ui/Button'
 
@@ -55,14 +55,14 @@ export default function CommentReplyBox({ projectId, parentId }: CommentReplyBox
         onKeyDown={onKeyDown}
         maxLength={MAX_COMMENT_LENGTH}
         rows={2}
-        placeholder={fr.comments.replyPlaceholder}
-        aria-label={fr.comments.replyLabel}
+        placeholder={t('comments.replyPlaceholder')}
+        aria-label={t('comments.replyLabel')}
         disabled={sending}
         className="w-full resize-none rounded-md border border-slate-300 px-2 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
       />
       {failed && (
         <p role="alert" className="text-xs text-red-700">
-          {fr.comments.sendError}
+          {t('comments.sendError')}
         </p>
       )}
       <Button type="submit" variant="primary" disabled={!body || sending} className="self-end px-3 py-1.5">
@@ -71,7 +71,7 @@ export default function CommentReplyBox({ projectId, parentId }: CommentReplyBox
         ) : (
           <SendHorizontal size={14} aria-hidden="true" />
         )}
-        {fr.comments.reply}
+        {t('comments.reply')}
       </Button>
     </form>
   )

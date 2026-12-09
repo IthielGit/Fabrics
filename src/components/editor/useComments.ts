@@ -3,7 +3,7 @@ import { commentsAvailable, listComments } from '../../features/comments/comment
 import { parseCommentRow, rowToComment } from '../../features/comments/commentsLogic'
 import { fetchMyRole } from '../../features/sharing/membersApi'
 import { listProjectPeople } from '../../features/versions/versionsApi'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { supabase } from '../../lib/supabase'
 import { useAuthStore } from '../../stores/authStore'
 import { useCommentsStore } from '../../stores/commentsStore'
@@ -33,7 +33,7 @@ export function useComments(projectId: string | undefined, ready: boolean) {
 
     const refresh = () => {
       const id = ++request
-      Promise.all([listComments(projectId), listProjectPeople(projectId, fr.history.unknownAuthor)])
+      Promise.all([listComments(projectId), listProjectPeople(projectId, t('history.unknownAuthor'))])
         .then(([comments, people]) => {
           if (!active || id !== request) return
           const store = useCommentsStore.getState()

@@ -2,7 +2,7 @@ import clsx from 'clsx'
 import { Circle, CircleHelp, ImagePlus, MousePointer2, Slash, Square, Type, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { ACCEPTED_IMAGE_TYPES } from '../../features/documents/images'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useEditorStore, type EditorTool } from '../../stores/editorStore'
 import { useHelpStore } from '../../stores/helpStore'
 import { importImageFiles } from './importImages'
@@ -39,21 +39,21 @@ const tool = (
  */
 function toolGroups(): ToolGroup[] {
   return [
-    { id: 'select', label: fr.tools.groups.select, entries: [tool('select', MousePointer2, fr.tools.select, 'V')] },
+    { id: 'select', label: t('tools.groups.select'), entries: [tool('select', MousePointer2, t('tools.select'), 'V')] },
     {
       id: 'draw',
-      label: fr.tools.groups.draw,
+      label: t('tools.groups.draw'),
       entries: [
-        tool('text', Type, fr.tools.text, 'T'),
-        tool('rect', Square, fr.tools.rect, 'R'),
-        tool('ellipse', Circle, fr.tools.ellipse, 'O'),
-        tool('line', Slash, fr.tools.line, 'L'),
+        tool('text', Type, t('tools.text'), 'T'),
+        tool('rect', Square, t('tools.rect'), 'R'),
+        tool('ellipse', Circle, t('tools.ellipse'), 'O'),
+        tool('line', Slash, t('tools.line'), 'L'),
       ],
     },
     {
       id: 'image',
-      label: fr.tools.groups.image,
-      entries: [{ kind: 'action', id: 'image', icon: ImagePlus, label: fr.tools.image, short: fr.tools.short.image }],
+      label: t('tools.groups.image'),
+      entries: [{ kind: 'action', id: 'image', icon: ImagePlus, label: t('tools.image'), short: t('tools.short.image') }],
     },
   ]
 }
@@ -110,7 +110,7 @@ export default function Toolbar() {
   return (
     <nav
       ref={navRef}
-      aria-label={fr.tools.label}
+      aria-label={t('tools.label')}
       className="relative z-20 flex w-16 shrink-0 flex-col items-center gap-1 border-r border-slate-200 bg-white py-2"
     >
       {groups.map((group, index) => {
@@ -126,7 +126,7 @@ export default function Toolbar() {
             <div className="relative">
             <button
               type="button"
-              title={[withShortcut(entry), fr.tools.explain[entry.id], several ? fr.tools.moreInGroup(group.label) : null]
+              title={[withShortcut(entry), t(`tools.explain.${entry.id}`), several ? t('tools.moreInGroup', { group: group.label }) : null]
                 .filter(Boolean)
                 .join(' · ')}
               aria-label={entry.label}
@@ -154,8 +154,8 @@ export default function Toolbar() {
             {several && (
               <button
                 type="button"
-                title={fr.tools.moreInGroup(group.label)}
-                aria-label={fr.tools.moreInGroup(group.label)}
+                title={t('tools.moreInGroup', { group: group.label })}
+                aria-label={t('tools.moreInGroup', { group: group.label })}
                 aria-expanded={open}
                 aria-haspopup="menu"
                 onClick={() => setOpenGroup(open ? null : group.id)}
@@ -196,8 +196,8 @@ export default function Toolbar() {
                       <ItemIcon size={16} className="shrink-0" aria-hidden="true" />
                       <span className="flex-1">
                         {item.label}
-                        {fr.tools.explain[item.id] && (
-                          <span className="block text-xs font-normal text-slate-500">{fr.tools.explain[item.id]}</span>
+                        {t(`tools.explain.${item.id}`) && (
+                          <span className="block text-xs font-normal text-slate-500">{t(`tools.explain.${item.id}`)}</span>
                         )}
                       </span>
                       {item.shortcut && (
@@ -218,8 +218,8 @@ export default function Toolbar() {
       <button
         type="button"
         onClick={() => openHelp(true)}
-        title={`${fr.shortcuts.open} (?)`}
-        aria-label={fr.shortcuts.open}
+        title={`${t('shortcuts.open')} (?)`}
+        aria-label={t('shortcuts.open')}
         className="mt-auto rounded-lg p-2 pointer-coarse:p-3 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
       >
         <CircleHelp size={20} aria-hidden="true" />

@@ -1,6 +1,6 @@
 import { DEMO_PLAN_SIZE, DEMO_ROOMS } from '../../features/intro/demoPlan'
 import { formatLength } from '../../features/units/format'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 
 /*
  * Planche d'illustration : plan du rez-de-chaussée, façade sud et coupe A-A d'une petite
@@ -364,9 +364,9 @@ function SectionView() {
 }
 
 const VIEWS = [
-  { key: 'plan', View: PlanView, caption: fr.intro.views.plan },
-  { key: 'facade', View: FacadeView, caption: fr.intro.views.facade },
-  { key: 'section', View: SectionView, caption: fr.intro.views.section },
+  { key: 'plan', View: PlanView, caption: t('intro.views.plan') },
+  { key: 'facade', View: FacadeView, caption: t('intro.views.facade') },
+  { key: 'section', View: SectionView, caption: t('intro.views.section') },
 ] as const
 
 /** Planche plan / façade / coupe d'une même maison, sur fond indigo. */

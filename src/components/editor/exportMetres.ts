@@ -23,7 +23,8 @@ import { quantitySummary, type Quantity } from '../../features/measurements/quan
 import type { MetresTable, MetresVersion } from '../../features/measurements/tables'
 import { buildBuildingModel } from '../../features/building/model'
 import { levelPlanDrawing } from '../../features/building/views/drawing'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
+import { measurementsCsvTexts, measurementsQuantitiesTexts, measurementsClientTexts, measurementsExecutionTexts } from '../../i18n/labels'
 import { formatDate } from '../../lib/date'
 import { downloadBlob } from '../../lib/download'
 import type { Project } from '../../types/document'
@@ -36,7 +37,7 @@ export type { MetresVersion }
 /** Le niveau demandé n'existe plus (supprimé depuis l'ouverture de la fenêtre) : l'export s'arrête. */
 export class MetresLevelMissingError extends Error {
   constructor() {
-    super(fr.export.metres.levelMissing)
+    super(t('export.metres.levelMissing'))
     this.name = 'MetresLevelMissingError'
   }
 }
@@ -44,7 +45,7 @@ export class MetresLevelMissingError extends Error {
 /** Une pièce laisse un manque ou déborde des murs : l'export est refusé tant que ce n'est pas corrigé (D55). */
 export class MetresCoverageError extends Error {
   constructor() {
-    super(fr.measurements.warnings.blockedTitle)
+    super(t('measurements.warnings.blockedTitle'))
     this.name = 'MetresCoverageError'
   }
 }
@@ -116,7 +117,7 @@ function planThumbnails(project: Project, building: ReturnType<typeof prepareMet
   const thumbnails: PlanThumbnail[] = []
   for (const level of levels) {
     const drawing = levelPlanDrawing(model, level)
-    if (drawing) thumbnails.push({ drawing, caption: fr.measurements.client.planCaption(level.name) })
+    if (drawing) thumbnails.push({ drawing, caption: t('measurements.client.planCaption', { levelName: level.name }) })
   }
   return thumbnails
 }
@@ -129,14 +130,13 @@ export function metresTables(
   scope: MetresScope = 'building',
   quantities: readonly Quantity[] = [],
 ): MetresTable[] {
-  const labels = fr.measurements.csv
   const levelNames = new Map(building.levels.map((entry) => [entry.level.id, entry.level.name]))
   const extra = quantities.length > 0
-    ? [buildQuantityTable(quantities, fr.measurements.quantities, (id) => levelNames.get(id) ?? '', quantitySummary(quantities))]
+    ? [buildQuantityTable(quantities, measurementsQuantitiesTexts, (id) => levelNames.get(id) ?? '', quantitySummary(quantities))]
     : []
   return version === 'client'
-    ? buildClientTables(building, fr.measurements.client, scope)
-    : buildExecutionTables(building, labels, furniture, fr.measurements.execution, extra)
+    ? buildClientTables(building, measurementsClientTexts, scope)
+    : buildExecutionTables(building, measurementsCsvTexts, furniture, measurementsExecutionTexts, extra)
 }
 
 /** Exporte les métrés du projet (CSV en tableaux, CSV à plat, Excel ou PDF) et fait télécharger le fichier. */
@@ -145,9 +145,9 @@ export async function exportMetres(project: Project, options: MetresExportOption
   const version = options.version ?? 'execution'
   const client = version === 'client'
   // En-tête des fichiers : la version Client a son titre et sa remarque, sans la note technique.
-  const labels: CsvLabels = client && fr.measurements.csv.meta
-    ? { ...fr.measurements.csv, meta: clientMetaLabels(fr.measurements.csv.meta, fr.measurements.client) }
-    : fr.measurements.csv
+  const labels: CsvLabels = client && measurementsCsvTexts.meta
+    ? { ...measurementsCsvTexts, meta: clientMetaLabels(measurementsCsvTexts.meta, measurementsClientTexts) }
+    : measurementsCsvTexts
   const tables = metresTables(building, furniture, version, options.scope, quantities)
   const date = formatDate(new Date())
   const meta: CsvMeta = { projectName: project.name, date }
@@ -155,7 +155,7 @@ export async function exportMetres(project: Project, options: MetresExportOption
 
   if (options.format === 'pdf') {
     const sheet = sheetSize(options.sheet, options.orientation)
-    const title = client ? fr.measurements.client.pdfTitle : fr.measurements.pdf.title
+    const title = client ? t('measurements.client.pdfTitle') : t('measurements.pdf.title')
     const pdfOf = (
       part: { building: typeof building; tables: MetresTable[]; subtitle: string },
       onProgress?: (fraction: number) => void,
@@ -163,16 +163,16 @@ export async function exportMetres(project: Project, options: MetresExportOption
       buildMetresPdf(part.tables, sheet, {
         title,
         units: `${labels.meta?.units ?? ''} : ${labels.meta?.unitsValue ?? ''}`,
-        note: client ? fr.measurements.client.pdfNote : (labels.meta?.noteValue ?? ''),
-        continued: fr.measurements.pdf.continued,
+        note: client ? t('measurements.client.pdfNote') : (labels.meta?.noteValue ?? ''),
+        continued: t('measurements.pdf.continued'),
         cartouche: {
           projectName: project.name,
           subtitle: part.subtitle,
-          dateLabel: fr.measurements.pdf.dateLabel,
+          dateLabel: t('measurements.pdf.dateLabel'),
           date,
-          sheetLabel: fr.measurements.pdf.sheetLabel,
+          sheetLabel: t('measurements.pdf.sheetLabel'),
           sheet: options.sheet.toUpperCase(),
-          pageLabel: fr.measurements.pdf.pageLabel,
+          pageLabel: t('measurements.pdf.pageLabel'),
         },
       }, client ? planThumbnails(project, part.building) : [], onProgress)
 
@@ -180,7 +180,7 @@ export async function exportMetres(project: Project, options: MetresExportOption
     if (options.pdfPerLevel && options.scope === 'building' && levels.length > 1) {
       // Un PDF par niveau (celui de l'export « Niveau affiché »), du plus bas au plus haut, dans un zip.
       // Même nom que le PDF du bâtiment (suffixe de version compris), sans son extension.
-      const stem = exportFileName(options.fileName.replace(/\.zip$/i, ''), 'pdf', fr.measurements.csvFallbackName, suffix).replace(/\.pdf$/i, '')
+      const stem = exportFileName(options.fileName.replace(/\.zip$/i, ''), 'pdf', t('measurements.csvFallbackName'), suffix).replace(/\.pdf$/i, '')
       const names = levelFileNames(stem, levels, 'pdf')
       const files: NamedFile[] = []
       for (const [i, level] of levels.entries()) {
@@ -197,7 +197,7 @@ export async function exportMetres(project: Project, options: MetresExportOption
       return
     }
     const blob = await pdfOf({ building, tables, subtitle: title }, options.onProgress)
-    downloadBlob(blob, exportFileName(options.fileName, 'pdf', fr.measurements.csvFallbackName, suffix))
+    downloadBlob(blob, exportFileName(options.fileName, 'pdf', t('measurements.csvFallbackName'), suffix))
     return
   }
 
@@ -223,7 +223,7 @@ export async function exportMetres(project: Project, options: MetresExportOption
       new Blob([bytes as BlobPart], {
         type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
       }),
-      exportFileName(options.fileName, 'xlsx', fr.measurements.csvFallbackName, suffix),
+      exportFileName(options.fileName, 'xlsx', t('measurements.csvFallbackName'), suffix),
     )
     return
   }
@@ -234,6 +234,6 @@ export async function exportMetres(project: Project, options: MetresExportOption
       : measurementsToCsv(building, labels, furniture, meta, tables)
   downloadBlob(
     new Blob([csv], { type: 'text/csv;charset=utf-8' }),
-    exportFileName(options.fileName, 'csv', fr.measurements.csvFallbackName, suffix),
+    exportFileName(options.fileName, 'csv', t('measurements.csvFallbackName'), suffix),
   )
 }

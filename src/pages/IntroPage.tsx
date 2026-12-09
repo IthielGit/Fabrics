@@ -6,7 +6,7 @@ import IntroMotion from '../components/intro/IntroMotion'
 import MeasuredRoom from '../components/intro/MeasuredRoom'
 import SketchToPlan from '../components/intro/SketchToPlan'
 import SplitWords from '../components/intro/SplitWords'
-import { fr } from '../i18n/fr'
+import { t } from '../i18n/t'
 import { useAuthStore } from '../stores/authStore'
 
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600'
@@ -27,7 +27,7 @@ export default function IntroPage() {
   if (status === 'loading') {
     return (
       <div role="status" className="min-h-screen bg-white">
-        <span className="sr-only">{fr.common.loading}</span>
+        <span className="sr-only">{t('common.loading')}</span>
       </div>
     )
   }
@@ -39,11 +39,11 @@ export default function IntroPage() {
   const actions = (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
       <Link to="/connexion?mode=inscription" state={linkState} className={PRIMARY}>
-        {fr.intro.createAccount}
+        {t('intro.createAccount')}
         <ArrowRight size={18} aria-hidden="true" className="transition-transform duration-200 ease-out-strong group-hover:translate-x-0.5" />
       </Link>
       <Link to="/connexion" state={linkState} className={TEXT_LINK}>
-        {fr.intro.haveAccount}
+        {t('intro.haveAccount')}
       </Link>
     </div>
   )
@@ -62,10 +62,10 @@ export default function IntroPage() {
         <section className="mx-auto max-w-7xl px-6 pb-20 pt-6 lg:px-10 lg:pb-28 lg:pt-10">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
             <h1 data-split-now className="text-balance text-[2.5rem] font-bold leading-[1.04] tracking-[-0.035em] text-indigo-950 sm:text-5xl lg:text-[4rem]">
-              <SplitWords text={fr.intro.title} />
+              <SplitWords text={t('intro.title')} />
             </h1>
             <div data-hero className="flex flex-col gap-6 lg:pb-2">
-              <p className="max-w-md text-lg leading-relaxed text-slate-600">{fr.intro.lead}</p>
+              <p className="max-w-md text-lg leading-relaxed text-slate-600">{t('intro.lead')}</p>
               {actions}
             </div>
           </div>
@@ -78,9 +78,9 @@ export default function IntroPage() {
           <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20 lg:px-10 lg:py-28">
             <div data-reveal className="max-w-md">
               <h2 className="text-balance text-3xl font-bold tracking-[-0.03em] text-indigo-950 lg:text-[2.75rem] lg:leading-[1.08]">
-                {fr.intro.measureTitle}
+                {t('intro.measureTitle')}
               </h2>
-              <p className="mt-5 text-lg leading-relaxed text-slate-600">{fr.intro.measureText}</p>
+              <p className="mt-5 text-lg leading-relaxed text-slate-600">{t('intro.measureText')}</p>
             </div>
             <div data-reveal>
               <MeasuredRoom />
@@ -92,11 +92,11 @@ export default function IntroPage() {
           <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
             <div data-reveal className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
               <h2 className="text-balance text-3xl font-bold tracking-[-0.03em] text-white lg:text-[2.75rem] lg:leading-[1.08]">
-                {fr.intro.buildingTitle}
+                {t('intro.buildingTitle')}
               </h2>
               <div className="flex flex-col gap-3 text-lg leading-relaxed">
-                <p className="text-indigo-200">{fr.intro.buildingText}</p>
-                <p className="text-indigo-300">{fr.intro.examplesText}</p>
+                <p className="text-indigo-200">{t('intro.buildingText')}</p>
+                <p className="text-indigo-300">{t('intro.examplesText')}</p>
               </div>
             </div>
             <div data-reveal className="mt-12 lg:mt-16">
@@ -108,7 +108,7 @@ export default function IntroPage() {
         <section>
           <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-20 lg:flex-row lg:items-end lg:justify-between lg:px-10 lg:py-28">
             <h2 data-split className="text-balance text-4xl font-bold tracking-[-0.035em] text-indigo-950 lg:text-[3.5rem] lg:leading-[1.04]">
-              <SplitWords text={fr.intro.closingTitle} />
+              <SplitWords text={t('intro.closingTitle')} />
             </h2>
             <div data-reveal>{actions}</div>
           </div>
@@ -118,7 +118,7 @@ export default function IntroPage() {
       <footer className="border-t border-slate-200">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between lg:px-10">
           <AuthLogo />
-          <p>{fr.intro.footerPrivacy}</p>
+          <p>{t('intro.footerPrivacy')}</p>
         </div>
       </footer>
       <IntroMotion />

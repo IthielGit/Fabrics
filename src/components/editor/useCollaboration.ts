@@ -7,7 +7,7 @@ import { collabProtocols, collabRoomBase } from '../../features/collab/collabUrl
 import { setCollabSession } from '../../features/collab/collabSession'
 import { listPeers, MAX_SELECTION, userFromAccount } from '../../features/collab/presence'
 import { isSaveLeader } from '../../features/collab/saveLeader'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { supabase } from '../../lib/supabase'
 import { useAuthStore } from '../../stores/authStore'
 import { useCollabStore } from '../../stores/collabStore'
@@ -129,7 +129,7 @@ export function useCollaboration(projectId: string | undefined, ready: boolean) 
           useCollabStore.getState().setActive(true)
         } else if (wasOffline) {
           wasOffline = false
-          useEditorStore.getState().setNotice(fr.realtime.reconnected, 'success')
+          useEditorStore.getState().setNotice(t('realtime.reconnected'), 'success')
           useCollabStore.getState().markReconnected()
         }
         useCollabStore.getState().setStatus('live')
@@ -161,7 +161,7 @@ export function useCollaboration(projectId: string | undefined, ready: boolean) 
 function startPresence(provider: WebsocketProvider, userId: string): () => void {
   const awareness = provider.awareness
   const account = useAuthStore.getState().user
-  const me = account && account.id === userId ? userFromAccount(account, fr.presence.anonymous) : null
+  const me = account && account.id === userId ? userFromAccount(account, t('presence.anonymous')) : null
   if (!me) return () => {}
 
   const publish = () => {

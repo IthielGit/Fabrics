@@ -1,6 +1,6 @@
 import { DEMO_ROOMS, measureDemoRooms } from '../../features/intro/demoPlan'
 import { formatArea, formatLength } from '../../features/units/format'
-import { fr } from '../../i18n/fr'
+import { t as tr } from '../../i18n/t'
 import { useCompact } from './useCompact'
 
 /** Échelle du dessin : unités SVG par mm (1000 mm → 100 unités). */
@@ -68,7 +68,7 @@ export default function MeasuredRoom() {
   const widthText = formatLength(widthMm)
   const depthText = formatLength(depthMm)
 
-  const label = `${fr.intro.rooms.cuisine} : ${fr.intro.area} ${areaText}, ${fr.intro.perimeter} ${perimeterText}, ${fr.intro.wall} ${widthText}, ${fr.intro.wall} ${depthText}`
+  const label = `${tr('intro.rooms.cuisine')} : ${tr('intro.area')} ${areaText}, ${tr('intro.perimeter')} ${perimeterText}, ${tr('intro.wall')} ${widthText}, ${tr('intro.wall')} ${depthText}`
 
   // Cotes : ligne du haut (largeur) et ligne de gauche (profondeur).
   const topDimY = top - t - 30
@@ -149,7 +149,7 @@ export default function MeasuredRoom() {
         <path d={`${tick(left, topDimY)}${tick(right, topDimY)}`} strokeWidth="2" />
       </g>
       <text x={centerX} y={topDimY - 12} textAnchor="middle" fontSize={dimLabelSize}>
-        <tspan fill={MUTED}>{fr.intro.wall} </tspan>
+        <tspan fill={MUTED}>{tr('intro.wall')} </tspan>
         <tspan fill={INK} fontWeight="600" fontSize={dimValueSize}>
           {widthText}
         </tspan>
@@ -170,7 +170,7 @@ export default function MeasuredRoom() {
           textAnchor="middle"
           fontSize={dimLabelSize}
         >
-          <tspan fill={MUTED}>{fr.intro.wall} </tspan>
+          <tspan fill={MUTED}>{tr('intro.wall')} </tspan>
           <tspan fill={INK} fontWeight="600" fontSize={dimValueSize}>
             {depthText}
           </tspan>
@@ -178,7 +178,7 @@ export default function MeasuredRoom() {
       ) : (
         <>
           <text x={leftDimX - 14} y={depthMidY - 4} textAnchor="end" fontSize="16" fill={MUTED}>
-            {fr.intro.wall}
+            {tr('intro.wall')}
           </text>
           <text x={leftDimX - 14} y={depthMidY + 17} textAnchor="end" fontSize="16" fill={INK} fontWeight="600">
             {depthText}
@@ -190,7 +190,7 @@ export default function MeasuredRoom() {
         <>
           {/* Annotation : surface, au centre du sol mesuré */}
           <text x={centerX} y={centerY - 4} textAnchor="middle" fontSize="17" fill={MUTED}>
-            {fr.intro.area}
+            {tr('intro.area')}
           </text>
           <text x={centerX} y={centerY + 22} textAnchor="middle" fontSize="22" fill={INK} fontWeight="600">
             {areaText}
@@ -205,7 +205,7 @@ export default function MeasuredRoom() {
           />
           <circle cx={right - inset} cy={compactPerimeterY} r="4" fill={ACCENT} />
           <text x={compactPerimeterTextX} y={compactPerimeterY - 6} textAnchor="end" fontSize="17" fill={MUTED}>
-            {fr.intro.perimeter}
+            {tr('intro.perimeter')}
           </text>
           <text
             x={compactPerimeterTextX}
@@ -226,7 +226,7 @@ export default function MeasuredRoom() {
           </g>
           <circle cx={centerX} cy={centerY} r="4" fill={ACCENT} />
           <text x={NOTE_X} y={areaNoteY - 6} fontSize="14" fill={MUTED}>
-            {fr.intro.area}
+            {tr('intro.area')}
           </text>
           <text x={NOTE_X} y={areaNoteY + 17} fontSize="20" fill={INK} fontWeight="600">
             {areaText}
@@ -238,7 +238,7 @@ export default function MeasuredRoom() {
           </g>
           <circle cx={perimeterDot.x} cy={perimeterDot.y} r="4" fill={ACCENT} />
           <text x={NOTE_X} y={perimeterNoteY - 6} fontSize="14" fill={MUTED}>
-            {fr.intro.perimeter}
+            {tr('intro.perimeter')}
           </text>
           <text x={NOTE_X} y={perimeterNoteY + 17} fontSize="20" fill={INK} fontWeight="600">
             {perimeterText}

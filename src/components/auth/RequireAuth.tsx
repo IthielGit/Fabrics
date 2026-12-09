@@ -1,5 +1,5 @@
 import { Navigate, Outlet, useLocation } from 'react-router'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useAuthStore } from '../../stores/authStore'
 
 /**
@@ -16,7 +16,7 @@ export default function RequireAuth() {
   if (status === 'loading') {
     return (
       <div role="status" className="min-h-screen bg-slate-50">
-        <span className="sr-only">{fr.common.loading}</span>
+        <span className="sr-only">{t('common.loading')}</span>
       </div>
     )
   }

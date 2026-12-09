@@ -1,19 +1,19 @@
 import type { ControlItem, ExtraControl } from '../../features/measurements/controls'
 import type { MetresWarning } from '../../features/measurements/warnings'
-import type { FabricsMessageId } from '../../i18n/fabricsMessages'
+import type { MessageId } from '../../i18n/t'
 import type { SetupTab } from '../../features/pricing/setupSteps'
 
 /** Genre d'un point de l'onglet « Contrôles » (le mur sans composition a son propre guide). */
 export type ControlGuideKind = Exclude<MetresWarning['kind'], 'wallNoMaterial'> | ExtraControl['kind']
 
 export interface ControlGuideContent {
-  title: FabricsMessageId
+  title: MessageId
   /** Pourquoi c'est un problème (ce que ça fausse). */
-  why: FabricsMessageId
+  why: MessageId
   /** Ce que le bouton de l'étape 2 montre. */
-  where: FabricsMessageId
+  where: MessageId
   /** Les clics, dans l'ordre. */
-  how: readonly FabricsMessageId[]
+  how: readonly MessageId[]
   /** Onglet de la bibliothèque de prix où le point se règle, s'il se règle là. */
   library?: SetupTab
 }
@@ -25,18 +25,18 @@ export function controlGuideKind(item: ControlItem): ControlGuideKind {
 }
 
 const steps = <K extends string>(kind: K, count: number) =>
-  Array.from({ length: count }, (_, i) => `guide.c.${kind}.how${i + 1}` as FabricsMessageId)
+  Array.from({ length: count }, (_, i) => `guide.c.${kind}.how${i + 1}` as MessageId)
 
 const plain = (kind: ControlGuideKind, howCount: number, library?: SetupTab): ControlGuideContent => ({
-  title: `guide.c.${kind}.title` as FabricsMessageId,
-  why: `guide.c.${kind}.why` as FabricsMessageId,
-  where: `guide.c.${kind}.where` as FabricsMessageId,
+  title: `guide.c.${kind}.title` as MessageId,
+  why: `guide.c.${kind}.why` as MessageId,
+  where: `guide.c.${kind}.where` as MessageId,
   how: steps(kind, howCount),
   ...(library ? { library } : {}),
 })
 
 /**
- * Contenu de chaque guide : les textes sont dans `fabricsMessages.ts` (`guide.c.<genre>.…`). Le type
+ * Contenu de chaque guide : les textes sont dans `src/locales/fr.po` (`guide.c.<genre>.…`). Le type
  * oblige à écrire un guide pour tout nouveau contrôle ; `controlGuides.test.ts` vérifie que chaque
  * texte existe.
  */

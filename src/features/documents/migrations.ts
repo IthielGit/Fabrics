@@ -1,4 +1,4 @@
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import type { FabricsDocument, PlanSettings, Project } from '../../types/document'
 import { isSceneDocument, toStoredDocument, viewOfStoredScene, type SceneDocument } from '../scene/storedScene'
 import { createLevel } from './levels'
@@ -65,7 +65,7 @@ export function migrateFabricsDocument(document: StoredDocument): FabricsDocumen
 function migrateV2ToV3(document: StoredDocument): StoredDocument {
   if (!document.plan) return { ...document, version: 3 }
   const level = createLevel(
-    fr.levels.groundFloor,
+    t('levels.groundFloor'),
     0,
     // Valeur par défaut de l'époque (v2), figée : un ancien plan garde sa hauteur.
     document.plan.defaultWallHeight || 2700,

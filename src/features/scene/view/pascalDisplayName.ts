@@ -1,17 +1,18 @@
 /**
- * Noms que Pascal garde en anglais dans la scène (M19 B7) : pièces de son catalogue (« Bedroom 2 ») et
- * noms par défaut de ses outils (« Roof 1 »). Pascal les traduit à l'affichage ; Fabrics fait de même
- * dans ses vues et métrés, sans jamais modifier la scène (la numérotation et le MCP de Pascal lisent
- * l'anglais). Un nom tapé par l'utilisateur reste tel quel.
+ * Noms que l'éditeur garde en anglais dans la scène (M19 B7) : pièces de son catalogue (« Bedroom 2 ») et
+ * noms par défaut de ses outils (« Roof 1 »). L'éditeur les traduit à l'affichage ; Fabrics fait de même
+ * dans ses vues et métrés, sans jamais modifier la scène (la numérotation et le MCP lisent l'anglais).
+ * La traduction vient du catalogue (`fabrics.sceneName.<nom anglais>`). Un nom tapé par l'utilisateur
+ * reste tel quel.
  */
-import { pascalNames } from '../../../i18n/pascalNames'
+import { hasMessage, t } from '../../../i18n/t'
 
-/** Même découpage que Pascal (`roomNameParts`) : espaces, nom, numéro facultatif, espaces. */
+/** Même découpage que l'éditeur (`roomNameParts`) : espaces, nom, numéro facultatif, espaces. */
 const NAME_PARTS = /^(\s*)(.*?)(\s+\d+)?(\s*)$/
 
-export function pascalDisplayName(name: string, names: Readonly<Record<string, string>> = pascalNames): string {
+export function pascalDisplayName(name: string): string {
   const match = NAME_PARTS.exec(name)
   const base = match?.[2] ?? ''
-  if (!base || !Object.hasOwn(names, base)) return name
-  return `${match?.[1] ?? ''}${names[base]}${match?.[3] ?? ''}${match?.[4] ?? ''}`
+  if (!base || !hasMessage(`sceneName.${base}`)) return name
+  return `${match?.[1] ?? ''}${t(`sceneName.${base}`)}${match?.[3] ?? ''}${match?.[4] ?? ''}`
 }

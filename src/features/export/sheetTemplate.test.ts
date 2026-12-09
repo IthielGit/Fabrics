@@ -6,8 +6,9 @@
 import { describe, expect, it } from 'vitest'
 import rdc from '../../../fixtures/ROOMIT-RDC/spec.json'
 import r1 from '../../../fixtures/ROOMIT-R1/spec.json'
-import { EXECUTION_LABELS } from '../../i18n/dimensioningLabels'
-import { fr } from '../../i18n/fr'
+import { EXECUTION_LABELS } from '../../i18n/labels'
+import { t } from '../../i18n/t'
+import { viewsTexts } from '../../i18n/labels'
 import { buildBuildingModel } from '../building/model'
 import { levelAreaTable, withAreaTable } from '../building/views/areaTable'
 import { levelPlanDrawing, PAPER_TEXT_MM } from '../building/views/drawing'
@@ -48,7 +49,7 @@ describe('gabarit « colonne » : mise en page', () => {
     const cells = columnCartoucheCells(
       { issuer: 'ATELIER 73', sheetNumber: '06', revision: '0', status: 'apd' },
       { exactScale: true, denominator: 50, date: '22/11/2026', format: 'a2' },
-      fr.views.sheetInfo,
+      viewsTexts.sheetInfo,
     )
     expect(cells.map((c) => `${c.label} : ${c.value}`)).toEqual([
       'N° de plan : 06',
@@ -58,7 +59,7 @@ describe('gabarit « colonne » : mise en page', () => {
       'Échelle : 1 : 50',
       'Format : A2',
     ])
-    expect(SHEET_STATUSES.map((s) => fr.views.sheetInfo.statuses[s])).toEqual(['Esquisse', 'APS', 'APD', 'PC', 'DCE', 'EXE'])
+    expect(SHEET_STATUSES.map((s) => t(`views.sheetInfo.statuses.${s}`))).toEqual(['Esquisse', 'APS', 'APD', 'PC', 'DCE', 'EXE'])
   })
 })
 
@@ -69,7 +70,7 @@ describe('feuille R+1 de ROOMIT au gabarit de la référence (A2 paysage, 1:50)'
   const font = PAPER_TEXT_MM * 50
   const main = levelPlanDrawing(buildBuildingModel(view), level, font, (f) => sheetPlanOverlay(view, 'R1', 'execution', EXECUTION_LABELS, f), pascalLevelSymbols(scene.nodes, 'R1'))!
   const metres = computeBuildingMeasurements(view).levels.find((l) => l.level.id === 'R1')!
-  const side = withAreaTable({ width: 0, height: 0, polygons: [], lines: [], texts: [] }, levelAreaTable(metres.measurements, 'R+1', fr.views.areaTable), font)
+  const side = withAreaTable({ width: 0, height: 0, polygons: [], lines: [], texts: [] }, levelAreaTable(metres.measurements, 'R+1', viewsTexts.areaTable), font)
   const column = {
     kind: 'Plan de niveau',
     issuer: 'ATELIER 73',
@@ -77,7 +78,7 @@ describe('feuille R+1 de ROOMIT au gabarit de la référence (A2 paysage, 1:50)'
     cells: columnCartoucheCells(
       { issuer: 'ATELIER 73', sheetNumber: '06', revision: '0', status: 'apd' },
       { exactScale: true, denominator: 50, date: '22/11/2026', format: 'a2' },
-      fr.views.sheetInfo,
+      viewsTexts.sheetInfo,
     ),
   }
 

@@ -121,9 +121,11 @@ L'utilisateur part de zéro sur VS Code. Il ne lit pas forcément le code.
 - TypeScript strict. Pas de `any` sauf justification en commentaire.
 - Composants React en fonctions, un composant par fichier, nommage `PascalCase.tsx`.
 - Code (variables, fonctions, fichiers) en **anglais** ; interface utilisateur en **français**.
-  Système de traduction : **Lingui seul** (ADR 0003, D86). Tout nouveau texte va dans Lingui. Les
-  textes restants de `src/i18n/fr.ts` y sont versés écran par écran au lot U8 de M24 bis, puis
-  `fr.ts` disparaît. D'ici là, on ne touche un texte de `fr.ts` que pour le corriger.
+  Système de traduction : **Lingui seul** (ADR 0003, D86), **un seul catalogue français**
+  `src/locales/fr.po` (depuis U8 de M24 bis). Tout nouveau texte y est ajouté (`msgid "fabrics.…"`),
+  puis `npm run i18n` recompile `src/locales/fr.ts` (le test `src/i18n/catalog.test.ts` vérifie qu'il est
+  à jour et que chaque identifiant demandé existe). Dans le code : `t('id')` / `tList('id')`
+  (`src/i18n/t.ts`), `useT()` dans un composant ; jamais de texte écrit en dur.
 - Logique métier (géométrie, métrés, unités) dans `src/features/*/` en **fonctions pures**,
   testées avec Vitest. Aucun calcul de métré dans un composant React.
 - **Unités : longueurs en centimètres partout (choix de l'utilisateur du 2026-12-05, remplace les

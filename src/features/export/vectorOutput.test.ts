@@ -7,8 +7,9 @@ import { fileURLToPath } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
 import rdc from '../../../fixtures/ROOMIT-RDC/spec.json'
 import r1 from '../../../fixtures/ROOMIT-R1/spec.json'
-import { EXECUTION_LABELS } from '../../i18n/dimensioningLabels'
-import { fr } from '../../i18n/fr'
+import { EXECUTION_LABELS } from '../../i18n/labels'
+import { t } from '../../i18n/t'
+import { viewsTexts } from '../../i18n/labels'
 import { buildBuildingModel } from '../building/model'
 import { levelPlanDrawing, PAPER_TEXT_MM } from '../building/views/drawing'
 import { lineWeights } from '../building/views/graphicStyles'
@@ -32,7 +33,7 @@ const planAt = (scale: number) =>
     (f) => sheetPlanOverlay(view, 'R1', 'execution', EXECUTION_LABELS, f),
     pascalLevelSymbols(scene.nodes, 'R1'),
   )!
-const layerNames = { ...fr.views.visibility.keys, base: fr.views.svgBaseLayer }
+const layerNames = { ...viewsTexts.visibility.keys, base: t('views.svgBaseLayer') }
 
 describe('SVG à l’échelle', () => {
   for (const scale of [50, 100, 200]) {

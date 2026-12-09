@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fr } from '../../i18n/fr'
+import { measurementsCsvTexts } from '../../i18n/labels'
 import type { Level, RoomElement, StairElement } from '../../types/document'
 import { buildBuildingModel } from '../building/model'
 import { createRoomElement, createStairElement } from '../documents/elements'
@@ -159,7 +159,7 @@ describe('dalle 3D trouée', () => {
 describe('CSV : colonne « Trémie »', () => {
   it('donne la trémie et la surface nette de chaque pièce', () => {
     const building = computeBuildingMeasurements({ elements: [stair(), upperRoom()], levels: LEVELS })
-    const csv = measurementsToCsv(building, fr.measurements.csv)
+    const csv = measurementsToCsv(building, measurementsCsvTexts)
     expect(csv).toContain('Niveau;Nom;Surface au tracé (m²);Périmètre (cm);Trémie (m²);Surface nette (m²)')
     expect(csv).toContain('Étage 1;Chambre;20,00;1800;3,96;16,04')
   })

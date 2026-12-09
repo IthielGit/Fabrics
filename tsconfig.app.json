@@ -32,7 +32,6 @@
        du projet référencé, qui mèneraient aux sources de l'éditeur ; tsconfig.json le construit avant. */
     "paths": {
       "@fabrics/editor": ["./src/pascal/editor-types.d.ts"],
-      "@fabrics/editor/locales": ["./src/pascal/editor-locales-types.d.ts"],
       "@fabrics/editor/*": ["./src/pascal/editor-types.d.ts"],
       "@fabrics/nodes": ["./packages/nodes/dist/index.d.ts"],
       "@fabrics-host/*": ["./src/pascal/host-types.d.ts"],

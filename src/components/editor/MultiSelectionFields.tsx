@@ -1,6 +1,6 @@
 import { sharedColor, sharedColorProps } from '../../features/documents/commonValues'
 import { setColorProp, type ColorProp } from '../../features/documents/properties'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useEditorStore } from '../../stores/editorStore'
 import type { CanvasElement } from '../../types/document'
 import ColorField from '../ui/ColorField'
@@ -14,7 +14,7 @@ export default function MultiSelectionFields({ elements }: { elements: CanvasEle
   const ids = elements.map((el) => el.id)
   const apply = (change: (el: CanvasElement) => CanvasElement) => updateElements(ids, change)
 
-  const colorLabels: Record<ColorProp, string> = { fill: fr.properties.fill, stroke: fr.properties.stroke }
+  const colorLabels: Record<ColorProp, string> = { fill: t('properties.fill'), stroke: t('properties.stroke') }
   // Le texte doit garder une couleur : pas de bouton « Aucun » s'il y en a dans la sélection.
   const allowNoColor = elements.every((el) => el.type !== 'text')
 
@@ -27,8 +27,8 @@ export default function MultiSelectionFields({ elements }: { elements: CanvasEle
             key={prop}
             label={colorLabels[prop]}
             value={color === 'mixed' || color === undefined ? '' : color}
-            mixedLabel={color === 'mixed' ? fr.properties.mixedValues : undefined}
-            noneLabel={allowNoColor ? fr.properties.noColor : undefined}
+            mixedLabel={color === 'mixed' ? t('properties.mixedValues') : undefined}
+            noneLabel={allowNoColor ? t('properties.noColor') : undefined}
             onCommit={(value) => apply((el) => setColorProp(el, prop, value))}
           />
         )

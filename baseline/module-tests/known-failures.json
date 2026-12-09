@@ -98,14 +98,6 @@
     "plugins/plugin-bones/src/framing/compute.devices.test.ts › BYTE-EQUALITY vs master (zero device nodes/overrides) > TX: members strictly byte-equal; fixtures equal minus meta.deviceId",
     "plugins/plugin-pool/src/rendering/floorplan.test.ts › parent-frame move conversions preserve the local plane through compound rotation",
     "plugins/plugin-streetscape/src/road-network-mesh-snapshot.test.ts › exact deterministic road mesh fixtures > matches the production vertex and index buffers byte for byte",
-    "plugins/plugin-streetscape/src/road-turn-arrows.test.ts › captured Manhattan import retains West 48th Street lane indications",
-    "scripts/i18n-literals.test.ts › a locale bundled since the latest release tag is new there and does not block the release",
-    "scripts/i18n-literals.test.ts › a release tag without catalogs falls back to the commit that introduced them",
-    "scripts/i18n-literals.test.ts › an explicit base may predate a locale but not the catalogs",
-    "scripts/i18n-literals.test.ts › the release job compares with the latest editor release tag and fails on a reviewed-to-draft change",
-    "scripts/i18n-literals.test.ts › with a new locale, the release still compares the other locales and scans every pack",
-    "scripts/i18n.test.ts › English formatting fallback omits plain messages, keeps escapes and rejects drift",
-    "scripts/i18n.test.ts › catalog checking does not rewrite PO or compiled catalogs",
-    "scripts/i18n.test.ts › source drift fails checking, then extraction updates English and flags translations"
+    "plugins/plugin-streetscape/src/road-turn-arrows.test.ts › captured Manhattan import retains West 48th Street lane indications"
   ]
 }

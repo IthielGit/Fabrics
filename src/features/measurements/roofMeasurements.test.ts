@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { RoofElement } from '../../types/document'
 import { createRoofElement } from '../documents/elements'
 import { createLevel } from '../documents/levels'
-import { fr } from '../../i18n/fr'
+import { measurementsCsvTexts } from '../../i18n/labels'
 import { measurementsToCsv, measurementsToFlatCsv } from './csv'
 import { computeBuildingMeasurements, computeMeasurements } from './measurements'
 import { buildMetresTables } from './tables'
@@ -65,7 +65,7 @@ describe('tableau « Toitures » des exports', () => {
   const building = computeBuildingMeasurements({ elements: [roof()], levels: [ground] })
 
   it('le CSV a un tableau des toitures, sans aucun prix', () => {
-    const csv = measurementsToCsv(building, fr.measurements.csv)
+    const csv = measurementsToCsv(building, measurementsCsvTexts)
     expect(csv).toContain('Toitures')
     expect(csv).toContain('Rez;Toiture 1;Deux pans;35,0;50;63,00;76,91;900;1800;0;2;')
     expect(csv.toLowerCase()).not.toContain('prix (')
@@ -73,13 +73,13 @@ describe('tableau « Toitures » des exports', () => {
   })
 
   it('le tableau a une ligne de total', () => {
-    const table = buildMetresTables(building, fr.measurements.csv).find((t) => t.id === 'roofs')
+    const table = buildMetresTables(building, measurementsCsvTexts).find((t) => t.id === 'roofs')
     expect(table?.total).toBeDefined()
     expect(table?.columns.map((c) => c.header)).toContain('Surface réelle (m²)')
   })
 
   it('le CSV « données à plat » a une ligne par grandeur de la toiture', () => {
-    const flat = measurementsToFlatCsv(building, fr.measurements.csv)
+    const flat = measurementsToFlatCsv(building, measurementsCsvTexts)
     expect(flat).toContain('Rez;Toiture;Toiture 1;;Surface réelle;')
     expect(flat).toContain(';Pente;35,0;°')
     expect(flat).toContain(';Pignons;2;nombre')

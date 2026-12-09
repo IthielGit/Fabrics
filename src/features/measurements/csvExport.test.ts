@@ -7,17 +7,17 @@ import type {
   StairElement,
   WallElement,
 } from '../../types/document'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
+import { measurementsCsvTexts, measurementsClientTexts } from '../../i18n/labels'
 import { buildMetresTables } from './tables'
 import { clientMetaLabels } from './clientView'
-import { CSV_BOM, measurementsToCsv, measurementsToFlatCsv, type CsvLabels } from './csv'
+import { CSV_BOM, measurementsToCsv, measurementsToFlatCsv } from './csv'
 import {
   computeBuildingMeasurements,
   computeMeasurements,
   type BuildingMeasurements,
 } from './measurements'
 
-const LABELS: CsvLabels = fr.measurements.csv
 const BASE = { rotation: 0, opacity: 1, locked: false, hidden: false, x: 0, y: 0 }
 const LEVEL = { id: 'L0', name: 'Rez', elevation: 0, height: 2700, slabThickness: 200 }
 
@@ -63,7 +63,7 @@ describe('measurementsToCsv', () => {
     room('Cuisine', [0, 0, 4000, 0, 4000, 3100, 0, 3100]),
     wall('Façade', [0, 0, 4000, 0], 200, 2500),
   ])
-  const csv = measurementsToCsv(building, LABELS)
+  const csv = measurementsToCsv(building, measurementsCsvTexts)
   const lines = linesOf(csv)
 
   it('commence par le BOM UTF-8 pour Excel', () => {
@@ -97,14 +97,14 @@ describe('measurementsToCsv', () => {
 
   it('termine par un saut de ligne et gère un plan vide', () => {
     expect(csv.endsWith('\r\n')).toBe(true)
-    expect(measurementsToCsv(oneLevel([]), LABELS)).toContain(
+    expect(measurementsToCsv(oneLevel([]), measurementsCsvTexts)).toContain(
       'Bâtiment;;;0,00;0;0,00;0,00;0,00;0,00;0,00;0;0;0',
     )
   })
 
   it('met en tête le projet, la date et les unités quand on les donne', () => {
     const head = linesOf(
-      measurementsToCsv(building, LABELS, [], { projectName: 'Maison', date: '11/11/2026' }),
+      measurementsToCsv(building, measurementsCsvTexts, [], { projectName: 'Maison', date: '11/11/2026' }),
     )
     expect(head.slice(0, 5)).toEqual([
       'Métrés',
@@ -117,7 +117,7 @@ describe('measurementsToCsv', () => {
 })
 
 describe('murs : une face, deux faces et volume', () => {
-  const lines = linesOf(measurementsToCsv(oneLevel([wall('Façade', [0, 0, 4000, 0])]), LABELS))
+  const lines = linesOf(measurementsToCsv(oneLevel([wall('Façade', [0, 0, 4000, 0])]), measurementsCsvTexts))
 
   it('donne la longueur et la surface des deux faces, et le volume', () => {
     // Un mur droit de 4000 mm : deux faces de 4000 mm, 2 × 10,00 m², 4000 × 200 × 2500 = 2,00 m³.
@@ -151,7 +151,7 @@ describe('références des murs', () => {
       { ...wall('Refend', [0, 0, 3000, 0]), id: 'autre' },
       opening('Porte 1', 'autre'),
     ]
-    const lines = linesOf(measurementsToCsv(oneLevel(elements), LABELS))
+    const lines = linesOf(measurementsToCsv(oneLevel(elements), measurementsCsvTexts))
     expect(lines.filter((l) => /^Rez;M0\d;Refend;/.test(l))).toHaveLength(2)
     // Deux murs au même nom : la porte indique de quel mur il s'agit (M01).
     expect(lines).toContain('Rez;P01;Porte 1;Porte;Battant;Refend;M01;90;210;0;1,89')
@@ -163,7 +163,7 @@ describe('totaux sur les valeurs exactes', () => {
     // Deux pièces de 4,004 m² : chaque ligne s'arrondit à 4,00 m² mais le total est 8,01 m².
     const a = room('A', [0, 0, 2002, 0, 2002, 2000, 0, 2000])
     const b = room('B', [0, 0, 2002, 0, 2002, 2000, 0, 2000])
-    const csv = measurementsToCsv(oneLevel([a, b]), LABELS)
+    const csv = measurementsToCsv(oneLevel([a, b]), measurementsCsvTexts)
     expect(csv).toContain('Rez;A;4,00;800,4')
     expect(csv).toContain('Total;;8,01;1600,8')
   })
@@ -181,7 +181,7 @@ describe('ouvertures', () => {
       offset: 3100,
     }),
   ]
-  const lines = linesOf(measurementsToCsv(oneLevel(elements), LABELS))
+  const lines = linesOf(measurementsToCsv(oneLevel(elements), measurementsCsvTexts))
 
   it('donne la surface nette du mur, une face et deux faces', () => {
     // 10,00 − (1,89 + 1,20) = 6,91 ; deux faces : 20,00 − 2 × 3,09 = 13,82 ; volume 2,00 − 3,09 × 0,2 = 1,38
@@ -204,7 +204,7 @@ describe('ouvertures', () => {
   })
 
   it('n’ajoute aucun tableau d’ouvertures quand il n’y en a pas', () => {
-    expect(measurementsToCsv(oneLevel([elements[0]]), LABELS)).not.toContain('\r\nOuvertures\r\n')
+    expect(measurementsToCsv(oneLevel([elements[0]]), measurementsCsvTexts)).not.toContain('\r\nOuvertures\r\n')
   })
 })
 
@@ -228,11 +228,11 @@ describe('cheminées', () => {
   })
 
   it('ajoute un tableau des cheminées au CSV, seulement s’il y en a', () => {
-    const lines = linesOf(measurementsToCsv(oneLevel([chimney]), LABELS))
+    const lines = linesOf(measurementsToCsv(oneLevel([chimney]), measurementsCsvTexts))
     const start = lines.indexOf('Cheminées')
     expect(start).toBeGreaterThan(-1)
     expect(lines[start + 2]).toBe('Rez;Cheminée 1;60;50;0,30;80')
-    expect(measurementsToCsv(oneLevel([]), LABELS)).not.toContain('Cheminées')
+    expect(measurementsToCsv(oneLevel([]), measurementsCsvTexts)).not.toContain('Cheminées')
   })
 })
 
@@ -243,7 +243,7 @@ describe('measurementsToFlatCsv', () => {
     opening('Porte 1', 'Façade'),
   ]
   const lines = linesOf(
-    measurementsToFlatCsv(oneLevel(elements), LABELS, [
+    measurementsToFlatCsv(oneLevel(elements), measurementsCsvTexts, [
       { category: 'Chambre', name: 'Lit', width: 1600, depth: 2000, count: 2, kind: 'furniture' },
     ]),
   )
@@ -279,7 +279,7 @@ describe('measurementsToFlatCsv', () => {
       length: 3500,
       voidMargin: 50,
     }
-    const out = measurementsToFlatCsv(oneLevel([stair]), LABELS)
+    const out = measurementsToFlatCsv(oneLevel([stair]), measurementsCsvTexts)
     expect(out).toContain('Rez;Escalier;Escalier 1;;Largeur;100;cm')
     expect(out).not.toContain('Contremarches')
   })
@@ -290,7 +290,7 @@ describe('valeurs chiffrées des tableaux (Excel)', () => {
     room('A', [0, 0, 2002, 0, 2002, 2000, 0, 2000]),
     wall('Façade', [0, 0, 4000, 0]),
   ])
-  const tables = buildMetresTables(building, LABELS)
+  const tables = buildMetresTables(building, measurementsCsvTexts)
   const rooms = tables.find((t) => t.id === 'rooms')!
   const walls = tables.find((t) => t.id === 'walls')!
 
@@ -308,11 +308,11 @@ describe('valeurs chiffrées des tableaux (Excel)', () => {
 describe('en-tête de la version Client', () => {
   it('le CSV Client porte le titre et la remarque du client, sans la note technique', () => {
     const building = computeBuildingMeasurements({ levels: [], elements: [] })
-    const meta = fr.measurements.csv.meta!
-    const labels = { ...fr.measurements.csv, meta: clientMetaLabels(meta, fr.measurements.client) }
+    const meta = measurementsCsvTexts.meta!
+    const labels = { ...measurementsCsvTexts, meta: clientMetaLabels(meta, measurementsClientTexts) }
     const csv = measurementsToCsv(building, labels, [], { projectName: 'Maison', date: '12/11/2026' }, [])
     expect(csv).toContain('Surfaces de votre projet')
-    expect(csv).toContain(fr.measurements.client.pdfNote)
+    expect(csv).toContain(t('measurements.client.pdfNote'))
     expect(csv).not.toContain(meta.noteValue)
   })
 })

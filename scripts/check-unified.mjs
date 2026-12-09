@@ -37,13 +37,15 @@ const SOURCE_ROOTS = [
 ]
 const SKIPPED_DIRS = new Set(['node_modules', 'dist', '__fixtures__', '__tests__', 'test-utils'])
 const isTest = (path) => /\.(test|spec|bench)\.[cm]?[jt]sx?$/.test(path)
+/** Fichiers compilés (le catalogue `src/locales/fr.ts` est produit par `npm run i18n` depuis `fr.po`). */
+const GENERATED = new Set(['src/locales/fr.ts'])
 
 function walk(dir, extensions, out = []) {
   for (const name of readdirSync(join(repo, dir))) {
     const path = `${dir}/${name}`
     if (statSync(join(repo, path)).isDirectory()) {
       if (!SKIPPED_DIRS.has(name)) walk(path, extensions, out)
-    } else if (extensions.some((ext) => name.endsWith(ext)) && !isTest(name)) out.push(path)
+    } else if (extensions.some((ext) => name.endsWith(ext)) && !isTest(name) && !GENERATED.has(path)) out.push(path)
   }
   return out
 }
@@ -111,8 +113,7 @@ function unitsGuard() {
 /** Exceptions permanentes : la notice de licence et l'historique ne sont pas parcourus ; le code oui. */
 const NAMING_FILES = [
   ...SOURCE_ROOTS.flatMap((dir) => walk(dir, ['.ts', '.tsx', '.css'])),
-  `${PASCAL_PACKAGES}/editor/src/i18n/locales/fr/messages.po`,
-  'i18n/fabrics-fr.json',
+  'src/locales/fr.po',
 ].filter((file) => existsSync(join(repo, file)))
 
 function namingGuard() {

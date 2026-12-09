@@ -1,6 +1,6 @@
 import { X } from 'lucide-react'
 import { useEffect, useId, type ReactNode } from 'react'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 
 interface ModalProps {
   title: string
@@ -41,7 +41,7 @@ export default function Modal({ title, onClose, children, size = 'normal' }: Mod
           <button
             type="button"
             onClick={onClose}
-            aria-label={fr.common.close}
+            aria-label={t('common.close')}
             className="rounded p-1 text-muted-foreground hover:bg-accent"
           >
             <X size={18} />

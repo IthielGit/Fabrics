@@ -4,7 +4,7 @@ import ReadOnlyViewer from '../components/editor/ReadOnlyViewer'
 import Button from '../components/ui/Button'
 import type { SharedResult } from '../features/sharing/shareLogic'
 import { fetchSharedProject } from '../features/sharing/sharesApi'
-import { fr } from '../i18n/fr'
+import { t } from '../i18n/t'
 import { cloudEnabled } from '../lib/supabase'
 import PascalReadOnlyBar from '../pascal/PascalReadOnlyBar'
 import { useEditorStore } from '../stores/editorStore'
@@ -82,33 +82,32 @@ export default function SharePage() {
     }
   }, [token, applyResult, closeProject])
 
-  const t = fr.sharedView
 
   if (!cloudEnabled || !token) {
     return (
-      <Frame title={t.unavailableTitle}>
-        <p className="text-sm text-slate-600">{t.notAvailableHere}</p>
+      <Frame title={t('sharedView.unavailableTitle')}>
+        <p className="text-sm text-slate-600">{t('sharedView.notAvailableHere')}</p>
       </Frame>
     )
   }
-  if (view.type === 'loading') return <p className="p-8 text-slate-500">{t.loading}</p>
+  if (view.type === 'loading') return <p className="p-8 text-slate-500">{t('sharedView.loading')}</p>
   if (view.type === 'unavailable' || view.type === 'unsupported') {
     return (
-      <Frame title={t.unavailableTitle}>
+      <Frame title={t('sharedView.unavailableTitle')}>
         <p className="text-sm leading-relaxed text-slate-600">
-          {view.type === 'unsupported' ? t.unsupportedText : t.unavailableText}
+          {view.type === 'unsupported' ? t('sharedView.unsupportedText') : t('sharedView.unavailableText')}
         </p>
       </Frame>
     )
   }
   if (view.type === 'error') {
     return (
-      <Frame title={t.unavailableTitle}>
+      <Frame title={t('sharedView.unavailableTitle')}>
         <p role="alert" className="text-sm text-slate-600">
-          {t.loadError}
+          {t('sharedView.loadError')}
         </p>
         <Button className="mt-4" onClick={() => retry(password)}>
-          {fr.common.retry}
+          {t('common.retry')}
         </Button>
       </Frame>
     )
@@ -119,11 +118,11 @@ export default function SharePage() {
       if (password !== '') retry(password)
     }
     return (
-      <Frame title={t.passwordTitle}>
-        <p className="text-sm text-slate-600">{t.passwordIntro}</p>
+      <Frame title={t('sharedView.passwordTitle')}>
+        <p className="text-sm text-slate-600">{t('sharedView.passwordIntro')}</p>
         <form onSubmit={submit} className="mt-4 flex flex-col gap-3">
           <label className="flex flex-col gap-1 text-sm font-medium text-slate-700">
-            {t.passwordLabel}
+            {t('sharedView.passwordLabel')}
             <input
               type="password"
               autoComplete="off"
@@ -134,11 +133,11 @@ export default function SharePage() {
           </label>
           {view.wrong && (
             <p role="alert" className="text-sm text-red-700">
-              {t.wrongPassword}
+              {t('sharedView.wrongPassword')}
             </p>
           )}
           <Button type="submit" variant="primary" className="justify-center">
-            {t.passwordSubmit}
+            {t('sharedView.passwordSubmit')}
           </Button>
         </form>
       </Frame>
@@ -147,7 +146,7 @@ export default function SharePage() {
 
   if (useEditorStore.getState().project?.kind === 'plan') {
     return (
-      <Suspense fallback={<p className="pascal-shell p-8 text-muted-foreground">{t.loading}</p>}>
+      <Suspense fallback={<p className="pascal-shell p-8 text-muted-foreground">{t('sharedView.loading')}</p>}>
         <PascalReadOnly banner={<PascalReadOnlyBar />} />
       </Suspense>
     )

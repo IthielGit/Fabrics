@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { fr } from '../../i18n/fr'
+import { hasMessage, t, tList } from '../../i18n/t'
+import { measurementsCsvTexts } from '../../i18n/labels'
 import { createFurnitureElement } from '../documents/elements'
 import { measurementsToCsv, type FurnitureCsvRow } from '../measurements/csv'
 import { computeBuildingMeasurements } from '../measurements/measurements'
@@ -42,7 +43,7 @@ describe('catalogue complet', () => {
 
   it('chaque catégorie du panneau a des objets, et toutes ont un intitulé français', () => {
     for (const category of CATEGORIES) {
-      expect(fr.library.categories[category], category).toBeTruthy()
+      expect(t(`library.categories.${category}`), category).toBeTruthy()
       if (category !== 'sets' && category !== 'prefabs') expect(SYMBOLS.some((s) => s.category === category), category).toBe(true)
     }
   })
@@ -55,9 +56,8 @@ describe('catalogue complet', () => {
   it('aucune marque ni référence commerciale dans les noms et les mots-clés', () => {
     const ids = [...SYMBOLS.map((s) => s.id), ...SETS.map((s) => s.id)]
     for (const id of ids) {
-      const text = fr.library.symbols[id]
-      expect(text, id).toBeTruthy()
-      const haystack = `${text.name} ${text.keywords.join(' ')}`.toLowerCase()
+      expect(hasMessage(`library.symbols.${id}.name`), id).toBe(true)
+      const haystack = `${t(`library.symbols.${id}.name`)} ${tList(`library.symbols.${id}.keywords`).join(' ')}`.toLowerCase()
       // Mot entier : « chaudière » ne contient pas la marque « audi ».
       for (const brand of BRANDS) expect(haystack, `${id} : ${brand}`).not.toMatch(new RegExp(String.raw`\b${brand}\b`))
     }
@@ -66,9 +66,9 @@ describe('catalogue complet', () => {
   it('la recherche trouve les objets courants, sans accents ni tirets', () => {
     const find = (query: string) =>
       searchSymbols(SYMBOLS, query, (s) => ({
-        name: fr.library.symbols[s.id].name,
-        keywords: fr.library.symbols[s.id].keywords,
-        category: fr.library.categories[s.category],
+        name: t(`library.symbols.${s.id}.name`),
+        keywords: tList(`library.symbols.${s.id}.keywords`),
+        category: t(`library.categories.${s.category}`),
       })).map((s) => s.id)
     expect(find('lave vaisselle')).toContain('dishwasher')
     expect(find('canape')).toContain('sofa-3')
@@ -190,7 +190,7 @@ describe('liste du mobilier (CSV)', () => {
   ]
 
   it('le CSV contient trois tableaux, en cm, sans toucher aux métrés', () => {
-    const csv = measurementsToCsv(building, fr.measurements.csv, rows)
+    const csv = measurementsToCsv(building, measurementsCsvTexts, rows)
     expect(csv).toContain('Mobilier et équipements')
     expect(csv).toContain('Chambre;Lit 160 × 200;160;200;2')
     expect(csv).toContain('Symboles conventionnels (non à l’échelle)')
@@ -200,13 +200,13 @@ describe('liste du mobilier (CSV)', () => {
   })
 
   it('le mobilier n’ajoute rien aux surfaces ni aux longueurs : les autres lignes sont identiques', () => {
-    const without = measurementsToCsv(building, fr.measurements.csv)
-    const withRows = measurementsToCsv(building, fr.measurements.csv, rows)
+    const without = measurementsToCsv(building, measurementsCsvTexts)
+    const withRows = measurementsToCsv(building, measurementsCsvTexts, rows)
     const keep = (csv: string) => csv.split('\r\n').filter((line) => !/Lit 160|Prise simple|Tapis rect|Mobilier|Symboles conv|Zones de réf|^Catégorie;/.test(line)).filter(Boolean)
     expect(keep(withRows)).toEqual(keep(without))
   })
 
   it('sans mobilier, pas de tableau', () => {
-    expect(measurementsToCsv(building, fr.measurements.csv, [])).not.toContain('Mobilier et équipements')
+    expect(measurementsToCsv(building, measurementsCsvTexts, [])).not.toContain('Mobilier et équipements')
   })
 })

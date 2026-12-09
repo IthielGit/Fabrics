@@ -5,7 +5,7 @@ import {
   type ScrollMetrics,
 } from '../../features/geometry/navigation'
 import { pxPerUnit } from '../../features/units/scale'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useEditorStore } from '../../stores/editorStore'
 
 interface ScrollBarProps {
@@ -126,14 +126,14 @@ export default function ScrollBars() {
         metrics={horizontal}
         position={stagePosition.x}
         onPosition={(x) => setView({ zoom, stagePosition: { x, y: stagePosition.y } })}
-        label={fr.editor.scrollHorizontal}
+        label={t('editor.scrollHorizontal')}
       />
       <ScrollBar
         axis="vertical"
         metrics={vertical}
         position={stagePosition.y}
         onPosition={(y) => setView({ zoom, stagePosition: { x: stagePosition.x, y } })}
-        label={fr.editor.scrollVertical}
+        label={t('editor.scrollVertical')}
       />
     </>
   )

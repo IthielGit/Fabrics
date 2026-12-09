@@ -25,7 +25,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { useState, type DragEvent, type KeyboardEvent } from 'react'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { selectActiveElements, useEditorStore } from '../../stores/editorStore'
 import type { CanvasElement } from '../../types/document'
 import { isAutoName } from '../../features/naming/autoNames'
@@ -149,13 +149,13 @@ export default function LayersPanel() {
   }
 
   return (
-    <section aria-label={fr.layers.title} className="border-t border-slate-200 p-4">
-      <h2 className="text-sm font-semibold text-slate-900">{fr.layers.title}</h2>
+    <section aria-label={t('layers.title')} className="border-t border-slate-200 p-4">
+      <h2 className="text-sm font-semibold text-slate-900">{t('layers.title')}</h2>
 
-      {allRows.length === 0 && <p className="mt-3 text-sm text-slate-600">{fr.layers.empty}</p>}
+      {allRows.length === 0 && <p className="mt-3 text-sm text-slate-600">{t('layers.empty')}</p>}
 
       {families.length > 1 && (
-        <div role="group" aria-label={fr.layers.filterLabel} className="mt-3 flex flex-wrap gap-1.5">
+        <div role="group" aria-label={t('layers.filterLabel')} className="mt-3 flex flex-wrap gap-1.5">
           {(['all', ...families] as const).map((id) => (
             <button
               key={id}
@@ -169,7 +169,7 @@ export default function LayersPanel() {
                   : 'border-slate-300 text-slate-600 hover:bg-slate-100',
               )}
             >
-              {id === 'all' ? fr.layers.filterAll : fr.layers.families[id]}{' '}
+              {id === 'all' ? t('layers.filterAll') : t(`layers.families.${id}`)}{' '}
               <span className="text-slate-500">{id === 'all' ? allRows.length : counts.get(id)}</span>
             </button>
           ))}
@@ -228,7 +228,7 @@ export default function LayersPanel() {
               )}
 
               <span
-                title={filtered ? fr.layers.filterNoDrag : fr.layers.drag}
+                title={filtered ? t('layers.filterNoDrag') : t('layers.drag')}
                 className={clsx('text-slate-500', filtered ? 'cursor-not-allowed opacity-30' : clsx('cursor-grab', ROW_REVEAL, selected && 'opacity-100'))}
               >
                 <GripVertical size={14} />
@@ -239,7 +239,7 @@ export default function LayersPanel() {
                 <input
                   autoFocus
                   defaultValue={displayNameOf(element, names)}
-                  aria-label={fr.layers.nameLabel}
+                  aria-label={t('layers.nameLabel')}
                   onFocus={(event) => event.target.select()}
                   onBlur={(event) => commitName(element.id, event.target.value)}
                   onKeyDown={(event) => handleRenameKey(element.id, event)}
@@ -248,7 +248,7 @@ export default function LayersPanel() {
                 />
               ) : (
                 <span
-                  title={fr.layers.renameHint}
+                  title={t('layers.renameHint')}
                   onDoubleClick={() => setRenamingId(element.id)}
                   className="min-w-0 flex-1 truncate"
                 >
@@ -258,8 +258,8 @@ export default function LayersPanel() {
 
               <button
                 type="button"
-                title={fr.layers.moveUp}
-                aria-label={fr.layers.moveUp}
+                title={t('layers.moveUp')}
+                aria-label={t('layers.moveUp')}
                 disabled={rowIndex === 0}
                 onClick={(event) => {
                   event.stopPropagation()
@@ -271,8 +271,8 @@ export default function LayersPanel() {
               </button>
               <button
                 type="button"
-                title={fr.layers.moveDown}
-                aria-label={fr.layers.moveDown}
+                title={t('layers.moveDown')}
+                aria-label={t('layers.moveDown')}
                 disabled={rowIndex === rows.length - 1}
                 onClick={(event) => {
                   event.stopPropagation()
@@ -284,8 +284,8 @@ export default function LayersPanel() {
               </button>
               <button
                 type="button"
-                title={element.hidden ? fr.layers.show : fr.layers.hide}
-                aria-label={element.hidden ? fr.layers.show : fr.layers.hide}
+                title={element.hidden ? t('layers.show') : t('layers.hide')}
+                aria-label={element.hidden ? t('layers.show') : t('layers.hide')}
                 aria-pressed={element.hidden}
                 onClick={(event) => {
                   event.stopPropagation()
@@ -297,8 +297,8 @@ export default function LayersPanel() {
               </button>
               <button
                 type="button"
-                title={element.locked ? fr.layers.unlock : fr.layers.lock}
-                aria-label={element.locked ? fr.layers.unlock : fr.layers.lock}
+                title={element.locked ? t('layers.unlock') : t('layers.lock')}
+                aria-label={element.locked ? t('layers.unlock') : t('layers.lock')}
                 aria-pressed={element.locked}
                 onClick={(event) => {
                   event.stopPropagation()
@@ -363,7 +363,7 @@ function BackgroundRow({
   return (
     <li
       onClick={(event) => onSelect(event.shiftKey)}
-      title={fr.layers.backgroundHint}
+      title={t('layers.backgroundHint')}
       className={clsx(
         'relative flex items-center gap-1 rounded-md px-1 py-1 text-sm',
         selected ? 'bg-indigo-50 text-indigo-900' : 'text-slate-700 hover:bg-slate-50',
@@ -374,11 +374,11 @@ function BackgroundRow({
       <span className="w-[14px]" aria-hidden="true" />
       <FileInput size={14} className="shrink-0 text-slate-500" aria-hidden="true" />
       <span className="min-w-0 flex-1 truncate">{element.name}</span>
-      <span className="shrink-0 text-xs text-slate-500">{fr.layers.backgroundCount(ids.length)}</span>
+      <span className="shrink-0 text-xs text-slate-500">{t('layers.backgroundCount', { count: ids.length })}</span>
       <button
         type="button"
-        title={element.hidden ? fr.layers.show : fr.layers.hide}
-        aria-label={element.hidden ? fr.layers.show : fr.layers.hide}
+        title={element.hidden ? t('layers.show') : t('layers.hide')}
+        aria-label={element.hidden ? t('layers.show') : t('layers.hide')}
         aria-pressed={element.hidden}
         onClick={(event) => {
           event.stopPropagation()
@@ -390,8 +390,8 @@ function BackgroundRow({
       </button>
       <button
         type="button"
-        title={element.locked ? fr.layers.unlock : fr.layers.lock}
-        aria-label={element.locked ? fr.layers.unlock : fr.layers.lock}
+        title={element.locked ? t('layers.unlock') : t('layers.lock')}
+        aria-label={element.locked ? t('layers.unlock') : t('layers.lock')}
         aria-pressed={element.locked}
         onClick={(event) => {
           event.stopPropagation()

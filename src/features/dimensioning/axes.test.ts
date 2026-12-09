@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { CanvasElement } from '../../types/document'
 import { axisGraphics } from './axes'
 import { sheetPlanOverlay } from './planOverlay'
-import { EXECUTION_LABELS } from '../../i18n/dimensioningLabels'
+import { EXECUTION_LABELS } from '../../i18n/labels'
 
 const axis = (id: string, label: string, points: number[], levelId?: string) =>
   ({ id, name: id, type: 'axis', label, points, x: 0, y: 0, rotation: 0, opacity: 1, locked: false, hidden: false, ...(levelId ? { levelId } : {}) }) as CanvasElement

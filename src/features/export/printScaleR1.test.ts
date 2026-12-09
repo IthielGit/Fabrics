@@ -7,8 +7,9 @@
 import { describe, expect, it } from 'vitest'
 import rdc from '../../../fixtures/ROOMIT-RDC/spec.json'
 import r1 from '../../../fixtures/ROOMIT-R1/spec.json'
-import { EXECUTION_LABELS } from '../../i18n/dimensioningLabels'
-import { fr } from '../../i18n/fr'
+import { EXECUTION_LABELS } from '../../i18n/labels'
+import { t } from '../../i18n/t'
+import { viewsTexts } from '../../i18n/labels'
 import { levelAreaTable, withAreaTable } from '../building/views/areaTable'
 import { buildBuildingModel } from '../building/model'
 import { levelPlanDrawing, PAPER_TEXT_MM, type Drawing } from '../building/views/drawing'
@@ -32,13 +33,13 @@ function r1Drawing(scale: number): Drawing {
   const font = PAPER_TEXT_MM * scale
   const plan = levelPlanDrawing(buildBuildingModel(view), level, font, (f) => planOverlay(view, 'R1', 'execution', EXECUTION_LABELS, f), pascalLevelSymbols(scene.nodes, 'R1'))!
   const metres = computeBuildingMeasurements(view).levels.find((l) => l.level.id === 'R1')!
-  return withAreaTable(plan, levelAreaTable(metres.measurements, level.name, fr.views.areaTable), font)
+  return withAreaTable(plan, levelAreaTable(metres.measurements, level.name, viewsTexts.areaTable), font)
 }
 
 /** Plan de toiture avec ses cotes et l'escalier d'accès, comme l'onglet « Plan de toiture R+1 ». */
 function roofDrawing(scale: number): Drawing {
   const plan = pascalRoofPlan(scene.nodes, 'R1')!
-  return roofPlanDrawing(plan, { slope: fr.views.roofSlope }, PAPER_TEXT_MM * scale, [
+  return roofPlanDrawing(plan, { slope: (percent: number) => t('views.roofSlope', { percent: percent.toLocaleString('fr-FR', { maximumFractionDigits: 1 }) }) }, PAPER_TEXT_MM * scale, [
     pascalRoofStairSymbols(scene.nodes, 'R1'),
     (f) => annotationGraphics({ dimensions: roofChains(plan.outlines), labels: [] }, f),
   ])!

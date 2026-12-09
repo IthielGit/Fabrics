@@ -8,7 +8,8 @@ import {
 import { buildCeilingTable, cellText } from '../../features/measurements/tables'
 import { type MetresWarning, isBlockingWarning, isSurfaceWarning, metresWarnings } from '../../features/measurements/warnings'
 import { formatArea, formatLength, formatVolume } from '../../features/units/format'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
+import { measurementsCsvTexts, measurementsClientTexts } from '../../i18n/labels'
 import { useT } from '../../i18n/useT'
 import { useActivePlanLevelId, showPlanLevel } from '../../pascal/planLevel'
 import { useEditorStore } from '../../stores/editorStore'
@@ -50,7 +51,7 @@ const HEAD = 'px-1 py-1 text-left text-xs font-medium text-slate-600'
  * Seul l'affichage change : le fichier exporté garde son ordre.
  */
 function clientColumnOrder(columns: readonly { header: string; align: string }[]): number[] {
-  const surfaceHeaders: string[] = [fr.measurements.client.floorArea, fr.measurements.client.livingArea]
+  const surfaceHeaders: string[] = [t('measurements.client.floorArea'), t('measurements.client.livingArea')]
   const indexes = columns.map((_, i) => i)
   const left = indexes.filter((i) => columns[i].align === 'left')
   const surfaces = indexes.filter((i) => surfaceHeaders.includes(columns[i].header))
@@ -94,7 +95,7 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
   const { rooms, walls, platforms, stairs, roofs, openings, totals } = measurements
   // Plafonds du niveau affiché (le tableau complet du bâtiment est dans les exports).
   const ceilingTable = active
-    ? buildCeilingTable({ ...building, levels: [active] }, fr.measurements.csv.ceilings)
+    ? buildCeilingTable({ ...building, levels: [active] }, measurementsCsvTexts.ceilings)
     : null
   const levelWarnings = surfaceWarnings.filter((w) => 'levelId' in w && w.levelId === activeLevelId)
   // Le niveau affiché est vide : on le dit ; le CSV, lui, couvre tout le bâtiment.
@@ -113,9 +114,9 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
   // Manque ou débord quelque part dans le bâtiment : les exports du panneau (tout le bâtiment) sont refusés.
   const blocked = surfaceWarnings.some(isBlockingWarning)
   const exportTitle = buildingEmpty
-    ? fr.measurements.exportDisabled
+    ? t('measurements.exportDisabled')
     : blocked
-      ? fr.measurements.warnings.blockedButton
+      ? t('measurements.warnings.blockedButton')
       : undefined
 
   // Exports du panneau : tout le bâtiment, dans la version affichée.
@@ -129,12 +130,12 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
         scope: 'building',
         includeFurniture: true,
         activeLevelId: null,
-        fileName: `${projectName} ${fr.measurements.csvFileSuffix}`,
+        fileName: `${projectName} ${t('measurements.csvFileSuffix')}`,
         sheet: 'a4',
         orientation: 'landscape',
       })
     } catch {
-      useEditorStore.getState().setNotice(fr.export.failed, 'error')
+      useEditorStore.getState().setNotice(t('export.failed'), 'error')
     }
   }
   // Export principal : un vrai fichier Excel (onglets, nombres, totaux en formules).
@@ -147,10 +148,10 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
     }`
 
   return (
-    <section aria-label={fr.measurements.title} className="p-4">
+    <section aria-label={t('measurements.title')} className="p-4">
       <div
         role="group"
-        aria-label={fr.measurements.versionLabel}
+        aria-label={t('measurements.versionLabel')}
         className={`${SEGMENTED_BAR} mb-3 w-full`}
       >
         {(['client', 'execution'] as const).map((value) => (
@@ -161,22 +162,22 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
             onClick={() => setVersion(value)}
             className={`${segmentClass(version === value)} flex-1`}
           >
-            {fr.export.metres[value]}
+            {t(`export.metres.${value}`)}
           </button>
         ))}
       </div>
-      <p className="-mt-1 mb-3 text-xs leading-relaxed text-slate-600">{fr.export.metres.versionHint[version]}</p>
-      <h2 className="sr-only">{fr.measurements.title}</h2>
+      <p className="-mt-1 mb-3 text-xs leading-relaxed text-slate-600">{t(`export.metres.versionHint.${version}`)}</p>
+      <h2 className="sr-only">{t('measurements.title')}</h2>
       <div className="flex items-center gap-2">
         <Button
           variant="primary"
           onClick={handleExportExcel}
           disabled={buildingEmpty || blocked}
-          title={exportTitle ?? fr.measurements.exportExcelHint}
+          title={exportTitle ?? t('measurements.exportExcelHint')}
           className="flex-1 justify-center"
         >
           <FileSpreadsheet size={16} aria-hidden="true" />
-          {fr.measurements.exportExcel}
+          {t('measurements.exportExcel')}
         </Button>
         <Button
           onClick={handleExport}
@@ -185,7 +186,7 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
           className="justify-center"
         >
           <Download size={16} aria-hidden="true" />
-          {fr.measurements.exportCsv}
+          {t('measurements.exportCsv')}
         </Button>
       </div>
       {/* La raison du blocage est écrite, pas seulement dans une infobulle. */}
@@ -200,9 +201,9 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
 
       {version === 'client' && (
         <div className="mt-3 space-y-4">
-          {buildingEmpty && <p className="text-sm text-slate-500">{fr.measurements.empty}</p>}
+          {buildingEmpty && <p className="text-sm text-slate-500">{t('measurements.empty')}</p>}
           <SurfaceWarnings warnings={surfaceWarnings} onOpenControls={onOpenControls} />
-          {buildClientTables(building, fr.measurements.client).map((table) => {
+          {buildClientTables(building, measurementsClientTexts).map((table) => {
             const order = clientColumnOrder(table.columns)
             return (
               // Plusieurs colonnes dans un panneau étroit : défilement horizontal plutôt que des chiffres écrasés.
@@ -254,11 +255,11 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
         <>
       {active && building.levels.length > 1 && (
         <p className="mt-2 text-xs font-medium text-slate-600">
-          {fr.measurements.level} : {active.level.name}
+          {t('measurements.level')} : {active.level.name}
         </p>
       )}
 
-      {isEmpty && <p className="mt-3 text-sm text-slate-500">{fr.measurements.empty}</p>}
+      {isEmpty && <p className="mt-3 text-sm text-slate-500">{t('measurements.empty')}</p>}
 
       {levelWarnings.length > 0 && (
         <div className="mt-3">
@@ -269,11 +270,11 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
       {rooms.length > 0 && (
         <MeasureTable
           className="mt-3"
-          title={fr.measurements.rooms}
+          title={t('measurements.rooms')}
           columns={[
-            fr.measurements.name,
-            fr.measurements.area,
-            fr.measurements.perimeter,
+            t('measurements.name'),
+            t('measurements.area'),
+            t('measurements.perimeter'),
           ]}
         >
           <tbody>
@@ -287,7 +288,7 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
                 {room.voidArea > 0 && (
                   <tr onClick={() => setSelection([room.id])} className="cursor-pointer text-xs text-slate-500">
                     <td className="px-1 pb-1" colSpan={3}>
-                      {fr.stairs.voidArea} −{formatArea(room.voidArea)} · {fr.stairs.netArea}{' '}
+                      {t('stairs.voidArea')} −{formatArea(room.voidArea)} · {t('stairs.netArea')}{' '}
                       {formatArea(room.netArea)}
                     </td>
                   </tr>
@@ -295,7 +296,7 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
                 {room.voidOverflow && (
                   <tr>
                     <td className="px-1 pb-1 text-xs text-red-700" colSpan={3}>
-                      {fr.stairs.voidOverflow}
+                      {t('stairs.voidOverflow')}
                     </td>
                   </tr>
                 )}
@@ -304,14 +305,14 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
           </tbody>
           <tfoot>
             <tr className="border-t border-slate-300 font-semibold">
-              <td className="px-1 py-1">{fr.measurements.total}</td>
+              <td className="px-1 py-1">{t('measurements.total')}</td>
               <td className={NUMBER}>{formatArea(totals.roomArea)}</td>
               <td />
             </tr>
           </tfoot>
         </MeasureTable>
       )}
-      {rooms.length > 0 && <p className="mt-1 text-xs text-slate-500">{fr.measurements.areaNote}</p>}
+      {rooms.length > 0 && <p className="mt-1 text-xs text-slate-500">{t('measurements.areaNote')}</p>}
       {ceilingTable && (
         <div className="mt-3 overflow-x-auto">
           <table className="w-full text-sm">
@@ -355,12 +356,12 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
       {walls.length > 0 && (
         <MeasureTable
           className="mt-4"
-          title={fr.measurements.walls}
+          title={t('measurements.walls')}
           columns={[
-            fr.measurements.name,
-            fr.measurements.length,
-            fr.measurements.wallGrossArea,
-            fr.measurements.wallNetArea,
+            t('measurements.name'),
+            t('measurements.length'),
+            t('measurements.wallGrossArea'),
+            t('measurements.wallNetArea'),
           ]}
         >
           <tbody>
@@ -375,7 +376,7 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
           </tbody>
           <tfoot>
             <tr className="border-t border-slate-300 font-semibold">
-              <td className="px-1 py-1">{fr.measurements.total}</td>
+              <td className="px-1 py-1">{t('measurements.total')}</td>
               <td className={NUMBER}>{formatLength(totals.wallLength)}</td>
               <td className={NUMBER}>{formatArea(totals.wallArea)}</td>
               <td className={NUMBER}>{formatArea(totals.wallNetArea)}</td>
@@ -384,7 +385,7 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
         </MeasureTable>
       )}
       {walls.length > 0 && openings.length > 0 && (
-        <p className="mt-1 text-xs text-slate-500">{fr.measurements.netAreaNote}</p>
+        <p className="mt-1 text-xs text-slate-500">{t('measurements.netAreaNote')}</p>
       )}
       <WallLayersTable walls={walls} />
       <SlabsTable levelId={active?.level.id ?? null} />
@@ -393,12 +394,12 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
       {stairs.length > 0 && (
         <MeasureTable
           className="mt-4"
-          title={fr.measurements.stairs}
+          title={t('measurements.stairs')}
           columns={[
-            fr.measurements.name,
-            fr.measurements.stairRisers,
-            fr.measurements.stairRiserHeight,
-            fr.measurements.stairTreads,
+            t('measurements.name'),
+            t('measurements.stairRisers'),
+            t('measurements.stairRiserHeight'),
+            t('measurements.stairTreads'),
           ]}
         >
           <tbody>
@@ -409,10 +410,10 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
                 className={rowClass(stair.id)}
                 title={
                   stair.status === 'too-short'
-                    ? fr.stairs.tooShort(Math.ceil(stair.requiredRun ?? 0))
+                    ? t('stairs.tooShort', { length: formatLength(Math.ceil(stair.requiredRun ?? 0)) })
                     : stair.status === 'no-level-above'
-                      ? fr.stairs.noLevelAbove
-                      : `${fr.stairs.treadDepth} : ${formatLength(stair.treadDepth ?? 0)} · ${fr.stairs.width} : ${formatLength(stair.width)}`
+                      ? t('stairs.noLevelAbove')
+                      : `${t('stairs.treadDepth')} : ${formatLength(stair.treadDepth ?? 0)} · ${t('stairs.width')} : ${formatLength(stair.width)}`
                 }
               >
                 <td className={`max-w-20 truncate px-1 py-1 ${stair.status === 'ok' ? '' : 'text-red-700'}`}>
@@ -432,11 +433,11 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
       {platforms.length > 0 && (
         <MeasureTable
           className="mt-4"
-          title={fr.measurements.platforms}
+          title={t('measurements.platforms')}
           columns={[
-            fr.measurements.name,
-            fr.measurements.area,
-            fr.measurements.platformVolume,
+            t('measurements.name'),
+            t('measurements.area'),
+            t('measurements.platformVolume'),
           ]}
         >
           <tbody>
@@ -445,7 +446,7 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
                 key={platform.id}
                 onClick={() => setSelection([platform.id])}
                 className={rowClass(platform.id)}
-                title={`${fr.measurements.platformElevation} : +${formatLength(platform.elevation)} · ${fr.measurements.thickness} : ${formatLength(platform.thickness)}`}
+                title={`${t('measurements.platformElevation')} : +${formatLength(platform.elevation)} · ${t('measurements.thickness')} : ${formatLength(platform.thickness)}`}
               >
                 <td className="max-w-20 truncate px-1 py-1">{platform.name}</td>
                 <td className={NUMBER}>{formatArea(platform.area)}</td>
@@ -455,7 +456,7 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
           </tbody>
           <tfoot>
             <tr className="border-t border-slate-300 font-semibold">
-              <td className="px-1 py-1">{fr.measurements.total}</td>
+              <td className="px-1 py-1">{t('measurements.total')}</td>
               <td className={NUMBER}>{formatArea(totals.platformArea)}</td>
               <td className={NUMBER}>{formatVolume(totals.platformVolume)}</td>
             </tr>
@@ -466,11 +467,11 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
       {roofs.length > 0 && (
         <MeasureTable
           className="mt-4"
-          title={fr.measurements.roofs}
+          title={t('measurements.roofs')}
           columns={[
-            fr.measurements.name,
-            fr.measurements.roofRealArea,
-            fr.measurements.roofRidge,
+            t('measurements.name'),
+            t('measurements.roofRealArea'),
+            t('measurements.roofRidge'),
           ]}
         >
           <tbody>
@@ -481,13 +482,8 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
                 className={rowClass(roof.id)}
                 title={
                   roof.problem
-                    ? fr.roof.problems[roof.problem]
-                    : fr.measurements.roofDetails(
-                        fr.roof.shapes[roof.shape],
-                        roof.pitch,
-                        formatLength(Math.round(roof.eaveLength)),
-                        roof.gableCount,
-                      )
+                    ? t(`roof.problems.${roof.problem}`)
+                    : t('measurements.roofDetails', { shape: t(`roof.shapes.${roof.shape}`), pitch: roof.pitch ?? 'none', eaves: formatLength(Math.round(roof.eaveLength)), gables: roof.gableCount })
                 }
               >
                 <td className={`max-w-20 truncate px-1 py-1 ${roof.problem ? 'text-red-600' : ''}`}>{roof.name}</td>
@@ -498,7 +494,7 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
           </tbody>
           <tfoot>
             <tr className="border-t border-slate-300 font-semibold">
-              <td className="px-1 py-1">{fr.measurements.total}</td>
+              <td className="px-1 py-1">{t('measurements.total')}</td>
               <td className={NUMBER}>{formatArea(totals.roofRealArea)}</td>
               <td className={NUMBER}>{formatLength(Math.round(totals.roofRidgeLength))}</td>
             </tr>
@@ -509,11 +505,11 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
       {openings.length > 0 && (
         <MeasureTable
           className="mt-4"
-          title={fr.measurements.openings}
+          title={t('measurements.openings')}
           columns={[
-            fr.measurements.name,
-            fr.measurements.openingSize,
-            fr.measurements.area,
+            t('measurements.name'),
+            t('measurements.openingSize'),
+            t('measurements.area'),
           ]}
         >
           <tbody>
@@ -522,7 +518,7 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
                 key={opening.id}
                 onClick={() => setSelection([opening.id])}
                 className={rowClass(opening.id)}
-                title={`${fr.elements[opening.kind]} · ${fr.measurements.openingWall} : ${opening.wallName}`}
+                title={`${t(`elements.${opening.kind}`)} · ${t('measurements.openingWall')} : ${opening.wallName}`}
               >
                 <td className="max-w-20 truncate px-1 py-1">{opening.name}</td>
                 <td className={NUMBER}>
@@ -534,7 +530,7 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
           </tbody>
           <tfoot>
             <tr className="border-t border-slate-300 font-semibold">
-              <td className="px-1 py-1">{fr.measurements.total}</td>
+              <td className="px-1 py-1">{t('measurements.total')}</td>
               <td />
               <td className={NUMBER}>{formatArea(totals.openingsArea)}</td>
             </tr>
@@ -543,19 +539,19 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
       )}
       {openings.length > 0 && (
         <p className="mt-1 text-xs text-slate-500">
-          {fr.measurements.openingCounts(totals.doors, totals.windows, totals.bays)}
+          {t('measurements.openingCounts', { doors: totals.doors, windows: totals.windows, bays: totals.bays })}
         </p>
       )}
 
       {building.levels.length > 1 && (
         <MeasureTable
           className="mt-5"
-          title={fr.measurements.buildingTitle}
+          title={t('measurements.buildingTitle')}
           columns={[
-            fr.measurements.level,
-            fr.measurements.levelRoomArea,
-            fr.measurements.levelWallLength,
-            fr.measurements.levelWallNetArea,
+            t('measurements.level'),
+            t('measurements.levelRoomArea'),
+            t('measurements.levelWallLength'),
+            t('measurements.levelWallNetArea'),
           ]}
         >
           <tbody>
@@ -563,7 +559,7 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
               <tr
                 key={level.id}
                 onClick={() => showPlanLevel(level.id)}
-                title={fr.levels.activate}
+                title={t('levels.activate')}
                 className={`cursor-pointer border-t border-slate-100 hover:bg-slate-50 ${
                   level.id === activeLevelId ? 'bg-indigo-50' : ''
                 }`}
@@ -577,7 +573,7 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
           </tbody>
           <tfoot>
             <tr className="border-t border-slate-300 font-semibold">
-              <td className="px-1 py-1">{fr.measurements.building}</td>
+              <td className="px-1 py-1">{t('measurements.building')}</td>
               <td className={NUMBER}>{formatArea(building.total.totals.roomArea)}</td>
               <td className={NUMBER}>{formatLength(building.total.totals.wallLength)}</td>
               <td className={NUMBER}>{formatArea(building.total.totals.wallNetArea)}</td>
@@ -586,7 +582,7 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
         </MeasureTable>
       )}
       {building.levels.length > 1 && (
-        <p className="mt-1 text-xs text-slate-500">{fr.measurements.buildingNote}</p>
+        <p className="mt-1 text-xs text-slate-500">{t('measurements.buildingNote')}</p>
       )}
         </>
       )}

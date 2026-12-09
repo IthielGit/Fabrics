@@ -2,12 +2,10 @@
 // nœuds intégrés, modules d'extension, réglages du moteur de rendu, catalogues de langues.
 import {
   type AnyNodeDefinition,
-  type CompiledTranslationMessages,
   discoverPlugins,
   extendPluginDiscovery,
   loadPlugin,
   nodeRegistry,
-  registerCompiledMessages,
   registerNode,
 } from '@fabrics/core'
 import { registerEditorHostPanel, setRoomQuantitiesSource } from '@fabrics/editor'
@@ -16,7 +14,7 @@ import { bonesHostPanel, bonesPlugin } from '@fabrics/plugin-bones'
 import { environmentHostPanel, environmentPlugin, environmentPresentation } from '@fabrics/plugin-environment'
 import { treesHostPanel, treesPlugin } from '@fabrics/plugin-trees'
 import { configureViewer, registerViewerPresentation } from '@fabrics/viewer'
-import { pascalTexts } from '../i18n/pascalTexts'
+import '../i18n/t'
 import { registerFabricsIfcExport } from './ifcExportHost'
 import { pinCentimetres } from './lengthUnits'
 import { useRoomQuantities } from '../components/editor/useRoomQuantities'
@@ -96,6 +94,5 @@ void loadExternalPlugins()
 // Export IFC : ajouts de Fabrics (M22).
 registerFabricsIfcExport()
 
-// Textes de l'interface de Pascal : un seul fichier, en français (`scripts/compile-pascal-texts.mjs`).
-// Aucune autre langue n'est chargée (choix de l'utilisateur du 2026-11-18).
-registerCompiledMessages('fr', '', pascalTexts as CompiledTranslationMessages)
+// Textes de l'interface : le catalogue unique en français est enregistré par `src/i18n/t.ts`
+// (ADR 0008, D86). Aucune autre langue n'est chargée (choix de l'utilisateur du 2026-11-18).

@@ -1,6 +1,6 @@
 import { AlertTriangle } from 'lucide-react'
 import type { MetresWarning } from '../../features/measurements/warnings'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { metresWarningAdvice, metresWarningText } from './metresWarningText'
 import { fixButtonText, focusWarning, fixWarning } from './warningActions'
 import { useGuideStore } from '../../stores/guideStore'
@@ -37,7 +37,6 @@ export default function MetresWarningList({
     focusWarning(warning)
     onNavigate?.()
   }
-  const t = fr.measurements.warnings
 
   return (
     <div
@@ -56,7 +55,7 @@ export default function MetresWarningList({
             {metresWarningText(warning)}
             {interactive && (
               <p className="mt-0.5 opacity-90">
-                <span className="font-semibold">{t.whatToDo}</span> {metresWarningAdvice(warning)}
+                <span className="font-semibold">{t('measurements.warnings.whatToDo')}</span> {metresWarningAdvice(warning)}
               </p>
             )}
             {interactive && (
@@ -66,7 +65,7 @@ export default function MetresWarningList({
                   onClick={() => handleClick(warning)}
                   className="rounded border border-slate-400 bg-white px-1.5 py-px font-medium text-slate-800 hover:bg-slate-100"
                 >
-                  {t.seeOnPlan}
+                  {t('measurements.warnings.seeOnPlan')}
                 </button>
                 <button
                   type="button"
@@ -76,7 +75,7 @@ export default function MetresWarningList({
                   }}
                   className="rounded border border-slate-400 bg-white px-1.5 py-px font-medium text-slate-800 hover:bg-slate-100"
                 >
-                  {t.guideMe}
+                  {t('measurements.warnings.guideMe')}
                 </button>
                 {'fix' in warning && warning.fix && (
                   <button
@@ -93,7 +92,7 @@ export default function MetresWarningList({
           </li>
         ))}
       </ul>
-      {warnings.length > MAX_SHOWN && <p className="mt-1">{fr.measurements.warnings.more(warnings.length - MAX_SHOWN)}</p>}
+      {warnings.length > MAX_SHOWN && <p className="mt-1">{t('measurements.warnings.more', { count: warnings.length - MAX_SHOWN })}</p>}
       {note && <p className="mt-1">{note}</p>}
     </div>
   )

@@ -23,8 +23,9 @@ import { pdfContentStreams } from '../features/export/pdfText'
 import { clientMetaLabels } from '../features/measurements/clientView'
 import { measurementsToCsv, measurementsToFlatCsv, type CsvLabels } from '../features/measurements/csv'
 import type { MetresVersion } from '../features/measurements/tables'
-import { EXECUTION_LABELS } from '../i18n/dimensioningLabels'
-import { fr } from '../i18n/fr'
+import { EXECUTION_LABELS } from '../i18n/labels'
+import { t } from '../i18n/t'
+import { measurementsCsvTexts, measurementsClientTexts, viewsTexts } from '../i18n/labels'
 import { fabricsToScene } from '../features/scene/migrate/fromFabrics'
 import { settleScene } from '../features/scene/settle'
 import { pascalLevelSymbols } from '../features/scene/view/levelPlanSymbols'
@@ -72,10 +73,9 @@ function json(value: unknown): string {
 }
 
 function csvLabels(version: MetresVersion): CsvLabels {
-  const base = fr.measurements.csv
-  return version === 'client' && base.meta
-    ? { ...base, meta: clientMetaLabels(base.meta, fr.measurements.client) }
-    : base
+  return version === 'client' && measurementsCsvTexts.meta
+    ? { ...measurementsCsvTexts, meta: clientMetaLabels(measurementsCsvTexts.meta, measurementsClientTexts) }
+    : measurementsCsvTexts
 }
 
 /** Contenu XML d'un classeur, fichier par fichier (le zip lui-même n'est pas comparé octet par octet). */
@@ -98,7 +98,7 @@ function sheetSvg(project: Project, mode: DimensioningMode): string {
     levels,
     sections: sections.map((s) => ({ points: s.points, lookLeft: s.lookLeft, label: s.label })),
     northAngle: doc.plan?.northAngle ?? 0,
-    labels: { elevation: fr.views.elevation, section: fr.views.section, ridge: fr.views.ridge },
+    labels: { elevation: viewsTexts.elevation, section: (label: string) => t('views.section', { label }), ridge: t('views.ridge') },
     levelOverlay: (level, font) =>
       planOverlay({ elements: doc.elements, levels }, level.id, mode, EXECUTION_LABELS, font),
     levelSymbols: (level) => pascalLevelSymbols(scene.nodes, level.id),
@@ -160,7 +160,7 @@ describe.each(FIXTURES)('baseline $key ($route)', ({ key, create }) => {
     const scene = project.scene ?? settleScene(fabricsToScene(project.document).scene)
     const { ifc } = buildFabricsIfc(scene, {
       projectName: project.name,
-      labels: { levelSlab: fr.export.ifc.levelSlab },
+      labels: { levelSlab: t('export.ifc.levelSlab') },
       timestamp: NOW,
     })
     await expect(`${ifc}\n`).toMatchFileSnapshot(file('export.ifc'))
@@ -171,18 +171,18 @@ describe.each(FIXTURES)('baseline $key ($route)', ({ key, create }) => {
     const { building, furniture, quantities } = prepareMetres(project, { scope: 'building', includeFurniture: true, activeLevelId: null })
     const tables = metresTables(building, furniture, 'execution', 'building', quantities)
     const blob = await buildMetresPdf(tables, sheetSize('a4', 'landscape'), {
-      title: fr.measurements.pdf.title,
-      units: `${fr.measurements.csv.meta?.units ?? ''} : ${fr.measurements.csv.meta?.unitsValue ?? ''}`,
-      note: fr.measurements.csv.meta?.noteValue ?? '',
-      continued: fr.measurements.pdf.continued,
+      title: t('measurements.pdf.title'),
+      units: `${t('measurements.csv.meta.units') ?? ''} : ${t('measurements.csv.meta.unitsValue') ?? ''}`,
+      note: t('measurements.csv.meta.noteValue') ?? '',
+      continued: t('measurements.pdf.continued'),
       cartouche: {
         projectName: project.name,
-        subtitle: fr.measurements.pdf.title,
-        dateLabel: fr.measurements.pdf.dateLabel,
+        subtitle: t('measurements.pdf.title'),
+        dateLabel: t('measurements.pdf.dateLabel'),
         date: DATE_TEXT,
-        sheetLabel: fr.measurements.pdf.sheetLabel,
+        sheetLabel: t('measurements.pdf.sheetLabel'),
         sheet: 'A4',
-        pageLabel: fr.measurements.pdf.pageLabel,
+        pageLabel: t('measurements.pdf.pageLabel'),
       },
     })
     const bytes = new Uint8Array(await blob.arrayBuffer())

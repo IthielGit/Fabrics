@@ -16,8 +16,9 @@ import type { Cardinal } from '../building/north'
 import { sheetPlanOverlay } from '../dimensioning/planOverlay'
 import { mergeOverlays } from '../dimensioning/planMarks'
 import type { DimensioningMode } from '../dimensioning/types'
-import { EXECUTION_LABELS } from '../../i18n/dimensioningLabels'
-import { fr } from '../../i18n/fr'
+import { EXECUTION_LABELS } from '../../i18n/labels'
+import { t } from '../../i18n/t'
+import { viewsTexts, measurementsCsvTexts, materialsWallsTexts } from '../../i18n/labels'
 import type { FabricsDocument, SectionLineElement } from '../../types/document'
 
 /**
@@ -85,27 +86,27 @@ export function sheetView(tab: SheetTab, ctx: SheetContext): SheetView {
   if (tab.kind === 'schedules') {
     // Nomenclatures (M20 20.3) : tirées des métrés, comme l'onglet Métrés.
     const document = { elements: elements ?? [], levels: allLevels, pascalQuantities }
-    const labels = { ...fr.views.schedule, kinds: fr.measurements.csv.kinds, styles: fr.measurements.csv.styles }
+    const labels = { ...viewsTexts.schedule, kinds: measurementsCsvTexts.kinds, styles: measurementsCsvTexts.styles }
     return {
-      title: fr.views.schedules,
-      note: fr.views.schedulesNote,
-      kind: fr.views.sheetKinds.schedules,
+      title: t('views.schedules'),
+      note: t('views.schedulesNote'),
+      kind: t('views.sheetKinds.schedules'),
       build: (fontMm) => {
         const building = computeBuildingMeasurements(document)
         return scheduleDrawing([openingSchedule(building, labels), roomSchedule(building, labels)], fontMm ?? 125)
       },
-      emptyText: fr.views.empty,
+      emptyText: t('views.empty'),
     }
   }
   if (tab.kind === 'ceiling') {
     // Plan de plafond (M20 20.3) : murs du niveau, cotes du niveau, hauteur sous plafond et faux plafond par pièce.
     const level = allLevels.find((l) => l.id === tab.levelId)
-    if (!level) return { title: '', note: '', build: () => null, emptyText: fr.views.levelMissing, kind: '' }
+    if (!level) return { title: '', note: '', build: () => null, emptyText: t('views.levelMissing'), kind: '' }
     const document = { elements: elements ?? [], levels: allLevels, pascalQuantities }
     return {
-      title: fr.views.ceilingPlan(level.name),
-      note: fr.views.ceilingPlanNote,
-      kind: fr.views.sheetKinds.ceiling,
+      title: t('views.ceilingPlan', { level: level.name }),
+      note: t('views.ceilingPlanNote'),
+      kind: t('views.sheetKinds.ceiling'),
       build: (fontMm, version) => {
         const metres = computeBuildingMeasurements(document).levels.find((l) => l.level.id === level.id)
         const mode = version ?? sheetDimensioning[level.id] ?? DEFAULT_SHEET_DIMENSIONING
@@ -113,26 +114,26 @@ export function sheetView(tab: SheetTab, ctx: SheetContext): SheetView {
           mergeOverlays(
             // Cotes seules : les étiquettes de pièce du plafond remplacent celles de la cotation.
             sheetPlanOverlay(document, level.id, mode, EXECUTION_LABELS, font, false),
-            metres ? ceilingPlanOverlay(document, level.id, metres.measurements, fr.views.ceiling, font) : null,
+            metres ? ceilingPlanOverlay(document, level.id, metres.measurements, viewsTexts.ceiling, font) : null,
           ),
         )
       },
-      emptyText: fr.views.empty,
+      emptyText: t('views.empty'),
     }
   }
   if (tab.kind === 'roof') {
     // Plan de toiture (M20 20.1b) : contour, débords, pentes lues dans les pans, escalier d'accès.
     const level = allLevels.find((l) => l.id === tab.levelId)
     const roof = level ? roofPlans(level.id) : null
-    if (!level || !roof) return { title: '', note: '', build: () => null, emptyText: fr.views.levelMissing, kind: '' }
-    const title = fr.views.roofPlan(level.name)
+    if (!level || !roof) return { title: '', note: '', build: () => null, emptyText: t('views.levelMissing'), kind: '' }
+    const title = t('views.roofPlan', { level: level.name })
     // Surfaces de toiture sur demande (D20-10) : valeurs des métrés, pans comptés sur leur réunion (D20-15).
     const roofTable = () =>
       roofAreas
-        ? roofAreaTable((pascalQuantities?.roofs ?? []).filter((r) => r.levelId === level.id), roofPerimeter(roof.plan), level.name, fr.views.roofAreaTable)
+        ? roofAreaTable((pascalQuantities?.roofs ?? []).filter((r) => r.levelId === level.id), roofPerimeter(roof.plan), level.name, viewsTexts.roofAreaTable)
         : null
     const roofParts = (fontMm?: number) => {
-      const main = roofPlanDrawing(roof.plan, { slope: fr.views.roofSlope }, fontMm, [
+      const main = roofPlanDrawing(roof.plan, { slope: (percent: number) => t('views.roofSlope', { percent: percent.toLocaleString('fr-FR', { maximumFractionDigits: 1 }) }) }, fontMm, [
         roof.stair,
         (font) => annotationGraphics({ dimensions: roofChains(roof.plan.outlines), labels: [] }, font),
       ])
@@ -142,22 +143,22 @@ export function sheetView(tab: SheetTab, ctx: SheetContext): SheetView {
     }
     return {
       title,
-      note: fr.views.roofPlanNote,
-      kind: fr.views.sheetKinds.roof,
+      note: t('views.roofPlanNote'),
+      kind: t('views.sheetKinds.roof'),
       build: (fontMm) => {
         const { main, side } = roofParts(fontMm)
         if (!main || !side) return main
         return withAreaTable(main, roofTable(), fontMm ?? autoFontMm(main.width, main.height))
       },
       parts: (fontMm) => roofParts(fontMm),
-      emptyText: fr.views.empty,
+      emptyText: t('views.empty'),
     }
   }
   if (tab.kind === 'level') {
     // Plan d'un niveau seul (M20 20.1b) : même dessin que sur la planche, une feuille par niveau.
     const level = allLevels.find((l) => l.id === tab.levelId)
-    if (!level) return { title: '', note: '', build: () => null, emptyText: fr.views.levelMissing, kind: '' }
-    const title = fr.views.levelPlan(level.name)
+    if (!level) return { title: '', note: '', build: () => null, emptyText: t('views.levelMissing'), kind: '' }
+    const title = t('views.levelPlan', { name: level.name })
     const document = { elements: elements ?? [], levels: allLevels }
     const levelParts = (fontMm?: number, version?: DimensioningMode) => {
       const main = levelPlanDrawing(
@@ -170,16 +171,16 @@ export function sheetView(tab: SheetTab, ctx: SheetContext): SheetView {
       if (!main) return { main: null, side: null }
       // Tableau des surfaces (métrés, balcon compris, D20-10) et légende des hachures (M20 20.2).
       const metres = computeBuildingMeasurements(document).levels.find((l) => l.level.id === level.id)
-      const table = metres ? levelAreaTable(metres.measurements, level.name, fr.views.areaTable) : null
+      const table = metres ? levelAreaTable(metres.measurements, level.name, viewsTexts.areaTable) : null
       const font = fontMm ?? autoFontMm(main.width, main.height)
       const materials = levelWallMaterials(document.elements, level.id)
-      const legend = (x: number, y: number) => materialLegend(materials, fr.materials.walls, fr.views.legendTitle, x, y, font)
+      const legend = (x: number, y: number) => materialLegend(materials, materialsWallsTexts, t('views.legendTitle'), x, y, font)
       return { main, side: table || materials.length > 0 ? withAreaTable(EMPTY_SIDE, table, font, legend) : null, table, legend, font }
     }
     return {
       title,
-      note: fr.views.levelPlanNote,
-      kind: fr.views.sheetKinds.level,
+      note: t('views.levelPlanNote'),
+      kind: t('views.sheetKinds.level'),
       build: (fontMm, version) => {
         const p = levelParts(fontMm, version)
         if (!p.main) return null
@@ -189,44 +190,44 @@ export function sheetView(tab: SheetTab, ctx: SheetContext): SheetView {
         const { main, side } = levelParts(fontMm, version)
         return { main, side }
       },
-      emptyText: fr.views.empty,
+      emptyText: t('views.empty'),
     }
   }
   if (tab.kind === 'elevation') {
-    const title = fr.views.elevation[tab.cardinal]
+    const title = t(`views.elevation.${tab.cardinal}`)
     const view = buildElevation(model, allLevels, tab.cardinal, northAngle)
     return {
       title,
-      note: `${title} · ${fr.views.lookFrom(fr.views.sides[tab.cardinal])}`,
-      kind: fr.views.sheetKinds.elevation,
+      note: `${title} · ${t('views.lookFrom', { side: t(`views.sides.${tab.cardinal}`) })}`,
+      kind: t('views.sheetKinds.elevation'),
       build: (fontMm) => drawingFromView(view, fontMm),
-      emptyText: fr.views.empty,
+      emptyText: t('views.empty'),
     }
   }
   if (tab.kind === 'section') {
     const section = sections.find((s) => s.id === tab.sectionId)
     if (!section) {
-      return { title: '', note: '', build: () => null, emptyText: fr.views.sectionMissing, kind: '' }
+      return { title: '', note: '', build: () => null, emptyText: t('views.sectionMissing'), kind: '' }
     }
     const view = buildSection(model, allLevels, {
       points: section.points,
       lookLeft: section.lookLeft,
       label: section.label,
-      ridgeLabel: fr.views.ridge,
+      ridgeLabel: t('views.ridge'),
     })
-    const title = fr.views.section(section.label)
+    const title = t('views.section', { label: section.label })
     return {
       title,
-      note: `${title} · ${fr.views.sectionLook}`,
-      kind: fr.views.sheetKinds.section,
+      note: `${title} · ${t('views.sectionLook')}`,
+      kind: t('views.sheetKinds.section'),
       build: (fontMm) => (view ? drawingFromView(view, fontMm) : null),
-      emptyText: fr.views.sectionEmpty,
+      emptyText: t('views.sectionEmpty'),
     }
   }
   return {
-    title: fr.views.sheet,
-    note: fr.views.sheetNote,
-    kind: fr.views.sheetKinds.sheet,
+    title: t('views.sheet'),
+    note: t('views.sheetNote'),
+    kind: t('views.sheetKinds.sheet'),
     build: (fontMm, version) => {
       const document = { elements: elements ?? [], levels: allLevels }
       const sheet = buildSheet({
@@ -234,7 +235,7 @@ export function sheetView(tab: SheetTab, ctx: SheetContext): SheetView {
         levels: allLevels,
         sections: sections.map((s) => ({ points: s.points, lookLeft: s.lookLeft, label: s.label })),
         northAngle,
-        labels: { elevation: fr.views.elevation, section: fr.views.section, ridge: fr.views.ridge },
+        labels: { elevation: viewsTexts.elevation, section: (label: string) => t('views.section', { label }), ridge: t('views.ridge') },
         fontMm,
         levelOverlay: (level, font) =>
           sheetPlanOverlay(document, level.id, version ?? sheetDimensioning[level.id] ?? DEFAULT_SHEET_DIMENSIONING, EXECUTION_LABELS, font),
@@ -242,6 +243,6 @@ export function sheetView(tab: SheetTab, ctx: SheetContext): SheetView {
       })
       return sheet.drawing.width > 0 ? sheet.drawing : null
     },
-    emptyText: fr.views.empty,
+    emptyText: t('views.empty'),
   }
 }

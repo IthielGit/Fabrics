@@ -17,7 +17,7 @@ import { useEditorShortcuts } from '../components/editor/useEditorShortcuts'
 import { usePendingRestore } from '../components/editor/usePendingRestore'
 import { useProjectLoader } from '../components/editor/useProjectLoader'
 import ZoomControls from '../components/editor/ZoomControls'
-import { fr } from '../i18n/fr'
+import { t } from '../i18n/t'
 
 interface EditorPageProps {
   /** Faux pour un éditeur invité : il n'a pas le bouton « Partager ». */
@@ -46,18 +46,18 @@ export default function EditorPage({ isOwner = true }: EditorPageProps) {
   useComments(projectId, loadState === 'ready')
 
   if (loadState === 'loading') {
-    return <p className="pascal-shell p-8 text-muted-foreground">{fr.common.loading}</p>
+    return <p className="pascal-shell p-8 text-muted-foreground">{t('common.loading')}</p>
   }
 
   if (loadState !== 'ready') {
     return (
       <main className="pascal-shell p-8">
-        <h1 className="text-2xl font-bold">{fr.editor.notFoundTitle}</h1>
+        <h1 className="text-2xl font-bold">{t('editor.notFoundTitle')}</h1>
         <p className="mt-2 text-muted-foreground">
-          {loadState === 'error' || loadState === 'duplicate-ids' ? fr.editor.loadError : fr.editor.notFoundText}
+          {loadState === 'error' || loadState === 'duplicate-ids' ? t('editor.loadError') : t('editor.notFoundText')}
         </p>
         <Link to="/" className="mt-4 inline-block underline">
-          {fr.editor.backToHome}
+          {t('editor.backToHome')}
         </Link>
       </main>
     )

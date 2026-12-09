@@ -1,5 +1,5 @@
 import { DEMO_DIMENSIONS, DEMO_PLAN_SIZE, type DemoRoomMeasure } from '../../features/intro/demoPlan'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 
 interface SketchDrawingProps {
   /** viewBox partagé avec le plan (unités = mm / 10). */
@@ -113,7 +113,7 @@ export default function SketchDrawing({ viewBox, measures, compact = false, clas
           const y = u(room.center.y) + size[room.id] / 3
           return (
             <text key={room.id} x={x} y={y} fontSize={size[room.id]} transform={`rotate(${tilt[room.id]} ${x} ${y})`}>
-              {fr.intro.rooms[room.id].toLocaleLowerCase('fr')}
+              {t(`intro.rooms.${room.id}`).toLocaleLowerCase('fr')}
             </text>
           )
         })}

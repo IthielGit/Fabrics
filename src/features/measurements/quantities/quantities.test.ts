@@ -13,7 +13,8 @@ import { revealPerimeter } from './takeoff'
 import { buildQuantityTable } from './quantityTable'
 import { wallsAtMultiJunctions, type Quantity } from './status'
 import type { QuantityCode } from './types'
-import { fr } from '../../../i18n/fr'
+import { t } from '../../../i18n/t'
+import { measurementsQuantitiesTexts } from '../../../i18n/labels'
 
 const level = createLevel('RDC', 0, 3000, 200)
 const BASE = { rotation: 0, opacity: 1, locked: false, hidden: false, x: 0, y: 0 }
@@ -287,10 +288,10 @@ describe('traçabilité (M21, 21.3)', () => {
   it('tableau « Quantitatif » : une ligne par quantité de métré, valeurs arrondies à l’affichage', () => {
     const { document } = g4Wall()
     const { takeoff } = computeQuantities({ document })
-    const table = buildQuantityTable(takeoff, fr.measurements.quantities, () => 'RDC')
+    const table = buildQuantityTable(takeoff, measurementsQuantitiesTexts, () => 'RDC')
     expect(table.rows).toHaveLength(takeoff.length)
     expect(table.columns).toHaveLength(12)
-    const row = table.rows.find((r) => r[2] === fr.measurements.quantities.codes['wall.netArea'])!
+    const row = table.rows.find((r) => r[2] === t('measurements.quantities.codes.wall.netArea'))!
     expect(row.map((cell) => (typeof cell === 'string' ? cell : cell.text))).toEqual([
       'RDC',
       'Mur isolé',
@@ -305,7 +306,7 @@ describe('traçabilité (M21, 21.3)', () => {
       'door 1,89 m²',
       'Validé',
     ])
-    const volume = table.rows.find((r) => r[2] === fr.measurements.quantities.codes['wall.netVolume'])!
+    const volume = table.rows.find((r) => r[2] === t('measurements.quantities.codes.wall.netVolume'))!
     expect(volume[3]).toMatchObject({ text: '2,622', unit: 'm3p' })
   })
 
@@ -363,7 +364,7 @@ describe('statut des quantités (M21, 21.4)', () => {
   it('tableau : la synthèse en tête dit si le quantitatif est incomplet', () => {
     const wall = wallOf([0, 0, 4000, 0], 200, 0)
     const { takeoff, summary } = computeQuantities({ document: plan([wall]) })
-    const table = buildQuantityTable(takeoff, fr.measurements.quantities, () => 'RDC', summary)
+    const table = buildQuantityTable(takeoff, measurementsQuantitiesTexts, () => 'RDC', summary)
     expect(table.note).toMatch(/^Quantitatif incomplet/)
   })
 })

@@ -66,7 +66,7 @@ fabrics/
     ├── App.tsx                # routes
     ├── index.css              # @import "tailwindcss";
     ├── i18n/
-    │   └── fr.ts              # textes d'interface, versés dans Lingui au lot U8 de M24 bis
+    │   └── t.ts               # textes d'interface : t('id') lit le catalogue src/locales/fr.po (Lingui)
     ├── types/
     │   └── document.ts        # modèle de données (voir plus bas) — source de vérité des types
     ├── features/              # logique pure, testée, sans React

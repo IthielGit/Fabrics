@@ -3,7 +3,6 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import AccountButton from '../components/home/AccountButton'
 import DeleteDialog from '../components/home/DeleteDialog'
-import { fr } from '../i18n/fr'
 import ImportLocalDialog from '../components/home/ImportLocalDialog'
 import LeaveDialog from '../components/home/LeaveDialog'
 import NewDesignDialog from '../components/home/NewDesignDialog'
@@ -123,7 +122,7 @@ export default function HomePage() {
         </button>
         <button type="button" className={SECONDARY_PILL} disabled={opening !== null} onClick={() => setDialog({ type: 'restoreBackup' })}>
           <ArchiveRestore size={16} aria-hidden="true" />
-          {fr.backup.restore}
+          {t('backup.restore')}
         </button>
         <Link to="/prix" aria-label={t('home.priceLibrary')} title={t('home.priceLibrary')} className={ICON_BUTTON}>
           <Coins size={16} aria-hidden="true" />

@@ -4,7 +4,7 @@ import ReadOnlySidePanel from '../components/editor/ReadOnlySidePanel'
 import ReadOnlyViewer from '../components/editor/ReadOnlyViewer'
 import { useComments } from '../components/editor/useComments'
 import { useProjectLoader } from '../components/editor/useProjectLoader'
-import { fr } from '../i18n/fr'
+import { t } from '../i18n/t'
 import PascalReadOnlyBar from '../pascal/PascalReadOnlyBar'
 import { useEditorStore } from '../stores/editorStore'
 
@@ -23,11 +23,11 @@ export default function SharedProjectPage({ projectId }: { projectId: string }) 
   // M16 : un membre lecteur voit et pose des commentaires (D74) ; ni nommer ni restaurer une version.
   useComments(projectId, state === 'ready')
 
-  if (state === 'loading') return <p className="p-8 text-slate-500">{fr.common.loading}</p>
+  if (state === 'loading') return <p className="p-8 text-slate-500">{t('common.loading')}</p>
   // Un membre lecteur voit l'historique (D73) et les commentaires (D74), sans pouvoir nommer ni restaurer.
   if (state === 'ready' && useEditorStore.getState().project?.kind === 'plan') {
     return (
-      <Suspense fallback={<p className="pascal-shell p-8 text-muted-foreground">{fr.common.loading}</p>}>
+      <Suspense fallback={<p className="pascal-shell p-8 text-muted-foreground">{t('common.loading')}</p>}>
         <PascalReadOnly banner={<PascalReadOnlyBar />} history comments />
       </Suspense>
     )
@@ -37,10 +37,10 @@ export default function SharedProjectPage({ projectId }: { projectId: string }) 
   }
   return (
     <main className="p-8">
-      <h1 className="text-2xl font-bold">{fr.editor.notFoundTitle}</h1>
-      <p className="mt-2 text-slate-600">{state === 'error' || state === 'duplicate-ids' ? fr.editor.loadError : fr.editor.notFoundText}</p>
+      <h1 className="text-2xl font-bold">{t('editor.notFoundTitle')}</h1>
+      <p className="mt-2 text-slate-600">{state === 'error' || state === 'duplicate-ids' ? t('editor.loadError') : t('editor.notFoundText')}</p>
       <Link to="/" className="mt-4 inline-block text-indigo-600 underline">
-        {fr.editor.backToHome}
+        {t('editor.backToHome')}
       </Link>
     </main>
   )

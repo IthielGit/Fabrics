@@ -1,4 +1,4 @@
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 
 /**
  * Barre de progression d'un export (M24, 24.5, D24-0 : toute attente de plus d'une seconde montre sa
@@ -15,7 +15,7 @@ export default function ExportProgressBar({ fraction }: { fraction: number | nul
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={percent ?? undefined}
-        aria-label={fr.export.progress(percent)}
+        aria-label={t('export.progress', { percent: percent === null ? 'none' : percent })}
       >
         {percent === null ? (
           <div className="slide-across h-full w-1/3 rounded-full bg-indigo-500" />
@@ -23,7 +23,7 @@ export default function ExportProgressBar({ fraction }: { fraction: number | nul
           <div className="h-full rounded-full bg-indigo-500 transition-[width] duration-200" style={{ width: `${percent}%` }} />
         )}
       </div>
-      <p className="text-xs text-neutral-600">{fr.export.progress(percent)}</p>
+      <p className="text-xs text-neutral-600">{t('export.progress', { percent: percent === null ? 'none' : percent })}</p>
     </div>
   )
 }

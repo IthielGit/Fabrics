@@ -3,7 +3,8 @@ import { useState } from 'react'
 import { QUANTITY_DIMENSIONS } from '../../features/measurements/quantities/types'
 import { formatRate } from '../../features/pricing/money'
 import { unitCompatible, type PricingRule, type RuleFilter } from '../../features/pricing/rules'
-import { fr } from '../../i18n/fr'
+import { t as tr } from '../../i18n/t'
+import { measurementsQuantitiesTexts } from '../../i18n/labels'
 import { useT, type Translate } from '../../i18n/useT'
 import { usePricingStore } from '../../stores/pricingStore'
 import Button from '../ui/Button'
@@ -15,8 +16,8 @@ import { formatCmValue, formatLength } from '../../features/units/format'
 /** Résumé lisible du filtre d'une règle. */
 function filterText(filter: RuleFilter, t: Translate): string {
   const parts: string[] = []
-  if (filter.wallMaterial) parts.push(fr.materials.walls[filter.wallMaterial])
-  if (filter.layerMaterial) parts.push(fr.measurements.layerMaterials[filter.layerMaterial] ?? filter.layerMaterial)
+  if (filter.wallMaterial) parts.push(tr(`materials.walls.${filter.wallMaterial}`))
+  if (filter.layerMaterial) parts.push(tr(`measurements.layerMaterials.${filter.layerMaterial}`) ?? filter.layerMaterial)
   if (filter.minThickness !== null || filter.maxThickness !== null) {
     const range =
       filter.minThickness !== null && filter.maxThickness !== null
@@ -83,7 +84,7 @@ export default function RulesTable({ canEdit }: { canEdit: boolean }) {
                       {rule.name}
                       {!rule.enabled && <span className="ml-2 text-xs text-muted-foreground">{t('pricing.rules.disabled')}</span>}
                     </td>
-                    <td className={TABLE_CELL}>{fr.measurements.quantities.codes[rule.quantityCode] ?? rule.quantityCode}</td>
+                    <td className={TABLE_CELL}>{measurementsQuantitiesTexts.codes[rule.quantityCode] ?? rule.quantityCode}</td>
                     <td className={`${TABLE_CELL} text-xs`}>{filterText(rule.filter, t)}</td>
                     <td className={TABLE_CELL}>
                       {work ? (

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fr } from '../../i18n/fr'
+import { measurementsCsvTexts } from '../../i18n/labels'
 import { createPlatformElement, createRoomElement } from '../documents/elements'
 import { elementBounds } from '../export/bounds'
 import { moveVertex, translateElement } from '../geometry/transform'
@@ -79,7 +79,7 @@ describe('plateforme : CSV', () => {
   it('ajoute un tableau « Plateformes » avec surface (m²) et volume (m³)', () => {
     const platform = { ...createPlatformElement('Estrade', RECT), levelId: LEVEL.id }
     const building = computeBuildingMeasurements({ elements: [platform], levels: [LEVEL] })
-    const csv = measurementsToCsv(building, fr.measurements.csv)
+    const csv = measurementsToCsv(building, measurementsCsvTexts)
     expect(csv).toContain('Plateformes')
     expect(csv).toContain('Hauteur du dessus (cm)')
     expect(csv).toContain('Rez-de-chaussée;Estrade;12,00;45;45;5,40')
@@ -87,6 +87,6 @@ describe('plateforme : CSV', () => {
 
   it('sans plateforme, pas de tableau', () => {
     const building = computeBuildingMeasurements({ elements: [], levels: [LEVEL] })
-    expect(measurementsToCsv(building, fr.measurements.csv)).not.toContain('Plateformes')
+    expect(measurementsToCsv(building, measurementsCsvTexts)).not.toContain('Plateformes')
   })
 })

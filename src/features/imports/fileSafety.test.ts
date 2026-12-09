@@ -4,7 +4,8 @@
  */
 import { strToU8, zipSync } from 'fflate'
 import { describe, expect, it } from 'vitest'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
+import { viewsTexts } from '../../i18n/labels'
 import type { Drawing } from '../building/views/drawing'
 import { writeDxf } from '../export/dxf'
 import { drawingToSvg } from '../export/svg'
@@ -81,7 +82,7 @@ describe('exports : aucun nom saisi ne peut injecter quoi que ce soit (D24-9)', 
 
   it('SVG : un nom de pièce `<script>` est échappé', () => {
     const drawing: Drawing = { width: 1000, height: 1000, polygons: [], lines: [], texts: [{ x: 0, y: 0, text: '<script>alert(1)</script> & "x"', size: 100 }] }
-    const svg = drawingToSvg(drawing, { scale: 50, title: '</title><script>', layerNames: { ...fr.views.visibility.keys, base: fr.views.svgBaseLayer } })
+    const svg = drawingToSvg(drawing, { scale: 50, title: '</title><script>', layerNames: { ...viewsTexts.visibility.keys, base: t('views.svgBaseLayer') } })
     expect(svg).not.toContain('<script>')
     expect(svg).toContain('&lt;script&gt;alert(1)&lt;/script&gt; &amp; &quot;x&quot;')
   })

@@ -4,7 +4,7 @@ import { QUANTITY_DIMENSIONS, type QuantityCode } from '../../features/measureme
 import { formatRate, parseRateInput } from '../../features/pricing/money'
 import { EMPTY_FILTER, RULE_QUANTITY_CODES, validateRule, type OpeningKind, type PricingRule, type PricingRuleFields } from '../../features/pricing/rules'
 import { searchItems } from '../../features/pricing/search'
-import { fr } from '../../i18n/fr'
+import { measurementsQuantitiesTexts, measurementsLayerMaterialsTexts } from '../../i18n/labels'
 import { useT } from '../../i18n/useT'
 import { usePricingStore } from '../../stores/pricingStore'
 import type { WallMaterial } from '../../types/document'
@@ -96,7 +96,7 @@ export default function RuleDialog({ rule, onClose }: { rule: PricingRule | null
           >
             {RULE_QUANTITY_CODES.map((code) => (
               <option key={code} value={code}>
-                {fr.measurements.quantities.codes[code]} ({t(`pricing.rules.unit.${QUANTITY_DIMENSIONS[code]}`)})
+                {measurementsQuantitiesTexts.codes[code]} ({t(`pricing.rules.unit.${QUANTITY_DIMENSIONS[code]}`)})
               </option>
             ))}
           </select>
@@ -113,7 +113,7 @@ export default function RuleDialog({ rule, onClose }: { rule: PricingRule | null
                 <option value="">{t('pricing.rules.field.any')}</option>
                 {WALL_MATERIALS.map((m) => (
                   <option key={m} value={m}>
-                    {fr.materials.walls[m]}
+                    {t(`materials.walls.${m}`)}
                   </option>
                 ))}
               </select>
@@ -126,7 +126,7 @@ export default function RuleDialog({ rule, onClose }: { rule: PricingRule | null
                 onChange={(event) => patchFilter({ layerMaterial: event.target.value || null })}
               >
                 <option value="">{t('pricing.rules.field.any')}</option>
-                {Object.entries(fr.measurements.layerMaterials).map(([key, label]) => (
+                {Object.entries(measurementsLayerMaterialsTexts).map(([key, label]) => (
                   <option key={key} value={key}>
                     {label}
                   </option>

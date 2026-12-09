@@ -31,8 +31,9 @@ import { settleScene } from '../features/scene/settle'
 import { pascalLevelSymbols } from '../features/scene/view/levelPlanSymbols'
 import { readPlan } from '../features/scene/view/planReading'
 import { generatePlan } from '../features/testing/planGenerator'
-import { EXECUTION_LABELS } from '../i18n/dimensioningLabels'
-import { fr } from '../i18n/fr'
+import { EXECUTION_LABELS } from '../i18n/labels'
+import { t } from '../i18n/t'
+import { viewsTexts, measurementsCsvTexts, measurementsClientTexts } from '../i18n/labels'
 import type { FabricsDocument, Project } from '../types/document'
 
 const NOW = new Date('2026-11-30T00:00:00Z')
@@ -71,18 +72,18 @@ describe.each(PROJECTS)('dossier de revue $key', ({ key, name, document }) => {
         const plan = levelPlanDrawing(model, level, font, (f) => planOverlay(view, level.id, 'execution', EXECUTION_LABELS, f), pascalLevelSymbols(scene.nodes, level.id))
         if (!plan) break
         const metres = building.levels.find((entry) => entry.level.id === level.id)?.measurements
-        const drawing = metres ? withAreaTable(plan, levelAreaTable(metres, level.name, fr.views.areaTable), font) : plan
+        const drawing = metres ? withAreaTable(plan, levelAreaTable(metres, level.name, viewsTexts.areaTable), font) : plan
         for (const format of SHEETS) {
           const sheet = sheetSize(format, 'landscape')
           const placement = planPdfPlacement({ width: drawing.width, height: drawing.height }, sheet, scale)
           if (!placement.fits) continue
           const blob = await buildDrawingPdf(drawing, sheet, placement.rect, scale, {
             projectName: name,
-            subtitle: fr.views.levelPlan(level.name),
+            subtitle: t('views.levelPlan', { name: level.name }),
             fields: [
-              { label: fr.export.cartouche.scaleLabel, value: fr.export.cartouche.scale(scale) },
-              { label: fr.export.cartouche.dateLabel, value: DATE_TEXT },
-              { label: fr.export.cartouche.sheetLabel, value: format.toUpperCase() },
+              { label: t('export.cartouche.scaleLabel'), value: t('export.cartouche.scale', { scale }) },
+              { label: t('export.cartouche.dateLabel'), value: DATE_TEXT },
+              { label: t('export.cartouche.sheetLabel'), value: format.toUpperCase() },
             ],
           })
           await save(`${dir}/${String(index + 1).padStart(2, '0')}-plan-${level.name}-1-${scale}-${format}.pdf`, blob)
@@ -99,21 +100,21 @@ describe.each(PROJECTS)('dossier de revue $key', ({ key, name, document }) => {
       const client = version === 'client'
       const { building: b, furniture, quantities } = prepareMetres(project, { scope: 'building', includeFurniture: !client, activeLevelId: null })
       const tables = metresTables(b, furniture, version, 'building', quantities)
-      const meta = client && fr.measurements.csv.meta ? clientMetaLabels(fr.measurements.csv.meta, fr.measurements.client) : fr.measurements.csv.meta
-      const title = client ? fr.measurements.client.pdfTitle : fr.measurements.pdf.title
+      const meta = client && measurementsCsvTexts.meta ? clientMetaLabels(measurementsCsvTexts.meta, measurementsClientTexts) : measurementsCsvTexts.meta
+      const title = client ? t('measurements.client.pdfTitle') : t('measurements.pdf.title')
       const pdf = await buildMetresPdf(tables, sheetSize('a4', 'landscape'), {
         title,
         units: `${meta?.units ?? ''} : ${meta?.unitsValue ?? ''}`,
-        note: client ? fr.measurements.client.pdfNote : (meta?.noteValue ?? ''),
-        continued: fr.measurements.pdf.continued,
+        note: client ? t('measurements.client.pdfNote') : (meta?.noteValue ?? ''),
+        continued: t('measurements.pdf.continued'),
         cartouche: {
           projectName: name,
           subtitle: title,
-          dateLabel: fr.measurements.pdf.dateLabel,
+          dateLabel: t('measurements.pdf.dateLabel'),
           date: DATE_TEXT,
-          sheetLabel: fr.measurements.pdf.sheetLabel,
+          sheetLabel: t('measurements.pdf.sheetLabel'),
           sheet: 'A4',
-          pageLabel: fr.measurements.pdf.pageLabel,
+          pageLabel: t('measurements.pdf.pageLabel'),
         },
       })
       await save(`${dir}/metres-${version}.pdf`, pdf)
@@ -133,7 +134,7 @@ describe.each(PROJECTS)('dossier de revue $key', ({ key, name, document }) => {
     }
 
     // IFC4 (exportateur de Pascal et ajouts de Fabrics), à ouvrir dans une visionneuse IFC.
-    const { ifc } = buildFabricsIfc(scene, { projectName: name, labels: { levelSlab: fr.export.ifc.levelSlab }, timestamp: NOW })
+    const { ifc } = buildFabricsIfc(scene, { projectName: name, labels: { levelSlab: t('export.ifc.levelSlab') }, timestamp: NOW })
     await save(`${dir}/${key}.ifc`, ifc)
   }, 300_000)
 })

@@ -12,7 +12,7 @@ import { rememberCreated } from '../features/persistence/justCreated'
 import { repository } from '../features/persistence/repository'
 import type { ProjectRepository, ProjectSummary } from '../features/persistence/types'
 import type { Project } from '../types/document'
-import { fr } from '../i18n/fr'
+import { t } from '../i18n/t'
 
 interface ProjectsState {
   projects: ProjectSummary[]
@@ -99,7 +99,7 @@ export function createProjectsStore(repo: ProjectRepository) {
         if (!source) return null
         const copy = duplicateProject(
           source,
-          uniqueName(`${displayProjectName(source)} ${fr.projects.copySuffix}`, takenNames()),
+          uniqueName(`${displayProjectName(source)} ${t('projects.copySuffix')}`, takenNames()),
         )
         await repo.save(copy)
         await get().refresh()

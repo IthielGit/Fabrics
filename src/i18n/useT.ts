@@ -1,8 +1,8 @@
 import { usePascalI18n } from '@fabrics/core/i18n'
 import { useMemo } from 'react'
-import type { FabricsMessageId } from './fabricsMessages'
+import type { MessageId, MessageValues } from './t'
 
-export type Translate = (id: FabricsMessageId, values?: Record<string, string | number>) => string
+export type Translate = (id: MessageId, values?: MessageValues) => string
 
 /** `const t = useT()` puis `t('home.title')` ; `t('home.noSearchResult', { query })` pour une variable. */
 export function useT(): Translate {

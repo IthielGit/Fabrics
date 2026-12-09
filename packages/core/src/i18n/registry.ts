@@ -6,6 +6,7 @@ import {
   setupI18n,
   type Values,
 } from '@lingui/core'
+import { compileMessage } from '@lingui/message-utils/compileMessage'
 import { messages as englishFormattingFallback } from './english-formatting-fallback'
 
 /** @experimental Unreleased API; signatures may change before the first i18n release. */
@@ -115,6 +116,9 @@ export class PascalI18n {
     this.locale = canonicalLocale(initialLocale)
     this.i18n = setupI18n()
     this.englishI18n = setupI18n()
+    // Texte absent du catalogue : le texte anglais d'origine écrit dans le code (`message`) est compilé
+    // à la volée (il n'y a plus de catalogue anglais, ADR 0008 D86 : un seul catalogue, en français).
+    this.englishI18n.setMessagesCompiler(compileMessage)
     this.refresh(false)
   }
 

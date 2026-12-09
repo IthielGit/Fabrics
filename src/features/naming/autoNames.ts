@@ -1,5 +1,5 @@
 import type { CanvasElement, OpeningElement, RoomElement, WallElement } from '../../types/document'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { wallSegment, wallSegmentCount } from '../geometry/openings'
 import { polygonArea, polygonCentroid, toPoints } from '../geometry/polygon'
 import type { Point } from '../geometry/viewport'
@@ -33,13 +33,13 @@ export interface AutoNameLabels {
 }
 
 export const DEFAULT_AUTO_NAME_LABELS: AutoNameLabels = {
-  wall: fr.elements.wall,
-  door: fr.elements.door,
-  window: fr.elements.window,
-  bay: fr.elements.bay,
-  exteriorWall: fr.naming.exteriorWall,
-  isolatedWall: fr.naming.isolatedWall,
-  unnamedRoom: fr.elements.room,
+  wall: t('elements.wall'),
+  door: t('elements.door'),
+  window: t('elements.window'),
+  bay: t('elements.bay'),
+  exteriorWall: t('naming.exteriorWall'),
+  isolatedWall: t('naming.isolatedWall'),
+  unnamedRoom: t('elements.room'),
 }
 
 /** Distance (mm) au-delà de la face du mur où l'on cherche la pièce. */

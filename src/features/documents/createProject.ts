@@ -1,4 +1,4 @@
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import type { FabricsDocument, PlanSettings, Project } from '../../types/document'
 import { buildExampleElements } from './examplePlan'
 import { buildLargeHouseElements } from './largeHousePlan'
@@ -56,7 +56,7 @@ export function createPlanProject(name: string, now: Date = new Date()): Project
     page: { ...PLAN_PAGE, background: '#ffffff' },
     elements: [],
     plan: { ...DEFAULT_PLAN_SETTINGS },
-    levels: [createLevel(fr.levels.groundFloor, 0)],
+    levels: [createLevel(t('levels.groundFloor'), 0)],
   }
   return newProject('plan', name, document, now)
 }
@@ -70,9 +70,9 @@ const EXAMPLE_LEVEL_HEIGHT = 2700
  * tout de suite les métrés, la 3D et les exports sur un cas réaliste.
  */
 export function createExamplePlanProject(now: Date = new Date()): Project {
-  const project = createPlanProject(fr.examplePlan.name, now)
+  const project = createPlanProject(t('examplePlan.name'), now)
   const ground = { ...project.document.levels![0], height: EXAMPLE_LEVEL_HEIGHT }
-  const upper = createLevel(fr.levels.floorName(1), ground.elevation + ground.height, ground.height, ground.slabThickness)
+  const upper = createLevel(t('levels.floorName', { n: 1 }), ground.elevation + ground.height, ground.height, ground.slabThickness)
   project.document.levels = [ground, upper]
   project.document.elements = buildExampleElements({
     levels: project.document.levels,
@@ -88,13 +88,13 @@ export function createExamplePlanProject(now: Date = new Date()): Project {
  * véranda, terrasses et piscine.
  */
 export function createLargeHouseProject(now: Date = new Date()): Project {
-  const project = createPlanProject(fr.largeHouse.name, now)
+  const project = createPlanProject(t('largeHouse.name'), now)
   // Format de page « Bâtiment » (40 × 30 m) : la maison, le garage, la véranda et la piscine y tiennent.
   project.document.page = { ...project.document.page, width: 40000, height: 30000 }
   const levels = [{ ...project.document.levels![0], height: EXAMPLE_LEVEL_HEIGHT }]
   for (let n = 1; n <= 3; n++) {
     const below = levels[n - 1]
-    levels.push(createLevel(fr.largeHouse.floorName(n), below.elevation + below.height, below.height, below.slabThickness))
+    levels.push(createLevel(t('largeHouse.floorName', { n }), below.elevation + below.height, below.height, below.slabThickness))
   }
   project.document.levels = levels
   project.document.elements = buildLargeHouseElements({

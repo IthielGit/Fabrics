@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest'
 import rdc from '../../../fixtures/ROOMIT-RDC/spec.json'
 import r1 from '../../../fixtures/ROOMIT-R1/spec.json'
-import { fr } from '../../i18n/fr'
+import { viewsTexts, measurementsCsvTexts } from '../../i18n/labels'
 import { buildBuildingModel } from '../building/model'
 import { levelPlanDrawing } from '../building/views/drawing'
 import { openingSchedule, roomSchedule, scheduleDrawing } from '../building/views/schedule'
@@ -17,7 +17,7 @@ import { readPlan } from './view/planReading'
 const scene = fixtureBuildingScene([rdc, r1] as unknown as FixtureSpec[])
 const view = readPlan(scene)
 const building = computeBuildingMeasurements(view)
-const labels = { ...fr.views.schedule, kinds: fr.measurements.csv.kinds, styles: fr.measurements.csv.styles }
+const labels = { ...viewsTexts.schedule, kinds: measurementsCsvTexts.kinds, styles: measurementsCsvTexts.styles }
 
 describe('ROOMIT : nomenclatures', () => {
   it('menuiseries : une ligne par type identique, quantités = toutes les ouvertures des deux niveaux', () => {
@@ -51,7 +51,7 @@ describe('ROOMIT : plan de plafond du R+1', () => {
   it('nom, « HSP 288 » par pièce ; pas de mobilier ; sans conflit de texte', () => {
     const level = view.levels!.find((l) => l.id === 'R1')!
     const metres = building.levels.find((l) => l.level.id === 'R1')!.measurements
-    const d = levelPlanDrawing(buildBuildingModel(view), level, 125, (f) => ceilingPlanOverlay(view, 'R1', metres, fr.views.ceiling, f))!
+    const d = levelPlanDrawing(buildBuildingModel(view), level, 125, (f) => ceilingPlanOverlay(view, 'R1', metres, viewsTexts.ceiling, f))!
     const texts = d.texts.map((t) => t.text)
     expect(texts.filter((t) => t === 'HSP 288')).toHaveLength(11)
     expect(texts).toContain('Suite parentale')

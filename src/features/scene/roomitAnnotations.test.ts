@@ -6,8 +6,8 @@
 import { describe, expect, it } from 'vitest'
 import rdc from '../../../fixtures/ROOMIT-RDC/spec.json'
 import r1 from '../../../fixtures/ROOMIT-R1/spec.json'
-import { EXECUTION_LABELS } from '../../i18n/dimensioningLabels'
-import { fr } from '../../i18n/fr'
+import { EXECUTION_LABELS } from '../../i18n/labels'
+import { t } from '../../i18n/t'
 import { buildBuildingModel } from '../building/model'
 import { levelPlanDrawing, PAPER_TEXT_MM } from '../building/views/drawing'
 import { roofPlanDrawing } from '../building/views/roofPlan'
@@ -41,7 +41,7 @@ describe('ROOMIT à 1:50 : aucun conflit d’annotations', () => {
 
   it('plan de toiture', () => {
     const plan = pascalRoofPlan(scene.nodes, 'R1')!
-    const d = roofPlanDrawing(plan, { slope: fr.views.roofSlope }, font, [
+    const d = roofPlanDrawing(plan, { slope: (percent: number) => t('views.roofSlope', { percent: percent.toLocaleString('fr-FR', { maximumFractionDigits: 1 }) }) }, font, [
       pascalRoofStairSymbols(scene.nodes, 'R1'),
       (f) => annotationGraphics({ dimensions: roofChains(plan.outlines), labels: [] }, f),
     ])!

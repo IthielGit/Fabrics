@@ -2,7 +2,7 @@ import clsx from 'clsx'
 import { Check, ChevronDown, Ruler } from 'lucide-react'
 import { useCallback, useRef, useState } from 'react'
 import type { DimensioningMode } from '../../features/dimensioning/types'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useEditorStore } from '../../stores/editorStore'
 import { MENU_LIST, MENU_TRIGGER, menuItemClass } from '../ui/menuStyles'
 import { useDismiss } from './useDismiss'
@@ -31,19 +31,19 @@ export default function DimensioningSelector() {
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
-        title={fr.dimensioning.title}
+        title={t('dimensioning.title')}
         onClick={() => setOpen((value) => !value)}
         className={MENU_TRIGGER}
       >
         <Ruler size={16} aria-hidden className="text-slate-500" />
-        <span className="text-slate-500 max-sm:sr-only">{fr.dimensioning.label}</span>
+        <span className="text-slate-500 max-sm:sr-only">{t('dimensioning.label')}</span>
         <span className={clsx('font-medium', mode !== 'none' ? 'text-indigo-700' : 'text-slate-900')}>
-          {fr.dimensioning.modes[mode]}
+          {t(`dimensioning.modes.${mode}`)}
         </span>
         <ChevronDown size={14} aria-hidden className="text-slate-500" />
       </button>
       {open && (
-        <div role="menu" aria-label={fr.dimensioning.label} className={MENU_LIST}>
+        <div role="menu" aria-label={t('dimensioning.label')} className={MENU_LIST}>
           {MODES.map((value) => (
             <button
               key={value}
@@ -56,7 +56,7 @@ export default function DimensioningSelector() {
               }}
               className={menuItemClass(mode === value)}
             >
-              {fr.dimensioning.modes[value]}
+              {t(`dimensioning.modes.${value}`)}
               {mode === value && <Check size={14} aria-hidden />}
             </button>
           ))}

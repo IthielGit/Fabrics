@@ -10,12 +10,8 @@
 // idempotent under HMR.
 import '../lib/bootstrap'
 import { createI18n, defaultI18n, PascalI18nProvider } from '@fabrics/core'
-import { registerBundledLocales } from '@fabrics/editor/locales'
 import { type ReactNode, useEffect, useMemo } from 'react'
-import { registerDevLocales } from '@/lib/dev-locales'
 
-registerBundledLocales()
-registerDevLocales()
 
 export function ClientBootstrap({
   children,

@@ -3,7 +3,7 @@ import { Fragment, useState } from 'react'
 import { formatQuantity, type Estimate, type EstimateLine } from '../../features/pricing/estimate'
 import { formatAriary, formatRate } from '../../features/pricing/money'
 import type { PricingRule, QuantityOverride } from '../../features/pricing/rules'
-import { fr } from '../../i18n/fr'
+import { measurementsQuantitiesTexts } from '../../i18n/labels'
 import { useT } from '../../i18n/useT'
 import { LINK_BUTTON } from './styles'
 
@@ -20,8 +20,8 @@ const NUM = `${CELL} whitespace-nowrap text-right tabular-nums`
 
 /** Code de quantité lisible d'une source (« Surface nette (une face) »). */
 function quantityLabel(quantityKey: string): string {
-  const code = quantityKey.split(':')[1] as keyof typeof fr.measurements.quantities.codes
-  return fr.measurements.quantities.codes[code] ?? code
+  const code = quantityKey.split(':')[1] as keyof typeof measurementsQuantitiesTexts.codes
+  return measurementsQuantitiesTexts.codes[code] ?? code
 }
 
 /** Lignes du DQE par lot : poste, quantité dans l'unité du poste (D23-17), prix de vente, montant, origine. */

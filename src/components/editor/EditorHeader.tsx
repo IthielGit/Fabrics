@@ -13,7 +13,7 @@ import { Link } from 'react-router'
 import { commentsAvailable } from '../../features/comments/commentsApi'
 import { buildThreads, countOpenThreads } from '../../features/comments/commentsLogic'
 import { versionsAvailable } from '../../features/versions/versionsApi'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useAuthStore } from '../../stores/authStore'
 import { useCollabStore } from '../../stores/collabStore'
 import { useCommentsStore } from '../../stores/commentsStore'
@@ -99,13 +99,13 @@ export default function EditorHeader({ isOwner = true }: EditorHeaderProps) {
   return (
     <header className="flex h-12 shrink-0 items-center gap-1 border-b border-slate-200 bg-white px-2 sm:px-3">
       {/* Projet : retour, nom (modifiable sur place), état d'enregistrement et de collaboration. */}
-      <Link to="/" title={fr.editor.backToHome} aria-label={fr.editor.backToHome} className={ICON_BUTTON}>
+      <Link to="/" title={t('editor.backToHome')} aria-label={t('editor.backToHome')} className={ICON_BUTTON}>
         <ArrowLeft size={18} aria-hidden="true" />
       </Link>
 
       <input
-        aria-label={fr.projects.nameLabel}
-        title={fr.editor.renameHint}
+        aria-label={t('projects.nameLabel')}
+        title={t('editor.renameHint')}
         value={draftName ?? projectName}
         maxLength={200}
         onFocus={(event) => {
@@ -136,8 +136,8 @@ export default function EditorHeader({ isOwner = true }: EditorHeaderProps) {
           type="button"
           onClick={undo}
           disabled={!canUndo}
-          title={`${fr.editor.undo} (Ctrl+Z)`}
-          aria-label={fr.editor.undo}
+          title={`${t('editor.undo')} (Ctrl+Z)`}
+          aria-label={t('editor.undo')}
           className={ICON_BUTTON}
         >
           <Undo2 size={18} aria-hidden="true" />
@@ -146,8 +146,8 @@ export default function EditorHeader({ isOwner = true }: EditorHeaderProps) {
           type="button"
           onClick={redo}
           disabled={!canRedo}
-          title={`${fr.editor.redo} (Ctrl+Maj+Z)`}
-          aria-label={fr.editor.redo}
+          title={`${t('editor.redo')} (Ctrl+Maj+Z)`}
+          aria-label={t('editor.redo')}
           className={ICON_BUTTON}
         >
           <Redo2 size={18} aria-hidden="true" />
@@ -163,8 +163,8 @@ export default function EditorHeader({ isOwner = true }: EditorHeaderProps) {
               setSidePanelOpen(true)
             }}
             aria-pressed={commentsShown}
-            title={openThreads > 0 ? fr.comments.headerButtonCount(openThreads) : fr.comments.headerButton}
-            aria-label={openThreads > 0 ? fr.comments.headerButtonCount(openThreads) : fr.comments.headerButton}
+            title={openThreads > 0 ? t('comments.headerButtonCount', { count: openThreads }) : t('comments.headerButton')}
+            aria-label={openThreads > 0 ? t('comments.headerButtonCount', { count: openThreads }) : t('comments.headerButton')}
             className={clsx(HEADER_CONTROL, 'mr-1 px-2', commentsShown && PRESSED)}
           >
             <MessageSquare size={18} aria-hidden="true" />
@@ -179,22 +179,22 @@ export default function EditorHeader({ isOwner = true }: EditorHeaderProps) {
           </button>
         )}
         {isOwner && signedIn && (
-          <Button onClick={() => setShareOpen(true)} className={clsx(ACTION_BUTTON, 'mr-1.5')} aria-label={fr.share.open}>
+          <Button onClick={() => setShareOpen(true)} className={clsx(ACTION_BUTTON, 'mr-1.5')} aria-label={t('share.open')}>
             <Share2 size={16} aria-hidden="true" />
-            <span className="max-sm:sr-only">{fr.share.open}</span>
+            <span className="max-sm:sr-only">{t('share.open')}</span>
           </Button>
         )}
-        <Button variant="primary" onClick={() => setExportOpen(true)} className={ACTION_BUTTON} aria-label={fr.export.open}>
+        <Button variant="primary" onClick={() => setExportOpen(true)} className={ACTION_BUTTON} aria-label={t('export.open')}>
           <Download size={16} aria-hidden="true" />
-          <span className="max-sm:sr-only">{fr.export.open}</span>
+          <span className="max-sm:sr-only">{t('export.open')}</span>
         </Button>
 
         {/* Petit écran : le panneau de droite devient un tiroir, ouvert par ce bouton, du même côté. */}
         <button
           type="button"
           onClick={() => setSidePanelOpen(true)}
-          title={fr.sidePanel.open}
-          aria-label={fr.sidePanel.open}
+          title={t('sidePanel.open')}
+          aria-label={t('sidePanel.open')}
           className={clsx(ICON_BUTTON, 'ml-1 lg:hidden')}
         >
           <PanelRight size={18} aria-hidden="true" />

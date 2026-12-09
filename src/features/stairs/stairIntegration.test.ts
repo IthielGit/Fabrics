@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fr } from '../../i18n/fr'
+import { measurementsCsvTexts } from '../../i18n/labels'
 import type { Level, StairElement } from '../../types/document'
 import { buildBuildingModel } from '../building/model'
 import { createStairElement } from '../documents/elements'
@@ -57,7 +57,7 @@ describe('métrés des escaliers', () => {
   it('CSV : tableau « Escaliers » avec les remarques', () => {
     const elements = [stairOn('straight', { length: 3500 }), { ...stairOn('l', { length: 1000, length2: 1000 }), name: 'Escalier 2' }]
     const building = computeBuildingMeasurements({ elements, levels: [GROUND, UPPER] })
-    const csv = measurementsToCsv(building, fr.measurements.csv)
+    const csv = measurementsToCsv(building, measurementsCsvTexts)
     expect(csv).toContain('Escaliers')
     expect(csv).toContain('Rez-de-chaussée;Escalier 1;Droit;100;15;18;14;25;')
     expect(csv).toContain('Escalier 2;En L;100;15;18;14;14,3;Trop court : 350 cm nécessaires')

@@ -2,14 +2,6 @@
 // own shells on top of `@fabrics/editor` (community-app, embedders)
 // don't have to learn three separate package imports. The canonical
 // definitions still live in `@fabrics/core` / `@fabrics/viewer`.
-import { registerCompiledMessages as registerEditorMessages } from '@fabrics/core'
-import { messages as editorEnglishMessages } from './i18n/locales/en/messages'
-
-// Published-package consumers need compiled English too: Lingui cannot
-// interpolate a raw fallback literal in production. Other bundled locales
-// remain explicitly host-registered through `@fabrics/editor/locales`.
-registerEditorMessages('en', '', editorEnglishMessages)
-
 export {
   type ApplySceneSnapshotOptions,
   acquireSceneReadOnlyLease,

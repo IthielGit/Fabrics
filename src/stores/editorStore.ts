@@ -11,7 +11,7 @@ import { cloneElements, duplicateOffset } from '../features/documents/elements'
 import { copyToClipboard, takePasteCopies } from '../features/documents/clipboard'
 import { clampPageDimension } from '../features/documents/pageSize'
 import { moveElementToSlot, sameOrder, stepElement } from '../features/documents/layers'
-import { fr } from '../i18n/fr'
+import { t } from '../i18n/t'
 import type { Guide } from '../features/geometry/guides'
 import { translateElement } from '../features/geometry/transform'
 import { fitToScreen, type Size } from '../features/geometry/viewport'
@@ -519,7 +519,7 @@ export const useEditorStore = create<EditorState>()((set, get) => {
       if (!project) return
       const result = takePasteCopies(project.document.unit)
       if (result.status === 'unit-mismatch') {
-        set({ notice: fr.notices.pasteUnitMismatch })
+        set({ notice: t('notices.pasteUnitMismatch') })
         return
       }
       if (result.status !== 'ok') return

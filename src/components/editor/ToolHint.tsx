@@ -1,6 +1,7 @@
 import { ChevronDown, ChevronUp } from 'lucide-react'
 import { useState } from 'react'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
+import { hintsTexts } from '../../i18n/labels'
 import { useEditorStore } from '../../stores/editorStore'
 
 /**
@@ -11,7 +12,7 @@ export default function ToolHint() {
   const tool = useEditorStore((state) => state.activeTool)
   const [tipsOpen, setTipsOpen] = useState(false)
   const hint: { readonly main: string; readonly tips: readonly string[] } | null =
-    tool === 'comment' ? fr.hints.comment : null
+    tool === 'comment' ? hintsTexts.comment : null
   if (!hint) return null
 
   const Chevron = tipsOpen ? ChevronDown : ChevronUp
@@ -33,7 +34,7 @@ export default function ToolHint() {
             onClick={() => setTipsOpen((open) => !open)}
             className="pointer-events-auto flex shrink-0 items-center gap-1 rounded border border-slate-500 px-1.5 py-0.5 hover:bg-slate-700"
           >
-            {tipsOpen ? fr.hints.tipsHide : fr.hints.tipsShow}
+            {tipsOpen ? t('hints.tipsHide') : t('hints.tipsShow')}
             <Chevron size={12} aria-hidden="true" />
           </button>
         )}

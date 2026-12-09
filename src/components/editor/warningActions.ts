@@ -1,6 +1,6 @@
 import { warningFocusBox } from '../../features/measurements/warningFocus'
 import type { MetresWarning } from '../../features/measurements/warnings'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { withRoomOutline, withWallPointMoved } from '../../features/scene/sceneEdits'
 import { getActivePlanLevelId } from '../../pascal/planLevel'
 import { editPlanScene, useEditorStore } from '../../stores/editorStore'
@@ -41,10 +41,9 @@ export function canFixWarning(warning: MetresWarning): boolean {
 
 /** Libellé du bouton de correction et son infobulle. */
 export function fixButtonText(warning: MetresWarning): { label: string; hint: string } {
-  const t = fr.measurements.warnings
-  if (warning.kind === 'wallGap') return { label: t.fixGap, hint: t.fixGapHint }
-  if (warning.kind === 'coverageGap' || warning.kind === 'coverageOverflow') return { label: t.fixRoom, hint: t.fixRoomHint }
-  return { label: t.fixOverlap, hint: t.fixOverlapHint }
+  if (warning.kind === 'wallGap') return { label: t('measurements.warnings.fixGap'), hint: t('measurements.warnings.fixGapHint') }
+  if (warning.kind === 'coverageGap' || warning.kind === 'coverageOverflow') return { label: t('measurements.warnings.fixRoom'), hint: t('measurements.warnings.fixRoomHint') }
+  return { label: t('measurements.warnings.fixOverlap'), hint: t('measurements.warnings.fixOverlapHint') }
 }
 
 /** Applique la correction proposée (annulable avec Ctrl+Z) ; le contrôle se recalcule tout seul. */
@@ -55,12 +54,12 @@ export function fixWarning(warning: MetresWarning): void {
     if (!fix) return
     // La correction est écrite dans la scène du plan (U5a).
     editPlanScene((scene) => withRoomOutline(scene, fix.roomId, fix.points))
-    state.setNotice(fr.measurements.warnings.roomFixed, 'success')
+    state.setNotice(t('measurements.warnings.roomFixed'), 'success')
     return
   }
   if (warning.kind !== 'wallGap' && warning.kind !== 'wallOverlap') return
   const { fix } = warning
   if (!fix) return
   editPlanScene((scene) => withWallPointMoved(scene, fix.wallId, fix.pointIndex, fix.to))
-  state.setNotice(fr.measurements.warnings.fixed, 'success')
+  state.setNotice(t('measurements.warnings.fixed'), 'success')
 }

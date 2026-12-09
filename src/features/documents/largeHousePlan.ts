@@ -1,4 +1,4 @@
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import type { CanvasElement, Level, OpeningElement, WallElement } from '../../types/document'
 import { defaultStairLengths, stairSize } from '../stairs/stairs'
 import {
@@ -75,18 +75,17 @@ interface LevelLayout {
 }
 
 function layouts(): LevelLayout[] {
-  const t = fr.largeHouse
   return [
     {
       leftSplit: false,
       rooms: [
-        [t.living, LEFT_WHOLE],
-        [t.hall, MIDDLE],
-        [t.kitchen, RIGHT_TOP],
-        [t.laundry, box(11600, 8900, 13500, 13600)],
-        [t.wc, box(13700, 8900, 15600, 13600)],
-        [t.garage, GARAGE],
-        [t.veranda, VERANDA],
+        [t('largeHouse.living'), LEFT_WHOLE],
+        [t('largeHouse.hall'), MIDDLE],
+        [t('largeHouse.kitchen'), RIGHT_TOP],
+        [t('largeHouse.laundry'), box(11600, 8900, 13500, 13600)],
+        [t('largeHouse.wc'), box(13700, 8900, 15600, 13600)],
+        [t('largeHouse.garage'), GARAGE],
+        [t('largeHouse.veranda'), VERANDA],
       ],
       furniture: [
         // Séjour : salon au nord, repas au sud.
@@ -149,11 +148,11 @@ function layouts(): LevelLayout[] {
     {
       leftSplit: true,
       rooms: [
-        [t.bedroom1, LEFT_TOP],
-        [t.bedroom2, LEFT_BOTTOM],
-        [t.landing, MIDDLE],
-        [t.bedroom3, RIGHT_TOP],
-        [t.bathroom, RIGHT_BOTTOM],
+        [t('largeHouse.bedroom1'), LEFT_TOP],
+        [t('largeHouse.bedroom2'), LEFT_BOTTOM],
+        [t('largeHouse.landing'), MIDDLE],
+        [t('largeHouse.bedroom3'), RIGHT_TOP],
+        [t('largeHouse.bathroom'), RIGHT_BOTTOM],
       ],
       furniture: [
         // Chambre 1
@@ -196,11 +195,11 @@ function layouts(): LevelLayout[] {
     {
       leftSplit: true,
       rooms: [
-        [t.suite, LEFT_TOP],
-        [t.kidsRoom, LEFT_BOTTOM],
-        [t.landing, MIDDLE],
-        [t.suiteBathroom, RIGHT_TOP],
-        [t.bedroom5, RIGHT_BOTTOM],
+        [t('largeHouse.suite'), LEFT_TOP],
+        [t('largeHouse.kidsRoom'), LEFT_BOTTOM],
+        [t('largeHouse.landing'), MIDDLE],
+        [t('largeHouse.suiteBathroom'), RIGHT_TOP],
+        [t('largeHouse.bedroom5'), RIGHT_BOTTOM],
       ],
       furniture: [
         // Suite parentale
@@ -228,10 +227,10 @@ function layouts(): LevelLayout[] {
     {
       leftSplit: false,
       rooms: [
-        [t.playroom, LEFT_WHOLE],
-        [t.landing, MIDDLE],
-        [t.office, RIGHT_TOP],
-        [t.guestRoom, RIGHT_BOTTOM],
+        [t('largeHouse.playroom'), LEFT_WHOLE],
+        [t('largeHouse.landing'), MIDDLE],
+        [t('largeHouse.office'), RIGHT_TOP],
+        [t('largeHouse.guestRoom'), RIGHT_BOTTOM],
       ],
       furniture: [
         // Salle de jeux
@@ -271,7 +270,6 @@ export interface LargeHouseBuildInput {
 
 /** Éléments des quatre niveaux, du toit, des cotes et de la ligne de coupe. */
 export function buildLargeHouseElements({ levels, thickness, height }: LargeHouseBuildInput): CanvasElement[] {
-  const t = fr.largeHouse
   const outline = [X0, Y0, X1, Y0, X1, Y1, X0, Y1, X0, Y0]
   const names = new Map<string, number>()
   const elements: CanvasElement[] = []
@@ -281,20 +279,20 @@ export function buildLargeHouseElements({ levels, thickness, height }: LargeHous
     const isGround = index === 0
     const isTop = index === levels.length - 1
     const wall = (name: string, points: number[]): WallElement => createWallElement(name, points, thickness, height)
-    const outer: WallElement = { ...wall(t.outerWall, outline), material: 'masonry' }
-    const left = wall(t.partition, [LEFT_X, Y0, LEFT_X, Y1])
-    const right = wall(t.partition, [RIGHT_X, Y0, RIGHT_X, Y1])
-    const walls = [outer, left, right, wall(t.partition, [RIGHT_X, MID_Y, X1, MID_Y])]
-    if (layout.leftSplit) walls.push(wall(t.partition, [X0, MID_Y, LEFT_X, MID_Y]))
-    const wcWall = isGround ? wall(t.partition, [WC_X, MID_Y, WC_X, Y1]) : null
+    const outer: WallElement = { ...wall(t('largeHouse.outerWall'), outline), material: 'masonry' }
+    const left = wall(t('largeHouse.partition'), [LEFT_X, Y0, LEFT_X, Y1])
+    const right = wall(t('largeHouse.partition'), [RIGHT_X, Y0, RIGHT_X, Y1])
+    const walls = [outer, left, right, wall(t('largeHouse.partition'), [RIGHT_X, MID_Y, X1, MID_Y])]
+    if (layout.leftSplit) walls.push(wall(t('largeHouse.partition'), [X0, MID_Y, LEFT_X, MID_Y]))
+    const wcWall = isGround ? wall(t('largeHouse.partition'), [WC_X, MID_Y, WC_X, Y1]) : null
     if (wcWall) walls.push(wcWall)
     // Garage et véranda : murs en U qui s'appuient sur le mur extérieur de la maison.
     // Garage : segments 0 nord, 1 est, 2 sud. Véranda : segments 0 ouest, 1 sud, 2 est.
     const garageWall: WallElement | null = isGround
-      ? { ...wall(t.garageWall, [X1, Y0, GARAGE_X, Y0, GARAGE_X, GARAGE_Y, X1, GARAGE_Y]), material: 'brick' }
+      ? { ...wall(t('largeHouse.garageWall'), [X1, Y0, GARAGE_X, Y0, GARAGE_X, GARAGE_Y, X1, GARAGE_Y]), material: 'brick' }
       : null
     const verandaWall: WallElement | null = isGround
-      ? { ...wall(t.verandaWall, [X0, Y1, X0, VERANDA_Y, VERANDA_X, VERANDA_Y, VERANDA_X, Y1]), material: 'masonry' }
+      ? { ...wall(t('largeHouse.verandaWall'), [X0, Y1, X0, VERANDA_Y, VERANDA_X, VERANDA_Y, VERANDA_X, Y1]), material: 'masonry' }
       : null
     if (garageWall) walls.push(garageWall)
     if (verandaWall) walls.push(verandaWall)
@@ -309,7 +307,7 @@ export function buildLargeHouseElements({ levels, thickness, height }: LargeHous
     ): OpeningElement => {
       counts[kind] += 1
       return {
-        ...createOpeningElement(kind, `${fr.elements[kind]} ${counts[kind]}`, {
+        ...createOpeningElement(kind, `${t(`elements.${kind}`)} ${counts[kind]}`, {
           wallId: host.id,
           segmentIndex,
           offset,
@@ -377,38 +375,38 @@ export function buildLargeHouseElements({ levels, thickness, height }: LargeHous
     const rooms = layout.rooms.map(([name, points]) => createRoomElement(name, points))
     const platforms = isGround
       ? [
-          { ...createPlatformElement(t.terrace, TERRACE, TERRACE_ELEVATION), fill: WOOD_DECK },
-          { ...createPlatformElement(t.poolDeck, POOL_DECK, TERRACE_ELEVATION), fill: STONE_DECK },
+          { ...createPlatformElement(t('largeHouse.terrace'), TERRACE, TERRACE_ELEVATION), fill: WOOD_DECK },
+          { ...createPlatformElement(t('largeHouse.poolDeck'), POOL_DECK, TERRACE_ELEVATION), fill: STONE_DECK },
         ]
       : index === 1
-        ? [{ ...createPlatformElement(t.roofTerrace, GARAGE, ROOF_TERRACE_ELEVATION), fill: WOOD_DECK }]
+        ? [{ ...createPlatformElement(t('largeHouse.roofTerrace'), GARAGE, ROOF_TERRACE_ELEVATION), fill: WOOD_DECK }]
         : []
     const levelElements: CanvasElement[] = [...walls, ...rooms, ...platforms, ...openings]
 
     // Escalier en U au centre, du niveau courant au suivant ; la marge laisse la trémie dans le palier.
     const upper = levels[index + 1]
     if (upper) {
-      const draft = createStairElement(t.stair, 'u', 0, 0, defaultStairLengths('u', upper.elevation - level.elevation))
+      const draft = createStairElement(t('largeHouse.stair'), 'u', 0, 0, defaultStairLengths('u', upper.elevation - level.elevation))
       const size = stairSize(draft)
       levelElements.push({ ...draft, x: STAIR_CENTER_X - Math.round(size.width / 2), y: 4000 + 2 * draft.voidMargin })
     }
     levelElements.push(...furniture(layout.furniture, names))
     if (isTop) {
       levelElements.push({
-        ...createRoofElement(t.roof, [X0 - 100, Y0 - 100, X1 + 100, Y0 - 100, X1 + 100, Y1 + 100, X0 - 100, Y1 + 100], 'gable'),
+        ...createRoofElement(t('largeHouse.roof'), [X0 - 100, Y0 - 100, X1 + 100, Y0 - 100, X1 + 100, Y1 + 100, X0 - 100, Y1 + 100], 'gable'),
         covering: 'tiles',
       })
     }
     if (isGround) {
       levelElements.push(
-        createDimensionElement(t.overallWidth, [X0 - 100, Y0 - 100, X1 + 100, Y0 - 100], -900),
-        createDimensionElement(t.overallDepth, [X0 - 100, Y0 - 100, X0 - 100, Y1 + 100], 900),
+        createDimensionElement(t('largeHouse.overallWidth'), [X0 - 100, Y0 - 100, X1 + 100, Y0 - 100], -900),
+        createDimensionElement(t('largeHouse.overallDepth'), [X0 - 100, Y0 - 100, X0 - 100, Y1 + 100], 900),
       )
     }
     elements.push(...levelElements.map((el) => ({ ...el, levelId: level.id })))
   })
 
   // La ligne de coupe traverse l'escalier ; elle est commune à tous les niveaux.
-  elements.push(createSectionElement(t.section, 'A', [STAIR_CENTER_X, 3000, STAIR_CENTER_X, 23200]))
+  elements.push(createSectionElement(t('largeHouse.section'), 'A', [STAIR_CENTER_X, 3000, STAIR_CENTER_X, 23200]))
   return elements
 }

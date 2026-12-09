@@ -1,6 +1,6 @@
 import type { AuthErrorKey } from '../../features/auth/authErrors'
 import type { FieldProblem } from '../../features/auth/authValidation'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 
 interface AuthMessagesProps {
   problems: FieldProblem[]
@@ -10,8 +10,8 @@ interface AuthMessagesProps {
 /** Messages d'erreur d'un formulaire de connexion (annoncés par les lecteurs d'écran). */
 export default function AuthMessages({ problems, error }: AuthMessagesProps) {
   const lines = [
-    ...problems.map((problem) => fr.auth.problems[problem]),
-    ...(error ? [fr.auth.errors[error]] : []),
+    ...problems.map((problem) => t(`auth.problems.${problem}`)),
+    ...(error ? [t(`auth.errors.${error}`)] : []),
   ]
   if (lines.length === 0) return null
   return (

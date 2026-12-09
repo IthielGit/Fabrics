@@ -13,7 +13,8 @@ import { fetchVersionContent, listProjectPeople, listVersions } from '../feature
 import { compareSheetSets, DEFAULT_SHEET_SET, sheetSnapshotsOf, type SheetComparison } from '../features/sheets/sheetSet'
 import type { SheetSetSettings } from '../types/document'
 import { previousVersionOf, type ProjectPerson, type ProjectVersion } from '../features/versions/versionsLogic'
-import { fr } from '../i18n/fr'
+import { t } from '../i18n/t'
+import { formatVersionDate } from '../i18n/formatters'
 import { useEditorStore } from '../stores/editorStore'
 import { useVersionPreviewStore } from '../stores/versionPreviewStore'
 
@@ -54,7 +55,7 @@ export default function VersionPreviewPage() {
       const [project, versions, people] = await Promise.all([
         repository.get(projectId),
         listVersions(projectId),
-        listProjectPeople(projectId, fr.history.unknownAuthor),
+        listProjectPeople(projectId, t('history.unknownAuthor')),
       ])
       const version = versions.find((candidate) => candidate.id === versionId)
       if (!project || !version) return { key, state: 'not-found' }
@@ -108,24 +109,24 @@ export default function VersionPreviewPage() {
     }
   }, [key, projectId, versionId, loadProject, closeProject, setChanges])
 
-  if (!loaded || loaded.key !== key) return <p className="p-8 text-slate-500">{fr.common.loading}</p>
+  if (!loaded || loaded.key !== key) return <p className="p-8 text-slate-500">{t('common.loading')}</p>
 
   if (loaded.state !== 'ready' || !loaded.version) {
     return (
       <main className="p-8">
-        <h1 className="text-2xl font-bold">{fr.editor.notFoundTitle}</h1>
+        <h1 className="text-2xl font-bold">{t('editor.notFoundTitle')}</h1>
         <p className="mt-2 text-slate-600">
-          {loaded.state === 'error' ? fr.history.preview.loadError : fr.history.preview.notFound}
+          {loaded.state === 'error' ? t('history.preview.loadError') : t('history.preview.notFound')}
         </p>
         <Link to={`/p/${encodeURIComponent(projectId)}`} className="mt-4 inline-block text-indigo-600 underline">
-          {fr.history.preview.back}
+          {t('history.preview.back')}
         </Link>
       </main>
     )
   }
 
   const version = loaded.version
-  const label = version.name ?? fr.history.preview.when(version.savedAt)
+  const label = version.name ?? formatVersionDate(version.savedAt)
 
   // Restaurer : l'éditeur s'en charge à son ouverture (collaboration, sauvegarde « Avant restauration »).
   const restore = () => {
@@ -144,12 +145,12 @@ export default function VersionPreviewPage() {
     try {
       const duplicate = duplicateProject(
         { ...project, thumbnail: undefined },
-        fr.history.preview.copyName(project.name, fr.history.preview.when(version.savedAt)).slice(0, 200),
+        t('history.preview.copyName', { projectName: project.name, when: formatVersionDate(version.savedAt) }).slice(0, 200),
       )
       await repository.save(duplicate)
       navigate(`/p/${encodeURIComponent(duplicate.id)}`)
     } catch {
-      useEditorStore.getState().setNotice(fr.history.preview.copyError, 'error')
+      useEditorStore.getState().setNotice(t('history.preview.copyError'), 'error')
       setBusy(null)
     }
   }
@@ -169,7 +170,7 @@ export default function VersionPreviewPage() {
   )
   if (useEditorStore.getState().project?.kind === 'plan') {
     return (
-      <Suspense fallback={<p className="pascal-shell p-8 text-muted-foreground">{fr.common.loading}</p>}>
+      <Suspense fallback={<p className="pascal-shell p-8 text-muted-foreground">{t('common.loading')}</p>}>
         <PascalReadOnly banner={banner} history canName={loaded.canName ?? false} versionId={versionId} />
       </Suspense>
     )

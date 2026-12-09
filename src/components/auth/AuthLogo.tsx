@@ -1,7 +1,7 @@
 import { PencilRuler } from 'lucide-react'
 import clsx from 'clsx'
 import { Link } from 'react-router'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 
 interface AuthLogoProps {
   /** Variante claire, pour un fond sombre (panneau de marque). */
@@ -13,7 +13,7 @@ export default function AuthLogo({ inverse = false }: AuthLogoProps) {
   return (
     <Link
       to="/"
-      aria-label={fr.auth.backToHome}
+      aria-label={t('auth.backToHome')}
       className={clsx(
         'inline-flex items-center gap-3 rounded-lg outline-offset-4 focus-visible:outline-2',
         inverse ? 'focus-visible:outline-indigo-300' : 'focus-visible:outline-indigo-600',
@@ -28,7 +28,7 @@ export default function AuthLogo({ inverse = false }: AuthLogoProps) {
         <PencilRuler size={18} aria-hidden="true" />
       </span>
       <span className={clsx('text-xl font-bold tracking-tight', inverse ? 'text-white' : 'text-indigo-950')}>
-        {fr.app.name}
+        {t('app.name')}
       </span>
     </Link>
   )

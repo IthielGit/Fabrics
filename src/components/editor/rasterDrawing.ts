@@ -1,7 +1,8 @@
 import type { Drawing } from '../../features/building/views/drawing'
 import { IMAGE_DRAWING_SCALE } from '../../features/export/limits'
 import { drawingToSvg } from '../../features/export/svg'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
+import { viewsTexts } from '../../i18n/labels'
 
 export interface DrawingRaster {
   /** Taille exacte de l'image, en pixels. */
@@ -22,7 +23,7 @@ export async function rasterizeDrawing(drawing: Drawing, request: DrawingRaster)
   const svg = drawingToSvg(drawing, {
     scale: IMAGE_DRAWING_SCALE,
     title: '',
-    layerNames: { ...fr.views.visibility.keys, base: fr.views.svgBaseLayer },
+    layerNames: { ...viewsTexts.visibility.keys, base: t('views.svgBaseLayer') },
   })
   const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }))
   try {

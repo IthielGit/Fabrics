@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { CanvasElement, OpeningElement, RoomElement, WallElement } from '../../types/document'
-import { fr } from '../../i18n/fr'
-import { csvFileName, escapeCsvField, measurementsToCsv, type CsvLabels } from './csv'
+import { measurementsCsvTexts } from '../../i18n/labels'
+import { csvFileName, escapeCsvField, measurementsToCsv } from './csv'
 import { ceilingHeight, computeBuildingMeasurements, computeMeasurements, restrictToLevel } from './measurements'
 
 const BASE = { rotation: 0, opacity: 1, locked: false, hidden: false, x: 0, y: 0 }
@@ -258,7 +258,6 @@ describe('ouvertures et surface murale nette', () => {
   })
 })
 
-const LABELS: CsvLabels = fr.measurements.csv
 
 const LEVEL = { id: 'L0', name: 'Rez', elevation: 0, height: 2700, slabThickness: 200 }
 
@@ -345,7 +344,7 @@ describe('métrés par niveau et pour le bâtiment', () => {
   })
 
   it('le CSV porte une colonne Niveau et une ligne par niveau', () => {
-    const lines = measurementsToCsv(building, LABELS).slice(1).split('\r\n')
+    const lines = measurementsToCsv(building, measurementsCsvTexts).slice(1).split('\r\n')
     expect(lines).toContain('Rez;R0;12,00;1400')
     expect(lines).toContain('Étage 1;R1;10,00;1400')
     expect(lines).toContain('Étage 1;270;270;10,00;200;5,00;0,00;5,00;10,00;1,00;0;0;0')

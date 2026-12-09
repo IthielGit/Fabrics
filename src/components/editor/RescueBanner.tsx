@@ -1,7 +1,7 @@
 import { legacyPlanScene } from '../../features/scene/migrate/legacyPlan'
 import { useEffect, useState } from 'react'
 import { dropRescueCopy, isRescueNewer, readRescueCopy } from '../../features/persistence/rescue'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { editPlanScene, useEditorStore } from '../../stores/editorStore'
 import type { Project } from '../../types/document'
 import { downloadProjectBackup } from './backupActions'
@@ -35,7 +35,6 @@ export default function RescueBanner() {
   }, [projectId])
 
   if (!rescue || rescue.id !== projectId) return null
-  const t = fr.editor.rescue
   const close = () => {
     void dropRescueCopy(rescue.id).catch(() => {})
     setRescue(null)
@@ -45,23 +44,23 @@ export default function RescueBanner() {
     const scene = rescue.scene
     if (rescue.kind === 'plan') editPlanScene(() => scene ?? legacyPlanScene(rescue.document))
     else useEditorStore.getState().replaceDocument(rescue.document)
-    useEditorStore.getState().setNotice(t.resumed, 'success')
+    useEditorStore.getState().setNotice(t('editor.rescue.resumed'), 'success')
     close()
   }
 
   return (
-    <div role="alertdialog" aria-label={t.title} className="mx-auto mt-2 w-fit max-w-xl rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 shadow-lg">
-      <p className="font-semibold">{t.title}</p>
-      <p className="mt-1">{t.text(new Date(rescue.updatedAt).toLocaleString('fr-FR'))}</p>
+    <div role="alertdialog" aria-label={t('editor.rescue.title')} className="mx-auto mt-2 w-fit max-w-xl rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 shadow-lg">
+      <p className="font-semibold">{t('editor.rescue.title')}</p>
+      <p className="mt-1">{t('editor.rescue.text', { date: new Date(rescue.updatedAt).toLocaleString('fr-FR') })}</p>
       <div className="mt-2 flex flex-wrap gap-2">
         <button type="button" className={BUTTON} onClick={resume}>
-          {t.resume}
+          {t('editor.rescue.resume')}
         </button>
         <button type="button" className={BUTTON} onClick={() => void downloadProjectBackup(rescue, { withEstimate: false }).catch(() => {})}>
-          {t.download}
+          {t('editor.rescue.download')}
         </button>
         <button type="button" className={BUTTON} onClick={close}>
-          {t.ignore}
+          {t('editor.rescue.ignore')}
         </button>
       </div>
     </div>

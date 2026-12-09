@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import { AlertTriangle, Check, CloudOff, Loader2 } from 'lucide-react'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useEditorStore } from '../../stores/editorStore'
 import { useSaveRecoveryStore } from '../../stores/saveRecoveryStore'
 import { useSyncStore } from '../../stores/syncStore'
@@ -19,18 +19,18 @@ export default function SaveIndicator() {
     return (
       <span role="alert" className="flex flex-wrap items-center gap-1.5 text-sm text-red-600">
         <AlertTriangle size={14} aria-hidden="true" />
-        <span className="max-w-[22rem] truncate" title={fr.editor.saveRefused[refusal.reason]}>
-          {fr.editor.saveRefused[refusal.reason]}
+        <span className="max-w-[22rem] truncate" title={t(`editor.saveRefused.${refusal.reason}`)}>
+          {t(`editor.saveRefused.${refusal.reason}`)}
         </span>
         <button type="button" className="rounded border border-current px-1.5 text-xs font-medium" onClick={() => void refusal.retry?.()}>
-          {fr.editor.saveRefused.retry}
+          {t('editor.saveRefused.retry')}
         </button>
         <button
           type="button"
           className="rounded border border-current px-1.5 text-xs font-medium"
           onClick={() => void downloadProjectBackup(failed, { withEstimate: false }).catch((error: unknown) => console.error('Copie :', error))}
         >
-          {fr.editor.saveRefused.download}
+          {t('editor.saveRefused.download')}
         </button>
       </span>
     )
@@ -39,7 +39,7 @@ export default function SaveIndicator() {
   return (
     <span
       role="status"
-      title={status === 'error' ? fr.editor.saveErrorHint : offline ? fr.auth.sync.pendingHint : undefined}
+      title={status === 'error' ? t('editor.saveErrorHint') : offline ? t('auth.sync.pendingHint') : undefined}
       className={clsx(
         'flex items-center gap-1.5 text-sm',
         status === 'error' ? 'text-red-600' : offline ? 'text-amber-700' : 'text-slate-500',
@@ -50,9 +50,9 @@ export default function SaveIndicator() {
       {offline && status !== 'saving' && <CloudOff size={14} aria-hidden="true" />}
       {status === 'error' && <AlertTriangle size={14} aria-hidden="true" />}
       <span className="max-sm:sr-only">
-        {status === 'saving' && fr.editor.saving}
-        {status === 'saved' && (offline ? fr.auth.sync.pending : fr.editor.saved)}
-        {status === 'error' && fr.editor.saveError}
+        {status === 'saving' && t('editor.saving')}
+        {status === 'saved' && (offline ? t('auth.sync.pending') : t('editor.saved'))}
+        {status === 'error' && t('editor.saveError')}
       </span>
     </span>
   )

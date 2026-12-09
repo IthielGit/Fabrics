@@ -1,4 +1,4 @@
-// Tests des modules (`packages/*`, `apps/editor`, `plugins/*`, `scripts/i18n*`) sous Vitest :
+// Tests des modules (`packages/*`, `apps/editor`, `plugins/*`) sous Vitest :
 // `npm run test:modules` (M24 bis, U3 : remplace `test:pascal` et `bun test`).
 //
 // Lance `vitest run --config vitest.modules.config.ts`, puis compare la liste des tests en échec à la

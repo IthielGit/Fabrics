@@ -3,7 +3,8 @@ import { ChevronDown, ChevronRight, Pencil } from 'lucide-react'
 import { useState } from 'react'
 import type { ProjectPerson, ProjectVersion, VersionSession } from '../../features/versions/versionsLogic'
 import { colorForUser } from '../../features/collab/presence'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
+import { formatAuthors, formatTimeRange, formatTime } from '../../i18n/formatters'
 import UserAvatar from '../ui/UserAvatar'
 import VersionNameInput from './VersionNameInput'
 
@@ -24,7 +25,7 @@ interface HistorySessionItemProps {
 const ROW_BUTTON = 'rounded p-1 text-slate-500 hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-indigo-600'
 
 function personOf(id: string, people: ReadonlyMap<string, ProjectPerson>): ProjectPerson {
-  return people.get(id) ?? { id, name: fr.history.unknownAuthor, color: colorForUser(id) }
+  return people.get(id) ?? { id, name: t('history.unknownAuthor'), color: colorForUser(id) }
 }
 
 function Authors({ ids, people }: { ids: readonly string[]; people: ReadonlyMap<string, ProjectPerson> }) {
@@ -37,7 +38,7 @@ function Authors({ ids, people }: { ids: readonly string[]; people: ReadonlyMap<
           <UserAvatar key={person.id} size="sm" name={person.name} color={person.color} avatarUrl={person.avatarUrl} />
         ))}
       </div>
-      <span className="min-w-0 truncate text-xs text-slate-600">{fr.history.authors(persons.map((p) => p.name))}</span>
+      <span className="min-w-0 truncate text-xs text-slate-600">{formatAuthors(persons.map((p) => p.name))}</span>
     </div>
   )
 }
@@ -65,8 +66,8 @@ export default function HistorySessionItem({
     canName && (
       <button
         type="button"
-        title={version.name ? fr.history.rename : fr.history.name}
-        aria-label={version.name ? fr.history.rename : fr.history.name}
+        title={version.name ? t('history.rename') : t('history.name')}
+        aria-label={version.name ? t('history.rename') : t('history.name')}
         onClick={() => onEdit(version.id)}
         className={ROW_BUTTON}
       >
@@ -77,8 +78,8 @@ export default function HistorySessionItem({
   const nameField = (version: ProjectVersion) => (
     <VersionNameInput
       initial={version.name ?? ''}
-      label={fr.history.nameLabel}
-      placeholder={fr.history.namePlaceholder}
+      label={t('history.nameLabel')}
+      placeholder={t('history.namePlaceholder')}
       onSubmit={(name) => onRename(version.id, name)}
       onCancel={() => onEdit(null)}
     />
@@ -100,14 +101,14 @@ export default function HistorySessionItem({
               type="button"
               onClick={() => onSelect(latest.id)}
               aria-current={selectedVersionId === latest.id}
-              title={fr.history.open}
+              title={t('history.open')}
               className="block w-full rounded text-left focus-visible:outline-2 focus-visible:outline-indigo-600"
             >
               {latest.name && (
                 <span className="block truncate text-sm font-semibold text-slate-900">{latest.name}</span>
               )}
               <span className={clsx('block text-sm', latest.name ? 'text-slate-600' : 'font-medium text-slate-900')}>
-                {fr.history.timeRange(session.startedAt, session.savedAt)}
+                {formatTimeRange(session.startedAt, session.savedAt)}
               </span>
             </button>
           )}
@@ -125,7 +126,7 @@ export default function HistorySessionItem({
             className="mt-1.5 flex items-center gap-1 rounded text-xs font-medium text-indigo-700 hover:underline focus-visible:outline-2 focus-visible:outline-indigo-600"
           >
             {open ? <ChevronDown size={14} aria-hidden="true" /> : <ChevronRight size={14} aria-hidden="true" />}
-            {open ? fr.history.hideSteps : fr.history.showSteps(steps)}
+            {open ? t('history.hideSteps') : t('history.showSteps', { count: steps })}
           </button>
           {open && (
             <ul className="mt-1 space-y-1 border-l-2 border-slate-200 pl-3">
@@ -145,10 +146,10 @@ export default function HistorySessionItem({
                         type="button"
                         onClick={() => onSelect(version.id)}
                         aria-current={selectedVersionId === version.id}
-                        title={fr.history.open}
+                        title={t('history.open')}
                         className="block w-full rounded text-left text-xs text-slate-700 focus-visible:outline-2 focus-visible:outline-indigo-600"
                       >
-                        <span className="font-medium">{fr.history.time(version.savedAt)}</span>
+                        <span className="font-medium">{formatTime(version.savedAt)}</span>
                         {version.name && <span className="ml-1.5 font-semibold text-slate-900">{version.name}</span>}
                       </button>
                     )}

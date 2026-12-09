@@ -2,7 +2,7 @@ import { createImageElement, duplicateOffset, nextElementName } from '../../feat
 import { MAX_IMAGE_BYTES, checkImageFile, fitImageSize } from '../../features/documents/images'
 import type { Point } from '../../features/geometry/viewport'
 import { repository } from '../../features/persistence/repository'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { selectActiveElements, useEditorStore } from '../../stores/editorStore'
 
 /** Lit les dimensions d'une image (en pixels) sans l'afficher. */
@@ -35,13 +35,13 @@ export async function importImageFiles(files: File[], center: Point | null = nul
   for (const file of files) {
     const check = checkImageFile(file)
     if (check === 'unsupported') {
-      useEditorStore.getState().setNotice(fr.notices.imageUnsupported(file.name), 'error')
+      useEditorStore.getState().setNotice(t('notices.imageUnsupported', { fileName: file.name }), 'error')
       continue
     }
     if (check === 'too-large') {
       useEditorStore
         .getState()
-        .setNotice(fr.notices.imageTooLarge(file.name, MAX_IMAGE_BYTES / (1024 * 1024)))
+        .setNotice(t('notices.imageTooLarge', { fileName: file.name, maxMegabytes: MAX_IMAGE_BYTES / (1024 * 1024) }))
       continue
     }
 
@@ -60,7 +60,7 @@ export async function importImageFiles(files: File[], center: Point | null = nul
       const shift = duplicateOffset(unit) * placed // plusieurs images : on les décale
       addElement(
         createImageElement(
-          nextElementName(fr.elements.image, 'image', elements),
+          nextElementName(t('elements.image'), 'image', elements),
           assetId,
           middle.x - size.width / 2 + shift,
           middle.y - size.height / 2 + shift,
@@ -70,7 +70,7 @@ export async function importImageFiles(files: File[], center: Point | null = nul
       )
       placed += 1
     } catch {
-      useEditorStore.getState().setNotice(fr.notices.imageUnreadable(file.name), 'error')
+      useEditorStore.getState().setNotice(t('notices.imageUnreadable', { fileName: file.name }), 'error')
     }
   }
 }

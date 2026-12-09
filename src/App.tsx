@@ -1,7 +1,7 @@
 import { Suspense, useEffect } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes, useParams } from 'react-router'
 import RequireAuth from './components/auth/RequireAuth'
-import { fr } from './i18n/fr'
+import { t } from './i18n/t'
 import HomePage from './pages/HomePage'
 import {
   IntroPage,
@@ -29,7 +29,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <Suspense fallback={<p className="p-8 text-slate-500">{fr.common.loading}</p>}>
+      <Suspense fallback={<p className="p-8 text-slate-500">{t('common.loading')}</p>}>
       <Routes>
         <Route element={<RequireAuth />}>
           <Route path="/" element={<HomePage />} />
@@ -51,9 +51,9 @@ export default function App() {
           path="*"
           element={
             <main className="p-8">
-              <h1 className="text-2xl font-bold">{fr.notFound.title}</h1>
+              <h1 className="text-2xl font-bold">{t('notFound.title')}</h1>
               <Link to="/" className="text-indigo-600 underline">
-                {fr.notFound.backToHome}
+                {t('notFound.backToHome')}
               </Link>
             </main>
           }

@@ -1,7 +1,7 @@
 import { useId, useState, type KeyboardEvent } from 'react'
 import { formatNumber, parseNumber } from '../../lib/numberFormat'
 import { formatCmValue, parseLengthInput } from '../../features/units/format'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 
 interface NumberFieldProps {
   label: string
@@ -28,7 +28,7 @@ export default function NumberField({ label, value, suffix, length = false, step
 
   const format = length ? formatCmValue : formatNumber
   const parse = length ? parseLengthInput : parseNumber
-  const unitSuffix = length ? fr.units.cm : suffix
+  const unitSuffix = length ? t('units.cm') : suffix
 
   const shown = draft ?? (value === null ? '' : format(value))
 

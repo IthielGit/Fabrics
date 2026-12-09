@@ -3,7 +3,8 @@ import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { createNamedVersion, renameVersion } from '../../features/versions/versionsApi'
 import { groupVersions, relativeDay, versionPath } from '../../features/versions/versionsLogic'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
+import { formatHistoryDay } from '../../i18n/formatters'
 import { useEditorStore } from '../../stores/editorStore'
 import Button from '../ui/Button'
 import HistorySessionItem from './HistorySessionItem'
@@ -45,10 +46,10 @@ export default function HistoryPanel({ canName = true, selectedVersionId }: Hist
       // La version nommée copie l'état enregistré : on attend la fin de l'enregistrement en cours.
       if (!(await waitForSaved())) throw new Error('not saved')
       await createNamedVersion(projectId, name)
-      setNotice(fr.history.created(name), 'success')
+      setNotice(t('history.created', { name }), 'success')
       await refresh()
     } catch {
-      setNotice(fr.history.createError, 'error')
+      setNotice(t('history.createError'), 'error')
     } finally {
       setBusy(false)
     }
@@ -60,33 +61,33 @@ export default function HistoryPanel({ canName = true, selectedVersionId }: Hist
       await renameVersion(versionId, name)
       await refresh()
     } catch {
-      setNotice(fr.history.renameError, 'error')
+      setNotice(t('history.renameError'), 'error')
     }
   }
 
   const dayLabel = (key: string) => {
     const relative = loadedAt ? relativeDay(key, loadedAt) : null
-    return relative ? fr.history[relative] : fr.history.day(key)
+    return relative ? t(`history.${relative}`) : formatHistoryDay(key)
   }
 
   return (
-    <section aria-label={fr.history.title} className="p-4">
+    <section aria-label={t('history.title')} className="p-4">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-sm font-semibold text-slate-900">{fr.history.title}</h2>
+        <h2 className="text-sm font-semibold text-slate-900">{t('history.title')}</h2>
         {canName && (
           <Button onClick={() => setCreating(true)} disabled={busy || creating} className="px-2 py-1 text-xs">
             {busy ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : <BookmarkPlus size={14} aria-hidden="true" />}
-            {fr.history.create}
+            {t('history.create')}
           </Button>
         )}
       </div>
-      <p className="mt-1 text-xs text-slate-600">{canName ? fr.history.intro : fr.history.introReader}</p>
+      <p className="mt-1 text-xs text-slate-600">{canName ? t('history.intro') : t('history.introReader')}</p>
 
       {creating && (
         <div className="mt-3">
           <VersionNameInput
-            label={fr.history.nameLabel}
-            placeholder={fr.history.namePlaceholder}
+            label={t('history.nameLabel')}
+            placeholder={t('history.namePlaceholder')}
             onSubmit={(name) => void create(name)}
             onCancel={() => setCreating(false)}
           />
@@ -100,27 +101,27 @@ export default function HistoryPanel({ canName = true, selectedVersionId }: Hist
           onChange={(event) => setNamedOnly(event.target.checked)}
           className="size-4 accent-indigo-600"
         />
-        {fr.history.namedOnly}
+        {t('history.namedOnly')}
       </label>
 
       {status === 'loading' && (
         <p role="status" className="mt-4 flex items-center gap-2 text-sm text-slate-600">
           <Loader2 size={14} className="animate-spin" aria-hidden="true" />
-          {fr.history.loading}
+          {t('history.loading')}
         </p>
       )}
 
       {status === 'error' && (
         <div role="alert" className="mt-4 text-sm text-slate-700">
-          <p>{fr.history.loadError}</p>
+          <p>{t('history.loadError')}</p>
           <Button onClick={() => void refresh()} className="mt-2 px-2 py-1 text-xs">
-            {fr.history.retry}
+            {t('history.retry')}
           </Button>
         </div>
       )}
 
       {status === 'ready' && days.length === 0 && (
-        <p className="mt-4 text-sm text-slate-600">{namedOnly ? fr.history.emptyNamed : fr.history.empty}</p>
+        <p className="mt-4 text-sm text-slate-600">{namedOnly ? t('history.emptyNamed') : t('history.empty')}</p>
       )}
 
       {status === 'ready' &&

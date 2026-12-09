@@ -16,7 +16,8 @@ import {
   type ScaleChoice,
   type SheetFormat,
 } from '../../features/export/pdfLayout'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
+import { viewsTexts } from '../../i18n/labels'
 import { formatDate } from '../../lib/date'
 import { downloadBlob } from '../../lib/download'
 import { blockingSurfaceWarnings } from '../../features/measurements/warnings'
@@ -153,15 +154,15 @@ export default function ViewsPdfDialog({
           cells: columnCartoucheCells(
             sheetInfo,
             { exactScale: placement.exact, denominator: Math.round(placement.scale), date: todayText(), format: sheet },
-            fr.views.sheetInfo,
+            viewsTexts.sheetInfo,
           ),
           side,
         },
         northAngle: showNorth ? northAngle : undefined,
-        northLabel: fr.viewer3d.cardinal.north,
-        note: execution ? fr.dimensioning.baysNote : undefined,
+        northLabel: t('viewer3d.cardinal.north'),
+        note: execution ? t('dimensioning.baysNote') : undefined,
       })
-      downloadBlob(blob, exportFileName(fileName, 'pdf', fr.views.pdfFallbackName))
+      downloadBlob(blob, exportFileName(fileName, 'pdf', t('views.pdfFallbackName')))
       saveSheetInfo()
       onClose()
     } catch {
@@ -177,18 +178,18 @@ export default function ViewsPdfDialog({
     const svg = drawingToSvg(drawing, {
       scale: placement.scale,
       title: `${projectName} ${viewTitle}`.trim(),
-      layerNames: { ...fr.views.visibility.keys, base: fr.views.svgBaseLayer },
+      layerNames: { ...viewsTexts.visibility.keys, base: t('views.svgBaseLayer') },
     })
-    downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), exportFileName(fileName, 'svg', fr.views.pdfFallbackName))
+    downloadBlob(new Blob([svg], { type: 'image/svg+xml' }), exportFileName(fileName, 'svg', t('views.pdfFallbackName')))
     onClose()
   }
 
   return (
-    <Modal title={fr.views.pdfTitle(viewTitle)} onClose={onClose}>
+    <Modal title={t('views.pdfTitle', { view: viewTitle })} onClose={onClose}>
       <div className="space-y-4">
         <div className="space-y-1">
           <label htmlFor="views-pdf-name" className="text-sm font-medium text-slate-900">
-            {fr.export.fileName}
+            {t('export.fileName')}
           </label>
           <div className="flex items-center gap-2">
             <input
@@ -204,17 +205,17 @@ export default function ViewsPdfDialog({
         </div>
 
         {dimensioning && (
-          <Group label={fr.dimensioning.pdfVersion}>
+          <Group label={t('dimensioning.pdfVersion')}>
             {VERSIONS.map((value) => (
               <Choice key={value} name="views-version" checked={version === value} onSelect={() => setVersion(value)}>
-                {fr.dimensioning.pdfOptions[value]}
+                {t(`dimensioning.pdfOptions.${value}`)}
               </Choice>
             ))}
           </Group>
         )}
-        {execution && <p className="text-xs text-slate-500">{fr.dimensioning.baysNote}</p>}
+        {execution && <p className="text-xs text-slate-500">{t('dimensioning.baysNote')}</p>}
 
-        <Group label={fr.export.sheet}>
+        <Group label={t('export.sheet')}>
           {SHEET_FORMATS.map((format) => (
             <Choice key={format} name="views-sheet" checked={sheet === format} onSelect={() => setSheet(format)}>
               {format.toUpperCase()}
@@ -222,21 +223,21 @@ export default function ViewsPdfDialog({
           ))}
         </Group>
         <fieldset className="space-y-2">
-          <legend className="text-sm font-medium text-slate-900">{fr.views.sheetInfo.title}</legend>
+          <legend className="text-sm font-medium text-slate-900">{t('views.sheetInfo.title')}</legend>
           <div className="grid grid-cols-2 gap-2">
             <label className="col-span-2 flex flex-col gap-1 text-sm text-slate-700">
-              {fr.views.sheetInfo.issuer}
+              {t('views.sheetInfo.issuer')}
               <input
                 type="text"
                 value={sheetInfo.issuer}
                 maxLength={80}
-                placeholder={fr.views.sheetInfo.issuerPlaceholder}
+                placeholder={t('views.sheetInfo.issuerPlaceholder')}
                 onChange={(event) => setSheetInfo({ issuer: event.target.value })}
                 className="rounded-md border border-slate-300 px-3 py-1.5 text-sm focus:border-indigo-500 focus:outline-none"
               />
             </label>
             <label className="flex flex-col gap-1 text-sm text-slate-700">
-              {fr.views.sheetInfo.sheetNumber}
+              {t('views.sheetInfo.sheetNumber')}
               <input
                 type="text"
                 value={sheetInfo.sheetNumber}
@@ -246,7 +247,7 @@ export default function ViewsPdfDialog({
               />
             </label>
             <label className="flex flex-col gap-1 text-sm text-slate-700">
-              {fr.views.sheetInfo.revision}
+              {t('views.sheetInfo.revision')}
               <input
                 type="text"
                 value={sheetInfo.revision}
@@ -256,7 +257,7 @@ export default function ViewsPdfDialog({
               />
             </label>
             <label className="col-span-2 flex flex-col gap-1 text-sm text-slate-700">
-              {fr.views.sheetInfo.status}
+              {t('views.sheetInfo.status')}
               <select
                 value={sheetInfo.status}
                 onChange={(event) => setSheetInfo({ status: event.target.value as SheetStatus })}
@@ -264,74 +265,74 @@ export default function ViewsPdfDialog({
               >
                 {SHEET_STATUSES.map((status) => (
                   <option key={status} value={status}>
-                    {fr.views.sheetInfo.statuses[status]}
+                    {t(`views.sheetInfo.statuses.${status}`)}
                   </option>
                 ))}
               </select>
             </label>
           </div>
         </fieldset>
-        <Group label={fr.export.orientation}>
+        <Group label={t('export.orientation')}>
           <Choice
             name="views-orientation"
             checked={orientation === 'portrait'}
             onSelect={() => setOrientation('portrait')}
           >
-            {fr.export.portrait}
+            {t('export.portrait')}
           </Choice>
           <Choice
             name="views-orientation"
             checked={orientation === 'landscape'}
             onSelect={() => setOrientation('landscape')}
           >
-            {fr.export.landscape}
+            {t('export.landscape')}
           </Choice>
         </Group>
-        <Group label={fr.export.scale}>
+        <Group label={t('export.scale')}>
           {PLAN_SCALES.map((value) => (
             <Choice key={value} name="views-scale" checked={scale === value} onSelect={() => setScale(value)}>
-              {fr.export.scaleOption(value)}
+              {t('export.scaleOption', { scale: value })}
             </Choice>
           ))}
           <Choice name="views-scale" checked={scale === 'fit'} onSelect={() => setScale('fit')}>
-            {fr.export.scaleFit}
+            {t('export.scaleFit')}
           </Choice>
         </Group>
 
         {doesNotFit && (
           <p role="alert" className="rounded-md bg-amber-50 p-3 text-sm text-amber-900">
-            {fr.views.pdfDoesNotFit(typeof scale === 'number' ? scale : 0)}
+            {t('views.pdfDoesNotFit', { scale: typeof scale === 'number' ? scale : 0 })}
             {placement.fittingScale !== null
-              ? fr.export.scaleSuggestion(placement.fittingScale)
-              : fr.export.scaleNoSuggestion}
+              ? t('export.scaleSuggestion', { fitting: placement.fittingScale })
+              : t('export.scaleNoSuggestion')}
           </p>
         )}
         {scale === 'fit' && (
-          <p className="text-sm text-slate-600">{fr.export.scaleFitNote(Math.round(placement.scale))}</p>
+          <p className="text-sm text-slate-600">{t('export.scaleFitNote', { scale: Math.round(placement.scale) })}</p>
         )}
-        {scale !== 'fit' && <p className="text-xs text-slate-500">{fr.export.printHint}</p>}
+        {scale !== 'fit' && <p className="text-xs text-slate-500">{t('export.printHint')}</p>}
         {failed && (
           <p role="alert" className="text-sm text-red-600">
-            {fr.export.failed}
+            {t('export.failed')}
           </p>
         )}
 
         <MetresWarningList
           warnings={blocking}
-          title={fr.measurements.warnings.blockedPlanTitle}
-          note={fr.measurements.warnings.blockedNote}
+          title={t('measurements.warnings.blockedPlanTitle')}
+          note={t('measurements.warnings.blockedNote')}
           tone="error"
           interactive
           onNavigate={onClose}
         />
-        <p className="text-xs text-slate-500">{fr.views.svgNote}</p>
+        <p className="text-xs text-slate-500">{t('views.svgNote')}</p>
         <div className="flex justify-end gap-2 pt-2">
-          <Button onClick={onClose}>{fr.common.cancel}</Button>
+          <Button onClick={onClose}>{t('common.cancel')}</Button>
           <Button onClick={submitSvg} disabled={busy || blocking.length > 0}>
-            {fr.views.exportSvg}
+            {t('views.exportSvg')}
           </Button>
           <Button variant="primary" onClick={submit} disabled={busy || doesNotFit || blocking.length > 0}>
-            {busy ? fr.export.working : fr.export.submit}
+            {busy ? t('export.working') : t('export.submit')}
           </Button>
         </div>
       </div>

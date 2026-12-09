@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import type { DrawLine } from '../features/building/views/drawing'
 import { planOverlay } from '../features/dimensioning/planOverlay'
-import { EXECUTION_LABELS } from '../i18n/dimensioningLabels'
+import { EXECUTION_LABELS } from '../i18n/labels'
 import { useEditorStore } from '../stores/editorStore'
 import { planLevelIdOfNode } from './planLevel'
 

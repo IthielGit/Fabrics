@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { HERO_MODES, type HeroMode } from '../../features/intro/heroModes'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 
 interface HeroModeTabsProps {
   current: HeroMode
@@ -40,7 +40,7 @@ export default function HeroModeTabs({ current, onSelect }: HeroModeTabsProps) {
   return (
     <div className="mb-3 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
       <div data-tabs className="relative w-full bg-slate-100 p-1 ring-1 ring-slate-900/5 lg:w-fit">
-        <div ref={groupRef} role="group" aria-label={fr.intro.modesLabel} className="relative grid grid-cols-3 lg:flex">
+        <div ref={groupRef} role="group" aria-label={t('intro.modesLabel')} className="relative grid grid-cols-3 lg:flex">
           {HERO_MODES.map((mode) => (
             <button
               key={mode}
@@ -50,7 +50,7 @@ export default function HeroModeTabs({ current, onSelect }: HeroModeTabsProps) {
               onClick={() => onSelect(mode)}
               className={BUTTON}
             >
-              {fr.intro.modes[mode].label}
+              {t(`intro.modes.${mode}.label`)}
             </button>
           ))}
         </div>
@@ -62,13 +62,13 @@ export default function HeroModeTabs({ current, onSelect }: HeroModeTabsProps) {
         >
           {HERO_MODES.map((mode) => (
             <span key={mode} className={`flex items-center justify-center bg-indigo-950 text-center text-white shadow-sm ${CELL}`}>
-              {fr.intro.modes[mode].label}
+              {t(`intro.modes.${mode}.label`)}
             </span>
           ))}
         </div>
       </div>
       <p key={current} aria-live="polite" className="swap max-w-md text-sm leading-relaxed text-slate-600 lg:text-right">
-        {fr.intro.modes[current].text}
+        {t(`intro.modes.${current}.text`)}
       </p>
     </div>
   )

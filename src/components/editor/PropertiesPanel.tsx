@@ -11,7 +11,7 @@ import {
   type ColorProp,
   type NumericProp,
 } from '../../features/documents/properties'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useEditorStore } from '../../stores/editorStore'
 import type { CanvasElement, TextElement } from '../../types/document'
 import MultiSelectionFields from './MultiSelectionFields'
@@ -20,9 +20,9 @@ import NumberField from '../ui/NumberField'
 import PageSizeSection from './PageSizeSection'
 
 const ALIGNMENTS: { align: TextElement['align']; icon: LucideIcon; label: string }[] = [
-  { align: 'left', icon: AlignLeft, label: fr.properties.alignLeft },
-  { align: 'center', icon: AlignCenter, label: fr.properties.alignCenter },
-  { align: 'right', icon: AlignRight, label: fr.properties.alignRight },
+  { align: 'left', icon: AlignLeft, label: t('properties.alignLeft') },
+  { align: 'center', icon: AlignCenter, label: t('properties.alignCenter') },
+  { align: 'right', icon: AlignRight, label: t('properties.alignRight') },
 ]
 
 function ToggleButton({
@@ -65,20 +65,20 @@ export default function PropertiesPanel() {
   const selected = project.document.elements.filter((el) => selectedIds.includes(el.id))
 
   const labels: Record<NumericProp, { label: string; suffix: string }> = {
-    x: { label: fr.properties.x, suffix: fr.properties.unitPx },
-    y: { label: fr.properties.y, suffix: fr.properties.unitPx },
-    width: { label: fr.properties.width, suffix: fr.properties.unitPx },
-    height: { label: fr.properties.height, suffix: fr.properties.unitPx },
-    rotation: { label: fr.properties.rotation, suffix: fr.properties.unitDegrees },
-    opacity: { label: fr.properties.opacity, suffix: fr.properties.unitPercent },
-    strokeWidth: { label: fr.properties.strokeWidth, suffix: fr.properties.unitPx },
-    cornerRadius: { label: fr.properties.cornerRadius, suffix: fr.properties.unitPx },
-    fontSize: { label: fr.properties.fontSize, suffix: fr.properties.unitPx },
+    x: { label: t('properties.x'), suffix: t('properties.unitPx') },
+    y: { label: t('properties.y'), suffix: t('properties.unitPx') },
+    width: { label: t('properties.width'), suffix: t('properties.unitPx') },
+    height: { label: t('properties.height'), suffix: t('properties.unitPx') },
+    rotation: { label: t('properties.rotation'), suffix: t('properties.unitDegrees') },
+    opacity: { label: t('properties.opacity'), suffix: t('properties.unitPercent') },
+    strokeWidth: { label: t('properties.strokeWidth'), suffix: t('properties.unitPx') },
+    cornerRadius: { label: t('properties.cornerRadius'), suffix: t('properties.unitPx') },
+    fontSize: { label: t('properties.fontSize'), suffix: t('properties.unitPx') },
   }
 
   const colorLabels: Record<ColorProp, string> = {
-    fill: fr.properties.fill,
-    stroke: fr.properties.stroke,
+    fill: t('properties.fill'),
+    stroke: t('properties.stroke'),
   }
 
   const ids = selected.map((el) => el.id)
@@ -90,14 +90,14 @@ export default function PropertiesPanel() {
     updateElements(ids, (el) => (el.type === 'text' ? { ...el, ...patch } : el))
 
   return (
-    <section aria-label={fr.properties.title} className="p-4">
-      <h2 className="sr-only">{fr.properties.title}</h2>
+    <section aria-label={t('properties.title')} className="p-4">
+      <h2 className="sr-only">{t('properties.title')}</h2>
 
       {selected.length === 0 && (
         <>
           <p className="mt-3 flex items-start gap-2.5 rounded-lg bg-indigo-50 p-3 text-sm leading-snug text-indigo-950">
             <MousePointerClick size={18} className="mt-0.5 shrink-0 text-indigo-600" aria-hidden="true" />
-            {fr.properties.empty}
+            {t('properties.empty')}
           </p>
           <PageSizeSection />
         </>
@@ -105,7 +105,7 @@ export default function PropertiesPanel() {
 
       {selected.length > 1 && (
         <div className="mt-3 space-y-3">
-          <p className="text-sm text-slate-600">{fr.properties.multiple(selected.length)}</p>
+          <p className="text-sm text-slate-600">{t('properties.multiple', { count: selected.length })}</p>
           <NumberField
             label={labels.opacity.label}
             suffix={labels.opacity.suffix}
@@ -143,7 +143,7 @@ export default function PropertiesPanel() {
             key={prop}
             label={colorLabels[prop]}
             value={getColorProp(element, prop) ?? ''}
-            noneLabel={element.type === 'text' ? undefined : fr.properties.noColor}
+            noneLabel={element.type === 'text' ? undefined : t('properties.noColor')}
             onCommit={setColor(prop)}
           />
         ))}
@@ -152,7 +152,7 @@ export default function PropertiesPanel() {
           <>
             <div className="flex items-center justify-between gap-2">
               <label htmlFor="font-family" className="text-sm text-slate-600">
-                {fr.properties.fontFamily}
+                {t('properties.fontFamily')}
               </label>
               <select
                 id="font-family"
@@ -169,7 +169,7 @@ export default function PropertiesPanel() {
             </div>
             <div className="flex items-center gap-1">
               <ToggleButton
-                label={fr.properties.bold}
+                label={t('properties.bold')}
                 icon={Bold}
                 pressed={isBold(element.fontStyle)}
                 onClick={() =>
@@ -179,7 +179,7 @@ export default function PropertiesPanel() {
                 }
               />
               <ToggleButton
-                label={fr.properties.italic}
+                label={t('properties.italic')}
                 icon={Italic}
                 pressed={isItalic(element.fontStyle)}
                 onClick={() =>
@@ -213,7 +213,7 @@ export default function PropertiesPanel() {
                 )
               }
             />
-            {fr.properties.arrowEnd}
+            {t('properties.arrowEnd')}
           </label>
         )}
       </div>

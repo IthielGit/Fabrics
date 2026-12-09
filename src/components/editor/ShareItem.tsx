@@ -1,7 +1,7 @@
 import clsx from 'clsx'
 import { useState } from 'react'
 import { shareStatus, shareUrl, type Share } from '../../features/sharing/shareLogic'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import Button from '../ui/Button'
 import CopyLinkField from './CopyLinkField'
 import LinkExpiryField from './LinkExpiryField'
@@ -19,12 +19,11 @@ interface ShareItemProps {
 
 /** Un lien de partage : adresse à copier, état, mot de passe, date limite. */
 export default function ShareItem({ share, now, onToggle, onRemove, onSetPassword, onSetExpiry }: ShareItemProps) {
-  const t = fr.share
   const status = shareStatus(share, now)
   const url = shareUrl(window.location.origin, share.token)
   const [newPassword, setNewPassword] = useState('')
 
-  const statusLabel = { active: t.statusActive, disabled: t.statusDisabled, expired: t.statusExpired }[status]
+  const statusLabel = { active: t('share.statusActive'), disabled: t('share.statusDisabled'), expired: t('share.statusExpired') }[status]
 
   return (
     <li className="rounded-lg border border-slate-200 p-3">
@@ -34,20 +33,20 @@ export default function ShareItem({ share, now, onToggle, onRemove, onSetPasswor
         <span className={clsx('rounded-full px-2 py-0.5 text-xs font-medium', SHARE_STATUS_STYLE[status])}>
           {statusLabel}
         </span>
-        <span className="text-xs text-slate-500">{share.hasPassword ? t.protectedBy : t.notProtected}</span>
+        <span className="text-xs text-slate-500">{share.hasPassword ? t('share.protectedBy') : t('share.notProtected')}</span>
         <span className="ml-auto flex gap-2">
           <Button onClick={onToggle} className="px-3 py-1">
-            {share.active ? t.disable : t.enable}
+            {share.active ? t('share.disable') : t('share.enable')}
           </Button>
           <Button variant="danger" onClick={onRemove} className="px-3 py-1">
-            {t.remove}
+            {t('share.remove')}
           </Button>
         </span>
       </div>
 
       <div className="mt-3 flex flex-wrap items-end gap-2">
         <label className="flex flex-col gap-1 text-xs text-slate-600">
-          {t.newPasswordLabel}
+          {t('share.newPasswordLabel')}
           <input
             type="password"
             autoComplete="new-password"
@@ -63,11 +62,11 @@ export default function ShareItem({ share, now, onToggle, onRemove, onSetPasswor
           }}
           className="px-3 py-1.5"
         >
-          {t.setPassword}
+          {t('share.setPassword')}
         </Button>
         {share.hasPassword && (
           <Button onClick={() => void onSetPassword('')} className="px-3 py-1.5">
-            {t.removePassword}
+            {t('share.removePassword')}
           </Button>
         )}
       </div>

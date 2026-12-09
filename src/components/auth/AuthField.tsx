@@ -1,6 +1,6 @@
 import { Eye, EyeOff } from 'lucide-react'
 import { useId, useState, type ReactNode } from 'react'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 
 interface AuthFieldProps {
   label: string
@@ -63,7 +63,7 @@ export default function AuthField({
           <button
             type="button"
             onClick={() => setRevealed((shown) => !shown)}
-            aria-label={revealed ? fr.auth.hidePassword : fr.auth.showPassword}
+            aria-label={revealed ? t('auth.hidePassword') : t('auth.showPassword')}
             aria-pressed={revealed}
             className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-lg text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
           >

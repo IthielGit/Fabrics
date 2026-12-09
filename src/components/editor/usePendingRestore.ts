@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { peekPendingRestore, setPendingRestore, takePendingRestore } from '../../features/versions/pendingRestore'
 import { legacyPlanScene } from '../../features/scene/migrate/legacyPlan'
 import { createNamedVersion } from '../../features/versions/versionsApi'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useAuthStore } from '../../stores/authStore'
 import { useCollabStore } from '../../stores/collabStore'
 import { editPlanScene, useEditorStore } from '../../stores/editorStore'
@@ -49,18 +49,18 @@ export function usePendingRestore(projectId: string | undefined, ready: boolean)
         if (cancelled) return
         if (!connected) {
           setPendingRestore(null)
-          notify(fr.history.restore.needsConnection, 'error')
+          notify(t('history.restore.needsConnection'), 'error')
           return
         }
       }
       const pending = takePendingRestore(projectId)
       if (!pending) return
-      notify(fr.history.restore.running, 'info')
+      notify(t('history.restore.running'), 'info')
       try {
         if (!(await waitForSaved())) throw new Error('not saved')
-        await createNamedVersion(projectId, fr.history.restore.backupName(pending.label))
+        await createNamedVersion(projectId, (t('history.restore.backupName', { label: pending.label }).slice(0, 100)))
       } catch {
-        notify(fr.history.restore.backupError, 'error')
+        notify(t('history.restore.backupError'), 'error')
         return
       }
       if (cancelled) return
@@ -68,7 +68,7 @@ export function usePendingRestore(projectId: string | undefined, ready: boolean)
       const scene = pending.scene
       if (useEditorStore.getState().project?.kind === 'plan') editPlanScene(() => scene ?? legacyPlanScene(pending.document))
       else useEditorStore.getState().replaceDocument(pending.document)
-      notify(fr.history.restore.done(pending.label), 'success')
+      notify(t('history.restore.done', { label: pending.label }), 'success')
     }
     void run()
     return () => {

@@ -2,7 +2,7 @@ import clsx from 'clsx'
 import { Eye, History, MessageSquare, PencilRuler } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useCommentsStore } from '../../stores/commentsStore'
 import { useEditorStore } from '../../stores/editorStore'
 import EditorStage from './EditorStage'
@@ -48,16 +48,16 @@ export default function ReadOnlyViewer({ banner, aside, comments = false }: Read
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden">
       <header className="flex h-12 shrink-0 items-center gap-3 border-b border-slate-200 bg-white px-3">
-        <Link to="/" className="flex items-center gap-2" title={fr.sharedView.madeWith}>
+        <Link to="/" className="flex items-center gap-2" title={t('sharedView.madeWith')}>
           <span className="flex size-7 items-center justify-center rounded-lg bg-indigo-950 text-indigo-200">
             <PencilRuler size={14} aria-hidden="true" />
           </span>
-          <span className="font-bold text-indigo-950">{fr.app.name}</span>
+          <span className="font-bold text-indigo-950">{t('app.name')}</span>
         </Link>
         <h1 className="min-w-0 truncate font-medium text-slate-900">{projectName}</h1>
         <span className="flex shrink-0 items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-700">
           <Eye size={12} aria-hidden="true" />
-          {fr.sharedView.badge}
+          {t('sharedView.badge')}
         </span>
         <div className="ml-auto flex items-center gap-1">
           {comments && (
@@ -65,14 +65,14 @@ export default function ReadOnlyViewer({ banner, aside, comments = false }: Read
               type="button"
               onClick={() => setTool(commenting ? 'select' : 'comment')}
               aria-pressed={commenting}
-              title={`${fr.tools.comment} (C)`}
+              title={`${t('tools.comment')} (C)`}
               className={clsx(
                 'flex items-center gap-1.5 rounded-md px-2 py-2 text-sm hover:bg-slate-100',
                 commenting ? 'bg-indigo-50 text-indigo-700' : 'text-slate-700',
               )}
             >
               <MessageSquare size={18} aria-hidden="true" />
-              {fr.tools.comment}
+              {t('tools.comment')}
             </button>
           )}
           {aside && (
@@ -80,8 +80,8 @@ export default function ReadOnlyViewer({ banner, aside, comments = false }: Read
               type="button"
               onClick={() => setAsideOpen((value) => !value)}
               aria-pressed={asideOpen}
-              title={fr.history.preview.togglePanel}
-              aria-label={fr.history.preview.togglePanel}
+              title={t('history.preview.togglePanel')}
+              aria-label={t('history.preview.togglePanel')}
               className={clsx(ICON_BUTTON, asideOpen && 'bg-indigo-50 text-indigo-700')}
             >
               <History size={18} />

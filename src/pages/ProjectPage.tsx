@@ -6,7 +6,7 @@ import type { ProjectKind } from '../types/document'
 import { useProjectsStore } from '../stores/projectsStore'
 import { fetchMyRole } from '../features/sharing/membersApi'
 import type { ProjectRole } from '../features/sharing/membersLogic'
-import { fr } from '../i18n/fr'
+import { t } from '../i18n/t'
 import { useAuthStore } from '../stores/authStore'
 import { EditorPage, PascalEditorPage, SharedProjectPage } from './lazyPages'
 
@@ -53,7 +53,7 @@ export default function ProjectPage() {
 
   if (!projectId) return <EditorPage />
   if (!authReady || found?.key !== key) {
-    return <p className="p-8 text-slate-500">{fr.common.loading}</p>
+    return <p className="p-8 text-slate-500">{t('common.loading')}</p>
   }
   if (found.role === 'viewer') return <SharedProjectPage projectId={projectId} />
   if (found.kind === 'design') return <EditorPage isOwner={found.role !== 'editor'} />

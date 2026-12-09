@@ -18,7 +18,7 @@ import {
   type Member,
 } from '../../features/sharing/membersLogic'
 import { dateInputToExpiry, shareStatus } from '../../features/sharing/shareLogic'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import Button from '../ui/Button'
 import CopyLinkField from './CopyLinkField'
 import LinkExpiryField from './LinkExpiryField'
@@ -26,7 +26,7 @@ import { SHARE_INPUT, SHARE_STATUS_STYLE } from './shareStyles'
 import { useRunThenReload } from './useRunThenReload'
 
 function roleLabel(role: InviteRole): string {
-  return role === 'editor' ? fr.collab.roleEditor : fr.collab.roleViewer
+  return role === 'editor' ? t('collab.roleEditor') : t('collab.roleViewer')
 }
 
 interface InviteSectionProps {
@@ -35,7 +35,6 @@ interface InviteSectionProps {
 
 /** Invitation d'autres comptes par lien (lecteur ou éditeur) et gestion des membres. Réservé au propriétaire. */
 export default function InviteSection({ projectId }: InviteSectionProps) {
-  const t = fr.collab
   const [invites, setInvites] = useState<Invite[] | null>(null)
   const [members, setMembers] = useState<Member[] | null>(null)
   const [invitesFailed, setInvitesFailed] = useState(false)
@@ -83,12 +82,12 @@ export default function InviteSection({ projectId }: InviteSectionProps) {
 
   return (
     <section className="mt-6 border-t border-slate-200 pt-5">
-      <h3 className="text-sm font-semibold text-slate-900">{t.sectionTitle}</h3>
-      <p className="mt-1 text-sm leading-relaxed text-slate-600">{t.intro}</p>
+      <h3 className="text-sm font-semibold text-slate-900">{t('collab.sectionTitle')}</h3>
+      <p className="mt-1 text-sm leading-relaxed text-slate-600">{t('collab.intro')}</p>
 
       <div className="mt-3 flex flex-wrap items-end gap-3">
         <label className="flex flex-col gap-1 text-xs text-slate-600">
-          {t.roleLabel}
+          {t('collab.roleLabel')}
           <select
             value={role}
             onChange={(event) => {
@@ -96,33 +95,33 @@ export default function InviteSection({ projectId }: InviteSectionProps) {
             }}
             className={SHARE_INPUT}
           >
-            <option value="viewer">{t.roleViewer}</option>
-            <option value="editor">{t.roleEditor}</option>
+            <option value="viewer">{t('collab.roleViewer')}</option>
+            <option value="editor">{t('collab.roleEditor')}</option>
           </select>
         </label>
         <label className="flex flex-col gap-1 text-xs text-slate-600">
-          {t.expiryLabel}
+          {t('collab.expiryLabel')}
           <input type="date" value={expiry} onChange={(event) => setExpiry(event.target.value)} className={SHARE_INPUT} />
         </label>
         <Button variant="primary" disabled={creating} onClick={() => void handleCreate()}>
-          {creating ? t.creating : t.create}
+          {creating ? t('collab.creating') : t('collab.create')}
         </Button>
       </div>
 
       {actionFailed && (
         <p role="alert" className="mt-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">
-          {t.actionError}
+          {t('collab.actionError')}
         </p>
       )}
 
-      <h4 className="mt-5 text-sm font-semibold text-slate-900">{t.invitesTitle}</h4>
+      <h4 className="mt-5 text-sm font-semibold text-slate-900">{t('collab.invitesTitle')}</h4>
       {invitesFailed && (
         <p role="alert" className="mt-2 text-sm text-red-700">
-          {t.inviteLoadError}
+          {t('collab.inviteLoadError')}
         </p>
       )}
-      {!invitesFailed && invites === null && <p className="mt-2 text-sm text-slate-500">{t.loadingInvites}</p>}
-      {invites?.length === 0 && <p className="mt-2 text-sm text-slate-500">{t.noInvites}</p>}
+      {!invitesFailed && invites === null && <p className="mt-2 text-sm text-slate-500">{t('collab.loadingInvites')}</p>}
+      {invites?.length === 0 && <p className="mt-2 text-sm text-slate-500">{t('collab.noInvites')}</p>}
       <ul className="mt-2 flex max-h-60 flex-col gap-3 overflow-y-auto">
         {invites?.map((invite) => (
           <InviteItem
@@ -136,22 +135,22 @@ export default function InviteSection({ projectId }: InviteSectionProps) {
         ))}
       </ul>
 
-      <h4 className="mt-5 text-sm font-semibold text-slate-900">{t.membersTitle}</h4>
+      <h4 className="mt-5 text-sm font-semibold text-slate-900">{t('collab.membersTitle')}</h4>
       {membersFailed && (
         <p role="alert" className="mt-2 text-sm text-red-700">
-          {t.memberLoadError}
+          {t('collab.memberLoadError')}
         </p>
       )}
-      {!membersFailed && members === null && <p className="mt-2 text-sm text-slate-500">{t.loadingMembers}</p>}
-      {members?.length === 0 && <p className="mt-2 text-sm text-slate-500">{t.noMembers}</p>}
+      {!membersFailed && members === null && <p className="mt-2 text-sm text-slate-500">{t('collab.loadingMembers')}</p>}
+      {members?.length === 0 && <p className="mt-2 text-sm text-slate-500">{t('collab.noMembers')}</p>}
       <ul className="mt-2 flex max-h-48 flex-col gap-2 overflow-y-auto">
         {members?.map((member) => {
-          const label = member.email || t.unknownAccount
+          const label = member.email || t('collab.unknownAccount')
           return (
             <li key={member.userId} className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 p-2">
               <span className="min-w-0 flex-1 truncate text-sm text-slate-800">{label}</span>
               <select
-                aria-label={t.changeRole(label)}
+                aria-label={t('collab.changeRole', { email: label })}
                 value={member.role}
                 onChange={(event) => {
                   const next = event.target.value
@@ -159,15 +158,15 @@ export default function InviteSection({ projectId }: InviteSectionProps) {
                 }}
                 className={SHARE_INPUT}
               >
-                <option value="viewer">{t.roleViewer}</option>
-                <option value="editor">{t.roleEditor}</option>
+                <option value="viewer">{t('collab.roleViewer')}</option>
+                <option value="editor">{t('collab.roleEditor')}</option>
               </select>
               <Button
                 variant="danger"
                 className="px-3 py-1"
                 onClick={() => void run(() => removeMember(projectId, member.userId))}
               >
-                {t.removeMember}
+                {t('collab.removeMember')}
               </Button>
             </li>
           )
@@ -186,10 +185,9 @@ interface InviteItemProps {
 }
 
 function InviteItem({ invite, now, onToggle, onRemove, onSetExpiry }: InviteItemProps) {
-  const t = fr.share
   const status = shareStatus(invite, now)
   const url = inviteUrl(window.location.origin, invite.token)
-  const statusLabel = { active: t.statusActive, disabled: t.statusDisabled, expired: t.statusExpired }[status]
+  const statusLabel = { active: t('share.statusActive'), disabled: t('share.statusDisabled'), expired: t('share.statusExpired') }[status]
 
   return (
     <li className="rounded-lg border border-slate-200 p-3">
@@ -203,10 +201,10 @@ function InviteItem({ invite, now, onToggle, onRemove, onSetExpiry }: InviteItem
         </span>
         <span className="ml-auto flex gap-2">
           <Button onClick={onToggle} className="px-3 py-1">
-            {invite.active ? t.disable : t.enable}
+            {invite.active ? t('share.disable') : t('share.enable')}
           </Button>
           <Button variant="danger" onClick={onRemove} className="px-3 py-1">
-            {t.remove}
+            {t('share.remove')}
           </Button>
         </span>
       </div>

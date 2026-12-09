@@ -8,7 +8,8 @@ import {
   type CommentThread,
 } from '../../features/comments/commentsLogic'
 import type { ProjectPerson } from '../../features/versions/versionsLogic'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
+import { commentTooltip } from '../../i18n/formatters'
 import { useCommentsStore } from '../../stores/commentsStore'
 import { openThreadInPanel } from './focusThread'
 import type { CanvasElement } from '../../types/document'
@@ -78,7 +79,7 @@ function Pin({ thread, elements, u, people, hovered, selected, onHover }: PinPro
   if (!position) return null
   const color = people.get(thread.root.authorId)?.color ?? colorForUser(thread.root.authorId)
   const faded = thread.resolved || position.orphaned
-  const author = people.get(thread.root.authorId)?.name ?? fr.history.unknownAuthor
+  const author = people.get(thread.root.authorId)?.name ?? t('history.unknownAuthor')
 
   return (
     <Group
@@ -127,13 +128,7 @@ function Pin({ thread, elements, u, people, hovered, selected, onHover }: PinPro
         <Label x={PIN_RADIUS + 4} y={-PIN_RADIUS} listening={false}>
           <Tag fill="#1e293b" cornerRadius={4} opacity={0.95} />
           <Text
-            text={fr.comments.tooltip(
-              author,
-              shorten(thread.root.body),
-              thread.replies.length,
-              thread.resolved,
-              position.orphaned,
-            )}
+            text={commentTooltip(author, shorten(thread.root.body), thread.replies.length, thread.resolved, position.orphaned)}
             width={220}
             padding={6}
             fontSize={12}

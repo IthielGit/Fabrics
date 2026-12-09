@@ -1,7 +1,9 @@
 import clsx from 'clsx'
 import { ChevronDown } from 'lucide-react'
 import { DESIGN_PAGE_FORMATS, PLAN_PAGE_FORMATS, isSamePageSize } from '../../features/documents/pageSize'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
+import { pageSizeTexts, formatsTexts } from '../../i18n/labels'
+import { formatLengthPair } from '../../features/units/format'
 import { useEditorStore } from '../../stores/editorStore'
 import NumberField from '../ui/NumberField'
 
@@ -28,21 +30,21 @@ export default function PageSizeSection() {
   if (!page || !unit) return null
 
   const isPlan = unit === 'mm'
-  const suffix = fr.pageSize.unitPx
+  const suffix = t('pageSize.unitPx')
   const formats = isPlan ? PLAN_PAGE_FORMATS : DESIGN_PAGE_FORMATS
-  const nameOf = (id: string) => (fr.pageSize as Record<string, unknown>)[id] ?? (fr.formats as Record<string, unknown>)[id]
-  const sizeText = isPlan ? fr.pageSize.sizeCm : fr.pageSize.sizePx
+  const nameOf = (id: string) => (pageSizeTexts as Record<string, unknown>)[id] ?? (formatsTexts as Record<string, unknown>)[id]
+  const sizeText = isPlan ? (width: number, height: number) => formatLengthPair(width, height) : (width: number, height: number) => t('pageSize.sizePx', { width, height })
 
   return (
     // Pour un plan, la taille de la page se règle rarement : repliée, pour ne pas passer avant l'aide.
     <details open={!isPlan} className="group mt-4 border-t border-slate-200 pt-4">
       <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-slate-900">
-        {fr.pageSize.title}
+        {t('pageSize.title')}
         <ChevronDown size={16} aria-hidden="true" className="transition-transform group-open:rotate-180" />
       </summary>
       <div className="mt-3 space-y-3">
       <NumberField
-        label={fr.pageSize.width}
+        label={t('pageSize.width')}
         suffix={suffix}
         length={isPlan}
         value={page.width}
@@ -50,14 +52,14 @@ export default function PageSizeSection() {
         onCommit={(value) => setPageSize(value, page.height)}
       />
       <NumberField
-        label={fr.pageSize.height}
+        label={t('pageSize.height')}
         suffix={suffix}
         length={isPlan}
         value={page.height}
         step={isPlan ? 100 : 10}
         onCommit={(value) => setPageSize(page.width, value)}
       />
-      <p className="text-xs text-slate-500">{fr.pageSize.formats}</p>
+      <p className="text-xs text-slate-500">{t('pageSize.formats')}</p>
       <ul className="grid grid-cols-2 gap-2">
         {formats.map((format) => {
           const active = isSamePageSize(format, page)

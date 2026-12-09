@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { computeAutoNames, displayNames, isAutoName } from '../../features/naming/autoNames'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useEditorStore } from '../../stores/editorStore'
 import type { CanvasElement } from '../../types/document'
 
@@ -38,7 +38,7 @@ export function autoNameFieldProps(element: CanvasElement, names: ElementNames) 
   return {
     value: automatic ? '' : element.name,
     placeholder: auto,
-    title: fr.naming.autoHint(auto),
+    title: t('naming.autoHint', { name: auto }),
     allowEmpty: true,
   }
 }

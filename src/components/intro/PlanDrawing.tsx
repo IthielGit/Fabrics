@@ -7,7 +7,7 @@ import {
 } from '../../features/intro/demoPlan'
 import { DEMO_FAULT } from '../../features/intro/heroModes'
 import { formatArea, formatLength } from '../../features/units/format'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 
 interface PlanDrawingProps {
   /** viewBox partagé avec le croquis (unités = mm / 10). */
@@ -253,7 +253,7 @@ export default function PlanDrawing({
         return (
           <g key={room.id} textAnchor="middle">
             <text x={cx} y={cy - (compact ? 6 : 8)} fill={LABEL} fontSize={nameSize} fontWeight="600">
-              {fr.intro.rooms[room.id]}
+              {t(`intro.rooms.${room.id}`)}
             </text>
             <text x={cx} y={cy + (compact ? 28 : 18)} fill={SUBLABEL} fontSize={areaSize} style={NUMERIC}>
               {formatArea(room.areaMm2)}

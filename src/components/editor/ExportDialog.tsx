@@ -17,7 +17,7 @@ import {
 } from '../../features/export/pdfLayout'
 import { computeBuildingMeasurements } from '../../features/measurements/measurements'
 import { isBlockingWarning, metresWarnings } from '../../features/measurements/warnings'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useEditorStore } from '../../stores/editorStore'
 import Button from '../ui/Button'
 import Choice from '../ui/Choice'
@@ -158,12 +158,12 @@ function ExportForm({
   const emptyMessage =
     type === 'csv'
       ? levelMissing
-        ? fr.export.metres.levelMissing
+        ? t('export.metres.levelMissing')
         : hasMeasures
           ? null
-          : fr.export.csvEmpty
+          : t('export.csvEmpty')
       : isPlan && !extent
-        ? fr.export.planEmpty
+        ? t('export.planEmpty')
         : null
   // Les métrés en PDF ont leur propre mise en page : ni échelle ni emprise.
   const metresPdf = type === 'csv' && metresFormat === 'pdf'
@@ -224,22 +224,22 @@ function ExportForm({
   }
 
   const types: { id: ExportFileType; label: string }[] = [
-    { id: 'png', label: fr.export.formatPng },
-    { id: 'jpg', label: fr.export.formatJpg },
-    { id: 'pdf', label: fr.export.formatPdf },
+    { id: 'png', label: t('export.formatPng') },
+    { id: 'jpg', label: t('export.formatJpg') },
+    { id: 'pdf', label: t('export.formatPdf') },
     ...(isPlan
       ? [
-          { id: 'csv' as const, label: fr.export.formatCsv },
-          { id: 'dxf' as const, label: fr.export.formatDxf },
-          { id: 'ifc' as const, label: fr.export.formatIfc },
+          { id: 'csv' as const, label: t('export.formatCsv') },
+          { id: 'dxf' as const, label: t('export.formatDxf') },
+          { id: 'ifc' as const, label: t('export.formatIfc') },
         ]
       : []),
   ]
 
   return (
-    <Modal title={fr.export.title} onClose={onClose}>
+    <Modal title={t('export.title')} onClose={onClose}>
       <div className="space-y-4">
-        <Group label={fr.export.format} columns>
+        <Group label={t('export.format')} columns>
           {types.map((item) => (
             <Choice
               key={item.id}
@@ -251,11 +251,11 @@ function ExportForm({
             </Choice>
           ))}
         </Group>
-        <p className="-mt-2 text-xs text-slate-500">{fr.export.formatHint[type]}</p>
+        <p className="-mt-2 text-xs text-slate-500">{t(`export.formatHint.${type}`)}</p>
 
         <div className="space-y-1">
           <label htmlFor="export-file-name" className="text-sm font-medium text-slate-900">
-            {fr.export.fileName}
+            {t('export.fileName')}
           </label>
           <div className="flex items-center gap-2">
             <input
@@ -273,7 +273,7 @@ function ExportForm({
         </div>
 
         {(type === 'png' || type === 'jpg') && region && (
-          <Group label={fr.export.resolution}>
+          <Group label={t('export.resolution')}>
             {options.map((option) => (
               <Choice
                 key={option.multiplier}
@@ -282,19 +282,19 @@ function ExportForm({
                 disabled={!option.allowed}
                 onSelect={() => setMultiplier(option.multiplier)}
               >
-                <span className="font-medium">{fr.export.multiplier(option.multiplier)}</span>
+                <span className="font-medium">{t('export.multiplier', { value: String(option.multiplier).replace('.', ',') })}</span>
                 <span className="text-xs text-slate-500">
-                  {fr.export.pixelSize(option.size.width, option.size.height)}
+                  {t('export.pixelSize', { width: option.size.width, height: option.size.height })}
                 </span>
               </Choice>
             ))}
           </Group>
         )}
-        {tooBig && <p className="text-sm text-red-600">{fr.export.tooBig}</p>}
+        {tooBig && <p className="text-sm text-red-600">{t('export.tooBig')}</p>}
 
         {type === 'csv' && (
           <>
-            <Group label={fr.export.metres.version}>
+            <Group label={t('export.metres.version')}>
               {(['client', 'execution'] as const).map((value) => (
                 <Choice
                   key={value}
@@ -306,12 +306,12 @@ function ExportForm({
                     if (value === 'client' && metresFormat === 'flat') setMetresFormat('xlsx')
                   }}
                 >
-                  {fr.export.metres[value]}
+                  {t(`export.metres.${value}`)}
                 </Choice>
               ))}
             </Group>
-            <p className="-mt-2 text-xs text-slate-500">{fr.export.metres.versionHint[metresVersion]}</p>
-            <Group label={fr.export.metres.format}>
+            <p className="-mt-2 text-xs text-slate-500">{t(`export.metres.versionHint.${metresVersion}`)}</p>
+            <Group label={t('export.metres.format')}>
               {(metresVersion === 'client' ? (['xlsx', 'pdf', 'tables'] as const) : (['xlsx', 'pdf', 'tables', 'flat'] as const)).map((value) => (
                 <Choice
                   key={value}
@@ -322,34 +322,34 @@ function ExportForm({
                     if (value === 'pdf') setOrientation('landscape')
                   }}
                 >
-                  {fr.export.metres[value]}
+                  {t(`export.metres.${value}`)}
                 </Choice>
               ))}
             </Group>
-            <p className="-mt-2 text-xs text-slate-500">{fr.export.metres.hint[metresFormat]}</p>
-            <Group label={fr.export.metres.scope}>
+            <p className="-mt-2 text-xs text-slate-500">{t(`export.metres.hint.${metresFormat}`)}</p>
+            <Group label={t('export.metres.scope')}>
               <Choice
                 name="export-metres-scope"
                 checked={metresScope === 'building'}
                 onSelect={() => setMetresScope('building')}
               >
-                {fr.export.metres.building}
+                {t('export.metres.building')}
               </Choice>
               <Choice
                 name="export-metres-scope"
                 checked={metresScope === 'level'}
                 onSelect={() => setMetresScope('level')}
               >
-                {fr.export.metres.level}
+                {t('export.metres.level')}
               </Choice>
             </Group>
             {metresFormat === 'pdf' && metresScope === 'building' && levelCount > 1 && (
               <div className="space-y-1">
                 <label className="flex items-center gap-2 text-sm text-slate-700">
                   <input type="checkbox" checked={pdfPerLevel} onChange={(event) => setPdfPerLevel(event.target.checked)} />
-                  {fr.export.metres.pdfPerLevel}
+                  {t('export.metres.pdfPerLevel')}
                 </label>
-                <p className="text-xs text-slate-500">{fr.export.metres.pdfPerLevelHint}</p>
+                <p className="text-xs text-slate-500">{t('export.metres.pdfPerLevelHint')}</p>
               </div>
             )}
             {/* La version Client n'a pas de mobilier : l'option n'a pas de sens. */}
@@ -360,30 +360,30 @@ function ExportForm({
                   checked={includeFurniture}
                   onChange={(event) => setIncludeFurniture(event.target.checked)}
                 />
-                {fr.export.metres.furniture}
+                {t('export.metres.furniture')}
               </label>
             )}
           </>
         )}
 
         {type === 'dxf' && levelCount > 1 && (
-          <Group label={fr.export.dxf.scope}>
+          <Group label={t('export.dxf.scope')}>
             <Choice name="export-dxf-scope" checked={dxfScope === 'level'} onSelect={() => setDxfScope('level')}>
-              {fr.export.dxf.level}
+              {t('export.dxf.level')}
             </Choice>
             <Choice
               name="export-dxf-scope"
               checked={dxfScope === 'building'}
               onSelect={() => setDxfScope('building')}
             >
-              {fr.export.dxf.building}
+              {t('export.dxf.building')}
             </Choice>
           </Group>
         )}
 
         {(type === 'pdf' || metresPdf) && (
           <>
-            <Group label={fr.export.sheet}>
+            <Group label={t('export.sheet')}>
               <Choice name="export-sheet" checked={sheet === 'a4'} onSelect={() => setSheet('a4')}>
                 A4
               </Choice>
@@ -394,20 +394,20 @@ function ExportForm({
                 A2
               </Choice>
             </Group>
-            <Group label={fr.export.orientation}>
+            <Group label={t('export.orientation')}>
               <Choice
                 name="export-orientation"
                 checked={orientation === 'portrait'}
                 onSelect={() => setOrientation('portrait')}
               >
-                {fr.export.portrait}
+                {t('export.portrait')}
               </Choice>
               <Choice
                 name="export-orientation"
                 checked={orientation === 'landscape'}
                 onSelect={() => setOrientation('landscape')}
               >
-                {fr.export.landscape}
+                {t('export.landscape')}
               </Choice>
             </Group>
           </>
@@ -415,7 +415,7 @@ function ExportForm({
 
         {type === 'pdf' && isPlan && planPlacement && (
           <>
-            <Group label={fr.export.scale}>
+            <Group label={t('export.scale')}>
               {PLAN_SCALES.map((value) => (
                 <Choice
                   key={value}
@@ -423,36 +423,36 @@ function ExportForm({
                   checked={scale === value}
                   onSelect={() => setScale(value)}
                 >
-                  {fr.export.scaleOption(value)}
+                  {t('export.scaleOption', { scale: value })}
                 </Choice>
               ))}
               <Choice name="export-scale" checked={scale === 'fit'} onSelect={() => setScale('fit')}>
-                {fr.export.scaleFit}
+                {t('export.scaleFit')}
               </Choice>
             </Group>
             {planDoesNotFit && (
               <p role="alert" className="rounded-md bg-amber-50 p-3 text-sm text-amber-900">
-                {fr.export.scaleDoesNotFit(typeof scale === 'number' ? scale : 0)}
+                {t('export.scaleDoesNotFit', { scale: typeof scale === 'number' ? scale : 0 })}
                 {planPlacement.fittingScale !== null
-                  ? fr.export.scaleSuggestion(planPlacement.fittingScale)
-                  : fr.export.scaleNoSuggestion}
+                  ? t('export.scaleSuggestion', { fitting: planPlacement.fittingScale })
+                  : t('export.scaleNoSuggestion')}
                 {planPlacement.fittingScale !== null && (
                   <button
                     type="button"
                     onClick={() => setScale(planPlacement.fittingScale as ScaleChoice)}
                     className="mt-2 block rounded-md border border-amber-600 bg-amber-600 px-3 py-1.5 font-medium text-white hover:bg-amber-700"
                   >
-                    {fr.export.applyScale(planPlacement.fittingScale)}
+                    {t('export.applyScale', { scale: planPlacement.fittingScale })}
                   </button>
                 )}
               </p>
             )}
             {scale === 'fit' && (
               <p className="text-sm text-slate-600">
-                {fr.export.scaleFitNote(Math.round(planPlacement.scale))}
+                {t('export.scaleFitNote', { scale: Math.round(planPlacement.scale) })}
               </p>
             )}
-            {scale !== 'fit' && <p className="text-sm text-slate-600">{fr.export.printHint}</p>}
+            {scale !== 'fit' && <p className="text-sm text-slate-600">{t('export.printHint')}</p>}
           </>
         )}
 
@@ -460,16 +460,16 @@ function ExportForm({
           <>
             <MetresWarningList
               warnings={blockingWarnings}
-              title={fr.measurements.warnings.blockedTitle}
-              note={fr.measurements.warnings.blockedNote}
+              title={t('measurements.warnings.blockedTitle')}
+              note={t('measurements.warnings.blockedNote')}
               tone="error"
               interactive
               onNavigate={onClose}
             />
             <MetresWarningList
               warnings={otherWarnings}
-              title={fr.measurements.warnings.exportTitle}
-              note={fr.measurements.warnings.exportNote}
+              title={t('measurements.warnings.exportTitle')}
+              note={t('measurements.warnings.exportNote')}
             />
           </>
         )}
@@ -477,12 +477,12 @@ function ExportForm({
         {busy && <ExportProgressBar fraction={progress} />}
         {failed && (
           <p role="alert" className="text-sm text-red-600">
-            {fr.export.failed}
+            {t('export.failed')}
           </p>
         )}
         {notes.length > 0 && (
           <div role="status" className="rounded border border-amber-300 bg-amber-50 p-2 text-sm text-amber-900">
-            <p className="font-medium">{fr.export.ifc.doneTitle}</p>
+            <p className="font-medium">{t('export.ifc.doneTitle')}</p>
             <ul className="mt-1 list-disc pl-5">
               {notes.map((note) => (
                 <li key={note}>{note}</li>
@@ -495,26 +495,26 @@ function ExportForm({
           {/* Sauvegarde complète du projet (M24, 24.3, D24-3), relisible par « Restaurer » sur l'accueil. */}
           <Button
             className="mr-auto"
-            title={fr.backup.downloadHint}
+            title={t('backup.downloadHint')}
             onClick={() => {
               const current = useEditorStore.getState().project
               if (!current) return
               void downloadProjectBackup(current)
                 .then(() => {
-                  useEditorStore.getState().setNotice(fr.backup.downloaded, 'success')
+                  useEditorStore.getState().setNotice(t('backup.downloaded'), 'success')
                   void logAuditEvent('backup', current.id)
                 })
                 .catch((error: unknown) => {
                   console.error('Sauvegarde :', error)
-                  useEditorStore.getState().setNotice(fr.backup.failed, 'error')
+                  useEditorStore.getState().setNotice(t('backup.failed'), 'error')
                 })
             }}
           >
-            {fr.backup.download}
+            {t('backup.download')}
           </Button>
-          <Button onClick={onClose}>{fr.common.cancel}</Button>
+          <Button onClick={onClose}>{t('common.cancel')}</Button>
           <Button variant="primary" onClick={handleSubmit} disabled={!canSubmit}>
-            {busy ? fr.export.working : fr.export.submit}
+            {busy ? t('export.working') : t('export.submit')}
           </Button>
         </div>
       </div>

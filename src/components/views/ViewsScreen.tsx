@@ -7,7 +7,7 @@ import type { Cardinal } from '../../features/building/north'
 import type { DimensioningMode } from '../../features/dimensioning/types'
 import { DEFAULT_SHEET_DIMENSIONING, type SheetView } from '../../features/sheets/sheetViews'
 import { sheetKey, sheetSet } from '../../features/sheets/sheetSet'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useEditorStore } from '../../stores/editorStore'
 import { useViewsStore, type ViewsTab } from '../../stores/viewsStore'
 import type { SectionLineElement } from '../../types/document'
@@ -41,22 +41,22 @@ function SheetDimensioning({ levelId }: { levelId?: string }) {
   return (
     <div
       role="group"
-      aria-label={fr.dimensioning.sheetLabel}
+      aria-label={t('dimensioning.sheetLabel')}
       className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 pt-2 text-sm text-slate-700"
     >
-      <span className="font-medium">{fr.dimensioning.sheetLabel}</span>
+      <span className="font-medium">{t('dimensioning.sheetLabel')}</span>
       {sorted.map((level) => (
         <label key={level.id} className="flex items-center gap-1.5">
           {level.name}
           <select
-            aria-label={fr.dimensioning.sheetLevel(level.name)}
+            aria-label={t('dimensioning.sheetLevel', { name: level.name })}
             value={modes[level.id] ?? DEFAULT_SHEET_DIMENSIONING}
             onChange={(event) => setMode(level.id, event.target.value as DimensioningMode)}
             className="rounded-md border border-slate-300 px-2 py-1 text-sm text-slate-900"
           >
             {MODES.map((mode) => (
               <option key={mode} value={mode}>
-                {fr.dimensioning.modes[mode]}
+                {t(`dimensioning.modes.${mode}`)}
               </option>
             ))}
           </select>
@@ -73,7 +73,7 @@ function RoofAreasToggle() {
   return (
     <label className="flex items-center gap-2 px-4 pt-2 text-sm text-slate-700">
       <input type="checkbox" checked={on} onChange={(event) => setOn(event.target.checked)} className="h-4 w-4" />
-      {fr.views.roofAreasToggle}
+      {t('views.roofAreasToggle')}
     </label>
   )
 }
@@ -84,14 +84,14 @@ function VisibilityPanel() {
   const toggle = useViewsStore((state) => state.toggleHidden)
   return (
     <fieldset className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 pt-2 text-sm text-slate-700">
-      <legend className="sr-only">{fr.views.visibility.title}</legend>
+      <legend className="sr-only">{t('views.visibility.title')}</legend>
       <span aria-hidden="true" className="font-medium text-slate-900">
-        {fr.views.visibility.title}
+        {t('views.visibility.title')}
       </span>
       {VISIBILITY_KEYS.map((key) => (
         <label key={key} className="flex items-center gap-1.5">
           <input type="checkbox" checked={!hidden.includes(key)} onChange={() => toggle(key)} className="h-4 w-4" />
-          {fr.views.visibility.keys[key]}
+          {t(`views.visibility.keys.${key}`)}
         </label>
       ))}
     </fieldset>
@@ -156,14 +156,14 @@ function ScreenBody() {
       .sort((a, b) => a.elevation - b.elevation)
       .map((level) => ({
         key: `level-${level.id}`,
-        label: fr.views.levelPlan(level.name),
+        label: t('views.levelPlan', { name: level.name }),
         value: { kind: 'level', levelId: level.id } as ViewsTab,
       })),
     ...[...(levels ?? [])]
       .sort((a, b) => a.elevation - b.elevation)
       .map((level) => ({
         key: `ceiling-${level.id}`,
-        label: fr.views.ceilingPlan(level.name),
+        label: t('views.ceilingPlan', { level: level.name }),
         value: { kind: 'ceiling', levelId: level.id } as ViewsTab,
       })),
     ...[...(levels ?? [])]
@@ -171,28 +171,28 @@ function ScreenBody() {
       .filter((level) => roofPlans(level.id) !== null)
       .map((level) => ({
         key: `roof-${level.id}`,
-        label: fr.views.roofPlan(level.name),
+        label: t('views.roofPlan', { level: level.name }),
         value: { kind: 'roof', levelId: level.id } as ViewsTab,
       })),
     ...CARDINALS.map((cardinal) => ({
       key: `elevation-${cardinal}`,
-      label: fr.views.elevation[cardinal],
+      label: t(`views.elevation.${cardinal}`),
       value: { kind: 'elevation', cardinal } as ViewsTab,
     })),
     ...sections.map((section) => ({
       key: `section-${section.id}`,
-      label: fr.views.section(section.label),
+      label: t('views.section', { label: section.label }),
       value: { kind: 'section', sectionId: section.id } as ViewsTab,
     })),
-    { key: 'schedules', label: fr.views.schedules, value: { kind: 'schedules' } as ViewsTab },
-    { key: 'sheet', label: fr.views.sheet, value: { kind: 'sheet' } as ViewsTab },
+    { key: 'schedules', label: t('views.schedules'), value: { kind: 'schedules' } as ViewsTab },
+    { key: 'sheet', label: t('views.sheet'), value: { kind: 'sheet' } as ViewsTab },
   ]
 
   return (
-    <div role="dialog" aria-label={fr.views.title} className="fabrics-light fixed inset-0 z-50 flex flex-col bg-slate-50">
+    <div role="dialog" aria-label={t('views.title')} className="fabrics-light fixed inset-0 z-50 flex flex-col bg-slate-50">
       <header className="flex h-12 shrink-0 items-center gap-3 border-b border-slate-200 bg-white px-3">
-        <h2 className="font-semibold text-slate-900">{fr.views.title}</h2>
-        <div role="tablist" aria-label={fr.views.tabs} className="flex min-w-0 items-center gap-1 overflow-x-auto">
+        <h2 className="font-semibold text-slate-900">{t('views.title')}</h2>
+        <div role="tablist" aria-label={t('views.tabs')} className="flex min-w-0 items-center gap-1 overflow-x-auto">
           {tabs.map((item) => {
             const active = isSameTab(tab, item.value)
             return (
@@ -215,13 +215,13 @@ function ScreenBody() {
         <div className="ml-auto flex shrink-0 items-center gap-2">
           <Button onClick={() => setPdfOpen(true)} disabled={!view.drawing} className="px-3 py-1.5">
             <FileDown size={16} aria-hidden="true" />
-            {fr.views.exportPdf}
+            {t('views.exportPdf')}
           </Button>
           <button
             type="button"
             onClick={closeViews}
-            title={fr.views.close}
-            aria-label={fr.views.close}
+            title={t('views.close')}
+            aria-label={t('views.close')}
             className="rounded-md p-2 text-slate-700 hover:bg-slate-100"
           >
             <X size={18} />
@@ -241,7 +241,7 @@ function ScreenBody() {
             <p className="text-sm text-slate-500">{view.emptyText}</p>
           )}
         </div>
-        {sections.length === 0 && <p className="px-4 pb-3 text-xs text-slate-500">{fr.views.noSections}</p>}
+        {sections.length === 0 && <p className="px-4 pb-3 text-xs text-slate-500">{t('views.noSections')}</p>}
       </main>
       {pdfOpen && view.drawing && (
         <ViewsPdfDialog

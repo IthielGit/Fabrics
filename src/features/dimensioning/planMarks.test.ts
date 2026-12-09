@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { PlanSettings } from '../../types/document'
-import { EXECUTION_LABELS } from '../../i18n/dimensioningLabels'
+import { EXECUTION_LABELS } from '../../i18n/labels'
 import { createWallElement } from '../documents/elements'
 import { createLevel } from '../documents/levels'
 import { levelDxfEntities } from '../export/dxfPlan'

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { EXTRA_GROUP, WARNING_GROUP } from '../../features/measurements/controls'
-import { fabricsFr } from '../../i18n/fabricsMessages'
+import { hasMessage, t } from '../../i18n/t'
+import { messages } from '../../locales/fr'
 import { controlGuideContent } from './controlGuides'
 
 describe('guides des points de l’onglet Contrôles', () => {
@@ -13,16 +14,16 @@ describe('guides des points de l’onglet Contrôles', () => {
     const missing: string[] = []
     for (const content of Object.values(controlGuideContent)) {
       for (const id of [content.title, content.why, content.where, ...content.how]) {
-        if (!(id in fabricsFr)) missing.push(id)
+        if (!hasMessage(id)) missing.push(id)
       }
     }
     expect(missing).toEqual([])
   })
 
   it('aucun guide ne parle en m ou en mm (unités : cm, m², m³, depuis le 2026-12-05)', () => {
-    const texts = Object.entries(fabricsFr)
-      .filter(([id]) => id.startsWith('guide.'))
-      .map(([, parts]) => (parts as readonly unknown[]).filter((part) => typeof part === 'string').join(''))
+    const texts = Object.keys(messages)
+      .filter((id) => id.startsWith('fabrics.guide.'))
+      .map((id) => t(id.slice('fabrics.'.length)))
     expect(texts.filter((text) => /\d\s?(mm|m)\b(?![²³])/.test(text))).toEqual([])
   })
 })

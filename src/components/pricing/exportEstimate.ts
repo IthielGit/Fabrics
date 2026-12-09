@@ -7,7 +7,7 @@ import type { EstimateVersion } from '../../features/pricing/estimateVersions'
 import { buildEstimateTables, type EstimateTableLabels } from '../../features/pricing/estimateTables'
 import type { PriceLibrary } from '../../features/pricing/model'
 import { formatRate } from '../../features/pricing/money'
-import { fr } from '../../i18n/fr'
+import { t as tr } from '../../i18n/t'
 import type { Translate } from '../../i18n/useT'
 import { formatDate, formatIsoDay } from '../../lib/date'
 import { downloadBlob } from '../../lib/download'
@@ -117,15 +117,15 @@ export async function exportEstimate(format: 'xlsx' | 'pdf', estimate: Estimate,
     title: t('dqe.export.documentTitle'),
     units: t('dqe.export.units'),
     note: t('dqe.export.note'),
-    continued: fr.measurements.pdf.continued,
+    continued: tr('measurements.pdf.continued'),
     cartouche: {
       projectName: context.projectName,
       subtitle: t('dqe.export.cartoucheSubtitle', { date: priceDate }),
-      dateLabel: fr.measurements.pdf.dateLabel,
+      dateLabel: tr('measurements.pdf.dateLabel'),
       date: formatDate(context.now),
-      sheetLabel: fr.measurements.pdf.sheetLabel,
+      sheetLabel: tr('measurements.pdf.sheetLabel'),
       sheet: 'A4',
-      pageLabel: fr.measurements.pdf.pageLabel,
+      pageLabel: tr('measurements.pdf.pageLabel'),
     },
   })
   downloadBlob(blob, exportFileName(name, 'pdf', t('dqe.export.fileName')))

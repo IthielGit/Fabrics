@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import { Calculator, History, MessageSquare, type LucideIcon } from 'lucide-react'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useEditorStore } from '../../stores/editorStore'
 import CommentsPanel from './CommentsPanel'
 import HistoryPanel from './HistoryPanel'
@@ -9,9 +9,9 @@ import MeasurementsPanel from './MeasurementsPanel'
 type Tab = 'comments' | 'history' | 'measurements'
 
 const TABS: { id: Tab; label: string; icon: LucideIcon; planOnly?: boolean; commentsOnly?: boolean }[] = [
-  { id: 'comments', label: fr.sidePanel.comments, icon: MessageSquare, commentsOnly: true },
-  { id: 'history', label: fr.history.preview.tabs.history, icon: History },
-  { id: 'measurements', label: fr.history.preview.tabs.measurements, icon: Calculator, planOnly: true },
+  { id: 'comments', label: t('sidePanel.comments'), icon: MessageSquare, commentsOnly: true },
+  { id: 'history', label: t('history.preview.tabs.history'), icon: History },
+  { id: 'measurements', label: t('history.preview.tabs.measurements'), icon: Calculator, planOnly: true },
 ]
 
 interface ReadOnlySidePanelProps {
@@ -39,7 +39,7 @@ export default function ReadOnlySidePanel({ canName, selectedVersionId, comments
 
   return (
     <aside
-      aria-label={fr.history.preview.panelsLabel}
+      aria-label={t('history.preview.panelsLabel')}
       className="flex w-[min(22rem,92vw)] shrink-0 flex-col border-l border-slate-200 bg-white max-lg:fixed max-lg:inset-y-0 max-lg:right-0 max-lg:z-40 max-lg:shadow-2xl lg:w-88"
     >
       <div role="tablist" className="flex shrink-0 border-b border-slate-200">

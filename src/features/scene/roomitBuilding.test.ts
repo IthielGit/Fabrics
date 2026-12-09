@@ -9,10 +9,11 @@ import r1 from '../../../fixtures/ROOMIT-R1/spec.json'
 import { buildBuildingModel } from '../building/model'
 import { levelPlanDrawing } from '../building/views/drawing'
 import { levelAreaTable, roofAreaTable } from '../building/views/areaTable'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
+import { viewsTexts } from '../../i18n/labels'
 import { planOverlay } from '../dimensioning/planOverlay'
 import { computeBuildingMeasurements } from '../measurements/measurements'
-import { EXECUTION_LABELS } from '../../i18n/dimensioningLabels'
+import { EXECUTION_LABELS } from '../../i18n/labels'
 import { getRoofSegmentDeckReach } from '@fabrics/core'
 import { fixtureBuildingScene, type FixtureSpec } from './fixturePlan'
 import { pascalLevelSymbols, pascalRoofStairSymbols } from './view/levelPlanSymbols'
@@ -84,7 +85,7 @@ describe('Villa ROOMIT, RDC + R+1 dans une seule scène', () => {
 
   it('tableau « Pièces Niveau R+1 » : 11 pièces lues dans les métrés, total 144,36 m² balcon compris', () => {
     const level = metres.levels.find((l) => l.level.id === 'R1')!
-    const table = levelAreaTable(level.measurements, 'R+1', fr.views.areaTable)!
+    const table = levelAreaTable(level.measurements, 'R+1', viewsTexts.areaTable)!
     expect(table.title).toBe('Pièces Niveau R+1')
     expect(table.rows).toHaveLength(11)
     expect(table.rows).toContainEqual(['Balcon', '18,63 m²'])
@@ -141,7 +142,7 @@ describe('Villa ROOMIT, RDC + R+1 dans une seule scène', () => {
     expect(stair.lines.length).toBeGreaterThan(10)
     // L'escalier du RDC monte au R+1, pas au toit : il n'est jamais un escalier d'accès au toit.
     expect(pascalRoofStairSymbols(scene.nodes, 'RDC')).toBeNull()
-    const drawing = roofPlanDrawing(plan, { slope: fr.views.roofSlope }, 125, [stair])!
+    const drawing = roofPlanDrawing(plan, { slope: (percent: number) => t('views.roofSlope', { percent: percent.toLocaleString('fr-FR', { maximumFractionDigits: 1 }) }) }, 125, [stair])!
     expect(drawing.texts.map((t) => t.text)).toEqual(['Pente 1 %', 'Pente 1 %'])
     expect(drawing.texts.some((t) => /m²/.test(t.text))).toBe(false)
   })
@@ -177,7 +178,7 @@ describe('Villa ROOMIT, RDC + R+1 dans une seule scène', () => {
     const plan = pascalRoofPlan(scene.nodes, 'R1')!
     expect(Math.round(roofPerimeter(plan))).toBe(56288)
     const pans = pascalQuantitiesOf(scene)!.roofs.filter((r) => r.levelId === 'R1')
-    const table = roofAreaTable(pans, roofPerimeter(plan), 'R+1', fr.views.roofAreaTable)!
+    const table = roofAreaTable(pans, roofPerimeter(plan), 'R+1', viewsTexts.roofAreaTable)!
     expect(table.title).toBe('Toiture R+1')
     expect(table.rows.map((r) => r[0])).toEqual(['Pan 1', 'Pan 2', 'Pan 3', 'Pan 4'])
     expect(table.total).toEqual(['Surface réelle', '161,13 m²'])

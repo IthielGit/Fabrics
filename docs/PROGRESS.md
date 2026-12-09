@@ -4,7 +4,7 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## État actuel
 
-- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes), U1 (doublons visibles), U2 (une seule installation npm, déménagement, `@fabrics/*`), U3 (Vitest + oxlint pour tout le code, bun et Biome retirés), U4 (une seule mise en forme des unités), U5a (écriture directe dans la scène), U5b (objets natifs), U5c (géométrie en double), U5d (pièces et contrôles), U5e (nomenclatures, versions), U5f (lecture du plan), U6 (éditeur de plan unique : exports depuis le dessin des vues, plus de chemin retour, Konva réservé aux Visuels, niveau actif, raccourcis, un seul moteur de cotes), U7 (un seul historique, un seul enregistrement). Suite : U8 à U10 enchaînés, essai à la fin (demande de l'utilisateur) ; mise en ligne à préparer avant l'essai final (commande de build Cloudflare).
+- **Jalon en cours (2026-12-05) :** M24 bis — Fabrics unifié (D84 à D87). Fait : P1 (déplacement précis de murs alignés), U0 (documents et gardes), U1 (doublons visibles), U2 (une seule installation npm, déménagement, `@fabrics/*`), U3 (Vitest + oxlint pour tout le code, bun et Biome retirés), U4 (une seule mise en forme des unités), U5a (écriture directe dans la scène), U5b (objets natifs), U5c (géométrie en double), U5d (pièces et contrôles), U5e (nomenclatures, versions), U5f (lecture du plan), U6 (éditeur de plan unique : exports depuis le dessin des vues, plus de chemin retour, Konva réservé aux Visuels, niveau actif, raccourcis, un seul moteur de cotes), U7 (un seul historique, un seul enregistrement), U8 (un seul catalogue de textes Lingui). Suite : U9 et U10 enchaînés, essai à la fin (demande de l'utilisateur) ; mise en ligne à préparer avant l'essai final (commande de build Cloudflare).
 - **Jalon précédent :** M24 Contrôles qualité, performance et sécurité (gate G7), en cours depuis le 2026-11-28 (plan replanifié : `docs/phases/M24-plan.md`, décisions `M24-decisions.md`). Fait : contrôles (24.1), imports et exports sûrs (24.2), ne rien perdre (24.3, sauvegarde, journal d'audit). **Reste** (plan à six sous-lots, `docs/03-ROADMAP.md`) : 24.4 plans d'essai et anti-régression, 24.5 performance (seuils D24-1), 24.6 revue et gate G7. **À faire de l'utilisateur** : lancer `supabase/m24-audit.sql` dans Supabase ; valider D24-1 à D24-9. M23 Bibliothèque de prix et DQE **terminé et validé par l'utilisateur le 2026-11-27 : gate G6 validé** ; contrôle des scripts SQL ajouté à `npm run check:all` (PGlite). M22 Échanges IFC **terminé et validé par l'utilisateur le 2026-11-24** (essai dans le navigateur et HOUSE-01 dans 2 visionneuses : **gate G5 validé**). M21 : sous-lots faits, essai de l'utilisateur OK le 2026-11-24 ; **gate G4 encore ouvert** (revue d'un métreur à faire). M20 : tous les sous-lots faits, essai de l'utilisateur OK le 2026-11-23 ; **gate G3 encore ouvert** (mesure à la règle confirmée et revue d'un professionnel à faire). M19 terminé, **gate G2 validé PASS par l'utilisateur le 2026-11-21**.
 - **Branche :** tout le travail se fait sur la branche `pascal` (commit + push sur `pascal`). `main` est la version en ligne : chaque push la redéploie. On fusionne `pascal` dans `main` seulement avec l'accord explicite de l'utilisateur, après un `npm run check:all` réussi (mises à jour M17 → M24 mises en production le 2026-12-04, correctifs le 2026-12-05).
 - **Lot Performance :** lots 1 et 2 faits (lot 2 le 2026-12-04, essai de l'utilisateur à faire) ; lot 3 remis à plus tard (voir « Idées »).
@@ -54,6 +54,27 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 | M25 Assistant IA (G8) | à faire | |
 
 ## Journal
+
+### 2026-12-09 — M24 bis · U8 Textes : fait
+
+- **Un seul catalogue** : `src/locales/fr.po` (Lingui), environ 9 400 textes : ceux de l'application
+  (`fabrics.*`, venus de `fr.ts`, `fabricsMessages.ts`, `libraryTexts.ts`) et ceux de l'éditeur (français, ou
+  anglais d'origine s'il n'avait pas de traduction, comme avant). Compilé dans `src/locales/fr.ts` par
+  `npm run i18n` (`lingui compile`).
+- **Dans le code** : `t('id')`, `tList('id')` (`src/i18n/t.ts`), `useT()` dans les composants ; les libellés
+  injectés dans les fonctions pures (métrés, vues, exports) sont construits depuis le catalogue
+  (`src/i18n/labels.ts`), les dates dans `src/i18n/formatters.ts`. Les 126 fichiers qui lisaient `fr.ts` ont été
+  réécrits par un script ; chaque texte converti a été comparé à l'ancien (pluriels compris) : rendu identique.
+- **Retirés** : `fr.ts`, `fabricsMessages.ts`, `pascalTexts.ts` et `scripts/compile-pascal-texts.mjs`,
+  `libraryTexts.ts`, `pascalNames.ts` (noms de la scène : `fabrics.sceneName.*`), `dimensioningLabels.ts`, les
+  catalogues en / es / ja / zh-CN / en-XA de l'éditeur et ses scripts de traduction (`scripts/i18n*.ts`). Un
+  texte absent du catalogue retombe sur le texte d'origine écrit dans le code, compilé à la volée.
+- **Textes visibles corrigés** : « Pascal » retiré des textes français (« Accueil », « Demander à l'assistant »,
+  « Pan découpé dans l'éditeur »…). Les identifiants qui contiennent encore « pascal » sont renommés en U10.
+- **Garde** : `src/i18n/catalog.test.ts` (catalogue compilé à jour, chaque identifiant demandé par le code
+  existe). `npm run build`, `npm run lint`, `npm test` (3 302) et les gardes passent.
+- **À vérifier pendant l'essai final** : parcourir accueil, éditeur, métrés, exports : tout en français,
+  aucun identifiant du genre `fabrics.xxx` affiché.
 
 ### 2026-12-09 — M24 bis · U7 Un seul historique et un seul enregistrement : fait
 

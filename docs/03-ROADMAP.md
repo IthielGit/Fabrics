@@ -1561,7 +1561,8 @@ du jalon, à verser dans `docs/capabilities.md` et l'ADR 0008 au lot U0).
 - [x] **U7** Un seul historique d'annulation et une seule sauvegarde automatique — fait le 2026-12-09 : annuler /
       rétablir de l'éditeur du plan par `Y.UndoManager` (une étape par geste), écriture immédiate dans la scène,
       enregistrement automatique de Fabrics seul délai (`src/pascal/planSceneSync.ts`)
-- [ ] **U8** Textes : tout dans Lingui ; `fr.ts` et `fabricsMessages.ts` supprimés
+- [x] **U8** Textes : tout dans Lingui ; `fr.ts` et `fabricsMessages.ts` supprimés — fait le 2026-12-09 : un seul
+      catalogue `src/locales/fr.po`, `t()` partout, catalogues des autres langues et scripts de traduction retirés
 - [ ] **U9** Interface : composants de base, thème, code recopié et code mort
 - [ ] **U10** Renommage final, toutes les gardes bloquantes, gate et essai complet
 

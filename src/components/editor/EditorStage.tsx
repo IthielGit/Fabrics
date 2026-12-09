@@ -16,7 +16,7 @@ import { boxesIntersect, distance, normalizeBox, type Box } from '../../features
 import { panView, wheelAction } from '../../features/geometry/navigation'
 import { screenToDocument, zoomAtPoint, type Point } from '../../features/geometry/viewport'
 import { pxPerUnit } from '../../features/units/scale'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useEditorStore } from '../../stores/editorStore'
 import AlignmentGuides from './AlignmentGuides'
 import ElementNode from './ElementNode'
@@ -248,10 +248,10 @@ export default function EditorStage({ readOnly = false, showComments = false }: 
       // Un clic pose un texte à cet endroit et ouvre directement la saisie.
       const fontSize = defaultFontSize(unit)
       const text = createTextElement(
-        nextElementName(fr.elements.text, 'text', elements),
+        nextElementName(t('elements.text'), 'text', elements),
         gesture.start.x,
         gesture.start.y,
-        fr.elements.defaultText,
+        t('elements.defaultText'),
         fontSize,
       )
       addElement(text)
@@ -265,7 +265,7 @@ export default function EditorStage({ readOnly = false, showComments = false }: 
       const dy = isClick ? 0 : gesture.current.y - gesture.start.y
       addElement(
         createLineElement(
-          nextElementName(fr.elements.line, 'line', elements),
+          nextElementName(t('elements.line'), 'line', elements),
           gesture.start.x,
           gesture.start.y,
           dx,
@@ -292,14 +292,14 @@ export default function EditorStage({ readOnly = false, showComments = false }: 
     const element =
       activeTool === 'rect'
         ? createRectElement(
-            nextElementName(fr.elements.rect, 'rect', elements),
+            nextElementName(t('elements.rect'), 'rect', elements),
             box.x,
             box.y,
             box.width,
             box.height,
           )
         : createEllipseElement(
-            nextElementName(fr.elements.ellipse, 'ellipse', elements),
+            nextElementName(t('elements.ellipse'), 'ellipse', elements),
             box.x,
             box.y,
             box.width,

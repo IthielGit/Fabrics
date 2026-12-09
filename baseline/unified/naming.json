@@ -1,5 +1,5 @@
 {
-  "total": 3025,
+  "total": 2888,
   "deviations": {
     "src/App.tsx": 6,
     "src/components/auth/AuthLayout.tsx": 1,
@@ -77,7 +77,7 @@
     "src/features/scene/units.ts": 8,
     "src/features/scene/view/levelPlanSymbols.ts": 12,
     "src/features/scene/view/nativeRoofs.ts": 6,
-    "src/features/scene/view/pascalDisplayName.ts": 9,
+    "src/features/scene/view/pascalDisplayName.ts": 2,
     "src/features/scene/view/pascalQuantities.ts": 18,
     "src/features/scene/view/pascalTargets.ts": 6,
     "src/features/scene/view/planReading.ts": 28,
@@ -88,11 +88,7 @@
     "src/features/sheets/sheetSet.ts": 9,
     "src/features/sheets/sheetViews.ts": 9,
     "src/features/versions/versionsApi.ts": 1,
-    "src/i18n/fabricsMessages.ts": 25,
-    "src/i18n/fr.ts": 5,
-    "src/i18n/pascalNames.ts": 4,
-    "src/i18n/pascalTexts.ts": 29,
-    "src/i18n/runtime.tsx": 5,
+    "src/i18n/runtime.tsx": 3,
     "src/i18n/useT.ts": 2,
     "src/index.css": 2,
     "src/pages/EditorPage.tsx": 5,
@@ -104,7 +100,7 @@
     "src/pages/SharedProjectPage.tsx": 10,
     "src/pages/SharePage.tsx": 10,
     "src/pages/VersionPreviewPage.tsx": 6,
-    "src/pascal/bootstrap.ts": 12,
+    "src/pascal/bootstrap.ts": 7,
     "src/pascal/editor-types.d.ts": 1,
     "src/pascal/host-types.d.ts": 4,
     "src/pascal/ifcExportHost.ts": 2,
@@ -336,8 +332,6 @@
     "packages/editor/src/components/ui/wall-type/wall-type-menu.tsx": 2,
     "packages/editor/src/hooks/use-keyboard.ts": 3,
     "packages/editor/src/i18n/floor-footprint-name.ts": 2,
-    "packages/editor/src/i18n/locales/en/messages.ts": 25,
-    "packages/editor/src/i18n/locales/en-XA/messages.ts": 12,
     "packages/editor/src/i18n/message-slot.tsx": 2,
     "packages/editor/src/i18n/node-messages.ts": 6,
     "packages/editor/src/index.tsx": 4,
@@ -688,7 +682,6 @@
     "packages/viewer/src/ui/lib/viewer-selection.ts": 1,
     "packages/viewer/src/ui/store/use-follow-pascal.ts": 9,
     "packages/viewer/src/ui/theme.css": 27,
-    "packages/editor/src/i18n/locales/fr/messages.po": 41,
-    "i18n/fabrics-fr.json": 17
+    "src/locales/fr.po": 35
   }
 }

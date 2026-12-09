@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { expiryToDateInput } from '../../features/sharing/shareLogic'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import Button from '../ui/Button'
 import { SHARE_INPUT } from './shareStyles'
 
@@ -12,13 +12,12 @@ interface LinkExpiryFieldProps {
 
 /** Date limite d'un lien (lien public ou invitation) : champ date et bouton « Enregistrer ». */
 export default function LinkExpiryField({ expiresAt, onSetExpiry }: LinkExpiryFieldProps) {
-  const t = fr.share
   const [expiry, setExpiry] = useState(expiryToDateInput(expiresAt))
 
   return (
     <div className="mt-3 flex flex-wrap items-end gap-2">
       <label className="flex flex-col gap-1 text-xs text-slate-600">
-        {t.expiryField}
+        {t('share.expiryField')}
         <input type="date" value={expiry} onChange={(event) => setExpiry(event.target.value)} className={SHARE_INPUT} />
       </label>
       <Button
@@ -26,9 +25,9 @@ export default function LinkExpiryField({ expiresAt, onSetExpiry }: LinkExpiryFi
         onClick={() => void onSetExpiry(expiry)}
         className="px-3 py-1.5"
       >
-        {t.saveExpiry}
+        {t('share.saveExpiry')}
       </Button>
-      {!expiresAt && <span className="pb-2 text-xs text-slate-500">{t.noExpiry}</span>}
+      {!expiresAt && <span className="pb-2 text-xs text-slate-500">{t('share.noExpiry')}</span>}
     </div>
   )
 }

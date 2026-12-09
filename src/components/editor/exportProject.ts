@@ -13,9 +13,10 @@ import {
   type SheetFormat,
 } from '../../features/export/pdfLayout'
 import { computeMeasurements } from '../../features/measurements/measurements'
-import { EXECUTION_LABELS } from '../../i18n/dimensioningLabels'
+import { EXECUTION_LABELS } from '../../i18n/labels'
 import { formatArea } from '../../features/units/format'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
+import { exportIfcTexts, exportCartoucheTexts } from '../../i18n/labels'
 import { dataUrlToBlob } from '../../lib/dataUrl'
 import { downloadBlob } from '../../lib/download'
 import { useEditorStore } from '../../stores/editorStore'
@@ -63,14 +64,14 @@ async function exportDxf(project: Project, options: ExportOptions): Promise<void
   if (blockingSurfaceWarnings(doc, scopeLevelId).length > 0) throw new MetresCoverageError()
   // Chargé à la demande : le code du DXF (et du zip) n'alourdit pas l'ouverture de l'application.
   const { buildDxfFiles, dxfFontMm, packDxfFiles } = await import('../../features/export/dxfFiles')
-  const baseName = sanitizeFileName(options.fileName.replace(/\.(dxf|zip)$/i, ''), fr.export.planFallbackName)
+  const baseName = sanitizeFileName(options.fileName.replace(/\.(dxf|zip)$/i, ''), t('export.planFallbackName'))
   const files = buildDxfFiles(doc, baseName, options.dxfScope, activeLevelId, {
     mode: dimensioningMode,
     labels: EXECUTION_LABELS,
     fontMm: dxfFontMm(doc.plan?.scale),
   })
-  const packed = packDxfFiles(files, exportFileName(baseName, 'zip', fr.export.planFallbackName))
-  if (!packed) throw new Error(fr.export.planEmpty)
+  const packed = packDxfFiles(files, exportFileName(baseName, 'zip', t('export.planFallbackName')))
+  if (!packed) throw new Error(t('export.planEmpty'))
   downloadBlob(packed.blob, packed.name)
 }
 
@@ -84,23 +85,23 @@ async function exportDxf(project: Project, options: ExportOptions): Promise<void
 export async function exportIfcFile(project: Project, options: Pick<ExportOptions, 'fileName'>): Promise<string[]> {
   const { document: doc } = project
   if (blockingSurfaceWarnings(doc, null).length > 0) throw new MetresCoverageError()
-  if (!project.scene) throw new Error(fr.export.planEmpty)
-  const fileName = exportFileName(options.fileName, 'ifc', fr.export.planFallbackName)
+  if (!project.scene) throw new Error(t('export.planEmpty'))
+  const fileName = exportFileName(options.fileName, 'ifc', t('export.planFallbackName'))
   const { useEditor } = await import('@fabrics/editor')
   const modelExport = useEditor.getState().modelExport
   if (modelExport) {
     const artifact = await modelExport('ifc', { projectName: project.name, download: false })
-    if (!artifact) throw new Error(fr.export.planEmpty)
+    if (!artifact) throw new Error(t('export.planEmpty'))
     downloadBlob(artifact.blob, fileName)
     return [...(artifact.warnings ?? [])]
   }
   const { buildFabricsIfc, ifcExportNotes } = await import('../../features/ifc/exportIfc')
   const { ifc, summary, additions } = buildFabricsIfc(project.scene, {
     projectName: project.name,
-    labels: { levelSlab: fr.export.ifc.levelSlab },
+    labels: { levelSlab: t('export.ifc.levelSlab') },
   })
   downloadBlob(new Blob([ifc], { type: 'application/x-step' }), fileName)
-  return ifcExportNotes(summary, summary.skipped, additions, fr.export.ifc)
+  return ifcExportNotes(summary, summary.skipped, additions, exportIfcTexts)
 }
 
 /**
@@ -110,7 +111,7 @@ export async function exportIfcFile(project: Project, options: Pick<ExportOption
 export async function exportProject(project: Project, options: ExportOptions): Promise<void> {
   const { document: doc } = project
   const isPlan = project.kind === 'plan'
-  const fallback = isPlan ? fr.export.planFallbackName : fr.export.designFallbackName
+  const fallback = isPlan ? t('export.planFallbackName') : t('export.designFallbackName')
   const fileName = exportFileName(options.fileName, options.type, fallback)
 
   // Un plan s'exporte niveau par niveau (celui qui est affiché) ; le CSV couvre tout le bâtiment.
@@ -195,7 +196,7 @@ async function exportPlanDrawing(
 ): Promise<void> {
   const { document: doc } = project
   const base = options.planDrawing?.() ?? null
-  if (!base) throw new Error(fr.export.planEmpty)
+  if (!base) throw new Error(t('export.planEmpty'))
   const background = doc.page.background
 
   if (options.type === 'png' || options.type === 'jpg') {
@@ -215,14 +216,14 @@ async function exportPlanDrawing(
   const nominal = planPdfPlacement(base, sheet, options.scale).scale
   const drawing = options.planDrawing?.(PAPER_TEXT_MM * nominal) ?? base
   const placement = planPdfPlacement(drawing, sheet, options.scale)
-  if (!placement.fits) throw new Error(fr.export.failed)
+  if (!placement.fits) throw new Error(t('export.failed'))
   const { dimensioningMode } = useEditorStore.getState()
   const activeLevelId = getActivePlanLevelId()
   const measurements = computeMeasurements(shownElements)
   const levelName = doc.levels?.find((l) => l.id === activeLevelId)?.name
   const areaText =
     measurements.rooms.length > 0
-      ? fr.export.cartouche.area(formatArea(measurements.totals.roomArea))
+      ? t('export.cartouche.area', { area: formatArea(measurements.totals.roomArea) })
       : undefined
   const blob = await buildDrawingPdf(drawing, sheet, placement.rect, placement.scale, {
     projectName: project.name,
@@ -234,12 +235,12 @@ async function exportPlanDrawing(
         date: formatDate(new Date()),
         format: options.sheet,
       },
-      fr.export.cartouche,
+      exportCartoucheTexts,
     ),
     northAngle: doc.plan?.northAngle ?? 0,
-    northLabel: fr.viewer3d.cardinal.north,
+    northLabel: t('viewer3d.cardinal.north'),
     // Note sur les baies : imprimée sur tout document d'exécution (D39).
-    note: dimensioningMode === 'execution' ? fr.dimensioning.baysNote : undefined,
+    note: dimensioningMode === 'execution' ? t('dimensioning.baysNote') : undefined,
   })
   downloadBlob(blob, fileName)
 }

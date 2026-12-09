@@ -1,5 +1,5 @@
 import type { QuantityOverride } from '../../features/pricing/rules'
-import { fr } from '../../i18n/fr'
+import { measurementsQuantitiesTexts } from '../../i18n/labels'
 import { useT } from '../../i18n/useT'
 import { LINK_BUTTON } from './styles'
 
@@ -20,10 +20,10 @@ export default function DqeOverrides({
       <h3 className="font-semibold uppercase text-muted-foreground">{t('dqe.overrides')}</h3>
       <ul className="space-y-0.5">
         {overrides.map((override) => {
-          const code = override.quantityKey.split(':')[1] as keyof typeof fr.measurements.quantities.codes
+          const code = override.quantityKey.split(':')[1] as keyof typeof measurementsQuantitiesTexts.codes
           return (
             <li key={override.id}>
-              {t('dqe.overrideRemoved', { code: override.note || '—', quantity: fr.measurements.quantities.codes[code] ?? code })}
+              {t('dqe.overrideRemoved', { code: override.note || '—', quantity: measurementsQuantitiesTexts.codes[code] ?? code })}
               {canEdit && (
                 <button type="button" className={`${LINK_BUTTON} ml-1`} onClick={() => onUndo(override.id)}>
                   {t('dqe.overrideUndo')}

@@ -11,7 +11,8 @@ import {
   sortByActivity,
   type ThreadFilter,
 } from '../../features/comments/commentsLogic'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
+import { formatCommentDate } from '../../i18n/formatters'
 import { useCommentsStore } from '../../stores/commentsStore'
 import { useEditorStore } from '../../stores/editorStore'
 import Button from '../ui/Button'
@@ -53,27 +54,27 @@ export default function CommentsPanel({ onNew, composer }: CommentsPanelProps = 
   const showLevel = (levels?.length ?? 0) > 1
 
   return (
-    <section aria-label={fr.comments.panelTitle} className="p-4">
+    <section aria-label={t('comments.panelTitle')} className="p-4">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-sm font-semibold text-slate-900">{fr.comments.panelTitle}</h2>
+        <h2 className="text-sm font-semibold text-slate-900">{t('comments.panelTitle')}</h2>
         {/* L'outil « Commenter » se lance ici (ou avec C), et plus depuis la colonne d'outils. */}
         <Button
           variant="primary"
           onClick={() => (onNew ? onNew() : setTool('comment'))}
           aria-pressed={activeTool === 'comment'}
-          title={`${fr.comments.newTitle} (C)`}
+          title={`${t('comments.newTitle')} (C)`}
           className="h-8 rounded-lg px-2.5 py-0 text-xs"
         >
           <Plus size={14} aria-hidden="true" />
-          {fr.comments.newButton}
+          {t('comments.newButton')}
         </Button>
       </div>
       <p className="mt-1 text-xs text-slate-600">
-        {activeTool === 'comment' ? fr.comments.placing : fr.comments.panelIntro}
+        {activeTool === 'comment' ? t('comments.placing') : t('comments.panelIntro')}
       </p>
       {composer}
 
-      <div role="group" aria-label={fr.comments.filterLabel} className="mt-3 flex rounded-md border border-slate-300 p-0.5">
+      <div role="group" aria-label={t('comments.filterLabel')} className="mt-3 flex rounded-md border border-slate-300 p-0.5">
         {FILTERS.map((value) => (
           <button
             key={value}
@@ -85,18 +86,18 @@ export default function CommentsPanel({ onNew, composer }: CommentsPanelProps = 
               filter === value ? 'bg-indigo-100 text-indigo-800' : 'text-slate-700 hover:bg-slate-100',
             )}
           >
-            {fr.comments.filters[value]}
+            {t(`comments.filters.${value}`)}
             {value === 'open' && openCount > 0 && ` (${openCount})`}
           </button>
         ))}
       </div>
 
-      {!loaded && <p role="status" className="mt-4 text-sm text-slate-600">{fr.comments.loading}</p>}
+      {!loaded && <p role="status" className="mt-4 text-sm text-slate-600">{t('comments.loading')}</p>}
 
       {loaded && shown.length === 0 && (
         <p className="mt-4 flex items-start gap-2 text-sm text-slate-600">
           <MessageSquare size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
-          {threads.length === 0 ? fr.comments.empty : fr.comments.emptyFilter[filter]}
+          {threads.length === 0 ? t('comments.empty') : t(`comments.emptyFilter.${filter}`)}
         </p>
       )}
 
@@ -125,15 +126,15 @@ export default function CommentsPanel({ onNew, composer }: CommentsPanelProps = 
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium text-slate-900">
-                    {author?.name ?? fr.history.unknownAuthor}
+                    {author?.name ?? t('history.unknownAuthor')}
                   </span>
                   <span className="block text-sm text-slate-700">{commentExcerpt(thread.root.body, 90)}</span>
                   <span className="mt-0.5 block text-xs text-slate-600">
                     {[
-                      fr.comments.when(thread.lastActivityAt),
-                      thread.replies.length > 0 ? fr.comments.repliesCount(thread.replies.length) : '',
+                      formatCommentDate(thread.lastActivityAt),
+                      thread.replies.length > 0 ? t('comments.repliesCount', { count: thread.replies.length }) : '',
                       levelName ?? '',
-                      thread.resolved ? fr.comments.resolved : '',
+                      thread.resolved ? t('comments.resolved') : '',
                     ]
                       .filter(Boolean)
                       .join(' · ')}

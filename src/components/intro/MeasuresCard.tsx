@@ -1,7 +1,7 @@
 import { totalDemoArea, type DemoRoomId, type DemoRoomMeasure } from '../../features/intro/demoPlan'
 import { countedValue } from '../../features/intro/heroModes'
 import { formatArea } from '../../features/units/format'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 
 interface MeasuresCardProps {
   measures: readonly DemoRoomMeasure[]
@@ -24,7 +24,7 @@ export default function MeasuresCard({
 }: MeasuresCardProps) {
   return (
     <div className={`bg-white/95 p-4 text-slate-700 backdrop-blur-sm ${className}`}>
-      <p className="text-xs font-semibold tracking-wide text-slate-600 uppercase">{fr.intro.measuresTitle}</p>
+      <p className="text-xs font-semibold tracking-wide text-slate-600 uppercase">{t('intro.measuresTitle')}</p>
       <dl className="mt-2 text-sm">
         {measures.map((room) => (
           <div
@@ -33,14 +33,14 @@ export default function MeasuresCard({
               activeId === room.id ? 'bg-indigo-100 text-indigo-950' : ''
             }`}
           >
-            <dt>{fr.intro.rooms[room.id]}</dt>
+            <dt>{t(`intro.rooms.${room.id}`)}</dt>
             <dd className="text-right text-slate-900 tabular-nums">
               {formatArea(countedValue(room.areaMm2, progress))}
             </dd>
           </div>
         ))}
         <div className="mt-1 flex items-baseline justify-between gap-4 border-t border-slate-200 pt-2 font-semibold text-slate-900">
-          <dt>{fr.intro.totalArea}</dt>
+          <dt>{t('intro.totalArea')}</dt>
           <dd className="text-right text-indigo-700 tabular-nums">
             {formatArea(countedValue(totalDemoArea(measures), progress))}
           </dd>
@@ -60,7 +60,7 @@ export default function MeasuresCard({
             className={`relative size-2 rounded-full transition-colors duration-300 ${blocked ? 'bg-amber-500' : 'bg-emerald-500'}`}
           />
         </span>
-        {blocked ? fr.intro.exportBlocked : fr.intro.exportReady}
+        {blocked ? t('intro.exportBlocked') : t('intro.exportReady')}
       </p>
     </div>
   )

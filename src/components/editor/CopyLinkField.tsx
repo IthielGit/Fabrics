@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import Button from '../ui/Button'
 import { SHARE_INPUT } from './shareStyles'
 
@@ -9,7 +9,6 @@ interface CopyLinkFieldProps {
 
 /** Adresse d'un lien (lien public ou invitation) en lecture seule, avec un bouton « Copier ». */
 export default function CopyLinkField({ url }: CopyLinkFieldProps) {
-  const t = fr.share
   const [copied, setCopied] = useState(false)
 
   const copy = async () => {
@@ -26,13 +25,13 @@ export default function CopyLinkField({ url }: CopyLinkFieldProps) {
     <div className="flex items-center gap-2">
       <input
         readOnly
-        aria-label={t.linkLabel}
+        aria-label={t('share.linkLabel')}
         value={url}
         onFocus={(event) => event.target.select()}
         className={`${SHARE_INPUT} min-w-0 flex-1 bg-slate-50 text-xs`}
       />
       <Button onClick={() => void copy()} className="px-3 py-1.5">
-        {copied ? t.copied : t.copy}
+        {copied ? t('share.copied') : t('share.copy')}
       </Button>
     </div>
   )

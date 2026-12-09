@@ -2,7 +2,7 @@ import { strFromU8, unzipSync } from 'fflate'
 import { describe, expect, it } from 'vitest'
 import { createWallElement } from '../documents/elements'
 import { createLevel } from '../documents/levels'
-import { EXECUTION_LABELS } from '../../i18n/dimensioningLabels'
+import { EXECUTION_LABELS } from '../../i18n/labels'
 import { buildDxfFiles, dxfFontMm, packDxfFiles } from './dxfFiles'
 
 const ground = createLevel('Rez-de-chaussée', 0, 2700, 200)

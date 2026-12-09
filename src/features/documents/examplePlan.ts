@@ -1,4 +1,5 @@
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
+import { examplePlanItemsTexts } from '../../i18n/labels'
 import type { CanvasElement, Level, WallElement } from '../../types/document'
 import { defaultStairLengths, stairSize } from '../stairs/stairs'
 import {
@@ -41,7 +42,7 @@ export type Furniture = readonly [symbol: string, cx: number, cy: number, width:
  */
 export function furniture(items: readonly Furniture[], names: Map<string, number>) {
   return items.map(([symbol, cx, cy, width, depth, rotation = 0]) => {
-    const name = fr.examplePlan.items[symbol as keyof typeof fr.examplePlan.items] ?? symbol
+    const name = t(`examplePlan.items.${symbol as keyof typeof examplePlanItemsTexts}`) ?? symbol
     const count = (names.get(name) ?? 0) + 1
     names.set(name, count)
     const angle = (rotation * Math.PI) / 180
@@ -65,46 +66,45 @@ export interface ExampleBuildInput {
 /** Éléments des deux niveaux (rez-de-chaussée puis étage) et du toit. */
 export function buildExampleElements({ levels, thickness, height }: ExampleBuildInput): CanvasElement[] {
   const [ground, upper] = levels
-  const t = fr.examplePlan
   const wall = (name: string, points: number[]) => createWallElement(name, points, thickness, height)
   const outline = [X0, Y0, X1, Y0, X1, Y1, X0, Y1, X0, Y0]
   const names = new Map<string, number>()
   const onLevel = (levelId: string, elements: CanvasElement[]) => elements.map((el) => ({ ...el, levelId }))
 
   // --- Rez-de-chaussée ---------------------------------------------------------------------
-  const outer0: WallElement = { ...wall(t.outerWall, outline), material: 'masonry' }
-  const split0 = wall(t.partition, [MID_X, Y0, MID_X, Y1])
-  const kitchenWall = wall(t.partition, [MID_X, MID_Y, X1, MID_Y])
-  const wcWall = wall(t.partition, [FOOT_X, MID_Y, FOOT_X, Y1])
+  const outer0: WallElement = { ...wall(t('examplePlan.outerWall'), outline), material: 'masonry' }
+  const split0 = wall(t('examplePlan.partition'), [MID_X, Y0, MID_X, Y1])
+  const kitchenWall = wall(t('examplePlan.partition'), [MID_X, MID_Y, X1, MID_Y])
+  const wcWall = wall(t('examplePlan.partition'), [FOOT_X, MID_Y, FOOT_X, Y1])
   // Segments du mur extérieur : 0 haut (gauche → droite), 1 droite (haut → bas),
   // 2 bas (droite → gauche), 3 gauche (bas → haut). `offset` = distance du début du segment au centre.
   const openings0 = [
-    createOpeningElement('window', `${fr.elements.window} 1`, { wallId: outer0.id, segmentIndex: 0, offset: 2550, side: 'left' }),
-    createOpeningElement('window', `${fr.elements.window} 2`, { wallId: outer0.id, segmentIndex: 0, offset: 8000, side: 'left' }),
-    createOpeningElement('window', `${fr.elements.window} 3`, { wallId: outer0.id, segmentIndex: 1, offset: 1700, side: 'left' }),
+    createOpeningElement('window', `${t('elements.window')} 1`, { wallId: outer0.id, segmentIndex: 0, offset: 2550, side: 'left' }),
+    createOpeningElement('window', `${t('elements.window')} 2`, { wallId: outer0.id, segmentIndex: 0, offset: 8000, side: 'left' }),
+    createOpeningElement('window', `${t('elements.window')} 3`, { wallId: outer0.id, segmentIndex: 1, offset: 1700, side: 'left' }),
     // Fenêtre des WC : petite et haute (600 × 600 mm, allège à 1500 mm), pour garder l'intimité.
     {
-      ...createOpeningElement('window', `${fr.elements.window} 4`, { wallId: outer0.id, segmentIndex: 1, offset: 5100, side: 'left' }),
+      ...createOpeningElement('window', `${t('elements.window')} 4`, { wallId: outer0.id, segmentIndex: 1, offset: 5100, side: 'left' }),
       ...WC_WINDOW,
     },
-    createOpeningElement('window', `${fr.elements.window} 5`, { wallId: outer0.id, segmentIndex: 3, offset: 3400, side: 'left' }),
-    createOpeningElement('bay', `${fr.elements.bay} 1`, { wallId: outer0.id, segmentIndex: 2, offset: 8650, side: 'left' }),
-    createOpeningElement('door', `${fr.elements.door} 1`, { wallId: outer0.id, segmentIndex: 2, offset: 4300, side: 'left' }),
-    createOpeningElement('door', `${fr.elements.door} 2`, { wallId: split0.id, segmentIndex: 0, offset: 900, side: 'left' }),
-    createOpeningElement('door', `${fr.elements.door} 3`, { wallId: split0.id, segmentIndex: 0, offset: 5000, side: 'left' }),
-    createOpeningElement('door', `${fr.elements.door} 4`, { wallId: kitchenWall.id, segmentIndex: 0, offset: 1800, side: 'left' }),
-    createOpeningElement('door', `${fr.elements.door} 5`, { wallId: wcWall.id, segmentIndex: 0, offset: 1700, side: 'left' }),
+    createOpeningElement('window', `${t('elements.window')} 5`, { wallId: outer0.id, segmentIndex: 3, offset: 3400, side: 'left' }),
+    createOpeningElement('bay', `${t('elements.bay')} 1`, { wallId: outer0.id, segmentIndex: 2, offset: 8650, side: 'left' }),
+    createOpeningElement('door', `${t('elements.door')} 1`, { wallId: outer0.id, segmentIndex: 2, offset: 4300, side: 'left' }),
+    createOpeningElement('door', `${t('elements.door')} 2`, { wallId: split0.id, segmentIndex: 0, offset: 900, side: 'left' }),
+    createOpeningElement('door', `${t('elements.door')} 3`, { wallId: split0.id, segmentIndex: 0, offset: 5000, side: 'left' }),
+    createOpeningElement('door', `${t('elements.door')} 4`, { wallId: kitchenWall.id, segmentIndex: 0, offset: 1800, side: 'left' }),
+    createOpeningElement('door', `${t('elements.door')} 5`, { wallId: wcWall.id, segmentIndex: 0, offset: 1700, side: 'left' }),
   ]
   const rooms0 = [
-    createRoomElement(t.living, box(4000, 4000, 8900, 10500)),
-    createRoomElement(t.kitchen, box(9100, 4000, 15000, 7100)),
-    createRoomElement(t.hall, box(9100, 7300, 13300, 10500)),
-    createRoomElement(t.wc, box(13500, 7300, 15000, 10500)),
+    createRoomElement(t('examplePlan.living'), box(4000, 4000, 8900, 10500)),
+    createRoomElement(t('examplePlan.kitchen'), box(9100, 4000, 15000, 7100)),
+    createRoomElement(t('examplePlan.hall'), box(9100, 7300, 13300, 10500)),
+    createRoomElement(t('examplePlan.wc'), box(13500, 7300, 15000, 10500)),
   ]
 
   // Escalier : un L qui monte du hall vers l'étage, posé dans l'angle nord-est du hall.
   const rise = upper.elevation - ground.elevation
-  const draft = createStairElement(t.stair, 'l', 0, 0, defaultStairLengths('l', rise))
+  const draft = createStairElement(t('examplePlan.stair'), 'l', 0, 0, defaultStairLengths('l', rise))
   const size = stairSize(draft)
   // La trémie dépasse l'emprise de `voidMargin` : on laisse cette marge contre les murs du hall.
   const stair = { ...draft, x: 13300 - draft.voidMargin - size.width, y: 7300 + draft.voidMargin }
@@ -144,38 +144,38 @@ export function buildExampleElements({ levels, thickness, height }: ExampleBuild
   )
 
   // --- Étage -------------------------------------------------------------------------------
-  const outer1: WallElement = { ...wall(t.outerWall, outline), material: 'masonry' }
-  const split1 = wall(t.partition, [MID_X, Y0, MID_X, Y1])
-  const left1 = wall(t.partition, [X0, MID_Y, MID_X, MID_Y]) // sépare les deux chambres
-  const right1 = wall(t.partition, [MID_X, MID_Y, X1, MID_Y])
-  const top1 = wall(t.partition, [TOP_X, Y0, TOP_X, MID_Y])
-  const foot1 = wall(t.partition, [FOOT_X, MID_Y, FOOT_X, Y1])
+  const outer1: WallElement = { ...wall(t('examplePlan.outerWall'), outline), material: 'masonry' }
+  const split1 = wall(t('examplePlan.partition'), [MID_X, Y0, MID_X, Y1])
+  const left1 = wall(t('examplePlan.partition'), [X0, MID_Y, MID_X, MID_Y]) // sépare les deux chambres
+  const right1 = wall(t('examplePlan.partition'), [MID_X, MID_Y, X1, MID_Y])
+  const top1 = wall(t('examplePlan.partition'), [TOP_X, Y0, TOP_X, MID_Y])
+  const foot1 = wall(t('examplePlan.partition'), [FOOT_X, MID_Y, FOOT_X, Y1])
   const openings1 = [
     // Fenêtre de la chambre parentale décalée à côté du lit : la tête de lit ne doit pas être devant une fenêtre.
     {
-      ...createOpeningElement('window', `${fr.elements.window} 1`, { wallId: outer1.id, segmentIndex: 0, offset: 4350, side: 'left' }),
+      ...createOpeningElement('window', `${t('elements.window')} 1`, { wallId: outer1.id, segmentIndex: 0, offset: 4350, side: 'left' }),
       width: 900,
     },
-    createOpeningElement('window', `${fr.elements.window} 2`, { wallId: outer1.id, segmentIndex: 0, offset: 7600, side: 'left' }),
-    createOpeningElement('window', `${fr.elements.window} 3`, { wallId: outer1.id, segmentIndex: 0, offset: 10100, side: 'left' }),
-    createOpeningElement('window', `${fr.elements.window} 4`, { wallId: outer1.id, segmentIndex: 1, offset: 1700, side: 'left' }),
-    createOpeningElement('window', `${fr.elements.window} 6`, { wallId: outer1.id, segmentIndex: 2, offset: 8650, side: 'left' }),
+    createOpeningElement('window', `${t('elements.window')} 2`, { wallId: outer1.id, segmentIndex: 0, offset: 7600, side: 'left' }),
+    createOpeningElement('window', `${t('elements.window')} 3`, { wallId: outer1.id, segmentIndex: 0, offset: 10100, side: 'left' }),
+    createOpeningElement('window', `${t('elements.window')} 4`, { wallId: outer1.id, segmentIndex: 1, offset: 1700, side: 'left' }),
+    createOpeningElement('window', `${t('elements.window')} 6`, { wallId: outer1.id, segmentIndex: 2, offset: 8650, side: 'left' }),
     // Décalée vers le sud : la tête du lit simple de la chambre 2 est contre ce mur.
-    createOpeningElement('window', `${fr.elements.window} 7`, { wallId: outer1.id, segmentIndex: 3, offset: 1300, side: 'left' }),
-    createOpeningElement('window', `${fr.elements.window} 8`, { wallId: outer1.id, segmentIndex: 3, offset: 5100, side: 'left' }),
-    createOpeningElement('door', `${fr.elements.door} 1`, { wallId: split1.id, segmentIndex: 0, offset: 1900, side: 'left' }),
-    createOpeningElement('door', `${fr.elements.door} 2`, { wallId: split1.id, segmentIndex: 0, offset: 5000, side: 'left' }),
-    createOpeningElement('door', `${fr.elements.door} 3`, { wallId: right1.id, segmentIndex: 0, offset: 1500, side: 'left' }),
-    createOpeningElement('door', `${fr.elements.door} 4`, { wallId: right1.id, segmentIndex: 0, offset: 3600, side: 'left' }),
-    createOpeningElement('door', `${fr.elements.door} 5`, { wallId: foot1.id, segmentIndex: 0, offset: 1700, side: 'left' }),
+    createOpeningElement('window', `${t('elements.window')} 7`, { wallId: outer1.id, segmentIndex: 3, offset: 1300, side: 'left' }),
+    createOpeningElement('window', `${t('elements.window')} 8`, { wallId: outer1.id, segmentIndex: 3, offset: 5100, side: 'left' }),
+    createOpeningElement('door', `${t('elements.door')} 1`, { wallId: split1.id, segmentIndex: 0, offset: 1900, side: 'left' }),
+    createOpeningElement('door', `${t('elements.door')} 2`, { wallId: split1.id, segmentIndex: 0, offset: 5000, side: 'left' }),
+    createOpeningElement('door', `${t('elements.door')} 3`, { wallId: right1.id, segmentIndex: 0, offset: 1500, side: 'left' }),
+    createOpeningElement('door', `${t('elements.door')} 4`, { wallId: right1.id, segmentIndex: 0, offset: 3600, side: 'left' }),
+    createOpeningElement('door', `${t('elements.door')} 5`, { wallId: foot1.id, segmentIndex: 0, offset: 1700, side: 'left' }),
   ]
   const rooms1 = [
-    createRoomElement(t.bedroom, box(4000, 4000, 8900, 7100)),
-    createRoomElement(t.bedroom2, box(4000, 7300, 8900, 10500)),
-    createRoomElement(t.bathroom, box(9100, 4000, 11900, 7100)),
-    createRoomElement(t.office, box(12100, 4000, 15000, 7100)),
-    createRoomElement(t.landing, box(9100, 7300, 13300, 10500)),
-    createRoomElement(t.dressing, box(13500, 7300, 15000, 10500)),
+    createRoomElement(t('examplePlan.bedroom'), box(4000, 4000, 8900, 7100)),
+    createRoomElement(t('examplePlan.bedroom2'), box(4000, 7300, 8900, 10500)),
+    createRoomElement(t('examplePlan.bathroom'), box(9100, 4000, 11900, 7100)),
+    createRoomElement(t('examplePlan.office'), box(12100, 4000, 15000, 7100)),
+    createRoomElement(t('examplePlan.landing'), box(9100, 7300, 13300, 10500)),
+    createRoomElement(t('examplePlan.dressing'), box(13500, 7300, 15000, 10500)),
   ]
   const furniture1 = furniture(
     [
@@ -203,17 +203,17 @@ export function buildExampleElements({ levels, thickness, height }: ExampleBuild
     names,
   )
   const roof = {
-    ...createRoofElement(t.roof, [X0 - 100, Y0 - 100, X1 + 100, Y0 - 100, X1 + 100, Y1 + 100, X0 - 100, Y1 + 100], 'gable'),
+    ...createRoofElement(t('examplePlan.roof'), [X0 - 100, Y0 - 100, X1 + 100, Y0 - 100, X1 + 100, Y1 + 100, X0 - 100, Y1 + 100], 'gable'),
     covering: 'tiles' as const,
   }
 
   // Cotes du rez-de-chaussée ; la ligne de coupe est commune à tous les niveaux.
   const dimensions = [
-    createDimensionElement(t.overallWidth, [X0 - 100, Y0 - 100, X1 + 100, Y0 - 100], -900),
-    createDimensionElement(t.overallDepth, [X0 - 100, Y0 - 100, X0 - 100, Y1 + 100], 900),
-    createDimensionElement(t.livingWidth, [4000, Y1 + 100, 8900, Y1 + 100], 900),
+    createDimensionElement(t('examplePlan.overallWidth'), [X0 - 100, Y0 - 100, X1 + 100, Y0 - 100], -900),
+    createDimensionElement(t('examplePlan.overallDepth'), [X0 - 100, Y0 - 100, X0 - 100, Y1 + 100], 900),
+    createDimensionElement(t('examplePlan.livingWidth'), [4000, Y1 + 100, 8900, Y1 + 100], 900),
   ]
-  const section = createSectionElement(t.section, 'A', [11000, 3200, 11000, 11300])
+  const section = createSectionElement(t('examplePlan.section'), 'A', [11000, 3200, 11000, 11300])
 
   return [
     ...onLevel(ground.id, [outer0, split0, kitchenWall, wcWall, ...rooms0, ...openings0, stair, ...furniture0, ...dimensions]),

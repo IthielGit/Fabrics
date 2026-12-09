@@ -2,7 +2,7 @@ import { AlertTriangle } from 'lucide-react'
 import { useDeferredValue, useMemo } from 'react'
 import { countByGroup, planControls } from '../../features/measurements/controls'
 import { computeBuildingMeasurements } from '../../features/measurements/measurements'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useEditorStore } from '../../stores/editorStore'
 
 /**
@@ -35,11 +35,11 @@ export default function PlanCheckBadge({ onOpen }: PlanCheckBadgeProps = {}) {
     <button
       type="button"
       onClick={() => (onOpen ? onOpen() : setSidePanelTab('measurements'))}
-      title={fr.planCheck.hint}
+      title={t('planCheck.hint')}
       className="flex h-7 shrink-0 items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2.5 text-xs font-medium text-amber-900 transition-colors duration-150 ease-out hover:bg-amber-100 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-amber-600"
     >
       <AlertTriangle size={13} aria-hidden="true" />
-      {fr.planCheck.badge(count)}
+      {t('planCheck.badge', { count })}
     </button>
   )
 }

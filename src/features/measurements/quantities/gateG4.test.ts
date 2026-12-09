@@ -13,7 +13,8 @@ import { house01, house02, planDocument, spec } from '../../scene/migrate/fixtur
 import { fabricsToScene } from '../../scene/migrate/fromFabrics'
 import { settleScene } from '../../scene/settle'
 import { readPlan } from '../../scene/view/planReading'
-import { fr } from '../../../i18n/fr'
+import { t } from '../../../i18n/t'
+import { measurementsQuantitiesTexts } from '../../../i18n/labels'
 import { computeBuildingMeasurements } from '../measurements'
 import { metresWarnings } from '../warnings'
 import { computeQuantities, sumQuantity } from './quantitySet'
@@ -112,15 +113,14 @@ describe('gate G4 — quantitatif automatique et traçabilité', () => {
   ])('%s : chaque quantité exportée montre ses sources, sa règle et sa version', (_name, create) => {
     const { document, scene } = viaScene(create())
     const { takeoff, summary } = computeQuantities({ document, scene })
-    const table = buildQuantityTable(takeoff, fr.measurements.quantities, () => 'Niveau', summary)
+    const table = buildQuantityTable(takeoff, measurementsQuantitiesTexts, () => 'Niveau', summary)
     const column = (header: string) => table.columns.findIndex((c) => c.header === header)
-    const c = fr.measurements.quantities.columns
     for (const row of table.rows) {
-      expect(row[column(c.sources)]).not.toBe('')
-      expect(row[column(c.rule)]).toMatch(/^takeoff\./)
-      expect(row[column(c.version)]).toBe('fr-2026.1')
-      expect(row[column(c.formula)]).not.toBe('')
-      expect(row[column(c.status)]).not.toBe('')
+      expect(row[column(t('measurements.quantities.columns.sources'))]).not.toBe('')
+      expect(row[column(t('measurements.quantities.columns.rule'))]).toMatch(/^takeoff\./)
+      expect(row[column(t('measurements.quantities.columns.version'))]).toBe('fr-2026.1')
+      expect(row[column(t('measurements.quantities.columns.formula'))]).not.toBe('')
+      expect(row[column(t('measurements.quantities.columns.status'))]).not.toBe('')
     }
     expect(table.rows.length).toBe(takeoff.length)
   })

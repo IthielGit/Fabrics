@@ -4,7 +4,7 @@ import { useMemo } from 'react'
 import { commentsAvailable } from '../../features/comments/commentsApi'
 import { buildThreads, countOpenThreads } from '../../features/comments/commentsLogic'
 import { versionsAvailable } from '../../features/versions/versionsApi'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { useAuthStore } from '../../stores/authStore'
 import { useCommentsStore } from '../../stores/commentsStore'
 import { useEditorStore, type SidePanelTab } from '../../stores/editorStore'
@@ -22,10 +22,10 @@ interface TabDefinition {
 }
 
 const TABS: TabDefinition[] = [
-  { id: 'properties', label: fr.sidePanel.properties, icon: SlidersHorizontal },
-  { id: 'layers', label: fr.sidePanel.layers, icon: Layers },
-  { id: 'comments', label: fr.sidePanel.comments, icon: MessageSquare, cloudOnly: true },
-  { id: 'history', label: fr.sidePanel.history, icon: History, cloudOnly: true },
+  { id: 'properties', label: t('sidePanel.properties'), icon: SlidersHorizontal },
+  { id: 'layers', label: t('sidePanel.layers'), icon: Layers },
+  { id: 'comments', label: t('sidePanel.comments'), icon: MessageSquare, cloudOnly: true },
+  { id: 'history', label: t('sidePanel.history'), icon: History, cloudOnly: true },
 ]
 
 /**
@@ -53,7 +53,7 @@ export default function SidePanel() {
       {open && (
         <button
           type="button"
-          aria-label={fr.sidePanel.close}
+          aria-label={t('sidePanel.close')}
           tabIndex={-1}
           onClick={() => setOpen(false)}
           className="fixed inset-0 z-30 bg-slate-950/30 lg:hidden"
@@ -77,14 +77,14 @@ export default function SidePanel() {
       {/* Onglets en colonne d'icônes, à droite (M15 bis, lot D) : le nom apparaît au survol. */}
       <div
         role="tablist"
-        aria-label={fr.sidePanel.label}
+        aria-label={t('sidePanel.label')}
         aria-orientation="vertical"
         className="flex w-13 shrink-0 flex-col items-center gap-1 border-l border-slate-200 bg-slate-50 py-2.5"
       >
         <button
           type="button"
-          aria-label={fr.sidePanel.close}
-          title={fr.sidePanel.close}
+          aria-label={t('sidePanel.close')}
+          title={t('sidePanel.close')}
           onClick={() => setOpen(false)}
           className="mb-1 flex size-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-200 lg:hidden"
         >
@@ -110,7 +110,7 @@ export default function SidePanel() {
             <Icon size={18} aria-hidden="true" />
             {id === 'comments' && openThreads > 0 && (
               <span
-                aria-label={fr.comments.openBadge(openThreads)}
+                aria-label={t('comments.openBadge', { count: openThreads })}
                 className="absolute -right-0.5 -top-0.5 flex min-w-4 items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-bold leading-4 text-white"
               >
                 {openThreads > 99 ? '99+' : openThreads}

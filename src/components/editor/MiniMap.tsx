@@ -10,7 +10,7 @@ import {
   type MinimapLayout,
 } from '../../features/geometry/navigation'
 import { pxPerUnit } from '../../features/units/scale'
-import { fr } from '../../i18n/fr'
+import { t } from '../../i18n/t'
 import { selectActiveElements, useEditorStore } from '../../stores/editorStore'
 import { useMinimapStore } from '../../stores/minimapStore'
 
@@ -76,12 +76,12 @@ export default function MiniMap() {
         // M15 bis : sur un plan large, posée au-dessus de la barre des métrés en direct.
         project.kind === 'plan' && '@3xl:bottom-[4.25rem]',
       )}
-      title={fr.editor.minimapHelp}
+      title={t('editor.minimapHelp')}
     >
       <svg
         ref={svgRef}
         role="img"
-        aria-label={fr.editor.minimap}
+        aria-label={t('editor.minimap')}
         width={MAP_WIDTH}
         height={MAP_HEIGHT}
         viewBox={`${world.x} ${world.y} ${world.width} ${world.height}`}
