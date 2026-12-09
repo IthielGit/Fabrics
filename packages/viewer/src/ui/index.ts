@@ -182,27 +182,7 @@ export {
   zoneLabel,
 } from './lib/viewer-selection'
 export { collectZoneContentIds } from './lib/zone-content'
-export { Button, buttonVariants } from './primitives/button'
-export {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuPortal,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
-} from './primitives/dropdown-menu'
-export { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from './primitives/popover'
-export { Switch } from './primitives/switch'
-export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './primitives/tooltip'
+export * from './primitives'
 export { cameraPoseStore, publishCameraPose, subscribeCameraPose } from './store/camera-pose-store'
 export {
   type NavigationSyncPose,

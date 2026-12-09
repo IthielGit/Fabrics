@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { t } from '../../i18n/t'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import { SHARE_INPUT } from './shareStyles'
 
 interface CopyLinkFieldProps {
@@ -30,7 +30,7 @@ export default function CopyLinkField({ url }: CopyLinkFieldProps) {
         onFocus={(event) => event.target.select()}
         className={`${SHARE_INPUT} min-w-0 flex-1 bg-slate-50 text-xs`}
       />
-      <Button onClick={() => void copy()} className="px-3 py-1.5">
+      <Button size="sm" type="button" variant="outline" onClick={() => void copy()} className="px-3 py-1.5">
         {copied ? t('share.copied') : t('share.copy')}
       </Button>
     </div>

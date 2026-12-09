@@ -7,7 +7,7 @@ import type { SheetComparison } from '../../features/sheets/sheetSet'
 import type { SheetSetSettings } from '../../types/document'
 import { t } from '../../i18n/t'
 import { formatVersionDate, formatAuthors } from '../../i18n/formatters'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import UserAvatar from '../ui/UserAvatar'
 
 interface VersionBannerProps {
@@ -101,8 +101,8 @@ export default function VersionBanner({
 
       <div className="ml-auto flex flex-wrap items-center gap-2">
         {canRestore && (
-          <Button
-            variant="primary"
+          <Button size="sm" type="button"
+            variant="default"
             onClick={onRestore}
             disabled={busy !== null}
             title={t('history.preview.restoreHint')}
@@ -116,7 +116,7 @@ export default function VersionBanner({
             {t('history.preview.restore')}
           </Button>
         )}
-        <Button onClick={onCopy} disabled={busy !== null} title={t('history.preview.copyHint')} className="px-3 py-1.5">
+        <Button size="sm" type="button" variant="outline" onClick={onCopy} disabled={busy !== null} title={t('history.preview.copyHint')} className="px-3 py-1.5">
           {busy === 'copy' ? (
             <Loader2 size={16} className="animate-spin" aria-hidden="true" />
           ) : (

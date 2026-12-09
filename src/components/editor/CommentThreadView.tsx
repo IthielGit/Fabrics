@@ -17,7 +17,7 @@ import { formatCommentDate } from '../../i18n/formatters'
 import { useAuthStore } from '../../stores/authStore'
 import { useCommentsStore } from '../../stores/commentsStore'
 import { useEditorStore } from '../../stores/editorStore'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import Modal from '../ui/Modal'
 import UserAvatar from '../ui/UserAvatar'
 import CommentReplyBox from './CommentReplyBox'
@@ -102,7 +102,7 @@ export default function CommentThreadView({ thread, onBack }: CommentThreadViewP
           <ArrowLeft size={16} aria-hidden="true" />
           {t('comments.backToList')}
         </button>
-        <Button onClick={toggleResolved} disabled={busy} className="px-2 py-1 text-xs">
+        <Button size="sm" type="button" variant="outline" onClick={toggleResolved} disabled={busy} className="px-2 py-1 text-xs">
           {thread.resolved ? (
             <RotateCcw size={14} aria-hidden="true" />
           ) : (
@@ -199,10 +199,10 @@ export default function CommentThreadView({ thread, onBack }: CommentThreadViewP
               : t('comments.deleteText')}
           </p>
           <div className="mt-4 flex justify-end gap-2">
-            <Button onClick={() => setDeleting(null)} disabled={busy}>
+            <Button type="button" variant="outline" onClick={() => setDeleting(null)} disabled={busy}>
               {t('common.cancel')}
             </Button>
-            <Button variant="danger" onClick={() => void confirmDelete()} disabled={busy}>
+            <Button type="button" variant="destructive" onClick={() => void confirmDelete()} disabled={busy}>
               {t('comments.delete')}
             </Button>
           </div>
@@ -257,10 +257,10 @@ function EditBox({ comment, onDone, onError }: { comment: Comment; onDone: () =>
         className="w-full resize-none rounded-md border border-slate-300 px-2 py-1.5 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none"
       />
       <div className="flex justify-end gap-2">
-        <Button onClick={onDone} disabled={saving} className="px-3 py-1">
+        <Button size="sm" type="button" variant="outline" onClick={onDone} disabled={saving} className="px-3 py-1">
           {t('common.cancel')}
         </Button>
-        <Button variant="primary" onClick={() => void save()} disabled={!body || saving} className="px-3 py-1">
+        <Button size="sm" type="button" variant="default" onClick={() => void save()} disabled={!body || saving} className="px-3 py-1">
           {t('common.save')}
         </Button>
       </div>

@@ -3,7 +3,7 @@ import { Navigate, useLocation, useSearchParams } from 'react-router'
 import AuthField from '../components/auth/AuthField'
 import AuthLayout from '../components/auth/AuthLayout'
 import AuthMessages from '../components/auth/AuthMessages'
-import Button from '../components/ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import type { AuthErrorKey } from '../features/auth/authErrors'
 import { isValidEmail, signUpProblems, type FieldProblem } from '../features/auth/authValidation'
 import { safeRedirectPath } from '../features/auth/redirect'
@@ -105,7 +105,7 @@ export default function LoginPage() {
             ? t('auth.checkEmailSignUp', { email: sentTo.email })
             : t('auth.checkEmailReset', { email: sentTo.email })}
         </p>
-        <Button className="mt-5" onClick={() => switchMode('signIn')}>
+        <Button type="button" variant="outline" className="mt-5" onClick={() => switchMode('signIn')}>
           {t('auth.backToSignIn')}
         </Button>
       </AuthLayout>
@@ -153,7 +153,7 @@ export default function LoginPage() {
           />
         )}
         <AuthMessages problems={problems} error={error} />
-        <Button type="submit" variant="primary" disabled={pending} className={SUBMIT_CLASS}>
+        <Button type="submit" variant="default" disabled={pending} className={SUBMIT_CLASS}>
           {pending ? t('auth.working') : current.submit}
         </Button>
       </form>
@@ -165,7 +165,7 @@ export default function LoginPage() {
             {t('auth.orDivider')}
             <span className="h-px flex-1 bg-border" />
           </div>
-          <Button type="button" disabled={pending} className={SUBMIT_CLASS} onClick={() => void handleGoogle()}>
+          <Button variant="outline" type="button" disabled={pending} className={SUBMIT_CLASS} onClick={() => void handleGoogle()}>
             {t('auth.withGoogle')}
           </Button>
         </>

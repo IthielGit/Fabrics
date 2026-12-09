@@ -7,7 +7,7 @@ import { t as tr } from '../../i18n/t'
 import { measurementsQuantitiesTexts } from '../../i18n/labels'
 import { useT, type Translate } from '../../i18n/useT'
 import { usePricingStore } from '../../stores/pricingStore'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import ConfirmDialog from './ConfirmDialog'
 import RuleDialog from './RuleDialog'
 import { LINK_BUTTON, TABLE_CELL, TABLE_HEAD } from './styles'
@@ -52,7 +52,7 @@ export default function RulesTable({ canEdit }: { canEdit: boolean }) {
     <div className="space-y-3">
       <p className="max-w-3xl text-xs text-muted-foreground">{t('pricing.rules.intro')}</p>
       {canEdit && (
-        <Button variant="primary" onClick={() => setDialog({ type: 'edit', rule: null })}>
+        <Button type="button" variant="default" onClick={() => setDialog({ type: 'edit', rule: null })}>
           <Plus size={14} aria-hidden="true" />
           {t('pricing.rules.add')}
         </Button>

@@ -56,7 +56,7 @@ import {
   DialogContent,
   DialogTitle,
   DialogTrigger,
-} from './../../../../../components/ui/primitives/dialog'
+} from '@fabrics/viewer/primitives'
 import { Input } from './../../../../../components/ui/primitives/input'
 import { Switch } from '@fabrics/viewer/ui'
 import { cn } from './../../../../../lib/utils'

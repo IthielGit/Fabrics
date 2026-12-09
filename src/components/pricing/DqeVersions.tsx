@@ -4,7 +4,7 @@ import type { Estimate } from '../../features/pricing/estimate'
 import { formatAriary } from '../../features/pricing/money'
 import { useT } from '../../i18n/useT'
 import { formatIsoDay } from '../../lib/date'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import { FIELD_INPUT, LINK_BUTTON } from './styles'
 
 interface DqeVersionsProps {
@@ -62,10 +62,10 @@ export default function DqeVersions({ estimate, versions, fingerprint, canEdit, 
             onChange={(event) => setNote(event.target.value)}
           />
           <div className="flex flex-wrap gap-2">
-            <Button disabled={busy || !fingerprint} onClick={() => void freeze('draft')}>
+            <Button type="button" variant="outline" disabled={busy || !fingerprint} onClick={() => void freeze('draft')}>
               {t('dqe.freezeDraft')}
             </Button>
-            <Button variant="primary" disabled={busy || !fingerprint || estimate.linesWithoutPrice > 0 || estimate.lots.length === 0} onClick={() => void freeze('final')}>
+            <Button type="button" variant="default" disabled={busy || !fingerprint || estimate.linesWithoutPrice > 0 || estimate.lots.length === 0} onClick={() => void freeze('final')}>
               {t('dqe.freezeFinal')}
             </Button>
           </div>

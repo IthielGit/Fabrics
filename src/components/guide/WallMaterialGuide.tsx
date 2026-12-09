@@ -4,7 +4,7 @@ import type { MetresWarning } from '../../features/measurements/warnings'
 import { useT } from '../../i18n/useT'
 import { useEditorStore } from '../../stores/editorStore'
 import { focusWarning } from '../editor/warningActions'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import GuideCard, { type GuideStep } from './GuideCard'
 import WallPanelSketch from './WallPanelSketch'
 
@@ -66,8 +66,8 @@ export default function WallMaterialGuide({
       content: (
         <>
           <p>{t('guide.wall.s2.text', { wall })}</p>
-          <Button
-            variant="primary"
+          <Button size="sm" type="button"
+            variant="default"
             className="px-3 py-1.5"
             onClick={() => {
               focusWarning(warning)

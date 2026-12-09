@@ -4,7 +4,7 @@ import { createReply } from '../../features/comments/commentsApi'
 import { MAX_COMMENT_LENGTH, normalizeCommentBody } from '../../features/comments/commentsLogic'
 import { t } from '../../i18n/t'
 import { useCommentsStore } from '../../stores/commentsStore'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 
 interface CommentReplyBoxProps {
   projectId: string
@@ -65,7 +65,7 @@ export default function CommentReplyBox({ projectId, parentId }: CommentReplyBox
           {t('comments.sendError')}
         </p>
       )}
-      <Button type="submit" variant="primary" disabled={!body || sending} className="self-end px-3 py-1.5">
+      <Button size="sm" type="submit" variant="default" disabled={!body || sending} className="self-end px-3 py-1.5">
         {sending ? (
           <Loader2 size={14} className="animate-spin" aria-hidden="true" />
         ) : (

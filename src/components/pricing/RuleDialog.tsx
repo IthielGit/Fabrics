@@ -8,7 +8,7 @@ import { measurementsQuantitiesTexts, measurementsLayerMaterialsTexts } from '..
 import { useT } from '../../i18n/useT'
 import { usePricingStore } from '../../stores/pricingStore'
 import type { WallMaterial } from '../../types/document'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import Modal from '../ui/Modal'
 import { FIELD_INPUT, FIELD_LABEL } from './styles'
 import { useSaveForm } from './useSaveForm'
@@ -209,8 +209,8 @@ export default function RuleDialog({ rule, onClose }: { rule: PricingRule | null
           {saveError && <li>{t('pricing.saveError')}</li>}
         </ul>
         <div className="flex justify-end gap-2">
-          <Button onClick={onClose}>{t('common.cancel')}</Button>
-          <Button type="submit" variant="primary" disabled={errors.length > 0 || saving}>
+          <Button type="button" variant="outline" onClick={onClose}>{t('common.cancel')}</Button>
+          <Button type="submit" variant="default" disabled={errors.length > 0 || saving}>
             {t('common.save')}
           </Button>
         </div>

@@ -6,7 +6,7 @@ import { workspaceInviteUrl } from '../../features/pricing/invites'
 import { useT } from '../../i18n/useT'
 import { useAuthStore } from '../../stores/authStore'
 import { usePricingStore } from '../../stores/pricingStore'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import ConfirmDialog from './ConfirmDialog'
 import { LINK_BUTTON, SECTION, TABLE_CELL } from './styles'
 
@@ -138,11 +138,11 @@ export default function MembersSection() {
           <h2 className="mb-1 text-sm font-semibold">{t('pricing.invites.title')}</h2>
           <p className="mb-3 text-xs text-muted-foreground">{t('pricing.invites.text')}</p>
           <div className="mb-3 flex flex-wrap gap-2">
-            <Button onClick={() => void createInvite('member')}>
+            <Button type="button" variant="outline" onClick={() => void createInvite('member')}>
               <Link2 size={14} aria-hidden="true" />
               {t('pricing.invites.createMember')}
             </Button>
-            <Button onClick={() => void createInvite('admin')}>
+            <Button type="button" variant="outline" onClick={() => void createInvite('admin')}>
               <Link2 size={14} aria-hidden="true" />
               {t('pricing.invites.createAdmin')}
             </Button>

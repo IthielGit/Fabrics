@@ -5,7 +5,7 @@ import { MAX_COMMENT_LENGTH, normalizeCommentBody } from '../../features/comment
 import { t } from '../../i18n/t'
 import { useCommentsStore, type CommentDraft } from '../../stores/commentsStore'
 import { useEditorStore } from '../../stores/editorStore'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 
 interface CommentComposerOverlayProps {
   /** Pixels écran par unité du document. */
@@ -132,10 +132,10 @@ function Composer({ draft, projectId, scale, stagePosition, size, inline }: Comp
         </p>
       )}
       <div className="flex items-center justify-end gap-2">
-        <Button onClick={closeDraft} disabled={sending} className="px-3 py-1.5">
+        <Button size="sm" type="button" variant="outline" onClick={closeDraft} disabled={sending} className="px-3 py-1.5">
           {t('common.cancel')}
         </Button>
-        <Button type="submit" variant="primary" disabled={!body || sending} className="px-3 py-1.5">
+        <Button size="sm" type="submit" variant="default" disabled={!body || sending} className="px-3 py-1.5">
           {sending && <Loader2 size={14} className="animate-spin" aria-hidden="true" />}
           {t('comments.send')}
         </Button>

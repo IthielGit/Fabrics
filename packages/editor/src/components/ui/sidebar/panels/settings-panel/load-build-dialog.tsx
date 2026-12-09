@@ -22,7 +22,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '../../../../../components/ui/primitives/dialog'
+} from '@fabrics/viewer/primitives'
 import { getAreaUnitLabel, type LinearUnit, squareMetersToAreaUnit, type MessageDescriptor, usePascalI18n } from '@fabrics/core'
 
 export type PendingImport = {

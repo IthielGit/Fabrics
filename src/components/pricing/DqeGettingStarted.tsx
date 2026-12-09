@@ -4,7 +4,7 @@ import { setupSteps } from '../../features/pricing/setupSteps'
 import { useT } from '../../i18n/useT'
 import { useGuideStore } from '../../stores/guideStore'
 import { usePricingStore } from '../../stores/pricingStore'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 
 /**
  * Mise en route du DQE (2026-12-04), à la place de « Aucune règle dans cet espace » : ce qu'il manque
@@ -58,7 +58,7 @@ export default function DqeGettingStarted({ canEdit }: { canEdit: boolean }) {
         ))}
       </ol>
       {!canEdit && <p className="text-xs text-muted-foreground">{t('dqe.start.askAdmin')}</p>}
-      <Button className="px-3 py-1.5" onClick={() => openGuide({ kind: 'pricing' })}>
+      <Button size="sm" type="button" variant="outline" className="px-3 py-1.5" onClick={() => openGuide({ kind: 'pricing' })}>
         {t('dqe.start.example')}
       </Button>
     </div>

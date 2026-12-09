@@ -15,7 +15,7 @@ import { t } from '../../i18n/t'
 import { formatCommentDate } from '../../i18n/formatters'
 import { useCommentsStore } from '../../stores/commentsStore'
 import { useEditorStore } from '../../stores/editorStore'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import CommentThreadView from './CommentThreadView'
 import { focusThread } from './focusThread'
 
@@ -58,8 +58,8 @@ export default function CommentsPanel({ onNew, composer }: CommentsPanelProps = 
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-sm font-semibold text-slate-900">{t('comments.panelTitle')}</h2>
         {/* L'outil « Commenter » se lance ici (ou avec C), et plus depuis la colonne d'outils. */}
-        <Button
-          variant="primary"
+        <Button type="button"
+          variant="default"
           onClick={() => (onNew ? onNew() : setTool('comment'))}
           aria-pressed={activeTool === 'comment'}
           title={`${t('comments.newTitle')} (C)`}

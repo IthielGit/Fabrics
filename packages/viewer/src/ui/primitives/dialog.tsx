@@ -1,11 +1,11 @@
 'use client'
 
-import { usePascalI18n } from '@fabrics/core'
+import { usePascalI18n } from '@fabrics/core/i18n'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { XIcon } from 'lucide-react'
 import type * as React from 'react'
 
-import { cn } from '../../../lib/utils'
+import { cn } from '../lib/cn'
 
 function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
@@ -43,13 +43,16 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  container,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   showCloseButton?: boolean
+  /** Élément où la fenêtre est affichée (par défaut <body>) : celui d'un écran clair ou sombre garde son thème. */
+  container?: HTMLElement | null
 }) {
   const i18n = usePascalI18n()
   return (
-    <DialogPortal data-slot="dialog-portal">
+    <DialogPortal container={container} data-slot="dialog-portal">
       <DialogOverlay />
       <DialogPrimitive.Content
         className={cn(

@@ -1,7 +1,7 @@
 import { X } from 'lucide-react'
 import { useEffect, useId, type ReactNode } from 'react'
 import { useT } from '../../i18n/useT'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 
 export interface GuideStep {
   title: string
@@ -78,11 +78,11 @@ export default function GuideCard({
         </div>
         <div className="flex gap-2">
           {index > 0 && (
-            <Button className="px-3 py-1.5" onClick={() => onStep(index - 1)}>
+            <Button size="sm" type="button" variant="outline" className="px-3 py-1.5" onClick={() => onStep(index - 1)}>
               {t('guide.previous')}
             </Button>
           )}
-          <Button variant="primary" className="px-3 py-1.5" onClick={() => (last ? onClose() : onStep(index + 1))}>
+          <Button size="sm" type="button" variant="default" className="px-3 py-1.5" onClick={() => (last ? onClose() : onStep(index + 1))}>
             {last ? t('guide.finish') : t('guide.next')}
           </Button>
         </div>

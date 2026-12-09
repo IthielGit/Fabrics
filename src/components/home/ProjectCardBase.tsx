@@ -1,4 +1,4 @@
-import { Image, Ruler } from 'lucide-react'
+import { Image, MoreHorizontal, Ruler } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { displayProjectName } from '../../features/documents/projectName'
@@ -6,7 +6,20 @@ import type { Project } from '../../types/document'
 import { useT } from '../../i18n/useT'
 import { preloadEditor } from '../../pages/lazyPages'
 import { formatRelativeTime } from '../../lib/relativeTime'
-import Menu, { type MenuItem } from '../ui/Menu'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@fabrics/viewer/primitives'
+
+/** Une action du menu « ⋯ » d'une carte. */
+export interface ProjectMenuItem {
+  label: string
+  icon?: ReactNode
+  danger?: boolean
+  onSelect: () => void
+}
 
 /** Champs d'un projet affichés sur sa carte (projets à soi comme projets partagés). */
 type CardProject = Pick<Project, 'id' | 'name' | 'kind' | 'createdAt' | 'updatedAt'> & {
@@ -15,7 +28,7 @@ type CardProject = Pick<Project, 'id' | 'name' | 'kind' | 'createdAt' | 'updated
 
 interface ProjectCardBaseProps {
   project: CardProject
-  menuItems: MenuItem[]
+  menuItems: ProjectMenuItem[]
   /** Ligne en plus sous le type et la date (ex. : rôle sur un projet partagé). */
   children?: ReactNode
 }
@@ -50,7 +63,27 @@ export default function ProjectCardBase({ project, menuItems, children }: Projec
           </p>
           {children}
         </Link>
-        <Menu label={t('projects.menuLabel')} items={menuItems} />
+        <DropdownMenu modal={false}>
+          <DropdownMenuTrigger
+            aria-label={t('projects.menuLabel')}
+            className="rounded p-1.5 text-muted-foreground hover:bg-accent hover:text-foreground"
+          >
+            <MoreHorizontal size={18} />
+          </DropdownMenuTrigger>
+          {/* Le menu s'affiche dans <body> : `editor-tokens` lui redonne les couleurs sombres de l'accueil. */}
+          <DropdownMenuContent align="end" className="editor-tokens w-44">
+            {menuItems.map((item) => (
+              <DropdownMenuItem
+                key={item.label}
+                variant={item.danger ? 'destructive' : 'default'}
+                onSelect={item.onSelect}
+              >
+                {item.icon}
+                {item.label}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </li>
   )

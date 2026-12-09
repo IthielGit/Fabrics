@@ -3,7 +3,7 @@ import type { MoneyInputError } from '../../features/pricing/money'
 import type { PricingRepository } from '../../features/pricing/repository'
 import type { PriceItemError, PriceItemWarning } from '../../features/pricing/validate'
 import { useT } from '../../i18n/useT'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import ConfirmDialog from './ConfirmDialog'
 import HistoryDialog from './HistoryDialog'
 import { FIELD_INPUT, LINK_BUTTON } from './styles'
@@ -39,7 +39,7 @@ export function ListToolbar({ query, onQuery, shown, total, matchCount, addLabel
         </label>
         <span className="text-xs text-muted-foreground">{t('pricing.count', { shown, total })}</span>
         {addLabel && (
-          <Button variant="primary" onClick={onAdd}>
+          <Button type="button" variant="default" onClick={onAdd}>
             <Plus size={14} aria-hidden="true" />
             {addLabel}
           </Button>
@@ -156,8 +156,8 @@ export function FormFooter({
         {saveError && <li className="text-red-600">{t('pricing.saveError')}</li>}
       </ul>
       <div className="mt-2 flex justify-end gap-2">
-        <Button onClick={onCancel}>{t('common.cancel')}</Button>
-        <Button type="submit" variant="primary" disabled={disabled}>
+        <Button type="button" variant="outline" onClick={onCancel}>{t('common.cancel')}</Button>
+        <Button type="submit" variant="default" disabled={disabled}>
           {t('common.save')}
         </Button>
       </div>

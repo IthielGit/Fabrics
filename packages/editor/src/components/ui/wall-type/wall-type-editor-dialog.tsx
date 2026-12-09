@@ -44,7 +44,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '../primitives/dialog'
+} from '@fabrics/viewer/primitives'
 
 /** What the editor opens on: a blank type for a placement, a project type to edit, or a type to copy. */
 export type WallTypeEditorRequest =

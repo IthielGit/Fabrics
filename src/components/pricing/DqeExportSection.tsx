@@ -6,7 +6,7 @@ import type { PriceLibrary } from '../../features/pricing/model'
 import { logAuditEvent } from '../../features/audit/auditApi'
 import { useT } from '../../i18n/useT'
 import { useEditorStore } from '../../stores/editorStore'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import { exportEstimate } from './exportEstimate'
 
 interface DqeExportSectionProps {
@@ -53,11 +53,11 @@ export default function DqeExportSection(props: DqeExportSectionProps) {
     <section className="space-y-2 text-xs">
       <h3 className="font-semibold uppercase text-muted-foreground">{t('dqe.export.title')}</h3>
       <div className="flex flex-wrap gap-2">
-        <Button disabled={busy} onClick={() => void run('xlsx')}>
+        <Button type="button" variant="outline" disabled={busy} onClick={() => void run('xlsx')}>
           <FileDown size={14} aria-hidden="true" />
           {t('dqe.export.xlsx')}
         </Button>
-        <Button disabled={busy} onClick={() => void run('pdf')}>
+        <Button type="button" variant="outline" disabled={busy} onClick={() => void run('pdf')}>
           <FileDown size={14} aria-hidden="true" />
           {t('dqe.export.pdf')}
         </Button>

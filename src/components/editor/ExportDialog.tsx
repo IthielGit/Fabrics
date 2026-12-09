@@ -19,7 +19,7 @@ import { computeBuildingMeasurements } from '../../features/measurements/measure
 import { isBlockingWarning, metresWarnings } from '../../features/measurements/warnings'
 import { t } from '../../i18n/t'
 import { useEditorStore } from '../../stores/editorStore'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import Choice from '../ui/Choice'
 import Group from '../ui/ChoiceGroup'
 import Modal from '../ui/Modal'
@@ -493,7 +493,7 @@ function ExportForm({
 
         <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
           {/* Sauvegarde complète du projet (M24, 24.3, D24-3), relisible par « Restaurer » sur l'accueil. */}
-          <Button
+          <Button type="button" variant="outline"
             className="mr-auto"
             title={t('backup.downloadHint')}
             onClick={() => {
@@ -512,8 +512,8 @@ function ExportForm({
           >
             {t('backup.download')}
           </Button>
-          <Button onClick={onClose}>{t('common.cancel')}</Button>
-          <Button variant="primary" onClick={handleSubmit} disabled={!canSubmit}>
+          <Button type="button" variant="outline" onClick={onClose}>{t('common.cancel')}</Button>
+          <Button type="button" variant="default" onClick={handleSubmit} disabled={!canSubmit}>
             {busy ? t('export.working') : t('export.submit')}
           </Button>
         </div>

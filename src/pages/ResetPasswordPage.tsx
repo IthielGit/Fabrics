@@ -3,7 +3,7 @@ import { Link, Navigate } from 'react-router'
 import AuthField from '../components/auth/AuthField'
 import AuthLayout from '../components/auth/AuthLayout'
 import AuthMessages from '../components/auth/AuthMessages'
-import Button from '../components/ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import type { AuthErrorKey } from '../features/auth/authErrors'
 import { newPasswordProblems, type FieldProblem } from '../features/auth/authValidation'
 import { useT } from '../i18n/useT'
@@ -93,7 +93,7 @@ export default function ResetPasswordPage() {
           onChange={setConfirm}
         />
         <AuthMessages problems={problems} error={error} />
-        <Button type="submit" variant="primary" disabled={pending} className="justify-center">
+        <Button type="submit" variant="default" disabled={pending} className="justify-center">
           {pending ? t('auth.working') : t('auth.resetSubmit')}
         </Button>
       </form>

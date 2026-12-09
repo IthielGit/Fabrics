@@ -1,6 +1,5 @@
-import { X } from 'lucide-react'
-import { useEffect, useId, type ReactNode } from 'react'
-import { t } from '../../i18n/t'
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@fabrics/viewer/primitives'
+import { useState, type ReactNode } from 'react'
 
 interface ModalProps {
   title: string
@@ -10,45 +9,47 @@ interface ModalProps {
   size?: 'normal' | 'wide'
 }
 
-export default function Modal({ title, onClose, children, size = 'normal' }: ModalProps) {
-  const titleId = useId()
+/** Écrans qui fixent leurs couleurs : la fenêtre s'y affiche pour garder le même thème. */
+const THEMED = '.fabrics-light, .fabrics-on-dark, .editor-tokens, .editor-shell'
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
-    }
-    document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
-  }, [onClose])
+/**
+ * Fenêtre d'un écran de l'application : la fenêtre commune (`Dialog`), avec un titre, le bouton
+ * fermer, Échap et le clic à côté qui ferment.
+ */
+export default function Modal({ title, onClose, children, size = 'normal' }: ModalProps) {
+  const [container, setContainer] = useState<HTMLElement | null>(null)
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose()
-      }}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        className={`w-full ${size === 'wide' ? 'max-h-[90vh] max-w-3xl overflow-y-auto' : 'max-w-lg'} rounded-xl border border-border bg-popover p-6 text-popover-foreground shadow-xl`}
-      >
-        <div className="mb-4 flex items-start justify-between gap-4">
-          <h2 id={titleId} className="text-lg font-semibold text-foreground">
-            {title}
-          </h2>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={t('common.close')}
-            className="rounded p-1 text-muted-foreground hover:bg-accent"
+    <>
+      <span
+        hidden
+        ref={(anchor) => {
+          if (anchor && !container) setContainer(anchor.closest<HTMLElement>(THEMED) ?? document.body)
+        }}
+      />
+      {container && (
+        <Dialog
+          open
+          onOpenChange={(open) => {
+            if (!open) onClose()
+          }}
+        >
+          <DialogContent
+            container={container}
+            aria-describedby={undefined}
+            className={
+              size === 'wide'
+                ? 'block max-h-[90vh] overflow-y-auto rounded-xl bg-popover text-popover-foreground sm:max-w-3xl'
+                : 'block rounded-xl bg-popover text-popover-foreground'
+            }
           >
-            <X size={18} />
-          </button>
-        </div>
-        {children}
-      </div>
-    </div>
+            <DialogHeader className="mb-4 pr-8">
+              <DialogTitle className="text-foreground">{title}</DialogTitle>
+            </DialogHeader>
+            {children}
+          </DialogContent>
+        </Dialog>
+      )}
+    </>
   )
 }

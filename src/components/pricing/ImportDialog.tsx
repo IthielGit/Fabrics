@@ -6,7 +6,7 @@ import { readPriceFile, sha256Hex } from '../../features/pricing/readPriceFile'
 import { StaleLibraryError } from '../../features/pricing/repository'
 import { useT } from '../../i18n/useT'
 import { usePricingStore } from '../../stores/pricingStore'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import Modal from '../ui/Modal'
 import ImportPreview from './ImportPreview'
 
@@ -79,7 +79,7 @@ export default function ImportDialog({ onClose }: { onClose: () => void }) {
               if (file) void read(file)
             }}
           />
-          <Button variant="primary" onClick={() => inputRef.current?.click()}>
+          <Button type="button" variant="default" onClick={() => inputRef.current?.click()}>
             <FileUp size={14} aria-hidden="true" />
             {t('pricing.import.choose')}
           </Button>
@@ -104,7 +104,7 @@ export default function ImportDialog({ onClose }: { onClose: () => void }) {
         <div className="space-y-4 text-sm">
           <p role="status">{t('pricing.import.done', { version: stage.version })}</p>
           <div className="flex justify-end">
-            <Button variant="primary" onClick={onClose}>
+            <Button type="button" variant="default" onClick={onClose}>
               {t('common.close')}
             </Button>
           </div>
@@ -117,7 +117,7 @@ export default function ImportDialog({ onClose }: { onClose: () => void }) {
             {t(stage.stale ? 'pricing.import.stale' : 'pricing.import.error')}
           </p>
           <div className="flex justify-end">
-            <Button onClick={onClose}>{t('common.close')}</Button>
+            <Button type="button" variant="outline" onClick={onClose}>{t('common.close')}</Button>
           </div>
         </div>
       )}

@@ -19,7 +19,7 @@ import {
 } from '../../features/sharing/membersLogic'
 import { dateInputToExpiry, shareStatus } from '../../features/sharing/shareLogic'
 import { t } from '../../i18n/t'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import CopyLinkField from './CopyLinkField'
 import LinkExpiryField from './LinkExpiryField'
 import { SHARE_INPUT, SHARE_STATUS_STYLE } from './shareStyles'
@@ -103,7 +103,7 @@ export default function InviteSection({ projectId }: InviteSectionProps) {
           {t('collab.expiryLabel')}
           <input type="date" value={expiry} onChange={(event) => setExpiry(event.target.value)} className={SHARE_INPUT} />
         </label>
-        <Button variant="primary" disabled={creating} onClick={() => void handleCreate()}>
+        <Button type="button" variant="default" disabled={creating} onClick={() => void handleCreate()}>
           {creating ? t('collab.creating') : t('collab.create')}
         </Button>
       </div>
@@ -161,8 +161,8 @@ export default function InviteSection({ projectId }: InviteSectionProps) {
                 <option value="viewer">{t('collab.roleViewer')}</option>
                 <option value="editor">{t('collab.roleEditor')}</option>
               </select>
-              <Button
-                variant="danger"
+              <Button size="sm" type="button"
+                variant="destructive"
                 className="px-3 py-1"
                 onClick={() => void run(() => removeMember(projectId, member.userId))}
               >
@@ -200,10 +200,10 @@ function InviteItem({ invite, now, onToggle, onRemove, onSetExpiry }: InviteItem
           {statusLabel}
         </span>
         <span className="ml-auto flex gap-2">
-          <Button onClick={onToggle} className="px-3 py-1">
+          <Button size="sm" type="button" variant="outline" onClick={onToggle} className="px-3 py-1">
             {invite.active ? t('share.disable') : t('share.enable')}
           </Button>
-          <Button variant="danger" onClick={onRemove} className="px-3 py-1">
+          <Button size="sm" type="button" variant="destructive" onClick={onRemove} className="px-3 py-1">
             {t('share.remove')}
           </Button>
         </span>

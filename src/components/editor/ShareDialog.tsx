@@ -9,7 +9,7 @@ import {
 } from '../../features/sharing/sharesApi'
 import { dateInputToExpiry, type Share } from '../../features/sharing/shareLogic'
 import { t } from '../../i18n/t'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import Modal from '../ui/Modal'
 import InviteSection from './InviteSection'
 import ShareItem from './ShareItem'
@@ -103,7 +103,7 @@ export default function ShareDialog({ projectId, isPlan, onClose }: ShareDialogP
                   className={SHARE_INPUT}
                 />
               </label>
-              <Button variant="primary" disabled={creating} onClick={() => void handleCreate()}>
+              <Button type="button" variant="default" disabled={creating} onClick={() => void handleCreate()}>
                 {creating ? t('share.creating') : t('share.create')}
               </Button>
             </div>
@@ -144,7 +144,7 @@ export default function ShareDialog({ projectId, isPlan, onClose }: ShareDialogP
       <InviteSection projectId={projectId} />
 
       <div className="mt-6 flex justify-end">
-        <Button onClick={onClose}>{t('common.close')}</Button>
+        <Button type="button" variant="outline" onClick={onClose}>{t('common.close')}</Button>
       </div>
     </Modal>
   )

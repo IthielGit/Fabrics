@@ -23,7 +23,7 @@ import { downloadBlob } from '../../lib/download'
 import { blockingSurfaceWarnings } from '../../features/measurements/warnings'
 import { useEditorStore } from '../../stores/editorStore'
 import MetresWarningList from '../editor/MetresWarningList'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import Choice from '../ui/Choice'
 import Group from '../ui/ChoiceGroup'
 import Modal from '../ui/Modal'
@@ -327,11 +327,11 @@ export default function ViewsPdfDialog({
         />
         <p className="text-xs text-slate-500">{t('views.svgNote')}</p>
         <div className="flex justify-end gap-2 pt-2">
-          <Button onClick={onClose}>{t('common.cancel')}</Button>
-          <Button onClick={submitSvg} disabled={busy || blocking.length > 0}>
+          <Button type="button" variant="outline" onClick={onClose}>{t('common.cancel')}</Button>
+          <Button type="button" variant="outline" onClick={submitSvg} disabled={busy || blocking.length > 0}>
             {t('views.exportSvg')}
           </Button>
-          <Button variant="primary" onClick={submit} disabled={busy || doesNotFit || blocking.length > 0}>
+          <Button type="button" variant="default" onClick={submit} disabled={busy || doesNotFit || blocking.length > 0}>
             {busy ? t('export.working') : t('export.submit')}
           </Button>
         </div>

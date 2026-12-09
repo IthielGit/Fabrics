@@ -13,7 +13,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from './primitives/dialog'
+} from '@fabrics/viewer/primitives'
 
 const DUPLICATE_PRESETS: Array<{
   id: LevelDuplicatePreset

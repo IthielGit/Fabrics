@@ -3,7 +3,7 @@ import { hasBlocking } from '../../features/pricing/importReport'
 import type { ImportedLibrary } from '../../features/pricing/importWorkbook'
 import { useT } from '../../i18n/useT'
 import { formatIsoDay } from '../../lib/date'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import ImportReportList from './ImportReportList'
 
 interface ImportPreviewProps {
@@ -72,8 +72,8 @@ export default function ImportPreview({ fileName, result, plan, version, onApply
       {blocked && <p className="text-red-600">{t('pricing.import.blocked')}</p>}
       {!blocked && empty && <p>{t('pricing.import.nothing')}</p>}
       <div className="flex justify-end gap-2">
-        <Button onClick={onCancel}>{t('common.cancel')}</Button>
-        <Button variant="primary" disabled={blocked || empty} onClick={onApply}>
+        <Button type="button" variant="outline" onClick={onCancel}>{t('common.cancel')}</Button>
+        <Button type="button" variant="default" disabled={blocked || empty} onClick={onApply}>
           {t('pricing.import.apply', { version: version + 1 })}
         </Button>
       </div>

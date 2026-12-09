@@ -18,7 +18,7 @@ import { useAuthStore } from '../../stores/authStore'
 import { useCollabStore } from '../../stores/collabStore'
 import { useCommentsStore } from '../../stores/commentsStore'
 import { useEditorStore } from '../../stores/editorStore'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import ExportDialog from './ExportDialog'
 import PlanCheckBadge from './PlanCheckBadge'
 import CollabIndicator from './CollabIndicator'
@@ -179,12 +179,12 @@ export default function EditorHeader({ isOwner = true }: EditorHeaderProps) {
           </button>
         )}
         {isOwner && signedIn && (
-          <Button onClick={() => setShareOpen(true)} className={clsx(ACTION_BUTTON, 'mr-1.5')} aria-label={t('share.open')}>
+          <Button type="button" variant="outline" onClick={() => setShareOpen(true)} className={clsx(ACTION_BUTTON, 'mr-1.5')} aria-label={t('share.open')}>
             <Share2 size={16} aria-hidden="true" />
             <span className="max-sm:sr-only">{t('share.open')}</span>
           </Button>
         )}
-        <Button variant="primary" onClick={() => setExportOpen(true)} className={ACTION_BUTTON} aria-label={t('export.open')}>
+        <Button type="button" variant="default" onClick={() => setExportOpen(true)} className={ACTION_BUTTON} aria-label={t('export.open')}>
           <Download size={16} aria-hidden="true" />
           <span className="max-sm:sr-only">{t('export.open')}</span>
         </Button>

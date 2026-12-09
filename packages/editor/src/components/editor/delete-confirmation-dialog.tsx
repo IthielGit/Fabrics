@@ -25,7 +25,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '../ui/primitives/dialog'
+} from '@fabrics/viewer/primitives'
 
 /** Translates a descriptor: the editor's `PascalI18n`, or English by default (tests, agents). */
 type Translator = Pick<PascalI18n, '_' | 'getLocale'>

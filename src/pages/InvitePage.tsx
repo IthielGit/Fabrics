@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router'
-import Button from '../components/ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import { acceptInvite } from '../features/sharing/membersApi'
 import { t } from '../i18n/t'
 import { cloudEnabled } from '../lib/supabase'
@@ -67,7 +67,7 @@ export default function InvitePage() {
         <p role="alert" className="text-sm text-slate-600">
           {t('invitePage.errorText')}
         </p>
-        <Button
+        <Button type="button" variant="outline"
           className="mt-4"
           onClick={() => {
             setView({ type: 'loading' })

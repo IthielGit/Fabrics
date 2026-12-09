@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useT } from '../../i18n/useT'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import Modal from '../ui/Modal'
 
 interface RenameDialogProps {
@@ -33,8 +33,8 @@ export default function RenameDialog({ currentName, onSubmit, onClose }: RenameD
           />
         </label>
         <div className="mt-6 flex justify-end gap-2">
-          <Button onClick={onClose}>{t('common.cancel')}</Button>
-          <Button type="submit" variant="primary" disabled={!name.trim()}>
+          <Button type="button" variant="outline" onClick={onClose}>{t('common.cancel')}</Button>
+          <Button type="submit" variant="default" disabled={!name.trim()}>
             {t('common.save')}
           </Button>
         </div>

@@ -11,7 +11,7 @@ import { t } from '../../i18n/t'
 import { useEditorStore } from '../../stores/editorStore'
 import { useViewsStore, type ViewsTab } from '../../stores/viewsStore'
 import type { SectionLineElement } from '../../types/document'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import ViewDrawing from './ViewDrawing'
 import { useSheetView } from './useSheetView'
 import { useRoofPlans } from '../../pascal/useRoofPlans'
@@ -213,7 +213,7 @@ function ScreenBody() {
           })}
         </div>
         <div className="ml-auto flex shrink-0 items-center gap-2">
-          <Button onClick={() => setPdfOpen(true)} disabled={!view.drawing} className="px-3 py-1.5">
+          <Button size="sm" type="button" variant="outline" onClick={() => setPdfOpen(true)} disabled={!view.drawing} className="px-3 py-1.5">
             <FileDown size={16} aria-hidden="true" />
             {t('views.exportPdf')}
           </Button>

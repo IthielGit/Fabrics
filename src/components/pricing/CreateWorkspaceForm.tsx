@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useT } from '../../i18n/useT'
 import { usePricingStore } from '../../stores/pricingStore'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import { FIELD_INPUT, FIELD_LABEL, SECTION } from './styles'
 
 /** Création d'un espace : la personne en devient admin, avec une bibliothèque vide. */
@@ -48,7 +48,7 @@ export default function CreateWorkspaceForm({ onDone }: { onDone?: () => void })
         </p>
       )}
       <div>
-        <Button type="submit" variant="primary" disabled={busy || !name.trim()}>
+        <Button type="submit" variant="default" disabled={busy || !name.trim()}>
           {t('pricing.create.submit')}
         </Button>
       </div>

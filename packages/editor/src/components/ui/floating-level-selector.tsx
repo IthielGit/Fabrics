@@ -79,7 +79,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from './primitives/dialog'
+} from '@fabrics/viewer/primitives'
 import { Popover, PopoverContent, PopoverTrigger } from '@fabrics/viewer/ui'
 
 // ── Inline rename input for a level row ─────────────────────────────────────

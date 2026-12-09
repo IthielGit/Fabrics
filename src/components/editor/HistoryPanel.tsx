@@ -6,7 +6,7 @@ import { groupVersions, relativeDay, versionPath } from '../../features/versions
 import { t } from '../../i18n/t'
 import { formatHistoryDay } from '../../i18n/formatters'
 import { useEditorStore } from '../../stores/editorStore'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import HistorySessionItem from './HistorySessionItem'
 import VersionNameInput from './VersionNameInput'
 import { useVersions, waitForSaved } from './useVersions'
@@ -75,7 +75,7 @@ export default function HistoryPanel({ canName = true, selectedVersionId }: Hist
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-sm font-semibold text-slate-900">{t('history.title')}</h2>
         {canName && (
-          <Button onClick={() => setCreating(true)} disabled={busy || creating} className="px-2 py-1 text-xs">
+          <Button size="sm" type="button" variant="outline" onClick={() => setCreating(true)} disabled={busy || creating} className="px-2 py-1 text-xs">
             {busy ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : <BookmarkPlus size={14} aria-hidden="true" />}
             {t('history.create')}
           </Button>
@@ -114,7 +114,7 @@ export default function HistoryPanel({ canName = true, selectedVersionId }: Hist
       {status === 'error' && (
         <div role="alert" className="mt-4 text-sm text-slate-700">
           <p>{t('history.loadError')}</p>
-          <Button onClick={() => void refresh()} className="mt-2 px-2 py-1 text-xs">
+          <Button size="sm" type="button" variant="outline" onClick={() => void refresh()} className="mt-2 px-2 py-1 text-xs">
             {t('history.retry')}
           </Button>
         </div>

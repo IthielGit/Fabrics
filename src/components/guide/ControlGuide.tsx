@@ -9,7 +9,7 @@ import { usePricingStore } from '../../stores/pricingStore'
 import { controlText } from '../editor/controlText'
 import { usePlanControls } from '../editor/usePlanControls'
 import { canFixWarning, fixButtonText, fixWarning, focusWarning } from '../editor/warningActions'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import { controlGuideContent, controlGuideKind } from './controlGuides'
 import GuideCard, { type GuideStep } from './GuideCard'
 
@@ -81,7 +81,7 @@ export default function ControlGuide({
       content: (
         <>
           <p>{t(content.where)}</p>
-          <Button variant="primary" className="px-3 py-1.5" onClick={show}>
+          <Button size="sm" type="button" variant="default" className="px-3 py-1.5" onClick={show}>
             {showLabel}
           </Button>
           {shown && <p className="text-xs text-muted-foreground">{t('guide.control.shown')}</p>}
@@ -100,7 +100,7 @@ export default function ControlGuide({
           {fixable && item.source === 'plan' && (
             <div className="rounded-md border border-border bg-muted/40 p-2 text-xs">
               <p className="mb-1.5">{t('guide.control.autoFix')}</p>
-              <Button variant="primary" className="px-3 py-1.5" onClick={() => fixWarning(item.warning)}>
+              <Button size="sm" type="button" variant="default" className="px-3 py-1.5" onClick={() => fixWarning(item.warning)}>
                 {fixButtonText(item.warning).label}
               </Button>
             </div>

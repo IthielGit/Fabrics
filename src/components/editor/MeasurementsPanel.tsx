@@ -13,7 +13,7 @@ import { measurementsCsvTexts, measurementsClientTexts } from '../../i18n/labels
 import { useT } from '../../i18n/useT'
 import { useActivePlanLevelId, showPlanLevel } from '../../pascal/planLevel'
 import { useEditorStore } from '../../stores/editorStore'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import { SEGMENTED_BAR, segmentClass } from '../ui/segmented'
 import { exportMetres } from './exportMetres'
 import SiteMeasuresTable from './SiteMeasuresTable'
@@ -169,8 +169,8 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
       <p className="-mt-1 mb-3 text-xs leading-relaxed text-slate-600">{t(`export.metres.versionHint.${version}`)}</p>
       <h2 className="sr-only">{t('measurements.title')}</h2>
       <div className="flex items-center gap-2">
-        <Button
-          variant="primary"
+        <Button type="button"
+          variant="default"
           onClick={handleExportExcel}
           disabled={buildingEmpty || blocked}
           title={exportTitle ?? t('measurements.exportExcelHint')}
@@ -179,7 +179,7 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
           <FileSpreadsheet size={16} aria-hidden="true" />
           {t('measurements.exportExcel')}
         </Button>
-        <Button
+        <Button type="button" variant="outline"
           onClick={handleExport}
           disabled={buildingEmpty || blocked}
           title={exportTitle}

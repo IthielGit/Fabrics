@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useState, type FormEvent } from 'react'
 import { useParams } from 'react-router'
 import ReadOnlyViewer from '../components/editor/ReadOnlyViewer'
-import Button from '../components/ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import type { SharedResult } from '../features/sharing/shareLogic'
 import { fetchSharedProject } from '../features/sharing/sharesApi'
 import { t } from '../i18n/t'
@@ -106,7 +106,7 @@ export default function SharePage() {
         <p role="alert" className="text-sm text-slate-600">
           {t('sharedView.loadError')}
         </p>
-        <Button className="mt-4" onClick={() => retry(password)}>
+        <Button type="button" variant="outline" className="mt-4" onClick={() => retry(password)}>
           {t('common.retry')}
         </Button>
       </Frame>
@@ -136,7 +136,7 @@ export default function SharePage() {
               {t('sharedView.wrongPassword')}
             </p>
           )}
-          <Button type="submit" variant="primary" className="justify-center">
+          <Button type="submit" variant="default" className="justify-center">
             {t('sharedView.passwordSubmit')}
           </Button>
         </form>

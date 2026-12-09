@@ -5,7 +5,7 @@ import { repository } from '../../features/persistence/repository'
 import { t } from '../../i18n/t'
 import { usePricingStore } from '../../stores/pricingStore'
 import type { Project } from '../../types/document'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import Modal from '../ui/Modal'
 
 interface RestoreBackupDialogProps {
@@ -64,8 +64,8 @@ export default function RestoreBackupDialog({ onImport, onOpen, onClose }: Resto
         </p>
         <p className="mt-2 text-xs text-muted-foreground">{t('backup.estimateNote')}</p>
         <div className="mt-6 flex justify-end gap-2">
-          <Button onClick={onClose}>{t('common.close')}</Button>
-          <Button variant="primary" onClick={() => onOpen(step.projectId)}>
+          <Button type="button" variant="outline" onClick={onClose}>{t('common.close')}</Button>
+          <Button type="button" variant="default" onClick={() => onOpen(step.projectId)}>
             {t('backup.open')}
           </Button>
         </div>
@@ -95,7 +95,7 @@ export default function RestoreBackupDialog({ onImport, onOpen, onClose }: Resto
         />
       </label>
       <div className="mt-6 flex justify-end">
-        <Button onClick={onClose}>{t('common.cancel')}</Button>
+        <Button type="button" variant="outline" onClick={onClose}>{t('common.cancel')}</Button>
       </div>
     </Modal>
   )

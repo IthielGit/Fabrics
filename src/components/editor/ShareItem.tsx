@@ -2,7 +2,7 @@ import clsx from 'clsx'
 import { useState } from 'react'
 import { shareStatus, shareUrl, type Share } from '../../features/sharing/shareLogic'
 import { t } from '../../i18n/t'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import CopyLinkField from './CopyLinkField'
 import LinkExpiryField from './LinkExpiryField'
 import { SHARE_INPUT, SHARE_STATUS_STYLE } from './shareStyles'
@@ -35,10 +35,10 @@ export default function ShareItem({ share, now, onToggle, onRemove, onSetPasswor
         </span>
         <span className="text-xs text-slate-500">{share.hasPassword ? t('share.protectedBy') : t('share.notProtected')}</span>
         <span className="ml-auto flex gap-2">
-          <Button onClick={onToggle} className="px-3 py-1">
+          <Button size="sm" type="button" variant="outline" onClick={onToggle} className="px-3 py-1">
             {share.active ? t('share.disable') : t('share.enable')}
           </Button>
-          <Button variant="danger" onClick={onRemove} className="px-3 py-1">
+          <Button size="sm" type="button" variant="destructive" onClick={onRemove} className="px-3 py-1">
             {t('share.remove')}
           </Button>
         </span>
@@ -55,7 +55,7 @@ export default function ShareItem({ share, now, onToggle, onRemove, onSetPasswor
             className={`${SHARE_INPUT} w-40`}
           />
         </label>
-        <Button
+        <Button size="sm" type="button" variant="outline"
           disabled={newPassword === ''}
           onClick={() => {
             void onSetPassword(newPassword).then(() => setNewPassword(''))
@@ -65,7 +65,7 @@ export default function ShareItem({ share, now, onToggle, onRemove, onSetPasswor
           {t('share.setPassword')}
         </Button>
         {share.hasPassword && (
-          <Button onClick={() => void onSetPassword('')} className="px-3 py-1.5">
+          <Button size="sm" type="button" variant="outline" onClick={() => void onSetPassword('')} className="px-3 py-1.5">
             {t('share.removePassword')}
           </Button>
         )}

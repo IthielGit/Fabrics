@@ -3,7 +3,7 @@ import { importLocalProjects, type ImportResult } from '../../features/persisten
 import { markImportAsked } from '../../features/persistence/importPrompt'
 import { localRepository, repository } from '../../features/persistence/repository'
 import { t } from '../../i18n/t'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import Modal from '../ui/Modal'
 
 interface ImportLocalDialogProps {
@@ -54,7 +54,7 @@ export default function ImportLocalDialog({ userId, count, onClose }: ImportLoca
           {failed > 0 && <p className="text-destructive">{t('auth.importLocal.failed', { count: failed })}</p>}
         </div>
         <div className="mt-6 flex justify-end">
-          <Button variant="primary" onClick={() => onClose(imported > 0)}>
+          <Button type="button" variant="default" onClick={() => onClose(imported > 0)}>
             {t('common.close')}
           </Button>
         </div>
@@ -66,8 +66,8 @@ export default function ImportLocalDialog({ userId, count, onClose }: ImportLoca
     <Modal title={t('auth.importLocal.title')} onClose={() => onClose(false)}>
       <p className="text-sm text-muted-foreground">{t('auth.importLocal.message', { count })}</p>
       <div className="mt-6 flex justify-end gap-2">
-        <Button onClick={handleDecline}>{t('auth.importLocal.decline')}</Button>
-        <Button variant="primary" onClick={() => void handleImport()}>
+        <Button type="button" variant="outline" onClick={handleDecline}>{t('auth.importLocal.decline')}</Button>
+        <Button type="button" variant="default" onClick={() => void handleImport()}>
           {t('auth.importLocal.importAction')}
         </Button>
       </div>

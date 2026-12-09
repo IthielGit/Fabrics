@@ -5,7 +5,7 @@ import { downloadBlob } from '../../lib/download'
 import { t } from '../../i18n/t'
 import { importIfcTexts } from '../../i18n/labels'
 import type { Project } from '../../types/document'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import Modal from '../ui/Modal'
 
 interface ImportIfcDialogProps {
@@ -95,7 +95,7 @@ export default function ImportIfcDialog({ onImport, onOpen, onClose }: ImportIfc
           {t('importIfc.working', { percent: Math.round(step.percent) })}
         </p>
         <div className="mt-6 flex justify-end">
-          <Button onClick={cancel}>{t('importIfc.cancelImport')}</Button>
+          <Button type="button" variant="outline" onClick={cancel}>{t('importIfc.cancelImport')}</Button>
         </div>
       </Modal>
     )
@@ -106,8 +106,8 @@ export default function ImportIfcDialog({ onImport, onOpen, onClose }: ImportIfc
       <Modal title={t('importIfc.slowTitle')} onClose={onClose}>
         <p className="text-sm text-muted-foreground">{t('importIfc.slow', { size: megabytes(step.file.size) })}</p>
         <div className="mt-6 flex justify-end gap-2">
-          <Button onClick={onClose}>{t('common.cancel')}</Button>
-          <Button variant="primary" onClick={() => void handleFile(step.file)}>
+          <Button type="button" variant="outline" onClick={onClose}>{t('common.cancel')}</Button>
+          <Button type="button" variant="default" onClick={() => void handleFile(step.file)}>
             {t('importIfc.continue')}
           </Button>
         </div>
@@ -139,8 +139,8 @@ export default function ImportIfcDialog({ onImport, onOpen, onClose }: ImportIfc
           ))}
         </div>
         <div className="mt-6 flex justify-end gap-2">
-          <Button onClick={download}>{t('importIfc.download')}</Button>
-          <Button variant="primary" onClick={() => onOpen(step.projectId)}>
+          <Button type="button" variant="outline" onClick={download}>{t('importIfc.download')}</Button>
+          <Button type="button" variant="default" onClick={() => onOpen(step.projectId)}>
             {t('importIfc.open')}
           </Button>
         </div>
@@ -175,7 +175,7 @@ export default function ImportIfcDialog({ onImport, onOpen, onClose }: ImportIfc
         />
       </label>
       <div className="mt-6 flex justify-end">
-        <Button onClick={onClose}>{t('common.cancel')}</Button>
+        <Button type="button" variant="outline" onClick={onClose}>{t('common.cancel')}</Button>
       </div>
     </Modal>
   )

@@ -8,7 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '../../../../../components/ui/primitives/dialog'
+} from '@fabrics/viewer/primitives'
 import { Slider } from '../../../../../components/ui/slider'
 import { useAudioSettings as useAudio } from '@fabrics/viewer/sfx'
 

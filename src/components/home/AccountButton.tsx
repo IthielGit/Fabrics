@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { useT } from '../../i18n/useT'
 import { useAuthStore } from '../../stores/authStore'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import Modal from '../ui/Modal'
 import { SECONDARY_PILL } from '../shell/AppShell'
 
@@ -88,9 +88,9 @@ export default function AccountButton() {
           <Modal title={t('account.signOutTitle')} onClose={() => setConfirmSignOut(false)}>
             <p className="text-sm text-muted-foreground">{t('account.signOutMessage')}</p>
             <div className="mt-6 flex justify-end gap-2">
-              <Button onClick={() => setConfirmSignOut(false)}>{t('common.cancel')}</Button>
-              <Button
-                variant="primary"
+              <Button type="button" variant="outline" onClick={() => setConfirmSignOut(false)}>{t('common.cancel')}</Button>
+              <Button type="button"
+                variant="default"
                 onClick={() => {
                   setConfirmSignOut(false)
                   void signOut()

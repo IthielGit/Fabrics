@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { expiryToDateInput } from '../../features/sharing/shareLogic'
 import { t } from '../../i18n/t'
-import Button from '../ui/Button'
+import { Button } from '@fabrics/viewer/primitives'
 import { SHARE_INPUT } from './shareStyles'
 
 interface LinkExpiryFieldProps {
@@ -20,7 +20,7 @@ export default function LinkExpiryField({ expiresAt, onSetExpiry }: LinkExpiryFi
         {t('share.expiryField')}
         <input type="date" value={expiry} onChange={(event) => setExpiry(event.target.value)} className={SHARE_INPUT} />
       </label>
-      <Button
+      <Button size="sm" type="button" variant="outline"
         disabled={expiry === expiryToDateInput(expiresAt)}
         onClick={() => void onSetExpiry(expiry)}
         className="px-3 py-1.5"
