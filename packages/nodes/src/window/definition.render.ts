@@ -10,7 +10,6 @@ import { windowSlots } from '@fabrics/core'
 import { NEW_WINDOW_FRAME_THICKNESS } from '@fabrics/core/building'
 import type { NodeRenderDefinition } from '../definition-contributions'
 import { windowBatchable } from '../shared/node-batch/batchable'
-import { computeWindowFloorplanLevelData } from '../shared/opening-documentation'
 import { buildRoofWallOpeningCut } from '../shared/roof-wall-opening-cut'
 import { openingSeenFromOutside } from '../wall/exterior'
 import { buildWindowFloorplan } from './floorplan'
@@ -91,7 +90,6 @@ export const windowRenderDefinition: NodeRenderDefinition<typeof WindowNode> & {
     // Stage C: floor-plan polygon. ctx.parent gives the wall for direction
     // + thickness — same shape as door.
     floorplan: buildWindowFloorplan,
-    computeFloorplanLevelData: computeWindowFloorplanLevelData,
     presentation: {
       label: 'Window',
       description: 'A window cut into a wall. Animated open/close for opening windows.',

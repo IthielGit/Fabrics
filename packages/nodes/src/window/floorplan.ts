@@ -16,10 +16,6 @@ import {
   readFloorplanContext,
 } from '@fabrics/core'
 import { buildOpeningCasingPlan } from '../shared/opening-casing'
-import {
-  buildOpeningMarkAnnotation,
-  type OpeningFloorplanLevelData,
-} from '../shared/opening-documentation'
 import { buildOpeningPlacementDimensions } from '../shared/opening-placement-dimensions'
 import { resolveOpeningPlanPlane } from '../shared/opening-plane-offset'
 
@@ -379,14 +375,6 @@ export function buildWindowFloorplan(
       children.push(dim)
     }
   }
-
-  const markAnnotation = buildOpeningMarkAnnotation(
-    node,
-    wall,
-    ctx.levelData as OpeningFloorplanLevelData | undefined,
-    { stroke: showSelectedChrome ? '#f97316' : '#334155', drafting },
-  )
-  if (markAnnotation) children.push(markAnnotation)
 
   return { kind: 'group', children }
 }
