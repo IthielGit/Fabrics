@@ -1,6 +1,5 @@
 import { treePaintHints } from '../plant/editor/paint-hints'
 import { treeControls } from './domain/species'
-import { plantingSchedule } from '../editor/schedules'
 import { buildTreeFloorplan } from '../editor/plant-floorplan'
 import type { NodeDefinition } from '@fabrics/core'
 import { TreeNode, TREE_KIND } from './domain/schema'
@@ -8,7 +7,7 @@ import { TreeNode, TREE_KIND } from './domain/schema'
 export const treeDefinition: NodeDefinition<typeof TreeNode> = {
   kind: TREE_KIND,
   schemaVersion: 1,
-  extensions: { 'pascal:editor/floorplan': { schedule: plantingSchedule, directDrag: true, tool: () => import('./editor/floorplan-tool') } },
+  extensions: { 'pascal:editor/floorplan': { directDrag: true, tool: () => import('./editor/floorplan-tool') } },
   schema: TreeNode,
   category: 'furnish',
   snapProfile: 'item',

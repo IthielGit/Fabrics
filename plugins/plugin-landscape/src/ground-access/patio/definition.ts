@@ -1,4 +1,3 @@
-import { hardscapeSchedule } from '../../editor/schedules'
 import type { HandleDescriptor, NodeDefinition } from '@fabrics/core'
 import { PatioNode, PATIO_KIND } from './domain/schema'
 import { buildPatioGeometry, buildPatioFloorplan } from './rendering/geometry'
@@ -20,7 +19,7 @@ const resize = (axis: 'x' | 'z', key: 'width' | 'depth'): HandleDescriptor<Patio
 export const patioDefinition: NodeDefinition<typeof PatioNode> = {
   kind: PATIO_KIND,
   schemaVersion: 1,
-  extensions: { 'pascal:editor/floorplan': { schedule: hardscapeSchedule } },
+  extensions: {},
   schema: PatioNode,
   category: 'site',
   snapProfile: 'item',

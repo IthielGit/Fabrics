@@ -1,5 +1,4 @@
 import { PLANT_PRESET_BY_KEY } from './domain/catalog'
-import { plantingSchedule } from '../editor/schedules'
 import { buildPlantFloorplan } from '../editor/plant-floorplan'
 import type { NodeDefinition } from '@fabrics/core'
 import { PLANT_KIND, PlantNode } from './domain/schema'
@@ -8,7 +7,7 @@ import { plantPaintHints } from './editor/paint-hints'
 export const plantDefinition: NodeDefinition<typeof PlantNode> = {
   kind: PLANT_KIND,
   schemaVersion: 1,
-  extensions: { 'pascal:editor/floorplan': { schedule: plantingSchedule, directDrag: true, tool: () => import('./editor/floorplan-tool') } },
+  extensions: { 'pascal:editor/floorplan': { directDrag: true, tool: () => import('./editor/floorplan-tool') } },
   schema: PlantNode,
   category: 'furnish',
   snapProfile: 'item',

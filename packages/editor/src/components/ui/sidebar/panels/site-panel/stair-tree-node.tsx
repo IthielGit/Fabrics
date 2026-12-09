@@ -1,7 +1,7 @@
 import { type AnyNodeId, type StairNode, type StairSegmentNode, useScene, usePascalI18n} from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { AnimatePresence } from 'motion/react'
-import Image from 'next/image'
+import Image from '../../../image'
 import { memo, useCallback, useEffect, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { InlineRenameInput } from './inline-rename-input'

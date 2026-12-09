@@ -1,6 +1,5 @@
 import { createIrrigationHandleAffordance } from './editing'
 import { irrigationMoveArrows } from './movement'
-import { irrigationPlanSchedule } from '../editor/schedules'
 import { BaseNode, nodeType, objectId, type AnyNode, type AnyNodeId, type FloorplanGeometry, type NodeDefinition } from '@fabrics/core'
 import { irrigationEquipmentMove } from './editing'
 import { controllerLinksFloorplan } from './controller-links'
@@ -83,7 +82,7 @@ export const irrigationControllerDefinition: NodeDefinition<typeof IrrigationCon
   affordanceTools: { selection: () => import('./selection') },
   renderer: { kind: 'parametric', module: () => import('./controller-renderer') },
   tool: () => import('./equipment-tool'),
-  extensions: { 'pascal:editor/floorplan': { schedule: irrigationPlanSchedule, directDrag: true, tool: () => import('./equipment-floorplan-tool') } },
+  extensions: { 'pascal:editor/floorplan': { directDrag: true, tool: () => import('./equipment-floorplan-tool') } },
   floorplanAffordances: { 'irrigation-handle': createIrrigationHandleAffordance() },
   defaults: () => { const { id: _id, type: _type, ...defaults } = IrrigationControllerNode.parse({}); return defaults },
   capabilities: {

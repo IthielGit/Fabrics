@@ -92,13 +92,7 @@ export default defineConfig({
   cacheDir: process.env.FABRICS_VITE_CACHE ?? 'node_modules/.vite',
   plugins: [react(), tailwindcss(), geometrySandbox()],
   resolve: {
-    // Paquets de Pascal : `next/image` → simple <img>, sans serveur Next.js.
     alias: [
-      { find: 'next/image', replacement: fileURLToPath(new URL('./src/pascal/NextImageShim.tsx', import.meta.url)) },
-      {
-        find: /^next\/dist\/shared\/lib\/(image-config|image-config-context\.shared-runtime|match-remote-pattern)$/,
-        replacement: fileURLToPath(new URL('./src/pascal/NextInternalsShim.ts', import.meta.url)),
-      },
       // Sources des paquets de Pascal (`@fabrics/core`, `/i18n`, `/schema`, viewer, nodes, editor…).
       ...pascalSourceAliases(),
       // Fichiers WebAssembly de web-ifc (M22, import IFC), dépendance de Pascal.

@@ -5,7 +5,6 @@ import type {
   FloorplanAnnotationRole,
   FloorplanGeometry,
   FloorplanMetricNotation,
-  FloorplanSchedule,
   FloorplanWallDimensionFaces,
   GeometryContext,
   NodeDefinition,
@@ -71,14 +70,6 @@ export type FloorplanNodeExtension<N extends AnyNode = AnyNode> = {
     node: N
     nodes: Readonly<Record<AnyNodeId, AnyNode>>
   }) => AnyNodeId[]
-  schedule?: (args: {
-    siblings: ReadonlyArray<N>
-    nodes: Readonly<Record<string, AnyNode>>
-    levelId: AnyNodeId
-    unit: 'metric' | 'imperial'
-    /** A drafted sheet's schedule: marks match the sheet's tags. */
-    drafting?: boolean
-  }) => FloorplanSchedule | null
   resolveForDrawing?: (args: {
     node: N
     nodes: Record<string, AnyNode>

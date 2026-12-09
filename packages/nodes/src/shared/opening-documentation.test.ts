@@ -1,9 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { type AnyNode, DoorNode, LevelNode, WallNode, WindowNode } from '@fabrics/core'
 import {
-  buildDoorFloorplanSchedule,
   buildOpeningMarkAnnotation,
-  buildWindowFloorplanSchedule,
   computeDoorFloorplanLevelData,
   computeWindowFloorplanLevelData,
   OPENING_TAG_FONT_SIZE,
@@ -97,44 +95,6 @@ describe('opening construction documentation', () => {
     expect(marks.markById.get(windowB.id)).toBe('W02')
   })
 
-  test('builds U.S. door schedule dimensions without inventing a rough opening', () => {
-    const { doorA, level, nodes } = fixture()
-    const schedule = buildDoorFloorplanSchedule({
-      siblings: [doorA],
-      nodes,
-      levelId: level.id,
-      unit: 'imperial',
-    })
-
-    expect(schedule?.rows[0]?.cells).toMatchObject({
-      mark: '101',
-      size: `3'-0" x 7'-0"`,
-      roughOpening: 'VERIFY',
-    })
-  })
-
-  test('includes verified window rough opening, sill, and head heights', () => {
-    const { level, nodes, windowA } = fixture()
-    const documented = WindowNode.parse({
-      ...windowA,
-      roughOpeningWidth: 4.1 * FOOT,
-      roughOpeningHeight: 4.2 * FOOT,
-    })
-    const schedule = buildWindowFloorplanSchedule({
-      siblings: [documented],
-      nodes,
-      levelId: level.id,
-      unit: 'imperial',
-    })
-
-    expect(schedule?.rows[0]?.cells).toMatchObject({
-      mark: 'W01',
-      roughOpening: `4'-1 3/16" x 4'-2 3/8"`,
-      sill: `3'-0"`,
-      head: `7'-0"`,
-    })
-  })
-
   test('resolves explicit opening dimension documentation without inventing missing values', () => {
     const { doorA, windowA } = fixture()
     const roughDoor = DoorNode.parse({
@@ -179,21 +139,6 @@ describe('opening construction documentation', () => {
     })
   })
 
-  test('warns about duplicate manually assigned marks', () => {
-    const { doorA, doorB, level, nodes } = fixture()
-    const schedule = buildDoorFloorplanSchedule({
-      siblings: [
-        DoorNode.parse({ ...doorA, mark: 'A1' }),
-        DoorNode.parse({ ...doorB, mark: 'a1' }),
-      ],
-      nodes,
-      levelId: level.id,
-      unit: 'imperial',
-    })
-
-    expect(schedule?.issues).toEqual(['Duplicate door mark A1 (2 instances)'])
-  })
-
   test('places the opening mark tag on the interior face of an exterior wall', () => {
     const { doorA, nodes, wall } = fixture()
     const levelData = computeDoorFloorplanLevelData({ siblings: [doorA], nodes })
@@ -222,14 +167,6 @@ describe('drafted sheet opening marks', () => {
         .draftingMarkById()
         .get(windowA.id),
     ).toBe('W101')
-    const schedule = buildDoorFloorplanSchedule({
-      siblings: [doorA],
-      nodes,
-      levelId: 'level_main',
-      unit: 'imperial',
-      drafting: true,
-    })
-    expect(schedule?.rows[0]?.cells.mark).toBe('D101')
   })
 
   test('places the tag on the exterior face of an exterior wall', () => {
@@ -338,22 +275,3 @@ describe('drafted sheet opening marks', () => {
     expect(Math.max(...xs) - Math.min(...xs)).toBeGreaterThan(OPENING_TAG_HEIGHT * 2)
   })
 })
-
-for (const [patch, hardware] of [
-  [{}, 'Lever'],
-  [{ handleStyle: 'knob', doorCloser: true }, 'Knob, closer'],
-  [{ handleStyle: 'plate', panicBar: true }, 'Plate lever, panic bar'],
-  [{ handle: false }, 'Standard'],
-  [{ openingKind: 'opening' }, 'None'],
-] as const) {
-  test(`door schedule documents ${hardware}`, () => {
-    const { doorA, level, nodes } = fixture()
-    const schedule = buildDoorFloorplanSchedule({
-      siblings: [DoorNode.parse({ ...doorA, ...patch })],
-      nodes,
-      levelId: level.id,
-      unit: 'imperial',
-    })
-    expect(schedule?.rows[0]?.cells.hardware).toBe(hardware)
-  })
-}

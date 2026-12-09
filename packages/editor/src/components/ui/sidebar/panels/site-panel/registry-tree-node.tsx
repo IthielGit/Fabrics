@@ -1,7 +1,7 @@
 import { Icon as IconifyIcon } from '@iconify/react'
 import { type AnyNodeId, nodeRegistry, useScene, usePascalI18n} from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
-import Image from 'next/image'
+import Image from '../../../image'
 import { memo, useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { editorHostTreeChildrenRegistry } from '../../../../../lib/host-tree-children'

@@ -23,7 +23,7 @@ import {
 import { LocalizedHtml as Html, type RoomSelectionRecord } from '@fabrics/viewer/ui'
 import { useFrame, useThree } from '@react-three/fiber'
 import { SquareSplitHorizontal } from 'lucide-react'
-import Image from 'next/image'
+import Image from '../ui/image'
 import { type MouseEvent, type RefObject, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {

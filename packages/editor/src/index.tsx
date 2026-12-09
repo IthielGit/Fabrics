@@ -418,6 +418,7 @@ export {
   BuildToolTile,
 } from './components/ui/build-panel/build-panel'
 export { useCommandPalette } from './components/ui/command-palette'
+export { Image, type ImageProps } from './components/ui/image'
 export { ActionButton, ActionGroup } from './components/ui/controls/action-button'
 // A finish row in a node panel: the paint tool's picker and its write for one paint role.
 export { FinishSwatch } from './components/ui/controls/finish-swatch'
@@ -635,7 +636,6 @@ export { clientToPlan } from './lib/floorplan/plan-coords'
 // Sheets — headless floor-plan geometry collection (Fabrics: the multi-sheet
 // pdfkit PDF writer was removed, M24 bis U1 A1).
 export {
-  collectFloorplanSchedules,
   collectSheetGeometry,
   resolveSheetRotationDeg,
   type SheetGeometryEntry,

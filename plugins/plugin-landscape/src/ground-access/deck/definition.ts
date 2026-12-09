@@ -1,4 +1,3 @@
-import { hardscapeSchedule } from '../../editor/schedules'
 import type { NodeDefinition } from '@fabrics/core'
 import { DeckNode, DECK_KIND } from './domain/schema'
 import { buildDeckGeometry, buildDeckFloorplan } from './rendering/geometry'
@@ -13,7 +12,7 @@ import { surfaceHeightHandle } from '../shared/height-handle'
 export const deckDefinition: NodeDefinition<typeof DeckNode> = {
   kind: DECK_KIND,
   schemaVersion: 1,
-  extensions: { 'pascal:editor/floorplan': { schedule: hardscapeSchedule } },
+  extensions: {},
   schema: DeckNode,
   category: 'site',
   snapProfile: 'item',

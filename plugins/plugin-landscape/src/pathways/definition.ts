@@ -1,4 +1,3 @@
-import { hardscapeSchedule } from '../editor/schedules'
 import type { NodeDefinition } from '@fabrics/core'
 import { PATHWAY_KIND, PathwayNode } from './domain/schema'
 import { PathwayFinishControl } from './editor/finish-control'
@@ -23,7 +22,6 @@ export const pathwayDefinition: NodeDefinition<typeof PathwayNode> = {
   category: 'structure',
   extensions: {
     'pascal:editor/floorplan': {
-      schedule: hardscapeSchedule,
       tool: () => import('./editor/floorplan-tool'),
       preferredView: '3d',
     },

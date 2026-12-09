@@ -1,4 +1,3 @@
-import { irrigationPlanSchedule } from '../editor/schedules'
 import { movedEquipmentPlan } from './network'
 import { irrigationEquipmentMove, createIrrigationHandleAffordance } from './editing'
 import { useScene, type NodeDefinition } from '@fabrics/core'
@@ -37,7 +36,7 @@ export const irrigationHeadDefinition: NodeDefinition<typeof IrrigationHeadNode>
       cycle: () => useEditor.getState().cycleContinuation('point'),
     } },
   ],
-  extensions: { 'pascal:editor/floorplan': { schedule: irrigationPlanSchedule, directDrag: true, tool: () => import('./floorplan-tool') } },
+  extensions: { 'pascal:editor/floorplan': { directDrag: true, tool: () => import('./floorplan-tool') } },
   parametrics: { onDeleteCascade: (node, nodes) => connectedIrrigationRunIds(node.id, nodes), groups: [{ label: 'Irrigation head', fields: [
     { key: 'inletDiameter', label: 'Inlet diameter (inches)', kind: 'number', min: 0.25, max: 4, step: 0.25 },
     { key: 'radius', label: 'Reach radius', kind: 'number', unit: 'm', min: 0.1, max: 30, step: 0.1 },

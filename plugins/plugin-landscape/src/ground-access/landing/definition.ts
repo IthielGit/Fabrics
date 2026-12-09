@@ -1,5 +1,4 @@
 import { surfaceLevelOutline } from '../shared/outline'
-import { hardscapeSchedule } from '../../editor/schedules'
 import type { NodeDefinition } from '@fabrics/core'
 import { LandingNode, LANDING_KIND } from './domain/schema'
 import { buildLandingGeometry, buildLandingFloorplan } from './rendering/geometry'
@@ -12,7 +11,7 @@ import { landingPaint } from './editor/paint'
 export const landingDefinition: NodeDefinition<typeof LandingNode> = {
   kind: LANDING_KIND,
   schemaVersion: 1,
-  extensions: { 'pascal:editor/floorplan': { schedule: hardscapeSchedule } },
+  extensions: {},
   schema: LandingNode,
   category: 'site',
   snapProfile: 'item',

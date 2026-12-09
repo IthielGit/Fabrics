@@ -1,4 +1,3 @@
-import { hardscapeSchedule } from '../editor/schedules'
 import type { NodeDefinition } from '@fabrics/core'
 import { GROUND_AREA_KIND, GroundAreaNode } from './domain/schema'
 import { buildGroundAreaFloorplan, buildGroundAreaLiveGeometry } from './rendering/geometry'
@@ -9,7 +8,7 @@ import { groundAreaPaint } from './editor/paint'
 export const groundAreaDefinition: NodeDefinition<typeof GroundAreaNode> = {
   kind: GROUND_AREA_KIND,
   schemaVersion: 1,
-  extensions: { 'pascal:editor/floorplan': { schedule: hardscapeSchedule } },
+  extensions: {},
   schema: GroundAreaNode,
   category: 'site',
   snapProfile: 'structural',

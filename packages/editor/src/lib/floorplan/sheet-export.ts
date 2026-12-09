@@ -41,22 +41,12 @@ import {
 } from './annotation-visibility'
 import { resolveNodeForDrawingType } from './drawing-coordination'
 import {
-  collectFloorplanSchedules,
   filterFloorplanExportOverlay,
   isFloorplanExportAnnotationGeometry,
   resolveFloorplanExportNodeGeometry,
   resolveFloorplanExportRotationDeg,
   resolveFloorplanExportViewState,
 } from './floorplan-export'
-
-/**
- * The schedules the kinds on a level contribute
- * (`def.extensions['pascal:editor/floorplan'].schedule`). Re-exported here so
- * a sheet's schedule viewport prints the SAME marks the plan's mark bubbles
- * do — both come from `resolveOpeningMarks` in `@fabrics/nodes`. A sheet
- * passes `{ drafting: true }` so its schedules number like its drafted tags.
- */
-export { collectFloorplanSchedules }
 
 export type SheetGeometryEntry = {
   id: AnyNodeId

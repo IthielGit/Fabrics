@@ -1,6 +1,5 @@
 import { irrigationEquipmentMove } from './editing'
 import { irrigationMoveArrows } from './movement'
-import { irrigationPlanSchedule } from '../editor/schedules'
 import { zoneColor } from './zone-model'
 import { createIrrigationHandleAffordance } from './editing'
 import { useScene, BaseNode, nodeType, objectId, type NodePort, type FloorplanGeometry, type NodeDefinition } from '@fabrics/core'
@@ -115,7 +114,7 @@ export const driplineDefinition: NodeDefinition<typeof DriplineNode> = {
   floorplanMoveTarget: irrigationEquipmentMove,
   floorplanAffordances: { 'irrigation-handle': createIrrigationHandleAffordance() },
   affordanceTools: { selection: () => import('./selection') },
-  extensions: { 'pascal:editor/floorplan': { schedule: irrigationPlanSchedule, directDrag: true, tool: () => import('./dripline-floorplan-tool') } },
+  extensions: { 'pascal:editor/floorplan': { directDrag: true, tool: () => import('./dripline-floorplan-tool') } },
   toolHints: [{ key: 'Click', label: 'Add a dripline point' }, { key: 'Enter', label: 'Finish dripline' }, { key: 'Esc', label: 'Cancel drawing' }],
   defaults: () => { const { id: _id, type: _type, ...defaults } = DriplineNode.parse({}); return defaults },
   capabilities: { selectable: { hitVolume: 'mesh' }, deletable: true, duplicable: true },

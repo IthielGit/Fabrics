@@ -1,6 +1,6 @@
 import { type AnyNodeId, type SlabNode, usePascalI18n, useScene } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
-import Image from 'next/image'
+import Image from '../../../image'
 import { memo, useCallback, useState } from 'react'
 import { formatAreaLabel } from '@fabrics/core'
 import { InlineRenameInput } from './inline-rename-input'

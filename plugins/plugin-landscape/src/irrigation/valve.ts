@@ -1,6 +1,5 @@
 import { createIrrigationHandleAffordance } from './editing'
 import { irrigationMoveArrows } from './movement'
-import { irrigationPlanSchedule } from '../editor/schedules'
 import { irrigationValveGeometry } from './equipment-models'
 import { zoneColor } from './zone-model'
 import { movedEquipmentPlan } from './network'
@@ -49,7 +48,7 @@ export const irrigationValveDefinition: NodeDefinition<typeof IrrigationValveNod
   kind: IRRIGATION_VALVE_KIND, schemaVersion: 1, schema: IrrigationValveNode, category: 'utility', snapProfile: 'item',
   connectedMove: movedEquipmentPlan, floorplanMoveTarget: irrigationEquipmentMove,
   tool: () => import('./equipment-tool'),
-  extensions: { 'pascal:editor/floorplan': { schedule: irrigationPlanSchedule, directDrag: true, tool: () => import('./equipment-floorplan-tool') } },
+  extensions: { 'pascal:editor/floorplan': { directDrag: true, tool: () => import('./equipment-floorplan-tool') } },
   floorplanAffordances: { 'irrigation-handle': createIrrigationHandleAffordance() },
   affordanceTools: { selection: () => import('./selection') },
   defaults: () => { const { id: _id, type: _type, ...defaults } = IrrigationValveNode.parse({}); return defaults },

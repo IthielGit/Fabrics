@@ -5,7 +5,7 @@
     "processus-lances-a-part": "Tests qui relancent un programme TypeScript dans un processus séparé (history standalone, viewer-render-error, wall-progressive-budget, live-walkthrough-controller, production i18n, compiled-node-parsers jitless, duct-tools headless, raised-room, mcp stdio, project-status) : ils supposaient la commande bun (bun test --preload, résolution de packages/core/dist…). Le chargeur tooling/vitest/ts-loader.mjs en couvre la plupart ; ceux-ci restent.",
     "windows-dossiers-temporaires": "Tests cli (runtime, tar, viewer-deploy, diagnostics, mcp-service) : liens symboliques interdits sans droits administrateur sous Windows (EPERM), dossiers temporaires verrouillés (EBUSY/ENOENT). Échouaient déjà sous Bun Windows. « doctor accepts Bun » teste la présence de Bun, retirée en U3.",
     "outils-i18n-retires-en-u8": "scripts/i18n.test.ts et scripts/i18n-literals.test.ts : outils de publication des traductions de l’ancien Pascal (liens symboliques, tâche de release). Échouaient déjà ; supprimés avec ces outils au lot U8.",
-    "editeur-divers": "room-controls-phase6 (erreur lancée dans un événement : Node la remonte hors du test), floorplan-wall-typing-keys, wall-drafting, node-icon-image (règles next/image absentes hors Next.js, retiré en U9), css-build de apps/editor (application Next.js retirée en U9).",
+    "editeur-divers": "room-controls-phase6 (erreur lancée dans un événement : Node la remonte hors du test), floorplan-wall-typing-keys, wall-drafting, css-build de apps/editor (application Next.js retirée en U9).",
     "lenteur": "plugin-bath-space : parcours de toutes les tailles de modèles, dépasse 60 s quand la machine est chargée. Passe seul.",
     "instables": "Fichiers listés dans unstable : résultats variables d’un passage à l’autre (machine chargée : délais de 15-60 s dépassés, seuils de durée comme `plugin-bones` « p95 < 50 ms » ; verrous EBUSY de Windows sur les dossiers temporaires des tests cli runtime ; montage 3D R3F des audits nodes). Ils ne bloquent pas check:all ; à stabiliser quand ces modules seront retouchés (U5 à U9)."
   },
@@ -53,8 +53,6 @@
     "packages/core/src/systems/wall/wall-frame.test.ts › centered walls match the pre-kernel golden byte for byte",
     "packages/editor/src/components/editor/floorplan-wall-typing-keys.test.tsx › 2D-only typed wall keys run ahead of the global shortcuts",
     "packages/editor/src/components/tools/wall/wall-drafting.test.ts › createWallOnCurrentLevel > a wall drawn exactly over one built the same is refused",
-    "packages/editor/src/components/ui/node-icon-image.test.tsx › NodeIconImage > still optimizes a configured host",
-    "packages/editor/src/components/ui/node-icon-image.test.tsx › canOptimizeImageSrc > does not optimize hosts missing from remotePatterns",
     "packages/editor/src/lib/history.test.ts › editor history controller > delegates publish availability and an older cleanup cannot uninstall the current delegate",
     "packages/editor/src/lib/history.test.ts › editor history controller > draft cancellation follows the registered kind",
     "packages/editor/src/lib/history.test.ts › standalone history source invalidation > actual undo/redo keeps unchanged nodes clean and restores exact wall data on repeated jumps",

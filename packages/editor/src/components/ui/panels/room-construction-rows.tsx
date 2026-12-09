@@ -22,7 +22,7 @@ import {
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { Check, ChevronDown, ChevronRight } from 'lucide-react'
-import Image from 'next/image'
+import Image from '../image'
 import { type ReactNode, useMemo, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { startCeilingEdit } from '../../../lib/ceiling-edit-session'

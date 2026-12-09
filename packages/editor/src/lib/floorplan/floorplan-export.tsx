@@ -1,22 +1,17 @@
 import {
-  type AnyNode,
-  type AnyNodeId,
   FLOORPLAN_VIEW_ROTATION_DEG,
   type FloorplanDimensionDetail,
   type FloorplanGeometry,
   type FloorplanMetricNotation,
   type FloorplanPalette,
-  type FloorplanSchedule,
   type FloorplanWallDimensionFaces,
   type NodeCategory,
-  nodeRegistry,
   readFloorplanGeometryMetadata,
 } from '@fabrics/core'
-import { getFloorplanNodeExtension } from './floorplan-extension'
 
 /**
  * Floor-plan export helpers shared by the sheet geometry collector
- * (`sheet-export.ts`) and the schedules (`schedules.ts`).
+ * (`sheet-export.ts`).
  *
  * Fabrics (M24 bis, U1, A1): Pascal's pdfkit floor-plan PDF export
  * (`exportFloorplanPdf`) was removed — Fabrics keeps a single plan PDF export,
@@ -86,41 +81,6 @@ export function resolveFloorplanExportViewState(
     wallDimensionFaces,
     dimensionDetail,
   }
-}
-
-export function collectFloorplanSchedules(
-  nodes: Record<string, AnyNode>,
-  levelId: AnyNodeId,
-  unit: 'metric' | 'imperial',
-  scope: FloorplanExportScope = 'full',
-  { drafting = false }: { drafting?: boolean } = {},
-): FloorplanSchedule[] {
-  const siblingsByType = new Map<string, AnyNode[]>()
-  const visit = (id: AnyNodeId) => {
-    const node = nodes[id]
-    if (!node) return
-    if (node.visible !== false) {
-      const siblings = siblingsByType.get(node.type)
-      if (siblings) siblings.push(node)
-      else siblingsByType.set(node.type, [node])
-    }
-    const children = (node as { children?: AnyNodeId[] }).children
-    if (Array.isArray(children)) for (const childId of children) visit(childId)
-  }
-  visit(levelId)
-
-  const schedules: FloorplanSchedule[] = []
-  for (const [kind, definition] of nodeRegistry.entries()) {
-    const scheduleContribution = getFloorplanNodeExtension(definition)?.schedule
-    if (!scheduleContribution) continue
-    // Same scope gate as geometry: a structure-only PDF must not list rooms
-    // or other site-category contributors whose plan geometry was excluded.
-    if (!isFloorplanNodeInExportScope(definition, scope)) continue
-    const siblings = siblingsByType.get(kind) ?? []
-    const schedule = scheduleContribution({ siblings, nodes, levelId, unit, drafting })
-    if (schedule && schedule.rows.length > 0) schedules.push(schedule)
-  }
-  return schedules
 }
 
 export function resolveFloorplanExportRotationDeg(

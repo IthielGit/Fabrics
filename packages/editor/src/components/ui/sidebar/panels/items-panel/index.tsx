@@ -2,7 +2,7 @@
 
 import { usePascalI18n } from '@fabrics/core'
 import type { AssetInput } from '@fabrics/core'
-import NextImage from 'next/image'
+import NextImage from '../../../image'
 import { useEffect, useState } from 'react'
 import { triggerSFX } from '../../../../../lib/sfx-bus'
 import { cn } from '../../../../../lib/utils'

@@ -2,7 +2,6 @@ import { irrigationEquipmentMove } from './editing'
 import { movedEquipmentPlan } from './network'
 import { createIrrigationHandleAffordance } from './editing'
 import { irrigationMoveArrows } from './movement'
-import { irrigationPlanSchedule } from '../editor/schedules'
 import { zoneColor } from './zone-model'
 import { BaseNode, nodeType, objectId, type NodeDefinition, type NodePort } from '@fabrics/core'
 import { CylinderGeometry, Group, Mesh, MeshStandardMaterial, Quaternion, Vector3 } from 'three'
@@ -38,7 +37,7 @@ export const irrigationFittingDefinition: NodeDefinition<typeof IrrigationFittin
   defaults: () => { const { id: _id, type: _type, ...fields } = IrrigationFittingNode.parse({}); return fields },
   capabilities: { movable: { axes: ['x', 'z'], gridSnap: true }, selectable: { hitVolume: 'bbox' }, deletable: true, duplicable: true, refs: [{ path: 'ownerValveId', namespace: 'node', role: 'connection', onDelete: 'drop', onPreset: 'strip', targetKinds: ['landscape:irrigation-valve'] }] },
   ports: irrigationFittingPorts,
-  extensions: { 'pascal:editor/floorplan': { schedule: irrigationPlanSchedule, directDrag: true } },
+  extensions: { 'pascal:editor/floorplan': { directDrag: true } },
   geometry: node => {
     const group = new Group(), material = new MeshStandardMaterial({ color: '#111111' })
     node.directions.forEach((direction, index) => {

@@ -5,7 +5,7 @@ import type { MessageDescriptor } from '@fabrics/core'
 
 import { Icon } from '@iconify/react'
 import { type LucideIcon, Trash2 } from 'lucide-react'
-import Image from 'next/image'
+import Image from '../image'
 import { Fragment } from 'react'
 import { cn } from './../../../lib/utils'
 import useEditor from './../../../store/use-editor'

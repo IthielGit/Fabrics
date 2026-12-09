@@ -13,7 +13,6 @@ import {
 import type { FloorplanNodeExtension } from '@fabrics/editor'
 import type { NodeEditContribution } from '../definition-contributions'
 import { curtainOpeningResizeMax } from '../shared/curtain-opening-limits'
-import { buildWindowFloorplanSchedule } from '../shared/opening-documentation'
 import { publishOpeningResizeGuides } from '../shared/opening-guides-runtime'
 import { createOpeningPropertyPreview } from '../shared/opening-property-preview'
 import { openingPropertyPreviewHost } from '../shared/opening-property-preview-host'
@@ -261,7 +260,6 @@ export const windowEditContribution: NodeEditContribution<typeof WindowNode> = {
   extensions: {
     'pascal:editor/floorplan': {
       contextualDimensions: buildWindowContextualDimensions,
-      schedule: buildWindowFloorplanSchedule,
       // Swap a casement's hinge side from the action bar, in 2D and 3D.
       actionMenu: { actions: () => import('./actions') },
     } satisfies FloorplanNodeExtension<WindowNodeType>,

@@ -1,7 +1,7 @@
 'use client'
 
 import { emitter, usePascalI18n } from '@fabrics/core'
-import Image from 'next/image'
+import Image from '../image'
 import useEditor from '../../../store/use-editor'
 import { visibleScene } from '../../../store/view-layout'
 import { ActionButton } from '@fabrics/viewer/ui'

@@ -1,5 +1,5 @@
 {
-  "total": 2911,
+  "total": 2905,
   "deviations": {
     "src/App.tsx": 6,
     "src/components/auth/AuthLayout.tsx": 1,
@@ -110,8 +110,6 @@
     "src/pascal/editor-types.d.ts": 1,
     "src/pascal/ifcExportHost.ts": 2,
     "src/pascal/lengthUnits.ts": 3,
-    "src/pascal/NextImageShim.tsx": 1,
-    "src/pascal/NextInternalsShim.ts": 1,
     "src/pascal/PaintPanel.tsx": 1,
     "src/pascal/PascalCommentsTab.tsx": 6,
     "src/pascal/PascalExportDialog.tsx": 2,
@@ -219,7 +217,7 @@
     "packages/editor/src/components/editor/thumbnail-generator.tsx": 8,
     "packages/editor/src/components/editor/vector-edge-extractor.tsx": 5,
     "packages/editor/src/components/editor/views/host-view.tsx": 2,
-    "packages/editor/src/components/editor/views/plugins-view.tsx": 10,
+    "packages/editor/src/components/editor/views/plugins-view.tsx": 7,
     "packages/editor/src/components/editor/views/view-bar.tsx": 7,
     "packages/editor/src/components/editor-2d/floorplan-aligned-walls-move.tsx": 2,
     "packages/editor/src/components/editor-2d/floorplan-measurement-tool-layer.tsx": 3,
@@ -344,7 +342,7 @@
     "packages/editor/src/lib/floorplan/dimension-drive.ts": 1,
     "packages/editor/src/lib/floorplan/floorplan-export.tsx": 1,
     "packages/editor/src/lib/floorplan/floorplan-extension.ts": 1,
-    "packages/editor/src/lib/floorplan/sheet-export.ts": 2,
+    "packages/editor/src/lib/floorplan/sheet-export.ts": 1,
     "packages/editor/src/lib/follow-pascal-exterior.test-fixture.ts": 1,
     "packages/editor/src/lib/follow-pascal-exterior.ts": 1,
     "packages/editor/src/lib/follow-pascal-presentation.ts": 3,

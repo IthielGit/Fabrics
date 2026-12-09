@@ -9,7 +9,7 @@ import {
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import { AnimatePresence } from 'motion/react'
-import Image from 'next/image'
+import Image from '../../../image'
 import { memo, useCallback, useEffect, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import useEditor from '../../../../../store/use-editor'

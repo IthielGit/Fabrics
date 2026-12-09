@@ -24,6 +24,7 @@ import {
   useTerraceDraft,
   useWallDrawVariant,
   withToolShortcut,
+  Image,
 } from '@fabrics/editor'
 import {
   framingPostToolChoices,
@@ -31,7 +32,6 @@ import {
   useLiquidLineToolOptions,
 } from '@fabrics/nodes'
 import { useViewer } from '@fabrics/viewer'
-import Image from 'next/image'
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import {
   Tooltip,

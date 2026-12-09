@@ -1,7 +1,7 @@
 'use client'
 
 import { nodeRegistry, type ToolOption } from '@fabrics/core'
-import Image from 'next/image'
+import Image from '../image'
 import { useSyncExternalStore } from 'react'
 import { cn } from '../../../lib/utils'
 import { triggerSFX } from '../../../lib/sfx-bus'

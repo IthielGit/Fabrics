@@ -2,7 +2,7 @@
 
 import { type AnyNodeId, type WindowNode, useScene, usePascalI18n } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
-import Image from 'next/image'
+import Image from '../../../image'
 import { memo, useCallback, useState } from 'react'
 import { resolveNodeSnapTarget, SnapTargetIcon } from '../../../snap-target-badge'
 import { InlineRenameInput } from './inline-rename-input'

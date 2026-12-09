@@ -34,7 +34,6 @@ import { IconRefGlyph } from '../../ui/icon-ref'
 import { Badge } from '../../ui/primitives/badge'
 import { PLUGINS_VIEW_ID } from './use-editor-views'
 
-const PLUGIN_AUTHORING_URL = 'https://editor.pascal.app/docs/developers/plugins'
 const OTHER_CATEGORY = 'Other'
 /** Below this width the categories fold into a select and the detail floats over the list. */
 const WIDE = 900
@@ -608,18 +607,6 @@ export function PluginsView() {
             {context.notes?.map((note) => (
               <p key={note}>{note}</p>
             ))}
-            <a
-              className="inline-flex items-center gap-1.5 underline-offset-4 hover:text-foreground hover:underline"
-              href={PLUGIN_AUTHORING_URL}
-              rel="noreferrer"
-              target="_blank"
-            >
-              {i18n._({
-                id: 'editor.views.pluginsView.createAPascalPlugin',
-                message: 'Create a Pascal plugin',
-              })}
-              <ExternalLink className="h-3 w-3" />
-            </a>
           </div>
         </nav>
       )}

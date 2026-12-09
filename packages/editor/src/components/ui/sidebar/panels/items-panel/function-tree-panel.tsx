@@ -2,7 +2,7 @@
 
 import { type AssetInput, type MessageDescriptor, usePascalI18n } from '@fabrics/core'
 import { Root as TooltipRoot } from '@radix-ui/react-tooltip'
-import NextImage from 'next/image'
+import NextImage from '../../../image'
 import { useMemo, useState } from 'react'
 import { triggerSFX } from '../../../../../lib/sfx-bus'
 import { cn } from '../../../../../lib/utils'

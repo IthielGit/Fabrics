@@ -1,5 +1,4 @@
 import { surfaceLevelOutline } from '../shared/outline'
-import { hardscapeSchedule } from '../../editor/schedules'
 import type { NodeDefinition } from '@fabrics/core'
 import { ConcreteSlabNode, CONCRETESLAB_KIND } from './domain/schema'
 import { buildConcreteSlabGeometry, buildConcreteSlabFloorplan } from './rendering/geometry'
@@ -12,7 +11,7 @@ import { concreteSlabPaint } from './editor/paint'
 export const concreteSlabDefinition: NodeDefinition<typeof ConcreteSlabNode> = {
   kind: CONCRETESLAB_KIND,
   schemaVersion: 1,
-  extensions: { 'pascal:editor/floorplan': { schedule: hardscapeSchedule } },
+  extensions: {},
   schema: ConcreteSlabNode,
   category: 'site',
   snapProfile: 'item',

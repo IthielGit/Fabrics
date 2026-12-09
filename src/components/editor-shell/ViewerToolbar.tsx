@@ -29,6 +29,7 @@ import {
   useSidebarStore,
   useWallsBelowSetting,
   visibleScene,
+  Image,
 } from '@fabrics/editor'
 import { CLAY_PALETTE, getSceneTheme, SCENE_THEMES, useViewer } from '@fabrics/viewer'
 import {
@@ -58,7 +59,6 @@ import {
   SwatchBook,
   Tag,
 } from 'lucide-react'
-import Image from 'next/image'
 import { type ReactNode, useCallback } from 'react'
 import { flushSync } from 'react-dom'
 import { displayMenuLayout } from './displayMenu'

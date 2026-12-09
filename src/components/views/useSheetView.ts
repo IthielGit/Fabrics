@@ -5,7 +5,7 @@ import { useRoofPlans } from '../../pascal/useRoofPlans'
 import { useEditorStore } from '../../stores/editorStore'
 import { useViewsStore } from '../../stores/viewsStore'
 import type { SectionLineElement } from '../../types/document'
-import { useBuildingModel } from '../viewer3d/useBuildingModel'
+import { useBuildingModel } from './useBuildingModel'
 
 const NO_SECTIONS: readonly SectionLineElement[] = []
 

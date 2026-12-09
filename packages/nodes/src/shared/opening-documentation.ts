@@ -7,21 +7,11 @@ import type {
   WindowNode,
 } from '@fabrics/core'
 import {
-  doorHandleStyle,
-  type FloorplanSchedule,
   getDoorOpeningSize,
-  getOpeningFloorDatum,
   getWallLocalFaceZ,
-  resolveHostedOpeningFrameDepth,
   resolveMarkDetail,
-  wallSupportForNodes,
   withFloorplanGeometryMetadata,
 } from '@fabrics/core'
-import {
-  type ConstructionLengthProfile,
-  type ConstructionLinearUnit,
-  formatConstructionLength,
-} from './construction-length'
 
 type OpeningNode = DoorNode | WindowNode
 type OpeningKind = OpeningNode['type']
@@ -81,110 +71,6 @@ export function computeWindowFloorplanLevelData(args: {
   nodes: Record<string, AnyNode>
 }): OpeningFloorplanLevelData {
   return openingLevelData(args.siblings, args.nodes, 'window')
-}
-
-export function buildDoorFloorplanSchedule(args: {
-  siblings: ReadonlyArray<DoorNode>
-  nodes: Readonly<Record<string, AnyNode>>
-  levelId: string
-  unit: ConstructionLinearUnit
-  profile?: ConstructionLengthProfile
-  drafting?: boolean
-}): FloorplanSchedule | null {
-  if (args.siblings.length === 0) return null
-  const marks = resolveOpeningMarks(
-    args.siblings,
-    args.nodes,
-    'door',
-    args.levelId,
-    args.drafting === true,
-  )
-  return {
-    id: 'doors',
-    title: 'DOOR SCHEDULE',
-    columns: [
-      { key: 'mark', label: 'MARK', weight: 0.65 },
-      { key: 'type', label: 'TYPE', weight: 1.25 },
-      { key: 'size', label: 'NOMINAL SIZE', weight: 1.35 },
-      { key: 'roughOpening', label: 'ROUGH OPENING', weight: 1.35 },
-      { key: 'operation', label: 'OPERATION', weight: 1.35 },
-      { key: 'frame', label: 'FRAME T / D', weight: 1.25 },
-      { key: 'hardware', label: 'HARDWARE', weight: 1.35 },
-    ],
-    rows: args.siblings.map((door) => ({
-      id: door.id,
-      cells: {
-        mark: marks.markById.get(door.id) ?? '—',
-        type: door.openingKind === 'opening' ? 'Opening' : titleCase(door.doorType),
-        size: formatSize(
-          getDoorOpeningSize(door).width,
-          getDoorOpeningSize(door).height,
-          args.unit,
-          args.profile ?? 'document',
-        ),
-        roughOpening: formatRoughOpening(door, args.unit, args.profile ?? 'document'),
-        operation: doorOperation(door),
-        frame: `${formatConstructionLength(door.frameThickness, args.unit, args.profile ?? 'document')} / ${formatConstructionLength(resolveHostedOpeningFrameDepth(door, args.nodes), args.unit, args.profile ?? 'document')}`,
-        hardware: doorHardware(door),
-      },
-    })),
-    issues: marks.issues,
-  }
-}
-
-export function buildWindowFloorplanSchedule(args: {
-  siblings: ReadonlyArray<WindowNode>
-  nodes: Readonly<Record<string, AnyNode>>
-  levelId: string
-  unit: ConstructionLinearUnit
-  profile?: ConstructionLengthProfile
-  drafting?: boolean
-}): FloorplanSchedule | null {
-  if (args.siblings.length === 0) return null
-  const marks = resolveOpeningMarks(
-    args.siblings,
-    args.nodes,
-    'window',
-    args.levelId,
-    args.drafting === true,
-  )
-  return {
-    id: 'windows',
-    title: 'WINDOW SCHEDULE',
-    columns: [
-      { key: 'mark', label: 'MARK', weight: 0.65 },
-      { key: 'type', label: 'TYPE', weight: 1.2 },
-      { key: 'size', label: 'NOMINAL SIZE', weight: 1.35 },
-      { key: 'roughOpening', label: 'ROUGH OPENING', weight: 1.35 },
-      { key: 'sill', label: 'SILL', weight: 0.9 },
-      { key: 'head', label: 'HEAD', weight: 0.9 },
-      { key: 'operation', label: 'OPERATION', weight: 1.35 },
-    ],
-    rows: args.siblings.map((window) => ({
-      id: window.id,
-      cells: {
-        mark: marks.markById.get(window.id) ?? '—',
-        type: window.openingKind === 'opening' ? 'Opening' : titleCase(window.windowType),
-        size: formatSize(window.width, window.height, args.unit, args.profile ?? 'document'),
-        roughOpening: formatRoughOpening(window, args.unit, args.profile ?? 'document'),
-        sill: formatConstructionLength(
-          Math.max(
-            0,
-            window.position[1] - window.height / 2 + openingDatumOffset(window, args.nodes),
-          ),
-          args.unit,
-          args.profile ?? 'document',
-        ),
-        head: formatConstructionLength(
-          window.position[1] + window.height / 2 + openingDatumOffset(window, args.nodes),
-          args.unit,
-          args.profile ?? 'document',
-        ),
-        operation: windowOperation(window),
-      },
-    })),
-    issues: marks.issues,
-  }
 }
 
 /**
@@ -555,26 +441,6 @@ function hexagonPoints(
   ]
 }
 
-function formatSize(
-  width: number,
-  height: number,
-  unit: ConstructionLinearUnit,
-  profile: ConstructionLengthProfile,
-): string {
-  return `${formatConstructionLength(width, unit, profile)} x ${formatConstructionLength(height, unit, profile)}`
-}
-
-function formatRoughOpening(
-  opening: OpeningNode,
-  unit: ConstructionLinearUnit,
-  profile: ConstructionLengthProfile,
-): string {
-  if (opening.roughOpeningWidth === undefined || opening.roughOpeningHeight === undefined) {
-    return 'VERIFY'
-  }
-  return formatSize(opening.roughOpeningWidth, opening.roughOpeningHeight, unit, profile)
-}
-
 function openingDocumentationDimensions(
   opening: OpeningNode,
   reference: OpeningDimensionReference,
@@ -611,64 +477,4 @@ function openingDimensionPrefix(reference: OpeningDimensionReference): string {
     case 'finish-opening':
       return 'FO'
   }
-}
-
-function doorOperation(door: DoorNode): string {
-  if (door.openingKind === 'opening') return 'None'
-  if (door.doorType === 'hinged')
-    return `${titleCase(door.hingesSide)} / ${titleCase(door.swingDirection)}`
-  if (door.doorType === 'sliding' || door.doorType === 'pocket' || door.doorType === 'barn') {
-    return `Slide ${titleCase(door.slideDirection)}`
-  }
-  return titleCase(door.doorType)
-}
-
-function doorHardware(door: DoorNode): string {
-  if (door.openingKind === 'opening') return 'None'
-  const hardware: string[] = []
-  if (door.handle) {
-    const swing = ['hinged', 'double', 'french'].includes(door.doorType)
-    const labels = {
-      lever: 'Lever',
-      'lever-curved': 'Curved lever',
-      knob: 'Knob',
-      bar: 'Bar pull',
-      plate: 'Plate lever',
-    }
-    hardware.push(swing ? labels[doorHandleStyle(door)] : 'Pull')
-  }
-  if (door.doorCloser) hardware.push(hardware.length ? 'closer' : 'Closer')
-  if (door.panicBar) hardware.push(hardware.length ? 'panic bar' : 'Panic bar')
-  return hardware.length > 0 ? hardware.join(', ') : 'Standard'
-}
-
-function windowOperation(window: WindowNode): string {
-  if (window.openingKind === 'opening') return 'None'
-  if (window.windowType === 'fixed') return 'Fixed'
-  if (window.windowType === 'casement') {
-    return window.casementStyle === 'french'
-      ? 'French casement'
-      : `${titleCase(window.hingesSide)} hinge`
-  }
-  if (window.windowType === 'awning' || window.windowType === 'hopper') {
-    return titleCase(window.awningDirection)
-  }
-  return titleCase(window.windowType)
-}
-
-function titleCase(value: string): string {
-  return value
-    .split('-')
-    .map((part) => part.charAt(0).toLocaleUpperCase() + part.slice(1))
-    .join(' ')
-}
-
-function openingDatumOffset(
-  opening: OpeningNode,
-  nodes: Readonly<Record<string, AnyNode>>,
-): number {
-  const wall = nodes[opening.parentId ?? '']
-  return wall?.type === 'wall'
-    ? getOpeningFloorDatum(wall, opening, nodes) - wallSupportForNodes(wall, nodes).elevation
-    : 0
 }

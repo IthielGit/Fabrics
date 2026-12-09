@@ -9,7 +9,6 @@ import {
 } from './floorplan-affordances'
 import { zoneFloorplanMoveTarget } from './floorplan-move'
 import { zoneParametrics } from './parametrics'
-import { buildRoomFloorplanSchedule } from './room-documentation'
 import type { ZoneNode } from './schema'
 import { buildingUnitsForZone } from './unit-membership'
 
@@ -18,7 +17,6 @@ export const zoneEditContribution: NodeEditContribution<typeof ZoneNode> = {
   extensions: {
     'pascal:editor/floorplan': {
       contextualDimensions: buildZoneContextualDimensions,
-      schedule: buildRoomFloorplanSchedule,
     } satisfies FloorplanNodeExtension<ZoneNode>,
   },
   parametrics: zoneParametrics,
