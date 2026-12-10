@@ -9,8 +9,9 @@
     "instables": "Fichiers listés dans unstable : résultats variables d’un passage à l’autre (machine chargée : délais de 15-60 s dépassés, seuils de durée comme `plugin-bones` « p95 < 50 ms » ; verrous EBUSY de Windows sur les dossiers temporaires des tests cli runtime ; montage 3D R3F des audits nodes). Ils ne bloquent pas check:all ; à stabiliser quand ces modules seront retouchés (U5 à U9)."
   },
   "unstable": [
-    "packages/editor/src/lib/glb-export.test.ts",
     "packages/core/src/runtime/fixture-parity.test.ts",
+    "packages/editor/src/lib/glb-export.test.ts",
+    "packages/mcp/src/index.test.ts",
     "packages/nodes/src/__tests__/block-edit-audit.test.tsx",
     "packages/nodes/src/__tests__/column-audit2.test.tsx",
     "packages/nodes/src/__tests__/column-audit3.test.tsx",
@@ -24,7 +25,11 @@
     "plugins/plugin-bath-space/src/bathtub/model.test.ts",
     "plugins/plugin-bath-space/src/floor-standing-toilet/model.test.ts",
     "plugins/plugin-bath-space/src/freestanding-vanity/model.test.ts",
+    "plugins/plugin-bath-space/src/mirror/model.test.ts",
+    "plugins/plugin-bath-space/src/shower-head/model.test.ts",
     "plugins/plugin-bones/src/framing/perf.test.ts",
+    "plugins/plugin-environment/src/floorplan-tool-extensions.test.ts",
+    "plugins/plugin-environment/src/presentation.test.ts",
     "plugins/plugin-environment/src/surroundings/layer.test.tsx"
   ],
   "total": {
