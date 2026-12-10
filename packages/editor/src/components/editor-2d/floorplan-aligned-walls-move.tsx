@@ -56,7 +56,7 @@ export function FloorplanAlignedWallsMove({ group }: { group: AlignedWallGroup }
 
   return (
     <div
-      className="pointer-events-auto mt-1 flex w-max flex-col items-center gap-1 rounded-lg border border-border/50 bg-background/90 px-2 py-1.5 shadow-md backdrop-blur-md"
+      className="pointer-events-auto mt-1 flex w-max flex-col items-center gap-1 rounded-lg border border-border/50 bg-background/90 text-foreground px-2 py-1.5 shadow-md backdrop-blur-md"
       data-aligned-walls-move
       onKeyDown={stop}
       onPointerDown={stop}
@@ -74,7 +74,7 @@ export function FloorplanAlignedWallsMove({ group }: { group: AlignedWallGroup }
         <input
           aria-invalid={error || undefined}
           aria-label={i18n._({ id: 'editor.alignedWalls.distance', message: 'Distance' })}
-          className={`h-7 w-20 rounded-md border bg-background px-2 text-right text-xs tabular-nums outline-none focus:border-primary ${error ? 'border-red-500' : 'border-border'}`}
+          className={`h-7 w-20 rounded-md border bg-background px-2 text-right text-foreground text-xs tabular-nums caret-foreground outline-none placeholder:text-muted-foreground focus:border-primary ${error ? 'border-red-500' : 'border-border'}`}
           inputMode="decimal"
           onChange={(event) => {
             setText(event.target.value)
