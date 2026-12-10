@@ -160,6 +160,7 @@ npm test         # Vitest (à partir du jalon M1)
 # À partir de M17 :
 npm run test:modules  # tests des modules packages/* et plugins/* (Vitest, comparés à leur référence)
 npm run check:all     # tout : build, lint, tests, références, doublons
+npm run check:all -- --sans-modules  # tout sauf les tests des modules (5 min) ; check:all complet avant une mise en ligne
 ```
 
 ## Définition de « terminé » pour une tâche

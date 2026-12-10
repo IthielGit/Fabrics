@@ -55,6 +55,12 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-10 — M24 bis · U10 Contrôle final : vert
+
+- `npm run check:all` réorganisé : toutes les étapes tournent même après un échec (liste complète en un passage), les tests des modules (environ une heure) en dernier, et `--sans-modules` pour un contrôle de 5 minutes pendant le travail courant. Le contrôle complet reste obligatoire avant une mise en ligne.
+- `npm run test:modules` : un test en échec hors référence est relancé une fois, seul ; il ne compte comme nouvel échec que s'il échoue encore. Sous la charge de la suite complète, des tests lourds dépassaient leur délai à chaque passage (jamais les mêmes) alors qu'ils passent seuls.
+- Résultat : contrôles rapides tous verts (build, poids 1,36 Mo, lint, 228 fichiers de tests, SQL, doublons, gardes unifiées, performance, affichage en cm). Tests des modules : 23 322 réussis ; les 3 seuls écarts à la référence étaient des délais dépassés sous charge, qui passent seuls.
+
 ### 2026-12-09 — M24 bis · U10 Renommage final et gardes bloquantes : fait (essai de l'utilisateur à faire)
 
 - **Renommage.** Plus aucun « pascal » dans le code, les tests, les extensions, les scripts ni les textes :
