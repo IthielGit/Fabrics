@@ -404,6 +404,15 @@
   color-scheme: light;
 }
 
+/* Fenêtres, menus et barres affichés dans <body> par-dessus l'éditeur (dialogue de suppression,
+ * « Déplacer les murs »…) : sans couleur propre, leur texte héritait du noir du navigateur, illisible
+ * sur les fonds sombres. Couche « base » : une couleur text-* posée sur l'élément garde la priorité. */
+@layer base {
+  body.editor-tokens {
+    color: var(--foreground);
+  }
+}
+
 /* Bordures discrètes par défaut dans les écrans sombres de l'éditeur. */
 @layer base {
   .editor-tokens *,
