@@ -54,7 +54,8 @@ function setTracking(on: boolean) {
 }
 
 const { createExamplePlanProject } = await import('../features/documents/createProject')
-const { undoDepth, useEditorStore } = await import('../stores/editorStore')
+const { setCollabHistory, undoDepth, useEditorStore } = await import('../stores/editorStore')
+const { useCollabStore } = await import('../stores/collabStore')
 const { startPlanSceneSync } = await import('./planSceneSync')
 
 const store = () => useEditorStore.getState()
@@ -120,5 +121,23 @@ describe('éditeur du plan ↔ scène du projet (M24 bis U7)', () => {
 
   it('rien à annuler : l’éditeur en est informé', () => {
     expect(editor.delegate!.undo().kind).toBe('empty')
+  })
+
+  it('en collaboration (compte connecté), Ctrl+Z et Ctrl+Y suivent l’historique partagé, comme les boutons', () => {
+    const calls: string[] = []
+    setCollabHistory({ undo: () => calls.push('undo'), redo: () => calls.push('redo') })
+    useCollabStore.getState().setActive(true)
+    useCollabStore.getState().setHistory(true, true)
+    try {
+      // L'historique local de la scène est vide : seul celui de la session partagée compte.
+      expect(store().sceneHistory.canUndo).toBe(false)
+      expect(editor.delegate!.getState()).toMatchObject({ canUndo: true, canRedo: true })
+      expect(editor.delegate!.undo().kind).toBe('applied')
+      expect(editor.delegate!.redo().kind).toBe('applied')
+      expect(calls).toEqual(['undo', 'redo'])
+    } finally {
+      setCollabHistory(null)
+      useCollabStore.getState().reset()
+    }
   })
 })

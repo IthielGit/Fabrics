@@ -10,6 +10,7 @@ import {
 import { useEffect } from 'react'
 import type { PlanScene } from '../features/scene/sceneTypes'
 import { onBeforeAutosaveFlush } from '../components/editor/useAutosave'
+import { getUndoRedoState, subscribeUndoRedo } from '../components/editor/useUndoRedo'
 import { pushPlanScene, useEditorStore } from '../stores/editorStore'
 
 /**
@@ -108,24 +109,23 @@ export function startPlanSceneSync(): () => void {
     applyToEditor(scene)
   })
 
+  // Même état que les boutons Annuler / Rétablir : en collaboration, l'historique est celui de la
+  // session partagée (sans quoi Ctrl+Z ne faisait rien une fois connecté).
   const offHistory = installHistoryCommandDelegate({
     getState: () => ({
-      ...useEditorStore.getState().sceneHistory,
+      ...getUndoRedoState(),
       mode: 'standalone',
       status: 'ready',
     }),
     undo: () => {
       flushPendingWrite()
-      return historyResult(() => useEditorStore.getState().undo(), useEditorStore.getState().sceneHistory.canUndo)
+      return historyResult(() => useEditorStore.getState().undo(), getUndoRedoState().canUndo)
     },
     redo: () => {
       flushPendingWrite()
-      return historyResult(() => useEditorStore.getState().redo(), useEditorStore.getState().sceneHistory.canRedo)
+      return historyResult(() => useEditorStore.getState().redo(), getUndoRedoState().canRedo)
     },
-    subscribe: (listener) =>
-      useEditorStore.subscribe((state, previous) => {
-        if (state.sceneHistory !== previous.sceneHistory) listener()
-      }),
+    subscribe: subscribeUndoRedo,
   })
 
   // En partant (onglet caché ou fermé), le geste en attente est écrit avant l'enregistrement.
