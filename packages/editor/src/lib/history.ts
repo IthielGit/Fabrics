@@ -7,6 +7,7 @@ import {
   useLiveTransforms,
   useScene,
 } from '@fabrics/core'
+import { MODIFIER_COMMANDS, MODIFIER_SHIFT_COMMANDS } from '@fabrics/core/shortcuts'
 import { markPerfAction } from '@fabrics/viewer'
 import useInteractionScope from '../store/use-interaction-scope'
 import { cancelGestures } from './gesture-lifecycle'
@@ -169,10 +170,23 @@ export function runRedo(): HistoryCommandResult {
 }
 
 /**
- * ⌘Z / ⌘⇧Z (undo/redo). Pointer-drag sessions intercept these in the capture
+ * Undo or redo asked by a key chord, read from the single shortcut table
+ * (`@fabrics/core/shortcuts`, shared with the Visuel editor): Ctrl/⌘+Z undoes,
+ * Ctrl/⌘+Y and Ctrl/⌘+Shift+Z redo. Null for any other key.
+ */
+export function historyShortcutDirection(
+  e: Pick<KeyboardEvent, 'key' | 'ctrlKey' | 'metaKey' | 'shiftKey'>,
+): 'undo' | 'redo' | null {
+  if (!(e.metaKey || e.ctrlKey)) return null
+  const command = (e.shiftKey ? MODIFIER_SHIFT_COMMANDS : MODIFIER_COMMANDS)[e.key.toLowerCase()]
+  return command === 'undo' || command === 'redo' ? command : null
+}
+
+/**
+ * ⌘Z / ⌘Y / ⌘⇧Z (undo/redo). Pointer-drag sessions intercept these in the capture
  * phase and cancel the gesture instead — mid-drag, "undo" means "abort what my
  * mouse is doing", never a history jump under a live pointer.
  */
 export function isHistoryShortcut(e: KeyboardEvent) {
-  return (e.metaKey || e.ctrlKey) && (e.key === 'z' || e.key === 'Z')
+  return historyShortcutDirection(e) !== null
 }

@@ -38,7 +38,13 @@ import {
 } from '@fabrics/core/shortcuts'
 import { cancelGestures } from '../lib/gesture-lifecycle'
 import { guideEmitter } from '../lib/guide-events'
-import { isHistoryShortcut, runRedo, runUndo, shouldCancelDraftOnHistoryJump } from '../lib/history'
+import {
+  historyShortcutDirection,
+  isHistoryShortcut,
+  runRedo,
+  runUndo,
+  shouldCancelDraftOnHistoryJump,
+} from '../lib/history'
 import { isActive } from '../lib/interaction/scope'
 import { paintRegionModeActive } from '../lib/paint-region-mode'
 import { popRoomSelection } from '../lib/room-selection-commands'
@@ -488,7 +494,7 @@ export const useKeyboard = ({
       ) {
         if (isVersionPreviewMode || useDeleteConfirmation.getState().request) return
         e.preventDefault()
-        runHistoryShortcut(e.shiftKey ? 'redo' : 'undo')
+        runHistoryShortcut(historyShortcutDirection(e) ?? 'undo')
         return
       }
 
@@ -637,14 +643,11 @@ export const useKeyboard = ({
         if (isVersionPreviewMode) return
         e.preventDefault()
         void pasteSelectionAndPickUp()
-      } else if (e.key.toLowerCase() === 'z' && e.shiftKey && (e.metaKey || e.ctrlKey)) {
+      } else if (historyShortcutDirection(e)) {
+        // Ctrl+Z undoes; Ctrl+Y and Ctrl+Shift+Z redo (single shortcut table).
         if (isVersionPreviewMode) return
         e.preventDefault()
-        runHistoryShortcut('redo')
-      } else if (e.key.toLowerCase() === 'z' && !e.shiftKey && (e.metaKey || e.ctrlKey)) {
-        if (isVersionPreviewMode) return
-        e.preventDefault()
-        runHistoryShortcut('undo')
+        runHistoryShortcut(historyShortcutDirection(e) ?? 'undo')
       } else if (e.key === 'ArrowUp' && (e.metaKey || e.ctrlKey)) {
         e.preventDefault()
         const { buildingId, levelId } = useViewer.getState().selection
