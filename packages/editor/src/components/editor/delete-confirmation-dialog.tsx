@@ -13,6 +13,7 @@ import {
 } from '@fabrics/core'
 import { displayRoomName } from '@fabrics/viewer/ui'
 import { useEffect, useMemo, useRef } from 'react'
+import { itemDisplayName } from '../../lib/catalog-item-label'
 import { cn } from '../../lib/utils'
 import useDeleteConfirmation, {
   type DeleteConfirmationRequest,
@@ -216,7 +217,7 @@ function hostedKind(node: AnyNode | undefined) {
 }
 
 function hostedName(node: AnyNode | undefined, i18n: Translator) {
-  const name = (node?.name || (node?.type === 'item' ? node.asset.name : '') || '').trim()
+  const name = (node?.type === 'item' ? itemDisplayName(node, i18n) : node?.name || '').trim()
   return name ? displayRoomName(name, i18n) : ''
 }
 

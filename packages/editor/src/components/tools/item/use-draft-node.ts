@@ -8,6 +8,7 @@ import {
   type SurfaceRejectReason,
   sceneHistoryDraftRevertUpdates,
   sceneRegistry,
+  useEditorI18n,
   useScene,
   withSceneHistoryDraftSuspended,
 } from '@fabrics/core'
@@ -27,6 +28,7 @@ import useInteractionScope, {
 } from '../../../store/use-interaction-scope'
 import usePlacementPreview from '../../../store/use-placement-preview'
 import { stripTransient } from './placement-math'
+import { catalogItemLabel } from '../../../lib/catalog-item-label'
 
 function releaseHistoryDraft(end: { current: (() => void) | null }): void {
   end.current?.()
@@ -139,6 +141,7 @@ export interface DraftNodeHandle {
  * - Move mode (via `adopt()`): draft is an existing node. Commit = update in place (undo reverts position).
  */
 export function useDraftNode(): DraftNodeHandle {
+  const i18n = useEditorI18n()
   const draftRef = useRef<ItemNode | null>(null)
   const adoptedRef = useRef(false)
   const ownsSubtreeRef = useRef(false)
@@ -160,7 +163,7 @@ export function useDraftNode(): DraftNodeHandle {
         position: [gridPosition.x, gridPosition.y, gridPosition.z],
         rotation: rotation ?? [0, 0, 0],
         scale: scale ?? [1, 1, 1],
-        name: asset.name,
+        name: catalogItemLabel(asset, i18n),
         asset,
         parentId: currentLevelId,
         metadata: { isTransient: true },
@@ -191,7 +194,7 @@ export function useDraftNode(): DraftNodeHandle {
       originalStateRef.current = null
       return node
     },
-    [],
+    [i18n],
   )
 
   const adopt = useCallback((node: ItemNode): void => {

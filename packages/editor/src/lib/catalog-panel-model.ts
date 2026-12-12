@@ -9,6 +9,7 @@ export function filterCatalogItems({
   activePlacementTag,
   activeFunctionalTag,
   overrideItems,
+  label = (item) => item.name,
 }: {
   category?: CatalogCategory
   items?: readonly CatalogItem[]
@@ -16,6 +17,8 @@ export function filterCatalogItems({
   activePlacementTag?: string | null
   activeFunctionalTag?: string | null
   overrideItems?: readonly CatalogItem[]
+  /** Name shown on the tile (the user's language): searched with the stored name. */
+  label?: (item: CatalogItem) => string
 }): readonly CatalogItem[] {
   return (
     overrideItems ??
@@ -23,7 +26,10 @@ export function filterCatalogItems({
       if (!search && category && item.category !== category) return false
       if (activePlacementTag && !item.tags?.includes(activePlacementTag)) return false
       if (activeFunctionalTag && !item.tags?.includes(activeFunctionalTag)) return false
-      return !search || item.name.toLowerCase().includes(search.toLowerCase())
+      if (!search) return true
+      // The French name or the English one (« canapé » or « sofa »).
+      const query = search.toLowerCase()
+      return label(item).toLowerCase().includes(query) || item.name.toLowerCase().includes(query)
     })
   )
 }

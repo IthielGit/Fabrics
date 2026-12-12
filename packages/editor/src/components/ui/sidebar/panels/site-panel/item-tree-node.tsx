@@ -1,4 +1,5 @@
 import { type AnyNodeId, type ItemNode, useScene, useEditorI18n } from '@fabrics/core'
+import { catalogItemLabel, editableItemName } from '../../../../../lib/catalog-item-label'
 import { useViewer } from '@fabrics/viewer'
 import Image from '../../../image'
 import { memo, useCallback, useEffect, useState } from 'react'
@@ -85,7 +86,7 @@ export const ItemTreeNode = memo(function ItemTreeNode({
 
   const iconSrc = CATEGORY_ICONS[asset?.category ?? ''] || '/icons/couch.webp'
   const snapTarget = resolveNodeSnapTarget(node)
-  const defaultName = asset?.name || i18n._(nodeLabelDescriptor('item', 'Item'))
+  const defaultName = catalogItemLabel(asset, i18n) || i18n._(nodeLabelDescriptor('item', 'Item'))
   const hasChildren = children.length > 0
 
   return (
@@ -110,6 +111,7 @@ export const ItemTreeNode = memo(function ItemTreeNode({
       label={
         <InlineRenameInput
           defaultName={defaultName}
+          editableName={(stored) => editableItemName(stored, asset)}
           isEditing={isEditing}
           nodeId={nodeId}
           onStartEditing={handleStartEditing}

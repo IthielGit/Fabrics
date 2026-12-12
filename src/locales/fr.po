@@ -1161,6 +1161,339 @@ msgstr "Niveaux dans la prise de vue"
 msgid "editor.captureLevelPicker.wholeBuilding"
 msgstr "Tout le bâtiment"
 
+msgid "editor.catalog.items.1967-chevrolet-camaro-moa24wsf"
+msgstr "Chevrolet Camaro 1967"
+
+msgid "editor.catalog.items.ac-block"
+msgstr "Unité extérieure de climatisation"
+
+msgid "editor.catalog.items.air-conditioning"
+msgstr "Climatiseur"
+
+msgid "editor.catalog.items.alarm-keypad"
+msgstr "Clavier d’alarme"
+
+msgid "editor.catalog.items.ball"
+msgstr "Ballon"
+
+msgid "editor.catalog.items.barbell"
+msgstr "Haltère"
+
+msgid "editor.catalog.items.barbell-stand"
+msgstr "Support d’haltères"
+
+msgid "editor.catalog.items.basket-hoop"
+msgstr "Panier de basket"
+
+msgid "editor.catalog.items.bathroom-sink"
+msgstr "Lavabo"
+
+msgid "editor.catalog.items.bathtub"
+msgstr "Baignoire"
+
+msgid "editor.catalog.items.bedside-table"
+msgstr "Table de chevet"
+
+msgid "editor.catalog.items.books"
+msgstr "Livres"
+
+msgid "editor.catalog.items.bookshelf"
+msgstr "Bibliothèque"
+
+msgid "editor.catalog.items.bunkbed"
+msgstr "Lits superposés"
+
+msgid "editor.catalog.items.bush"
+msgstr "Buisson"
+
+msgid "editor.catalog.items.cabinet"
+msgstr "Meuble modulable"
+
+msgid "editor.catalog.items.cactus"
+msgstr "Cactus"
+
+msgid "editor.catalog.items.car-toy"
+msgstr "Petite voiture"
+
+msgid "editor.catalog.items.ceiling-fan"
+msgstr "Ventilateur de plafond"
+
+msgid "editor.catalog.items.ceiling-lamp"
+msgstr "Plafonnier"
+
+msgid "editor.catalog.items.closet"
+msgstr "Armoire"
+
+msgid "editor.catalog.items.coat-rack"
+msgstr "Portemanteau"
+
+msgid "editor.catalog.items.coffee-machine"
+msgstr "Machine à café"
+
+msgid "editor.catalog.items.coffee-table"
+msgstr "Table basse"
+
+msgid "editor.catalog.items.column"
+msgstr "Colonne"
+
+msgid "editor.catalog.items.computer"
+msgstr "Ordinateur"
+
+msgid "editor.catalog.items.cutting-board"
+msgstr "Planche à découper"
+
+msgid "editor.catalog.items.dining-chair"
+msgstr "Chaise de salle à manger"
+
+msgid "editor.catalog.items.dining-table"
+msgstr "Table de salle à manger"
+
+msgid "editor.catalog.items.dining-table-mo9ms5yh"
+msgstr "Table à manger"
+
+msgid "editor.catalog.items.dishwasher-movn72ls"
+msgstr "Lave-vaisselle"
+
+msgid "editor.catalog.items.double-bed"
+msgstr "Lit double"
+
+msgid "editor.catalog.items.dresser"
+msgstr "Commode"
+
+msgid "editor.catalog.items.drying-rack"
+msgstr "Étendoir"
+
+msgid "editor.catalog.items.easel"
+msgstr "Chevalet"
+
+msgid "editor.catalog.items.electric-panel"
+msgstr "Tableau électrique"
+
+msgid "editor.catalog.items.ev-wall-charger"
+msgstr "Borne de recharge murale"
+
+msgid "editor.catalog.items.exit-sign"
+msgstr "Panneau de sortie"
+
+msgid "editor.catalog.items.fir-tree"
+msgstr "Sapin"
+
+msgid "editor.catalog.items.fire-detector"
+msgstr "Détecteur d’incendie"
+
+msgid "editor.catalog.items.fireplace-movn1fnn"
+msgstr "Cheminée"
+
+msgid "editor.catalog.items.floor-lamp"
+msgstr "Lampadaire"
+
+msgid "editor.catalog.items.fridge"
+msgstr "Réfrigérateur"
+
+msgid "editor.catalog.items.fruits"
+msgstr "Fruits"
+
+msgid "editor.catalog.items.frying-pan"
+msgstr "Poêle"
+
+msgid "editor.catalog.items.guitar"
+msgstr "Guitare"
+
+msgid "editor.catalog.items.herman-miller-aeron-mo8x36k9"
+msgstr "Fauteuil Herman Miller Aeron"
+
+msgid "editor.catalog.items.hood"
+msgstr "Hotte"
+
+msgid "editor.catalog.items.hydrant"
+msgstr "Borne d’incendie"
+
+msgid "editor.catalog.items.ikea-kallax-1x4-moa2y49n"
+msgstr "Étagère Ikea Kallax 2x4"
+
+msgid "editor.catalog.items.indoor-plant"
+msgstr "Plante d’intérieur"
+
+msgid "editor.catalog.items.iron"
+msgstr "Fer à repasser"
+
+msgid "editor.catalog.items.ironing-board"
+msgstr "Planche à repasser"
+
+msgid "editor.catalog.items.kettle"
+msgstr "Bouilloire"
+
+msgid "editor.catalog.items.kitchen"
+msgstr "Cuisine"
+
+msgid "editor.catalog.items.kitchen-cabinet"
+msgstr "Meuble de cuisine"
+
+msgid "editor.catalog.items.kitchen-counter"
+msgstr "Plan de travail"
+
+msgid "editor.catalog.items.kitchen-shelf"
+msgstr "Étagère de cuisine"
+
+msgid "editor.catalog.items.kitchen-utensils"
+msgstr "Ustensiles de cuisine"
+
+msgid "editor.catalog.items.laundry-bag"
+msgstr "Sac à linge"
+
+msgid "editor.catalog.items.livingroom-chair"
+msgstr "Fauteuil de salon"
+
+msgid "editor.catalog.items.lounge-chair"
+msgstr "Chaise longue"
+
+msgid "editor.catalog.items.microwave"
+msgstr "Micro-ondes"
+
+msgid "editor.catalog.items.my-leather-couch-modp80ha"
+msgstr "Canapé en cuir"
+
+msgid "editor.catalog.items.office-chair"
+msgstr "Chaise de bureau"
+
+msgid "editor.catalog.items.office-table"
+msgstr "Bureau"
+
+msgid "editor.catalog.items.outdoor-playhouse"
+msgstr "Cabane de jardin pour enfants"
+
+msgid "editor.catalog.items.palm"
+msgstr "Palmier"
+
+msgid "editor.catalog.items.parking-spot"
+msgstr "Place de parking"
+
+msgid "editor.catalog.items.patio-umbrella"
+msgstr "Parasol"
+
+msgid "editor.catalog.items.piano"
+msgstr "Piano"
+
+msgid "editor.catalog.items.picture"
+msgstr "Tableau"
+
+msgid "editor.catalog.items.pillar"
+msgstr "Pilier"
+
+msgid "editor.catalog.items.pool-table"
+msgstr "Billard"
+
+msgid "editor.catalog.items.power-outlet-moa09g0o"
+msgstr "Prise de courant"
+
+msgid "editor.catalog.items.recessed-light"
+msgstr "Spot encastré"
+
+msgid "editor.catalog.items.rectangular-carpet"
+msgstr "Tapis rectangulaire"
+
+msgid "editor.catalog.items.round-carpet"
+msgstr "Tapis rond"
+
+msgid "editor.catalog.items.round-mirror"
+msgstr "Miroir rond"
+
+msgid "editor.catalog.items.scooter"
+msgstr "Trottinette"
+
+msgid "editor.catalog.items.sewing-machine"
+msgstr "Machine à coudre"
+
+msgid "editor.catalog.items.shelf"
+msgstr "Étagère"
+
+msgid "editor.catalog.items.shower-angle"
+msgstr "Douche d’angle"
+
+msgid "editor.catalog.items.shower-rug"
+msgstr "Tapis de douche"
+
+msgid "editor.catalog.items.shower-square"
+msgstr "Douche carrée"
+
+msgid "editor.catalog.items.single-bed"
+msgstr "Lit simple"
+
+msgid "editor.catalog.items.skate"
+msgstr "Skateboard"
+
+msgid "editor.catalog.items.small-indoor-plant"
+msgstr "Petite plante"
+
+msgid "editor.catalog.items.smoke-detector"
+msgstr "Détecteur de fumée"
+
+msgid "editor.catalog.items.sofa"
+msgstr "Canapé"
+
+msgid "editor.catalog.items.sprinkler"
+msgstr "Sprinkler"
+
+msgid "editor.catalog.items.standing-desk-mo8wgz95"
+msgstr "Bureau assis-debout"
+
+msgid "editor.catalog.items.stereo-speaker"
+msgstr "Enceinte"
+
+msgid "editor.catalog.items.stool"
+msgstr "Tabouret"
+
+msgid "editor.catalog.items.stove"
+msgstr "Cuisinière"
+
+msgid "editor.catalog.items.sunbed"
+msgstr "Transat"
+
+msgid "editor.catalog.items.table-lamp"
+msgstr "Lampe de table"
+
+msgid "editor.catalog.items.television"
+msgstr "Téléviseur"
+
+msgid "editor.catalog.items.tesla"
+msgstr "Tesla Model Y"
+
+msgid "editor.catalog.items.thermostat"
+msgstr "Thermostat"
+
+msgid "editor.catalog.items.threadmill"
+msgstr "Tapis de course"
+
+msgid "editor.catalog.items.toaster"
+msgstr "Grille-pain"
+
+msgid "editor.catalog.items.toilet"
+msgstr "WC"
+
+msgid "editor.catalog.items.toilet-paper"
+msgstr "Dérouleur de papier toilette"
+
+msgid "editor.catalog.items.toy"
+msgstr "Jouet"
+
+msgid "editor.catalog.items.trash-bin"
+msgstr "Poubelle"
+
+msgid "editor.catalog.items.tree"
+msgstr "Arbre"
+
+msgid "editor.catalog.items.tv-stand"
+msgstr "Meuble TV"
+
+msgid "editor.catalog.items.washing-machine"
+msgstr "Lave-linge"
+
+msgid "editor.catalog.items.wine-bottle"
+msgstr "Bouteille de vin"
+
+msgid "editor.catalog.items.wooden-kitchen-bar-moa2hhh4"
+msgstr "Bar de cuisine"
+
 msgid "editor.commandPalette.back"
 msgstr "retour"
 

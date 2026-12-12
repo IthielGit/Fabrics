@@ -12,6 +12,7 @@ import {
   ActionButton,
   ActionGroup,
   duplicateNodeAndPickUp,
+  itemDisplayName,
   PanelSection,
   PanelWrapper,
   SliderControl,
@@ -99,7 +100,7 @@ export default function ItemPanel() {
     <PanelWrapper
       icon={scriptImages(node)?.thumbnail ?? (node.asset.thumbnail || '/icons/item.webp')}
       onClose={handleClose}
-      title={node.name || node.asset.name}
+      title={itemDisplayName(node, i18n)}
       width={300}
     >
       {fitWarning && (

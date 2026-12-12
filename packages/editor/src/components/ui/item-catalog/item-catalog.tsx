@@ -1,6 +1,6 @@
 'use client'
 
-import type { AssetInput } from '@fabrics/core'
+import { type AssetInput, useEditorI18n } from '@fabrics/core'
 import { resolveCdnUrl } from '@fabrics/viewer'
 import { useEffect } from 'react'
 import { triggerSFX } from './../../../lib/sfx-bus'
@@ -8,6 +8,7 @@ import { cn } from './../../../lib/utils'
 import useEditor, { type CatalogCategory } from './../../../store/use-editor'
 import { resolveAssetSnapTarget, SnapTargetBadge } from '../snap-target-badge'
 import { activateCatalogItem, filterCatalogItems, isCatalogItemSelected } from '../../../lib/catalog-panel-model'
+import { catalogItemLabel } from '../../../lib/catalog-item-label'
 
 export function ItemCatalog({
   category,
@@ -32,7 +33,9 @@ export function ItemCatalog({
   emptyState?: React.ReactNode
 }) {
   const selectedItem = useEditor((state) => state.selectedItem)
-  const filteredItems = filterCatalogItems({ category, items: itemsOverride, overrideItems, search, activePlacementTag, activeFunctionalTag })
+  const i18n = useEditorI18n()
+  const label = (item: AssetInput) => catalogItemLabel(item, i18n)
+  const filteredItems = filterCatalogItems({ category, items: itemsOverride, overrideItems, search, activePlacementTag, activeFunctionalTag, label })
 
   if (filteredItems.length === 0 && emptyState) {
     return <>{emptyState}</>
@@ -63,7 +66,7 @@ export function ItemCatalog({
           >
             <div className="relative aspect-square w-full overflow-hidden rounded-lg">
               <img
-                alt={item.name}
+                alt={label(item)}
                 className="h-full w-full object-cover"
                 loading="eager"
                 src={resolveCdnUrl(item.thumbnail) || ''}
@@ -73,7 +76,7 @@ export function ItemCatalog({
               )}
             </div>
             <span className="truncate px-0.5 text-left font-medium text-[11px] text-muted-foreground group-hover:text-foreground">
-              {item.name}
+              {label(item)}
             </span>
           </button>
         )
