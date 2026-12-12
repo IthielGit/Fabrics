@@ -28,7 +28,7 @@ jobs:
 
       # Navigateur du contrôle « Affichage réel en cm » (check:display, Playwright).
       - name: Navigateur Chromium (Playwright)
-        run: npx playwright install --with-deps chromium
+        run: npx playwright-core install --with-deps chromium
 
       - name: npm run check:all
         run: npm run check:all
