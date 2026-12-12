@@ -41,7 +41,7 @@ import { getFloatingMenuScale } from '../../lib/floating-menu-scale'
 import { resolveFloatingActionMenuVisibility } from '../../lib/interaction/overlay-policy'
 import { curveReshapeScope, holeEditScope } from '../../lib/interaction/scope'
 import { registryMoveDisabled } from '../../lib/node-action-movement'
-import { QUARTER_TURN, yawRotationPatch } from '../../lib/node-rotation'
+import { canQuarterTurn, quarterTurnNode } from '../../lib/rotate-node'
 import { playBlockedQuickActionFeedback } from '../../lib/quick-action-feedback'
 import { collectQuickActionNodeScope } from '../../lib/quick-action-nodes'
 import { deleteSelectedSeparator } from '../../lib/room-structure-commands'
@@ -593,20 +593,13 @@ export function FloatingActionMenu() {
     [node?.type, selectedId, setSelection],
   )
 
-  // Meubles, sanitaires, équipements posés : un quart de tour par clic (les objets accrochés à un mur
-  // suivent le mur et n'ont pas ces boutons).
-  const canRotate = !!node && !registryMoveDisabled(node) && yawRotationPatch(node, QUARTER_TURN) !== null
+  const canRotate = canQuarterTurn(node)
   const handleRotate = useCallback(
-    (delta: number) => (e: React.MouseEvent) => {
+    (direction: 1 | -1) => (e: React.MouseEvent) => {
       e.stopPropagation()
-      if (!selectedId) return
-      const current = useScene.getState().nodes[selectedId as AnyNodeId]
-      const patch = current ? yawRotationPatch(current, delta) : null
-      if (!patch) return
-      updateNode(selectedId as AnyNodeId, patch as Partial<AnyNode>)
-      sfxEmitter.emit('sfx:item-rotate')
+      if (selectedId) quarterTurnNode(selectedId as AnyNodeId, direction)
     },
-    [selectedId, updateNode],
+    [selectedId],
   )
 
   // "Find in catalog": the editor only signals intent — the host (community)
@@ -697,8 +690,8 @@ export function FloatingActionMenu() {
                     : undefined
                 }
                 onDelete={handleDelete}
-                onRotateLeft={canRotate ? handleRotate(QUARTER_TURN) : undefined}
-                onRotateRight={canRotate ? handleRotate(-QUARTER_TURN) : undefined}
+                onRotateLeft={canRotate ? handleRotate(1) : undefined}
+                onRotateRight={canRotate ? handleRotate(-1) : undefined}
                 onDuplicate={
                   node &&
                   isNodeDuplicable(node as AnyNode) &&

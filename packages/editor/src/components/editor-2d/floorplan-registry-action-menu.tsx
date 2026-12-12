@@ -30,7 +30,7 @@ import {
 } from '../../lib/fresh-planar-placement'
 import { curveReshapeScope } from '../../lib/interaction/scope'
 import { duplicateWithoutMove, registryMoveDisabled } from '../../lib/node-action-movement'
-import { QUARTER_TURN, yawRotationPatch } from '../../lib/node-rotation'
+import { canQuarterTurn, quarterTurnNode } from '../../lib/rotate-node'
 import { playBlockedQuickActionFeedback } from '../../lib/quick-action-feedback'
 import { collectQuickActionNodeScope } from '../../lib/quick-action-nodes'
 import { sfxEmitter } from '../../lib/sfx-bus'
@@ -260,16 +260,10 @@ export function FloorplanRegistryActionMenu() {
   const canDuplicate = isNodeDuplicable(node)
   const canDelete = def.capabilities.deletable !== false
   const canAddHole = node.type === 'slab' || node.type === 'ceiling'
-  // Meubles, sanitaires, équipements posés : un quart de tour par clic (les objets accrochés à un mur
-  // suivent le mur et n'ont pas ces boutons).
-  const canRotate = !registryMoveDisabled(node) && yawRotationPatch(node, QUARTER_TURN) !== null
-  const rotateBy = (delta: number) => (event: MouseEvent) => {
+  const canRotate = canQuarterTurn(node)
+  const rotateBy = (direction: 1 | -1) => (event: MouseEvent) => {
     event.stopPropagation()
-    const current = useScene.getState().nodes[selectedId]
-    const patch = current ? yawRotationPatch(current, delta) : null
-    if (!patch) return
-    useScene.getState().updateNode(selectedId, patch as Partial<AnyNode>)
-    sfxEmitter.emit('sfx:item-rotate')
+    quarterTurnNode(selectedId, direction)
   }
 
   const handleMove = () => {
@@ -420,8 +414,8 @@ export function FloorplanRegistryActionMenu() {
         onMove={canMove ? handleMove : undefined}
         onPointerDown={(event) => event.stopPropagation()}
         onPointerUp={(event) => event.stopPropagation()}
-        onRotateLeft={canRotate ? rotateBy(QUARTER_TURN) : undefined}
-        onRotateRight={canRotate ? rotateBy(-QUARTER_TURN) : undefined}
+        onRotateLeft={canRotate ? rotateBy(1) : undefined}
+        onRotateRight={canRotate ? rotateBy(-1) : undefined}
       />
       {quickActions.length > 0 ? (
         <div

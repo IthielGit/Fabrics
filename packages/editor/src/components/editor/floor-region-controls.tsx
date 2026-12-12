@@ -89,6 +89,7 @@ import {
 } from '../tools/shared/draft-measurement-label'
 import { swallowNextClick } from './handles/use-handle-drag'
 import { RoomFloorHighlight3D } from './room-floor-highlight'
+import { PlanMarker } from './plan-marker'
 
 // An outline on a room's floor, in 3D and on the plan: the paint tool's
 // rectangle and polygon sub-modes ("Paint part of the floor"), and the armed
@@ -724,18 +725,6 @@ export function resolveFloorRegionPlanPoint(
   if (fixed) return fixed.levelId === levelId ? { room: fixed, point: plan } : null
   const room = resolveFloorRegionRoom(levelId, plan)
   return room ? { room, point: plan } : null
-}
-
-const MARKER_GLOW_PX = 10
-const MARKER_CORE_PX = 3
-
-function PlanMarker({ at, color, upp }: { at: FloorRegionPoint; color: string; upp: number }) {
-  return (
-    <>
-      <circle cx={at[0]} cy={at[1]} fill={color} fillOpacity={0.25} r={MARKER_GLOW_PX * upp} />
-      <circle cx={at[0]} cy={at[1]} fill={color} fillOpacity={0.9} r={MARKER_CORE_PX * upp} />
-    </>
-  )
 }
 
 function ringsPath(pieces: MultiPolygon) {

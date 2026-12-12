@@ -79,6 +79,7 @@ import { RoomFloorHighlight3D } from './room-floor-highlight'
 import { RoomHandleDragPreview3D, RoomHandles3D } from './room-handles'
 import { RoomFloorHeightStepper, useRoomControls } from './room-handles-2d'
 import { RoomTransformGhost2D, RoomTransformGhost3D } from './room-transform-ghost'
+import { PlanMarker } from './plan-marker'
 
 // The wall draft's colours: indigo while the draft is buildable, red when not.
 const DRAFT_COLOR = '#818cf8'
@@ -755,19 +756,6 @@ export function resolveRoomDividePlanPoint(
 ): DividePointerTarget | null {
   const point = clientToPlan(clientX, clientY)
   return point ? { point: [point[0], point[1]] } : null
-}
-
-// The plan's draft cursor marker: a soft glow under a solid core, in pixels.
-const MARKER_GLOW_PX = 10
-const MARKER_CORE_PX = 3
-
-function PlanMarker({ at, color, upp }: { at: Point; color: string; upp: number }) {
-  return (
-    <>
-      <circle cx={at[0]} cy={at[1]} fill={color} fillOpacity={0.25} r={MARKER_GLOW_PX * upp} />
-      <circle cx={at[0]} cy={at[1]} fill={color} fillOpacity={0.9} r={MARKER_CORE_PX * upp} />
-    </>
-  )
 }
 
 /** The divide draft on the plan, drawn like the plan's wall draft. */
