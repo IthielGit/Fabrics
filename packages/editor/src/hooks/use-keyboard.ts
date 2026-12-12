@@ -40,7 +40,7 @@ import { cancelGestures } from '../lib/gesture-lifecycle'
 import { guideEmitter } from '../lib/guide-events'
 import {
   historyShortcutDirection,
-  isHistoryShortcut,
+  ownsHistoryShortcut,
   runRedo,
   runUndo,
   shouldCancelDraftOnHistoryJump,
@@ -464,7 +464,31 @@ export const useKeyboard = ({
     let ctrlTapClean = false
     let shiftTapClean = false
 
+    // Ctrl+Z / Ctrl+Y / Ctrl+Shift+Z: the plan's single history, wherever the
+    // focus is, except in a field where text is typed or in a dialog (those
+    // keep their own undo). A dropdown, checkbox or slider just changed with
+    // the mouse keeps the focus: the chord must still undo that change.
+    // Gestures that read the chord as "abort" claim it first (capture phase).
+    const handleHistoryKeyDown = (e: KeyboardEvent): boolean => {
+      const direction = historyShortcutDirection(e)
+      if (!direction || e.defaultPrevented) return false
+      const runLengthDraft =
+        shouldCancelDraftOnHistoryJump() &&
+        e.target instanceof HTMLInputElement &&
+        e.target.hasAttribute('data-run-length-input')
+      if (!runLengthDraft && ownsHistoryShortcut(e.target)) return true
+      if (isVersionPreviewMode || useDeleteConfirmation.getState().request) return true
+      e.preventDefault()
+      runHistoryShortcut(direction)
+      return true
+    }
+
     const handleSceneKeyDown = (e: KeyboardEvent) => {
+      if (handleHistoryKeyDown(e)) {
+        ctrlTapClean = false
+        shiftTapClean = false
+        return
+      }
       if (e.defaultPrevented || !hasSceneKeyboardFocus()) {
         ctrlTapClean = false
         shiftTapClean = false
@@ -484,18 +508,6 @@ export const useKeyboard = ({
         // Any non-modifier key (or a modifier combined with Ctrl/Meta) breaks
         // the clean tap.
         ctrlTapClean = false
-      }
-
-      if (
-        shouldCancelDraftOnHistoryJump() &&
-        isHistoryShortcut(e) &&
-        e.target instanceof HTMLInputElement &&
-        e.target.hasAttribute('data-run-length-input')
-      ) {
-        if (isVersionPreviewMode || useDeleteConfirmation.getState().request) return
-        e.preventDefault()
-        runHistoryShortcut(historyShortcutDirection(e) ?? 'undo')
-        return
       }
 
       // Editable controls own their keyboard events.
@@ -643,11 +655,6 @@ export const useKeyboard = ({
         if (isVersionPreviewMode) return
         e.preventDefault()
         void pasteSelectionAndPickUp()
-      } else if (historyShortcutDirection(e)) {
-        // Ctrl+Z undoes; Ctrl+Y and Ctrl+Shift+Z redo (single shortcut table).
-        if (isVersionPreviewMode) return
-        e.preventDefault()
-        runHistoryShortcut(historyShortcutDirection(e) ?? 'undo')
       } else if (e.key === 'ArrowUp' && (e.metaKey || e.ctrlKey)) {
         e.preventDefault()
         const { buildingId, levelId } = useViewer.getState().selection

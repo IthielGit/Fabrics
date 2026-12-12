@@ -182,6 +182,32 @@ export function historyShortcutDirection(
   return command === 'undo' || command === 'redo' ? command : null
 }
 
+/** Inputs where text is typed: their own undo applies to the text. */
+const TEXT_INPUT_TYPES = new Set(['', 'text', 'search', 'email', 'url', 'tel', 'password', 'number'])
+
+/**
+ * Whether the focused element keeps Ctrl+Z / Ctrl+Y for itself: a text field
+ * (its own text undo) or a dialog. A dropdown, checkbox, slider or button does
+ * not: the chord undoes the plan, as the Annuler / Rétablir buttons do.
+ */
+export function ownsHistoryShortcut(target: EventTarget | null): boolean {
+  const element = target as {
+    closest?: (selector: string) => Element | null
+    isContentEditable?: boolean
+    tagName?: string
+    type?: string
+    readOnly?: boolean
+  } | null
+  if (!element?.closest) return false
+  if (element.isContentEditable === true) return true
+  if (element.closest('[role="dialog"], [role="alertdialog"]')) return true
+  if (element.tagName === 'TEXTAREA') return element.readOnly !== true
+  if (element.tagName === 'INPUT') {
+    return TEXT_INPUT_TYPES.has((element.type ?? '').toLowerCase()) && element.readOnly !== true
+  }
+  return false
+}
+
 /**
  * ⌘Z / ⌘Y / ⌘⇧Z (undo/redo). Pointer-drag sessions intercept these in the capture
  * phase and cancel the gesture instead — mid-drag, "undo" means "abort what my
