@@ -55,6 +55,12 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-12 — Retours d'essai de l'utilisateur (M24 bis)
+
+- Champ « Déplacer les murs » et bouton « Annuler » des confirmations : texte noir sur fond sombre. Une règle `body.editor-tokens { color: var(--foreground) }` (`src/theme.css`) donne la couleur du thème à tout ce qui s'affiche par-dessus l'éditeur du plan.
+- Meubles, sanitaires et équipements posés : boutons « Tourner à gauche / à droite » (quart de tour) dans la barre d'actions de la sélection, en 2D et en 3D (`packages/editor/src/lib/node-rotation.ts`, testé). Les objets accrochés à un mur suivent le mur et n'ont pas ces boutons ; le réglage fin reste dans le panneau (Rotation, ±45°) et R / T pendant un déplacement.
+- Vérification ciblée à la demande de l'utilisateur (check:all jugé trop long) : build, lint, tests de la rotation.
+
 ### 2026-12-10 — M24 bis · U10 Contrôle final : vert
 
 - `npm run check:all` réorganisé : toutes les étapes tournent même après un échec (liste complète en un passage), les tests des modules (environ une heure) en dernier, et `--sans-modules` pour un contrôle de 5 minutes pendant le travail courant. Le contrôle complet reste obligatoire avant une mise en ligne.
