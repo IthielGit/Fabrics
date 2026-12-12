@@ -42,7 +42,7 @@ describe('resolveSelectModeHelpHints', () => {
     ).toEqual([])
   })
 
-  test('shows multi-select guidance when a modifier is held without selection', () => {
+  test('shows multi-select guidance when Shift is held without selection', () => {
     expect(
       resolveSelectModeHelpHints({
         selectedCount: 0,
@@ -51,9 +51,18 @@ describe('resolveSelectModeHelpHints', () => {
         commandPressed: true,
         shiftPressed: false,
       }),
+    ).toEqual([])
+    expect(
+      resolveSelectModeHelpHints({
+        selectedCount: 0,
+        hasMovableSelection: false,
+        hasRotatableSelection: false,
+        commandPressed: false,
+        shiftPressed: true,
+      }),
     ).toEqual([
       {
-        keys: [['Cmd/Ctrl', 'Shift'], 'Left click'],
+        keys: ['Shift', 'Left click'],
         label: 'Add or remove objects from the selection',
         active: true,
       },
@@ -77,10 +86,9 @@ describe('resolveSelectModeHelpHints', () => {
       keys: ['Cmd/Ctrl', 'Right click'],
       label: 'Drag left or right to rotate selected object',
     })
-    // Cmd/Ctrl and Shift click both toggle selection membership (3D selection
-    // manager and 2D floorplan alike) — advertised as a single or-group row.
+    // Fabrics: the row advertises Shift + click only (the user's choice, 2026-12-12).
     expect(hints).toContainEqual({
-      keys: [['Cmd/Ctrl', 'Shift'], 'Left click'],
+      keys: ['Shift', 'Left click'],
       label: 'Add or remove objects from the selection',
       active: false,
     })
@@ -110,7 +118,7 @@ describe('resolveSelectModeHelpHints', () => {
         label: 'Ungroup session selection',
       },
       {
-        keys: [['Cmd/Ctrl', 'Shift'], 'Left click'],
+        keys: ['Shift', 'Left click'],
         label: 'Add or remove objects from the selection',
         active: false,
       },
@@ -139,7 +147,7 @@ describe('resolveSelectModeHelpHints', () => {
         label: 'Drag left or right to rotate selected object',
       },
       {
-        keys: [['Cmd/Ctrl', 'Shift'], 'Left click'],
+        keys: ['Shift', 'Left click'],
         label: 'Add or remove objects from the selection',
         active: true,
       },

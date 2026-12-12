@@ -82,17 +82,16 @@ export function resolveSelectModeHelpHints({
   hasMovableSelection,
   hasRotatableSelection,
   hasOpeningRadiusSelection = false,
-  commandPressed,
   shiftPressed,
   mepSelection = null,
 }: SelectModeHelpContext): ContextualShortcutHint[] {
   const hints: ContextualShortcutHint[] = []
 
   if (selectedCount === 0) {
-    if (!commandPressed && !shiftPressed) return hints
+    if (!shiftPressed) return hints
 
     hints.push({
-      keys: [[COMMAND_KEY, SHIFT_KEY], LEFT_CLICK],
+      keys: [SHIFT_KEY, LEFT_CLICK],
       label: /* i18n */ {
         id: 'editor.lib.contextualHelp.addOrRemoveObjectsFromThe',
         message: 'Add or remove objects from the selection',
@@ -135,12 +134,12 @@ export function resolveSelectModeHelpHints({
       },
     })
     hints.push({
-      keys: [[COMMAND_KEY, SHIFT_KEY], LEFT_CLICK],
+      keys: [SHIFT_KEY, LEFT_CLICK],
       label: /* i18n */ {
         id: 'editor.lib.contextualHelp.addOrRemoveObjectsFromThe',
         message: 'Add or remove objects from the selection',
       },
-      active: commandPressed || shiftPressed,
+      active: shiftPressed,
     })
     hints.push({
       keys: [ESC_KEY],
@@ -229,12 +228,12 @@ export function resolveSelectModeHelpHints({
   }
 
   hints.push({
-    keys: [[COMMAND_KEY, SHIFT_KEY], LEFT_CLICK],
+    keys: [SHIFT_KEY, LEFT_CLICK],
     label: /* i18n */ {
       id: 'editor.lib.contextualHelp.addOrRemoveObjectsFromThe',
       message: 'Add or remove objects from the selection',
     },
-    active: commandPressed || shiftPressed,
+    active: shiftPressed,
   })
 
   return hints
