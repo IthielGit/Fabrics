@@ -15,7 +15,6 @@ import { buildThreads, countOpenThreads } from '../../features/comments/comments
 import { versionsAvailable } from '../../features/versions/versionsApi'
 import { t } from '../../i18n/t'
 import { useAuthStore } from '../../stores/authStore'
-import { useCollabStore } from '../../stores/collabStore'
 import { useCommentsStore } from '../../stores/commentsStore'
 import { useEditorStore } from '../../stores/editorStore'
 import { Button } from '@fabrics/viewer/primitives'
@@ -26,6 +25,7 @@ import PresenceAvatars from './PresenceAvatars'
 import SaveIndicator from './SaveIndicator'
 import ShareDialog from './ShareDialog'
 import { displayProjectName } from '../../features/documents/projectName'
+import { useUndoRedo } from './useUndoRedo'
 
 /** Base commune des boutons de l'en-tête : 32 px de haut, même arrondi que les barres du plan. */
 const HEADER_CONTROL =
@@ -51,18 +51,8 @@ interface EditorHeaderProps {
  */
 export default function EditorHeader({ isOwner = true }: EditorHeaderProps) {
   const projectName = useEditorStore((state) => (state.project ? displayProjectName(state.project) : ''))
-  // Collaboration ouverte (M14) : annuler / rétablir ne concernent que ses propres modifications.
-  const collabActive = useCollabStore((state) => state.active)
-  const collabCanUndo = useCollabStore((state) => state.canUndo)
-  const collabCanRedo = useCollabStore((state) => state.canRedo)
-  // Projet Plan (M18) : historique de la scène ; projet Visuel : historique local.
-  const localCanUndo = useEditorStore((state) => state.history.past.length > 0 || state.sceneHistory.canUndo)
-  const localCanRedo = useEditorStore((state) => state.history.future.length > 0 || state.sceneHistory.canRedo)
-  const canUndo = collabActive ? collabCanUndo : localCanUndo
-  const canRedo = collabActive ? collabCanRedo : localCanRedo
+  const { canUndo, canRedo, undo, redo } = useUndoRedo()
   const renameProject = useEditorStore((state) => state.renameProject)
-  const undo = useEditorStore((state) => state.undo)
-  const redo = useEditorStore((state) => state.redo)
   const isPlan = useEditorStore((state) => state.project?.kind === 'plan')
   const setSidePanelOpen = useEditorStore((state) => state.setSidePanelOpen)
   const sidePanelTab = useEditorStore((state) => state.sidePanelTab)
@@ -146,7 +136,7 @@ export default function EditorHeader({ isOwner = true }: EditorHeaderProps) {
           type="button"
           onClick={redo}
           disabled={!canRedo}
-          title={`${t('editor.redo')} (Ctrl+Maj+Z)`}
+          title={`${t('editor.redo')} (Ctrl+Y)`}
           aria-label={t('editor.redo')}
           className={ICON_BUTTON}
         >
