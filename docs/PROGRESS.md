@@ -55,6 +55,14 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-13 — Étiquettes d'escalier et de trémie dégagées
+
+- Demande de l'utilisateur : « 15 CM × 18 » (escalier) et « Trémie » étaient coupés, l'un par le chiffre d'une cote intérieure (« 320 »), l'autre par un mur. Les étiquettes ne connaissaient pas les murs, et un texte touché ne coûtait pas plus qu'un trait fin traversé.
+- `levelAnnotations` fournit l'emprise des murs du niveau (`AutoAnnotations.obstacles`, `wallObstacles`) ; seules les étiquettes d'escaliers et de trémies l'évitent (`avoidsWalls`) : un nom de pièce reste dans sa pièce, un repère d'ouverture contre son mur. Elles sont placées **avant** les chiffres des cotes, qui s'écartent ensuite (ils peuvent glisser), et restent dans leur emprise élargie de 50 cm (`bounds`). Toucher un texte ou un mur coûte 10 fois plus que croiser un trait fin ; recherche de place sur 8 pas au lieu de 4.
+- Vérifié sur la planche de la maison d'exemple (rendue dans Chromium et zoomée) et par calcul pour des textes de 140 à 320 mm : l'escalier et la trémie ne touchent plus ni mur ni chiffre. Test ajouté (`layout.test.ts`).
+- Limite connue : à grande taille de texte, le nom d'une petite pièce (« WC et buanderie », « Dressing ») est plus large que la pièce et déborde sur un mur, comme avant.
+- **Écart voulu de la baseline** : planches SVG Client et Exécution des plans d'exemple (étiquettes et chiffres déplacés). Métrés inchangés. Référence mise à jour dans un commit séparé.
+
 ### 2026-12-13 — Cotes qui se chevauchaient sur les planches (Vues) et le plan
 
 - Signalé sur le plan de plafond en Technique : « 650 » sur « 58,3 », « 210 » collé à « 34,1 », « 36 » et « 4,1 » sur des traits. Cause : un chiffre trop large pour son segment alternait seulement au-dessus / en dessous, sans regarder les traits des autres chaînes ni la hauteur de baie ajoutée sous la chaîne.

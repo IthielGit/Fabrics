@@ -1,7 +1,7 @@
 import type { DrawLine, DrawText, PlanOverlay } from '../building/views/drawing'
 import { dimensionGeometry } from '../geometry/dimension'
 import { formatCmValue } from '../units/format'
-import { dimensionTextRow, isPlainLabel, LABEL_TITLE_EM, type LabelBox, labelHeightEm, LINE_HEIGHT_EM, placeLabels, ROW_LIFT_EM, textWidth } from './layout'
+import { avoidsWalls, dimensionTextRow, isPlainLabel, LABEL_TITLE_EM, type LabelBox, labelBox, labelHeightEm, LINE_HEIGHT_EM, placeLabels, ROW_LIFT_EM, textWidth } from './layout'
 import type { AutoAnnotations } from './types'
 import { boxesOverlap, textBox, type TextBox } from './conflicts'
 
@@ -139,6 +139,27 @@ export function annotationGraphics(annotations: AutoAnnotations, fontMm: number)
     if (note) place({ ...note, tone: 'mark' })
   })
 
+  // Traits des cotes, que les étiquettes évitent (un fin rectangle le long de chaque ligne de cote).
+  const thin = fontMm * 0.25
+  const obstacles: LabelBox[] = segments
+    .filter((seg) => seg.own)
+    .map((seg) => ({
+      minX: Math.min(seg.x1, seg.x2) - thin,
+      maxX: Math.max(seg.x1, seg.x2) + thin,
+      minY: Math.min(seg.y1, seg.y2) - thin,
+      maxY: Math.max(seg.y1, seg.y2) + thin,
+    }))
+  const asLabelBox = (box: TextBox): LabelBox => ({ minX: box.x0, minY: box.y0, maxX: box.x1, maxY: box.y1 })
+
+  // Étiquettes d'escaliers et de trémies avant les chiffres (2026-12-13) : elles ont peu de place près de
+  // leur escalier, les chiffres des cotes intérieures peuvent glisser ; elles évitent aussi les murs.
+  const first = annotations.labels.filter((label) => avoidsWalls(label.id))
+  const early = placeLabels(first, fontMm, obstacles, annotations.obstacles, placed.map(asLabelBox))
+  for (const label of early) {
+    const box = labelBox(label.lines, label.x, label.y, fontMm, label.angle, isPlainLabel(label.id))
+    placed.push({ x0: box.minX, y0: box.minY, x1: box.maxX, y1: box.maxY })
+  }
+
   // 3. Chiffres : ceux qui tiennent entre leurs traits d'abord (ils gardent le milieu), puis les petits.
   // Chaque chiffre essaie le milieu, les autres rangs, puis à côté de la cote (au-delà d'un trait
   // oblique) ; il prend la première place libre, sinon la moins gênée (M20 20.2, 2026-12-13).
@@ -177,21 +198,10 @@ export function annotationGraphics(annotations: AutoAnnotations, fontMm: number)
     if (best) place(best)
   }
 
-  // Les étiquettes évitent les lignes de cote et les chiffres à leur place réelle.
-  const thin = fontMm * 0.25
-  const obstacles: LabelBox[] = [
-    ...segments
-      .filter((seg) => seg.own)
-      .map((seg) => ({
-        minX: Math.min(seg.x1, seg.x2) - thin,
-        maxX: Math.max(seg.x1, seg.x2) + thin,
-        minY: Math.min(seg.y1, seg.y2) - thin,
-        maxY: Math.max(seg.y1, seg.y2) + thin,
-      })),
-    ...placed.map((box) => ({ minX: box.x0, minY: box.y0, maxX: box.x1, maxY: box.y1 })),
-  ]
-
-  for (const label of placeLabels(annotations.labels, fontMm, obstacles)) {
+  // Les autres étiquettes évitent les lignes de cote et les chiffres à leur place réelle.
+  const rest = annotations.labels.filter((label) => !avoidsWalls(label.id))
+  const late = placeLabels(rest, fontMm, obstacles, annotations.obstacles, placed.map(asLabelBox))
+  for (const label of [...early, ...late]) {
     // Nom de la pièce en gras, 1,4 fois plus grand (taille imprimée, M20 20.2), puis les autres lignes.
     // Repère d'une ouverture : toutes les lignes à la taille des cotes, sans gras, le long du mur.
     const plain = isPlainLabel(label.id)

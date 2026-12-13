@@ -51,6 +51,14 @@ export function labelHeightEm(count: number, plain = false): number {
 }
 
 /**
+ * Étiquette qui évite les murs : escalier et trémie, posés sans regarder les murs (2026-12-13). Un nom de
+ * pièce reste dans sa pièce ; un repère d'ouverture, contre son mur.
+ */
+export function avoidsWalls(id: string): boolean {
+  return id.startsWith('stair-') || id.startsWith('void-')
+}
+
+/**
  * Étiquette sans titre (toutes ses lignes à la taille des cotes, sans gras) : repère d'une ouverture,
  * comme « PP: 90 x 210 » sur la référence de l'utilisateur (2026-12-13).
  */
@@ -95,14 +103,21 @@ function outsideArea(box: LabelBox, bounds: LabelBox | undefined): number {
  * à la verticale, puis en diagonale et à l'horizontale) ; elle prend la première position libre qui
  * reste dans ses `bounds`, sinon celle qui gêne le moins. Les étiquettes gardent leur texte.
  */
+/** Poids d'un texte ou d'un mur touché face à un trait fin traversé, à surface égale (2026-12-13). */
+const TEXT_WEIGHT = 10
+
 export function placeLabels(
   labels: readonly AutoLabel[],
   fontMm: number,
   obstacles: readonly LabelBox[] = [],
+  /** Murs : évités par les étiquettes d'escaliers et de trémies (`avoidsWalls`). */
+  walls: readonly LabelBox[] = [],
+  /** Textes déjà écrits (chiffres des cotes) : les toucher coûte bien plus que croiser un trait. */
+  texts: readonly LabelBox[] = [],
 ): AutoLabel[] {
-  const placed: LabelBox[] = []
+  const placed: LabelBox[] = [...texts]
   const step = fontMm * 1.5
-  const ring = [1, 2, 3, 4].flatMap((r) =>
+  const ring = [1, 2, 3, 4, 5, 6, 7, 8].flatMap((r) =>
     [
       [0, r], [0, -r], [r, 0], [-r, 0], [r, r], [-r, r], [r, -r], [-r, -r],
     ].map(([dx, dy]) => ({ dx: dx * step, dy: dy * step })),
@@ -117,7 +132,10 @@ export function placeLabels(
     let bestScore = Infinity
     for (const [index, candidate] of candidates.entries()) {
       const box = labelBox(label.lines, candidate.x, candidate.y, fontMm, label.angle, isPlainLabel(label.id))
-      const hits = [...placed, ...obstacles].reduce((sum, other) => sum + overlapArea(box, other), 0)
+      const area = (list: readonly LabelBox[]) => list.reduce((sum, other) => sum + overlapArea(box, other), 0)
+      // Un mur (plein noir) coûte autant qu'un texte, pour un escalier ou une trémie (voir `avoidsWalls`).
+      const wallHits = avoidsWalls(label.id) ? area(walls) : 0
+      const hits = (area(placed) + wallHits) * TEXT_WEIGHT + area(obstacles)
       const out = outsideArea(box, label.bounds)
       // Une sortie de la pièce pèse plus lourd qu'un léger chevauchement ; l'éloignement départage.
       const score = hits + out * 2 + index

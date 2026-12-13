@@ -46,4 +46,9 @@ export interface AutoLabel {
 export interface AutoAnnotations {
   dimensions: AutoDimension[]
   labels: AutoLabel[]
+  /**
+   * Zones que les étiquettes évitent en plus des cotes : les murs du niveau (2026-12-13, « Trémie » et
+   * les marches d'un escalier écrits sur un mur).
+   */
+  obstacles?: { minX: number; minY: number; maxX: number; maxY: number }[]
 }

@@ -81,6 +81,16 @@ function pointsBox(flat: readonly number[]) {
   return { minX: Math.min(...xs), minY: Math.min(...ys), maxX: Math.max(...xs), maxY: Math.max(...ys) }
 }
 
+/**
+ * Zone où l'étiquette d'un escalier ou d'une trémie doit rester : son emprise élargie de 50 cm. Elle
+ * peut s'écarter d'un mur ou d'une cote, sans partir hors du bâtiment (2026-12-13).
+ */
+function around(flat: readonly number[]) {
+  const box = pointsBox(flat)
+  const margin = 500
+  return { minX: box.minX - margin, minY: box.minY - margin, maxX: box.maxX + margin, maxY: box.maxY + margin }
+}
+
 /** Altitude en cm (calcul en mm), avec son signe : `±0`, `+285`, `-45`. */
 export function formatAltitude(mm: number): string {
   const cm = formatCmValue(mm)
@@ -184,7 +194,7 @@ export function executionDimensions(
         dimensions.push({ id: `void-${stairVoid.stairId}-${i}`, points: [a.x, a.y, b.x, b.y], offset: 0 })
       }
     }
-    result.push({ id: `void-${stairVoid.stairId}`, x: centre.x, y: centre.y, lines })
+    result.push({ id: `void-${stairVoid.stairId}`, x: centre.x, y: centre.y, lines, bounds: around(flat) })
   }
 
   // Escaliers : contremarches, hauteur, giron (escalier complet, avec un niveau au-dessus).
@@ -192,11 +202,12 @@ export function executionDimensions(
   for (const stair of visible) {
     if (stair.type !== 'stair') continue
     const measure = stairById.get(stair.id)
-    const centre = polygonCentroid(flattenPoints(stairFootprint(stair)))
+    const footprint = flattenPoints(stairFootprint(stair))
+    const centre = polygonCentroid(footprint)
     if (!measure || !centre || measure.risers === null || measure.riserHeight === null) continue
     const lines = [labels.risers(measure.risers, Math.round(measure.riserHeight))]
     if (measure.treadDepth !== null) lines.push(labels.tread(Math.round(measure.treadDepth)))
-    result.push({ id: `stair-${stair.id}`, x: centre.x, y: centre.y, lines })
+    result.push({ id: `stair-${stair.id}`, x: centre.x, y: centre.y, lines, bounds: around(footprint) })
   }
 
   return { dimensions, labels: result }

@@ -59,4 +59,13 @@ describe('mise en page des textes des cotes', () => {
     expect(label.y).toBeLessThan(3000)
     expect(label.bounds).toBeUndefined()
   })
+
+  it('une étiquette d’escalier ou de trémie évite les murs ; un nom de pièce et un repère d’ouverture, non', () => {
+    const wall = [{ minX: -100, maxX: 100, minY: -3000, maxY: 3000 }]
+    const [stair] = placeLabels([{ id: 'stair-s', x: 0, y: 0, lines: ['16 CM × 18'] }], 180, [], wall)
+    const box = labelBox(stair.lines, stair.x, stair.y, 180)
+    expect(box.maxX <= -100 || box.minX >= 100).toBe(true)
+    const [room] = placeLabels([{ id: 'room-r', x: 0, y: 0, lines: ['Cuisine'] }], 180, [], wall)
+    expect([room.x, room.y]).toEqual([0, 0])
+  })
 })
