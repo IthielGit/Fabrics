@@ -29,10 +29,16 @@ describe('alignedWallGroup', () => {
     ).not.toBeNull()
   })
 
-  test('parallel walls on different lines, crossing walls or a lone wall do not', () => {
+  test('parallel walls on different lines or crossing walls do not', () => {
     expect(alignedWallGroup([wall('a', [0, 0], [3, 0]), wall('b', [0, 2], [3, 2])])).toBeNull()
     expect(alignedWallGroup([wall('a', [0, 0], [3, 0]), wall('b', [3, 0], [3, 4])])).toBeNull()
-    expect(alignedWallGroup([wall('a', [0, 0], [3, 0])])).toBeNull()
+    expect(alignedWallGroup([])).toBeNull()
+  })
+
+  test('a lone straight wall moves square to itself too (Fabrics, 2026-12-12)', () => {
+    const group = alignedWallGroup([wall('a', [0, 0], [3, 0])])
+    expect(group?.wallIds).toEqual(['wall_a'])
+    expect(Math.abs(group!.axis[1])).toBeCloseTo(1, 10)
   })
 
   test('a turned line works the same', () => {

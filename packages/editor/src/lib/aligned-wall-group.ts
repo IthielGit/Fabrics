@@ -1,7 +1,7 @@
 /**
- * Fabrics: several selected walls standing on one line (the outer walls of one
- * side of a house, say) move together by a typed distance, square to that
- * line (`commitAlignedWallsPush`). This finds whether a selection is such a
+ * Fabrics: a selected wall, or several standing on one line (the outer walls of
+ * one side of a house, say), move by a typed distance, square to that line
+ * (`commitAlignedWallsPush`). This finds whether a selection is such a
  * group and the axis it moves along.
  */
 
@@ -27,12 +27,12 @@ export type AlignedWallGroup = {
 }
 
 /**
- * The aligned group `nodes` make, or null: two or more straight walls of one
+ * The aligned group `nodes` make, or null: one straight wall, or several of one
  * level, parallel, whose axes lie on one line (within half the thickest wall,
  * so walls of different thickness flush on one side still count).
  */
 export function alignedWallGroup(nodes: readonly (AnyNode | undefined)[]): AlignedWallGroup | null {
-  if (nodes.length < 2) return null
+  if (nodes.length === 0) return null
   const walls: WallNode[] = []
   for (const node of nodes) {
     if (node?.type !== 'wall' || (node.curveOffset ?? 0) !== 0) return null

@@ -942,6 +942,9 @@ msgstr "Déplacer dans l’autre sens (−)"
 msgid "editor.alignedWalls.move"
 msgstr "Déplacer les murs"
 
+msgid "editor.alignedWalls.moveOne"
+msgstr "Déplacer le mur"
+
 msgid "editor.alignedWalls.plus"
 msgstr "Déplacer dans ce sens (+)"
 

@@ -1,7 +1,7 @@
 'use client'
 
 import { useLocale, useEditorI18n } from '@fabrics/core'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { AlignedWallGroup } from '../../lib/aligned-wall-group'
 import { commitAlignedWallsPush } from '../../lib/room-handle-drag'
 import { sfxEmitter } from '../../lib/sfx-bus'
@@ -10,8 +10,8 @@ import { floorplanScreenDirection } from '../../lib/wall-nudge'
 import { parseMetricInput } from '../ui/controls/metric-control'
 
 /**
- * Fabrics: under the multi-select pill, when the selected walls stand on one
- * line: type a distance, then push the whole line one way or the other,
+ * Fabrics: under the action bar of a selected wall, or of several walls
+ * standing on one line: type a distance, then push the whole line one way or the other,
  * square to it, the walls joined to it following (one undo step). A number
  * typed alone is in the display unit (cm).
  */
@@ -21,6 +21,7 @@ export function FloorplanAlignedWallsMove({ group }: { group: AlignedWallGroup }
   const { displayUnit, parseUnit } = useLinearDisplay('m', 3)
   const [text, setText] = useState('')
   const [error, setError] = useState(false)
+  const inputRef = useRef<HTMLInputElement>(null)
 
   const plus = floorplanScreenDirection(group.axis)
   const angle = plus ? (Math.atan2(plus[1], plus[0]) * 180) / Math.PI : 0
@@ -33,7 +34,10 @@ export function FloorplanAlignedWallsMove({ group }: { group: AlignedWallGroup }
     }
     const done = commitAlignedWallsPush(group.wallIds, group.axis, sign * meters)
     setError(!done)
-    if (done) sfxEmitter.emit('sfx:item-place')
+    if (!done) return
+    sfxEmitter.emit('sfx:item-place')
+    // Out of the field once moved: Ctrl+Z then undoes the move, not the typing.
+    if (document.activeElement === inputRef.current) inputRef.current?.blur()
   }
 
   const stop = (event: React.SyntheticEvent) => event.stopPropagation()
@@ -64,7 +68,9 @@ export function FloorplanAlignedWallsMove({ group }: { group: AlignedWallGroup }
     >
       <div className="flex items-center gap-1">
         <span className="text-muted-foreground text-xs">
-          {i18n._({ id: 'editor.alignedWalls.move', message: 'Move walls' })}
+          {group.wallIds.length === 1
+            ? i18n._({ id: 'editor.alignedWalls.moveOne', message: 'Move the wall' })
+            : i18n._({ id: 'editor.alignedWalls.move', message: 'Move walls' })}
         </span>
         {arrow(
           180,
@@ -85,6 +91,7 @@ export function FloorplanAlignedWallsMove({ group }: { group: AlignedWallGroup }
             if (event.key === 'Enter') push(1)
           }}
           placeholder="0"
+          ref={inputRef}
           value={text}
         />
         <span className="text-muted-foreground text-xs">{displayUnit}</span>

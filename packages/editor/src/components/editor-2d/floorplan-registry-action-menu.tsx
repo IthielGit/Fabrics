@@ -17,10 +17,12 @@ import {
   type WallNode,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
-import { type MouseEvent, useEffect, useState } from 'react'
+import { type MouseEvent, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { FloorplanAlignedWallsMove } from './floorplan-aligned-walls-move'
 import { useShallow } from 'zustand/react/shallow'
 import { useReducedMotion } from '../../hooks/use-reduced-motion'
+import { alignedWallGroup } from '../../lib/aligned-wall-group'
 import { resolveMoveActionNode } from '../../lib/direct-manipulation'
 import { getFloorplanNodeExtension } from '../../lib/floorplan/floorplan-extension'
 import {
@@ -176,6 +178,14 @@ export function FloorplanRegistryActionMenu() {
     !isCurveReshape &&
     isFloorplanHovered
   const isWall = selectedKind === 'wall'
+  // Fabrics: one straight wall gets the typed-distance move, as walls on one line do.
+  const selectedWall = useScene((s) =>
+    isWall && selectedId ? s.nodes[selectedId] : undefined,
+  )
+  const wallGroup = useMemo(
+    () => (selectedWall ? alignedWallGroup([selectedWall]) : null),
+    [selectedWall],
+  )
   const quickActionNodes = useScene(
     useShallow((s) => collectQuickActionNodes(s.nodes, selectedId ?? null)),
   )
@@ -417,6 +427,7 @@ export function FloorplanRegistryActionMenu() {
         onRotateLeft={canRotate ? rotateBy(1) : undefined}
         onRotateRight={canRotate ? rotateBy(-1) : undefined}
       />
+      {wallGroup ? <FloorplanAlignedWallsMove group={wallGroup} /> : null}
       {quickActions.length > 0 ? (
         <div
           className="pointer-events-auto mt-1 inline-flex w-max items-center justify-center gap-0.5 rounded-lg border border-border/50 bg-background/90 px-1.5 py-1 shadow-md backdrop-blur-md"
