@@ -1,7 +1,7 @@
 import type { DrawLine, DrawText, PlanOverlay } from '../building/views/drawing'
 import { dimensionGeometry } from '../geometry/dimension'
 import { formatCmValue } from '../units/format'
-import { avoidsWalls, dimensionTextRow, isPlainLabel, LABEL_TITLE_EM, type LabelBox, labelBox, labelHeightEm, LINE_HEIGHT_EM, placeLabels, ROW_LIFT_EM, textWidth } from './layout'
+import { avoidsWalls, dimensionTextRow, fitRoomLabel, isPlainLabel, type LabelBox, labelBox, labelRows, placeLabels, ROW_LIFT_EM, styleOf, textWidth } from './layout'
 import type { AutoAnnotations } from './types'
 import { boxesOverlap, textBox, type TextBox } from './conflicts'
 
@@ -60,6 +60,8 @@ export function annotationGraphics(annotations: AutoAnnotations, fontMm: number)
   const extensionGap = fontMm * 0.5
   const placed: TextBox[] = []
   const segments: Segment[] = []
+  // Noms des petites pièces ajustés à leur pièce avant d'être placés (2026-12-13).
+  const labels = annotations.labels.map((label) => fitRoomLabel(label, fontMm))
 
   // 1. Traits de toutes les cotes d'abord : un chiffre placé ensuite les évite tous, ceux des autres chaînes compris.
   const geometries = annotations.dimensions.map((dimension, owner) => {
@@ -153,10 +155,10 @@ export function annotationGraphics(annotations: AutoAnnotations, fontMm: number)
 
   // Étiquettes d'escaliers et de trémies avant les chiffres (2026-12-13) : elles ont peu de place près de
   // leur escalier, les chiffres des cotes intérieures peuvent glisser ; elles évitent aussi les murs.
-  const first = annotations.labels.filter((label) => avoidsWalls(label.id))
+  const first = labels.filter((label) => avoidsWalls(label.id))
   const early = placeLabels(first, fontMm, obstacles, annotations.obstacles, placed.map(asLabelBox))
   for (const label of early) {
-    const box = labelBox(label.lines, label.x, label.y, fontMm, label.angle, isPlainLabel(label.id))
+    const box = labelBox(label.lines, label.x, label.y, fontMm, label.angle, styleOf(label))
     placed.push({ x0: box.minX, y0: box.minY, x1: box.maxX, y1: box.maxY })
   }
 
@@ -199,15 +201,14 @@ export function annotationGraphics(annotations: AutoAnnotations, fontMm: number)
   }
 
   // Les autres étiquettes évitent les lignes de cote et les chiffres à leur place réelle.
-  const rest = annotations.labels.filter((label) => !avoidsWalls(label.id))
+  const rest = labels.filter((label) => !avoidsWalls(label.id))
   const late = placeLabels(rest, fontMm, obstacles, annotations.obstacles, placed.map(asLabelBox))
   for (const label of [...early, ...late]) {
     // Nom de la pièce en gras, 1,4 fois plus grand (taille imprimée, M20 20.2), puis les autres lignes.
     // Repère d'une ouverture : toutes les lignes à la taille des cotes, sans gras, le long du mur.
+    // Nom d'une petite pièce : sur deux lignes ou plus petit (`fitRoomLabel`).
     const plain = isPlainLabel(label.id)
-    const step = fontMm * LINE_HEIGHT_EM
-    const title = plain ? fontMm : fontMm * LABEL_TITLE_EM
-    const top = -(labelHeightEm(label.lines.length, plain) * fontMm) / 2
+    const { rows } = labelRows(label.lines, fontMm, styleOf(label))
     // Noms de pièces dans « Pièces », repères des portes, fenêtres, escaliers… dans « Repères » (M20 20.5).
     // Masque blanc sous les noms de pièces seulement (il cache le mobilier dessous) : les repères sont
     // posés contre les murs, un masque mordrait sur leur trait.
@@ -217,14 +218,14 @@ export function annotationGraphics(annotations: AutoAnnotations, fontMm: number)
     const r = (angle * Math.PI) / 180
     label.lines.forEach((text, index) => {
       // Décalage de la ligne dans le repère de l'étiquette, tourné avec elle.
-      const dy = top + title * 0.8 + step * index
+      const { dy, size, bold } = rows[index]
       texts.push({
         x: label.x - Math.sin(r) * dy,
         y: label.y + Math.cos(r) * dy,
         text,
-        size: index === 0 ? title : fontMm,
+        size,
         anchor: 'middle',
-        bold: index === 0 && !plain,
+        bold,
         category,
         ...(plain ? { tone: 'mark' as const } : {}),
         ...(angle !== 0 ? { angle } : {}),

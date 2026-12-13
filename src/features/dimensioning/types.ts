@@ -34,6 +34,10 @@ export interface AutoLabel {
   lines: string[]
   /** Rotation du texte en degrés (sens des cotes, lisible) : repère d'une ouverture écrit le long de son mur. */
   angle?: number
+  /** Lignes du titre (nom d'une petite pièce coupé en deux, `fitRoomLabel`) ; 1 par défaut. */
+  titleLines?: number
+  /** Taille du titre en multiples de la hauteur des cotes (plus petit dans une petite pièce) ; 1,4 par défaut. */
+  titleEm?: number
   /**
    * Autres emplacements possibles, par ordre de préférence, si l'étiquette en chevauche une autre
    * (voir `placeLabels`) : l'autre côté du mur pour une ouverture, plus haut ou plus bas pour une pièce.

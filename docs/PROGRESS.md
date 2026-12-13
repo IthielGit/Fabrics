@@ -55,6 +55,16 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-13 — Noms des petites pièces gardés entre leurs murs
+
+- Sur les planches, le nom d'une pièce plus large que la pièce (« WC et buanderie », « Salle de bains »,
+  « Dressing ») débordait sur les murs. `fitRoomLabel` (`src/features/dimensioning/layout.ts`) le coupe
+  sur deux lignes entre deux mots, puis réduit le titre (1,4 → 1,2 → 1 fois la taille des cotes) jusqu'à ce
+  qu'il tienne ; un nom qui tient ne change pas. `labelRows` donne la place de chaque ligne, partagée par
+  le placement et le dessin.
+- Écart voulu des planches de référence (`baseline/fabrics/*/sheet-*.svg`) : noms coupés ou plus petits
+  dans les petites pièces ; mise à jour dans un commit séparé.
+
 ### 2026-12-13 — Étiquettes d'escalier et de trémie dégagées
 
 - Demande de l'utilisateur : « 15 CM × 18 » (escalier) et « Trémie » étaient coupés, l'un par le chiffre d'une cote intérieure (« 320 »), l'autre par un mur. Les étiquettes ne connaissaient pas les murs, et un texte touché ne coûtait pas plus qu'un trait fin traversé.

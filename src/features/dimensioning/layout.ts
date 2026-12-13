@@ -44,10 +44,55 @@ export const LABEL_TITLE_EM = 1.4
 /** Un texte en gras est environ 15 % plus large. */
 export const BOLD_WIDTH = 1.15
 
-/** Hauteur d'une étiquette de `count` lignes (titre agrandi), en multiples de la hauteur du texte. */
-export function labelHeightEm(count: number, plain = false): number {
-  if (count === 0) return 0
-  return plain ? count * LINE_HEIGHT_EM : LABEL_TITLE_EM + (count - 1) * LINE_HEIGHT_EM
+/** Écart entre deux lignes d'un titre coupé en deux, en multiples de la taille du titre. */
+const TITLE_LINE_EM = 1.1
+
+/** Mise en forme d'une étiquette : lignes du titre (nom de la pièce) et taille du titre. */
+export interface LabelStyle {
+  /** Étiquette sans titre (repère d'une ouverture). */
+  plain?: boolean
+  /** Nombre de lignes du titre (nom coupé en deux dans une petite pièce) ; 1 par défaut. */
+  titleLines?: number
+  /** Taille du titre, en multiples de la hauteur des cotes ; `LABEL_TITLE_EM` par défaut. */
+  titleEm?: number
+}
+
+/** Une ligne d'étiquette : taille, gras, et ligne de base par rapport au centre de l'étiquette (mm). */
+export interface LabelRow {
+  size: number
+  bold: boolean
+  dy: number
+}
+
+/**
+ * Lignes d'une étiquette et leur encombrement (mm) : le titre en gras agrandi (sur une ou deux lignes),
+ * puis les autres lignes à la taille des cotes ; une étiquette `plain`, toutes à la taille des cotes.
+ */
+export function labelRows(lines: readonly string[], fontMm: number, style: LabelStyle = {}): { rows: LabelRow[]; width: number; height: number } {
+  const plain = style.plain ?? false
+  const titleCount = plain ? 0 : Math.min(lines.length, Math.max(1, style.titleLines ?? 1))
+  const title = fontMm * (style.titleEm ?? LABEL_TITLE_EM)
+  const step = fontMm * LINE_HEIGHT_EM
+  const offsets: number[] = []
+  let cursor = 0
+  lines.forEach((_line, index) => {
+    if (index > 0) cursor += index < titleCount ? title * TITLE_LINE_EM : step
+    offsets.push(cursor)
+  })
+  const first = plain ? fontMm : title
+  const height = lines.length === 0 ? 0 : plain ? lines.length * step : first + cursor
+  const top = -height / 2
+  const rows = lines.map((_line, index) => {
+    const isTitle = index < titleCount
+    return { size: isTitle ? title : fontMm, bold: isTitle, dy: top + first * 0.8 + offsets[index] }
+  })
+  const widths = lines.map((line, index) => textWidth(line, rows[index].size) * (rows[index].bold ? BOLD_WIDTH : 1))
+  return { rows, width: Math.max(0, ...widths), height }
+}
+
+/** Mise en forme d'une étiquette des cotes automatiques. */
+export function styleOf(label: Pick<AutoLabel, 'id' | 'titleLines' | 'titleEm'>): LabelStyle {
+  return { plain: isPlainLabel(label.id), titleLines: label.titleLines, titleEm: label.titleEm }
 }
 
 /**
@@ -70,14 +115,56 @@ export function isPlainLabel(id: string): boolean {
  * Rectangle occupé par une étiquette centrée en (x, y), en mm (titre en gras agrandi compris, sauf
  * étiquette `plain`) ; tournée de `angle` degrés, le rectangle qui l'englobe.
  */
-export function labelBox(lines: readonly string[], x: number, y: number, fontMm: number, angle = 0, plain = false): LabelBox {
-  const widths = lines.map((line, i) => textWidth(line, fontMm) * (i === 0 && !plain ? LABEL_TITLE_EM * BOLD_WIDTH : 1))
-  const width = Math.max(0, ...widths) + fontMm * 0.4
-  const height = labelHeightEm(lines.length, plain) * fontMm + fontMm * 0.2
+export function labelBox(lines: readonly string[], x: number, y: number, fontMm: number, angle = 0, style: LabelStyle = {}): LabelBox {
+  const rows = labelRows(lines, fontMm, style)
+  const width = rows.width + fontMm * 0.4
+  const height = rows.height + fontMm * 0.2
   const a = (angle * Math.PI) / 180
   const w = Math.abs(width * Math.cos(a)) + Math.abs(height * Math.sin(a))
   const h = Math.abs(width * Math.sin(a)) + Math.abs(height * Math.cos(a))
   return { minX: x - w / 2, minY: y - h / 2, maxX: x + w / 2, maxY: y + h / 2 }
+}
+
+/** Coupe un nom en deux lignes de longueurs proches, entre deux mots ; `null` s'il n'a qu'un mot. */
+export function splitTitle(name: string): [string, string] | null {
+  const words = name.split(' ').filter(Boolean)
+  if (words.length < 2) return null
+  let best: [string, string] | null = null
+  for (let cut = 1; cut < words.length; cut++) {
+    const pair: [string, string] = [words.slice(0, cut).join(' '), words.slice(cut).join(' ')]
+    if (!best || Math.max(...pair.map((p) => p.length)) < Math.max(...best.map((p) => p.length))) best = pair
+  }
+  return best
+}
+
+/**
+ * Nom d'une petite pièce ajusté à sa pièce (2026-12-13) : s'il dépasse, il passe sur deux lignes, puis
+ * en plus petit (jusqu'à la taille des cotes), pour rester entre les murs. Les autres étiquettes, et
+ * celles qui tiennent, ne changent pas.
+ */
+export function fitRoomLabel(label: AutoLabel, fontMm: number): AutoLabel {
+  if (!label.id.startsWith('room-') || !label.bounds || label.lines.length === 0) return label
+  const margin = fontMm * 0.6
+  const room = { width: label.bounds.maxX - label.bounds.minX - margin * 2, height: label.bounds.maxY - label.bounds.minY - margin * 2 }
+  const [name, ...others] = label.lines
+  const split = splitTitle(name)
+  const variants: AutoLabel[] = []
+  for (const titleEm of [LABEL_TITLE_EM, 1.2, 1]) {
+    variants.push({ ...label, titleEm, titleLines: 1, lines: [name, ...others] })
+    if (split) variants.push({ ...label, titleEm, titleLines: 2, lines: [...split, ...others] })
+  }
+  let best = label
+  let bestExcess = Infinity
+  for (const variant of variants) {
+    const { width, height } = labelRows(variant.lines, fontMm, styleOf(variant))
+    const excess = Math.max(0, width - room.width) + Math.max(0, height - room.height)
+    if (excess === 0) return variant.titleEm === LABEL_TITLE_EM && variant.titleLines === 1 ? label : variant
+    if (excess < bestExcess) {
+      best = variant
+      bestExcess = excess
+    }
+  }
+  return best
 }
 
 function overlapArea(a: LabelBox, b: LabelBox): number {
@@ -131,7 +218,7 @@ export function placeLabels(
     let best = candidates[0]
     let bestScore = Infinity
     for (const [index, candidate] of candidates.entries()) {
-      const box = labelBox(label.lines, candidate.x, candidate.y, fontMm, label.angle, isPlainLabel(label.id))
+      const box = labelBox(label.lines, candidate.x, candidate.y, fontMm, label.angle, styleOf(label))
       const area = (list: readonly LabelBox[]) => list.reduce((sum, other) => sum + overlapArea(box, other), 0)
       // Un mur (plein noir) coûte autant qu'un texte, pour un escalier ou une trémie (voir `avoidsWalls`).
       const wallHits = avoidsWalls(label.id) ? area(walls) : 0
@@ -145,7 +232,7 @@ export function placeLabels(
       }
       if (hits === 0 && out === 0) break
     }
-    placed.push(labelBox(label.lines, best.x, best.y, fontMm, label.angle, isPlainLabel(label.id)))
+    placed.push(labelBox(label.lines, best.x, best.y, fontMm, label.angle, styleOf(label)))
     const { alternatives: _alternatives, bounds: _bounds, ...rest } = label
     void _alternatives
     void _bounds

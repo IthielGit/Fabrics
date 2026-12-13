@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dimensionTextRow, labelBox, placeLabels } from './layout'
+import { dimensionTextRow, fitRoomLabel, labelBox, labelRows, placeLabels, splitTitle, styleOf } from './layout'
 
 describe('mise en page des textes des cotes', () => {
   it('le chiffre tient entre les traits : au-dessus, au milieu', () => {
@@ -67,5 +67,40 @@ describe('mise en page des textes des cotes', () => {
     expect(box.maxX <= -100 || box.minX >= 100).toBe(true)
     const [room] = placeLabels([{ id: 'room-r', x: 0, y: 0, lines: ['Cuisine'] }], 180, [], wall)
     expect([room.x, room.y]).toEqual([0, 0])
+  })
+})
+
+describe('fitRoomLabel', () => {
+  const room = (width: number, name: string) => ({
+    id: 'room-1',
+    x: 0,
+    y: 0,
+    lines: [name, '4,80 m²'],
+    bounds: { minX: -width / 2, minY: -1500, maxX: width / 2, maxY: 1500 },
+  })
+
+  it('laisse tel quel le nom qui tient dans sa pièce', () => {
+    const label = room(6000, 'Séjour')
+    expect(fitRoomLabel(label, 200)).toBe(label)
+  })
+
+  it("coupe en deux lignes le nom d'une petite pièce, sans dépasser ses murs", () => {
+    const fitted = fitRoomLabel(room(1900, 'WC et buanderie'), 200)
+    expect(fitted.lines).toEqual(['WC et', 'buanderie', '4,80 m²'])
+    expect(fitted.titleLines).toBe(2)
+    const { width, rows } = labelRows(fitted.lines, 200, styleOf(fitted))
+    expect(width).toBeLessThanOrEqual(1900)
+    expect(rows.map((row) => row.bold)).toEqual([true, true, false])
+  })
+
+  it("réduit le titre d'un seul mot trop large", () => {
+    const fitted = fitRoomLabel(room(1500, 'Dressing'), 200)
+    expect(fitted.lines[0]).toBe('Dressing')
+    expect(fitted.titleEm).toBeLessThan(1.4)
+  })
+
+  it('coupe un nom entre deux mots, en lignes équilibrées', () => {
+    expect(splitTitle('Salle de bains')).toEqual(['Salle', 'de bains'])
+    expect(splitTitle('Dressing')).toBeNull()
   })
 })
