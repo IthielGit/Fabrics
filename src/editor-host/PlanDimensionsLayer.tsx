@@ -1,3 +1,4 @@
+import { getSceneTheme, useViewer } from '@fabrics/viewer'
 import { useMemo } from 'react'
 import type { DrawLine } from '../features/building/views/drawing'
 import { planOverlay } from '../features/dimensioning/planOverlay'
@@ -7,6 +8,13 @@ import { planLevelIdOfNode } from './planLevel'
 
 /** Hauteur des textes de cote sur le plan à l'écran : celle d'une feuille au 1/50 (2,5 mm imprimés). */
 const SCREEN_TEXT_MM = 125
+
+/**
+ * Couleur des cotes : celle du thème du plan (`sceneTheme`), pas celle de l'application. Avec
+ * l'application en sombre et le plan sur fond blanc, les cotes étaient blanches sur blanc, donc
+ * invisibles (correction du 2026-12-13). Mêmes teintes que les mesures de l'éditeur.
+ */
+const INK = { light: '#171717', dark: '#e2e8f0' } as const
 
 const STROKE: Record<NonNullable<DrawLine['weight']>, number> = { heavy: 1.6, cut: 1.2, normal: 1, hair: 0.6 }
 
@@ -19,6 +27,7 @@ export default function PlanDimensionsLayer({ levelId }: { levelId: string | nul
   const mode = useEditorStore((state) => state.dimensioningMode)
   const document = useEditorStore((state) => state.project?.document)
   const planLevelId = useEditorStore((state) => planLevelIdOfNode(state.project, levelId))
+  const dark = useViewer((state) => getSceneTheme(state.sceneTheme).appearance === 'dark')
 
   const overlay = useMemo(() => {
     if (!document || !planLevelId) return null
@@ -28,7 +37,7 @@ export default function PlanDimensionsLayer({ levelId }: { levelId: string | nul
   if (!overlay || (overlay.lines.length === 0 && overlay.texts.length === 0)) return null
   return (
     <g
-      className="text-neutral-900 dark:text-neutral-100"
+      color={dark ? INK.dark : INK.light}
       data-fabrics-dimensions=""
       fontFamily="'Liberation Sans', Arial, Helvetica, sans-serif"
       pointerEvents="none"

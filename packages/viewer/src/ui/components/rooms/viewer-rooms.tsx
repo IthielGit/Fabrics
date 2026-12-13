@@ -146,7 +146,6 @@ export function ViewerRooms({ source }: { source: ViewerSource }) {
             return (
               <RoomPillDetail
                 areaM2={entry.area}
-                color={zone.color}
                 name={zoneLabel(zone, i18n)}
                 view="3d"
                 zoneId={zone.id}
@@ -165,7 +164,6 @@ export function ViewerRooms({ source }: { source: ViewerSource }) {
               >
                 <RoomPillChip
                   areaM2={entry.area}
-                  color={zone.color}
                   elements={elements}
                   name={zoneLabel(zone, i18n)}
                   onClick={() => selectViewerRoom(zone.id, source)}

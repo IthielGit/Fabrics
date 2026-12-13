@@ -55,6 +55,14 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-13 — Cotes invisibles sur le plan 2D, sols sans couleur
+
+- Cotations Client et Technique invisibles dans l'éditeur du plan : les cotes prenaient la couleur du thème de l'application (`dark:text-neutral-100`, presque blanc avec l'application en sombre) alors que le plan suit son propre thème (fond blanc). Elles suivent maintenant le thème du plan (`sceneTheme`), comme les mesures de l'éditeur (`PlanDimensionsLayer.tsx`). Essai dans Chromium (application en sombre, maison d'exemple, 2D) : traits noirs (`rgb(23, 23, 23)`), 20 traits en Client, 184 en Technique.
+- Sols sans couleur (demande de l'utilisateur) : remplissage des dalles gris neutre très léger au lieu du gris-bleu (`packages/nodes/src/slab/floorplan.ts`, toujours peint pour qu'un clic dans la dalle la sélectionne), contour des pièces gris neutre sur le plan de l'éditeur (`zone/floorplan.ts`, la couleur reste pour peindre les logements), pastille des étiquettes de pièce neutre (`room-labels.tsx` de `viewer`, dans l'éditeur et la visionneuse).
+- Seule la partie du sol en erreur est en rouge (`src/features/measurements/floorIssues.ts`, testé ; `src/editor-host/PlanFloorIssuesLayer.tsx`) : surface exacte d'un manque ou d'un débord le long des murs, surface commune de deux pièces qui se recouvrent, pièce dont le contour se croise ou dont un vide déborde. Mêmes contrôles que l'onglet Contrôles ; visible quel que soit le réglage « Cotation ». La maison d'exemple n'a aucune de ces erreurs : le rouge est vérifié par les tests, pas encore dans le navigateur.
+- Restent colorés : la 3D des pièces (survol, sélection) et les feuilles imprimées n'étaient pas concernées.
+- Garde 5 : quatre répétitions existantes (plafond ↔ dalle et pièce) décalées par les lignes ajoutées ; référence mise à jour, total inchangé (1 088).
+
 ### 2026-12-12 — Retours d'essai de l'utilisateur (M24 bis)
 
 - Champ « Déplacer les murs » et bouton « Annuler » des confirmations : texte noir sur fond sombre. Une règle `body.editor-tokens { color: var(--foreground) }` (`src/theme.css`) donne la couleur du thème à tout ce qui s'affiche par-dessus l'éditeur du plan.

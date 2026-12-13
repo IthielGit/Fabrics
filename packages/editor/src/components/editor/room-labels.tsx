@@ -159,7 +159,6 @@ function RoomPill({
   return (
     <RoomPillChip
       areaM2={entry.area}
-      color={zone.color}
       elements={elements}
       name={zoneLabel(zone, i18n)}
       onClick={(event) => clickZoneArea(entry.zoneId, selectionModifiersFromEvent(event))}
@@ -178,7 +177,6 @@ function RoomDetail({ entry, view }: { entry: RoomLabelEntry; view: '2d' | '3d' 
   return (
     <RoomPillDetail
       areaM2={entry.area}
-      color={zone.color}
       name={zoneLabel(zone, i18n)}
       view={view}
       zoneId={entry.zoneId}

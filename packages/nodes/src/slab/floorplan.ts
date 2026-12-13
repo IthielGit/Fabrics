@@ -69,12 +69,15 @@ export function buildSlabFloorplan(node: SlabNode, ctx: GeometryContext): Floorp
 
   const stroke = showSelectedChrome && palette ? palette.selectedStroke : '#475569'
   // On a sheet the slab is its edge: printed, the wash tinted every room the
-  // colour of wet concrete.
+  // colour of wet concrete. In the editor the floor is a faint neutral grey,
+  // never a colour (user request of 2026-12-13: only a floor in error is
+  // coloured, in red, by the application's issue layer). The fill stays
+  // painted so a click inside the slab still selects it.
   const fill = readFloorplanContext(ctx).drafting
     ? 'none'
     : showSelectedChrome
       ? '#ffffff'
-      : '#cbd5e1'
+      : '#a3a3a3'
 
   // Slab body. Uses `fillOpacity` / `strokeOpacity` independently so the
   // outline stays crisp while the fill stays translucent — zones under
@@ -86,7 +89,7 @@ export function buildSlabFloorplan(node: SlabNode, ctx: GeometryContext): Floorp
       kind: 'path',
       d: segments.join(' '),
       fill,
-      fillOpacity: showSelectedChrome ? 0.45 : 0.6,
+      fillOpacity: showSelectedChrome ? 0.45 : 0.14,
       stroke,
       strokeWidth: showSelectedChrome ? 0.04 : 0.03,
       strokeOpacity: showSelectedChrome ? 0.96 : 0.85,

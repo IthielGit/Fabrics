@@ -24,6 +24,9 @@ import { owningUnitForZone } from './unit-membership'
  * other kind so the label + polygon sit *under* walls / slabs /
  * furniture in the SVG document order (= z-order).
  */
+/** Neutral grey of a room outline on the editor canvas. */
+const NEUTRAL_ROOM_OUTLINE = '#a3a3a3'
+
 export function buildZoneFloorplan(node: ZoneNode, ctx: GeometryContext): FloorplanGeometry | null {
   const { polygon: ring, holes } = node
   if (!ring || ring.length < 3) return null
@@ -45,7 +48,11 @@ export function buildZoneFloorplan(node: ZoneNode, ctx: GeometryContext): Floorp
   }
   const unit = owningUnitForZone(node, ctx.resolve)
   const tintColor = unit?.color ?? node.color
-  const stroke = node.color
+  // On the editor canvas the room outline is neutral, never the zone colour
+  // (user request of 2026-12-13: floors carry no colour unless in error). The
+  // colour stays while a unit's membership is painted, where it means something.
+  const neutralOutline = !!floorplanContext.roomLabelOverlay && !view?.focusedUnitId
+  const stroke = neutralOutline ? NEUTRAL_ROOM_OUTLINE : node.color
   const focusOpacity =
     view?.focusedUnitId && !view.focusedUnitMemberIds?.includes(node.id) ? 0.35 : 1
   const isRoom = node.spaceRole === 'room'

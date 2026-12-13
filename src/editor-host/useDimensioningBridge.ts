@@ -8,7 +8,7 @@ import {
   type SceneDimensionState,
 } from '../features/dimensioning/sceneDimensioning'
 import { useEditorStore } from '../stores/editorStore'
-import PlanDimensionsLayer from './PlanDimensionsLayer'
+import PlanHostLayer from './PlanHostLayer'
 
 function readScene(): SceneDimensionState {
   const { mode } = useFloorplanMode.getState()
@@ -46,8 +46,8 @@ function writeScene(next: SceneDimensionState): void {
 export function useDimensioningBridge(enabled: boolean): void {
   useEffect(() => {
     if (!enabled) return
-    // Cotes automatiques et repères des ouvertures : dessinés par le moteur de Fabrics (M24 bis U6, A3).
-    useFloorplanHostLayer.getState().setLayer(PlanDimensionsLayer)
+    // Cotes automatiques, repères des ouvertures (moteur de Fabrics, M24 bis U6, A3) et sols en erreur.
+    useFloorplanHostLayer.getState().setLayer(PlanHostLayer)
     let syncing = false
     const sync = (run: () => void) => {
       if (syncing) return

@@ -1021,23 +1021,18 @@ export function roomLabelEntries(
 
 /** A label's colour dot, name and area: a pill hides what its tier leaves out, the detail shows all. */
 function LabelParts({
-  color,
   name,
   areaLabel,
   full,
 }: {
-  color: string
   name: string
   areaLabel: string
   full: boolean
 }) {
   return (
     <>
-      <span
-        className="h-2 w-2 shrink-0 rounded-full"
-        data-room-label-dot=""
-        style={{ backgroundColor: color }}
-      />
+      {/* Neutral dot: a room carries no colour on the plan (user request of 2026-12-13). */}
+      <span className="h-2 w-2 shrink-0 rounded-full bg-white/70" data-room-label-dot="" />
       <span
         className={
           full
@@ -1058,13 +1053,12 @@ function LabelParts({
 }
 
 /**
- * The pill itself, a button: a colour dot, the name (cut at 160 px) and the
+ * The pill itself, a button: a neutral dot, the name (cut at 160 px) and the
  * area in the active unit, as much of it as its placement shows.
  */
 export function RoomPillChip({
   zoneId,
   view,
-  color,
   name,
   areaM2,
   elements,
@@ -1074,7 +1068,6 @@ export function RoomPillChip({
 }: {
   zoneId: string
   view: '2d' | '3d'
-  color: string
   name: string
   areaM2: number
   elements: Map<string, HTMLElement>
@@ -1118,7 +1111,7 @@ export function RoomPillChip({
       ref={register}
       type="button"
     >
-      <LabelParts areaLabel={areaLabel} color={color} full={false} name={name} />
+      <LabelParts areaLabel={areaLabel} full={false} name={name} />
     </button>
   )
 }
@@ -1131,13 +1124,11 @@ export function RoomPillChip({
 export function RoomPillDetail({
   zoneId,
   view,
-  color,
   name,
   areaM2,
 }: {
   zoneId: string
   view: '2d' | '3d'
-  color: string
   name: string
   areaM2: number
 }) {
@@ -1150,7 +1141,7 @@ export function RoomPillDetail({
       data-room-label-detail={zoneId}
       data-room-label-view={view}
     >
-      <LabelParts areaLabel={formatRoomArea(areaM2, unit, locale)} color={color} full name={name} />
+      <LabelParts areaLabel={formatRoomArea(areaM2, unit, locale)} full name={name} />
     </div>
   )
 }
