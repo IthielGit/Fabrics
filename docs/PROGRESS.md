@@ -55,6 +55,13 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-13 — Cotes qui se chevauchaient sur les planches (Vues) et le plan
+
+- Signalé sur le plan de plafond en Technique : « 650 » sur « 58,3 », « 210 » collé à « 34,1 », « 36 » et « 4,1 » sur des traits. Cause : un chiffre trop large pour son segment alternait seulement au-dessus / en dessous, sans regarder les traits des autres chaînes ni la hauteur de baie ajoutée sous la chaîne.
+- Nouveau placement (`annotationGraphics.ts`) : tous les traits d'abord ; puis les hauteurs de baies (glissent sur le côté si une ligne d'attache passe au milieu, toujours sous la baie) ; puis les chiffres qui tiennent entre leurs traits, enfin les petits. Chaque chiffre essaie le milieu, un glissement le long de sa cote, les autres rangs, puis à côté de la cote au-delà d'un trait oblique ; il prend la première place qui ne touche ni un texte ni un trait, sinon la moins gênée. Les étiquettes évitent les chiffres à leur place réelle (`dimensionObstacles`, qui devinait cette place, est retirée).
+- Mesure sur les plans d'exemple et ROOMIT (1:50, taille imprimée) : aucun chiffre sur un autre ; chiffres sur un trait 14 → 3 (restent dans ROOMIT, là où les cotes intérieures de deux pièces se croisent). Test ajouté (chaîne avec petites cotes, chaîne extérieure, ligne d'attache au milieu d'une fenêtre).
+- **Écart voulu de la baseline** : planches SVG Client et Exécution des plans d'exemple (chiffres déplacés). Métrés et exports chiffrés inchangés. Référence mise à jour dans un commit séparé.
+
 ### 2026-12-13 — Repères des ouvertures et cotes comme la référence de l'utilisateur (lot 1)
 
 - Demande : les ouvertures cotées comme sur la référence (« PP: 90 x 210 », « All: 110 », hauteur sous la largeur dans les chaînes), dans les cotations **Client et Technique** (choix de l'utilisateur) ; style limité aux cotes et repères (lot 1 ; murs hachurés et tirets bleus non retenus pour l'instant).

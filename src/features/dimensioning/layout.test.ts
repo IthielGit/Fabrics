@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dimensionObstacles, dimensionTextRow, labelBox, placeLabels } from './layout'
+import { dimensionTextRow, labelBox, placeLabels } from './layout'
 
 describe('mise en page des textes des cotes', () => {
   it('le chiffre tient entre les traits : au-dessus, au milieu', () => {
@@ -43,16 +43,16 @@ describe('mise en page des textes des cotes', () => {
     expect(placed[1].x).toBe(600)
   })
 
-  it('une étiquette évite les lignes et les chiffres des cotes', () => {
+  it('une étiquette évite les lignes des cotes', () => {
     // Chaîne horizontale qui passe juste sous l'étiquette d'une pièce.
-    const obstacles = dimensionObstacles([{ id: 'c', points: [-2000, 300, 2000, 300], offset: 0 }], 180)
+    const obstacles = [{ minX: -2000, maxX: 2000, minY: 255, maxY: 345 }]
     const [label] = placeLabels([{ id: 'room', x: 0, y: 300, lines: ['Chambre', '12,00 m²'] }], 180, obstacles)
     const box = labelBox(label.lines, label.x, label.y, 180)
     expect(box.maxY < 300 - 45 || box.minY > 300 + 45).toBe(true)
   })
 
   it('une étiquette de pièce reste dans sa pièce quand c’est possible', () => {
-    const obstacles = dimensionObstacles([{ id: 'c', points: [0, 300, 4000, 300], offset: 0 }], 180)
+    const obstacles = [{ minX: 0, maxX: 4000, minY: 255, maxY: 345 }]
     const bounds = { minX: 0, minY: 0, maxX: 4000, maxY: 3000 }
     const [label] = placeLabels([{ id: 'room', x: 2000, y: 300, lines: ['Chambre'], bounds }], 180, obstacles)
     expect(label.y).toBeGreaterThan(300)

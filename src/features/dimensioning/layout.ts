@@ -1,5 +1,4 @@
-import { dimensionGeometry } from '../geometry/dimension'
-import type { AutoDimension, AutoLabel } from './types'
+import type { AutoLabel } from './types'
 
 /**
  * Mise en page des textes des cotes automatiques (M10 ter lot B) : éviter que chiffres et
@@ -81,48 +80,6 @@ function overlapArea(a: LabelBox, b: LabelBox): number {
 
 /** Hauteur du texte d'une cote : ligne de base au-dessus de la ligne de cote, par rang (voir `dimensionTextRow`). */
 export const ROW_LIFT_EM = { above: 0.35, above2: 1.55, below: -1.15 } as const
-
-/**
- * Zones occupées par les cotes : un fin rectangle le long de chaque ligne de cote et un rectangle
- * par chiffre (à sa place réelle). Les étiquettes les évitent (`placeLabels`).
- */
-export function dimensionObstacles(dimensions: readonly AutoDimension[], fontMm: number): LabelBox[] {
-  const boxes: LabelBox[] = []
-  const thin = fontMm * 0.25
-  for (const dimension of dimensions) {
-    const geometry = dimensionGeometry(dimension.points, dimension.offset)
-    if (!geometry) continue
-    const { line, center, textAngle, length } = geometry
-    boxes.push({
-      minX: Math.min(line[0].x, line[1].x) - thin,
-      maxX: Math.max(line[0].x, line[1].x) + thin,
-      minY: Math.min(line[0].y, line[1].y) - thin,
-      maxY: Math.max(line[0].y, line[1].y) + thin,
-    })
-    const text = String(Math.round(length))
-    const row = dimensionTextRow(length, text, fontMm, dimension.chainIndex ?? 0)
-    const a = (textAngle * Math.PI) / 180
-    // Centre du chiffre : sa ligne de base remontée de la moitié de sa hauteur, dans le sens de lecture.
-    const lift = fontMm * (ROW_LIFT_EM[row] + 0.4)
-    const cx = center.x + Math.sin(a) * lift
-    const cy = center.y - Math.cos(a) * lift
-    const w = textWidth(text, fontMm) + fontMm * 0.3
-    const h = fontMm * 1.05
-    const vertical = Math.abs(textAngle) > 45
-    const [hw, hh] = vertical ? [h / 2, w / 2] : [w / 2, h / 2]
-    boxes.push({ minX: cx - hw, maxX: cx + hw, minY: cy - hh, maxY: cy + hh })
-    if (dimension.note) {
-      // Hauteur de la baie, sous la ligne, en face du chiffre.
-      const noteLift = fontMm * (ROW_LIFT_EM.below + 0.4)
-      const nx = center.x + Math.sin(a) * noteLift
-      const ny = center.y - Math.cos(a) * noteLift
-      const nw = textWidth(dimension.note, fontMm) + fontMm * 0.3
-      const [nhw, nhh] = vertical ? [h / 2, nw / 2] : [nw / 2, h / 2]
-      boxes.push({ minX: nx - nhw, maxX: nx + nhw, minY: ny - nhh, maxY: ny + nhh })
-    }
-  }
-  return boxes
-}
 
 /** Part d'un rectangle qui sort de `bounds` (en mm²) ; 0 si `bounds` est absent. */
 function outsideArea(box: LabelBox, bounds: LabelBox | undefined): number {
