@@ -62,6 +62,7 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 - Seule la partie du sol en erreur est en rouge (`src/features/measurements/floorIssues.ts`, testé ; `src/editor-host/PlanFloorIssuesLayer.tsx`) : surface exacte d'un manque ou d'un débord le long des murs, surface commune de deux pièces qui se recouvrent, pièce dont le contour se croise ou dont un vide déborde. Mêmes contrôles que l'onglet Contrôles ; visible quel que soit le réglage « Cotation ». La maison d'exemple n'a aucune de ces erreurs : le rouge est vérifié par les tests, pas encore dans le navigateur.
 - Restent colorés : la 3D des pièces (survol, sélection) et les feuilles imprimées n'étaient pas concernées.
 - Garde 5 : quatre répétitions existantes (plafond ↔ dalle et pièce) décalées par les lignes ajoutées ; référence mise à jour, total inchangé (1 088).
+- **Validé par l'utilisateur dans le navigateur le 2026-12-13.**
 
 ### 2026-12-12 — Retours d'essai de l'utilisateur (M24 bis)
 
