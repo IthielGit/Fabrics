@@ -55,6 +55,13 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-13 — Mise en production (main c5e32f65)
+
+- `check:all -- --reprise` réussi (10 étapes sur la version c5e32f65), fusion de `pascal` dans `main`,
+  déploiement Cloudflare Pages réussi. Cotes visibles, sols sans couleur, repères des ouvertures, cotes
+  des planches dégagées, escalier, trémie et noms des petites pièces : **validés en ligne par
+  l'utilisateur le 2026-12-13.**
+
 ### 2026-12-13 — Noms des petites pièces gardés entre leurs murs
 
 - Sur les planches, le nom d'une pièce plus large que la pièce (« WC et buanderie », « Salle de bains »,
