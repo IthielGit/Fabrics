@@ -8,6 +8,9 @@ import { planDecorations } from './planDecorations'
 import { mergeOverlays } from './planMarks'
 import type { DimensioningMode } from './types'
 
+/** Étiquettes à dessiner avec les cotes (voir `planOverlay`). */
+export type LabelSet = 'all' | 'marks' | 'none'
+
 /** En Client, les textes sont plus grands (document destiné au client, peu de cotes). */
 export const CLIENT_TEXT_FACTOR = 1.3
 
@@ -21,14 +24,20 @@ export function planOverlay(
   mode: DimensioningMode,
   labels: ExecutionLabels,
   fontMm: number,
-  /** `false` : cotes seules, sans étiquettes de pièce (plan de plafond, qui a les siennes). */
-  roomLabels = true,
+  /**
+   * Étiquettes dessinées : `all` ; `marks`, tout sauf les noms de pièces (éditeur du plan, qui a ses
+   * pastilles) ; `none`, cotes seules (plan de plafond, qui a ses propres étiquettes).
+   */
+  labelSet: LabelSet = 'all',
 ): PlanOverlay | null {
   // Flèche du nord et repère de niveau (option du plan), quel que soit le réglage « Cotation ».
   const marks = planDecorations(document, levelId, labels, fontMm)
   if (mode === 'none') return marks
   const all = levelAnnotations(document, levelId, mode, labels)
-  const annotations = roomLabels ? all : { ...all, labels: [] }
+  const annotations =
+    labelSet === 'all'
+      ? all
+      : { ...all, labels: labelSet === 'none' ? [] : all.labels.filter((label) => !label.id.startsWith('room-')) }
   return mergeOverlays(
     annotationGraphics(annotations, mode === 'client' ? fontMm * CLIENT_TEXT_FACTOR : fontMm),
     marks,
@@ -46,9 +55,9 @@ export function sheetPlanOverlay(
   mode: DimensioningMode,
   labels: ExecutionLabels,
   fontMm: number,
-  roomLabels = true,
+  labelSet: LabelSet = 'all',
 ): PlanOverlay | null {
-  return mergeOverlays(planOverlay(document, levelId, mode, labels, fontMm, roomLabels), axisGraphics(document.elements, levelId, fontMm))
+  return mergeOverlays(planOverlay(document, levelId, mode, labels, fontMm, labelSet), axisGraphics(document.elements, levelId, fontMm))
 }
 
 interface Region {

@@ -55,6 +55,18 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-13 — Repères des ouvertures et cotes comme la référence de l'utilisateur (lot 1)
+
+- Demande : les ouvertures cotées comme sur la référence (« PP: 90 x 210 », « All: 110 », hauteur sous la largeur dans les chaînes), dans les cotations **Client et Technique** (choix de l'utilisateur) ; style limité aux cotes et repères (lot 1 ; murs hachurés et tirets bleus non retenus pour l'instant).
+- Repères des ouvertures : un seul module, `src/features/dimensioning/openingLabels.ts` (sorti de `executionDimensions.ts`), utilisé par Technique et désormais par Client (`clientDimensions`). Le texte est écrit **le long du mur** (`AutoLabel.angle`, même sens de lecture que les cotes), sans gras, à 20 cm de la face du mur (45 cm avant) ; il passe de l'autre côté du mur si la place est prise (`placeLabels` tient compte de l'angle).
+- Chaîne des baies : sous la largeur d'une baie, sa hauteur (`AutoDimension.note`, `facadeChains.ts`) : « 120 » au-dessus, « 100 » en dessous ; le chiffre de la cote reste alors au-dessus.
+- Éditeur du plan : il n'écartait pas que les noms de pièces mais **toutes** les étiquettes du moteur (repères des ouvertures, escaliers, trémies…) ; il n'écarte plus que les noms de pièces (`planOverlay`, `labelSet: 'marks'`). Le plan de plafond de l'écran Vues garde `none`.
+- Couleurs dans l'éditeur, comme la référence (`DrawText.tone`) : repères et hauteurs de baies brun-rouge, cotes intérieures des pièces en bleu, le reste en noir (teintes claires sur un plan sombre). Les planches, PDF et DXF ignorent la teinte (texte noir).
+- Essai dans Chromium (maison d'exemple, application en sombre, 2D) : « 120 x 100 / All. 90 » le long du mur, « PP: 90 x 210 » tourné sur le mur vertical, chaîne « 120 » sur « 100 », cotes intérieures bleues ; Client 20 textes, Technique 65.
+- **Écart voulu de la baseline** : planches SVG Client et Exécution des plans d'exemple (`baseline/fabrics/*/sheet-client.svg`, `sheet-execution.svg`) : nouveaux repères d'ouvertures en Client, hauteurs des baies dans les chaînes, repères tournés. Métrés, DQE, IFC et exports chiffrés inchangés. Référence mise à jour dans un commit séparé.
+- Test mis à jour : « Client : pas de repère d'ouverture » devient « repère de l'ouverture comme en Technique » ; deux tests ajoutés (repère le long du mur, hauteur sous la largeur).
+- Garde 5 : le calcul du centre d'une ouverture, en double entre `facadeChains.ts` et l'ancien `executionDimensions.ts`, n'existe plus qu'une fois (`openingFrame`) ; total 1 088 → 1 087.
+
 ### 2026-12-13 — Cotes invisibles sur le plan 2D, sols sans couleur
 
 - Cotations Client et Technique invisibles dans l'éditeur du plan : les cotes prenaient la couleur du thème de l'application (`dark:text-neutral-100`, presque blanc avec l'application en sombre) alors que le plan suit son propre thème (fond blanc). Elles suivent maintenant le thème du plan (`sceneTheme`), comme les mesures de l'éditeur (`PlanDimensionsLayer.tsx`). Essai dans Chromium (application en sombre, maison d'exemple, 2D) : traits noirs (`rgb(23, 23, 23)`), 20 traits en Client, 184 en Technique.

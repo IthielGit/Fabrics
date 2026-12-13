@@ -113,7 +113,7 @@ export function sheetView(tab: SheetTab, ctx: SheetContext): SheetView {
         return levelPlanDrawing(model, level, fontMm, (font) =>
           mergeOverlays(
             // Cotes seules : les étiquettes de pièce du plafond remplacent celles de la cotation.
-            sheetPlanOverlay(document, level.id, mode, EXECUTION_LABELS, font, false),
+            sheetPlanOverlay(document, level.id, mode, EXECUTION_LABELS, font, 'none'),
             metres ? ceilingPlanOverlay(document, level.id, metres.measurements, viewsTexts.ceiling, font) : null,
           ),
         )

@@ -19,6 +19,11 @@ export interface AutoDimension {
    * cotes paires et impaires le placent de part et d'autre de la ligne pour qu'ils ne se touchent pas.
    */
   chainIndex?: number
+  /**
+   * Texte écrit sous la ligne de cote, en face du chiffre : la hauteur d'une baie sous sa largeur dans
+   * la chaîne des ouvertures (« 80 » au-dessus, « 210 » en dessous, demande du 2026-12-13).
+   */
+  note?: string
 }
 
 /** Une étiquette calculée : quelques lignes de texte centrées sur un point du plan. */
@@ -27,6 +32,8 @@ export interface AutoLabel {
   x: number
   y: number
   lines: string[]
+  /** Rotation du texte en degrés (sens des cotes, lisible) : repère d'une ouverture écrit le long de son mur. */
+  angle?: number
   /**
    * Autres emplacements possibles, par ordre de préférence, si l'étiquette en chevauche une autre
    * (voir `placeLabels`) : l'autre côté du mur pour une ouverture, plus haut ou plus bas pour une pièce.

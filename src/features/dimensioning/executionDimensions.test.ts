@@ -137,9 +137,23 @@ describe('cotes d’un niveau selon le réglage', () => {
     expect(levelAnnotations(doc, 'L0', 'none', LABELS)).toEqual({ dimensions: [], labels: [] })
   })
 
-  it('Client : nom, dimensions et surface ; pas de repère d’ouverture', () => {
+  it('Client : nom, dimensions et surface ; repère de l’ouverture comme en Technique (2026-12-13)', () => {
     const { labels } = levelAnnotations(doc, 'L0', 'client', LABELS)
-    expect(labels.map((l) => l.lines)).toEqual([['Chambre', '400 × 300', '12,00 m²']])
+    expect(labels.find((l) => l.id === 'room-r')!.lines).toEqual(['Chambre', '400 × 300', '12,00 m²'])
+    expect(labels.find((l) => l.id === 'opening-f')!.lines[0]).toBe('1200 x 1350')
+  })
+
+  it('le repère d’une ouverture est écrit le long de son mur', () => {
+    const doc2 = { elements: [box, opening('v', 'box', { segmentIndex: 1, offset: 2000 }), opening('h', 'box')], levels: [L0] }
+    const { labels } = levelAnnotations(doc2, 'L0', 'execution', LABELS)
+    expect(labels.find((l) => l.id === 'opening-v')!.angle).toBe(-90)
+    expect(labels.find((l) => l.id === 'opening-h')!.angle).toBeUndefined()
+  })
+
+  it('la hauteur d’une baie est notée sous sa largeur dans la chaîne des ouvertures', () => {
+    const { dimensions } = run([box, opening('f', 'box')])
+    const chain = dimensions.filter((d) => d.id.startsWith('facade-top-openings'))
+    expect(chain.map((d) => d.note)).toEqual([undefined, '135', undefined])
   })
 
   it('Exécution : dimensions de la fenêtre ; niveau inconnu : rien', () => {

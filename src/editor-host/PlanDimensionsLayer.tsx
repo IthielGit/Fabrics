@@ -16,6 +16,15 @@ const SCREEN_TEXT_MM = 125
  */
 const INK = { light: '#171717', dark: '#e2e8f0' } as const
 
+/**
+ * Teintes des textes, comme la référence de l'utilisateur (2026-12-13) : repères des ouvertures et
+ * hauteurs de baies en brun-rouge, cotes intérieures des pièces en bleu, le reste dans la couleur des cotes.
+ */
+const TONES = {
+  light: { mark: '#a3402a', inner: '#1d4ed8' },
+  dark: { mark: '#fdba74', inner: '#93c5fd' },
+} as const
+
 const STROKE: Record<NonNullable<DrawLine['weight']>, number> = { heavy: 1.6, cut: 1.2, normal: 1, hair: 0.6 }
 
 /**
@@ -31,7 +40,7 @@ export default function PlanDimensionsLayer({ levelId }: { levelId: string | nul
 
   const overlay = useMemo(() => {
     if (!document || !planLevelId) return null
-    return planOverlay(document, planLevelId, mode, EXECUTION_LABELS, SCREEN_TEXT_MM, false)
+    return planOverlay(document, planLevelId, mode, EXECUTION_LABELS, SCREEN_TEXT_MM, 'marks')
   }, [document, planLevelId, mode])
 
   if (!overlay || (overlay.lines.length === 0 && overlay.texts.length === 0)) return null
@@ -59,7 +68,7 @@ export default function PlanDimensionsLayer({ levelId }: { levelId: string | nul
       ))}
       {overlay.texts.map((text, index) => (
         <text
-          fill="currentColor"
+          fill={text.tone ? TONES[dark ? 'dark' : 'light'][text.tone] : 'currentColor'}
           fontSize={text.size}
           fontWeight={text.bold ? 'bold' : undefined}
           key={`t${index}`}

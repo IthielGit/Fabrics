@@ -2,13 +2,16 @@ import type { AxisElement, CanvasElement, OpeningElement, WallElement } from '..
 import { toPoints } from '../geometry/polygon'
 import type { Point } from '../geometry/viewport'
 import { wallOutlines } from '../scene/wallOutlines'
+import { formatCmValue } from '../units/format'
 import { outerBoxDimensions, wallsOuterBox } from './clientDimensions'
+import { openingFrame } from './openingLabels'
 import type { AutoDimension } from './types'
 
 /**
  * Cotes **Exécution** des façades d'un niveau (M10 ter lot B) : trois chaînes par côté du
  * bâtiment, au **nu brut** des murs (D38), de la plus proche à la plus éloignée :
- * 1. baies et trumeaux : bords des faces extérieures vues de ce côté et tableaux des ouvertures ;
+ * 1. baies et trumeaux : bords des faces extérieures vues de ce côté et tableaux des ouvertures ; sous
+ *    la largeur d'une baie, sa hauteur (« 80 » au-dessus, « 210 » en dessous, 2026-12-13) ;
  * 2. murs de refend et axes : axes des murs perpendiculaires à la façade, axes de construction ;
  * 3. longueur totale.
  * Une chaîne qui ne dirait rien de plus que la longueur totale n'est pas dessinée.
@@ -117,18 +120,13 @@ function visibleFaces(pieces: readonly FacePiece[]): Visible[] {
 
 /** Positions des tableaux (bords) d'une ouverture, le long de l'axe de son mur. */
 function openingJambs(opening: OpeningElement, wall: WallElement): [Point, Point] | null {
-  const i = opening.segmentIndex * 2
-  const [ax, ay, bx, by] = wall.points.slice(i, i + 4)
-  if (bx === undefined || by === undefined) return null
-  const length = Math.hypot(bx - ax, by - ay)
-  if (length === 0) return null
-  const dx = (bx - ax) / length
-  const dy = (by - ay) / length
+  const frame = openingFrame(opening, wall)
+  if (!frame) return null
+  const { centre: c, direction: d } = frame
   const half = opening.width / 2
-  const c = { x: ax + dx * opening.offset, y: ay + dy * opening.offset }
   return [
-    { x: c.x - dx * half, y: c.y - dy * half },
-    { x: c.x + dx * half, y: c.y + dy * half },
+    { x: c.x - d.x * half, y: c.y - d.y * half },
+    { x: c.x + d.x * half, y: c.y + d.y * half },
   ]
 }
 
@@ -141,11 +139,18 @@ function mergeTicks(values: readonly number[]): number[] {
   return result
 }
 
+/** Baie vue sur une façade : ses deux tableaux en coordonnée `u` et sa hauteur (mm). */
+export interface OpeningSpan {
+  u0: number
+  u1: number
+  height: number
+}
+
 /** Graduations des chaînes 1 et 2 d'un côté, en coordonnée `u`, bornées par l'emprise. */
 export function facadeTicks(
   elements: readonly CanvasElement[],
   side: Side,
-): { openings: number[]; walls: number[]; range: [number, number] } | null {
+): { openings: number[]; walls: number[]; range: [number, number]; spans: OpeningSpan[] } | null {
   const visible = elements.filter((el) => !el.hidden)
   const walls = visible.filter((el): el is WallElement => el.type === 'wall')
   const box = wallsOuterBox(walls)
@@ -156,19 +161,23 @@ export function facadeTicks(
   // Chaîne 1 : bords des faces vues et tableaux des ouvertures posées sur ces faces.
   const seen = visibleFaces(facePieces(walls, side))
   const chain1 = seen.flatMap((s) => [s.u0, s.u1])
+  const spans: OpeningSpan[] = []
   const wallById = new Map(walls.map((w) => [w.id, w]))
   for (const el of visible) {
     if (el.type !== 'opening') continue
     const wall = wallById.get(el.wallId)
     const jambs = wall && openingJambs(el, wall)
     if (!jambs) continue
-    for (const jamb of jambs) {
+    const onFace = jambs.map((jamb) => {
       const u = toLocal(side, jamb).u
-      const onFace = seen.some(
+      const seenHere = seen.some(
         (s) => s.piece.wallId === el.wallId && s.piece.segmentIndex === el.segmentIndex && s.u0 - TICK_MERGE <= u && u <= s.u1 + TICK_MERGE,
       )
-      if (onFace) chain1.push(u)
-    }
+      if (seenHere) chain1.push(u)
+      return seenHere ? u : null
+    })
+    const [u0, u1] = onFace
+    if (u0 !== null && u1 !== null) spans.push({ u0: Math.min(u0, u1), u1: Math.max(u0, u1), height: el.height })
   }
 
   // Chaîne 2 : axes des murs perpendiculaires à la façade (refends), axes de construction.
@@ -196,6 +205,7 @@ export function facadeTicks(
     openings: mergeTicks([...range, ...chain1.filter(inRange)]),
     walls: mergeTicks([...range, ...chain2.filter(inRange)]),
     range,
+    spans,
   }
 }
 
@@ -206,6 +216,8 @@ function chainDimensions(
   edge: number,
   offset: number,
   idPrefix: string,
+  /** Baies de la chaîne : l'intervalle qui en couvre une porte sa hauteur en note. */
+  spans: readonly OpeningSpan[] = [],
 ): AutoDimension[] {
   const result: AutoDimension[] = []
   for (let k = 0; k + 1 < ticks.length; k++) {
@@ -213,7 +225,8 @@ function chainDimensions(
     const points: [number, number, number, number] = horizontal(side)
       ? [u0, edge, u1, edge]
       : [edge, u0, edge, u1]
-    result.push({ id: `${idPrefix}-${k}`, points, offset, chainIndex: k })
+    const span = spans.find((s) => Math.abs(s.u0 - u0) <= TICK_MERGE && Math.abs(s.u1 - u1) <= TICK_MERGE)
+    result.push({ id: `${idPrefix}-${k}`, points, offset, chainIndex: k, ...(span ? { note: formatCmValue(span.height) } : {}) })
   }
   return result
 }
@@ -235,7 +248,8 @@ export function facadeChains(
     let distance = options.gap
     for (const [name, list] of [['openings', ticks.openings], ['walls', ticks.walls]] as const) {
       if (list.length <= 2) continue // rien de plus que la longueur totale
-      result.push(...chainDimensions(side, list, edge[side], outward[side] * distance, `facade-${side}-${name}`))
+      const spans = name === 'openings' ? ticks.spans : []
+      result.push(...chainDimensions(side, list, edge[side], outward[side] * distance, `facade-${side}-${name}`, spans))
       distance += options.step
     }
     const total = outerBoxDimensions(box, distance, `facade-total`).find((d) => d.id.endsWith(side))

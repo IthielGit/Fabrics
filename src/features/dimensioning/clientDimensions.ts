@@ -4,6 +4,7 @@ import { wallOutlines } from '../scene/wallOutlines'
 import type { RoomMeasure } from '../measurements/measurements'
 import { roomDimensionsText } from '../measurements/clientView'
 import { formatArea } from '../units/format'
+import { openingLabels, type OpeningLabelTexts } from './openingLabels'
 import type { AutoAnnotations, AutoDimension, AutoLabel } from './types'
 
 /**
@@ -12,6 +13,8 @@ import type { AutoAnnotations, AutoDimension, AutoLabel } from './types'
  *   faces extérieures des murs.
  * - Dans chaque pièce : son nom, ses dimensions (`4000 × 3000` pour une pièce rectangulaire ; pour
  *   une autre forme, une cote le long de chaque côté, à l'intérieur) et sa surface au sol.
+ * - Chaque ouverture : `PP: 90 x 210`, `120 x 100`, `All. 110`, comme en Technique (demande du
+ *   2026-12-13), quand les textes sont fournis.
  *
  * Les dimensions d'une pièce sont celles de son contour tel qu'il est dessiné (décision A du
  * 2026-11-12) ; la surface vient des métrés (`RoomMeasure.netArea`, trémie déduite) : cotes et
@@ -22,9 +25,11 @@ export interface ClientDimensionOptions {
   outerGap: number
   /** Distance entre un côté de pièce (forme libre) et sa cote, vers l'intérieur, en mm. */
   roomInset: number
+  /** Distance entre la face d'un mur et le repère d'une ouverture, en mm. */
+  openingLabelGap: number
 }
 
-export const DEFAULT_CLIENT_OPTIONS: ClientDimensionOptions = { outerGap: 800, roomInset: 400 }
+export const DEFAULT_CLIENT_OPTIONS: ClientDimensionOptions = { outerGap: 800, roomInset: 400, openingLabelGap: 200 }
 
 interface Box {
   minX: number
@@ -82,6 +87,8 @@ function roomSideDimensions(room: RoomElement, inset: number): AutoDimension[] {
 export function clientDimensions(
   elements: readonly CanvasElement[],
   rooms: readonly RoomMeasure[],
+  /** Textes des repères d'ouvertures ; absents : pas de repère. */
+  openingTexts?: OpeningLabelTexts,
   options: ClientDimensionOptions = DEFAULT_CLIENT_OPTIONS,
 ): AutoAnnotations {
   const visible = elements.filter((el) => !el.hidden)
@@ -107,5 +114,6 @@ export function clientDimensions(
     const bounds = { minX: Math.min(...xs), minY: Math.min(...ys), maxX: Math.max(...xs), maxY: Math.max(...ys) }
     labels.push({ id: `room-${room.id}`, x: centre.x, y: centre.y, lines, bounds })
   }
+  if (openingTexts) labels.push(...openingLabels(visible, openingTexts, options.openingLabelGap, box))
   return { dimensions, labels }
 }

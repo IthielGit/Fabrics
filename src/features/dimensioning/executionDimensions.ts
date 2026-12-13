@@ -1,6 +1,5 @@
 import type { CanvasElement, Level, WallElement } from '../../types/document'
 import { flattenPoints, polygonCentroid } from '../geometry/polygon'
-import type { Point } from '../geometry/viewport'
 import { axisAlignedRectangle, type Measurements } from '../measurements/measurements'
 import { roomDimensionsText } from '../measurements/clientView'
 import { stairFootprint } from '../stairs/stairs'
@@ -8,6 +7,7 @@ import type { StairVoid } from '../stairs/voids'
 import { formatArea, formatCmValue } from '../units/format'
 import { wallsOuterBox } from './clientDimensions'
 import { DEFAULT_FACADE_OPTIONS, facadeChains, type FacadeChainOptions } from './facadeChains'
+import { openingLabels } from './openingLabels'
 import type { AutoAnnotations, AutoDimension, AutoLabel } from './types'
 
 /**
@@ -71,7 +71,7 @@ export interface ExecutionOptions extends FacadeChainOptions {
 export const DEFAULT_EXECUTION_OPTIONS: ExecutionOptions = {
   ...DEFAULT_FACADE_OPTIONS,
   innerShift: 700,
-  openingLabelGap: 450,
+  openingLabelGap: 200,
 }
 
 /** Rectangle qui englobe une liste de points `[x1, y1, x2, y2, …]`. */
@@ -117,21 +117,6 @@ export function roomChord(
   return spans.find(([lo, hi]) => around >= lo && around <= hi) ?? spans.reduce((best, sp) => (sp[1] - sp[0] > best[1] - best[0] ? sp : best))
 }
 
-/** Centre d'une ouverture sur l'axe de son mur, et normale du mur (vecteur unitaire). */
-function openingFrame(
-  opening: { segmentIndex: number; offset: number },
-  wall: WallElement,
-): { centre: Point; normal: Point } | null {
-  const i = opening.segmentIndex * 2
-  const [ax, ay, bx, by] = wall.points.slice(i, i + 4)
-  if (bx === undefined || by === undefined) return null
-  const length = Math.hypot(bx - ax, by - ay)
-  if (length === 0) return null
-  const dx = (bx - ax) / length
-  const dy = (by - ay) / length
-  return { centre: { x: ax + dx * opening.offset, y: ay + dy * opening.offset }, normal: { x: -dy, y: dx } }
-}
-
 export function executionDimensions(
   elements: readonly CanvasElement[],
   context: ExecutionContext,
@@ -168,31 +153,8 @@ export function executionDimensions(
     }
   }
 
-  // Ouvertures : repère, baie brute « largeur / hauteur », allège. Étiquette du côté extérieur.
-  const box = wallsOuterBox(walls)
-  const middle = box ? { x: (box.minX + box.maxX) / 2, y: (box.minY + box.maxY) / 2 } : { x: 0, y: 0 }
-  const wallById = new Map(walls.map((wall) => [wall.id, wall]))
-  for (const opening of visible) {
-    if (opening.type !== 'opening') continue
-    const wall = wallById.get(opening.wallId)
-    const frame = wall && openingFrame(opening, wall)
-    if (!wall || !frame) continue
-    const { centre, normal } = frame
-    const outward = (centre.x - middle.x) * normal.x + (centre.y - middle.y) * normal.y >= 0 ? 1 : -1
-    const distance = wall.thickness / 2 + options.openingLabelGap
-    const width = Math.round(opening.width)
-    const height = Math.round(opening.height)
-    const lines = [opening.kind === 'window' ? labels.window(width, height) : labels.door(width, height)]
-    if (opening.sillHeight > 0) lines.push(labels.sill(Math.round(opening.sillHeight)))
-    result.push({
-      id: `opening-${opening.id}`,
-      x: centre.x + normal.x * distance * outward,
-      y: centre.y + normal.y * distance * outward,
-      lines,
-      // Si l'emplacement est pris : l'autre côté du mur.
-      alternatives: [{ x: centre.x - normal.x * distance * outward, y: centre.y - normal.y * distance * outward }],
-    })
-  }
+  // Ouvertures : baie brute « largeur x hauteur » et allège, le long du mur, côté extérieur.
+  result.push(...openingLabels(visible, labels, options.openingLabelGap, wallsOuterBox(walls)))
 
   // Plateformes : altitude du dessus.
   for (const platform of visible) {

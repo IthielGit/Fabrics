@@ -102,6 +102,12 @@ export interface DrawText {
   /** Catégorie pour la visibilité (M20 20.5). */
   category?: DrawCategory
   /**
+   * Teinte proposée (2026-12-13) : `mark` pour les repères des ouvertures et les hauteurs de baies,
+   * `inner` pour les cotes intérieures des pièces. L'éditeur du plan les colore (brun-rouge, bleu) ;
+   * un dessin qui l'ignore les écrit en noir.
+   */
+  tone?: 'mark' | 'inner'
+  /**
    * Masque (M20 20.5) : fond blanc sous le texte, qui cache les traits dessous (noms de pièces sur le
    * mobilier).
    */

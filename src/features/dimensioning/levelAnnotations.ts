@@ -26,7 +26,7 @@ export function levelAnnotations(
   const entry = building.levels.find((l) => l.level.id === levelId)
   if (!entry) return EMPTY
   const own = document.elements.filter((el) => el.levelId === levelId)
-  if (mode === 'client') return clientDimensions(own, entry.measurements.rooms)
+  if (mode === 'client') return clientDimensions(own, entry.measurements.rooms, labels)
   const axes = document.elements.filter((el) => el.type === 'axis' && el.levelId === undefined)
   return executionDimensions([...own, ...axes], {
     level: levels[index],

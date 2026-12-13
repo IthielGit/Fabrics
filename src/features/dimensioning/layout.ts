@@ -46,16 +46,31 @@ export const LABEL_TITLE_EM = 1.4
 export const BOLD_WIDTH = 1.15
 
 /** Hauteur d'une étiquette de `count` lignes (titre agrandi), en multiples de la hauteur du texte. */
-export function labelHeightEm(count: number): number {
-  return count === 0 ? 0 : LABEL_TITLE_EM + (count - 1) * LINE_HEIGHT_EM
+export function labelHeightEm(count: number, plain = false): number {
+  if (count === 0) return 0
+  return plain ? count * LINE_HEIGHT_EM : LABEL_TITLE_EM + (count - 1) * LINE_HEIGHT_EM
 }
 
-/** Rectangle occupé par une étiquette centrée en (x, y), en mm (titre en gras agrandi compris). */
-export function labelBox(lines: readonly string[], x: number, y: number, fontMm: number): LabelBox {
-  const widths = lines.map((line, i) => textWidth(line, fontMm) * (i === 0 ? LABEL_TITLE_EM * BOLD_WIDTH : 1))
+/**
+ * Étiquette sans titre (toutes ses lignes à la taille des cotes, sans gras) : repère d'une ouverture,
+ * comme « PP: 90 x 210 » sur la référence de l'utilisateur (2026-12-13).
+ */
+export function isPlainLabel(id: string): boolean {
+  return id.startsWith('opening-')
+}
+
+/**
+ * Rectangle occupé par une étiquette centrée en (x, y), en mm (titre en gras agrandi compris, sauf
+ * étiquette `plain`) ; tournée de `angle` degrés, le rectangle qui l'englobe.
+ */
+export function labelBox(lines: readonly string[], x: number, y: number, fontMm: number, angle = 0, plain = false): LabelBox {
+  const widths = lines.map((line, i) => textWidth(line, fontMm) * (i === 0 && !plain ? LABEL_TITLE_EM * BOLD_WIDTH : 1))
   const width = Math.max(0, ...widths) + fontMm * 0.4
-  const height = labelHeightEm(lines.length) * fontMm + fontMm * 0.2
-  return { minX: x - width / 2, minY: y - height / 2, maxX: x + width / 2, maxY: y + height / 2 }
+  const height = labelHeightEm(lines.length, plain) * fontMm + fontMm * 0.2
+  const a = (angle * Math.PI) / 180
+  const w = Math.abs(width * Math.cos(a)) + Math.abs(height * Math.sin(a))
+  const h = Math.abs(width * Math.sin(a)) + Math.abs(height * Math.cos(a))
+  return { minX: x - w / 2, minY: y - h / 2, maxX: x + w / 2, maxY: y + h / 2 }
 }
 
 function overlapArea(a: LabelBox, b: LabelBox): number {
@@ -96,6 +111,15 @@ export function dimensionObstacles(dimensions: readonly AutoDimension[], fontMm:
     const vertical = Math.abs(textAngle) > 45
     const [hw, hh] = vertical ? [h / 2, w / 2] : [w / 2, h / 2]
     boxes.push({ minX: cx - hw, maxX: cx + hw, minY: cy - hh, maxY: cy + hh })
+    if (dimension.note) {
+      // Hauteur de la baie, sous la ligne, en face du chiffre.
+      const noteLift = fontMm * (ROW_LIFT_EM.below + 0.4)
+      const nx = center.x + Math.sin(a) * noteLift
+      const ny = center.y - Math.cos(a) * noteLift
+      const nw = textWidth(dimension.note, fontMm) + fontMm * 0.3
+      const [nhw, nhh] = vertical ? [h / 2, nw / 2] : [nw / 2, h / 2]
+      boxes.push({ minX: nx - nhw, maxX: nx + nhw, minY: ny - nhh, maxY: ny + nhh })
+    }
   }
   return boxes
 }
@@ -135,7 +159,7 @@ export function placeLabels(
     let best = candidates[0]
     let bestScore = Infinity
     for (const [index, candidate] of candidates.entries()) {
-      const box = labelBox(label.lines, candidate.x, candidate.y, fontMm)
+      const box = labelBox(label.lines, candidate.x, candidate.y, fontMm, label.angle, isPlainLabel(label.id))
       const hits = [...placed, ...obstacles].reduce((sum, other) => sum + overlapArea(box, other), 0)
       const out = outsideArea(box, label.bounds)
       // Une sortie de la pièce pèse plus lourd qu'un léger chevauchement ; l'éloignement départage.
@@ -146,7 +170,7 @@ export function placeLabels(
       }
       if (hits === 0 && out === 0) break
     }
-    placed.push(labelBox(label.lines, best.x, best.y, fontMm))
+    placed.push(labelBox(label.lines, best.x, best.y, fontMm, label.angle, isPlainLabel(label.id)))
     const { alternatives: _alternatives, bounds: _bounds, ...rest } = label
     void _alternatives
     void _bounds
