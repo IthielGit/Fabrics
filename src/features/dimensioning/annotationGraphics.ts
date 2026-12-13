@@ -50,6 +50,9 @@ function segmentHitsBox(seg: Segment, box: TextBox): boolean {
 
 type Row = keyof typeof ROW_LIFT_EM
 
+/** Rangs d'une chaîne retournée : l'image de `ROW_LIFT_EM` de l'autre côté de la ligne (le texte monte depuis sa ligne de base). */
+const FLIPPED_LIFT_EM: Record<Row, number> = { above: ROW_LIFT_EM.below, above2: ROW_LIFT_EM.below - 1.2, below: ROW_LIFT_EM.above }
+
 export function annotationGraphics(annotations: AutoAnnotations, fontMm: number): PlanOverlay {
   const lines: DrawLine[] = []
   const texts: DrawText[] = []
@@ -80,13 +83,24 @@ export function annotationGraphics(annotations: AutoAnnotations, fontMm: number)
     return geometry
   })
 
+  // Cotes des façades (`facade-…`) : chiffres à l'extérieur, hauteurs des baies du côté du bâtiment. En bas
+  // et à droite du plan, « au-dessus » (sens de lecture) regarde le bâtiment : toutes les chaînes de ce
+  // côté sont retournées, pour que leurs chiffres ne se rencontrent pas.
+  const flipped = annotations.dimensions.map((dimension, owner) => {
+    const geometry = geometries[owner]
+    if (!geometry || !dimension.id.startsWith('facade-')) return false
+    const a = (geometry.textAngle * Math.PI) / 180
+    const sign = dimension.offset < 0 ? 1 : -1 // côté du bâtiment : à l'opposé du décalage
+    return Math.sin(a) * geometry.normal.x * sign - Math.cos(a) * geometry.normal.y * sign > 0
+  })
+
   // Texte d'une cote sur un rang (au-dessus, plus haut, en dessous), décalé de `shift` le long de la cote.
   const textAt = (owner: number, row: Row, shift: number, text: string): DrawText | null => {
     const geometry = geometries[owner]
     if (!geometry) return null
     const { center, textAngle, direction } = geometry
     const a = (textAngle * Math.PI) / 180
-    const lift = fontMm * ROW_LIFT_EM[row]
+    const lift = fontMm * (flipped[owner] ? FLIPPED_LIFT_EM : ROW_LIFT_EM)[row]
     const dimension = annotations.dimensions[owner]
     return {
       x: center.x + direction.x * shift + Math.sin(a) * lift,
