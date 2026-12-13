@@ -69,7 +69,9 @@ L'utilisateur part de zéro sur VS Code. Il ne lit pas forcément le code.
    **Le travail se fait sur la branche `pascal`** : commit puis `git push origin pascal` à la fin
    de chaque tâche réussie. **`main` est la version officielle en ligne** : chaque push sur `main`
    redéploie la production (Cloudflare Pages). On ne fusionne `pascal` dans `main` (puis push)
-   **qu'avec l'accord explicite de l'utilisateur**, après un `npm run check:all` réussi ; jamais de
+   **qu'avec l'accord explicite de l'utilisateur**, après un `npm run check:all` réussi, complet ou en
+   reprise (`-- --reprise` : ne refait que les étapes en échec et celles dont les fichiers vérifiés ont
+   changé depuis leur dernier succès, choix de l'utilisateur du 2026-12-13) ; jamais de
    commit direct sur `main`. Pas d'autre branche de fonctionnalité ni de worktree.
    (Le nom de la branche `pascal` est historique : M17 → M24 mis en production le 2026-12-04.)
 6. **Dépendances.** N'utilise que les bibliothèques listées dans `docs/02-ARCHITECTURE.md`. Les
@@ -160,7 +162,8 @@ npm test         # Vitest (à partir du jalon M1)
 # À partir de M17 :
 npm run test:modules  # tests des modules packages/* et plugins/* (Vitest, comparés à leur référence)
 npm run check:all     # tout : build, lint, tests, références, doublons
-npm run check:all -- --sans-modules  # tout sauf les tests des modules (5 min) ; check:all complet avant une mise en ligne
+npm run check:all -- --sans-modules  # tout sauf les tests des modules (5 min)
+npm run check:all -- --reprise  # seulement les étapes en échec ou dont les fichiers ont changé (suffit avant une mise en ligne)
 ```
 
 ## Définition de « terminé » pour une tâche
