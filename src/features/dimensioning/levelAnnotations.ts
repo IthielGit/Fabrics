@@ -1,7 +1,8 @@
 import type { CanvasElement, FabricsDocument, WallElement } from '../../types/document'
 import { computeBuildingMeasurements } from '../measurements/measurements'
+import { roomAreaModeOf } from '../measurements/roomArea'
 import { collectStairVoids } from '../stairs/voids'
-import { clientDimensions } from './clientDimensions'
+import { clientDimensions, DEFAULT_CLIENT_OPTIONS } from './clientDimensions'
 import { executionDimensions, type ExecutionLabels } from './executionDimensions'
 import type { AutoAnnotations, DimensioningMode } from './types'
 
@@ -28,7 +29,7 @@ export function wallObstacles(elements: readonly CanvasElement[]): NonNullable<A
  * Les axes de construction (sans niveau) servent à la chaîne 2 des façades.
  */
 export function levelAnnotations(
-  document: Pick<FabricsDocument, 'elements' | 'levels'>,
+  document: Pick<FabricsDocument, 'elements' | 'levels'> & Partial<Pick<FabricsDocument, 'plan'>>,
   levelId: string,
   mode: DimensioningMode,
   labels: ExecutionLabels,
@@ -42,7 +43,10 @@ export function levelAnnotations(
   if (!entry) return EMPTY
   const own = document.elements.filter((el) => el.levelId === levelId)
   const obstacles = wallObstacles(own)
-  if (mode === 'client') return { ...clientDimensions(own, entry.measurements.rooms, labels), obstacles }
+  const areaMode = roomAreaModeOf(document.plan)
+  if (mode === 'client') {
+    return { ...clientDimensions(own, entry.measurements.rooms, labels, { ...DEFAULT_CLIENT_OPTIONS, areaMode }), obstacles }
+  }
   const axes = document.elements.filter((el) => el.type === 'axis' && el.levelId === undefined)
   const execution = executionDimensions([...own, ...axes], {
     level: levels[index],
@@ -50,6 +54,7 @@ export function levelAnnotations(
     measurements: entry.measurements,
     voids: collectStairVoids(document.elements, document.levels).filter((v) => v.levelId === levelId),
     labels,
+    areaMode,
   })
   return { ...execution, obstacles }
 }

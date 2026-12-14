@@ -1,7 +1,8 @@
-import type { CanvasElement, Level, WallElement } from '../../types/document'
+import type { CanvasElement, Level, RoomAreaMode, WallElement } from '../../types/document'
 import { flattenPoints, polygonCentroid } from '../geometry/polygon'
 import { axisAlignedRectangle, type Measurements } from '../measurements/measurements'
 import { roomDimensionsText } from '../measurements/clientView'
+import { DEFAULT_ROOM_AREA_MODE, roomAreaIn, roomAreas } from '../measurements/roomArea'
 import { stairFootprint } from '../stairs/stairs'
 import type { StairVoid } from '../stairs/voids'
 import { formatArea, formatCmValue } from '../units/format'
@@ -59,6 +60,8 @@ export interface ExecutionContext {
   /** Trémies qui percent ce niveau. */
   voids: readonly StairVoid[]
   labels: ExecutionLabels
+  /** Convention de la surface des pièces (M24 ter A1) ; absente : intérieur. */
+  areaMode?: RoomAreaMode
 }
 
 export interface ExecutionOptions extends FacadeChainOptions {
@@ -149,7 +152,7 @@ export function executionDimensions(
       id: `room-${room.id}`,
       x: centre.x,
       y: centre.y,
-      lines: [room.name, formatArea(measure.netArea)],
+      lines: [room.name, formatArea(roomAreaIn(roomAreas(measure, room), context.areaMode ?? DEFAULT_ROOM_AREA_MODE))],
       bounds: pointsBox(room.points),
     })
     for (const direction of ['horizontal', 'vertical'] as const) {

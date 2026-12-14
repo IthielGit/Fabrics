@@ -16,7 +16,7 @@ import { parseLength } from '../../units/format'
 import type { CanvasElement, FabricsDocument, Level } from '../../../types/document'
 import { BASE, house01, house02, planDocument, spec } from './fixtureDocuments'
 import { settleScene } from '../settle'
-import { readPlan } from '../view/planReading'
+import { readPlan, withoutReadingView } from '../view/planReading'
 import { DuplicateElementIdError, fabricsToScene } from './fromFabrics'
 
 const m2 = (mm2: number) => Math.round(mm2 / 1e4) / 100
@@ -33,7 +33,7 @@ describe('HOUSE-01 passé par la scène Fabrics', () => {
   const { measurements: m } = computeBuildingMeasurements(doc).levels[0]
 
   it('garde le plan à l’identique', () => {
-    expect(doc).toStrictEqual(house01())
+    expect(withoutReadingView(doc)).toStrictEqual(house01())
   })
 
   it('pièces : surfaces et périmètres', () => {
@@ -100,7 +100,7 @@ describe('HOUSE-02 passé par la scène Fabrics', () => {
   const level = (name: string) => building.levels.find((l) => l.level.name === name)!.measurements
 
   it('garde le plan à l’identique', () => {
-    expect(doc).toStrictEqual(house02())
+    expect(withoutReadingView(doc)).toStrictEqual(house02())
   })
 
   it.each(['Rez-de-chaussée', 'Étage 1'])('%s : murs, ouvertures et pièces', (name) => {

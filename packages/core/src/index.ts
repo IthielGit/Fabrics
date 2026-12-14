@@ -947,6 +947,12 @@ export {
 } from './store/use-live-terrain'
 export { default as useLiveTransforms, type LiveTransform } from './store/use-live-transforms'
 export {
+  default as useRoomAreas,
+  type RoomAreaShown,
+  roomAreaShown,
+  useRoomAreaShown,
+} from './store/use-room-areas'
+export {
   type ApplySceneSnapshotOptions,
   acquireSceneReadOnlyLease,
   applySceneOperationPatch,

@@ -6,6 +6,7 @@ import {
   computeMeasurements,
 } from '../../features/measurements/measurements'
 import { buildCeilingTable, cellText } from '../../features/measurements/tables'
+import { ROOM_AREA_MODES, roomAreaIn, roomAreaModeOf, roomAreaReadings, type RoomAreas } from '../../features/measurements/roomArea'
 import { type MetresWarning, isBlockingWarning, isSurfaceWarning, metresWarnings } from '../../features/measurements/warnings'
 import { formatArea, formatLength, formatVolume } from '../../features/units/format'
 import { t } from '../../i18n/t'
@@ -22,6 +23,7 @@ import QuantitiesSection from './QuantitiesSection'
 import TakeoffRulesSection from './TakeoffRulesSection'
 import WallLayersTable from './WallLayersTable'
 import MeasureTable from './MeasureTable'
+import RoomAreaModeSelector from './RoomAreaModeSelector'
 
 /** Les points à vérifier ont leur onglet « Contrôles » : ici, seulement leur nombre et un bouton. */
 function SurfaceWarnings({ warnings, onOpenControls }: { warnings: readonly MetresWarning[]; onOpenControls?: () => void }) {
@@ -67,6 +69,8 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
   const elements = useEditorStore((state) => state.project?.document.elements)
   const levels = useEditorStore((state) => state.project?.document.levels)
   const sceneQuantities = useEditorStore((state) => state.project?.document.sceneQuantities)
+  // Convention de surface du projet (M24 ter A1) : la même que l'étiquette des pièces sur le plan.
+  const areaMode = useEditorStore((state) => roomAreaModeOf(state.project?.document.plan))
   const activeLevelId = useActivePlanLevelId()
   const selectedIds = useEditorStore((state) => state.selectedIds)
   const setSelection = useEditorStore((state) => state.setSelection)
@@ -89,6 +93,12 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
     [deferredElements, deferredLevels, building],
   )
 
+  // Les trois surfaces de chaque pièce, par le calcul unique (`roomArea.ts`) que lisent aussi les étiquettes.
+  const roomAreasById = useMemo(
+    () => new Map(roomAreaReadings(building, deferredElements ?? []).map((reading) => [reading.roomId, reading.areas])),
+    [building, deferredElements],
+  )
+
   if (!isPlan) return null
   const active = building.levels.find((entry) => entry.level.id === activeLevelId)
   const measurements = active?.measurements ?? computeMeasurements([])
@@ -97,6 +107,11 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
   const ceilingTable = active
     ? buildCeilingTable({ ...building, levels: [active] }, measurementsCsvTexts.ceilings)
     : null
+  const areasOf = (roomId: string): RoomAreas =>
+    roomAreasById.get(roomId) ?? { interior: 0, axis: 0, habitable: 0 }
+  const roomAreaTotals = Object.fromEntries(
+    ROOM_AREA_MODES.map((mode) => [mode, rooms.reduce((sum, room) => sum + areasOf(room.id)[mode], 0)]),
+  ) as RoomAreas
   const levelWarnings = surfaceWarnings.filter((w) => 'levelId' in w && w.levelId === activeLevelId)
   // Le niveau affiché est vide : on le dit ; le CSV, lui, couvre tout le bâtiment.
   const isEmpty =
@@ -267,6 +282,8 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
         </div>
       )}
 
+      {rooms.length > 0 && <RoomAreaModeSelector mode={areaMode} totals={roomAreaTotals} />}
+
       {rooms.length > 0 && (
         <MeasureTable
           className="mt-3"
@@ -282,7 +299,7 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
               <Fragment key={room.id}>
                 <tr onClick={() => setSelection([room.id])} className={rowClass(room.id)}>
                   <td className="max-w-24 truncate px-1 py-1">{room.name}</td>
-                  <td className={NUMBER}>{formatArea(room.area)}</td>
+                  <td className={NUMBER}>{formatArea(roomAreaIn(areasOf(room.id), areaMode))}</td>
                   <td className={NUMBER}>{formatLength(room.perimeter)}</td>
                 </tr>
                 {room.voidArea > 0 && (
@@ -306,13 +323,13 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
           <tfoot>
             <tr className="border-t border-slate-300 font-semibold">
               <td className="px-1 py-1">{t('measurements.total')}</td>
-              <td className={NUMBER}>{formatArea(totals.roomArea)}</td>
+              <td className={NUMBER}>{formatArea(roomAreaTotals[areaMode])}</td>
               <td />
             </tr>
           </tfoot>
         </MeasureTable>
       )}
-      {rooms.length > 0 && <p className="mt-1 text-xs text-slate-500">{t('measurements.areaNote')}</p>}
+      {rooms.length > 0 && <p className="mt-1 text-xs text-slate-500">{t(`measurements.areaNote.${areaMode}`)}</p>}
       {ceilingTable && (
         <div className="mt-3 overflow-x-auto">
           <table className="w-full text-sm">

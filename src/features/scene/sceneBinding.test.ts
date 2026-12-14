@@ -6,6 +6,7 @@ import { legacyPlanScene } from './migrate/legacyPlan'
 import { onModelChanged } from './modelEvents'
 import { SceneBinding, type SceneHost } from './sceneBinding'
 import { readScene } from './yScene'
+import { withoutReadingView } from './view/planReading'
 
 const NOW = new Date('2026-11-18T00:00:00Z')
 
@@ -55,7 +56,9 @@ describe('SceneBinding : la scène Fabrics est le document', () => {
   it('écrit la scène du plan dans le Y.Doc à l’ouverture, sans changer ce qu’affiche l’éditeur', () => {
     const doc = example()
     const { editor, binding } = solo(doc)
-    expect(editor.document).toBe(doc) // pièces tracées sur les faces : vue identique, aucun réaffichage
+    // Pièces tracées sur les faces : plan identique ; la vue ajoute seulement la zone et le contour à l'axe
+    // de chaque pièce (M24 ter A1), d'où un seul réaffichage à l'ouverture d'un plan d'avant la scène.
+    expect(withoutReadingView(editor.document)).toStrictEqual(doc)
     const scene = readScene(binding.ydoc)!
     expect(Object.keys(scene.nodes).length).toBeGreaterThan(doc.elements.length)
     expect(scene.nodes[`wall_${firstWall(doc).id}__0`]).toBeDefined()
@@ -91,7 +94,7 @@ describe('SceneBinding : la scène Fabrics est le document', () => {
     binding.undo() // annule la modification
     expect(editor.document.elements.find((el) => el.id === 'nouveau-mur')).toMatchObject({ points: [0, 0, 3000, 0] })
     binding.undo() // annule l'ajout
-    expect(editor.document).toStrictEqual(original)
+    expect(withoutReadingView(editor.document)).toStrictEqual(withoutReadingView(original))
     expect(Object.keys(readScene(binding.ydoc)!.nodes).some((id) => id.includes('nouveau-mur'))).toBe(false)
 
     binding.redo()

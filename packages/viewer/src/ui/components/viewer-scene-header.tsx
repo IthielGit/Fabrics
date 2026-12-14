@@ -5,7 +5,9 @@ import {
   type EditorI18n,
   sceneRegistry,
   useLocale,
+  roomAreaShown,
   useEditorI18n,
+  useRoomAreas,
   useScene,
 } from '@fabrics/core'
 import { ArrowLeft, ChevronRight, Layers } from 'lucide-react'
@@ -93,6 +95,8 @@ export const ViewerSceneHeader = ({
   const selection = useViewer((s) => s.selection)
   const focusedUnitId = useViewer((s) => s.focusedUnitId)
   const unit = useViewer((s) => s.unit)
+  // Surface d'une pièce : celle fournie par l'application, dans la convention du projet (M24 ter A1).
+  const roomAreas = useRoomAreas((s) => s.byZone)
 
   const crumbs = useMemo(
     () =>
@@ -282,7 +286,9 @@ export const ViewerSceneHeader = ({
                               />
                               <span className="min-w-0 flex-1 truncate">{row.label}</span>
                               <span className="shrink-0 font-mono text-[11px] text-muted-foreground tabular-nums">
-                                {formatRoomArea(row.areaM2, unit, locale)}
+                                {section.kind === 'units'
+                                  ? formatRoomArea(row.areaM2, unit, locale)
+                                  : formatRoomArea(roomAreaShown(roomAreas, row.id, row.areaM2).area, unit, locale)}
                               </span>
                             </button>
                           )

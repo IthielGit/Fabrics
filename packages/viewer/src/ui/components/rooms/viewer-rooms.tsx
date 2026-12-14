@@ -16,7 +16,7 @@ import { useShallow } from 'zustand/react/shallow'
 import { SelectionCallout } from '../../../components/viewer/selection-callout'
 import { sectionActive } from '../../../lib/section'
 import useViewer from '../../../store/use-viewer'
-import { formatRoomArea } from '../../lib/room-area'
+import { useRoomAreaText } from '../../lib/room-area'
 import { resolveRoomAssemblyHeights } from '../../lib/room-assembly-overlay'
 import { describeZoneOutline, type RoomSelectionRecord } from '../../lib/room-selection'
 import {
@@ -231,6 +231,7 @@ function ViewerRoomCallout({
     const { selection, setSelection } = useViewer.getState()
     if (selection.zoneId === entry.zoneId) setSelection({ zoneId: null })
   }, [entry.zoneId])
+  const areaText = useRoomAreaText(entry.zoneId, entry.area, unit, locale)
   if (!label) return null
   return (
     <SelectionCallout
@@ -238,7 +239,7 @@ function ViewerRoomCallout({
       anchor={label.position}
       object={level}
       onDismiss={dismiss}
-      subtitle={formatRoomArea(entry.area, unit, locale)}
+      subtitle={areaText}
       title={name}
     />
   )

@@ -6,6 +6,7 @@ import MeasurementsPanel from '../components/editor/MeasurementsPanel'
 import Notice from '../components/editor/Notice'
 import { useT } from '../i18n/useT'
 import { useEditorStore } from '../stores/editorStore'
+import { useRoomAreaBridge } from './useRoomAreaBridge'
 import { useViewsStore } from '../stores/viewsStore'
 import './bootstrap'
 import PlanCommentsTab from './PlanCommentsTab'
@@ -39,6 +40,8 @@ export default function PlanReadOnly({ banner, history = false, canName = false,
   const projectName = useEditorStore((state) => state.project?.name ?? '')
   const scene = useEditorStore((state) => state.project?.scene ?? null) as unknown as SceneGraph | null
   const viewsOpen = useViewsStore((state) => state.open)
+  // Étiquettes des pièces : la surface des Métrés, dans la convention du projet (M24 ter A1).
+  useRoomAreaBridge(true)
 
   useEffect(() => {
     document.body.classList.add('dark', 'editor-tokens')

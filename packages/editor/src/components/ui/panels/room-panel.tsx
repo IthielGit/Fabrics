@@ -17,7 +17,7 @@ import { type KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from 
 import { startCeilingEdit } from '../../../lib/ceiling-edit-session'
 import { resolveOverlayPolicy } from '../../../lib/interaction/overlay-policy'
 import { finishScriptCode } from '../../../lib/geometry-script/finish-scripts'
-import { formatAreaLabel, formatLinearMeasurement } from '@fabrics/core'
+import { formatAreaLabel, formatLinearMeasurement, useRoomAreaShown } from '@fabrics/core'
 import { addMezzanineStairs } from '../../../lib/mezzanine-stairs'
 import { roomFloorBase, roomRelativeFloorHeight } from '../../../lib/room-construction-commands'
 import { mezzanineElevationBounds } from '../../../lib/room-handle-drag'
@@ -168,6 +168,10 @@ export function OpenRoomPanel({ zoneId, onClose }: { zoneId: string; onClose: ()
   const name = useScene((state) => state.nodes[zoneId as AnyNodeId]?.name ?? '')
   const unit = useViewer((s) => s.unit)
   const zone = nodes[zoneId as AnyNodeId]
+  const openArea = useRoomAreaShown(
+    zoneId,
+    zone?.type === 'zone' ? area([{ outer: zone.polygon, holes: zone.holes }]) : 0,
+  )
   if (zone?.type !== 'zone') return null
   return (
     <PanelWrapper
@@ -195,7 +199,7 @@ export function OpenRoomPanel({ zoneId, onClose }: { zoneId: string; onClose: ()
           {i18n._({
             id: 'editor.panels.roomPanel.openRoomArea',
             message: '{area} · Close its walls to build its floor and ceiling.',
-            values: { area: formatAreaLabel(area([{ outer: zone.polygon, holes: zone.holes }]), unit, 2) },
+            values: { area: formatAreaLabel(openArea.area, unit, 2) },
           })}
         </p>
         <RoomUnitRow zoneId={zoneId} />
@@ -413,8 +417,10 @@ function RoomStats({ room }: { room: RoomSelectionRecord }) {
       ? [zone.polygon, ...(zone.holes ?? [])].reduce((sum, ring) => sum + ringPerimeter(ring), 0)
       : 0
   const { height } = roomInsideHeight(room, nodes)
+  // Surface fournie par l'application dans la convention du projet (M24 ter A1), comme l'étiquette.
+  const shown = useRoomAreaShown(room.zoneId, room.area)
   const stats = [
-    { label: i18n._({ id: 'editor.panels.roomPanel.area', message: 'Area' }), value: formatAreaLabel(room.area, unit, 2) },
+    { label: i18n._({ id: 'editor.panels.roomPanel.area', message: 'Area' }), value: `${formatAreaLabel(shown.area, unit, 2)}${shown.convention ? ` · ${shown.convention}` : ''}` },
     { label: i18n._({ id: 'editor.panels.roomPanel.perimeter', message: 'Perimeter' }), value: formatLinearMeasurement(perimeter, unit, metricNotation) },
     {
       label: i18n._({ id: 'editor.panels.roomPanel.height', message: 'Height' }),

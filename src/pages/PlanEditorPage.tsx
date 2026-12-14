@@ -35,6 +35,7 @@ import { setPlanFocusHost } from '../components/editor/warningActions'
 import { showOnScenePlan } from '../editor-host/showOnPlan'
 import { saveFromEditor, sceneForEditor, usePlanSceneSync } from '../editor-host/planSceneSync'
 import { useDimensioningBridge } from '../editor-host/useDimensioningBridge'
+import { useRoomAreaBridge } from '../editor-host/useRoomAreaBridge'
 
 // Façades, coupes et planche : chargées quand on ouvre les Vues (lot Performance).
 const ViewsScreen = lazy(() => import('../components/views/ViewsScreen'))
@@ -90,6 +91,7 @@ export default function PlanEditorPage({ isOwner = true }: { isOwner?: boolean }
   useComments(projectId, ready)
   // Cotation de Fabrics ↔ plan de Fabrics ; « Voir sur le plan » cadre la vue de Fabrics (2026-11-30).
   useDimensioningBridge(ready)
+  useRoomAreaBridge(ready)
   useEffect(() => (ready ? setPlanFocusHost(showOnScenePlan) : undefined), [ready])
   const handleThumbnail = usePlanThumbnail(projectId, ready)
   const viewsOpen = useViewsStore((state) => state.open)

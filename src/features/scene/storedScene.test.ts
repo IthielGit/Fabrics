@@ -11,7 +11,7 @@ import { isSceneDocument, toStoredDocument } from './storedScene'
 // Conversions chargées à la demande par `storedScene` (lot Performance 2) : préchargées ici pour que
 // leur premier chargement ne compte pas dans le délai d'un test.
 import './sceneBinding'
-import './view/planReading'
+import { withoutReadingView } from './view/planReading'
 
 const idb = new Map<string, unknown>()
 vi.mock('idb-keyval', () => ({
@@ -49,7 +49,7 @@ describe('enregistrement d’un projet Plan (scène Fabrics)', () => {
     const project = create(NOW)
     const row = JSON.parse(JSON.stringify((await projectToRow(project))))
     const reopened = (await migrateProject(rowToStoredProject({ ...row, updated_at: row.created_at })))
-    expect(reopened.document).toStrictEqual(project.document)
+    expect(withoutReadingView(reopened.document)).toStrictEqual(withoutReadingView(project.document))
     expect(reopened.scene).toBeDefined()
     expect(computeBuildingMeasurements(reopened.document)).toStrictEqual(computeBuildingMeasurements(project.document))
   })
@@ -59,13 +59,13 @@ describe('enregistrement d’un projet Plan (scène Fabrics)', () => {
     const old = createExamplePlanProject(NOW)
     idb.set(`project:${old.id}`, structuredClone(old)) // ancien format : document Fabrics
     const opened = await repo.get(old.id)
-    expect(opened!.document).toStrictEqual(old.document)
+    expect(withoutReadingView(opened!.document)).toStrictEqual(withoutReadingView(old.document))
     expect(opened!.scene).toBeUndefined()
 
     await repo.save(opened!)
     expect(isSceneDocument((idb.get(`project:${old.id}`) as { document: unknown }).document)).toBe(true)
     const reopened = await repo.get(old.id)
-    expect(reopened!.document).toStrictEqual(old.document)
+    expect(withoutReadingView(reopened!.document)).toStrictEqual(withoutReadingView(old.document))
     expect(computeBuildingMeasurements(reopened!.document)).toStrictEqual(computeBuildingMeasurements(old.document))
   })
 
@@ -86,15 +86,15 @@ describe('enregistrement d’un projet Plan (scène Fabrics)', () => {
     await repo.save(copy)
     const reopened = (await repo.get(copy.id))!
     expect(reopened.id).not.toBe(plan.id)
-    expect(reopened.document).toStrictEqual(plan.document)
+    expect(withoutReadingView(reopened.document)).toStrictEqual(withoutReadingView(plan.document))
     expect(reopened.scene).toStrictEqual(plan.scene)
   })
 
   it('une version enregistrée (ancien ou nouveau format) s’affiche par sa vue', async () => {
     const plan = createExamplePlanProject(NOW)
     const sceneVersion = JSON.parse(JSON.stringify((await toStoredDocument(plan))))
-    expect((await migrateDocument(sceneVersion))).toStrictEqual(plan.document)
-    expect((await migrateDocument(structuredClone(plan.document)))).toStrictEqual(plan.document)
+    expect(withoutReadingView(await migrateDocument(sceneVersion))).toStrictEqual(plan.document)
+    expect(withoutReadingView(await migrateDocument(structuredClone(plan.document)))).toStrictEqual(plan.document)
   })
 
   it('un document plus récent que cette version de Fabrics est refusé proprement', async () => {

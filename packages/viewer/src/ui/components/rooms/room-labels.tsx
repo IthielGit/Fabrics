@@ -48,7 +48,7 @@ import {
   updateSectionPlane,
 } from '../../../lib/section'
 import useViewer from '../../../store/use-viewer'
-import { formatRoomArea } from '../../lib/room-area'
+import { useRoomAreaText } from '../../lib/room-area'
 import type { RoomSelectionRecord } from '../../lib/room-selection'
 import { LocalizedHtml } from '../localized-html'
 
@@ -1077,11 +1077,11 @@ export function RoomPillChip({
 }) {
   const unit = useViewer((s) => s.unit)
   const locale = useLocale()
-  const areaLabel = formatRoomArea(areaM2, unit, locale)
+  const areaLabel = useRoomAreaText(zoneId, areaM2, unit, locale)
   // biome-ignore lint/correctness/useExhaustiveDependencies: A dot's border box does not resize when its hidden text changes.
   useLayoutEffect(() => {
     if (elements instanceof PillElements) elements.measure(zoneId)
-  }, [areaM2, elements, locale, name, unit, zoneId])
+  }, [areaLabel, elements, locale, name, unit, zoneId])
   const register = useCallback(
     (element: HTMLElement | null) => {
       if (element) elements.set(zoneId, element)
@@ -1134,6 +1134,7 @@ export function RoomPillDetail({
 }) {
   const unit = useViewer((s) => s.unit)
   const locale = useLocale()
+  const areaLabel = useRoomAreaText(zoneId, areaM2, unit, locale)
   return (
     <div
       aria-hidden
@@ -1141,7 +1142,7 @@ export function RoomPillDetail({
       data-room-label-detail={zoneId}
       data-room-label-view={view}
     >
-      <LabelParts areaLabel={formatRoomArea(areaM2, unit, locale)} full name={name} />
+      <LabelParts areaLabel={areaLabel} full name={name} />
     </div>
   )
 }

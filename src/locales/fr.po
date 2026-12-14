@@ -17193,8 +17193,44 @@ msgstr "Bois"
 msgid "fabrics.measurements.area"
 msgstr "Surface"
 
-msgid "fabrics.measurements.areaNote"
-msgstr "Surfaces mesurées sur le contour tracé."
+msgid "fabrics.measurements.areaMode.axis"
+msgstr "Axe des murs"
+
+msgid "fabrics.measurements.areaMode.habitable"
+msgstr "Habitable"
+
+msgid "fabrics.measurements.areaMode.hint.axis"
+msgstr "Surface jusqu'au milieu des murs. Utile pour comparer à un plan coté à l'axe."
+
+msgid "fabrics.measurements.areaMode.hint.habitable"
+msgstr "Sol intérieur, sans les trémies ni les parties sous 180 cm de hauteur."
+
+msgid "fabrics.measurements.areaMode.hint.interior"
+msgstr "Sol entre les faces des murs, sans les trémies d'escalier."
+
+msgid "fabrics.measurements.areaMode.interior"
+msgstr "Intérieur"
+
+msgid "fabrics.measurements.areaMode.label"
+msgstr "Convention de surface des pièces"
+
+msgid "fabrics.measurements.areaMode.short.axis"
+msgstr "axe"
+
+msgid "fabrics.measurements.areaMode.short.habitable"
+msgstr "hab."
+
+msgid "fabrics.measurements.areaMode.short.interior"
+msgstr "int."
+
+msgid "fabrics.measurements.areaNote.axis"
+msgstr "Surfaces à l'axe des murs, comme sur l'étiquette des pièces du plan."
+
+msgid "fabrics.measurements.areaNote.habitable"
+msgstr "Surfaces habitables, comme sur l'étiquette des pièces du plan."
+
+msgid "fabrics.measurements.areaNote.interior"
+msgstr "Surfaces intérieures, comme sur l'étiquette des pièces du plan."
 
 msgid "fabrics.measurements.building"
 msgstr "Bâtiment"

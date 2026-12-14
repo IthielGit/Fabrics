@@ -2,7 +2,7 @@ import { validateBuildJson } from '@fabrics/core'
 import { describe, expect, it } from 'vitest'
 import { createExamplePlanProject, createLargeHouseProject } from '../../documents/createProject'
 import type { CanvasElement, FabricsDocument } from '../../../types/document'
-import { readPlan } from '../view/planReading'
+import { readPlan, withoutReadingView } from '../view/planReading'
 import { fabricsToScene } from './fromFabrics'
 
 const NOW = new Date('2026-11-18T00:00:00Z')
@@ -59,7 +59,7 @@ function roundTrip(doc: FabricsDocument): FabricsDocument {
 describe('conversion plan Fabrics ↔ scène Fabrics', () => {
   it('rend exactement un plan qui contient chaque type d’élément', () => {
     const doc = everyTypeDocument()
-    expect(roundTrip(doc)).toStrictEqual(doc)
+    expect(withoutReadingView(roundTrip(doc))).toStrictEqual(doc)
   })
 
   it.each([
@@ -67,7 +67,7 @@ describe('conversion plan Fabrics ↔ scène Fabrics', () => {
     ['grande maison', createLargeHouseProject],
   ])('rend exactement le plan « %s »', (_, create) => {
     const doc = create(NOW).document
-    expect(roundTrip(doc)).toStrictEqual(doc)
+    expect(withoutReadingView(roundTrip(doc))).toStrictEqual(doc)
   })
 
   it('produit une scène que Fabrics valide (schémas, liens parent / enfant)', () => {

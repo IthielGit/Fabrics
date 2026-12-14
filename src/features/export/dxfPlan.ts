@@ -10,6 +10,8 @@ import { buildWallPieces } from '../building/wallPieces'
 import { exposedOutline } from '../building/views/patterns'
 import type { WallPiece } from '../building/types'
 import { manualDimensionVisible } from '../dimensioning/visibility'
+import { computeBuildingMeasurements } from '../measurements/measurements'
+import { roomAreaByRoomId } from '../measurements/roomArea'
 import { planOverlay } from '../dimensioning/planOverlay'
 import type { ExecutionLabels } from '../dimensioning/executionDimensions'
 import type { DimensioningMode } from '../dimensioning/types'
@@ -148,14 +150,20 @@ function wallEntities(elements: readonly CanvasElement[]): DxfEntity[] {
   ).map(([x1, y1, x2, y2]) => ({ kind: 'line', layer: DXF_LAYERS.walls, x1, y1, x2, y2 }))
 }
 
-function roomEntities(elements: readonly CanvasElement[], fontMm: number, withLabels: boolean): DxfEntity[] {
+function roomEntities(
+  elements: readonly CanvasElement[],
+  fontMm: number,
+  /** Surface affichée de chaque pièce (convention du projet, M24 ter A1) ; absente : pas d'étiquette. */
+  areas: ReadonlyMap<string, number> | null,
+): DxfEntity[] {
   const out: DxfEntity[] = []
   for (const room of elements) {
     if (room.type !== 'room' || room.hidden || room.points.length < 6) continue
     out.push({ kind: 'polyline', layer: DXF_LAYERS.rooms, points: room.points, closed: true })
     const centroid = polygonCentroid(room.points)
-    if (!withLabels || !room.showLabel || !centroid) continue
-    // Deux lignes centrées comme à l'écran : le nom, puis la surface au tracé.
+    const area = areas?.get(room.id)
+    if (!room.showLabel || !centroid || area === undefined) continue
+    // Deux lignes centrées comme à l'écran : le nom, puis la surface dans la convention du projet.
     out.push({
       kind: 'text',
       layer: DXF_LAYERS.rooms,
@@ -171,7 +179,7 @@ function roomEntities(elements: readonly CanvasElement[], fontMm: number, withLa
       x: centroid.x,
       y: centroid.y + fontMm * 1.25,
       height: fontMm,
-      text: formatArea(polygonArea(room.points)),
+      text: formatArea(area),
       anchor: 'middle',
     })
   }
@@ -473,7 +481,7 @@ export function levelDxfEntities(
   return [
     ...wallEntities(elements),
     // Avec des cotes automatiques, leur étiquette de pièce remplace celle du plan (comme à l'écran).
-    ...roomEntities(elements, fontMm, mode === 'none'),
+    ...roomEntities(elements, fontMm, mode === 'none' ? roomAreaByRoomId(computeBuildingMeasurements(document), document) : null),
     ...openingEntities(elements),
     ...dimensionEntities(elements, mode, fontMm),
     ...overlayEntities,

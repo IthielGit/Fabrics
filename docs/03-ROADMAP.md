@@ -1575,6 +1575,48 @@ ligne de `capabilities.md` sans « à décider » ; `check:all` vert avec les 8 
 d'essai identiques au baseline, ou écarts validés par l'utilisateur. Les plans gardent une seule lecture de la
 scène au format des métrés (D88) ; la réécriture complète des modules sur les nœuds n'est pas prévue.
 
+## M24 ter — Corrections de l'audit UX (décidé le 2026-12-14, placé avant M25)
+
+But : corriger les défauts relevés par un audit UX en conditions réelles (navigation, cadrage, surfaces, projet
+d'exemple, puis confort et plans constructibles). Choix de l'utilisateur du 2026-12-14 : glisser dans le vide
+déplace la vue en mode simple, le mode Expert garde la sélection par cadre de Revit (Maj + glisser partout) ;
+F reste Fenêtre, cadrer la sélection = ZS ; surfaces au dixième à l'écran seulement (tableaux, exports et DQE
+gardent deux décimales) ; convention de surface par défaut : intérieur (aucun chiffre existant ne change).
+« Carrez » n'est pas proposé (règle légale française) : la troisième convention est la surface habitable.
+
+**Lot A — Bloquant**
+- [x] **A1** Une seule surface par pièce : réglage `areaMode` du plan (intérieur, axe des murs, habitable), lu par
+      l'étiquette, le panneau de la pièce, les Métrés et les plans exportés ; test qui échoue si l'étiquette et les
+      Métrés divergent — fait le 2026-12-14
+- [ ] **A2** Ouverture cadrée sur le niveau actif (marge 8 %), nord en haut ; bouton « Orienter la vue vers le
+      nord » fiable au premier clic
+- [ ] **A3** Navigation 2D : glisser = déplacer la vue (mode simple), Maj + glisser = cadre, deux doigts = déplacer,
+      Ctrl + molette = zoom, ZS = cadrer la sélection, boutons + / − / Ajuster et échelle, aide gestuelle en 2D
+- [ ] **A4** Projet d'exemple sans point à vérifier (matériau et composition des cloisons) ; meuble sans modèle 3D
+      en boîte grise neutre
+
+**Lot B — Confiance et confort**
+- [ ] **B1** Surfaces au dixième à l'écran (34,2 m²)
+- [ ] **B2** Contrôles : anomalies identiques groupées, références cliquables, « Tout corriger… »
+- [ ] **B3** Plus de bandeau « Connexion retrouvée » ; message de fusion seulement s'il y a d'autres participants
+- [ ] **B4** Noms de fichiers d'export sans caractère interdit, pour tous les formats
+- [ ] **B5** Grille dessinée au pas réel ; infobulle « Grille : 50 cm · Ctrl pour 25 cm »
+- [ ] **B6** Une touche par forme affichée ; Échap annule le tracé puis quitte l'outil, sans fermer le panneau
+- [ ] **B7** Fenêtre d'export à en-tête et pied fixes, sous-menus d'Affichage avec défilement, raison des ×2 / ×3
+      désactivés
+
+**Lot C — Plans constructibles**
+- [ ] **C1** Chaînes de cotes réglables une par une et déplaçables à la main
+- [ ] **C2** Murs porteurs et cloisons (propriété, rendu 2D distinct, IFC `LoadBearing`)
+- [ ] **C3** Indice de révision dans le cartouche de l'export principal
+- [ ] **C4** Étiquettes de pièce posées dans le plan (échelle du dessin, déplaçables, absentes de la 3D)
+- [ ] **C5** Escalier : ligne de coupure et « ↑ MONTANT » / « ↓ DESCENDANT » en français, aussi à l'impression
+- [ ] **C6** Export depuis la 3D : vue exportée indiquée et aperçu
+
+**Critères d'acceptation** : un utilisateur sur portable sans souris cadre son plan en moins de 5 secondes ;
+l'étiquette d'une pièce et les Métrés donnent toujours le même chiffre ; le projet d'exemple s'ouvre avec 0 point à
+vérifier ; aucun format d'export cassé (baseline identique, ou écarts voulus documentés) ; `check:all` vert.
+
 ## M25 — Assistant IA (gate G8)
 
 À commencer seulement quand le modèle, les métrés et le DQE sont stables.

@@ -203,7 +203,15 @@ export function readPlan(scene: PlanScene): FabricsDocument {
       case 'zone': {
         // Pièce fermée par des murs : son sol intérieur (modèle de Fabrics) ; sinon le contour tracé.
         const outline = clearOutlines.get(node.id) ?? (node.polygon as Vec2[])
-        push({ ...baseOf(node, meta), type: 'room', points: planPointsToFlat(outline), ...props } as CanvasElement)
+        // M24 ter A1 : la zone et son contour à l'axe, pour la surface « axe des murs » (`roomArea.ts`).
+        push({
+          ...baseOf(node, meta),
+          type: 'room',
+          points: planPointsToFlat(outline),
+          ...props,
+          zoneId: node.id,
+          axisPoints: planPointsToFlat(node.polygon as Vec2[]),
+        } as CanvasElement)
         break
       }
       case 'item': {
@@ -346,5 +354,20 @@ export function readPlan(scene: PlanScene): FabricsDocument {
       hinge: node.hingesSide === 'right' ? 'end' : 'start',
       side: node.side === 'back' ? 'right' : 'left',
     } as OpeningElement
+  }
+}
+
+/**
+ * Le plan sans ce que sa lecture calcule pour chaque pièce (M24 ter A1 : `zoneId`, `axisPoints`) :
+ * pour comparer un plan relu de la scène au plan d'origine (aller-retour sans perte, gate G1).
+ */
+export function withoutReadingView(document: FabricsDocument): FabricsDocument {
+  return {
+    ...document,
+    elements: document.elements.map((element) => {
+      if (element.type !== 'room' || (element.zoneId === undefined && element.axisPoints === undefined)) return element
+      const { zoneId: _zone, axisPoints: _axis, ...plain } = element
+      return plain
+    }),
   }
 }

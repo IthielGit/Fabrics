@@ -1,8 +1,9 @@
-import type { CanvasElement, RoomElement, WallElement } from '../../types/document'
+import type { CanvasElement, RoomAreaMode, RoomElement, WallElement } from '../../types/document'
 import { polygonCentroid, signedArea, toPoints } from '../geometry/polygon'
 import { wallOutlines } from '../scene/wallOutlines'
 import type { RoomMeasure } from '../measurements/measurements'
 import { roomDimensionsText } from '../measurements/clientView'
+import { DEFAULT_ROOM_AREA_MODE, roomAreaIn, roomAreas } from '../measurements/roomArea'
 import { formatArea } from '../units/format'
 import { openingLabels, type OpeningLabelTexts } from './openingLabels'
 import type { AutoAnnotations, AutoDimension, AutoLabel } from './types'
@@ -27,6 +28,8 @@ export interface ClientDimensionOptions {
   roomInset: number
   /** Distance entre la face d'un mur et le repère d'une ouverture, en mm. */
   openingLabelGap: number
+  /** Convention de la surface des pièces (M24 ter A1) ; absente : intérieur. */
+  areaMode?: RoomAreaMode
 }
 
 export const DEFAULT_CLIENT_OPTIONS: ClientDimensionOptions = { outerGap: 800, roomInset: 400, openingLabelGap: 200 }
@@ -108,7 +111,7 @@ export function clientDimensions(
     const lines = [room.name]
     if (measure.dimensions) lines.push(roomDimensionsText(measure.dimensions))
     else dimensions.push(...roomSideDimensions(room, options.roomInset))
-    lines.push(formatArea(measure.netArea))
+    lines.push(formatArea(roomAreaIn(roomAreas(measure, room), options.areaMode ?? DEFAULT_ROOM_AREA_MODE)))
     const xs = room.points.filter((_, i) => i % 2 === 0)
     const ys = room.points.filter((_, i) => i % 2 === 1)
     const bounds = { minX: Math.min(...xs), minY: Math.min(...ys), maxX: Math.max(...xs), maxY: Math.max(...ys) }

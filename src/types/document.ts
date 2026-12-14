@@ -97,7 +97,13 @@ export interface PlanSettings {
   northAngle: number;           // M8 : degrés, de 0 à 359 ; sens horaire depuis le haut du plan vers la direction du nord (0 = le nord est en haut)
   sheets?: SheetSetSettings;    // M20 20.7 : renseignements du jeu de feuilles, gardés dans chaque version ; absent = valeurs par défaut
   takeoff?: { thresholds?: Partial<Record<'masonry' | 'plaster' | 'paint', number>> }; // M21 21.2 : seuils de déduction des vides du métré, en mm² (scène : m²) ; absent = 0, tout est déduit
+  areaMode?: RoomAreaMode;      // M24 ter A1 : convention de la surface des pièces affichée partout ; absent = 'interior'
 }
+
+// Convention de surface d'une pièce (M24 ter A1, calcul unique : `features/measurements/roomArea.ts`) :
+// sol intérieur moins les trémies (métrés), contour à l'axe des murs, ou surface habitable (moins ce qui est
+// sous 1800 mm de hauteur).
+export type RoomAreaMode = 'interior' | 'axis' | 'habitable';
 
 // Jeu de feuilles d'un projet Plan (M20 20.7) : enregistré avec le plan, donc figé dans chaque version.
 export interface SheetSetSettings {
@@ -202,6 +208,10 @@ export interface RoomElement extends BaseElement {
   showLabel: boolean;        // affiche nom + surface au centre
   // Faux plafond (M11 bis lot G) : la pièce a un faux plafond, listé dans les métrés. Absent = non.
   falseCeiling?: boolean;
+  // M24 ter A1 : vue calculée à la lecture de la scène, jamais écrite. `zoneId` : nœud `zone` de la pièce ;
+  // `axisPoints` : son contour à l'axe des murs (`points` est le sol intérieur). Absents : pièce hors scène.
+  zoneId?: string;
+  axisPoints?: number[];
 }
 
 export interface DimensionElement extends BaseElement {
