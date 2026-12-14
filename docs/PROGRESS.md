@@ -57,6 +57,15 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-14 — M24 ter · A2 Ouverture cadrée, nord en haut : fait (essai de l'utilisateur en fin de jalon)
+
+- Cause : le plan 2D recopiait la caméra 3D (angle de 45° au démarrage, cadrage de toute la parcelle) ; le bouton « Orienter la vue vers le nord » était contredit par les positions intermédiaires renvoyées par la caméra 3D pendant son animation.
+- **Choix de l'utilisateur (2026-12-14) : le plan et la 3D sont des vues indépendantes, comme dans Revit.** Le plan ne reprend plus ni le cadrage ni l'angle de la 3D, et ne les lui envoie plus. Sa rotation ne change que par une action explicite (clic droit glissé, touches de rotation, bouton nord). La boussole affichée en vue 3D seule garde son propre angle (celui de la caméra) sans toucher à celui du plan.
+- À l'ouverture : le plan cadre le niveau actif (sans la parcelle dès qu'il y a un dessin), avec la bande des cotes automatiques (2 m) et 8 % de marge en plus ; rotation 0. Un changement de niveau recadre tant que l'utilisateur n'a pas déplacé la vue. « Voir sur le plan » et ZF cadrent le plan même quand la 3D est visible.
+- Écart avec l'audit : 8 % seuls couperaient les cotes automatiques (dessinées hors du contour mesuré, jusqu'à 2 m des murs) : la marge est prise autour du plan et de ses cotes.
+- Fichiers : `packages/editor/src/components/editor/floorplan-panel.tsx` (envoi et réception des positions 2D ↔ 3D retirés, `fitFloorplanBounds`), `floorplan-panel.test.ts`.
+- Build, lint, 3338 tests, tests des modules du plan 2D (100 + 1 nouveau) OK.
+
 ### 2026-12-14 — M24 ter · A1 Une seule surface par pièce : fait (essai de l'utilisateur en fin de jalon)
 
 - Défaut de l'audit (P1.3) : l'étiquette du plan lisait le contour à l'axe des murs (Séjour 34,17 m²), le panneau Métrés le sol intérieur (31,85 m²).

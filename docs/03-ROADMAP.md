@@ -1588,8 +1588,9 @@ gardent deux décimales) ; convention de surface par défaut : intérieur (aucun
 - [x] **A1** Une seule surface par pièce : réglage `areaMode` du plan (intérieur, axe des murs, habitable), lu par
       l'étiquette, le panneau de la pièce, les Métrés et les plans exportés ; test qui échoue si l'étiquette et les
       Métrés divergent — fait le 2026-12-14
-- [ ] **A2** Ouverture cadrée sur le niveau actif (marge 8 %), nord en haut ; bouton « Orienter la vue vers le
-      nord » fiable au premier clic
+- [x] **A2** Ouverture cadrée sur le niveau actif (marge 8 %), nord en haut ; bouton « Orienter la vue vers le
+      nord » fiable au premier clic — fait le 2026-12-14 : plan et 3D deviennent des vues indépendantes (choix de
+      l'utilisateur, comme Revit)
 - [ ] **A3** Navigation 2D : glisser = déplacer la vue (mode simple), Maj + glisser = cadre, deux doigts = déplacer,
       Ctrl + molette = zoom, ZS = cadrer la sélection, boutons + / − / Ajuster et échelle, aide gestuelle en 2D
 - [ ] **A4** Projet d'exemple sans point à vérifier (matériau et composition des cloisons) ; meuble sans modèle 3D

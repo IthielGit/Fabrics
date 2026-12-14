@@ -3,6 +3,7 @@ import { GuideScaleReference } from '@fabrics/core'
 import { z } from 'zod'
 import { createGuideScaleReference, formatReferenceScaleLabel } from '../../lib/reference-scale'
 import {
+  fitFloorplanBounds,
   formatFloorplanNumber,
   getReferenceScaleInputError,
   parseReferenceScaleLength,
@@ -217,4 +218,16 @@ test('legacy reference-scale labels accept whitespace runs between digit groups'
   expect(label('12\u202f345\t\t678 ft')).toBe('12345678 ft')
   expect(label('1 234 m')).toBe('1234 m')
   expect(label('1  234  ')).toBe('1  234  ')
+})
+
+// Fabrics, M24 ter A2: a plan opens fitted on its level, dimension band and 8 % margin included.
+test('fitFloorplanBounds centres the drawing with its dimension band and an 8 % margin', () => {
+  // Square pane, 20 m × 10 m drawing: 2 m of dimensions + 8 % of 20 m (1.6 m) on each side.
+  const fit = fitFloorplanBounds({ minX: 0, maxX: 20, minY: 0, maxY: 10 }, 1)
+  expect(fit.centerX).toBe(10)
+  expect(fit.centerY).toBe(5)
+  expect(fit.width).toBeCloseTo(20 + 2 * (2 + 1.6), 9)
+  // Pane twice as wide as high: the drawing's padded height (10 + 7.2 m) decides the width.
+  const wide = fitFloorplanBounds({ minX: 0, maxX: 20, minY: 0, maxY: 10 }, 2)
+  expect(wide.width).toBeCloseTo((10 + 2 * (2 + 1.6)) * 2, 9)
 })

@@ -219,7 +219,6 @@ import {
   activeViewLayout,
   isViewVisible,
   VIEW_2D,
-  VIEW_3D,
   visibleScene,
 } from '../../store/view-layout'
 import { FloorplanAdjacentWallsLayer } from '../editor-2d/floorplan-adjacent-walls-layer'
@@ -314,6 +313,27 @@ import { FLOORPLAN_MIN_VISIBLE_WALL_THICKNESS } from '@fabrics/core/defaults'
 
 const FALLBACK_VIEW_SIZE = 12
 const FLOORPLAN_PADDING = 2
+// Fabrics (M24 ter A2): the opening fit leaves 8 % around the level and its dimension band.
+const FLOORPLAN_FIT_MARGIN = 0.08
+
+/**
+ * The view that shows a drawing whole (bounds in view units, metres): centred on it, with the band
+ * of automatic dimensions (FLOORPLAN_PADDING) and 8 % more around it, wide enough for its height at
+ * the pane's aspect ratio (width / height). Fabrics, M24 ter A2.
+ */
+export function fitFloorplanBounds(
+  bounds: { minX: number; maxX: number; minY: number; maxY: number },
+  aspectRatio: number,
+): { centerX: number; centerY: number; width: number } {
+  const rawWidth = bounds.maxX - bounds.minX
+  const rawHeight = bounds.maxY - bounds.minY
+  const margin = FLOORPLAN_PADDING + Math.max(rawWidth, rawHeight) * FLOORPLAN_FIT_MARGIN
+  return {
+    centerX: (bounds.minX + bounds.maxX) / 2,
+    centerY: (bounds.minY + bounds.maxY) / 2,
+    width: Math.max(FALLBACK_VIEW_SIZE, rawWidth + margin * 2, (rawHeight + margin * 2) * aspectRatio),
+  }
+}
 const MIN_VIEWPORT_WIDTH_RATIO = 0.08
 // However large the fitted plan (a whole lot), zooming in goes down to a view this wide (m): a
 // casing leg or a stud's edge fills the screen.
@@ -4981,6 +5001,9 @@ export function FloorplanPanel({
   const floorplanScreenSelectionElementRef = useRef<HTMLDivElement | null>(null)
   const floorplanScreenSelectionOwnsInputDraggingRef = useRef(false)
   const latestFloorplanUserRotationDegRef = useRef(0)
+  // Angle of the compass needle while the plan is hidden: the 3D camera's, never the plan's own
+  // rotation (M24 ter A2: the plan and the 3D are independent views).
+  const hiddenCompassDegRef = useRef(0)
   const latestViewportRef = useRef<FloorplanViewport | null>(null)
   const latestFittedViewportRef = useRef<FloorplanViewport | null>(null)
   const floorplanViewAnimationFrameRef = useRef<number | null>(null)
@@ -6191,7 +6214,9 @@ export function FloorplanPanel({
     let minY = Number.POSITIVE_INFINITY
     let maxY = Number.NEGATIVE_INFINITY
 
-    for (const point of visibleSitePolygon?.polygon ?? []) {
+    // Fabrics (M24 ter A2): the level's drawing, not the whole lot, once there is one to fit.
+    const hasDrawing = !!measuredSceneBBox && measuredSceneBBox.width > 0 && measuredSceneBBox.height > 0
+    for (const point of hasDrawing ? [] : (visibleSitePolygon?.polygon ?? [])) {
       const svgPoint = rotateSvgPoint(toSvgPoint(point), floorplanSceneRotationDeg)
       minX = Math.min(minX, svgPoint.x)
       maxX = Math.max(maxX, svgPoint.x)
@@ -6226,19 +6251,7 @@ export function FloorplanPanel({
       }
     }
 
-    const rawWidth = maxX - minX
-    const rawHeight = maxY - minY
-    const paddedWidth = rawWidth + FLOORPLAN_PADDING * 2
-    const paddedHeight = rawHeight + FLOORPLAN_PADDING * 2
-    const width = Math.max(FALLBACK_VIEW_SIZE, paddedWidth, paddedHeight * svgAspectRatio)
-    const centerX = (minX + maxX) / 2
-    const centerY = (minY + maxY) / 2
-
-    return {
-      centerX,
-      centerY,
-      width,
-    }
+    return fitFloorplanBounds({ minX, maxX, minY, maxY }, svgAspectRatio)
   }, [floorplanSceneRotationDeg, measuredSceneBBox, svgAspectRatio, visibleSitePolygon])
   latestFittedViewportRef.current = fittedViewport
 
@@ -6580,37 +6593,6 @@ export function FloorplanPanel({
     }
   }, [stopFloorplanViewAnimation])
 
-  const syncFloorplanViewportToNavigationPose = useCallback(
-    (pose: NavigationSyncPose) => {
-      // The transient camera stream owns refs + imperative SVG presentation.
-      // React state is committed only by the scheduler after the stream settles.
-      if (!isFloorplanOpenRef.current) {
-        return
-      }
-      const localNavigationInProgress =
-        floorplanViewportInteractionInProgressRef.current &&
-        floorplanNavigationSyncPresentationRef.current === null
-      if (!canApplyFloorplanNavigationSync(localNavigationInProgress)) {
-        return
-      }
-      floorplanNavigationSyncScheduler.update(pose)
-    },
-    [floorplanNavigationSyncScheduler],
-  )
-
-  useEffect(() => {
-    if (!isFloorplanOpen) return
-
-    const pose = latestNavigationSyncPoseRef.current
-    if (!pose) {
-      return
-    }
-
-    latestNavigationSyncPoseRef.current = pose
-    if (pose.source === '3d') {
-      syncFloorplanViewportToNavigationPose(pose)
-    }
-  }, [syncFloorplanViewportToNavigationPose, isFloorplanOpen])
 
   useEffect(() => {
     if (isFloorplanOpen) return
@@ -6645,13 +6627,13 @@ export function FloorplanPanel({
         }
         const deltaMs = now - last
         last = now
-        const currentDeg = latestFloorplanUserRotationDegRef.current
+        const currentDeg = hiddenCompassDegRef.current
         const decay = Math.exp(-deltaMs / FLOORPLAN_VIEW_ANIMATION_TIME_CONSTANT_MS)
         let nextDeg = targetDeg - (targetDeg - currentDeg) * decay
         if (Math.abs(targetDeg - nextDeg) < 0.05) {
           nextDeg = targetDeg
         }
-        latestFloorplanUserRotationDegRef.current = nextDeg
+        hiddenCompassDegRef.current = nextDeg
         setFloorplanCompassRotation(compassNeedleRef.current, nextDeg)
         if (nextDeg !== targetDeg) {
           hiddenCompassAnimationRef.current = requestAnimationFrame(tick)
@@ -6672,33 +6654,24 @@ export function FloorplanPanel({
       latestNavigationSyncPoseRef.current = pose
 
       if (!isFloorplanOpenRef.current) {
-        const nextDeg = floorplanRotationFromCameraAzimuth(
-          pose.azimuth,
-          latestFloorplanUserRotationDegRef.current,
-        )
+        const nextDeg = floorplanRotationFromCameraAzimuth(pose.azimuth, hiddenCompassDegRef.current)
         if (pose.source === '3d') {
           // Panel hidden — drive the compass needle imperatively without
           // triggering React state (setViewport) that would re-render the
           // full floorplan SVG every camera frame. The live camera stream
           // owns the needle, so any local animation yields to it.
           cancelHiddenCompassAnimation()
-          latestFloorplanUserRotationDegRef.current = nextDeg
+          hiddenCompassDegRef.current = nextDeg
           setFloorplanCompassRotation(compassNeedleRef.current, nextDeg)
         } else {
           animateHiddenCompassNeedle(nextDeg)
         }
         return
       }
-
-      if (pose.source === '3d') {
-        syncFloorplanViewportToNavigationPose(pose)
-      }
+      // Fabrics (M24 ter A2, choix de l'utilisateur du 2026-12-14) : comme dans Revit, le plan et la 3D
+      // sont des vues indépendantes. Le plan ne reprend ni le cadrage ni l'angle de la caméra 3D.
     },
-    [
-      animateHiddenCompassNeedle,
-      cancelHiddenCompassAnimation,
-      syncFloorplanViewportToNavigationPose,
-    ],
+    [animateHiddenCompassNeedle, cancelHiddenCompassAnimation],
   )
 
   useEffect(
@@ -6787,12 +6760,11 @@ export function FloorplanPanel({
 
     if (levelChanged) {
       previousLevelIdRef.current = levelId ?? null
-      if (!latestNavigationSyncPoseRef.current) {
+      // Fabrics (M24 ter A2): a level the person has not moved around in yet opens fitted; once they
+      // have, the next level keeps their view and their turn (an explicit choice), as in Revit.
+      if (!hasUserAdjustedViewportRef.current) {
         stopFloorplanViewAnimation()
-        hasUserAdjustedViewportRef.current = false
-        latestFloorplanUserRotationDegRef.current = 0
         latestViewportRef.current = null
-        setFloorplanUserRotationDeg(0)
         setViewport(null)
       }
       return
@@ -6828,25 +6800,24 @@ export function FloorplanPanel({
     stopFloorplanViewAnimation,
   ])
 
-  // A frame request ("show me this node") moves the 3D camera and the plan follows its pose; with no
-  // 3D view on screen no pose reaches the plan, so it frames the node itself. The request waits for
+  // A frame request ("show me this node"): the plan frames the node itself, whether or not a 3D view is
+  // on screen (M24 ter A2: the plan and the 3D are independent views). The request waits for
   // the selection it came with to render: a node on another floor or in another building is placed
   // with that building's transform, after the floor change has reset the view.
   const [pendingFrame, setPendingFrame] = useState<CameraControlFrameEvent | null>(null)
   useEffect(() => {
     const frame = (event: CameraControlFrameEvent) => {
-      if (isFloorplanOpenRef.current && !isViewVisible(useEditor.getState(), VIEW_3D))
-        setPendingFrame(event)
+      if (isFloorplanOpenRef.current) setPendingFrame(event)
     }
     emitter.on('camera-controls:frame', frame)
     return () => emitter.off('camera-controls:frame', frame)
   }, [])
 
-  // Fabrics (D82): "fit the view" (Revit's ZF) with no 3D view on screen refits the plan
-  // to its drawing, as on opening; with a 3D view the plan follows the camera's fit.
+  // Fabrics (D82, M24 ter A2): "fit the view" (Revit's ZF) refits the plan to its drawing, as on
+  // opening; the 3D view fits itself.
   useEffect(() => {
     const fitScene = () => {
-      if (!isFloorplanOpenRef.current || isViewVisible(useEditor.getState(), VIEW_3D)) return
+      if (!isFloorplanOpenRef.current) return
       const fitted = latestFittedViewportRef.current
       if (!fitted) return
       hasUserAdjustedViewportRef.current = false
@@ -7432,31 +7403,6 @@ export function FloorplanPanel({
     return 0
   }, [levelId, movingNode])
   const floorplanGridWorldY = buildingPosition[1] + floorplanGridLocalY
-  const publishFloorplanNavigationPose = useCallback(
-    (localCenter: SvgPoint, userRotationDeg: number, viewWidth?: number) => {
-      const currentViewport = latestViewportRef.current ?? latestFittedViewportRef.current
-      const resolvedViewWidth = viewWidth ?? currentViewport?.width
-      if (!(resolvedViewWidth && resolvedViewWidth > 0)) {
-        return
-      }
-
-      const worldCenter = floorplanLocalToWorldPoint(
-        localCenter,
-        buildingPosition,
-        buildingRotationY,
-      )
-      const targetY = latestNavigationSyncPoseRef.current?.target[1] ?? floorplanGridWorldY
-
-      publishNavigationSyncPose({
-        source: '2d',
-        target: [worldCenter.x, targetY, worldCenter.z],
-        azimuth: cameraAzimuthFromFloorplanRotation(userRotationDeg),
-        viewWidth: resolvedViewWidth,
-      })
-    },
-    [buildingPosition, buildingRotationY, floorplanGridWorldY],
-  )
-
   const alignFloorplanViewToNorth = useCallback(() => {
     if (!isFloorplanOpenRef.current) {
       // Panel hidden — derive from the live 3D camera pose and publish
@@ -7464,7 +7410,7 @@ export function FloorplanPanel({
       // the needle locally (the camera transition suppresses '3d' echoes).
       const pose = latestNavigationSyncPoseRef.current
       if (!pose) return
-      const currentRotation = latestFloorplanUserRotationDegRef.current
+      const currentRotation = hiddenCompassDegRef.current
       const northAzimuth = cameraAzimuthFromFloorplanRotation(
         nearestEquivalentDegrees(0, currentRotation),
       )
@@ -7495,8 +7441,7 @@ export function FloorplanPanel({
     const nextUserRotationDeg = nearestEquivalentDegrees(0, currentUserRotationDeg)
 
     smoothFloorplanNavigationView(localCenter, nextUserRotationDeg, currentViewport.width)
-    publishFloorplanNavigationPose(localCenter, nextUserRotationDeg, currentViewport.width)
-  }, [buildingRotationDeg, publishFloorplanNavigationPose, smoothFloorplanNavigationView])
+  }, [buildingRotationDeg, smoothFloorplanNavigationView])
 
   const clearGuideInteraction = useCallback(() => {
     guideInteractionRef.current = null
@@ -7672,7 +7617,6 @@ export function FloorplanPanel({
       floorplanZoomCommitTimerRef.current = null
     }
     const nextViewport = latestViewportRef.current
-    const pendingPose = floorplanZoomPoseRef.current
     floorplanZoomPoseRef.current = null
     floorplanViewportInteractionInProgressRef.current = false
     floorplanImperativeViewBoxRef.current = null
@@ -7690,14 +7634,7 @@ export function FloorplanPanel({
       floorplanRenderScaleCommitTimerRef.current = null
       setFloorplanRenderUnitsPerPixel(null)
     }, 350)
-    if (pendingPose) {
-      publishFloorplanNavigationPose(
-        pendingPose.localCenter,
-        pendingPose.userRotationDeg,
-        pendingPose.viewWidth,
-      )
-    }
-  }, [publishFloorplanNavigationPose])
+  }, [])
 
   const scheduleFloorplanZoomCommit = useCallback(() => {
     if (floorplanZoomCommitTimerRef.current !== null) {
@@ -7774,15 +7711,11 @@ export function FloorplanPanel({
       scheduleFloorplanZoomCommit()
       const userRotationDeg = latestFloorplanUserRotationDegRef.current
       floorplanZoomPoseRef.current = { localCenter, userRotationDeg, viewWidth: nextWidth }
-      if (visibleScene(useEditor.getState()) === 'split') {
-        publishFloorplanNavigationPose(localCenter, userRotationDeg, nextWidth)
-      }
     },
     [
       applyFloorplanViewportImperatively,
       buildingRotationDeg,
       getSvgPointFromClientPoint,
-      publishFloorplanNavigationPose,
       scheduleFloorplanZoomCommit,
       stopFloorplanViewAnimation,
       svgAspectRatio,
@@ -7805,7 +7738,6 @@ export function FloorplanPanel({
 
   const commitFloorplanPan = useCallback(() => {
     const nextViewport = latestViewportRef.current
-    const pendingPose = floorplanPanPoseRef.current
     floorplanPanPoseRef.current = null
     floorplanViewportInteractionInProgressRef.current = false
     floorplanImperativeViewBoxRef.current = null
@@ -7814,14 +7746,7 @@ export function FloorplanPanel({
         floorplanViewportEquals(current, nextViewport) ? current : nextViewport,
       )
     }
-    if (pendingPose) {
-      publishFloorplanNavigationPose(
-        pendingPose.localCenter,
-        pendingPose.userRotationDeg,
-        pendingPose.viewWidth,
-      )
-    }
-  }, [publishFloorplanNavigationPose])
+  }, [])
 
   const commitFloorplanRotation = useCallback(
     (rotationState: FloorplanRotationState) => {
@@ -7838,13 +7763,8 @@ export function FloorplanPanel({
           ? current
           : rotationState.latestViewport,
       )
-      publishFloorplanNavigationPose(
-        rotationState.viewportCenterLocal,
-        rotationState.latestUserRotationDeg,
-        rotationState.latestViewport.width,
-      )
     },
-    [publishFloorplanNavigationPose],
+    [],
   )
 
   // WASD and the orbit buttons in 2D-only view. The 3D canvas is paused there
@@ -7924,7 +7844,6 @@ export function FloorplanPanel({
         -sceneRotationDeg(userRotationDeg),
       )
       smoothFloorplanNavigationView(localCenter, nextRotationDeg, viewport.width)
-      publishFloorplanNavigationPose(localCenter, nextRotationDeg, viewport.width)
     }
     const orbitClockwise = () => orbit(true)
     const orbitCounterClockwise = () => orbit(false)
@@ -7951,7 +7870,6 @@ export function FloorplanPanel({
     applyFloorplanViewportImperatively,
     buildingRotationDeg,
     commitFloorplanPan,
-    publishFloorplanNavigationPose,
     smoothFloorplanNavigationView,
     shownScene,
   ])
@@ -9418,13 +9336,6 @@ export function FloorplanPanel({
         const nextUserRotationDeg = rotationState.initialUserRotationDeg + angleDeltaDeg
 
         applyFloorplanRotationImperatively(rotationState, nextUserRotationDeg)
-        if (visibleScene(useEditor.getState()) === 'split') {
-          publishFloorplanNavigationPose(
-            rotationState.viewportCenterLocal,
-            nextUserRotationDeg,
-            rotationState.latestViewport.width,
-          )
-        }
         return
       }
 
@@ -9459,9 +9370,6 @@ export function FloorplanPanel({
           localCenter,
           userRotationDeg: currentUserRotationDeg,
           viewWidth: currentViewport.width,
-        }
-        if (visibleScene(useEditor.getState()) === 'split') {
-          publishFloorplanNavigationPose(localCenter, currentUserRotationDeg, currentViewport.width)
         }
 
         panStateRef.current = {
@@ -9884,7 +9792,6 @@ export function FloorplanPanel({
       // move preview to the new bare-unit parse.
       metricNotation,
       unit,
-      publishFloorplanNavigationPose,
       referenceScaleDraft,
       siteVertexDragState,
       surfaceSize.height,
