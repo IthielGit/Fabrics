@@ -231,6 +231,28 @@ const BrokenItemFallback = ({ node, events = true }: { node: ItemNode; events?: 
   )
 }
 
+/** Neutral grey of an object that has no 3D model (M24 ter A4): a plain block, not an error. */
+export const ITEM_PLACEHOLDER_COLOR = '#b8bcc2'
+
+/**
+ * An object drawn without a 3D model (a Fabrics catalog symbol with no model
+ * file): a solid neutral grey block of its real size. The red wireframe stays
+ * reserved for a model file that failed to load.
+ */
+const ItemPlaceholder = ({ node, events = true }: { node: ItemNode; events?: boolean }) => {
+  const handlers = useNodeEvents(node, 'item')
+  const shading = useViewer((s) => s.shading)
+  const [w, h, d] = getScaledDimensions(node)
+  const material = useMemo(() => createDefaultMaterial(ITEM_PLACEHOLDER_COLOR, 0.9, shading), [shading])
+
+  return (
+    <mesh castShadow position-y={h / 2} receiveShadow {...(events ? handlers : {})}>
+      <boxGeometry args={[w, h, d]} />
+      <primitive attach="material" object={material} />
+    </mesh>
+  )
+}
+
 let itemDracoLoader: DRACOLoader | null = null
 
 const configureItemModelLoader = (loader: ItemGLTFLoader, renderer: unknown) => {
@@ -397,7 +419,8 @@ const UnavailableItemModel = ({
     }
   }, [markSettled, node.id, url])
 
-  return <BrokenItemFallback events={events} node={node} />
+  // No model file at all: a grey block of the object's size. A model that failed: red wireframe.
+  return url ? <BrokenItemFallback events={events} node={node} /> : <ItemPlaceholder events={events} node={node} />
 }
 
 /**

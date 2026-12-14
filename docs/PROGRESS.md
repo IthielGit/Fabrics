@@ -57,6 +57,17 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-14 — M24 ter · A4 Projet d'exemple propre, meubles sans modèle en gris : fait (essai de l'utilisateur en fin de jalon) — lot A terminé
+
+- Les 8 cloisons du projet d'exemple « maison à étage » sont en brique : le projet s'ouvre avec 0 point à vérifier (il y avait 8 « mur sans matériau »). Le test du projet d'exemple exige maintenant une liste d'alertes vide.
+- Écart avec l'intitulé : matériau seul, sans composition en couches. Les compositions Fabrics font 22 cm (brique de 20 cm + 1 cm d'enduit sur chaque face), les cloisons de l'exemple 20 cm : en ajouter une changerait l'épaisseur des murs et donc toutes les surfaces de l'exemple. À reprendre si l'utilisateur le souhaite.
+- La grande maison R+3 garde quelques cloisons sans matériau (déjà notées dans les Idées) : hors du périmètre de A4.
+- Objet sans modèle 3D (symbole du catalogue Fabrics) : bloc plein gris neutre (`#b8bcc2`) à sa taille réelle, au lieu du fil de fer rouge. Le fil de fer rouge reste réservé à un fichier 3D qui n'a pas pu être chargé.
+- Référence des planches (`baseline/fabrics/example/sheet-*.svg`) mise à jour dans un commit séparé : les cloisons passent du noir plein (sans matériau) au blanc hachuré brique, ce qui déplace le tracé autour d'elles. Aucun autre changement.
+- Tests des modules du rendu des objets : 2 échecs dans `floorplan-rendered-exits.test.tsx`, présents aussi sans ce changement (vérifié).
+- Fichiers : `src/features/documents/examplePlan.ts`, `createProject.test.ts`, `packages/nodes/src/item/renderer.tsx`.
+- Build, lint, 3338 tests OK (après mise à jour de la référence).
+
 ### 2026-12-14 — M24 ter · A3 Navigation 2D : fait (essai de l'utilisateur en fin de jalon)
 
 - Glisser dans le vide (outil de sélection) déplace le plan en mode simple ; Maj + glisser trace un cadre de sélection ; le mode Expert garde le cadre de Revit sur un simple glisser (choix de l'utilisateur). Un clic sans glisser désélectionne toujours. Espace + glisser et le bouton du milieu restent.

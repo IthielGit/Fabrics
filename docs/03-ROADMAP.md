@@ -1594,8 +1594,8 @@ gardent deux décimales) ; convention de surface par défaut : intérieur (aucun
 - [x] **A3** Navigation 2D : glisser = déplacer la vue (mode simple), Maj + glisser = cadre, deux doigts = déplacer,
       Ctrl + molette = zoom, ZS = cadrer la sélection, boutons + / − / Ajuster et échelle, aide gestuelle en 2D —
       fait le 2026-12-14 (niveau de zoom en %, pas d'échelle écran : voir le journal)
-- [ ] **A4** Projet d'exemple sans point à vérifier (matériau et composition des cloisons) ; meuble sans modèle 3D
-      en boîte grise neutre
+- [x] **A4** Projet d'exemple sans point à vérifier (matériau et composition des cloisons) ; meuble sans modèle 3D
+      en boîte grise neutre — fait le 2026-12-14 (matériau brique ; pas de composition en couches : voir le journal)
 
 **Lot B — Confiance et confort**
 - [ ] **B1** Surfaces au dixième à l'écran (34,2 m²)

@@ -67,15 +67,17 @@ export interface ExampleBuildInput {
 export function buildExampleElements({ levels, thickness, height }: ExampleBuildInput): CanvasElement[] {
   const [ground, upper] = levels
   const wall = (name: string, points: number[]) => createWallElement(name, points, thickness, height)
+  // Cloisons en brique (M24 ter A4) : le projet d'exemple s'ouvre sans « mur sans matériau » à vérifier.
+  const partition = (points: number[]): WallElement => ({ ...wall(t('examplePlan.partition'), points), material: 'brick' })
   const outline = [X0, Y0, X1, Y0, X1, Y1, X0, Y1, X0, Y0]
   const names = new Map<string, number>()
   const onLevel = (levelId: string, elements: CanvasElement[]) => elements.map((el) => ({ ...el, levelId }))
 
   // --- Rez-de-chaussée ---------------------------------------------------------------------
   const outer0: WallElement = { ...wall(t('examplePlan.outerWall'), outline), material: 'masonry' }
-  const split0 = wall(t('examplePlan.partition'), [MID_X, Y0, MID_X, Y1])
-  const kitchenWall = wall(t('examplePlan.partition'), [MID_X, MID_Y, X1, MID_Y])
-  const wcWall = wall(t('examplePlan.partition'), [FOOT_X, MID_Y, FOOT_X, Y1])
+  const split0 = partition([MID_X, Y0, MID_X, Y1])
+  const kitchenWall = partition([MID_X, MID_Y, X1, MID_Y])
+  const wcWall = partition([FOOT_X, MID_Y, FOOT_X, Y1])
   // Segments du mur extérieur : 0 haut (gauche → droite), 1 droite (haut → bas),
   // 2 bas (droite → gauche), 3 gauche (bas → haut). `offset` = distance du début du segment au centre.
   const openings0 = [
@@ -145,11 +147,11 @@ export function buildExampleElements({ levels, thickness, height }: ExampleBuild
 
   // --- Étage -------------------------------------------------------------------------------
   const outer1: WallElement = { ...wall(t('examplePlan.outerWall'), outline), material: 'masonry' }
-  const split1 = wall(t('examplePlan.partition'), [MID_X, Y0, MID_X, Y1])
-  const left1 = wall(t('examplePlan.partition'), [X0, MID_Y, MID_X, MID_Y]) // sépare les deux chambres
-  const right1 = wall(t('examplePlan.partition'), [MID_X, MID_Y, X1, MID_Y])
-  const top1 = wall(t('examplePlan.partition'), [TOP_X, Y0, TOP_X, MID_Y])
-  const foot1 = wall(t('examplePlan.partition'), [FOOT_X, MID_Y, FOOT_X, Y1])
+  const split1 = partition([MID_X, Y0, MID_X, Y1])
+  const left1 = partition([X0, MID_Y, MID_X, MID_Y]) // sépare les deux chambres
+  const right1 = partition([MID_X, MID_Y, X1, MID_Y])
+  const top1 = partition([TOP_X, Y0, TOP_X, MID_Y])
+  const foot1 = partition([FOOT_X, MID_Y, FOOT_X, Y1])
   const openings1 = [
     // Fenêtre de la chambre parentale décalée à côté du lit : la tête de lit ne doit pas être devant une fenêtre.
     {

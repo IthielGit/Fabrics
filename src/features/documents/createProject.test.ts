@@ -223,7 +223,8 @@ describe('plan d’exemple : contrôle des métrés', () => {
   it('ne déclenche aucune alerte (surfaces, ouvertures, murs, trémie)', () => {
     const document = createExamplePlanProject(NOW).document
     const warnings = metresWarnings(document, computeBuildingMeasurements(document))
-    expect(warnings.filter((w) => w.kind !== 'wallNoMaterial')).toEqual([])
     expect(warnings.filter(isSurfaceWarning)).toEqual([])
+    // M24 ter A4 : cloisons en brique, le projet d'exemple s'ouvre avec « 0 point à vérifier ».
+    expect(warnings).toEqual([])
   })
 })
