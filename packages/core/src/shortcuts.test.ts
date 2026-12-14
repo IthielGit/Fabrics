@@ -25,6 +25,7 @@ describe('Fabrics shortcuts (D82)', () => {
     expect(REVIT_CODE_COMMANDS.rm).toBe('room')
     expect(REVIT_CODE_COMMANDS.dr).toBe('door')
     expect(REVIT_CODE_COMMANDS.wn).toBe('window')
+    expect(REVIT_CODE_COMMANDS.zs).toBe('frame-selection')
     expect(REVIT_CODE_COMMANDS.di).toBe('dimension')
     expect(REVIT_CODE_COMMANDS.gr).toBe('grid')
   })

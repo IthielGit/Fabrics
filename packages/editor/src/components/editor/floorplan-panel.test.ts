@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { createGuideScaleReference, formatReferenceScaleLabel } from '../../lib/reference-scale'
 import {
   fitFloorplanBounds,
+  isTrackpadPanWheel,
   formatFloorplanNumber,
   getReferenceScaleInputError,
   parseReferenceScaleLength,
@@ -230,4 +231,15 @@ test('fitFloorplanBounds centres the drawing with its dimension band and an 8 % 
   // Pane twice as wide as high: the drawing's padded height (10 + 7.2 m) decides the width.
   const wide = fitFloorplanBounds({ minX: 0, maxX: 20, minY: 0, maxY: 10 }, 2)
   expect(wide.width).toBeCloseTo((10 + 2 * (2 + 1.6)) * 2, 9)
+})
+
+// Fabrics, M24 ter A3: a mouse wheel and a pinch zoom, two fingers on a trackpad pan.
+test('isTrackpadPanWheel tells a trackpad scroll from a wheel notch and a pinch', () => {
+  const wheel = { ctrlKey: false, deltaX: 0, deltaY: 100, deltaMode: 0 }
+  expect(isTrackpadPanWheel(wheel)).toBe(false)
+  expect(isTrackpadPanWheel({ ...wheel, deltaMode: 1, deltaY: 3 })).toBe(false) // Firefox, by lines
+  expect(isTrackpadPanWheel({ ...wheel, ctrlKey: true, deltaY: 4.5 })).toBe(false) // pinch
+  expect(isTrackpadPanWheel({ ...wheel, deltaY: 4.5 })).toBe(true)
+  expect(isTrackpadPanWheel({ ...wheel, deltaY: 12 })).toBe(true)
+  expect(isTrackpadPanWheel({ ...wheel, deltaX: 20, deltaY: 100 })).toBe(true)
 })

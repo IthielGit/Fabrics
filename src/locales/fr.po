@@ -1158,6 +1158,21 @@ msgstr "Pivoter"
 msgid "editor.cameraHint.zoom"
 msgstr "Zoom"
 
+msgid "editor.cameraHint.select"
+msgstr "Cadre de sélection"
+
+msgid "editor.floorplanZoom.fit"
+msgstr "Ajuster le plan à la fenêtre (ZF)"
+
+msgid "editor.floorplanZoom.in"
+msgstr "Zoom avant"
+
+msgid "editor.floorplanZoom.level"
+msgstr "Niveau de zoom"
+
+msgid "editor.floorplanZoom.out"
+msgstr "Zoom arrière"
+
 msgid "editor.captureLevelPicker.levelsInTheShot"
 msgstr "Niveaux dans la prise de vue"
 
@@ -5825,6 +5840,9 @@ msgstr "Maj+D marche aussi. Pendant la pose, R retourne la porte."
 
 msgid "editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.toolFit"
 msgstr "Cadrer la vue sur le dessin"
+
+msgid "editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.toolFrameSelection"
+msgstr "Cadrer la sélection (ou le dessin si rien n’est sélectionné)"
 
 msgid "editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.toolGrid"
 msgstr "Axes de construction"

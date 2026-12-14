@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 
 /** The camera actions the canvas hint can name. */
-export type CameraHintAction = 'Pan' | 'Rotate' | 'Zoom'
+export type CameraHintAction = 'Pan' | 'Rotate' | 'Zoom' | 'Select'
 
 /**
  * Which camera controls the canvas hint is currently allowed to name.

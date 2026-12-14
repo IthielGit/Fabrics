@@ -128,6 +128,11 @@ const SHORTCUT_CATEGORIES: ShortcutCategory[] = [
         code: 'ZF',
         action: /* i18n */ { id: 'editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.toolFit', message: 'Fit the view to the drawing' },
       },
+      {
+        keys: [],
+        code: 'ZS',
+        action: /* i18n */ { id: 'editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.toolFrameSelection', message: 'Frame the selection (or the drawing)' },
+      },
     ],
   },
   {

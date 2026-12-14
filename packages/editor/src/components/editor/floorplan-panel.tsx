@@ -164,6 +164,7 @@ import {
   zoneAtLevelPoint,
 } from '../../lib/units'
 import { cn } from '../../lib/utils'
+import { FloorplanZoomControls } from './floorplan-zoom-controls'
 import {
   getWallDrawVariant,
   getWallLineKind,
@@ -203,6 +204,7 @@ import useEditor, {
 } from '../../store/use-editor'
 import { useFloorplanDraftPreview } from '../../store/use-floorplan-draft-preview'
 import useFloorplanHostLayer from '../../store/use-floorplan-host-layer'
+import useFloorplanMode from '../../store/use-floorplan-mode'
 import { useFloorplanMarquee } from '../../store/use-floorplan-marquee'
 import useInteractionScope, {
   useActiveHandleDrag,
@@ -315,6 +317,19 @@ const FALLBACK_VIEW_SIZE = 12
 const FLOORPLAN_PADDING = 2
 // Fabrics (M24 ter A2): the opening fit leaves 8 % around the level and its dimension band.
 const FLOORPLAN_FIT_MARGIN = 0.08
+/** Width factor of one click on the plan's zoom buttons. */
+const FLOORPLAN_BUTTON_ZOOM_STEP = 1.25
+
+/**
+ * Whether a wheel event is two fingers moving on a trackpad (pan) rather than a mouse wheel or a
+ * pinch (zoom). A pinch arrives with Ctrl held. A mouse wheel moves in whole notches along one
+ * axis; a trackpad scrolls in small or fractional steps, often sideways too. Fabrics, M24 ter A3.
+ */
+export function isTrackpadPanWheel(event: Pick<WheelEvent, 'ctrlKey' | 'deltaX' | 'deltaY' | 'deltaMode'>) {
+  if (event.ctrlKey || event.deltaMode !== 0) return false
+  if (event.deltaX !== 0) return true
+  return !Number.isInteger(event.deltaY) || Math.abs(event.deltaY) < 30
+}
 
 /**
  * The view that shows a drawing whole (bounds in view units, metres): centred on it, with the band
@@ -497,6 +512,11 @@ type FloorplanScreenSelectionState = {
   currentClientX: number
   currentClientY: number
   isDragging: boolean
+  /**
+   * Fabrics (M24 ter A3): a drag from empty space moves the view instead of drawing a selection box
+   * (default plan mode, Shift not held). The expert mode keeps Revit's box selection.
+   */
+  pans: boolean
 }
 
 type GestureLikeEvent = Event & {
@@ -7722,6 +7742,47 @@ export function FloorplanPanel({
     ],
   )
 
+  // Fabrics (M24 ter A3): the zoom buttons zoom about the pane's centre, and "fit" refits the drawing.
+  const zoomFloorplanFromCentre = useCallback(
+    (widthFactor: number) => {
+      const rect = svgRef.current?.getBoundingClientRect()
+      if (!rect) return
+      zoomViewportAtClientPoint(rect.left + rect.width / 2, rect.top + rect.height / 2, widthFactor)
+    },
+    [zoomViewportAtClientPoint],
+  )
+  const fitFloorplanToDrawing = useCallback(() => {
+    const fitted = latestFittedViewportRef.current
+    if (!fitted) return
+    stopFloorplanViewAnimation()
+    hasUserAdjustedViewportRef.current = false
+    latestViewportRef.current = null
+    setViewport(fitted)
+  }, [stopFloorplanViewAnimation])
+
+  // Fabrics (M24 ter A3): two fingers on a trackpad move the plan, as in any map; the view follows the
+  // fingers by `deltaX` / `deltaY` screen pixels. Committed like a wheel zoom, once the gesture rests.
+  const panViewportByClientDelta = useCallback(
+    (deltaX: number, deltaY: number) => {
+      const svg = svgRef.current
+      const currentViewport = latestViewportRef.current ?? latestFittedViewportRef.current
+      if (!(svg && currentViewport)) return
+      const rect = svg.getBoundingClientRect()
+      if (!(rect.width > 0 && rect.height > 0)) return
+      const worldPerPixelX = currentViewport.width / rect.width
+      const worldPerPixelY = currentViewport.width / svgAspectRatio / rect.height
+      stopFloorplanViewAnimation()
+      floorplanViewportInteractionInProgressRef.current = true
+      applyFloorplanViewportImperatively({
+        centerX: currentViewport.centerX + deltaX * worldPerPixelX,
+        centerY: currentViewport.centerY + deltaY * worldPerPixelY,
+        width: currentViewport.width,
+      })
+      scheduleFloorplanZoomCommit()
+    },
+    [applyFloorplanViewportImperatively, scheduleFloorplanZoomCommit, stopFloorplanViewAnimation, svgAspectRatio],
+  )
+
   useEffect(
     () => () => {
       if (floorplanZoomCommitTimerRef.current !== null) {
@@ -9076,6 +9137,7 @@ export function FloorplanPanel({
           currentClientX: event.clientX,
           currentClientY: event.clientY,
           isDragging: false,
+          pans: !event.shiftKey && useFloorplanMode.getState().mode !== 'expert',
         }
         setPreviewSelectedIds([])
         return
@@ -10664,6 +10726,29 @@ export function FloorplanPanel({
         state.currentClientY - state.startClientY,
       )
 
+      if (!state.isDragging && dragDistance >= SCREEN_RECTANGLE_SELECTION_DRAG_THRESHOLD_PX && state.pans) {
+        // Fabrics (M24 ter A3): the drag becomes a pan, from where it started; no click follows.
+        const currentViewport = latestViewportRef.current ?? latestFittedViewportRef.current
+        resetFloorplanScreenSelection()
+        if (!currentViewport) return
+        stopFloorplanViewAnimation()
+        floorplanNavigationClickSuppressedRef.current = true
+        floorplanViewportInteractionInProgressRef.current = true
+        panStateRef.current = {
+          pointerId: event.pointerId,
+          clientX: state.startClientX,
+          clientY: state.startClientY,
+          centerSvg: { x: currentViewport.centerX, y: currentViewport.centerY },
+        }
+        setIsPanning(true)
+        setCursorPoint(null)
+        setFloorplanCursorPosition(null)
+        try {
+          svgRef.current?.setPointerCapture(event.pointerId)
+        } catch {}
+        return
+      }
+
       if (!state.isDragging && dragDistance >= SCREEN_RECTANGLE_SELECTION_DRAG_THRESHOLD_PX) {
         state.isDragging = true
         floorplanScreenSelectionOwnsInputDraggingRef.current = true
@@ -10777,6 +10862,9 @@ export function FloorplanPanel({
     commitFloorplanScreenSelection,
     isScreenSelectionToolActive,
     resetFloorplanScreenSelection,
+    setCursorPoint,
+    setFloorplanCursorPosition,
+    stopFloorplanViewAnimation,
     syncPreviewSelectedIds,
   ])
 
@@ -11345,6 +11433,13 @@ export function FloorplanPanel({
       event.stopPropagation()
 
       floorplanNavigationSyncScheduler.flush()
+      // Fabrics (M24 ter A3): a mouse wheel and a pinch (Ctrl + wheel) zoom; two fingers on a
+      // trackpad pan.
+      if (isTrackpadPanWheel(event)) {
+        const lineScale = event.deltaMode === 1 ? 16 : 1
+        panViewportByClientDelta(event.deltaX * lineScale, event.deltaY * lineScale)
+        return
+      }
       const widthFactor = Math.exp(event.deltaY * (event.ctrlKey ? 0.003 : 0.0015))
       zoomViewportAtClientPoint(event.clientX, event.clientY, widthFactor)
     }
@@ -11397,7 +11492,12 @@ export function FloorplanPanel({
       svg.removeEventListener('gesturechange', handleGestureChange)
       svg.removeEventListener('gestureend', handleGestureEnd)
     }
-  }, [commitFloorplanZoom, floorplanNavigationSyncScheduler, zoomViewportAtClientPoint])
+  }, [
+    commitFloorplanZoom,
+    floorplanNavigationSyncScheduler,
+    panViewportByClientDelta,
+    zoomViewportAtClientPoint,
+  ])
 
   const restoreGroundLevelStructureSelection = useCallback(() => {
     const sceneNodes = useScene.getState().nodes
@@ -11528,6 +11628,13 @@ export function FloorplanPanel({
         <FloorplanRegistryActionMenu />
         <FloorplanGroupActionMenu />
         <FloorplanDrawingTypeSwitch className={planOnRight ? 'right-24 left-auto' : undefined} />
+        <FloorplanZoomControls
+          className={planOnRight ? 'bottom-14' : undefined}
+          onFit={fitFloorplanToDrawing}
+          onZoomIn={() => zoomFloorplanFromCentre(1 / FLOORPLAN_BUTTON_ZOOM_STEP)}
+          onZoomOut={() => zoomFloorplanFromCentre(FLOORPLAN_BUTTON_ZOOM_STEP)}
+          zoomPercent={(fittedViewport.width / (viewport ?? fittedViewport).width) * 100}
+        />
 
         {!isStudioWorkspace &&
           sceneLeft !== null &&

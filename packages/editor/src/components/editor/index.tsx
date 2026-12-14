@@ -160,6 +160,7 @@ import { WallOpeningHighlights } from './wall-opening-highlights'
 import { WallRegionHandles } from './wall-region-handles'
 
 const CAMERA_CONTROLS_HINT_DISMISSED_STORAGE_KEY = 'editor-camera-controls-hint-dismissed:v1'
+const PLAN_CONTROLS_HINT_DISMISSED_STORAGE_KEY = 'editor-plan-controls-hint-dismissed:v1'
 const PREVIEW_STAGE_SWITCHER_POSITION =
   'top-28 right-4 left-auto translate-x-0 md:top-4 md:right-auto md:left-1/2 md:-translate-x-1/2'
 const DELETE_CURSOR_BADGE_COLOR = '#ef4444'
@@ -542,6 +543,21 @@ const CAMERA_CONTROL_HINTS: CameraControlHint[] = [
   { action: 'Zoom', keys: [{ value: 'Scroll' }] },
 ]
 
+/**
+ * Fabrics (M24 ter A3): the plan's own gestures. A drag from empty space moves the plan (default
+ * mode), Shift + drag draws a selection box, two fingers on a trackpad pan and a pinch zooms.
+ */
+const FLOORPLAN_CONTROL_HINTS: CameraControlHint[] = [
+  {
+    action: 'Pan',
+    keys: [{ value: 'Left click' }],
+    alternativeKeys: [{ value: 'Space' }, { value: 'Left click' }],
+  },
+  { action: 'Select', keys: [{ value: 'Shift' }, { value: 'Left click' }] },
+  { action: 'Rotate', keys: [{ value: 'Right click' }] },
+  { action: 'Zoom', keys: [{ value: 'Scroll' }], alternativeKeys: [{ value: 'Ctrl' }, { value: 'Scroll' }] },
+]
+
 const CAMERA_SHORTCUT_KEY_META: Record<
   string,
   { icon?: string; label: MessageDescriptor; text?: string }
@@ -568,30 +584,33 @@ const CAMERA_SHORTCUT_KEY_META: Record<
   },
 }
 
-function readCameraControlsHintDismissed(): boolean {
+function readCameraControlsHintDismissed(storageKey = CAMERA_CONTROLS_HINT_DISMISSED_STORAGE_KEY): boolean {
   if (typeof window === 'undefined') {
     return false
   }
 
   try {
-    return window.localStorage.getItem(CAMERA_CONTROLS_HINT_DISMISSED_STORAGE_KEY) === '1'
+    return window.localStorage.getItem(storageKey) === '1'
   } catch {
     return false
   }
 }
 
-function writeCameraControlsHintDismissed(dismissed: boolean) {
+function writeCameraControlsHintDismissed(
+  dismissed: boolean,
+  storageKey = CAMERA_CONTROLS_HINT_DISMISSED_STORAGE_KEY,
+) {
   if (typeof window === 'undefined') {
     return
   }
 
   try {
     if (dismissed) {
-      window.localStorage.setItem(CAMERA_CONTROLS_HINT_DISMISSED_STORAGE_KEY, '1')
+      window.localStorage.setItem(storageKey, '1')
       return
     }
 
-    window.localStorage.removeItem(CAMERA_CONTROLS_HINT_DISMISSED_STORAGE_KEY)
+    window.localStorage.removeItem(storageKey)
   } catch {}
 }
 
@@ -604,6 +623,7 @@ const CAMERA_HINT_ACTION_LABELS: Record<CameraHintAction, MessageDescriptor> = {
   Pan: /* i18n */ { id: 'editor.cameraHint.pan', message: 'Pan' },
   Rotate: /* i18n */ { id: 'editor.cameraHint.rotate', message: 'Rotate' },
   Zoom: /* i18n */ { id: 'editor.cameraHint.zoom', message: 'Zoom' },
+  Select: /* i18n */ { id: 'editor.cameraHint.select', message: 'Selection box' },
 }
 
 function InlineShortcutKey({ shortcutKey }: { shortcutKey: ShortcutKey }) {
@@ -667,13 +687,16 @@ function CameraControlHintItem({ hint }: { hint: CameraControlHint }) {
 
 function ViewerCanvasControlsHint({
   belowTopMenu = false,
+  hints: shown = CAMERA_CONTROL_HINTS,
   onDismiss,
 }: {
   belowTopMenu?: boolean
+  /** The gestures named: the 3D camera's by default, the plan's in the 2D pane. */
+  hints?: CameraControlHint[]
   onDismiss: () => void
 }) {
   const i18n = useEditorI18n()
-  const all = CAMERA_CONTROL_HINTS
+  const all = shown
   // A host teaching one gesture at a time narrows this to the one it is asking
   // for, and to nothing once it is done. Null — the default — is all of them.
   const focus = useCameraHintFocus((state) => state.actions)
@@ -1318,11 +1341,19 @@ const ViewerCanvas = memo(function ViewerCanvas({
 
   useEffect(() => {
     setIsCameraControlsHintVisible(!readCameraControlsHintDismissed())
+    setIsPlanControlsHintVisible(!readCameraControlsHintDismissed(PLAN_CONTROLS_HINT_DISMISSED_STORAGE_KEY))
   }, [])
 
   const dismissCameraControlsHint = useCallback(() => {
     setIsCameraControlsHintVisible(false)
     writeCameraControlsHintDismissed(true)
+  }, [])
+
+  // Fabrics (M24 ter A3): the plan shows its own gestures, dismissed on their own.
+  const [isPlanControlsHintVisible, setIsPlanControlsHintVisible] = useState(false)
+  const dismissPlanControlsHint = useCallback(() => {
+    setIsPlanControlsHintVisible(false)
+    writeCameraControlsHintDismissed(true, PLAN_CONTROLS_HINT_DISMISSED_STORAGE_KEY)
   }, [])
 
   const pane2d = paneOfView(layout, VIEW_2D)
@@ -1379,6 +1410,13 @@ const ViewerCanvas = memo(function ViewerCanvas({
           >
             <div className="relative isolate h-full w-full overflow-hidden">
               <FloorplanPanel compassHost={viewerAreaEl} floorplanSceneSlot={floorplanSceneSlot} />
+              {!isSceneDataLoading && isPlanControlsHintVisible ? (
+                <ViewerCanvasControlsHint
+                  belowTopMenu={hintBelowTopMenu}
+                  hints={FLOORPLAN_CONTROL_HINTS}
+                  onDismiss={dismissPlanControlsHint}
+                />
+              ) : null}
             </div>
             {isSceneDataLoading && loadingOverlay}
           </div>

@@ -352,6 +352,34 @@ export function runShortcutCommand(command: ShortcutCommand, isVersionPreviewMod
       emitter.emit('camera-controls:fit-scene', bounds ? { bounds } : {})
       return
     }
+    case 'frame-selection': {
+      // Fabrics (M24 ter A3): ZS frames the selection; with nothing selected, the drawing (as ZF).
+      const nodes = useScene.getState().nodes
+      const selected = useViewer.getState().selection.selectedIds.flatMap((id) => {
+        const node = nodes[id as AnyNodeId]
+        return node ? [node] : []
+      })
+      const ancestors: AnyNode[] = []
+      for (const node of selected) {
+        let parentId = node.parentId
+        while (parentId) {
+          const parent = nodes[parentId as AnyNodeId]
+          if (!parent || ancestors.includes(parent)) break
+          ancestors.push(parent)
+          parentId = parent.parentId
+        }
+      }
+      const box = selected.length > 0 ? computeSceneBoundsXZ([...selected, ...ancestors.filter((n) => n.type !== 'building')]) : null
+      if (box) {
+        emitter.emit('camera-controls:frame', {
+          bounds: { min: [box.min[0], 0, box.min[1]], max: [box.max[0], 3, box.max[1]] },
+        })
+        return
+      }
+      const bounds = computeSceneBoundsXZ(nodes)
+      emitter.emit('camera-controls:fit-scene', bounds ? { bounds } : {})
+      return
+    }
   }
 }
 

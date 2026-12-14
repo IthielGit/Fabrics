@@ -57,6 +57,16 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-14 — M24 ter · A3 Navigation 2D : fait (essai de l'utilisateur en fin de jalon)
+
+- Glisser dans le vide (outil de sélection) déplace le plan en mode simple ; Maj + glisser trace un cadre de sélection ; le mode Expert garde le cadre de Revit sur un simple glisser (choix de l'utilisateur). Un clic sans glisser désélectionne toujours. Espace + glisser et le bouton du milieu restent.
+- Pavé tactile : deux doigts déplacent le plan ; pincer (Ctrl + molette pour le navigateur) zoome ; la molette d'une souris zoome comme avant. La distinction se fait sur le mouvement (`isTrackpadPanWheel` : pas fractionnaires, petits pas ou mouvement de côté = pavé tactile). Limite connue : une souris à défilement très fin peut être prise pour un pavé tactile.
+- ZS (code à la Revit, à côté de ZF) cadre la sélection, ou le dessin si rien n'est sélectionné ; affiché dans la liste des raccourcis.
+- Boutons − / zoom / + / « Ajuster le plan » en bas à droite du plan. **Contradiction signalée** : l'audit demande « l'échelle courante en texte » ; `docs/02-ARCHITECTURE.md` interdit une échelle écran (elle dépend du moniteur). Affiché : le zoom en % de la vue ajustée ; l'échelle d'impression reste celle de l'export. À trancher par l'utilisateur.
+- Aide gestuelle du plan (Déplacer, Cadre de sélection, Pivoter, Zoom), comme celle de la 3D, fermable séparément.
+- Fichiers : `packages/editor/src/components/editor/floorplan-panel.tsx`, `floorplan-zoom-controls.tsx` (nouveau), `index.tsx` (aide), `hooks/use-keyboard.ts`, `store/use-camera-hint-focus.ts`, `settings-panel/keyboard-shortcuts-dialog.tsx`, `packages/core/src/shortcuts.ts` (+ test), `floorplan-panel.test.ts`, `fr.po`.
+- Build, lint, 3338 tests, tests des modules concernés (146 + 2 nouveaux), gardes OK.
+
 ### 2026-12-14 — M24 ter · A2 Ouverture cadrée, nord en haut : fait (essai de l'utilisateur en fin de jalon)
 
 - Cause : le plan 2D recopiait la caméra 3D (angle de 45° au démarrage, cadrage de toute la parcelle) ; le bouton « Orienter la vue vers le nord » était contredit par les positions intermédiaires renvoyées par la caméra 3D pendant son animation.

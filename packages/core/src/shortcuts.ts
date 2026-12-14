@@ -35,6 +35,7 @@ export type ShortcutCommand =
   | 'rotate'
   | 'delete-selection'
   | 'fit'
+  | 'frame-selection'
 
 /** One key, one tool. */
 export const SINGLE_KEY_COMMANDS: Readonly<Record<string, ShortcutCommand>> = {
@@ -69,6 +70,8 @@ export const REVIT_CODE_COMMANDS: Readonly<Record<string, ShortcutCommand>> = {
   ro: 'rotate',
   de: 'delete-selection',
   zf: 'fit',
+  // Fabrics (M24 ter A3): frame the selection, or the level when nothing is selected.
+  zs: 'frame-selection',
 }
 
 /** Time a code-starting letter waits for its second letter before acting alone. */
