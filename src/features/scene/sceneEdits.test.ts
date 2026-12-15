@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createPlanProject } from '../documents/createProject'
 import type { WallElement } from '../../types/document'
 import { legacyPlanScene } from './migrate/legacyPlan'
-import { withPlanSettings, withRoomOutline, withWallPointMoved } from './sceneEdits'
+import { withPlanSettings, withRoomOutline, withWallPointMoved, withWallsMaterial } from './sceneEdits'
 import { readPlan } from './view/planReading'
 
 function planWith(elements: unknown[]) {
@@ -62,5 +62,32 @@ describe('nord du plan (B6)', () => {
     const back = withPlanSettings(next, { northAngle: 0 })
     expect(Object.values(back.nodes).find((node) => node.type === 'site')!.northRotation).toBeUndefined()
     expect(readPlan(back).plan!.northAngle).toBe(0)
+  })
+})
+
+describe('withWallsMaterial (« Tout corriger… », M24 ter B2)', () => {
+  it('donne le matériau aux murs choisis, sans toucher à leur épaisseur ni aux autres', () => {
+    const scene = planWith([wall('w1', [0, 0, 4000, 0]), wall('w2', [0, 0, 0, 3000]), wall('w3', [4000, 0, 4000, 3000])])
+    const next = withWallsMaterial(scene, ['w1', 'w2'], 'brick')
+    const walls = readPlan(next).elements.filter((el): el is WallElement => el.type === 'wall')
+    const byId = new Map(walls.map((w) => [w.id, w]))
+    expect(byId.get('w1')!.material).toBe('brick')
+    expect(byId.get('w2')!.material).toBe('brick')
+    expect(byId.get('w3')!.material).toBeUndefined()
+    expect(byId.get('w1')!.thickness).toBe(200)
+    // Une seule nouvelle scène : une seule étape d'annulation ; rien à faire, rien ne change.
+    expect(withWallsMaterial(next, ['w1', 'w2'], 'brick')).toBe(next)
+  })
+
+  it('un mur dessiné dans l’éditeur reçoit une composition d’une couche à sa propre épaisseur', () => {
+    const scene = planWith([wall('w1', [0, 0, 4000, 0])])
+    const native = Object.values(scene.nodes).find((node) => node.type === 'wall')!
+    // Mur natif : sans `metadata.fabrics`.
+    const nativeScene = { ...scene, nodes: { ...scene.nodes, [native.id]: { ...native, metadata: {}, thickness: 0.15 } } }
+    const next = withWallsMaterial(nativeScene, [native.id], 'masonry')
+    const layers = (next.nodes[native.id]!.assembly as { layers: { material: string; thickness: number }[] }).layers
+    expect(layers).toEqual([expect.objectContaining({ material: 'cmu', thickness: 0.15, core: true })])
+    const read = readPlan(next).elements.find((el) => el.type === 'wall') as WallElement
+    expect(read.material).toBe('masonry')
   })
 })

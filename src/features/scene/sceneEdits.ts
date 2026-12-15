@@ -4,7 +4,7 @@
  * rendent une nouvelle scène (la même si rien ne change) ; l'éditeur l'envoie avec `pushPlanScene`.
  * Entrées en mm (unités de la lecture du plan), scène en m.
  */
-import type { PlanSettings } from '../../types/document'
+import type { PlanSettings, WallMaterial } from '../../types/document'
 import { deepEqual } from './deepEqual'
 import { BUILDING_ID, type FabricsNodeMeta, type PlanScene, type SceneNodeData } from './sceneTypes'
 import { flatToPlanPoints, mmToM, northRotationOfAngle, takeoffToScene } from './units'
@@ -79,6 +79,47 @@ export function withWallPointMoved(scene: PlanScene, wallId: string, pointIndex:
     const moved = { ...axis, [end]: target }
     const line = wall.justification === undefined ? moved : wallLineFromAxis(moved, wall)
     changed[node.id] = { ...node, start: line.start, end: line.end }
+  }
+  return withNodes(scene, changed)
+}
+
+/** Matériau de la couche porteuse d'une composition d'une couche, pour un mur dessiné dans l'éditeur. */
+const LAYER_MATERIAL: Record<WallMaterial, string> = {
+  brick: 'brick',
+  masonry: 'cmu',
+  concrete: 'concrete',
+  wood: 'wood',
+  plasterboard: 'gypsum',
+  insulation: 'insulation',
+}
+
+/**
+ * Donne un matériau à plusieurs murs d'un coup (« Tout corriger… » des Contrôles, M24 ter B2). Un mur venu
+ * de Fabrics reçoit le matériau dans ses propriétés ; un mur dessiné dans l'éditeur, sans composition,
+ * reçoit une composition d'une seule couche porteuse de ce matériau, à sa propre épaisseur (rien ne
+ * bouge sur le plan ni dans les surfaces). Un mur qui a déjà une composition n'est pas touché.
+ */
+export function withWallsMaterial(scene: PlanScene, wallIds: readonly string[], material: WallMaterial): PlanScene {
+  const ids = new Set(wallIds)
+  const changed: Record<string, SceneNodeData> = {}
+  for (const node of Object.values(scene.nodes)) {
+    if (node.type !== 'wall' || !ids.has(elementIdOf(node))) continue
+    const meta = metaOf(node)
+    if (meta) {
+      const props = (meta.props ?? {}) as Record<string, unknown>
+      if (props.material === material) continue
+      changed[node.id] = { ...node, metadata: { ...node.metadata, fabrics: { ...meta, props: { ...props, material } } } }
+      continue
+    }
+    if ((node.assembly as { layers?: unknown[] } | undefined)?.layers?.length) continue
+    const thickness = typeof node.thickness === 'number' ? node.thickness : 0.1
+    changed[node.id] = {
+      ...node,
+      assembly: {
+        layers: [{ id: 'framing', role: 'structure', core: true, material: LAYER_MATERIAL[material], thickness }],
+        face: 'exterior',
+      },
+    }
   }
   return withNodes(scene, changed)
 }

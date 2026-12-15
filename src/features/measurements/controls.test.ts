@@ -11,6 +11,7 @@ import {
   countByGroup,
   duplicateIds,
   estimateControls,
+  groupControlItems,
   planControls,
   type ControlItem,
 } from './controls'
@@ -127,5 +128,28 @@ describe('controlKey : clé stable d’un point (guide pas à pas)', () => {
     const after = controls([{ ...wall, material: 'masonry' }]).map(controlKey)
     expect(before.some((key) => key.includes('wallNoMaterial'))).toBe(true)
     expect(after.some((key) => key.includes('wallNoMaterial'))).toBe(false)
+  })
+})
+
+describe('points identiques regroupés (M24 ter B2)', () => {
+  it('trois murs sans matériau ne font qu’une entrée, qui garde les trois points', () => {
+    const items = controls([
+      wallOf([0, 0, 4000, 0], { material: undefined }),
+      wallOf([0, 2000, 4000, 2000], { material: undefined }),
+      wallOf([0, 4000, 4000, 4000], { material: undefined }),
+    ])
+    const entries = groupControlItems(items)
+    expect(entries).toHaveLength(1)
+    expect(entries[0]).toMatchObject({ type: 'group', group: 'check', kind: 'wallNoMaterial' })
+    expect(entries[0]!.type === 'group' && entries[0]!.items).toHaveLength(3)
+  })
+
+  it('un point seul reste une ligne simple ; l’ordre des groupes est gardé', () => {
+    const items = controls([
+      wallOf([0, 0, 4000, 0], { material: undefined }),
+      wallOf([0, 2000, 4000, 2000], { height: 0 }),
+    ])
+    expect(groupControlItems(items).map((e) => e.type)).toEqual(['single', 'single'])
+    expect(groupControlItems([])).toEqual([])
   })
 })

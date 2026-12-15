@@ -111,6 +111,40 @@ export function controlKey(item: ControlItem): string {
   return [item.source, source.kind, ...ids].join('|')
 }
 
+/** Une ligne de l'onglet : un point seul, ou plusieurs points du même genre regroupés (M24 ter B2). */
+export type ControlEntry =
+  | { type: 'single'; item: ControlItem }
+  | { type: 'group'; group: ControlGroup; kind: MetresWarning['kind']; items: Extract<ControlItem, { source: 'plan' }>[] }
+
+/**
+ * Regroupe les points du plan de même genre (« 8 murs sans matériau ni composition » au lieu de 8 cartes
+ * au même texte), à la place du premier d'entre eux ; l'ordre des groupes ne change pas.
+ */
+export function groupControlItems(items: readonly ControlItem[]): ControlEntry[] {
+  const byKind = new Map<string, Extract<ControlItem, { source: 'plan' }>[]>()
+  for (const item of items) {
+    if (item.source !== 'plan') continue
+    const key = `${item.group}|${item.warning.kind}`
+    byKind.set(key, [...(byKind.get(key) ?? []), item])
+  }
+  const entries: ControlEntry[] = []
+  const done = new Set<string>()
+  for (const item of items) {
+    if (item.source !== 'plan') {
+      entries.push({ type: 'single', item })
+      continue
+    }
+    const key = `${item.group}|${item.warning.kind}`
+    const same = byKind.get(key)!
+    if (same.length < 2) entries.push({ type: 'single', item })
+    else if (!done.has(key)) {
+      done.add(key)
+      entries.push({ type: 'group', group: item.group, kind: item.warning.kind, items: same })
+    }
+  }
+  return entries
+}
+
 export function countByGroup(items: readonly ControlItem[]): Record<ControlGroup, number> {
   const counts: Record<ControlGroup, number> = { fix: 0, check: 0, info: 0 }
   for (const item of items) counts[item.group]++

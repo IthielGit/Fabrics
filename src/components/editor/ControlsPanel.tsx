@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { CONTROL_GROUPS, countByGroup, type ControlGroup, type ControlItem } from '../../features/measurements/controls'
+import { CONTROL_GROUPS, countByGroup, groupControlItems, type ControlGroup, type ControlItem } from '../../features/measurements/controls'
 import { useT, type Translate } from '../../i18n/useT'
 import { useEditorStore } from '../../stores/editorStore'
+import ControlGroupRow from './ControlGroupRow'
 import { controlAdvice, controlText } from './controlText'
 import { canFixWarning, fixButtonText, fixWarning, focusWarning } from './warningActions'
 import { useGuideStore } from '../../stores/guideStore'
@@ -109,6 +110,8 @@ export default function ControlsPanel() {
       {CONTROL_GROUPS.map((group) => {
         const inGroup = items.filter((item) => item.group === group)
         if (inGroup.length === 0) return null
+        // B2 : les points identiques ne font qu'une entrée (le compte du titre reste celui des points).
+        const entries = groupControlItems(inGroup)
         return (
           <div key={group} className="space-y-1.5">
             <h3 className="text-xs font-semibold uppercase text-muted-foreground">
@@ -116,12 +119,16 @@ export default function ControlsPanel() {
             </h3>
             <p className="text-xs text-muted-foreground">{t(`controls.group.${group}Hint`)}</p>
             <ul className="space-y-1.5">
-              {inGroup.slice(0, MAX_SHOWN).map((item, i) => (
-                <ControlRow key={i} item={item} t={t} />
-              ))}
+              {entries.slice(0, MAX_SHOWN).map((entry, i) =>
+                entry.type === 'group' ? (
+                  <ControlGroupRow key={i} entry={entry} tone={GROUP_TONE[group]} t={t} />
+                ) : (
+                  <ControlRow key={i} item={entry.item} t={t} />
+                ),
+              )}
             </ul>
-            {inGroup.length > MAX_SHOWN && (
-              <p className="text-xs text-muted-foreground">{t('controls.more', { count: inGroup.length - MAX_SHOWN })}</p>
+            {entries.length > MAX_SHOWN && (
+              <p className="text-xs text-muted-foreground">{t('controls.more', { count: entries.length - MAX_SHOWN })}</p>
             )}
           </div>
         )
