@@ -19,6 +19,7 @@ import useEditor from '../../store/use-editor'
 import { useSidebarStore } from '../ui/primitives/sidebar'
 import { type SidebarTab, SideMenu } from '../ui/sidebar/tab-bar'
 import { EditorLayoutMobile } from './editor-layout-mobile'
+import { shouldEscapeClosePanel } from './panel-escape'
 import { useSceneSpan } from './views/scene-region'
 import { ViewBarRow } from './views/view-bar'
 
@@ -281,28 +282,24 @@ function ToolColumn({
   // Esc closes the panel once there is nothing else for it to do: a tool in
   // hand or a selection goes first (the editor's own Escape), dialogs and
   // menus keep theirs, and typing keeps it unless the field is in the panel.
+  // M24 quater B1 : un outil en main garde le panneau, même focus dans le panneau (panel-escape.ts).
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || event.metaKey || event.ctrlKey || event.altKey) return
       const target = event.target instanceof HTMLElement ? event.target : null
-      if (target?.closest('[role="dialog"],[role="menu"],[data-radix-popper-content-wrapper]')) {
-        return
-      }
-      const inTool = target !== null && toolRef.current?.contains(target) === true
-      if (!inTool) {
-        if (
+      const close = shouldEscapeClosePanel({
+        inOverlay:
+          target?.closest('[role="dialog"],[role="menu"],[data-radix-popper-content-wrapper]') !=
+          null,
+        inPanel: target !== null && toolRef.current?.contains(target) === true,
+        typing:
           target instanceof HTMLInputElement ||
           target instanceof HTMLTextAreaElement ||
-          target?.isContentEditable
-        ) {
-          return
-        }
-        // Paint's brush is the panel's own mode: it closes with it.
-        const mode = useEditor.getState().mode
-        if (mode !== 'select' && mode !== 'material-paint') return
-        if (useViewer.getState().selection.selectedIds.length > 0) return
-      }
-      setIsCollapsed(true)
+          target?.isContentEditable === true,
+        mode: useEditor.getState().mode,
+        hasSelection: useViewer.getState().selection.selectedIds.length > 0,
+      })
+      if (close) setIsCollapsed(true)
     }
     // Capture: decide on the state before the editor's Escape changes it.
     window.addEventListener('keydown', onKeyDown, true)

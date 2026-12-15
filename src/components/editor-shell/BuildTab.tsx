@@ -32,7 +32,7 @@ import {
   useLiquidLineToolOptions,
 } from '@fabrics/nodes'
 import { useViewer } from '@fabrics/viewer'
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useState, useSyncExternalStore } from 'react'
 import {
   Tooltip,
   TooltipContent,
@@ -173,21 +173,8 @@ export function BuildTab() {
     [selectedFence],
   )
 
-  // On open, land on the first build tool — parity with the community Build
-  // sidebar, so switching to Build immediately arms a usable tool. Skip when a
-  // Build-tab tool or special mode is already active: the current editor state
-  // is the source of truth, including entry from another panel.
-  const didInitRef = useRef(false)
-  useEffect(() => {
-    if (didInitRef.current) return
-    didInitRef.current = true
-    if (selectedFence) return
-    const ed = useEditor.getState()
-    if (ed.mode === 'terrain-sculpt') return
-    if (ed.mode === 'build' && ed.tool) return
-    const firstType = buildTypes.find((t) => t.kind)
-    if (firstType) handleTypeClick(firstType)
-  }, [buildTypes, handleTypeClick, selectedFence])
+  // M24 quater B1 (UX-05) : ouvrir le panneau Construire n'arme aucun outil ; armer un outil
+  // reste un clic explicite sur une tuile (ou son raccourci clavier).
 
   const renderTile = (type: BuildType) => (
     <BuildToolTile
