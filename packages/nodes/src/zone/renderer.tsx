@@ -4,6 +4,7 @@ import {
   FLOOR_SCRIPT_LIFT,
   floorScriptSurface,
   polygonInteriorPoint,
+  useEditorI18n,
   useLiveNodeOverrides,
   useRegistry,
   useScene,
@@ -17,6 +18,7 @@ import {
   useViewer,
   ZONE_LAYER,
 } from '@fabrics/viewer'
+import { displayRoomName } from '@fabrics/editor'
 import { Html } from '@react-three/drei'
 import { useEffect, useMemo, useRef } from 'react'
 import { Color, DoubleSide, type Group } from 'three'
@@ -112,6 +114,11 @@ function ZoneVisuals({ node }: { node: ZoneNode }) {
   // or its membership re-render this zone.
   const unit = useScene((s) => owningUnitForZone(node, (id) => s.nodes[id]))
   const tintColor = unit?.color ?? node.color
+  // Fabrics : le nom reste en anglais dans la scène (« Room 1 ») et s'affiche dans la langue de
+  // l'interface (« Pièce 1 »). Traduit ici, hors du `Html`, qui ne voit pas le contexte de langue.
+  const i18n = useEditorI18n()
+  const roomName = displayRoomName(node.name ?? '', i18n)
+  const unitName = unit ? displayRoomName(unit.name ?? '', i18n) : ''
 
   const floorShape = useMemo(
     () => (polygon.length >= 3 ? createZoneShape({ polygon, holes }) : null),
@@ -170,7 +177,7 @@ function ZoneVisuals({ node }: { node: ZoneNode }) {
               textAlign: 'center',
             }}
           >
-            <span>{node.name}</span>
+            <span>{roomName}</span>
           </div>
           {unit && (
             <div
@@ -185,7 +192,7 @@ function ZoneVisuals({ node }: { node: ZoneNode }) {
                 whiteSpace: 'nowrap',
               }}
             >
-              {unit.name}
+              {unitName}
             </div>
           )}
           <div
