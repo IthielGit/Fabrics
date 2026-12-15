@@ -19,7 +19,8 @@ export default function CollabIndicator() {
       title={status === 'offline' ? t(offlineHintId(uniqueUsers(peers, userId).length)) : t(`realtime.hint.${status}`)}
       className={clsx(
         'flex items-center gap-1.5 text-sm',
-        status === 'live' ? 'text-emerald-700' : status === 'offline' ? 'text-amber-700' : 'text-slate-500',
+        // UX-03 : une coupure du direct n'est pas une alerte d'enregistrement (c'est `SaveIndicator` qui le dit).
+        status === 'live' ? 'text-emerald-700' : 'text-slate-500',
       )}
     >
       {status === 'connecting' && <Loader2 size={14} className="animate-spin" aria-hidden="true" />}

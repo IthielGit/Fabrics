@@ -24,6 +24,15 @@ export function isCollaborationConfigured(): boolean {
 /** Attente maximale entre deux tentatives de reconnexion (serveur injoignable ou accès refusé). */
 const MAX_BACKOFF_MS = 30_000
 
+/**
+ * UX-03 : `y-websocket` coupe la connexion s'il ne reçoit rien pendant 30 s. Notre serveur ne renvoie
+ * ni la présence ni les mises à jour à leur auteur : une personne seule sur son plan ne recevait donc
+ * plus rien après la synchronisation, et la connexion tombait toutes les ~30 s (témoin « Hors ligne »
+ * en pleine saisie). Toutes les 15 s, on redemande l'état du serveur (étape 1) : il répond toujours
+ * (étape 2, presque vide), ce qui garde la connexion vivante.
+ */
+const RESYNC_INTERVAL_MS = 15_000
+
 /** Délai minimal entre deux envois de présence (curseur, sélection) : ~16 par seconde. */
 const PRESENCE_INTERVAL_MS = 60
 
@@ -101,6 +110,7 @@ export function useCollaboration(projectId: string | undefined, ready: boolean) 
         protocols: collabProtocols(token),
         disableBc: true,
         maxBackoffTime: MAX_BACKOFF_MS,
+        resyncInterval: RESYNC_INTERVAL_MS,
       })
       provider = ws
       stopPresence = startPresence(ws, userId)

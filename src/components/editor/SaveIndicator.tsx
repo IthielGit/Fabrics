@@ -1,16 +1,57 @@
 import clsx from 'clsx'
 import { AlertTriangle, Check, CloudOff, Loader2 } from 'lucide-react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import { describeSaveIndicator, queueJustEmptied, RESUMED_NOTICE_MS } from '../../features/persistence/saveIndicator'
 import { t } from '../../i18n/t'
+import { useAuthStore } from '../../stores/authStore'
 import { useEditorStore } from '../../stores/editorStore'
 import { useSaveRecoveryStore } from '../../stores/saveRecoveryStore'
 import { useSyncStore } from '../../stores/syncStore'
 import { downloadProjectBackup } from './backupActions'
 
+function subscribeOnline(onChange: () => void): () => void {
+  window.addEventListener('online', onChange)
+  window.addEventListener('offline', onChange)
+  return () => {
+    window.removeEventListener('online', onChange)
+    window.removeEventListener('offline', onChange)
+  }
+}
+
+/** `navigator.onLine`, suivi en direct. */
+function useBrowserOnline(): boolean {
+  return useSyncExternalStore(subscribeOnline, () => navigator.onLine, () => true)
+}
+
+/** Vrai quelques secondes après que la file d'attente s'est vidée (« Tout est envoyé »). */
+function useJustResumed(): boolean {
+  const [resumedAt, setResumedAt] = useState<number | null>(null)
+  useEffect(
+    () =>
+      useSyncStore.subscribe((state, previous) => {
+        if (queueJustEmptied(previous.pending, state.pending)) setResumedAt(Date.now())
+        else if (state.pending > 0) setResumedAt(null)
+      }),
+    [],
+  )
+  useEffect(() => {
+    if (resumedAt === null) return
+    const timer = setTimeout(() => setResumedAt(null), RESUMED_NOTICE_MS)
+    return () => clearTimeout(timer)
+  }, [resumedAt])
+  return resumedAt !== null
+}
+
+/**
+ * Le seul témoin d'enregistrement de l'en-tête (UX-03) : « Enregistré », « Hors ligne · N envois en
+ * attente », « Reprise… », « Tout est envoyé ». Il ne dépend pas du canal temps réel (`CollabIndicator`).
+ */
 export default function SaveIndicator() {
   const status = useEditorStore((state) => state.saveStatus)
   const pending = useSyncStore((state) => state.pending)
-  // Réseau coupé : l'enregistrement a réussi sur l'appareil, mais pas encore dans le compte.
-  const offline = pending > 0 && status !== 'error'
+  const signedIn = useAuthStore((state) => state.status === 'signedIn')
+  const browserOnline = useBrowserOnline()
+  const justResumed = useJustResumed()
   const refusal = useSaveRecoveryStore()
 
   // Refus (droits, données) : la raison, et de quoi ne rien perdre (D24-8).
@@ -36,24 +77,21 @@ export default function SaveIndicator() {
     )
   }
 
+  const view = describeSaveIndicator({ saveStatus: status, pending, browserOnline, signedIn, justResumed })
   return (
     <span
       role="status"
-      title={status === 'error' ? t('editor.saveErrorHint') : offline ? t('auth.sync.pendingHint') : undefined}
+      title={t(view.hintId)}
       className={clsx(
-        'flex items-center gap-1.5 text-sm',
-        status === 'error' ? 'text-red-600' : offline ? 'text-amber-700' : 'text-slate-500',
+        'flex shrink-0 items-center gap-1.5 text-sm',
+        view.tone === 'error' ? 'text-red-600' : view.tone === 'warning' ? 'text-amber-700' : view.tone === 'ok' ? 'text-emerald-700' : 'text-slate-500',
       )}
     >
-      {status === 'saving' && <Loader2 size={14} className="animate-spin" aria-hidden="true" />}
-      {status === 'saved' && !offline && <Check size={14} aria-hidden="true" />}
-      {offline && status !== 'saving' && <CloudOff size={14} aria-hidden="true" />}
-      {status === 'error' && <AlertTriangle size={14} aria-hidden="true" />}
-      <span className="max-sm:sr-only">
-        {status === 'saving' && t('editor.saving')}
-        {status === 'saved' && (offline ? t('auth.sync.pending') : t('editor.saved'))}
-        {status === 'error' && t('editor.saveError')}
-      </span>
+      {(view.state === 'saving' || view.state === 'resuming') && <Loader2 size={14} className="animate-spin" aria-hidden="true" />}
+      {(view.state === 'saved' || view.state === 'synced') && <Check size={14} aria-hidden="true" />}
+      {view.state === 'offline' && <CloudOff size={14} aria-hidden="true" />}
+      {view.state === 'error' && <AlertTriangle size={14} aria-hidden="true" />}
+      <span className="max-sm:sr-only">{t(view.label.id, view.label.values)}</span>
     </span>
   )
 }

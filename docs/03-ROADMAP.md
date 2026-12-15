@@ -1633,9 +1633,11 @@ Ordre : lot A, lot B, puis lot C (le plus long, reportable).
 - [x] **A2** Porte et Fenêtre : mur visé surligné tant que l'outil est armé, curseur interdit hors d'un mur,
       message court « Posez la porte sur un mur » au clic hors cible (UX-02) — fait le 2026-12-15 (vue 2D ; en 3D,
       le fantôme rouge reste le seul signal)
-- [ ] **A3** Sauvegarde : trouver pourquoi le plan passe « Hors ligne » dès la première pièce chez un utilisateur
+- [x] **A3** Sauvegarde : trouver pourquoi le plan passe « Hors ligne » dès la première pièce chez un utilisateur
       connecté ; puis un seul état chiffré (« Hors ligne · 3 modifications en attente », « Synchronisé il y a 2 s »)
-      et une ligne qui dit où les modifications sont gardées (UX-03)
+      et une ligne qui dit où les modifications sont gardées (UX-03) — fait le 2026-12-15 (cause : connexion du direct
+      coupée toutes les ~30 s quand on est seul ; « envois en attente » et non « modifications » : la file garde le
+      dernier état de chaque projet ; « Synchronisé il y a 2 s » non fait)
 
 **Lot B — Confort**
 - [ ] **B1** Échap désarme l'outil sans fermer le panneau ; ouvrir Construire n'arme aucun outil (UX-04, UX-05 ;

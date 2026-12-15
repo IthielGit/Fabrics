@@ -7464,12 +7464,6 @@ msgstr "Créer un compte"
 msgid "fabrics.auth.signedInAs"
 msgstr "Connecté : {email}"
 
-msgid "fabrics.auth.sync.pending"
-msgstr "Hors ligne : modifications gardées sur cet appareil"
-
-msgid "fabrics.auth.sync.pendingHint"
-msgstr "Votre connexion est coupée. Vos modifications sont gardées sur cet appareil et partiront dans votre compte dès que la connexion reviendra. Ne fermez pas définitivement le navigateur avant."
-
 msgid "fabrics.auth.toSignIn"
 msgstr "Déjà un compte ? Me connecter"
 
@@ -20287,10 +20281,10 @@ msgid "fabrics.realtime.hint.live"
 msgstr "Les personnes qui ont ce plan ouvert voient vos modifications en direct. Annuler ne retire que vos propres modifications."
 
 msgid "fabrics.realtime.hint.offline"
-msgstr "Connexion au serveur temps réel perdue : continuez, vos modifications sont gardées sur cet appareil et fusionnées avec celles des autres dès le retour de la connexion."
+msgstr "Le direct est coupé un moment, Fabrics se reconnecte tout seul. Les autres ne voient plus vos modifications en direct ; elles seront fusionnées avec les leurs à la reconnexion. L’enregistrement dans votre compte continue : voyez le témoin d’enregistrement."
 
 msgid "fabrics.realtime.hint.offlineAlone"
-msgstr "Connexion au serveur temps réel perdue : continuez, vos modifications sont gardées sur cet appareil et enregistrées dès le retour de la connexion."
+msgstr "Le direct est coupé un moment, Fabrics se reconnecte tout seul. L’enregistrement dans votre compte continue : voyez le témoin d’enregistrement."
 
 msgid "fabrics.realtime.merged"
 msgstr "Vos modifications ont été fusionnées avec celles des autres participants."
@@ -20302,7 +20296,7 @@ msgid "fabrics.realtime.status.live"
 msgstr "En direct"
 
 msgid "fabrics.realtime.status.offline"
-msgstr "Hors ligne, modifications gardées"
+msgstr "Reconnexion au direct…"
 
 msgid "fabrics.roof.cornerHint"
 msgstr "Glissez un coin pour agrandir la toiture : elle reste un rectangle (le coin opposé ne bouge pas)."
@@ -20402,6 +20396,27 @@ msgstr "{pitch}°"
 
 msgid "fabrics.roof.unitDegrees"
 msgstr "°"
+
+msgid "fabrics.save.hint.cloud"
+msgstr "Vos modifications sont enregistrées dans votre compte, une seconde après chaque changement."
+
+msgid "fabrics.save.hint.local"
+msgstr "Vos modifications sont enregistrées dans ce navigateur, sur cet appareil (vous n’êtes pas connecté à un compte)."
+
+msgid "fabrics.save.hint.offline"
+msgstr "Pas de réseau : continuez. Ce qui est compté « en attente » est gardé dans ce navigateur, sur cet appareil, et part dans votre compte dès le retour du réseau. Si vous fermez l’onglet, c’est envoyé à la prochaine ouverture de Fabrics dans ce navigateur avec ce compte (perdu seulement si les données du site sont effacées)."
+
+msgid "fabrics.save.hint.resuming"
+msgstr "Le réseau est revenu : Fabrics envoie dans votre compte ce qui était gardé dans ce navigateur. Nouvel essai automatique toutes les 30 secondes tant qu’il en reste."
+
+msgid "fabrics.save.offline"
+msgstr "{count, plural, =0 {Hors ligne · rien en attente} one {Hors ligne · # envoi en attente} other {Hors ligne · # envois en attente}}"
+
+msgid "fabrics.save.resuming"
+msgstr "{count, plural, one {Reprise · # envoi en cours…} other {Reprise · # envois en cours…}}"
+
+msgid "fabrics.save.synced"
+msgstr "Tout est envoyé"
 
 msgid "fabrics.sceneName.Attic"
 msgstr "Combles"

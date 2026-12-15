@@ -58,6 +58,21 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-15 — M24 quater · A3 Témoin de sauvegarde : fait (essai de l'utilisateur connecté en fin de jalon) — lot A terminé
+
+- Cause (UX-03) : le « Hors ligne, modifications gardées » orange venait du témoin du direct (collaboration), pas de
+  l'enregistrement, qui marchait. `y-websocket` coupe la connexion après 30 s sans message reçu ; notre serveur ne
+  renvoie rien à l'auteur d'une modification ni de sa présence : seul sur son plan, on recevait plus rien et la
+  connexion tombait toutes les ~30 s (souvent pendant le tracé de la première pièce).
+- Correctif : `resyncInterval` de 15 s (`useCollaboration.ts`) : le client redemande l'état au serveur, qui répond
+  toujours. Seulement côté client (pas de redéploiement du serveur de collaboration).
+- Un seul témoin de sauvegarde (`saveIndicator.ts`, fonction pure + tests) : « Enregistré », « Hors ligne · N envois en
+  attente », « Reprise · N envois en cours… », « Tout est envoyé » ; infobulle qui dit où c'est gardé et ce qui se passe
+  à la fermeture de l'onglet. N = taille réelle de la file (un envoi par projet ou image, d'où « envois »). Le direct
+  coupé s'affiche en gris, « Reconnexion au direct… ».
+- Fichiers : `useCollaboration.ts`, `SaveIndicator.tsx`, `CollabIndicator.tsx`, `saveIndicator.ts` (nouveau, + tests),
+  `fr.po`. Fait par un agent, cause revérifiée dans le code ; build, lint, `check:unified`, tests OK.
+
 ### 2026-12-15 — M24 quater · A2 Pose des portes et fenêtres : fait (essai de l'utilisateur en fin de jalon)
 
 - Avant (UX-02) : le plan 2D accrochait déjà un clic à moins de 50 cm d'un mur ; au-delà, le clic ne faisait rien, sans
