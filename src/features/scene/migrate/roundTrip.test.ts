@@ -20,7 +20,7 @@ function everyTypeDocument(): FabricsDocument {
     { ...BASE, id: 'o2', type: 'opening', name: 'F01', levelId: L0, kind: 'window', tiltTurn: true, wallId: 'w1', segmentIndex: 2, offset: 1800.25, width: 1200, height: 1350, sillHeight: 900, hinge: 'start', side: 'left' },
     { ...BASE, id: 'o3', type: 'opening', name: 'B01', levelId: L1, kind: 'bay', style: 'bay-sliding', wallId: 'w2', segmentIndex: 0, offset: 900, width: 2400, height: 2150, sillHeight: 0, hinge: 'start', side: 'left' },
     { ...BASE, id: 'o4', type: 'opening', name: 'F99', levelId: L0, kind: 'window', wallId: 'absent', segmentIndex: 3, offset: 10, width: 600, height: 600, sillHeight: 1200, hinge: 'start', side: 'left' },
-    { ...BASE, id: 'r1', type: 'room', name: 'Séjour', levelId: L0, points: [200, 200, 4450, 200, 4450, 4950, 200, 4950], fill: 'rgba(0,0,255,0.1)', showLabel: true, falseCeiling: true },
+    { ...BASE, id: 'r1', type: 'room', name: 'Séjour', levelId: L0, points: [200, 200, 4450, 200, 4450, 4950, 200, 4950], fill: 'rgba(0,0,255,0.1)', showLabel: true, falseCeiling: true, labelOffset: [350, -120] },
     { ...BASE, id: 'pf', type: 'platform', name: 'Estrade', levelId: L0, points: [0, 0, 1000, 0, 1000, 500], elevation: 150, thickness: 150, fill: '#abc' },
     { ...BASE, id: 'f1', type: 'furniture', name: 'Lit', levelId: L1, symbol: 'bed-queen', x: 1234.5, y: 678.9, rotation: 30, width: 1600, depth: 2000, mirrored: true },
     { ...BASE, id: 'f2', type: 'furniture', name: 'Table', levelId: L0, symbol: 'table', x: 10, y: 20, rotation: -135.5, width: 900, depth: 900 },

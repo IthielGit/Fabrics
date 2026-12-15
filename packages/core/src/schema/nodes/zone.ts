@@ -27,6 +27,9 @@ export const ZoneNode = BaseNode.extend({
   boundarySeparatorIds: z.array(z.string()).default([]),
   hostZoneId: z.string().optional(),
   seed: z.tuple([z.number(), z.number()]).optional(),
+  // Where the room's name and area tag sits, as an [x, z] shift in metres from its automatic place
+  // inside the polygon (the user dragged it). Absent, the automatic place.
+  labelOffset: z.tuple([z.number(), z.number()]).optional(),
   floor: z
     .object({
       elevation: z.number().optional(),

@@ -132,7 +132,7 @@ export {
   parseOpeningCamera,
   savedSceneCamera,
 } from './lib/opening-camera'
-export { formatRoomArea } from './lib/room-area'
+export { formatRoomArea, useRoomAreaText } from './lib/room-area'
 export { type RoomAssemblyHeights, resolveRoomAssemblyHeights } from './lib/room-assembly-overlay'
 export {
   DEFAULT_NODE_NAME_MESSAGES,

@@ -223,6 +223,9 @@ export interface RoomElement extends BaseElement {
   showLabel: boolean;        // affiche nom + surface au centre
   // Faux plafond (M11 bis lot G) : la pièce a un faux plafond, listé dans les métrés. Absent = non.
   falseCeiling?: boolean;
+  // M24 ter C4 : étiquette (nom et surface) déplacée à la main, [dx, dy] en mm depuis sa place
+  // automatique. Absent = place automatique.
+  labelOffset?: [number, number];
   // M24 ter A1 : vue calculée à la lecture de la scène, jamais écrite. `zoneId` : nœud `zone` de la pièce ;
   // `axisPoints` : son contour à l'axe des murs (`points` est le sol intérieur). Absents : pièce hors scène.
   zoneId?: string;

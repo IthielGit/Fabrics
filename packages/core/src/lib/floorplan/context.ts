@@ -98,8 +98,8 @@ type FloorplanContextExtension = {
    */
   drafting: boolean
   /**
-   * The editor canvas draws room labels as screen pills over the plan
-   * (`RoomLabels2D`), so zones skip their drawn tags and wash there. Exports,
+   * The editor canvas draws its own room tags in the plan (`RoomLabels2D`: name and area at
+   * drawing scale, movable), so zones skip their drawn tags and wash there. Exports,
    * sheets and the read-only viewer keep the drawn tags.
    */
   roomLabelOverlay: boolean

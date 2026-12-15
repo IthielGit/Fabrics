@@ -150,10 +150,12 @@ export function executionDimensions(
     const centre = polygonCentroid(room.points)
     const measure = roomById.get(room.id)
     if (!centre || !measure) continue
+    // M24 ter C4 : l'étiquette déplacée à la main dans l'éditeur l'est aussi sur la planche.
+    const [dx, dy] = room.labelOffset ?? [0, 0]
     result.push({
       id: `room-${room.id}`,
-      x: centre.x,
-      y: centre.y,
+      x: centre.x + dx,
+      y: centre.y + dy,
       lines: [room.name, formatAreaShort(roomAreaIn(roomAreas(measure, room), context.areaMode ?? DEFAULT_ROOM_AREA_MODE))],
       bounds: pointsBox(room.points),
     })

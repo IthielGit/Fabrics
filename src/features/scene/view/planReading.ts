@@ -217,6 +217,7 @@ export function readPlan(scene: PlanScene): FabricsDocument {
           ...props,
           zoneId: node.id,
           axisPoints: planPointsToFlat(node.polygon as Vec2[]),
+          ...labelOffsetOf(node.labelOffset),
         } as CanvasElement)
         break
       }
@@ -379,4 +380,11 @@ export function withoutReadingView(document: FabricsDocument): FabricsDocument {
       return plain
     }),
   }
+}
+
+/** M24 ter C4 : décalage de l'étiquette d'une pièce (mètres de la scène → mm), absent s'il est nul. */
+function labelOffsetOf(offset: unknown): { labelOffset?: [number, number] } {
+  if (!Array.isArray(offset) || offset.length !== 2) return {}
+  const [dx, dy] = offset.map((v) => roundMm(mToMm(Number(v) || 0)))
+  return dx === 0 && dy === 0 ? {} : { labelOffset: [dx, dy] }
 }

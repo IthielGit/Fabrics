@@ -215,7 +215,7 @@ export function fabricsToScene(doc: FabricsDocument): FabricsToSceneResult {
         addWall(el, common, meta)
         return
       case 'room':
-        add(asData(ZoneNode.parse({ ...common, id: nodeIdOf('zone', el.id), name: el.name, polygon: flatToPlanPoints(el.points), metadata: meta({ props: roomProps(el) }) })))
+        add(asData(ZoneNode.parse({ ...common, id: nodeIdOf('zone', el.id), name: el.name, polygon: flatToPlanPoints(el.points), ...(el.labelOffset ? { labelOffset: [mmToM(el.labelOffset[0]), mmToM(el.labelOffset[1])] } : {}), metadata: meta({ props: roomProps(el) }) })))
         return
       case 'furniture':
         add(asData(furnitureNode(el, common, metaOf(el, order, levelId, {}))))

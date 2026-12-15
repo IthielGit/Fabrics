@@ -14,8 +14,8 @@ const noopRaycast = () => {}
 /**
  * Zone volumes are a working view for one job only: painting a unit's
  * membership, where every zone on the level has to be in view. Otherwise every
- * zone, drawn or detected, shows as a room: a light label pill (`RoomLabels3D`)
- * and the room outline when selected. Mounting is the viewer's `showZones`
+ * zone, drawn or detected, shows as a room: its outline when selected (room tags are
+ * drawn in the 2D plan only, `RoomLabels2D`). Mounting is the viewer's `showZones`
  * flag: unmounting skips the meshes and drei labels entirely, and the cleanup
  * restores the default so preview / first-person surfaces keep their labels.
  */

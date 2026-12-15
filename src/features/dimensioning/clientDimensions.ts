@@ -115,7 +115,9 @@ export function clientDimensions(
     const xs = room.points.filter((_, i) => i % 2 === 0)
     const ys = room.points.filter((_, i) => i % 2 === 1)
     const bounds = { minX: Math.min(...xs), minY: Math.min(...ys), maxX: Math.max(...xs), maxY: Math.max(...ys) }
-    labels.push({ id: `room-${room.id}`, x: centre.x, y: centre.y, lines, bounds })
+    // M24 ter C4 : l'étiquette déplacée à la main dans l'éditeur l'est aussi sur la planche.
+    const [dx, dy] = room.labelOffset ?? [0, 0]
+    labels.push({ id: `room-${room.id}`, x: centre.x + dx, y: centre.y + dy, lines, bounds })
   }
   if (openingTexts) labels.push(...openingLabels(visible, openingTexts, options.openingLabelGap, box))
   return { dimensions, labels }

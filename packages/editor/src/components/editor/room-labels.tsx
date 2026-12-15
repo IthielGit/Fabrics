@@ -3,119 +3,34 @@
 import {
   type AnyNode,
   type AnyNodeId,
-  emitter,
-  roomFloorElevation,
-  sceneRegistry,
+  polygonInteriorPoint,
   useEditorI18n,
+  useLocale,
   useScene,
   type ZoneNode,
 } from '@fabrics/core'
 import { useViewer } from '@fabrics/viewer'
 import {
-  RoomLabelAnchor3D,
   type RoomLabelEntry,
-  type RoomLabelSelection,
-  RoomPillChip,
-  RoomPillDetail,
-  RoomPillsLayer2D,
-  RoomPillsLayer3D,
   roomLabelEntries,
-  roomLabelsVisible,
   selectionModifiersFromEvent,
-  useFadePresence,
+  useRoomAreaText,
   zoneLabel,
 } from '@fabrics/viewer/ui'
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import type { Vector3 } from 'three'
+import {
+  type MouseEvent as ReactMouseEvent,
+  type PointerEvent as ReactPointerEvent,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { useRoomRecords } from '../../hooks/use-selected-room'
 import { clickZoneArea, hoverZoneArea, leaveZoneArea } from '../../lib/room-zone-routing'
 import useEditor from '../../store/use-editor'
-import useInteractionScope from '../../store/use-interaction-scope'
-import { isViewVisible, VIEW_2D, VIEW_3D } from '../../store/view-layout'
-
-export type RoomLabelVisibilityState = RoomLabelSelection & {
-  phase: string
-  mode: string
-  scopeIdle: boolean
-  room: unknown
-  isCaptureMode: boolean
-  isThumbnailCapture: boolean
-}
-
-/**
- * In the editor, the pills are the resting view of a level only inside the
- * building with the select tool idle: a room kept, a capture or a gesture in
- * flight takes them away too.
- */
-export function editorRoomLabelsVisible(state: RoomLabelVisibilityState): boolean {
-  return (
-    state.phase === 'building' &&
-    state.mode === 'select' &&
-    state.scopeIdle &&
-    !state.room &&
-    !state.isCaptureMode &&
-    !state.isThumbnailCapture &&
-    roomLabelsVisible(state)
-  )
-}
-
-function useRoomLabelsVisible() {
-  const [isThumbnailCapture, setThumbnailCapture] = useState(false)
-  useEffect(() => {
-    const hide = () => setThumbnailCapture(true)
-    const restore = () => setThumbnailCapture(false)
-    emitter.on('thumbnail:before-capture', hide)
-    emitter.on('thumbnail:after-capture', restore)
-    return () => {
-      emitter.off('thumbnail:before-capture', hide)
-      emitter.off('thumbnail:after-capture', restore)
-    }
-  }, [])
-  const editor = useEditor(
-    useShallow((s) => ({
-      phase: s.phase,
-      mode: s.mode,
-      room: s.room,
-      isCaptureMode: s.isCaptureMode,
-    })),
-  )
-  const scopeIdle = useInteractionScope((s) => s.scope.kind === 'idle')
-  const zoneId = useViewer((s) => s.selection.zoneId)
-  const focusedUnitId = useViewer((s) => s.focusedUnitId)
-  const selectedIds = useViewer((s) => s.selection.selectedIds)
-  const selectedTypes = useScene(
-    useShallow((s) =>
-      selectedIds.map((id) => (s.nodes[id as AnyNodeId] as AnyNode | undefined)?.type),
-    ),
-  )
-  return editorRoomLabelsVisible({
-    ...editor,
-    scopeIdle,
-    zoneId,
-    focusedUnitId,
-    selectedTypes,
-    isThumbnailCapture,
-  })
-}
-
-/**
- * One pill layer per level: the current level's fades in, a level just left
- * fades out over the next one, then unmounts.
- */
-function useFadingLevels(levelId: string | null, visible: boolean) {
-  const [levels, setLevels] = useState<string[]>([])
-  useEffect(() => {
-    if (levelId && visible) {
-      setLevels((previous) => (previous.includes(levelId) ? previous : [...previous, levelId]))
-    }
-  }, [levelId, visible])
-  const drop = useCallback(
-    (id: string) => setLevels((previous) => previous.filter((level) => level !== id)),
-    [],
-  )
-  return { levels, drop }
-}
+import { isViewVisible, VIEW_2D } from '../../store/view-layout'
+import { useFloorplanSceneRotation } from '../editor-2d/floorplan-render-context'
 
 function useRoomLabelEntries(levelId: string | null): RoomLabelEntry[] {
   const rooms = useRoomRecords(levelId)
@@ -137,137 +52,168 @@ function useLabelZone(zoneId: string) {
 }
 
 /**
- * One room's pill in the editor. Hover and click take the same rule as the
- * zone's area in the plan (`hoverZoneArea`, `clickZoneArea`); only the pill
- * itself takes the pointer.
+ * Room tags drawn in the 2D plan itself (M24 ter C4): the name in capitals and the area below in
+ * smaller type, at drawing scale (they grow and shrink with the zoom like the walls), with no bubble
+ * behind them. A tag is dragged to a better place (stored on the zone as `labelOffset`, which the
+ * printed sheets follow too); a double-click puts it back; a plain click selects the room.
  */
-function RoomPill({
-  entry,
-  view,
-  elements,
-}: {
-  entry: RoomLabelEntry
-  view: '2d' | '3d'
-  elements: Map<string, HTMLElement>
-}) {
-  const i18n = useEditorI18n()
-  const zone = useLabelZone(entry.zoneId)
-  // A pill that disappears under the cursor (its click selected something)
-  // fires no leave: end the hover it set.
-  useEffect(() => () => leaveZoneArea(entry.zoneId), [entry.zoneId])
-  if (!zone) return null
-  return (
-    <RoomPillChip
-      areaM2={entry.area}
-      elements={elements}
-      name={zoneLabel(zone, i18n)}
-      onClick={(event) => clickZoneArea(entry.zoneId, selectionModifiersFromEvent(event))}
-      onHover={(event) => hoverZoneArea(entry.zoneId, selectionModifiersFromEvent(event))}
-      onLeave={() => leaveZoneArea(entry.zoneId)}
-      view={view}
-      zoneId={entry.zoneId}
-    />
-  )
-}
-
-function RoomDetail({ entry, view }: { entry: RoomLabelEntry; view: '2d' | '3d' }) {
-  const i18n = useEditorI18n()
-  const zone = useLabelZone(entry.zoneId)
-  if (!zone) return null
-  return (
-    <RoomPillDetail
-      areaM2={entry.area}
-      name={zoneLabel(zone, i18n)}
-      view={view}
-      zoneId={entry.zoneId}
-    />
-  )
-}
-
-const renderDetail2D = (entry: RoomLabelEntry) => <RoomDetail entry={entry} view="2d" />
-const renderDetail3D = (entry: RoomLabelEntry) => <RoomDetail entry={entry} view="3d" />
-
-/** Light name-and-area pills over each room and drawn zone of the active level. */
-export function RoomLabels3D() {
-  const levelId = useViewer((s) => s.selection.levelId)
-  const sceneShown = useEditor((s) => isViewVisible(s, VIEW_3D))
-  const visible = useRoomLabelsVisible() && sceneShown
-  const { levels, drop } = useFadingLevels(levelId, visible)
-  return levels.map((id) => (
-    <LevelRoomLabels3D key={id} levelId={id} onGone={drop} shown={visible && id === levelId} />
-  ))
-}
-
-function LevelRoomLabels3D({
-  levelId,
-  shown,
-  onGone,
-}: {
-  levelId: string
-  shown: boolean
-  onGone: (levelId: string) => void
-}) {
-  const present = useFadePresence(shown, () => onGone(levelId))
-  const entries = useRoomLabelEntries(present ? levelId : null)
-  if (!present) return null
-  return (
-    <RoomPillsLayer3D
-      entries={entries}
-      levelObject={() => sceneRegistry.nodes.get(levelId)}
-      renderDetail={renderDetail3D}
-      renderLabel={(entry, anchors, elements) => (
-        <EditorRoomLabel3D anchors={anchors} elements={elements} entry={entry} />
-      )}
-      shown={shown}
-    />
-  )
-}
-
-function EditorRoomLabel3D({
-  entry,
-  anchors,
-  elements,
-}: {
-  entry: RoomLabelEntry
-  anchors: Map<string, Vector3>
-  elements: Map<string, HTMLElement>
-}) {
-  const floorY = useScene((s) => roomFloorElevation(s.nodes, entry.zoneId))
-  return (
-    <RoomLabelAnchor3D anchors={anchors} entry={entry} floorY={floorY}>
-      <RoomPill elements={elements} entry={entry} view="3d" />
-    </RoomLabelAnchor3D>
-  )
-}
-
-/** The same pills over the 2D plan, for the plan's active level. */
 export function RoomLabels2D({ levelId }: { levelId: string | null }) {
   const planShown = useEditor((s) => isViewVisible(s, VIEW_2D))
-  const visible = useRoomLabelsVisible() && planShown
-  const { levels, drop } = useFadingLevels(levelId, visible)
-  return levels.map((id) => (
-    <LevelRoomLabels2D key={id} levelId={id} onGone={drop} shown={visible && id === levelId} />
-  ))
+  // While a unit is painted, the zones draw their own tags (`zone/floorplan`).
+  const focusedUnitId = useViewer((s) => s.focusedUnitId)
+  const entries = useRoomLabelEntries(planShown && !focusedUnitId ? levelId : null)
+  const interactive = useEditor((s) => s.mode === 'select' && s.phase === 'building')
+  const rotation = useFloorplanSceneRotation()
+  if (entries.length === 0) return null
+  return (
+    <g className="floorplan-room-tags" style={interactive ? undefined : NO_POINTER_EVENTS}>
+      {entries.map((entry) => (
+        <RoomTag2D entry={entry} interactive={interactive} key={entry.zoneId} rotation={rotation} />
+      ))}
+    </g>
+  )
 }
 
-function LevelRoomLabels2D({
-  levelId,
-  shown,
-  onGone,
+const NO_POINTER_EVENTS = { pointerEvents: 'none' } as const
+/** Name and area heights on the plan, metres (≈ 3,5 mm and 2,5 mm on a 1:50 sheet). */
+const TAG_NAME_SIZE = 0.18
+const TAG_AREA_SIZE = 0.13
+/** Below this movement (metres) a press on a tag is a click, not a drag. */
+const TAG_DRAG_THRESHOLD = 0.03
+
+type Vec2 = [number, number]
+
+function localPoint(element: SVGGraphicsElement | null, clientX: number, clientY: number): Vec2 | null {
+  const matrix = element?.getScreenCTM()
+  const svg = element?.ownerSVGElement
+  if (!matrix || !svg) return null
+  const point = svg.createSVGPoint()
+  point.x = clientX
+  point.y = clientY
+  const local = point.matrixTransform(matrix.inverse())
+  return [local.x, local.y]
+}
+
+function RoomTag2D({
+  entry,
+  interactive,
+  rotation,
 }: {
-  levelId: string
-  shown: boolean
-  onGone: (levelId: string) => void
+  entry: RoomLabelEntry
+  interactive: boolean
+  rotation: number
 }) {
-  const present = useFadePresence(shown, () => onGone(levelId))
-  const entries = useRoomLabelEntries(present ? levelId : null)
-  if (!present) return null
+  const i18n = useEditorI18n()
+  const zone = useLabelZone(entry.zoneId)
+  const unit = useViewer((s) => s.unit)
+  const locale = useLocale()
+  const area = useRoomAreaText(entry.zoneId, entry.area, unit, locale)
+  const anchor = useMemo(
+    () => polygonInteriorPoint({ polygon: entry.polygon, holes: entry.holes }),
+    [entry.polygon, entry.holes],
+  )
+  const frameRef = useRef<SVGGElement>(null)
+  const drag = useRef<{ start: Vec2; moved: boolean } | null>(null)
+  const [shift, setShift] = useState<Vec2 | null>(null)
+  useEffect(() => () => leaveZoneArea(entry.zoneId), [entry.zoneId])
+  if (!zone) return null
+  const name = zoneLabel(zone, i18n).toLocaleUpperCase(locale)
+  const stored = (zone.labelOffset ?? [0, 0]) as Vec2
+  const x = anchor[0] + stored[0] + (shift?.[0] ?? 0)
+  const y = anchor[1] + stored[1] + (shift?.[1] ?? 0)
+
+  const onPointerDown = (event: ReactPointerEvent<SVGGElement>) => {
+    if (!interactive || event.button !== 0) return
+    const start = localPoint(frameRef.current, event.clientX, event.clientY)
+    if (!start) return
+    event.stopPropagation()
+    event.currentTarget.setPointerCapture(event.pointerId)
+    drag.current = { start, moved: false }
+  }
+  const onPointerMove = (event: ReactPointerEvent<SVGGElement>) => {
+    const current = drag.current
+    if (!current) return
+    const at = localPoint(frameRef.current, event.clientX, event.clientY)
+    if (!at) return
+    const delta: Vec2 = [at[0] - current.start[0], at[1] - current.start[1]]
+    if (!current.moved && Math.hypot(delta[0], delta[1]) < TAG_DRAG_THRESHOLD) return
+    current.moved = true
+    setShift(delta)
+  }
+  const onPointerUp = (event: ReactPointerEvent<SVGGElement>) => {
+    const current = drag.current
+    drag.current = null
+    if (!current) return
+    event.stopPropagation()
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId)
+    }
+    if (!current.moved || !shift) {
+      setShift(null)
+      clickZoneArea(entry.zoneId, selectionModifiersFromEvent(event))
+      return
+    }
+    const round = (value: number) => Math.round(value * 100) / 100
+    const next: Vec2 = [round(stored[0] + shift[0]), round(stored[1] + shift[1])]
+    setShift(null)
+    useScene.getState().updateNode(entry.zoneId as AnyNodeId, {
+      labelOffset: next[0] === 0 && next[1] === 0 ? undefined : next,
+    } as Partial<AnyNode>)
+  }
+  const onDoubleClick = (event: ReactMouseEvent<SVGGElement>) => {
+    if (!interactive || !zone.labelOffset) return
+    event.stopPropagation()
+    useScene.getState().updateNode(entry.zoneId as AnyNodeId, { labelOffset: undefined } as Partial<AnyNode>)
+  }
+
   return (
-    <RoomPillsLayer2D
-      entries={entries}
-      renderDetail={renderDetail2D}
-      renderLabel={(entry, elements) => <RoomPill elements={elements} entry={entry} view="2d" />}
-      shown={shown}
-    />
+    <g ref={frameRef}>
+      <g
+        data-room-tag={entry.zoneId}
+        onDoubleClick={onDoubleClick}
+        onPointerCancel={() => {
+          drag.current = null
+          setShift(null)
+        }}
+        onPointerDown={onPointerDown}
+        onPointerEnter={(event) => hoverZoneArea(entry.zoneId, selectionModifiersFromEvent(event))}
+        onPointerLeave={() => leaveZoneArea(entry.zoneId)}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        style={{ cursor: interactive ? (shift ? 'grabbing' : 'grab') : undefined }}
+        transform={`translate(${x} ${y}) rotate(${-rotation})`}
+      >
+        <text
+          dominantBaseline="central"
+          fill="#1f2937"
+          fontFamily="system-ui, -apple-system, sans-serif"
+          fontSize={TAG_NAME_SIZE}
+          fontWeight={700}
+          paintOrder="stroke"
+          stroke="#ffffff"
+          strokeLinejoin="round"
+          strokeWidth={TAG_NAME_SIZE * 0.22}
+          textAnchor="middle"
+          y={-TAG_NAME_SIZE * 0.55}
+        >
+          {name}
+        </text>
+        <text
+          dominantBaseline="central"
+          fill="#374151"
+          fontFamily="system-ui, -apple-system, sans-serif"
+          fontSize={TAG_AREA_SIZE}
+          fontWeight={500}
+          paintOrder="stroke"
+          stroke="#ffffff"
+          strokeLinejoin="round"
+          strokeWidth={TAG_AREA_SIZE * 0.22}
+          textAnchor="middle"
+          y={TAG_AREA_SIZE * 0.75}
+        >
+          {area}
+        </text>
+      </g>
+    </g>
   )
 }

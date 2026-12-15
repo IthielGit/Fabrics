@@ -111,6 +111,13 @@ describe('cotes Exécution', () => {
     expect(ground.lines).toEqual(['Cuisine', '21,3 m²'])
   })
 
+  it('étiquette de pièce déplacée à la main : la planche suit son décalage (M24 ter C4)', () => {
+    const r = room('r', 'Cuisine', [100, 100, 5700, 100, 5700, 3900, 100, 3900])
+    const atRest = run([box, r], [L0, L1]).labels.find((l) => l.id === 'room-r')!
+    const moved = run([box, { ...r, labelOffset: [600, -400] }], [L0, L1]).labels.find((l) => l.id === 'room-r')!
+    expect([moved.x - atRest.x, moved.y - atRest.y]).toEqual([600, -400])
+  })
+
   it('escalier : contremarches, hauteur et giron ; trémie cotée au niveau du dessus', () => {
     const s = stair()
     const ground = run([box, s], [L0, L1])
