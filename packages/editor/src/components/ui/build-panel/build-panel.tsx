@@ -1,5 +1,6 @@
 'use client'
 
+import { commandShortcutLabel } from '@fabrics/core/shortcuts'
 import { type EditorI18n, useEditorI18n } from '@fabrics/core'
 import { ChevronRight } from 'lucide-react'
 import { type ComponentPropsWithoutRef, type ReactNode, useEffect, useState } from 'react'
@@ -260,7 +261,13 @@ export function BuildPanelRoomsSection({
               onClick={() => onSelect(variant.id)}
               onMouseEnter={() => onHover?.(variant.id)}
               size="lg"
-              title={messages.title}
+              // M24 ter B6 : la touche de chaque forme, dans l'infobulle et en coin de tuile.
+              title={`${messages.title} (${ROOM_VARIANT_SHORTCUTS[variant.id]})`}
+              badge={
+                <kbd className="rounded border border-border bg-background px-1 font-mono text-[10px] text-muted-foreground">
+                  {ROOM_VARIANT_SHORTCUTS[variant.id]}
+                </kbd>
+              }
               {...tileProps?.(variant.id)}
             />
           )
@@ -283,6 +290,13 @@ export function BuildPanelRoomsSection({
       )}
     </BuildPanelSection>
   )
+}
+
+/** Touche de chaque forme du tracé de pièce, lue dans la table unique des raccourcis (M24 ter B6). */
+const ROOM_VARIANT_SHORTCUTS: Record<WallDrawVariant, string> = {
+  rectangle: commandShortcutLabel('room-rectangle') ?? '',
+  polygon: commandShortcutLabel('room-polygon') ?? '',
+  walls: commandShortcutLabel('wall')?.split(' · ')[0] ?? '',
 }
 
 function roomVariantMessages(variant: WallDrawVariant, i18n: EditorI18n) {

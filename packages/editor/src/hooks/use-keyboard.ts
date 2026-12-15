@@ -55,7 +55,7 @@ import { openSidebarPanel } from '../lib/sidebar-panel'
 import { activeSiteNode, clampBrushRadius } from '../lib/terrain-sculpt'
 import { armToolShortcut, toolShortcutForKey } from '../lib/tool-shortcuts'
 import { leaveUnitFocus } from '../lib/units'
-import { subscribeWallKindReset } from '../lib/wall-draw-variant'
+import { selectWallDrawVariant, subscribeWallKindReset, type WallDrawVariant } from '../lib/wall-draw-variant'
 import { isWallNudgeKey, nudgeSelectedWall } from '../lib/wall-nudge'
 import useDeleteConfirmation from '../store/use-delete-confirmation'
 import useEditor, { getActiveContinuationContext, getActiveSnapContext } from '../store/use-editor'
@@ -147,6 +147,9 @@ export const markToolCancelConsumed = () => {
 // it is the mode switch unmounting them that destroys the draft.
 const exitToSelectAfterUnconsumedCancel = () => {
   const editor = useEditor.getState()
+  // M24 ter B6 : Échap annule le tracé (consommé par l'outil), puis quitte l'outil en gardant la
+  // sélection et le panneau ouverts ; il ne désélectionne que sur l'outil de sélection.
+  const wasSelecting = editor.mode === 'select'
   if (
     editor.mode === 'select' &&
     useInteractionScope.getState().scope.kind === 'idle' &&
@@ -166,6 +169,7 @@ const exitToSelectAfterUnconsumedCancel = () => {
 
   useEditor.getState().setFloorplanSelectionTool('click')
 
+  if (!wasSelecting) return
   // Clear selections to close UI panels, but KEEP the active building and level context.
   useViewer.getState().setSelection({ selectedIds: [], zoneId: null })
   useEditor.getState().setSelectedReferenceId(null)
@@ -238,8 +242,10 @@ export const runHistoryShortcut = (direction: 'undo' | 'redo') => {
  * Build panel showing, so the lit tile says what is in hand. The panel opens
  * before the tool is armed: a host may drop the armed tool when the panel changes.
  */
-export const armWallToolFromShortcut = () => {
+export const armWallToolFromShortcut = (variant?: WallDrawVariant) => {
   openSidebarPanel(['build'])
+  // M24 ter B6 : chaque forme a sa touche (W murs, P polygone, N rectangle) ; sans forme, la dernière.
+  if (variant) selectWallDrawVariant(variant)
   useEditor.getState().armToolMode({ mode: 'build', tool: 'wall' })
 }
 
@@ -297,7 +303,13 @@ export function runShortcutCommand(command: ShortcutCommand, isVersionPreviewMod
       editor.setFloorplanSelectionTool('click')
       return
     case 'wall':
-      armWallToolFromShortcut()
+      armWallToolFromShortcut('walls')
+      return
+    case 'room-polygon':
+      armWallToolFromShortcut('polygon')
+      return
+    case 'room-rectangle':
+      armWallToolFromShortcut('rectangle')
       return
     case 'room':
       armToolShortcut('zone')

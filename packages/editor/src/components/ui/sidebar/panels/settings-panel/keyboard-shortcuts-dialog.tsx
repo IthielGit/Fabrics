@@ -40,13 +40,21 @@ const SHORTCUT_CATEGORIES: ShortcutCategory[] = [
         keys: ['W'],
         code: 'WA',
         action: /* i18n */ { id: 'editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.toolWall', message: 'Wall' },
-        note: /* i18n */ { id: 'editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.toolWallNote', message: 'Draws with the shape picked last: Rectangle, Polygon or Walls.' },
+        note: /* i18n */ { id: 'editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.toolWallNote', message: 'One wall at a time.' },
       },
       {
         keys: ['P'],
+        action: /* i18n */ { id: 'editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.toolRoomPolygon', message: 'Polygon room' },
+      },
+      {
+        keys: ['N'],
+        action: /* i18n */ { id: 'editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.toolRoomRectangle', message: 'Rectangle room' },
+      },
+      {
+        keys: ['Z'],
         code: 'RM',
         action: /* i18n */ { id: 'editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.toolRoom', message: 'Room' },
-        note: /* i18n */ { id: 'editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.toolRoomNote', message: 'Z also works.' },
+        note: /* i18n */ { id: 'editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.toolRoomNote', message: 'A zone without walls.' },
       },
       {
         keys: ['B'],

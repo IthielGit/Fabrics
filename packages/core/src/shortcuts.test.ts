@@ -13,7 +13,9 @@ describe('Fabrics shortcuts (D82)', () => {
   test('the former Fabrics letters arm their tools', () => {
     expect(SINGLE_KEY_COMMANDS.v).toBe('select')
     expect(SINGLE_KEY_COMMANDS.w).toBe('wall')
-    expect(SINGLE_KEY_COMMANDS.p).toBe('room')
+    expect(SINGLE_KEY_COMMANDS.p).toBe('room-polygon')
+    expect(SINGLE_KEY_COMMANDS.n).toBe('room-rectangle')
+    expect(SINGLE_KEY_COMMANDS.z).toBe('room')
     expect(SINGLE_KEY_COMMANDS.b).toBe('door')
     expect(SINGLE_KEY_COMMANDS.f).toBe('window')
     expect(SINGLE_KEY_COMMANDS.d).toBe('dimension')
@@ -102,7 +104,9 @@ describe('Fabrics shortcuts (D82)', () => {
 
   test('labels print the letter and the code', () => {
     expect(commandShortcutLabel('wall')).toBe('W · WA')
-    expect(commandShortcutLabel('room')).toBe('P · RM')
+    expect(commandShortcutLabel('room')).toBe('Z · RM')
+    expect(commandShortcutLabel('room-polygon')).toBe('P')
+    expect(commandShortcutLabel('room-rectangle')).toBe('N')
     expect(commandShortcutLabel('fit')).toBe('ZF')
   })
 })

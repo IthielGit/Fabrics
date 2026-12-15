@@ -14,6 +14,7 @@ import {
   useInteractive,
   useScene,
 } from '@fabrics/core'
+import { useViewer } from '@fabrics/viewer'
 import { useSidebarStore } from '../components/ui/primitives/sidebar'
 import { runRedo, runUndo } from '../lib/history'
 import { meshEditScope } from '../lib/interaction/scope'
@@ -26,6 +27,7 @@ import {
   armPaintFromShortcut,
   armWallToolFromShortcut,
   blocksSnappingShortcut,
+  cancelActiveTool,
   canCycleSnappingModeShortcut,
   canRunGlobalRotationShortcut,
   hasSceneKeyboardFocus,
@@ -36,6 +38,7 @@ import {
   openItemCatalogFromShortcut,
   runHistoryShortcut,
   runNodeInteraction,
+  runShortcutCommand,
   switchPhaseFromShortcut,
 } from './use-keyboard'
 
@@ -571,5 +574,36 @@ describe('drafting tool shortcuts', () => {
     expect(withToolShortcut('Stairs', 'stair')).toBe('Stairs (Shift+S · ST)')
     expect(withToolShortcut('Paint', 'paint')).toBe('Paint (PT)')
     expect(withToolShortcut('Fence', 'fence')).toBe('Fence')
+  })
+})
+
+describe('Échap (M24 ter B6)', () => {
+  test('quitte l’outil en gardant la sélection, puis désélectionne sur l’outil de sélection', () => {
+    // Un outil qui travaille sur la sélection (édition) : Échap le quitte sans rien désélectionner.
+    useEditor.getState().armToolMode({ mode: 'edit' })
+    useViewer.getState().setSelection({ selectedIds: ['wall_b6' as AnyNodeId], zoneId: null })
+
+    cancelActiveTool()
+    expect(useEditor.getState().mode).toBe('select')
+    expect(useViewer.getState().selection.selectedIds).toEqual(['wall_b6'])
+
+    // Sur l'outil de sélection, Échap désélectionne (comme dans Revit).
+    cancelActiveTool()
+    expect(useViewer.getState().selection.selectedIds).toEqual([])
+  })
+})
+
+describe('une touche par forme (M24 ter B6)', () => {
+  test('W trace les murs un par un, P une pièce polygone, N une pièce rectangle', () => {
+    for (const [command, variant] of [
+      ['wall', 'walls'],
+      ['room-polygon', 'polygon'],
+      ['room-rectangle', 'rectangle'],
+    ] as const) {
+      useEditor.getState().armToolMode({ mode: 'select' })
+      runShortcutCommand(command)
+      expect(useEditor.getState().tool).toBe('wall')
+      expect(getWallDrawVariant()).toBe(variant)
+    }
   })
 })

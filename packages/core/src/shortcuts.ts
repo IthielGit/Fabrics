@@ -18,6 +18,8 @@
 export type ShortcutCommand =
   | 'select'
   | 'wall'
+  | 'room-polygon'
+  | 'room-rectangle'
   | 'room'
   | 'door'
   | 'window'
@@ -40,8 +42,11 @@ export type ShortcutCommand =
 /** One key, one tool. */
 export const SINGLE_KEY_COMMANDS: Readonly<Record<string, ShortcutCommand>> = {
   v: 'select',
+  // M24 ter B6 (choix de l'utilisateur du 2026-12-14) : une lettre par forme du tracé de pièce. W trace
+  // les murs un par un, P une pièce polygone, N une pièce rectangle ; Z seul ouvre l'outil Pièce (zone).
   w: 'wall',
-  p: 'room',
+  p: 'room-polygon',
+  n: 'room-rectangle',
   z: 'room',
   b: 'door',
   f: 'window',
