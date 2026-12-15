@@ -4,6 +4,7 @@ import type { DrawLine } from '../features/building/views/drawing'
 import { planOverlay } from '../features/dimensioning/planOverlay'
 import { EXECUTION_LABELS } from '../i18n/labels'
 import { useEditorStore } from '../stores/editorStore'
+import PlanChainHandles from './PlanChainHandles'
 import { planLevelIdOfNode } from './planLevel'
 
 /** Hauteur des textes de cote sur le plan à l'écran : celle d'une feuille au 1/50 (2,5 mm imprimés). */
@@ -45,6 +46,7 @@ export default function PlanDimensionsLayer({ levelId }: { levelId: string | nul
 
   if (!overlay || (overlay.lines.length === 0 && overlay.texts.length === 0)) return null
   return (
+    <>
     <g
       color={dark ? INK.dark : INK.light}
       data-fabrics-dimensions=""
@@ -82,5 +84,8 @@ export default function PlanDimensionsLayer({ levelId }: { levelId: string | nul
         </text>
       ))}
     </g>
+    {/* C1 : poignées des chaînes Exécution, par-dessus les cotes (elles seules reçoivent le pointeur). */}
+    {mode === 'execution' && document && planLevelId && <PlanChainHandles document={document} levelId={planLevelId} />}
+    </>
   )
 }

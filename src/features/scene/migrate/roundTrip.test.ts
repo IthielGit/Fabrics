@@ -43,7 +43,7 @@ function everyTypeDocument(): FabricsDocument {
     version: 4,
     unit: 'mm',
     page: { width: 29700, height: 21000, background: '#ffffff' },
-    plan: { scale: 50, gridSize: 100, snapToGrid: true, defaultWallThickness: 200, defaultWallHeight: 2500, showAnnotations: true, northAngle: 15 },
+    plan: { scale: 50, gridSize: 100, snapToGrid: true, defaultWallThickness: 200, defaultWallHeight: 2500, showAnnotations: true, northAngle: 15, dimensionChains: { hidden: ['total'], offsets: { 'top-walls': 420 } } },
     levels: [
       { id: L0, name: 'Rez-de-chaussée', elevation: -150, height: 2800, slabThickness: 200 },
       { id: L1, name: 'Étage 1', elevation: 3000, height: 2575.5, slabThickness: 220 },

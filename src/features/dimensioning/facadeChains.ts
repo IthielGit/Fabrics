@@ -1,4 +1,4 @@
-import type { AxisElement, CanvasElement, OpeningElement, WallElement } from '../../types/document'
+import type { AxisElement, CanvasElement, DimensionChainSettings, FacadeChainKind, OpeningElement, WallElement } from '../../types/document'
 import { toPoints } from '../geometry/polygon'
 import type { Point } from '../geometry/viewport'
 import { wallOutlines } from '../scene/wallOutlines'
@@ -231,29 +231,79 @@ function chainDimensions(
   return result
 }
 
-export function facadeChains(
+/**
+ * Une chaîne de cotes posée sur une façade (M24 ter C1) : sa clé de réglage (`top-openings`…), sa
+ * distance au nu extérieur (mm, décalage à la main compris) et son étendue le long de la façade.
+ */
+export interface PlacedChain {
+  key: string
+  side: Side
+  kind: FacadeChainKind
+  distance: number
+  /** Décalage ajouté à la main (mm), déjà compris dans `distance`. */
+  extra: number
+  /** Étendue le long de la façade (x pour haut et bas, y pour gauche et droite), mm. */
+  u0: number
+  u1: number
+  /** Coordonnée du nu extérieur de la façade (y pour haut et bas, x pour gauche et droite), mm. */
+  edge: number
+}
+
+/** Clé de réglage d'une chaîne : façade puis chaîne (`top-openings`, `left-total`…). */
+export const chainKey = (side: Side, kind: FacadeChainKind) => `${side}-${kind}`
+
+/** Signe vers l'extérieur de chaque façade, comme `outerBoxDimensions` (haut, gauche : coordonnées décroissantes). */
+export const OUTWARD: Record<Side, number> = { top: -1, right: 1, bottom: 1, left: -1 }
+
+/**
+ * Chaînes de cotes des façades, dans l'ordre (baies, murs et axes, total) et à leur place : une chaîne
+ * masquée laisse sa place à la suivante ; un décalage saisi à la main éloigne ou rapproche sa ligne
+ * sans couper la génération automatique (M24 ter C1).
+ */
+export function placedFacadeChains(
   elements: readonly CanvasElement[],
   options: FacadeChainOptions = DEFAULT_FACADE_OPTIONS,
-): AutoDimension[] {
+  chains: DimensionChainSettings = {},
+): { chain: PlacedChain; dimensions: AutoDimension[] }[] {
   const walls = elements.filter((el): el is WallElement => el.type === 'wall' && !el.hidden)
   const box = wallsOuterBox(walls)
   if (!box) return []
-  const result: AutoDimension[] = []
-  // Signe du décalage vers l'extérieur, comme `outerBoxDimensions` (haut, droite : négatif).
+  const hidden = new Set(chains.hidden ?? [])
+  const result: { chain: PlacedChain; dimensions: AutoDimension[] }[] = []
+  // Signe du décalage de `AutoDimension`, comme `outerBoxDimensions` (haut, droite : négatif).
   const outward: Record<Side, number> = { top: -1, right: -1, bottom: 1, left: 1 }
   const edge: Record<Side, number> = { top: box.minY, right: box.maxX, bottom: box.maxY, left: box.minX }
+  const along = (side: Side) => (horizontal(side) ? [box.minX, box.maxX] : [box.minY, box.maxY])
   for (const side of SIDES) {
     const ticks = facadeTicks(elements, side)
     if (!ticks) continue
     let distance = options.gap
+    const place = (kind: FacadeChainKind, u0: number, u1: number): PlacedChain => {
+      const extra = chains.offsets?.[chainKey(side, kind)] ?? 0
+      // Jamais sur le mur : au moins un quart de l'écart normal devant la façade.
+      return { key: chainKey(side, kind), side, kind, distance: Math.max(options.gap / 4, distance + extra), extra, u0, u1, edge: edge[side] }
+    }
     for (const [name, list] of [['openings', ticks.openings], ['walls', ticks.walls]] as const) {
       if (list.length <= 2) continue // rien de plus que la longueur totale
+      if (hidden.has(name)) continue
       const spans = name === 'openings' ? ticks.spans : []
-      result.push(...chainDimensions(side, list, edge[side], outward[side] * distance, `facade-${side}-${name}`, spans))
+      const chain = place(name, list[0], list[list.length - 1])
+      result.push({ chain, dimensions: chainDimensions(side, list, edge[side], outward[side] * chain.distance, `facade-${side}-${name}`, spans) })
       distance += options.step
     }
-    const total = outerBoxDimensions(box, distance, `facade-total`).find((d) => d.id.endsWith(side))
-    if (total) result.push(total)
+    if (hidden.has('total')) continue
+    const [u0, u1] = along(side)
+    const chain = place('total', u0, u1)
+    const total = outerBoxDimensions(box, chain.distance, `facade-total`).find((d) => d.id.endsWith(side))
+    if (total) result.push({ chain, dimensions: [total] })
   }
   return result
+}
+
+export function facadeChains(
+  elements: readonly CanvasElement[],
+  options: FacadeChainOptions = DEFAULT_FACADE_OPTIONS,
+  chains: DimensionChainSettings = {},
+): AutoDimension[] {
+  return placedFacadeChains(elements, options, chains).flatMap((c) => c.dimensions)
 }

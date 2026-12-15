@@ -7989,6 +7989,27 @@ msgstr "Dalle {altitude}"
 msgid "fabrics.dimensioning.stairVoid"
 msgstr "Trémie"
 
+msgid "fabrics.dimensioning.chains.handle"
+msgstr "{chain} : glissez pour éloigner ou rapprocher la chaîne de la façade. Double-clic : position d'origine."
+
+msgid "fabrics.dimensioning.chains.hint"
+msgstr "Sur le plan, glissez le rond au début d'une chaîne pour la déplacer."
+
+msgid "fabrics.dimensioning.chains.openings"
+msgstr "Chaîne des baies"
+
+msgid "fabrics.dimensioning.chains.reset"
+msgstr "Remettre les chaînes à leur place"
+
+msgid "fabrics.dimensioning.chains.title"
+msgstr "Chaînes des façades"
+
+msgid "fabrics.dimensioning.chains.total"
+msgstr "Cote totale"
+
+msgid "fabrics.dimensioning.chains.walls"
+msgstr "Chaîne des murs et axes"
+
 msgid "fabrics.dimensioning.title"
 msgstr "Cotes calculées automatiquement à partir du plan (elles ne modifient pas le document)"
 

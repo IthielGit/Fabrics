@@ -27,7 +27,7 @@ import { sceneQuantitiesOf } from './sceneQuantities'
 import { nativeRoofElements } from './nativeRoofs'
 import { roomClearOutlines } from './roomClearFloor'
 import { BUILDING_ID, type FabricsNodeMeta, type PlanScene, type SceneNodeData } from '../sceneTypes'
-import { mToMm, northAngleOfRotation, sceneRotationToDegrees, planPointsToFlat, takeoffFromScene } from '../units'
+import { dimensionChainsFromScene, mToMm, northAngleOfRotation, sceneRotationToDegrees, planPointsToFlat, takeoffFromScene } from '../units'
 import { levelNodeOf } from '../sceneLevels'
 import { wallAxisOf } from './wallJustification'
 
@@ -322,6 +322,7 @@ export function readPlan(scene: PlanScene): FabricsDocument {
     defaultWallThickness: mToMm(settings.plan.defaultWallThickness),
     defaultWallHeight: mToMm(settings.plan.defaultWallHeight),
     ...(settings.plan.takeoff && { takeoff: takeoffFromScene(settings.plan.takeoff) }),
+    ...(settings.plan.dimensionChains && { dimensionChains: dimensionChainsFromScene(settings.plan.dimensionChains) }),
     // Nord : celui du site, seule source (U5a, B6) ; ancien réglage du plan pour les scènes d'avant.
     northAngle: northAngleOf(scene, settings.plan.northAngle),
   }

@@ -1,4 +1,4 @@
-import type { CanvasElement, Level, RoomAreaMode, WallElement } from '../../types/document'
+import type { CanvasElement, DimensionChainSettings, Level, RoomAreaMode, WallElement } from '../../types/document'
 import { flattenPoints, polygonCentroid } from '../geometry/polygon'
 import { axisAlignedRectangle, type Measurements } from '../measurements/measurements'
 import { roomDimensionsText } from '../measurements/clientView'
@@ -62,6 +62,8 @@ export interface ExecutionContext {
   labels: ExecutionLabels
   /** Convention de la surface des pièces (M24 ter A1) ; absente : intérieur. */
   areaMode?: RoomAreaMode
+  /** Chaînes de cotes masquées ou déplacées à la main (M24 ter C1) ; absent : toutes, à leur place. */
+  chains?: DimensionChainSettings
 }
 
 export interface ExecutionOptions extends FacadeChainOptions {
@@ -138,7 +140,7 @@ export function executionDimensions(
   const { level, measurements, voids, labels } = context
   const visible = elements.filter((el) => !el.hidden)
   const walls = visible.filter((el): el is WallElement => el.type === 'wall')
-  const dimensions: AutoDimension[] = [...facadeChains(visible, options)]
+  const dimensions: AutoDimension[] = [...facadeChains(visible, options, context.chains)]
   const result: AutoLabel[] = []
 
   // Pièces : nom et surface ; une cote de largeur et une de profondeur, au nu des murs.

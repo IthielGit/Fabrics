@@ -45,7 +45,7 @@ import {
   type PlanScene,
   type SceneNodeData,
 } from '../sceneTypes'
-import { degreesToSceneRotation, flatToPlanPoints, mmToM, northRotationOfAngle, takeoffToScene } from '../units'
+import { degreesToSceneRotation, dimensionChainsToScene, flatToPlanPoints, mmToM, northRotationOfAngle, takeoffToScene } from '../units'
 import { LENGTH_FIELDS, lengthsToMetres } from './lengthFields'
 import { dimensionFrame, furnitureCentre } from './geometry'
 import { nodeIdOf } from './nodeIds'
@@ -83,6 +83,7 @@ export function documentSettingsOf(doc: Pick<FabricsDocument, 'version' | 'unit'
     defaultWallThickness: mmToM(doc.plan.defaultWallThickness),
     defaultWallHeight: mmToM(doc.plan.defaultWallHeight),
     ...(doc.plan.takeoff && { takeoff: takeoffToScene(doc.plan.takeoff) }),
+    ...(doc.plan.dimensionChains && { dimensionChains: dimensionChainsToScene(doc.plan.dimensionChains) }),
   }
   const page = { ...doc.page, width: mmToM(doc.page.width), height: mmToM(doc.page.height) }
   return defined({ version: doc.version, unit: doc.unit, page, plan, levelsAbsent: doc.levels ? undefined : true })

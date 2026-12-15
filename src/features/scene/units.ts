@@ -48,6 +48,16 @@ export function takeoffToScene(takeoff: NonNullable<PlanSettings['takeoff']>): N
   return { ...takeoff, thresholds: mapThresholds(takeoff.thresholds, (mm2) => mm2 / 1e6) }
 }
 
+/** Chaînes de cotes (M24 ter C1) : décalages en mm dans le plan → m dans la scène. */
+export function dimensionChainsToScene(chains: NonNullable<PlanSettings['dimensionChains']>): NonNullable<PlanSettings['dimensionChains']> {
+  return chains.offsets ? { ...chains, offsets: Object.fromEntries(Object.entries(chains.offsets).map(([k, mm]) => [k, mm / 1000])) } : chains
+}
+
+/** Chaînes de cotes : décalages en m dans la scène → mm entiers dans le plan. */
+export function dimensionChainsFromScene(chains: NonNullable<PlanSettings['dimensionChains']>): NonNullable<PlanSettings['dimensionChains']> {
+  return chains.offsets ? { ...chains, offsets: Object.fromEntries(Object.entries(chains.offsets).map(([k, m]) => [k, Math.round(m * 1000)])) } : chains
+}
+
 /** Seuils de déduction du métré : m² dans la scène → mm² entiers dans le plan. */
 export function takeoffFromScene(takeoff: NonNullable<PlanSettings['takeoff']>): NonNullable<PlanSettings['takeoff']> {
   return { ...takeoff, thresholds: mapThresholds(takeoff.thresholds, (m2) => Math.round(m2 * 1e6)) }

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { AxisElement, CanvasElement, OpeningElement, WallElement } from '../../types/document'
 import { dimensionGeometry } from '../geometry/dimension'
 import { facadeChains } from './facadeChains'
+import { levelChainHandles, withChainOffset } from './levelAnnotations'
 import type { AutoDimension } from './types'
 
 const BASE = { rotation: 0, opacity: 1, locked: false, hidden: false, x: 0, y: 0, levelId: 'L0' }
@@ -72,5 +73,44 @@ describe('chaînes de cotes des façades (Exécution)', () => {
   it('rien sans mur visible', () => {
     const elements: CanvasElement[] = [{ ...box, hidden: true }]
     expect(facadeChains(elements)).toEqual([])
+  })
+})
+describe('chaînes réglables une par une et déplacées à la main (M24 ter, C1)', () => {
+  const refend = wall('r', [2000, 0, 2000, 4000])
+  const elements = [box, refend, opening('f', 'box')]
+  const y = (dims: AutoDimension[], prefix: string) => {
+    const d = dims.find((dim) => dim.id.startsWith(prefix))!
+    return dimensionGeometry(d.points, d.offset)!.line[0].y
+  }
+
+  it('une chaîne masquée disparaît et laisse sa place à la suivante', () => {
+    const dims = facadeChains(elements, undefined, { hidden: ['openings'] })
+    expect(chain(dims, 'facade-top-openings')).toEqual([])
+    expect(y(dims, 'facade-top-walls')).toBe(-900)
+    expect(y(dims, 'facade-total-top')).toBe(-1500)
+    expect(chain(facadeChains(elements, undefined, { hidden: ['total'] }), 'facade-total')).toEqual([])
+  })
+
+  it('un décalage à la main éloigne une seule chaîne, sur une seule façade ; les chiffres ne changent pas', () => {
+    const dims = facadeChains(elements, undefined, { offsets: { 'top-walls': 400 } })
+    expect(y(dims, 'facade-top-openings')).toBe(-900)
+    expect(y(dims, 'facade-top-walls')).toBe(-1900)
+    expect(y(dims, 'facade-total-top')).toBe(-2100)
+    expect(chain(dims, 'facade-top-walls')).toEqual(chain(facadeChains(elements), 'facade-top-walls'))
+    expect(chain(dims, 'facade-bottom-walls')).toEqual(chain(facadeChains(elements), 'facade-bottom-walls'))
+  })
+
+  it('jamais collée au mur : un grand décalage vers l’intérieur est borné', () => {
+    expect(y(facadeChains(elements, undefined, { offsets: { 'top-openings': -5000 } }), 'facade-top-openings')).toBe(-100 - 200)
+  })
+
+  it('poignée au début de chaque chaîne, sur sa ligne ; déplacement arrondi au centimètre et retrait à zéro', () => {
+    const handles = levelChainHandles({ elements, levels: [] }, 'L0')
+    const top = handles.find((h) => h.chain.key === 'top-walls')!
+    expect(top.y).toBe(-1500)
+    expect(top.outward).toEqual({ x: 0, y: -1 })
+    expect(withChainOffset(undefined, 'top-walls', 123)).toEqual({ offsets: { 'top-walls': 120 } })
+    expect(withChainOffset({ hidden: ['total'], offsets: { 'top-walls': 120 } }, 'top-walls', -120)).toEqual({ hidden: ['total'] })
+    expect(withChainOffset({ offsets: { 'top-walls': 120, 'left-total': 50 } }, 'top-walls', 'reset')).toEqual({ offsets: { 'left-total': 50 } })
   })
 })

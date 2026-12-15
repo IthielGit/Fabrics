@@ -7,7 +7,7 @@
 import type { PlanSettings, WallMaterial } from '../../types/document'
 import { deepEqual } from './deepEqual'
 import { BUILDING_ID, type FabricsNodeMeta, type PlanScene, type SceneNodeData } from './sceneTypes'
-import { flatToPlanPoints, mmToM, northRotationOfAngle, takeoffToScene } from './units'
+import { dimensionChainsToScene, flatToPlanPoints, mmToM, northRotationOfAngle, takeoffToScene } from './units'
 import { wallAxisOf, wallLineFromAxis } from './view/wallJustification'
 
 type Vec2 = [number, number]
@@ -33,6 +33,7 @@ function planSettingsToScene(patch: Partial<PlanSettings>): Record<string, unkno
   if (patch.defaultWallThickness !== undefined) out.defaultWallThickness = mmToM(patch.defaultWallThickness)
   if (patch.defaultWallHeight !== undefined) out.defaultWallHeight = mmToM(patch.defaultWallHeight)
   if (patch.takeoff !== undefined) out.takeoff = takeoffToScene(patch.takeoff)
+  if (patch.dimensionChains !== undefined) out.dimensionChains = dimensionChainsToScene(patch.dimensionChains)
   return out
 }
 

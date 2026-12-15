@@ -98,6 +98,18 @@ export interface PlanSettings {
   sheets?: SheetSetSettings;    // M20 20.7 : renseignements du jeu de feuilles, gardés dans chaque version ; absent = valeurs par défaut
   takeoff?: { thresholds?: Partial<Record<'masonry' | 'plaster' | 'paint', number>> }; // M21 21.2 : seuils de déduction des vides du métré, en mm² (scène : m²) ; absent = 0, tout est déduit
   areaMode?: RoomAreaMode;      // M24 ter A1 : convention de la surface des pièces affichée partout ; absent = 'interior'
+  dimensionChains?: DimensionChainSettings; // M24 ter C1 : chaînes de cotes des façades (Exécution) ; absent = toutes, à leur place
+}
+
+// Chaînes de cotes d'une façade (M24 ter C1) : baies, murs et axes, longueur totale.
+export type FacadeChainKind = 'openings' | 'walls' | 'total';
+
+// Réglage des chaînes de cotes Exécution : celles qui sont masquées, et le décalage ajouté à la main à
+// chacune (mm, vers l'extérieur), par façade et par chaîne (clé `top-openings`, `left-total`…). La
+// génération reste automatique : seule la position de la ligne change.
+export interface DimensionChainSettings {
+  hidden?: FacadeChainKind[];
+  offsets?: Record<string, number>;
 }
 
 // Convention de surface d'une pièce (M24 ter A1, calcul unique : `features/measurements/roomArea.ts`) :
