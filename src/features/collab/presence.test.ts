@@ -3,6 +3,8 @@ import {
   colorForUser,
   initialsOf,
   listPeers,
+  offlineHintId,
+  reconnectNoticeId,
   MAX_SELECTION,
   parsePresence,
   safeAvatarUrl,
@@ -144,5 +146,17 @@ describe('listPeers / uniqueUsers', () => {
     ])
     const peers = listPeers(states, 1)
     expect(uniqueUsers(peers, 'u1').map((user) => user.id)).toEqual(['u2'])
+  })
+})
+
+describe('messages de connexion (M24 ter B3)', () => {
+  it('pas de bandeau au retour de la connexion quand on est seul', () => {
+    expect(reconnectNoticeId(0)).toBeNull()
+    expect(offlineHintId(0)).toBe('realtime.hint.offlineAlone')
+  })
+
+  it('le message de fusion seulement avec d’autres participants', () => {
+    expect(reconnectNoticeId(1)).toBe('realtime.merged')
+    expect(offlineHintId(2)).toBe('realtime.hint.offline')
   })
 })

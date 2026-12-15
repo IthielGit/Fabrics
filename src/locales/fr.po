@@ -2226,8 +2226,8 @@ msgstr "Terminer la courbe (ou double-clic)"
 msgid "editor.helpers.contextualHelperPanel.gridLength"
 msgstr "Grille : {length}"
 
-msgid "editor.helpers.contextualHelperPanel.gridStepClickOrTapCtrl"
-msgstr "Pas de grille — cliquez ou appuyez sur Ctrl pour changer"
+msgid "editor.helpers.contextualHelperPanel.gridStepNext"
+msgstr "Grille : {length} · Ctrl pour {next}"
 
 msgid "editor.helpers.contextualHelperPanel.gridStepLength"
 msgstr "Pas de grille : {length}"
@@ -5866,7 +5866,13 @@ msgid "editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.toolR
 msgstr "Pièce"
 
 msgid "editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.toolRoomNote"
-msgstr "Z marche aussi."
+msgstr "Une zone, sans murs."
+
+msgid "editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.toolRoomPolygon"
+msgstr "Pièce polygone (murs, sol et plafond)"
+
+msgid "editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.toolRoomRectangle"
+msgstr "Pièce rectangle (murs, sol et plafond)"
 
 msgid "editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.toolRotate"
 msgstr "Pivoter la sélection"
@@ -5887,7 +5893,7 @@ msgid "editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.toolW
 msgstr "Mur"
 
 msgid "editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.toolWallNote"
-msgstr "Trace avec la dernière forme choisie : Rectangle, Polygone ou Murs."
+msgstr "Murs un par un."
 
 msgid "editor.sidebar.panels.settingsPanel.keyboardShortcutsDialog.fabrics.toolWindow"
 msgstr "Fenêtre"
@@ -7815,6 +7821,21 @@ msgstr "Nord : {degrees}°"
 msgid "fabrics.controls.allGood"
 msgstr "Rien à signaler : le plan est cohérent."
 
+msgid "fabrics.controls.bulk.apply"
+msgstr "Appliquer aux {count} murs"
+
+msgid "fabrics.controls.bulk.done"
+msgstr "{material} donné aux {count} murs. Ctrl+Z pour annuler."
+
+msgid "fabrics.controls.bulk.hint"
+msgstr "Choisir un matériau pour tous ces murs d’un coup. Rien n’est modifié sans votre accord."
+
+msgid "fabrics.controls.bulk.open"
+msgstr "Tout corriger…"
+
+msgid "fabrics.controls.bulk.preview"
+msgstr "Aperçu : {material} sera donné aux {count} murs {walls}. Leur épaisseur ne change pas. Une seule annulation suffit pour revenir en arrière."
+
 msgid "fabrics.controls.dqeNoPrice.advice"
 msgstr "Renseignez le prix de ces postes dans la bibliothèque de prix."
 
@@ -7844,6 +7865,12 @@ msgstr "Supprimez l’un d’eux puis recréez-le : chaque élément doit avoir 
 
 msgid "fabrics.controls.duplicateId.text"
 msgstr "{count} éléments portent le même identifiant ({id}) : leurs métrés ne sont pas fiables."
+
+msgid "fabrics.controls.groupTitle.other"
+msgstr "{count} points du même genre"
+
+msgid "fabrics.controls.groupTitle.wallNoMaterial"
+msgstr "{count} murs sans matériau ni composition"
 
 msgid "fabrics.controls.group.check"
 msgstr "À vérifier"
@@ -9098,6 +9125,9 @@ msgstr "Exporter"
 
 msgid "fabrics.export.title"
 msgstr "Exporter le projet"
+
+msgid "fabrics.export.resolutionTooBig"
+msgstr "Indisponible : l'image dépasserait ce que le navigateur sait créer (8 192 px par côté, 16,7 millions de pixels). Réduisez la zone ou choisissez une résolution plus basse."
 
 msgid "fabrics.export.tooBig"
 msgstr "Trop grand : le navigateur ne peut pas créer une image au-delà de 8 192 px par côté ni de 16,7 millions de pixels."
@@ -20211,8 +20241,11 @@ msgstr "Les personnes qui ont ce plan ouvert voient vos modifications en direct.
 msgid "fabrics.realtime.hint.offline"
 msgstr "Connexion au serveur temps réel perdue : continuez, vos modifications sont gardées sur cet appareil et fusionnées avec celles des autres dès le retour de la connexion."
 
-msgid "fabrics.realtime.reconnected"
-msgstr "Connexion retrouvée : vos modifications ont été fusionnées avec celles des autres participants."
+msgid "fabrics.realtime.hint.offlineAlone"
+msgstr "Connexion au serveur temps réel perdue : continuez, vos modifications sont gardées sur cet appareil et enregistrées dès le retour de la connexion."
+
+msgid "fabrics.realtime.merged"
+msgstr "Vos modifications ont été fusionnées avec celles des autres participants."
 
 msgid "fabrics.realtime.status.connecting"
 msgstr "Connexion…"

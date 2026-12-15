@@ -158,6 +158,20 @@ export function listPeers(states: ReadonlyMap<number, unknown>, selfClientId: nu
   return peers.sort((a, b) => a.clientId - b.clientId)
 }
 
+/**
+ * Message à montrer quand la connexion revient (M24 ter B3) : aucun bandeau « Connexion retrouvée » ;
+ * le message de fusion seulement si d'autres personnes ont le plan ouvert (sinon il n'y a rien à fusionner
+ * et le témoin « En direct » de l'en-tête suffit). Renvoie l'identifiant du texte, ou `null`.
+ */
+export function reconnectNoticeId(otherPeople: number): 'realtime.merged' | null {
+  return otherPeople > 0 ? 'realtime.merged' : null
+}
+
+/** Texte d'aide du témoin « Hors ligne » : la fusion n'est évoquée que s'il y a d'autres personnes (B3). */
+export function offlineHintId(otherPeople: number): 'realtime.hint.offline' | 'realtime.hint.offlineAlone' {
+  return otherPeople > 0 ? 'realtime.hint.offline' : 'realtime.hint.offlineAlone'
+}
+
 /** Une entrée par personne (un compte ouvert dans deux onglets compte une fois), hors moi-même. */
 export function uniqueUsers(peers: readonly Peer[], selfUserId: string | null): PresenceUser[] {
   const seen = new Map<string, PresenceUser>()

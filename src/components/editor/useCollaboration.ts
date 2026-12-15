@@ -5,7 +5,7 @@ import { CollabBinding, type CollabHost } from '../../features/collab/collabBind
 import { SceneBinding } from '../../features/scene/sceneBinding'
 import { collabProtocols, collabRoomBase } from '../../features/collab/collabUrl'
 import { setCollabSession } from '../../features/collab/collabSession'
-import { listPeers, MAX_SELECTION, userFromAccount } from '../../features/collab/presence'
+import { listPeers, MAX_SELECTION, reconnectNoticeId, uniqueUsers, userFromAccount } from '../../features/collab/presence'
 import { isSaveLeader } from '../../features/collab/saveLeader'
 import { t } from '../../i18n/t'
 import { supabase } from '../../lib/supabase'
@@ -129,7 +129,9 @@ export function useCollaboration(projectId: string | undefined, ready: boolean) 
           useCollabStore.getState().setActive(true)
         } else if (wasOffline) {
           wasOffline = false
-          useEditorStore.getState().setNotice(t('realtime.reconnected'), 'success')
+          // B3 : pas de bandeau « Connexion retrouvée » ; le message de fusion seulement à plusieurs.
+          const noticeId = reconnectNoticeId(uniqueUsers(useCollabStore.getState().peers, userId).length)
+          if (noticeId) useEditorStore.getState().setNotice(t(noticeId), 'success')
           useCollabStore.getState().markReconnected()
         }
         useCollabStore.getState().setStatus('live')
