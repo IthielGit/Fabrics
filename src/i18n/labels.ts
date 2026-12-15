@@ -602,6 +602,7 @@ export const exportCartoucheTexts = {
   scaleFit: (scale: number) => t('export.cartouche.scaleFit', { scale }),
   dateLabel: t('export.cartouche.dateLabel'),
   sheetLabel: t('export.cartouche.sheetLabel'),
+  revisionLabel: t('export.cartouche.revisionLabel'),
   area: (area: string) => t('export.cartouche.area', { area }),
 }
 

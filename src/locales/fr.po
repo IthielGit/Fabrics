@@ -8898,6 +8898,9 @@ msgstr "Pièces : {area}"
 msgid "fabrics.export.cartouche.dateLabel"
 msgstr "Date"
 
+msgid "fabrics.export.cartouche.revisionLabel"
+msgstr "Indice"
+
 msgid "fabrics.export.cartouche.scale"
 msgstr "1:{scale}"
 
@@ -8930,6 +8933,12 @@ msgstr "Niveaux"
 
 msgid "fabrics.export.failed"
 msgstr "L’export a échoué. Essayez une résolution plus basse, puis recommencez."
+
+msgid "fabrics.export.revision"
+msgstr "Indice de révision"
+
+msgid "fabrics.export.revisionHint"
+msgstr "Imprimé dans le cartouche. Changez-le à chaque nouvelle diffusion du plan : 0, A, B…"
 
 msgid "fabrics.export.fileName"
 msgstr "Nom du fichier"

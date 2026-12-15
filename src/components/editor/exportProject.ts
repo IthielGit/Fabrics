@@ -50,6 +50,8 @@ export interface ExportOptions {
    * hauteur de texte donnée (automatique sans valeur). Sert aux exports PNG, JPG et PDF.
    */
   planDrawing?: (fontMm?: number) => Drawing | null
+  /** Indice de révision imprimé dans le cartouche du PDF d'un plan (M24 ter, C3). */
+  revision?: string
 }
 
 /**
@@ -234,6 +236,7 @@ async function exportPlanDrawing(
         denominator: Math.round(placement.scale),
         date: formatDate(new Date()),
         format: options.sheet,
+        revision: options.revision,
       },
       exportCartoucheTexts,
     ),

@@ -31,6 +31,7 @@ import { VERSION_FILE_SUFFIX, type MetresFormat, type MetresScope, type MetresVe
 import ExportProgressBar from './ExportProgressBar'
 import { suggestPdfPerLevel } from '../../features/export/levelFiles'
 import { useActivePlanLevelId } from '../../editor-host/planLevel'
+import { DEFAULT_SHEET_SET } from '../../features/sheets/sheetSet'
 
 /** Fenêtre « Exporter » : PNG, JPG, PDF et, pour un plan, CSV des métrés. */
 export default function ExportDialog({ onClose }: { onClose: () => void }) {
@@ -109,6 +110,9 @@ function ExportForm({
   const [orientation, setOrientation] = useState<Orientation>(() =>
     region ? defaultOrientation(region.width, region.height) : 'portrait',
   )
+  // C3 : indice de révision du jeu de feuilles, le même que celui de l'écran Vues, enregistré avec le plan.
+  const storedSheets = document?.plan?.sheets
+  const [revision, setRevision] = useState(storedSheets?.revision ?? DEFAULT_SHEET_SET.revision)
   const [scale, setScale] = useState<ScaleChoice>(() => {
     const wanted = project?.document.plan?.scale
     return PLAN_SCALES.find((s) => s === wanted) ?? 50
@@ -201,6 +205,10 @@ function ExportForm({
         else onClose()
         return
       }
+      const typedRevision = revision.trim() || DEFAULT_SHEET_SET.revision
+      if (isPlan && type === 'pdf' && typedRevision !== (storedSheets?.revision ?? DEFAULT_SHEET_SET.revision)) {
+        useEditorStore.getState().updatePlanSettings({ sheets: { ...(storedSheets ?? DEFAULT_SHEET_SET), revision: typedRevision } })
+      }
       await exportProject(project, {
         type,
         fileName,
@@ -212,6 +220,7 @@ function ExportForm({
         dxfScope,
         onProgress: setProgress,
         planDrawing,
+        revision: isPlan ? typedRevision : undefined,
       })
       void logAuditEvent('export', project.id, { format: type, file: fileName })
       onClose()
@@ -487,6 +496,20 @@ function ExportForm({
               </p>
             )}
             {scale !== 'fit' && <p className="text-sm text-slate-600">{t('export.printHint')}</p>}
+            <div className="space-y-1">
+              <label htmlFor="export-revision" className="text-sm font-medium text-slate-900">
+                {t('export.revision')}
+              </label>
+              <input
+                id="export-revision"
+                type="text"
+                value={revision}
+                maxLength={8}
+                onChange={(event) => setRevision(event.target.value)}
+                className="w-24 rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              />
+              <p className="text-xs text-slate-500">{t('export.revisionHint')}</p>
+            </div>
           </>
         )}
 

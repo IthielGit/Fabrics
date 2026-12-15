@@ -9,21 +9,25 @@ export interface CartoucheTexts {
   scaleFit: (denominator: number) => string
   dateLabel: string
   sheetLabel: string
+  /** Libellé de l'indice de révision (M24 ter, C3). */
+  revisionLabel?: string
 }
 
 /**
  * Cellules de droite du cartouche : échelle (« indicative » quand le plan est ajusté à la page, car
- * elle n'est alors pas garantie), date et format de la feuille.
+ * elle n'est alors pas garantie), date, indice de révision (s'il est donné) et format de la feuille.
  */
 export function cartoucheFields(
-  params: { exactScale: boolean; denominator: number; date: string; format: SheetFormat },
+  params: { exactScale: boolean; denominator: number; date: string; format: SheetFormat; revision?: string },
   texts: CartoucheTexts,
 ): CartoucheField[] {
+  const revision = params.revision?.trim()
   return [
     params.exactScale
       ? { label: texts.scaleLabel, value: texts.scale(params.denominator) }
       : { label: texts.scaleLabelFit, value: texts.scaleFit(params.denominator) },
     { label: texts.dateLabel, value: params.date },
+    ...(revision && texts.revisionLabel ? [{ label: texts.revisionLabel, value: revision }] : []),
     { label: texts.sheetLabel, value: params.format.toUpperCase() },
   ]
 }
