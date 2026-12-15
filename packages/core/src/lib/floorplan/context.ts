@@ -80,6 +80,11 @@ type FloorplanGeometryMetadata = {
    * its number without inventing a role per size.
    */
   textSizePt?: number
+  /**
+   * Text that Fabrics' printed sheets keep (M24 ter, C5): a stair's « MONTANT » /
+   * « DESCENDANT ». Other model texts (fixture tags…) stay off the sheets.
+   */
+  sheetText?: boolean
 }
 
 type FloorplanContextExtension = {

@@ -41,7 +41,8 @@ function textValues(geometry: FloorplanGeometry | null) {
   if (geometry?.kind !== 'group') return []
   return geometry.children.flatMap((child) =>
     child.kind === 'text' &&
-    readFloorplanGeometryMetadata(child).annotationRole === 'stair-annotation'
+    (readFloorplanGeometryMetadata(child).annotationRole === 'stair-annotation' ||
+      readFloorplanGeometryMetadata(child).sheetText === true)
       ? [child.text]
       : [],
   )
@@ -78,8 +79,10 @@ describe('buildStairFloorplan documentation', () => {
     expect(
       geometry.children.some(
         (child) =>
+          // Ligne de coupure (M24 ter, C5) : partie du symbole, sans rôle d'annotation.
           child.kind === 'polyline' &&
-          readFloorplanGeometryMetadata(child).annotationRole === 'stair-annotation',
+          child.strokeWidth === 1.5 &&
+          readFloorplanGeometryMetadata(child).annotationRole === undefined,
       ),
     ).toBe(true)
     expect(geometry.children.some((child) => child.kind === 'polygon')).toBe(true)

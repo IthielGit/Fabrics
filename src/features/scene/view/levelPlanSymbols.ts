@@ -3,8 +3,10 @@
  * (ADR 0007). La géométrie vient de Fabrics (`collectSheetGeometry`, réglages d'un document, sans
  * annotations) ; la conversion est faite par `floorplanToDrawing`.
  */
-import { type AnyNode, type AnyNodeDefinition, type AnyNodeId, nodeRegistry, registerNode } from '@fabrics/core'
+import { type AnyNode, type AnyNodeDefinition, type AnyNodeId, type FloorplanGeometry, nodeRegistry, registerNode } from '@fabrics/core'
 import { collectSheetGeometry } from '@fabrics/editor'
+// Textes des modules en français (« MONTANT » / « DESCENDANT ») aussi pour un export sans l'éditeur ouvert.
+import '../../../i18n/editorCatalog'
 import { builtinPlugin } from '@fabrics/nodes'
 import type { DrawCategory } from '../../building/views/drawing'
 import { tagOverlay } from '../../building/views/graphicStyles'
@@ -51,6 +53,16 @@ export function levelNodeIdOf(nodes: Readonly<Record<string, SceneNodeData>>, fa
     if (meta?.id === fabricsLevelId || node.id === fabricsLevelId) return node.id
   }
   return null
+}
+
+/**
+ * Symbole d'un objet pour la feuille : son modèle, plus les textes de ses annotations marqués pour
+ * l'impression (sens d'un escalier, M24 ter C5). Les autres textes et annotations restent écartés.
+ */
+function sheetSymbol(entry: { model: FloorplanGeometry | null; annotations: FloorplanGeometry | null }, cut: boolean): PlanSymbols {
+  const model = floorplanToDrawing(entry.model, { cut })
+  if (cut || !entry.annotations) return model
+  return { ...model, texts: [...model.texts, ...floorplanToDrawing(entry.annotations).texts] }
 }
 
 /** Montée d'un escalier de Fabrics (m) : somme des hauteurs de ses volées. */
@@ -109,24 +121,26 @@ export function sceneLevelSymbols(nodes: Readonly<Record<string, SceneNodeData>>
   const levelId = levelNodeIdOf(nodes, fabricsLevelId)
   if (!levelId) return null
   ensureBuiltinNodes()
-  const collect = (id: string, accept: (node: AnyNode) => boolean) =>
-    collectSheetGeometry({
-      nodes: nodes as unknown as Record<string, AnyNode>,
-      levelId: id as AnyNodeId,
-      drawingType: 'floor-plan',
-      annotationVisibility: NO_ANNOTATIONS,
-      accept,
-      unit: 'metric',
-      metricNotation: 'centimeters',
-    })
-  const entries = collect(levelId, (node) => FABRICS_DRAWN_TYPES.has(node.type))
+  // Escaliers qui arrivent du dessous : rattachés à ce niveau comme dans l'éditeur 2D (`toLevelId`), pour être
+  // dessinés une seule fois et dans le sens de ce niveau (« DESCENDANT », flèche inversée, M24 ter C5).
   const arriving = arrivingStairIds(nodes, levelId)
-  if (arriving.size > 0) {
-    const below = levelBelow(nodes, levelId)!
-    entries.push(...collect(below.id, (node) => arriving.has(node.id)))
-  }
+  const linkedNodes =
+    arriving.size === 0
+      ? nodes
+      : Object.fromEntries(
+          Object.entries(nodes).map(([id, node]) => [id, arriving.has(id) ? { ...node, toLevelId: levelId } : node]),
+        )
+  const entries = collectSheetGeometry({
+    nodes: linkedNodes as unknown as Record<string, AnyNode>,
+    levelId: levelId as AnyNodeId,
+    drawingType: 'floor-plan',
+    annotationVisibility: NO_ANNOTATIONS,
+    accept: (node) => FABRICS_DRAWN_TYPES.has(node.type),
+    unit: 'metric',
+    metricNotation: 'centimeters',
+  })
   if (entries.length === 0) return null
-  return mergeSymbols(entries.map((e) => tagOverlay(floorplanToDrawing(e.model, { cut: CUT_TYPES.has(e.type) }), CATEGORY_OF[e.type] ?? 'furniture')))
+  return mergeSymbols(entries.map((e) => tagOverlay(sheetSymbol(e, CUT_TYPES.has(e.type)), CATEGORY_OF[e.type] ?? 'furniture')))
 }
 
 /**
@@ -156,5 +170,5 @@ export function sceneRoofStairSymbols(nodes: Readonly<Record<string, SceneNodeDa
     metricNotation: 'centimeters',
   })
   if (entries.length === 0) return null
-  return mergeSymbols(entries.map((e) => tagOverlay(floorplanToDrawing(e.model, { cut: false }), 'stairs')))
+  return mergeSymbols(entries.map((e) => tagOverlay(sheetSymbol(e, false), 'stairs')))
 }

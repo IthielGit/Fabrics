@@ -9,6 +9,7 @@ import {
   resolveStairTotalRise,
   resolveStairWinder,
   type StairNode,
+  defaultI18n,
   useScene,
 } from '@fabrics/core'
 import {
@@ -25,12 +26,42 @@ import type {
 const ANNOTATION_OFFSET = 0.28
 const ANNOTATION_FONT_SIZE = 0.125
 const DIRECTION_FONT_SIZE = 0.16
+const DIRECTION_LABEL_SIDE = 0.18
+const DIRECTION_LABEL_ALONG = 0.3
 const BREAK_POSITION = 0.68
 const BREAK_ZIGZAG = 0.07
 const MIN_ARROW_HEAD = 0.14
 const MAX_ARROW_HEAD = 0.24
 
 export type StairPlanDirection = 'up' | 'down'
+
+/**
+ * Sens de l'escalier écrit sur le plan (M24 ter, C5) : « ↑ MONTANT » / « ↓ DESCENDANT » en français.
+ * Toujours visible (sans rôle d'annotation) et repris sur les feuilles imprimées (`sheetText`).
+ */
+export function stairDirectionLabel(direction: StairPlanDirection): string {
+  return direction === 'up'
+    ? defaultI18n._({ id: 'node.stair.plan.up', message: 'UP' })
+    : defaultI18n._({ id: 'node.stair.plan.down', message: 'DN' })
+}
+
+function flightNote(count: number, riser: string, tread: string, width: string): string {
+  return defaultI18n._({
+    id: 'node.stair.plan.flight',
+    message: '{count} R @ {riser} · T {tread} · CLR W {width}',
+    values: { count, riser, tread, width },
+  })
+}
+
+function railNote(mode: Exclude<StairNode['railingMode'], 'none'>, height: string): string {
+  const side =
+    mode === 'left'
+      ? defaultI18n._({ id: 'node.stair.plan.rail.left', message: 'LEFT' })
+      : mode === 'right'
+        ? defaultI18n._({ id: 'node.stair.plan.rail.right', message: 'RIGHT' })
+        : defaultI18n._({ id: 'node.stair.plan.rail.both', message: 'BOTH' })
+  return defaultI18n._({ id: 'node.stair.plan.rail', message: 'RAIL {side} @ {height}', values: { side, height } })
+}
 
 export function resolveStairPlanDirection(
   stair: StairNode,
@@ -115,14 +146,15 @@ function buildStraightDocumentation(
   const arrowNext = arrow?.polyline[1]
   if (arrowStart && arrowNext) {
     const arrowDirection = normalizedDirection(arrowStart, arrowNext)
+    // À côté de la flèche, un peu après son départ (C5) : là, le mot ne gêne pas les cotes des pièces.
     const labelPoint = arrowDirection
       ? {
-          x: arrowStart.x - arrowDirection.y * 0.18,
-          y: arrowStart.y + arrowDirection.x * 0.18,
+          x: arrowStart.x - arrowDirection.y * DIRECTION_LABEL_SIDE + arrowDirection.x * DIRECTION_LABEL_ALONG,
+          y: arrowStart.y + arrowDirection.x * DIRECTION_LABEL_SIDE + arrowDirection.y * DIRECTION_LABEL_ALONG,
         }
       : arrowStart
     geometries.push(
-      annotationText(labelPoint, direction === 'up' ? 'UP' : 'DN', DIRECTION_FONT_SIZE, stroke),
+      directionText(labelPoint, direction, stroke),
     )
   }
 
@@ -136,7 +168,16 @@ function buildStraightDocumentation(
       geometries.push(
         annotationText(
           { x: anchor.x + 0.18, y: anchor.y + 0.18 },
-          `${segment.stepCount} R @ ${formatConstructionLength(segment.height / segment.stepCount, unit, profile, { metricNotation })} · WINDER T ${formatConstructionLength(layout.going, unit, profile, { metricNotation })} · CLR W ${formatConstructionLength(segment.width, unit, profile, { metricNotation })}`,
+          defaultI18n._({
+            id: 'node.stair.plan.winder',
+            message: '{count} R @ {riser} · WINDER T {tread} · CLR W {width}',
+            values: {
+              count: segment.stepCount,
+              riser: formatConstructionLength(segment.height / segment.stepCount, unit, profile, { metricNotation }),
+              tread: formatConstructionLength(layout.going, unit, profile, { metricNotation }),
+              width: formatConstructionLength(segment.width, unit, profile, { metricNotation }),
+            },
+          }),
           ANNOTATION_FONT_SIZE,
           stroke,
         ),
@@ -156,7 +197,12 @@ function buildStraightDocumentation(
     geometries.push(
       annotationText(
         rightAnchor,
-        `${riserCount} R @ ${formatConstructionLength(riserHeight, unit, profile, { metricNotation })} · T ${formatConstructionLength(treadDepth, unit, profile, { metricNotation })} · CLR W ${formatConstructionLength(segment.width, unit, profile, { metricNotation })}`,
+        flightNote(
+          riserCount,
+          formatConstructionLength(riserHeight, unit, profile, { metricNotation }),
+          formatConstructionLength(treadDepth, unit, profile, { metricNotation }),
+          formatConstructionLength(segment.width, unit, profile, { metricNotation }),
+        ),
         ANNOTATION_FONT_SIZE,
         stroke,
       ),
@@ -171,7 +217,7 @@ function buildStraightDocumentation(
       geometries.push(
         annotationText(
           leftAnchor,
-          `RAIL ${stair.railingMode.toLocaleUpperCase()} @ ${formatConstructionLength(stair.railingHeight, unit, profile, { metricNotation })}`,
+          railNote(stair.railingMode, formatConstructionLength(stair.railingHeight, unit, profile, { metricNotation })),
           ANNOTATION_FONT_SIZE,
           stroke,
         ),
@@ -214,18 +260,27 @@ function buildCurvedDocumentation(
   const geometries: FloorplanGeometry[] = [
     annotationText(
       notePoint,
-      `${stepCount} R @ ${formatConstructionLength(riserHeight, unit, profile, { metricNotation })} · T(CL) ${formatConstructionLength(treadDepth, unit, profile, { metricNotation })} · CLR W ${formatConstructionLength(layout.width, unit, profile, { metricNotation })}`,
+      defaultI18n._({
+        id: 'node.stair.plan.curvedFlight',
+        message: '{count} R @ {riser} · T(CL) {tread} · CLR W {width}',
+        values: {
+          count: stepCount,
+          riser: formatConstructionLength(riserHeight, unit, profile, { metricNotation }),
+          tread: formatConstructionLength(treadDepth, unit, profile, { metricNotation }),
+          width: formatConstructionLength(layout.width, unit, profile, { metricNotation }),
+        },
+      }),
       ANNOTATION_FONT_SIZE,
       stroke,
     ),
-    annotationText(directionPoint, direction === 'up' ? 'UP' : 'DN', DIRECTION_FONT_SIZE, stroke),
+    directionText(directionPoint, direction, stroke),
     buildCurvedBreakLine(center, innerRadius, outerRadius, breakAngle, stroke),
   ]
   if (stair.railingMode !== 'none') {
     geometries.push(
       annotationText(
         arcPoint(center, outerRadius + ANNOTATION_OFFSET * 2, noteAngle),
-        `RAIL ${stair.railingMode.toLocaleUpperCase()} @ ${formatConstructionLength(stair.railingHeight, unit, profile, { metricNotation })}`,
+        railNote(stair.railingMode, formatConstructionLength(stair.railingHeight, unit, profile, { metricNotation })),
         ANNOTATION_FONT_SIZE,
         stroke,
       ),
@@ -258,7 +313,7 @@ function buildStraightBreakLine(
     stroke,
     strokeWidth: 1.5,
     vectorEffect: 'non-scaling-stroke',
-    metadata: floorplanGeometryMetadata({ annotationRole: 'stair-annotation' }),
+    // Ligne de coupure (C5) : fait partie du symbole, toujours dessinée, à l'écran comme à l'impression.
   }
 }
 
@@ -291,8 +346,12 @@ function buildCurvedBreakLine(
     stroke,
     strokeWidth: 1.5,
     vectorEffect: 'non-scaling-stroke',
-    metadata: floorplanGeometryMetadata({ annotationRole: 'stair-annotation' }),
+    // Ligne de coupure (C5) : fait partie du symbole, toujours dessinée, à l'écran comme à l'impression.
   }
+}
+
+function directionText(point: Point2D, direction: StairPlanDirection, fill: string): FloorplanGeometry {
+  return annotationText(point, stairDirectionLabel(direction), DIRECTION_FONT_SIZE, fill, { sheetText: true })
 }
 
 function annotationText(
@@ -300,6 +359,7 @@ function annotationText(
   text: string,
   fontSize: number,
   fill: string,
+  metadata: Parameters<typeof floorplanGeometryMetadata>[0] = { annotationRole: 'stair-annotation' },
 ): FloorplanGeometry {
   return {
     kind: 'text',
@@ -316,7 +376,7 @@ function annotationText(
     textAnchor: 'middle',
     dominantBaseline: 'central',
     upright: true,
-    metadata: floorplanGeometryMetadata({ annotationRole: 'stair-annotation' }),
+    metadata: floorplanGeometryMetadata(metadata),
   }
 }
 

@@ -26415,6 +26415,33 @@ msgstr "Point d’apparition"
 msgid "node.spawn.panel.yaw"
 msgstr "Lacet"
 
+msgid "node.stair.plan.curvedFlight"
+msgstr "{count} hauteurs de {riser} · giron {tread} (ligne de foulée) · largeur {width}"
+
+msgid "node.stair.plan.down"
+msgstr "↓ DESCENDANT"
+
+msgid "node.stair.plan.flight"
+msgstr "{count} hauteurs de {riser} · giron {tread} · largeur {width}"
+
+msgid "node.stair.plan.rail"
+msgstr "Garde-corps {side} · h {height}"
+
+msgid "node.stair.plan.rail.both"
+msgstr "des deux côtés"
+
+msgid "node.stair.plan.rail.left"
+msgstr "à gauche"
+
+msgid "node.stair.plan.rail.right"
+msgstr "à droite"
+
+msgid "node.stair.plan.up"
+msgstr "↑ MONTANT"
+
+msgid "node.stair.plan.winder"
+msgstr "{count} hauteurs de {riser} · giron balancé {tread} · largeur {width}"
+
 msgid "node.stair.constructionControls.body"
 msgstr "Corps"
 

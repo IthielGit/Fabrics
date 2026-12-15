@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { FloorplanGeometry } from '@fabrics/core'
+import { type FloorplanGeometry, floorplanGeometryMetadata } from '@fabrics/core'
 import { flattenSvgPath, floorplanToDrawing } from './planSymbols'
 
 const close = (a: number, b: number) => Math.abs(a - b) < 1e-6
@@ -82,5 +82,19 @@ describe('floorplanToDrawing', () => {
       lines: [],
       texts: [],
     })
+  })
+  it('reprend le sens d’un escalier et la tête de sa flèche (M24 ter, C5)', () => {
+    const geometry = {
+      kind: 'group',
+      children: [
+        { kind: 'text', x: 1, y: 2, text: '↑ MONTANT', fontSize: 0.16, metadata: floorplanGeometryMetadata({ sheetText: true }) },
+        { kind: 'text', x: 0, y: 0, text: 'WC', fontSize: 0.1 },
+        { kind: 'polygon', points: [[0, 0], [0.1, 0], [0.05, 0.1]], fill: '#171717', stroke: 'none' },
+      ],
+    } as unknown as FloorplanGeometry
+    const out = floorplanToDrawing(geometry)
+    expect(out.texts).toEqual([{ x: 1000, y: 2000 + 160 * 0.35, text: 'MONTANT', size: 160, anchor: 'middle', bold: true }])
+    expect(out.polygons).toHaveLength(1)
+    expect(out.polygons[0].fill).toBe('black')
   })
 })

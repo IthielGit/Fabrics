@@ -62,7 +62,8 @@ function straightFixture() {
 function annotationTexts(geometry: FloorplanGeometry[]) {
   return geometry.flatMap((entry) =>
     entry.kind === 'text' &&
-    readFloorplanGeometryMetadata(entry).annotationRole === 'stair-annotation'
+    (readFloorplanGeometryMetadata(entry).annotationRole === 'stair-annotation' ||
+      readFloorplanGeometryMetadata(entry).sheetText === true)
       ? [entry.text]
       : [],
   )
@@ -78,13 +79,16 @@ describe('stair construction documentation', () => {
       '10 R @ 25 · T 30 · CLR W 120',
       'RAIL BOTH @ 92',
     ])
+    // M24 ter, C5 : la ligne de coupure et le sens font partie du symbole (toujours visibles) ; le sens
+    // est repris sur les feuilles imprimées.
     expect(
       geometry.some(
         (entry) =>
-          entry.kind === 'polyline' &&
-          readFloorplanGeometryMetadata(entry).annotationRole === 'stair-annotation',
+          entry.kind === 'polyline' && readFloorplanGeometryMetadata(entry).annotationRole === undefined,
       ),
     ).toBe(true)
+    const direction = geometry.find((entry) => entry.kind === 'text' && entry.text === 'UP')
+    expect(direction && readFloorplanGeometryMetadata(direction)).toEqual({ sheetText: true })
   })
 
   test('uses DN and reverses the direction arrow on the destination level', () => {

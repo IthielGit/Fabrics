@@ -11,9 +11,12 @@
  * - matière coupée (poteaux, option `cut`) : fond noir plein, posé sur les murs coupés ;
  * - bande sombre étroite sans contour (nez de marche de Fabrics, 40 mm) : un filet sur son axe, comme
  *   une ligne de marche d'un plan à la française ;
+ * - petit triangle sombre sans contour (tête de la flèche d'un escalier) : rempli de noir ;
+ * - texte marqué `sheetText` (sens d'un escalier, M24 ter C5) : repris, sans sa flèche « ↑ / ↓ » que la
+ *   police du PDF n'a pas (la flèche dessinée la remplace) ;
  * - autres fonds sombres sans contour et textes (étiquettes anglaises `WC`, `LAV`…) : non repris.
  */
-import type { FloorplanGeometry } from '@fabrics/core'
+import { type FloorplanGeometry, readFloorplanGeometryMetadata } from '@fabrics/core'
 import type { DrawLine, DrawPolygon, PlanOverlay } from '../../building/views/drawing'
 
 type Pt = [number, number]
@@ -199,6 +202,17 @@ function circlePoints(cx: number, cy: number, r: number): Pt[] {
   })
 }
 
+/** Plus grand côté d'une tête de flèche d'escalier (24 cm au plus chez Fabrics), mm. */
+const ARROW_HEAD_MAX_MM = 300
+
+/** Triangle assez petit pour être une tête de flèche (un grand fond sombre reste écarté). */
+function isSmall(p: Pt[]): boolean {
+  return p.every((a, i) => {
+    const b = p[(i + 1) % p.length]
+    return Math.hypot(b[0] - a[0], b[1] - a[1]) <= ARROW_HEAD_MAX_MM
+  })
+}
+
 /** Largeur maximale d'une bande sombre lue comme une ligne de marche, mm. */
 const STRIP_MAX_MM = 60
 
@@ -229,7 +243,9 @@ export function floorplanToDrawing(geometry: FloorplanGeometry | null | undefine
       out.polygons.push({ points, fill: 'white', edges: points.map(() => false) })
     }
     if (isNone(style.stroke)) {
-      const strip = closed && points.length === 4 && !isNone(style.fill) && lightness(style.fill!) < 100 ? stripAxis(points) : null
+      const dark = closed && !isNone(style.fill) && lightness(style.fill!) < 100
+      if (dark && points.length === 3 && isSmall(points)) out.polygons.push({ points, fill: 'black' })
+      const strip = dark && points.length === 4 ? stripAxis(points) : null
       if (strip) out.lines.push({ ...strip, weight: 'hair' })
       return
     }
@@ -275,8 +291,17 @@ export function floorplanToDrawing(geometry: FloorplanGeometry | null | undefine
       case 'path':
         for (const run of flattenSvgPath((node as { d: string }).d)) emit(run.points.map(mm), run.closed, node)
         break
+      case 'text': {
+        const text = node as { x: number; y: number; text: string; fontSize?: number }
+        if (readFloorplanGeometryMetadata(g).sheetText !== true) break
+        const content = text.text.replace(/^[↑↓]\s*/u, '').trim()
+        const size = (text.fontSize ?? 0.16) * M_TO_MM
+        // Centré sur (x, y) à l'écran : la ligne de base est un peu plus bas.
+        if (content) out.texts.push({ x: text.x * M_TO_MM, y: text.y * M_TO_MM + size * 0.35, text: content, size, anchor: 'middle', bold: true })
+        break
+      }
       default:
-        break // textes et autres : non repris
+        break // autres textes : non repris
     }
   }
   walk(geometry)

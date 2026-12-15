@@ -426,7 +426,12 @@ export function levelPlanDrawing(
       ...symbolLines,
       ...(extra?.lines ?? []).map(shift),
     ],
-    texts: (extra?.texts ?? []).map((t) => ({ ...t, x: t.x + dx, y: t.y + dy })),
+    // Textes des symboles (sens d'un escalier, M24 ter C5), puis ceux des cotes.
+    // Les textes des symboles prennent la hauteur des textes de la feuille (centre gardé).
+    texts: [
+      ...(symbolsOfScene?.texts ?? []).map((t) => ({ ...t, size: font, y: t.y + (font - t.size) * 0.35 })),
+      ...(extra?.texts ?? []),
+    ].map((t) => ({ ...t, x: t.x + dx, y: t.y + dy })),
   }
 }
 

@@ -143,7 +143,8 @@ describe('Villa ROOMIT, RDC + R+1 dans une seule scène', () => {
     // L'escalier du RDC monte au R+1, pas au toit : il n'est jamais un escalier d'accès au toit.
     expect(sceneRoofStairSymbols(scene.nodes, 'RDC')).toBeNull()
     const drawing = roofPlanDrawing(plan, { slope: (percent: number) => t('views.roofSlope', { percent: percent.toLocaleString('fr-FR', { maximumFractionDigits: 1 }) }) }, 125, [stair])!
-    expect(drawing.texts.map((t) => t.text)).toEqual(['Pente 1 %', 'Pente 1 %'])
+    // Sens de l'escalier d'accès repris sur la feuille (M24 ter, C5).
+    expect(drawing.texts.map((t) => t.text)).toEqual(['Pente 1 %', 'Pente 1 %', 'MONTANT'])
     expect(drawing.texts.some((t) => /m²/.test(t.text))).toBe(false)
   })
 
