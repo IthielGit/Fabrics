@@ -75,7 +75,8 @@ describe('les onglets d’un panneau', () => {
   })
 
   test('une seule vue au bureau : 2D et 3D sont laissées aux commandes de la barre', () => {
-    expect(ids(sceneLayout('3d'), 0, false)).toEqual(['3d', 'gallery'])
+    // La vue affichée n'est pas répétée : elle est déjà active dans les commandes de droite.
+    expect(ids(sceneLayout('3d'), 0, false)).toEqual(['gallery'])
   })
 
   test('sur mobile (pas de commandes), les onglets 2D et 3D restent', () => {

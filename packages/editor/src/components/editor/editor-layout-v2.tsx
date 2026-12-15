@@ -408,8 +408,8 @@ function RightColumn({
   return (
     <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden">
       {/* The view bar row sits above the stage, one bar per pane; the host's
-          left toolbar rides after the first pane's views. */}
-      {viewBar && <ViewBarRow leading={toolbarLeft} />}
+          left toolbar (the sidebar toggle) opens the row, against the sidebar. */}
+      {viewBar && <ViewBarRow start={toolbarLeft} />}
       <div
         className="relative flex min-h-0 flex-1 flex-col overflow-hidden"
         style={{

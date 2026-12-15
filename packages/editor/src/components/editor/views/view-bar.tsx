@@ -11,7 +11,18 @@ import {
   DropdownMenuTrigger,
   useIsMobile,
 } from '@fabrics/viewer/ui'
-import { ArrowLeftRight, Check, Columns2, MoreHorizontal, Pin, PinOff, X } from 'lucide-react'
+import {
+  ArrowLeftRight,
+  Box,
+  Check,
+  ChevronDown,
+  Columns2,
+  LayoutPanelTop,
+  Pin,
+  PinOff,
+  Square,
+  X,
+} from 'lucide-react'
 import { type ReactNode, useEffect, useRef } from 'react'
 import { type EditorViewDescriptor, isSceneView, isViewPinned } from '../../../lib/editor-views'
 import { cn } from '../../../lib/utils'
@@ -27,15 +38,23 @@ import {
 import { IconRefGlyph } from '../../ui/icon-ref'
 import { PLUGINS_VIEW_ID, useActiveViewLayout, useEditorViews } from './use-editor-views'
 
+/**
+ * Fabrics : contrôle segmenté « encastré » — un fond discret, des segments arrondis à
+ * l'intérieur, et le segment actif posé dessus comme une pastille. L'état actif se lit d'un
+ * coup d'œil, ce que le simple voile de 6 % ne permettait pas.
+ */
 const GROUP = cn(
-  'pointer-events-auto inline-flex h-8 shrink-0 items-stretch overflow-hidden rounded-[10px]',
+  'pointer-events-auto inline-flex h-8 shrink-0 items-stretch gap-0.5 rounded-[10px] p-0.5',
   'border border-border bg-background/90',
 )
-const SEGMENT =
-  'flex items-center justify-center gap-1.5 px-2.5 font-medium text-xs transition-colors'
-const ACTIVE = 'bg-black/6 dark:bg-white/10 text-foreground'
+const SEGMENT = cn(
+  'flex items-center justify-center gap-1.5 rounded-[7px] px-2.5 font-medium text-xs',
+  'outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring',
+)
+const ACTIVE =
+  'bg-black/8 text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.25)] dark:bg-white/14 dark:text-white'
 const IDLE =
-  'text-muted-foreground/70 hover:bg-black/5 dark:hover:bg-white/8 hover:text-muted-foreground'
+  'text-muted-foreground hover:bg-black/5 hover:text-foreground dark:hover:bg-white/8'
 
 /** The views of one pane: its pinned views, the one it shows, and a menu with the rest. */
 /** Built-in views are named by the editor; host and plugin views bring their own label. */
@@ -49,7 +68,8 @@ function viewLabel(view: EditorViewDescriptor, i18n: EditorI18n): string {
 /**
  * Fabrics (M24 quater B2, UX-06) : les onglets d'un panneau. La vue de l'autre panneau n'y figure
  * pas (un clic n'échange plus les panneaux) ; avec `sceneSwitch` à faux, hors vue côte à côte, la
- * 2D et la 3D sont laissées aux commandes 2D · 3D · Côte à côte de la barre.
+ * 2D et la 3D sont laissées aux commandes 2D · 3D · Côte à côte de la barre — y compris la vue
+ * affichée, qui n'est plus répétée à gauche (elle l'est déjà, active, à droite).
  */
 export function paneTabs(
   views: readonly EditorViewDescriptor[],
@@ -60,12 +80,11 @@ export function paneTabs(
 ): EditorViewDescriptor[] {
   const current = layout.panes[pane]
   const other = layout.split ? layout.panes[pane === 0 ? 1 : 0] : null
+  const sceneTabs = sceneSwitch || layout.split
   return views.filter(
     (view) =>
-      view.id === current ||
-      (isViewPinned(view, pinnedViews) &&
-        view.id !== other &&
-        (sceneSwitch || layout.split || !isSceneView(view.id))),
+      (sceneTabs || !isSceneView(view.id)) &&
+      (view.id === current || (isViewPinned(view, pinnedViews) && view.id !== other)),
   )
 }
 
@@ -113,22 +132,24 @@ export function ViewTabs({
           message: 'Pane {pane} views',
           values: { pane: pane + 1 },
         })}
-        className="flex min-w-0 overflow-x-auto [scrollbar-width:none]"
+        className={cn(
+          'flex min-w-0 gap-0.5 overflow-x-auto [scrollbar-width:none]',
+          tabs.length === 0 && 'hidden',
+        )}
         role="tablist"
         ref={tabList}
       >
         {tabs.map((view) => (
           <div
-            className={cn('group flex shrink-0 items-center', view.id === current ? ACTIVE : IDLE)}
+            className={cn(
+              'group flex shrink-0 items-center rounded-[7px] transition-colors',
+              view.id === current ? ACTIVE : IDLE,
+            )}
             key={view.id}
           >
             <button
               aria-selected={view.id === current}
-              className={cn(
-                SEGMENT,
-                'outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
-                view.onClose && 'pr-1',
-              )}
+              className={cn(SEGMENT, 'h-full focus-visible:ring-inset', view.onClose && 'pr-1')}
               onClick={() => useEditor.getState().setPaneView(pane, view.id)}
               onKeyDown={(event) => {
                 if (event.key === 'Delete' && view.onClose) {
@@ -180,7 +201,13 @@ export function ViewTabs({
           </div>
         ))}
       </div>
-      <MoreViewsMenu current={current} pane={pane} taken={otherPaneView} views={views} />
+      <MoreViewsMenu
+        current={current}
+        labelled={tabs.length === 0}
+        pane={pane}
+        taken={otherPaneView}
+        views={views}
+      />
     </div>
   )
 }
@@ -307,9 +334,6 @@ function ViewModeControls() {
       className={GROUP}
       role="group"
     >
-      <span className="flex items-center px-2.5 text-muted-foreground text-xs">
-        {i18n._({ id: 'editor.views.viewBar.viewMode', message: 'View' })}
-      </span>
       {VIEW_MODE_COMMANDS.map(({ command, label, title }) => (
         <button
           aria-pressed={active === command}
@@ -320,10 +344,13 @@ function ViewModeControls() {
           title={i18n._(title)}
           type="button"
         >
-          {command === 'split' && <Columns2 className="h-3 w-3" />}
+          {command === '2d' && <Square className="h-3.5 w-3.5" />}
+          {command === '3d' && <Box className="h-3.5 w-3.5" />}
+          {command === 'split' && <Columns2 className="h-3.5 w-3.5" />}
           <span>{i18n._(label)}</span>
         </button>
       ))}
+      {split && <span aria-hidden className="mx-0.5 my-1.5 w-px bg-border" />}
       {split && (
         <button
           aria-label={i18n._({ id: 'editor.views.viewBar.swapPanes', message: 'Swap panes' })}
@@ -332,7 +359,7 @@ function ViewModeControls() {
           title={i18n._({ id: 'editor.views.viewBar.swapPanes', message: 'Swap panes' })}
           type="button"
         >
-          <ArrowLeftRight className="h-3 w-3" />
+          <ArrowLeftRight className="h-3.5 w-3.5" />
         </button>
       )}
     </div>
@@ -403,11 +430,14 @@ export function useSplitShortcut(enabled: boolean) {
 function MoreViewsMenu({
   pane,
   current,
+  labelled,
   taken,
   views,
 }: {
   pane: ViewPaneIndex
   current: string
+  /** Seul dans son groupe (aucun onglet) : le bouton dit « Vues » au lieu d'un simple chevron. */
+  labelled: boolean
   /** La vue de l'autre panneau en vue côte à côte : grisée ici (Fabrics, M24 quater B2). */
   taken: string | null
   views: EditorViewDescriptor[]
@@ -424,10 +454,22 @@ function MoreViewsMenu({
       <DropdownMenuTrigger asChild>
         <button
           aria-label={i18n._({ id: 'editor.views.viewBar.moreViews', message: 'More views' })}
-          className={cn(SEGMENT, IDLE, 'shrink-0 px-2')}
+          className={cn(
+            SEGMENT,
+            IDLE,
+            'shrink-0 data-[state=open]:bg-black/8 data-[state=open]:text-foreground dark:data-[state=open]:bg-white/10',
+            labelled ? 'gap-1 pr-2' : 'px-1.5',
+          )}
+          title={i18n._({ id: 'editor.views.viewBar.moreViews', message: 'More views' })}
           type="button"
         >
-          <MoreHorizontal className="h-3.5 w-3.5" />
+          {labelled && (
+            <>
+              <LayoutPanelTop className="h-3.5 w-3.5" />
+              <span>{i18n._({ id: 'editor.views.viewBar.views', message: 'Views' })}</span>
+            </>
+          )}
+          <ChevronDown className="h-3.5 w-3.5 opacity-70" />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-64">

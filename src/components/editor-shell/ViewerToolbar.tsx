@@ -37,8 +37,8 @@ import {
   ArrowUp,
   BrickWall,
   Check,
-  ChevronsLeft,
-  ChevronsRight,
+  PanelLeftClose,
+  PanelLeftOpen,
   Contrast,
   Eye,
   EyeOff,
@@ -187,33 +187,34 @@ function CollapseSidebarButton() {
     setIsCollapsed(!isCollapsed)
   }, [isCollapsed, setIsCollapsed])
 
+  // Fabrics : bouton discret en tête de la barre, contre le panneau qu'il replie, avec l'icône
+  // de panneau habituelle (les chevrons « « » se lisaient comme « page précédente »).
   return (
-    <div className={TOOLBAR_CONTAINER}>
-      <ToolbarTooltip
-        label={
+    <ToolbarTooltip
+      label={
+        isCollapsed
+          ? i18n._({ id: 'app.viewerToolbar.expandSidebar', message: 'Expand sidebar' })
+          : i18n._({ id: 'app.viewerToolbar.collapseSidebar', message: 'Collapse sidebar' })
+      }
+    >
+      <button
+        aria-expanded={!isCollapsed}
+        aria-label={
           isCollapsed
             ? i18n._({ id: 'app.viewerToolbar.expandSidebar', message: 'Expand sidebar' })
             : i18n._({ id: 'app.viewerToolbar.collapseSidebar', message: 'Collapse sidebar' })
         }
+        className="pointer-events-auto flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors hover:bg-white/8 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+        onClick={toggle}
+        type="button"
       >
-        <button
-          aria-label={
-            isCollapsed
-              ? i18n._({ id: 'app.viewerToolbar.expandSidebar', message: 'Expand sidebar' })
-              : i18n._({ id: 'app.viewerToolbar.collapseSidebar', message: 'Collapse sidebar' })
-          }
-          className={TOOLBAR_BTN}
-          onClick={toggle}
-          type="button"
-        >
-          {isCollapsed ? (
-            <ChevronsRight className="h-4 w-4" />
-          ) : (
-            <ChevronsLeft className="h-4 w-4" />
-          )}
-        </button>
-      </ToolbarTooltip>
-    </div>
+        {isCollapsed ? (
+          <PanelLeftOpen className="h-4 w-4" />
+        ) : (
+          <PanelLeftClose className="h-4 w-4" />
+        )}
+      </button>
+    </ToolbarTooltip>
   )
 }
 
