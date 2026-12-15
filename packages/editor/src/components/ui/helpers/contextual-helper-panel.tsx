@@ -233,7 +233,12 @@ function SnappingChips({ context }: { context: SnapContext }) {
             sfxEmitter.emit('sfx:grid-snap')
           }}
           shortcut="Ctrl"
-          tooltip={i18n._({ id: 'editor.helpers.contextualHelperPanel.gridStepClickOrTapCtrl', message: 'Grid step — click or tap Ctrl to cycle' })}
+          // B5 : le pas réel et le suivant (« Grille : 50 cm · Ctrl pour 25 cm »).
+          tooltip={i18n._({
+            id: 'editor.helpers.contextualHelperPanel.gridStepNext',
+            message: 'Grid: {length} · Ctrl for {next}',
+            values: { length: gridLengthLabel, next: formatLinearMeasurement(nextGridSnapStep(gridSnapStep), 'metric') },
+          })}
         />
       ) : null}
     </>

@@ -3,6 +3,7 @@ import { GuideScaleReference } from '@fabrics/core'
 import { z } from 'zod'
 import { createGuideScaleReference, formatReferenceScaleLabel } from '../../lib/reference-scale'
 import {
+  getVisibleGridSteps,
   fitFloorplanBounds,
   isTrackpadPanWheel,
   formatFloorplanNumber,
@@ -242,4 +243,17 @@ test('isTrackpadPanWheel tells a trackpad scroll from a wheel notch and a pinch'
   expect(isTrackpadPanWheel({ ...wheel, deltaY: 4.5 })).toBe(true)
   expect(isTrackpadPanWheel({ ...wheel, deltaY: 12 })).toBe(true)
   expect(isTrackpadPanWheel({ ...wheel, deltaX: 20, deltaY: 100 })).toBe(true)
+})
+
+test('M24 ter B5 : la grille dessinée suit le pas d’accrochage, et grossit en multiples de ce pas', () => {
+  // 200 px pour 1 m : chaque pas d'au moins 12 px est dessiné tel quel.
+  expect(getVisibleGridSteps(5, 1000, 0.5).minorStep).toBe(0.5)
+  expect(getVisibleGridSteps(5, 1000, 0.25).minorStep).toBe(0.25)
+  expect(getVisibleGridSteps(5, 1000, 0.1).minorStep).toBe(0.1)
+  // 5 cm à 200 px/m = 10 px : trop serré, on passe au multiple suivant qui reste sur l'accrochage.
+  expect(getVisibleGridSteps(5, 1000, 0.05).minorStep).toBe(0.1)
+  // Dézoom (10 px/m) : multiples de 10 cm, jamais 25 cm.
+  const coarse = getVisibleGridSteps(100, 1000, 0.1).minorStep
+  expect(coarse).toBe(2)
+  expect(Math.abs(coarse / 0.1 - Math.round(coarse / 0.1))).toBeLessThan(1e-6)
 })

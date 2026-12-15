@@ -2774,19 +2774,37 @@ function isGridAligned(value: number, step: number): boolean {
   return Math.abs(normalizedValue - Math.round(normalizedValue)) < 1e-4
 }
 
-// Keep visible grid spacing above a minimum pixel size so zooming stays evenly distributed.
-function getVisibleGridSteps(
+/**
+ * Pas candidats de la grille dessinée (m) : chacun est un multiple des plus petits de la liste qui le
+ * divisent, pour que la grille grossie au dézoom tombe toujours sur les points d'accrochage.
+ */
+const FLOORPLAN_GRID_LADDER = [0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]
+
+const isGridMultiple = (value: number, step: number) => {
+  const ratio = value / step
+  return Math.abs(ratio - Math.round(ratio)) < 1e-6
+}
+
+/**
+ * Pas de la grille dessinée (M24 ter B5) : le pas d'accrochage réel (50, 25, 10 ou 5 cm), et un multiple
+ * de ce pas seulement quand les lignes seraient trop serrées à l'écran (moins de 12 px). Avant, la
+ * grille restait à 50 cm quel que soit le pas d'accrochage.
+ */
+export function getVisibleGridSteps(
   viewportWidth: number,
   surfaceWidth: number,
+  snapStep: number = WALL_GRID_STEP,
 ): {
   minorStep: number
   majorStep: number
 } {
   const pixelsPerUnit = surfaceWidth / Math.max(viewportWidth, Number.EPSILON)
-  let minorStep = WALL_GRID_STEP
-
-  while (minorStep * pixelsPerUnit < MIN_GRID_SCREEN_SPACING) {
-    minorStep *= 2
+  const base = snapStep > 0 ? snapStep : WALL_GRID_STEP
+  const ladder = [base, ...FLOORPLAN_GRID_LADDER.filter((step) => step > base && isGridMultiple(step, base))]
+  let minorStep = ladder.find((step) => step * pixelsPerUnit >= MIN_GRID_SCREEN_SPACING)
+  if (minorStep === undefined) {
+    minorStep = ladder[ladder.length - 1]!
+    while (minorStep * pixelsPerUnit < MIN_GRID_SCREEN_SPACING) minorStep *= 2
   }
 
   return {
@@ -7173,9 +7191,10 @@ export function FloorplanPanel({
     [palette, isDark],
   )
   const slabSelectionHatchId = useMemo(() => `floorplan-slab-selection-hatch-${isDark}`, [isDark])
+  const gridSnapStep = useEditor((state) => state.gridSnapStep)
   const gridSteps = useMemo(
-    () => getVisibleGridSteps(viewBox.width, surfaceSize.width),
-    [surfaceSize.width, viewBox.width],
+    () => getVisibleGridSteps(viewBox.width, surfaceSize.width, gridSnapStep),
+    [gridSnapStep, surfaceSize.width, viewBox.width],
   )
   const gridBounds = useMemo(
     () =>
