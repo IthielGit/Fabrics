@@ -1663,6 +1663,23 @@ ou un message dit pourquoi ; l'état de sauvegarde est toujours visible ; plus a
 corrigés ; métrés des fixtures identiques
 (baseline) ; `check:all` vert.
 
+## M24 quinquies — Aimantation des ouvertures, des objets et des murs (décidé le 2026-12-15, placé avant M25)
+
+But : ne plus joindre les murs à la main ni placer les ouvertures au jugé (demande de l'utilisateur du 2026-12-15).
+Aujourd'hui, ouvertures et objets glissent librement (grille seulement après Maj) ; sur la grille (défaut des murs), un
+mur ne se joint à un autre qu'à moins de 5 cm, au tracé comme au déplacement. Les métrés des plans existants ne changent
+pas : seuls les nouveaux tracés et déplacements sont concernés. Pas de fusion automatique de murs alignés.
+
+- [ ] **D1** Ouvertures et objets sur la grille par défaut (plan et 3D) ; portes et fenêtres au pas de 5 cm le long du
+      mur (choix de l'utilisateur), objets au pas de la grille ; l'accroche aux bouts de mur et aux autres ouvertures
+      reste ; Maj passe toujours en mode libre
+- [ ] **D2** Murs : grille et jonction ensemble ; un bout tracé ou déplacé près d'un autre mur (~30 cm, ou quelques
+      pixels à l'écran) s'y accroche et se joint seul (angle, ou T qui coupe le mur touché) ; sinon il suit la grille
+- [ ] **D3** Infobulle de la grille juste : Ctrl fait défiler le pas (50 → 25 → 10 → 5 cm)
+
+**Critères d'acceptation** : tracer une pièce mur par mur la ferme sans « Joindre les murs » ; un mur déplacé contre un
+autre s'y raccorde ; une porte se pose au pas de 5 cm ; métrés des fixtures identiques (baseline) ; `check:all` vert.
+
 ## M25 — Assistant IA (gate G8)
 
 À commencer seulement quand le modèle, les métrés et le DQE sont stables.
