@@ -57,6 +57,18 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-15 — M24 ter · Lot B Confiance et confort : fait (essai de l'utilisateur en fin de jalon)
+
+- **B1 Surfaces au dixième.** Étiquettes des pièces (2D, 3D, planches PDF, DXF), panneau de la pièce, en-tête de la vue et cartouche : `31,9 m²` (`formatAreaShort`, `AREA_LABEL_DECIMALS` dans `core/src/units/format.ts`). Tableaux de métrés, nomenclatures, exports Excel/CSV et DQE : 2 décimales, inchangés (choix de l'utilisateur, option A). Le test de A1 compare désormais l'étiquette à la surface des Métrés arrondie au dixième.
+- **B2 Contrôles regroupés.** Les points de même genre ne font qu'une entrée repliable (« 8 murs sans matériau ni composition ») avec la liste des murs à cliquer (voir sur le plan), « Me guider » gardé. « Tout corriger… » : un seul choix de matériau, un aperçu (murs concernés, épaisseur inchangée), puis « Appliquer » : une seule modification de la scène, donc un seul Ctrl+Z (`withWallsMaterial`, `groupControlItems`, `ControlGroupRow.tsx`). Un mur dessiné dans l'éditeur reçoit une composition d'une couche à sa propre épaisseur.
+- **B3 Connexion.** Plus de bandeau « Connexion retrouvée ». Le message de fusion n'apparaît que si d'autres personnes ont le plan ouvert ; l'infobulle « Hors ligne » ne parle de fusion qu'à plusieurs (`reconnectNoticeId`, `offlineHintId`). Le témoin « En direct » / « Hors ligne, modifications gardées » de l'en-tête reste. Limite : la présence des autres disparaît après 30 s de coupure ; après une longue coupure, le message de fusion peut ne pas s'afficher.
+- **B4 Noms de fichiers.** Un seul nettoyage (`@fabrics/core/files`), appliqué au moment de chaque téléchargement de l'application et de l'éditeur : aucun format ne peut écrire `:` ni `\ / * ? " < > |`. Le champ de la fenêtre d'export montre déjà le nom nettoyé. Les trois nettoyages écrits à la main (sauvegarde, bibliothèque de prix, IFC) passent par lui ; le nom IFC remplace désormais ces caractères par une espace au lieu d'un tiret.
+- **B5 Grille.** La grille du plan est dessinée au pas d'accrochage réel (50, 25, 10 ou 5 cm) ; au dézoom, elle grossit en multiples de ce pas (`getVisibleGridSteps`). Infobulle : « Grille : 50 cm · Ctrl pour 25 cm ».
+- **B6 Raccourcis (choix de l'utilisateur du 2026-12-15 : lettres seules).** W = murs un par un, P = pièce polygone, N = pièce rectangle, Z (ou RM) = pièce sans murs. **P change de sens** (il ouvrait l'outil Pièce, comme Z). La lettre est affichée en coin de chaque tuile et dans son infobulle, et dans la liste des raccourcis. Échap : le premier annule le tracé, le second quitte l'outil sans désélectionner ni fermer de panneau ; sur l'outil de sélection, Échap désélectionne (comme Revit).
+- **B7 Interface.** Fenêtre d'export : titre et boutons fixes, seul le contenu défile (`Modal` gagne `footer`). Les fenêtres sans boutons fixes ne dépassent plus 90 % de la hauteur. Sous-menus (Affichage et tous les autres) limités à la place disponible, avec défilement. ×2 / ×3 grisés : infobulle qui explique la limite du navigateur.
+- Référence des planches mise à jour dans un commit séparé (surfaces au dixième, cadres d'étiquette plus étroits).
+- Build, lint et tous les tests OK ; tests des modules concernés OK.
+
 ### 2026-12-14 — M24 ter · A4 Projet d'exemple propre, meubles sans modèle en gris : fait (essai de l'utilisateur en fin de jalon) — lot A terminé
 
 - Les 8 cloisons du projet d'exemple « maison à étage » sont en brique : le projet s'ouvre avec 0 point à vérifier (il y avait 8 « mur sans matériau »). Le test du projet d'exemple exige maintenant une liste d'alertes vide.

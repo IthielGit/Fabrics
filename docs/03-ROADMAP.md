@@ -1598,14 +1598,14 @@ gardent deux décimales) ; convention de surface par défaut : intérieur (aucun
       en boîte grise neutre — fait le 2026-12-14 (matériau brique ; pas de composition en couches : voir le journal)
 
 **Lot B — Confiance et confort**
-- [ ] **B1** Surfaces au dixième à l'écran (34,2 m²)
-- [ ] **B2** Contrôles : anomalies identiques groupées, références cliquables, « Tout corriger… »
-- [ ] **B3** Plus de bandeau « Connexion retrouvée » ; message de fusion seulement s'il y a d'autres participants
-- [ ] **B4** Noms de fichiers d'export sans caractère interdit, pour tous les formats
-- [ ] **B5** Grille dessinée au pas réel ; infobulle « Grille : 50 cm · Ctrl pour 25 cm »
-- [ ] **B6** Une touche par forme affichée ; Échap annule le tracé puis quitte l'outil, sans fermer le panneau
-- [ ] **B7** Fenêtre d'export à en-tête et pied fixes, sous-menus d'Affichage avec défilement, raison des ×2 / ×3
-      désactivés
+- [x] **B1** Surfaces au dixième à l'écran (34,2 m²) — fait le 2026-12-15 (étiquettes et panneau de la pièce ; tableaux, exports Excel/CSV et DQE gardent 2 décimales)
+- [x] **B2** Contrôles : anomalies identiques groupées, références cliquables, « Tout corriger… » — fait le 2026-12-15
+- [x] **B3** Plus de bandeau « Connexion retrouvée » ; message de fusion seulement s'il y a d'autres participants — fait le 2026-12-15
+- [x] **B4** Noms de fichiers d'export sans caractère interdit, pour tous les formats — fait le 2026-12-15
+- [x] **B5** Grille dessinée au pas réel ; infobulle « Grille : 50 cm · Ctrl pour 25 cm » — fait le 2026-12-15
+- [x] **B6** Une touche par forme affichée ; Échap annule le tracé puis quitte l'outil, sans fermer le panneau — fait le 2026-12-15 (W murs, P polygone, N rectangle, Z zone : choix de l'utilisateur)
+- [x] **B7** Fenêtre d'export à en-tête et pied fixes, sous-menus d'Affichage avec défilement, raison des ×2 / ×3
+      désactivés — fait le 2026-12-15
 
 **Lot C — Plans constructibles**
 - [ ] **C1** Chaînes de cotes réglables une par une et déplaçables à la main
