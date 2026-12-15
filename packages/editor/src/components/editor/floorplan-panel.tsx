@@ -127,6 +127,11 @@ import {
   useSitePlanAvailable,
 } from '../../lib/floorplan/site-plan/drawing-type-switch'
 import { FloorplanSitePlanLayer } from '../../lib/floorplan/site-plan/site-plan-layer'
+import {
+  openingMissedWallMessage,
+  openingPlacementCursor,
+  openingWallSnapDistance,
+} from '../../lib/floorplan/opening-wall-target'
 import { resolveGenericFloorplanGridEventPoint } from '../../lib/floorplan-grid-event-point'
 import type { EditorGridEvent } from '../../lib/grid-event-presentation'
 import { groundHeightAt } from '../../lib/ground-surface'
@@ -9210,6 +9215,36 @@ export function FloorplanPanel({
       stopPropagation: () => {},
     } as any)
   }, [])
+  // Pose d'une porte / fenêtre (M24 quater, UX-02) : le mur visé, dans une
+  // tolérance de 50 cm ou 16 pixels à l'écran (la plus grande), est le même au
+  // survol et au clic.
+  const findOpeningWallTarget = useCallback(
+    (planPoint: WallPlanPoint) =>
+      findClosestWallPoint(planPoint, walls, {
+        canUseWall: (wall) => !isCurvedWall(wall),
+        maxDistance: openingWallSnapDistance(latestFloorplanRenderUnitsPerPixelRef.current),
+      }),
+    [walls],
+  )
+  // Le mur visé s'éclaire comme au survol (`hoveredId`) ; hors mur, curseur
+  // « interdit ». Seul le survol posé ici est retiré.
+  const openingHoverWallIdRef = useRef<string | null>(null)
+  const [openingOffWall, setOpeningOffWall] = useState(false)
+  const syncOpeningWallHover = useCallback((wallId: string | null) => {
+    const viewer = useViewer.getState()
+    if (wallId) {
+      if (viewer.hoveredId !== wallId) viewer.setHoveredId(wallId as AnyNodeId)
+    } else if (openingHoverWallIdRef.current && viewer.hoveredId === openingHoverWallIdRef.current) {
+      viewer.setHoveredId(null)
+    }
+    openingHoverWallIdRef.current = wallId
+  }, [])
+  // Fin de la pose (outil changé, pose faite, Échap) : rien ne reste éclairé.
+  useEffect(() => {
+    if (isOpeningBuildActive && !isOpeningMoveActive) return
+    syncOpeningWallHover(null)
+    setOpeningOffWall(false)
+  }, [isOpeningBuildActive, isOpeningMoveActive, syncOpeningWallHover])
   // Emits `planPoint` unchanged — callers own snapping. Re-quantizing here
   // (the old behaviour) destroyed magnetic corner / midpoint snaps the draft
   // branches had already resolved, desyncing the 2D pipeline from the 3D
@@ -9644,9 +9679,9 @@ export function FloorplanPanel({
       // made them fight (R-flip overwritten on the next move, click-commit
       // dropped), so the move case is excluded here.
       if (isOpeningBuildActive && !isOpeningMoveActive) {
-        const closest = findClosestWallPoint(planPoint, walls, {
-          canUseWall: (wall) => !isCurvedWall(wall),
-        })
+        const closest = findOpeningWallTarget(planPoint)
+        syncOpeningWallHover(closest ? closest.wall.id : null)
+        setOpeningOffWall(!closest)
         if (closest) {
           const dx = closest.wall.end[0] - closest.wall.start[0]
           const dz = closest.wall.end[1] - closest.wall.start[1]
@@ -9863,6 +9898,8 @@ export function FloorplanPanel({
       // switch (which changes none of the other listed deps) would keep the
       // stale closure and float a door symbol while the window tool is armed.
       showOpeningGhost,
+      findOpeningWallTarget,
+      syncOpeningWallHover,
       isPolygonBuildActive,
       isRegistryToolBuildActive,
       isRoofBuildActive,
@@ -10241,6 +10278,12 @@ export function FloorplanPanel({
     () => ({ runStart: wallChainFirstVertex, reference: wallRunReferenceRef.current }),
     [wallChainFirstVertex],
   )
+  // Clic de pose hors de tout mur : un court message (UX-02) au lieu de rien.
+  const notifyOpeningMissedWall = useCallback(() => {
+    useFloorplanMode
+      .getState()
+      .showNotice(openingMissedWallMessage(isDoorBuildActive ? 'door' : 'window'))
+  }, [isDoorBuildActive])
   const { handleBackgroundPlacementClick } = useFloorplanBackgroundPlacement({
     activePolygonDraftPoints,
     ceilingDraftPoints,
@@ -10250,7 +10293,7 @@ export function FloorplanPanel({
     emitFloorplanGridEvent,
     fenceDraftStart,
     fences,
-    findClosestWallPoint,
+    findOpeningWallTarget,
     floorplanOpeningLocalY,
     getSnappedFloorplanPoint,
     getWallRunContext,
@@ -10277,6 +10320,7 @@ export function FloorplanPanel({
     isWallBuildActive,
     isZoneBuildActive,
     levelId,
+    onOpeningMissedWall: notifyOpeningMissedWall,
     setCursorPoint,
     setFenceDraftEnd,
     setFenceDraftStart,
@@ -11170,7 +11214,9 @@ export function FloorplanPanel({
       emitFloorplanWallLeave(hoveredWallIdRef.current)
       hoveredWallIdRef.current = null
     }
-  }, [emitFloorplanWallLeave, siteVertexDragState, setCursorPoint])
+    syncOpeningWallHover(null)
+    setOpeningOffWall(false)
+  }, [emitFloorplanWallLeave, siteVertexDragState, setCursorPoint, syncOpeningWallHover])
 
   // Lightweight flag that mirrors the conditions under which
   // FloorplanCursorIndicatorOverlay renders — used to gate cursor-position
@@ -11864,7 +11910,12 @@ export function FloorplanPanel({
             ref={svgRef}
             style={{
               cursor:
-                floorplanNavigationCursor ?? (referenceScaleDraft ? 'crosshair' : EDITOR_CURSOR),
+                floorplanNavigationCursor ??
+                (referenceScaleDraft
+                  ? 'crosshair'
+                  : isOpeningBuildActive && !isOpeningMoveActive
+                    ? openingPlacementCursor(!openingOffWall, EDITOR_CURSOR)
+                    : EDITOR_CURSOR),
               overflow: 'visible',
             }}
             viewBox={`${presentationViewBox.minX} ${presentationViewBox.minY} ${presentationViewBox.width} ${presentationViewBox.height}`}

@@ -1630,8 +1630,9 @@ Ordre : lot A, lot B, puis lot C (le plus long, reportable).
 - [x] **A1** Noms de pièces : une pièce sans nom porte partout le même nom automatique (« Pièce 2 ») : plan,
       Métrés Technique et Client, exports Excel/CSV, DQE ; règle Contrôles « N pièces sans nom » dans « À vérifier »,
       avec « Sélectionner » (UX-01 ; aujourd'hui seule la vue Client numérote les pièces sans nom) — fait le 2026-12-15
-- [ ] **A2** Porte et Fenêtre : mur visé surligné tant que l'outil est armé, curseur interdit hors d'un mur,
-      message court « Posez la porte sur un mur » au clic hors cible (UX-02)
+- [x] **A2** Porte et Fenêtre : mur visé surligné tant que l'outil est armé, curseur interdit hors d'un mur,
+      message court « Posez la porte sur un mur » au clic hors cible (UX-02) — fait le 2026-12-15 (vue 2D ; en 3D,
+      le fantôme rouge reste le seul signal)
 - [ ] **A3** Sauvegarde : trouver pourquoi le plan passe « Hors ligne » dès la première pièce chez un utilisateur
       connecté ; puis un seul état chiffré (« Hors ligne · 3 modifications en attente », « Synchronisé il y a 2 s »)
       et une ligne qui dit où les modifications sont gardées (UX-03)

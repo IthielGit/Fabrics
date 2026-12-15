@@ -4,7 +4,6 @@ import {
   emitter,
   type FenceNode,
   getPlanPointDistance,
-  isCurvedWall,
   nodeRegistry,
   type WallNode,
 } from '@fabrics/core'
@@ -44,11 +43,8 @@ type UseFloorplanBackgroundPlacementArgs = {
   ) => void
   fenceDraftStart: WallPlanPoint | null
   fences: FenceNode[]
-  findClosestWallPoint: (
-    point: WallPlanPoint,
-    walls: WallNode[],
-    options?: { canUseWall?: (wall: WallNode) => boolean },
-  ) => {
+  /** Mur visé par la pose d'une porte / fenêtre (même tolérance qu'au survol). */
+  findOpeningWallTarget: (point: WallPlanPoint) => {
     normal: [number, number, number]
     point: WallPlanPoint
     t: number
@@ -76,6 +72,8 @@ type UseFloorplanBackgroundPlacementArgs = {
   isWallBuildActive: boolean
   isZoneBuildActive: boolean
   levelId: string | null
+  /** Clic de pose d'une porte / fenêtre qui ne vise aucun mur : prévenir l'utilisateur. */
+  onOpeningMissedWall: () => void
   registryToolOwnsSnapping: boolean
   setCursorPoint: React.Dispatch<React.SetStateAction<WallPlanPoint | null>>
   setFenceDraftEnd: React.Dispatch<React.SetStateAction<WallPlanPoint | null>>
@@ -114,7 +112,7 @@ export function useFloorplanBackgroundPlacement({
   emitFloorplanGridEvent,
   fenceDraftStart,
   fences,
-  findClosestWallPoint,
+  findOpeningWallTarget,
   floorplanOpeningLocalY,
   getSnappedFloorplanPoint,
   getWallRunContext,
@@ -133,6 +131,7 @@ export function useFloorplanBackgroundPlacement({
   isWallBuildActive,
   isZoneBuildActive,
   levelId,
+  onOpeningMissedWall,
   registryToolOwnsSnapping,
   setCursorPoint,
   setFenceDraftEnd,
@@ -170,9 +169,7 @@ export function useFloorplanBackgroundPlacement({
       draftStart: WallPlanPoint | null,
     ) => {
       if (isOpeningPlacementActive) {
-        const closest = findClosestWallPoint(planPoint, walls, {
-          canUseWall: (wall) => !isCurvedWall(wall),
-        })
+        const closest = findOpeningWallTarget(planPoint)
         if (closest) {
           const dx = closest.wall.end[0] - closest.wall.start[0]
           const dz = closest.wall.end[1] - closest.wall.start[1]
@@ -186,6 +183,9 @@ export function useFloorplanBackgroundPlacement({
             normal: closest.normal,
             stopPropagation: () => {},
           } as any)
+        } else {
+          // Aucun mur à portée : le clic ne pose rien, on dit pourquoi (UX-02).
+          onOpeningMissedWall()
         }
         // Drop the off-wall ghost on commit so it doesn't linger at the
         // just-placed spot before the next pointer move re-evaluates.
@@ -449,7 +449,7 @@ export function useFloorplanBackgroundPlacement({
       emitFloorplanGridEvent,
       fenceDraftStart,
       fences,
-      findClosestWallPoint,
+      findOpeningWallTarget,
       getWallRunContext,
       floorplanOpeningLocalY,
       getSnappedFloorplanPoint,
@@ -467,6 +467,7 @@ export function useFloorplanBackgroundPlacement({
       isWallBuildActive,
       isZoneBuildActive,
       levelId,
+      onOpeningMissedWall,
       registryToolOwnsSnapping,
       setCursorPoint,
       setFenceDraftEnd,

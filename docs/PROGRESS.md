@@ -58,6 +58,18 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-15 — M24 quater · A2 Pose des portes et fenêtres : fait (essai de l'utilisateur en fin de jalon)
+
+- Avant (UX-02) : le plan 2D accrochait déjà un clic à moins de 50 cm d'un mur ; au-delà, le clic ne faisait rien, sans
+  surbrillance ni message.
+- Maintenant, outil Porte ou Fenêtre armé : le mur visé est surligné (survol existant du moteur), le curseur devient
+  « interdit » loin de tout mur, et un clic hors cible affiche « Posez la porte (la fenêtre) sur un mur ». Tolérance :
+  50 cm ou 16 pixels à l'écran, le plus grand (utile en zoom arrière).
+- Pas fait : message en 3D (autre outil, clic et rotation de caméra difficiles à distinguer) ; message quand la porte ne
+  tient pas sur le mur visé (contour rouge seulement) : noté dans les Idées.
+- Fichiers : `packages/editor/src/lib/floorplan/opening-wall-target.ts` (nouveau, + tests), `floorplan-panel.tsx`,
+  `use-floorplan-background-placement.ts`, `fr.po`. Fait par un agent, relu ; build, lint, tests OK.
+
 ### 2026-12-15 — M24 quater · A1 Noms de pièces dans les métrés : fait (essai de l'utilisateur en fin de jalon)
 
 - Cause (UX-01) : le moteur nomme une nouvelle pièce « Room 2 » dans la scène et le plan l'affiche « Pièce 2 », mais la
@@ -3178,6 +3190,8 @@ Docs mises à jour : `CLAUDE.md`, `docs/01-PRODUIT.md`, `docs/02-ARCHITECTURE.md
 - Correctif : `image.crossOrigin = 'anonymous'` dans `useAssetImage.ts` (Supabase Storage renvoie bien `Access-Control-Allow-Origin: *`). La cause d'un échec est désormais écrite dans la console (`ExportDialog.tsx`). Build, lint, 2978 tests OK.
 
 ## Idées (hors jalon en cours)
+
+- **Portes et fenêtres (M24 quater A2)** : message « La porte ne tient pas à cet endroit » quand le mur visé est trop court ou déjà occupé ; message de pose hors mur aussi en 3D.
 
 - **Import d'un fond DXF dans l'éditeur du plan** (retiré en M24 bis U6 avec le plan Konva, inaccessible depuis M19) :
   à refaire sur la scène si l'utilisateur en a besoin (nœud `guide` ou traits vectoriels).

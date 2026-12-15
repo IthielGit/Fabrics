@@ -2154,6 +2154,12 @@ msgstr "Mètres"
 msgid "editor.floorplanPanel.panel"
 msgstr "panneau"
 
+msgid "editor.floorplanPanel.placeTheDoorOnAWall"
+msgstr "Posez la porte sur un mur"
+
+msgid "editor.floorplanPanel.placeTheWindowOnAWall"
+msgstr "Posez la fenêtre sur un mur"
+
 msgid "editor.floorplanPanel.realLength"
 msgstr "Longueur réelle"
 
