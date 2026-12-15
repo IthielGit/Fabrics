@@ -85,16 +85,17 @@ import { RegisteredToolHelper } from './registered-tool-helper'
 // Reshaping a selected node's geometry (endpoint / curve / polygon corner). The
 // snapping chip is the main control; these just name the gesture + Esc.
 function reshapingHints(reshape: ReshapeKind): ContextualShortcutHint[] {
+  // Textes traduits (M24 quater, lot B) : une chaîne nue s'afficherait en anglais.
   const action =
     reshape === 'curve'
-      ? 'Curve'
+      ? /* i18n */ { id: 'editor.helpers.helperManager.curve', message: 'Curve' }
       : reshape === 'control-point'
-        ? 'Move control point'
+        ? /* i18n */ { id: 'editor.helpers.helperManager.moveControlPoint', message: 'Move control point' }
         : reshape === 'tangent'
-          ? 'Move tangent'
+          ? /* i18n */ { id: 'editor.helpers.helperManager.moveTangent', message: 'Move tangent' }
       : reshape === 'endpoint'
-        ? 'Move endpoint'
-        : 'Move corner'
+        ? /* i18n */ { id: 'editor.helpers.helperManager.moveEndpoint', message: 'Move endpoint' }
+        : /* i18n */ { id: 'editor.helpers.helperManager.moveCorner', message: 'Move corner' }
   return [
     { keys: ['Drag'], label: action },
     { keys: ['Esc'], label: /* i18n */ { id: 'editor.helpers.helperManager.cancel', message: 'Cancel' } },
@@ -115,12 +116,12 @@ function terrainSculptHints(verb: TerrainVerb, sampling: boolean): ContextualSho
   }
   const action =
     verb === 'raise'
-      ? 'Raise ground'
+      ? /* i18n */ { id: 'editor.helpers.helperManager.raiseGround', message: 'Raise ground' }
       : verb === 'lower'
-        ? 'Lower ground'
+        ? /* i18n */ { id: 'editor.helpers.helperManager.lowerGround', message: 'Lower ground' }
         : verb === 'flatten'
-          ? 'Level ground'
-          : 'Smooth ground'
+          ? /* i18n */ { id: 'editor.helpers.helperManager.levelGround', message: 'Level ground' }
+          : /* i18n */ { id: 'editor.helpers.helperManager.smoothGround', message: 'Smooth ground' }
   return [
     { keys: ['Drag'], label: action },
     // Nested, so the two render as alternatives ("[ / ]") rather than a chord —

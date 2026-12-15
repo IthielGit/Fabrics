@@ -58,6 +58,16 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-15 — M24 quater · Fin du lot B : étiquettes des outils de pose
+
+- Les pastilles des outils Porte et Fenêtre étaient déjà traduites à l'affichage (`editor.toolHint.*`) ; 19 textes
+  reformulés pour reprendre les mots du panneau (« Type : fenêtre battante » au lieu de « Type : battant »…).
+- Traduits : textes de pose des meubles de cuisine (`cabinet/placement-labels.ts`, testé), type de clôture, aides de
+  modification de forme et de terrain. Nouveau test : toute pastille ou aide d'un outil intégré a sa traduction.
+- Restent en anglais (Idées) : avertissements de pose d'objet et de meuble (« Too large for… », tailles en m), qui
+  passent par un type du moteur à changer.
+- Fait par un agent, relu ; build, lint, `check:unified`, tests ciblés OK.
+
 ### 2026-12-15 — M24 quater · Réalité virtuelle retirée (demande de l'utilisateur)
 
 - Retirés : le plugin `plugins/plugin-webxr`, son branchement dans l'application (`PlanWebXR.tsx`, `useWebXRInstalled.ts`,
@@ -3237,6 +3247,8 @@ Docs mises à jour : `CLAUDE.md`, `docs/01-PRODUIT.md`, `docs/02-ARCHITECTURE.md
 - Correctif : `image.crossOrigin = 'anonymous'` dans `useAssetImage.ts` (Supabase Storage renvoie bien `Access-Control-Allow-Origin: *`). La cause d'un échec est désormais écrite dans la console (`ExportDialog.tsx`). Build, lint, 2978 tests OK.
 
 ## Idées (hors jalon en cours)
+
+- **Avertissements de pose (M24 quater)** : « Too large for {room} », « Blocks the door to… », « Opening clearance… » (`item/placement-notice.ts`, `cabinet/placement-notice.ts`) encore en anglais, tailles en m : changer le type `PlacementNotice` du moteur pour les traduire.
 
 - **Portes et fenêtres (M24 quater A2)** : message « La porte ne tient pas à cet endroit » quand le mur visé est trop court ou déjà occupé ; message de pose hors mur aussi en 3D.
 

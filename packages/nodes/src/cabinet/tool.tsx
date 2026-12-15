@@ -19,6 +19,7 @@ import {
   resolveSupportSlabPatch,
   runAsSingleSceneHistoryStep,
   spatialGridManager,
+  useEditorI18n,
   useLocale,
   useScene,
   type WallEvent,
@@ -100,6 +101,7 @@ import {
   resolveCabinetPlacementDimensions,
   resolveCabinetTypedPlacementPosition,
 } from './placement-dimensions'
+import { cabinetPlacementLabel, cabinetPlacementTargetText } from './placement-labels'
 import {
   resolveCabinetGridPosition,
   resolveCabinetGridPositionInFrame,
@@ -422,6 +424,10 @@ function wallHitFromWallEvent(event: WallEvent): WallHit | null {
 
 const CabinetPlacementTool = () => {
   const activeLevelId = useViewer((s) => s.selection.levelId)
+  const i18n = useEditorI18n()
+  // Lu par les gestionnaires d'événements du pointeur, montés une seule fois.
+  const i18nRef = useRef(i18n)
+  i18nRef.current = i18n
   const unit = useViewer((s) => s.unit)
   const metricNotation = useViewer((s) => s.metricNotation)
   const locale = useLocale()
@@ -1229,17 +1235,7 @@ const CabinetPlacementTool = () => {
       useCabinetPlacementStatus.getState().setBlocked(!next.valid)
       useCabinetPlacementStatus
         .getState()
-        .setTarget(
-          !next.valid
-            ? next.insertionFailure
-              ? 'No space in this kitchen run'
-              : 'Placement blocked: overlaps an item or wall opening'
-            : next.neighborJoin
-              ? `${next.valid ? 'Join' : 'Blocked beside'} ${next.neighborJoin.name} · ${next.neighborJoin.side} side · Depth matched`
-              : next.insertionFailure
-                ? 'No space in this kitchen run'
-                : null,
-        )
+        .setTarget(cabinetPlacementTargetText(i18nRef.current, next))
       publishFloorplanPreview(next)
       const nextSnapKey = movementSfxStepKey({
         coords:
@@ -2208,23 +2204,12 @@ const CabinetPlacementTool = () => {
     (sum, segment) => sum + segment.stretch.modules.length,
     0,
   )
-  const placementLabel = placement.insertionFailure
-    ? 'No space in this run to insert this cabinet'
-    : placement.neighborJoin
-      ? `${placement.valid ? 'Join' : 'Blocked beside'} ${placement.neighborJoin.name} · ${placement.neighborJoin.side} side · Depth matched`
-      : stretch
-        ? placement.valid
-          ? `${draftSegments.length + 1} leg${draftSegments.length + 1 === 1 ? '' : 's'} · ${stretch.modules.length} module${stretch.modules.length === 1 ? '' : 's'} · Click to continue · Double-click/Esc to finish`
-          : null
-        : placement.valid
-          ? placement.snappedToWall
-            ? placement.snapReason === 'cabinet-edge'
-              ? 'Edge snap'
-              : placement.snapReason === 'corner'
-                ? 'Corner snap'
-                : 'Wall snap'
-            : `Place ${previewNode.name ?? 'cabinet'}`
-          : null
+  const placementLabel = cabinetPlacementLabel(
+    i18n,
+    placement,
+    stretch ? { legs: draftSegments.length + 1, modules: stretch.modules.length } : null,
+    previewNode.name,
+  )
   const labelPosition = stretch
     ? runLocalToPlan({ position: placement.position, rotation: placement.yaw }, [
         stretch.centerLocalX,

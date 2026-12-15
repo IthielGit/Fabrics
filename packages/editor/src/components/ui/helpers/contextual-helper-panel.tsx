@@ -303,7 +303,12 @@ function FenceContinuationChips() {
   const isCurved = mode === 'curved'
   const isFreehand = mode === 'freehand'
   const straightMode = isCurved ? 'continuous' : mode
-  const typeLabel = isFreehand ? 'Type: Freehand' : isCurved ? 'Type: Curved' : 'Type: Straight'
+  // Pastille du type de clôture, en français (M24 quater, lot B).
+  const typeLabel = isFreehand
+    ? i18n._({ id: 'editor.helpers.contextualHelperPanel.fenceTypeFreehand', message: 'Type: Freehand' })
+    : isCurved
+      ? i18n._({ id: 'editor.helpers.contextualHelperPanel.fenceTypeCurved', message: 'Type: Curved' })
+      : i18n._({ id: 'editor.helpers.contextualHelperPanel.fenceTypeStraight', message: 'Type: Straight' })
   const typeIcon = isFreehand ? 'lucide:scribble' : isCurved ? 'lucide:spline' : 'lucide:minus'
   const nextType =
     mode === 'continuous' || mode === 'single'
@@ -315,7 +320,7 @@ function FenceContinuationChips() {
   return (
     <>
       <ChipRow
-        ariaLabel={`Fence type: ${typeLabel.replace('Type: ', '')}`}
+        ariaLabel={typeLabel}
         icon={typeIcon}
         label={typeLabel}
         onClick={() => setContinuation('fence', nextType)}
@@ -323,7 +328,7 @@ function FenceContinuationChips() {
         tooltip={i18n._({ id: 'editor.helpers.contextualHelperPanel.fenceTypeClickOrPressT', message: 'Fence type — click or press T to switch between straight, curved and freehand' })}
       />
       <ChipRow
-        ariaLabel={`Fence continuation: ${straightMode === 'single' ? 'Single' : 'Continuous'}`}
+        ariaLabel={straightMode === 'single' ? i18n._({ id: 'editor.helpers.contextualHelperPanel.straightSingle', message: 'Straight: Single' }) : i18n._({ id: 'editor.helpers.contextualHelperPanel.straightContinuous', message: 'Straight: Continuous' })}
         disabled={isCurved || isFreehand}
         icon={straightMode === 'single' ? 'lucide:minus' : 'lucide:waypoints'}
         label={straightMode === 'single' ? i18n._({ id: 'editor.helpers.contextualHelperPanel.straightSingle', message: 'Straight: Single' }) : i18n._({ id: 'editor.helpers.contextualHelperPanel.straightContinuous', message: 'Straight: Continuous' })}

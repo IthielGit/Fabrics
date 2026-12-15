@@ -2232,6 +2232,15 @@ msgstr "Portée de l’effacement : {scope}"
 msgid "editor.helpers.contextualHelperPanel.fenceTypeClickOrPressT"
 msgstr "Type de clôture — cliquez ou appuyez sur T pour passer de droite à courbe ou libre"
 
+msgid "editor.helpers.contextualHelperPanel.fenceTypeCurved"
+msgstr "Type : courbe"
+
+msgid "editor.helpers.contextualHelperPanel.fenceTypeFreehand"
+msgstr "Type : libre"
+
+msgid "editor.helpers.contextualHelperPanel.fenceTypeStraight"
+msgstr "Type : droite"
+
 msgid "editor.helpers.contextualHelperPanel.fewerShortcuts"
 msgstr "Moins de raccourcis"
 
@@ -2325,6 +2334,9 @@ msgstr "Annuler la sélection"
 msgid "editor.helpers.helperManager.cancelStroke"
 msgstr "Annuler le tracé"
 
+msgid "editor.helpers.helperManager.curve"
+msgstr "Courber"
+
 msgid "editor.helpers.helperManager.detachTheJoint"
 msgstr "Détacher la jonction"
 
@@ -2361,6 +2373,24 @@ msgstr "Maintenez pour prélever un matériau"
 msgid "editor.helpers.helperManager.inspectSurfaceDimensions"
 msgstr "Inspecter les dimensions de la surface"
 
+msgid "editor.helpers.helperManager.levelGround"
+msgstr "Niveler le terrain"
+
+msgid "editor.helpers.helperManager.lowerGround"
+msgstr "Abaisser le terrain"
+
+msgid "editor.helpers.helperManager.moveControlPoint"
+msgstr "Déplacer le point de contrôle"
+
+msgid "editor.helpers.helperManager.moveCorner"
+msgstr "Déplacer le sommet"
+
+msgid "editor.helpers.helperManager.moveEndpoint"
+msgstr "Déplacer l’extrémité"
+
+msgid "editor.helpers.helperManager.moveTangent"
+msgstr "Déplacer la tangente"
+
 msgid "editor.helpers.helperManager.paintWithThisMaterial"
 msgstr "Peindre avec ce matériau"
 
@@ -2378,6 +2408,9 @@ msgstr "Placer dans la pièce"
 
 msgid "editor.helpers.helperManager.pressAnywhereDragToTheOpposite"
 msgstr "Appuyez n’importe où, faites glisser jusqu’à l’angle opposé"
+
+msgid "editor.helpers.helperManager.raiseGround"
+msgstr "Rehausser le terrain"
 
 msgid "editor.helpers.helperManager.raiseOrLower"
 msgstr "Monter ou descendre"
@@ -2399,6 +2432,9 @@ msgstr "Pivoter la sélection de ±45°"
 
 msgid "editor.helpers.helperManager.setOneCornerThenTheOpposite"
 msgstr "Placez un angle, puis l’angle opposé"
+
+msgid "editor.helpers.helperManager.smoothGround"
+msgstr "Lisser le terrain"
 
 msgid "editor.helpers.itemHelper.cancel"
 msgstr "Annuler"
@@ -7375,28 +7411,28 @@ msgid "editor.toolHint.style.nf3vcm"
 msgstr "Style"
 
 msgid "editor.toolHint.styleBarn.k9n1x"
-msgstr "Style : grange"
+msgstr "Style : coulissante de grange"
 
 msgid "editor.toolHint.styleCasement.ziklec"
 msgstr "Style : battant"
 
 msgid "editor.toolHint.styleCraftsman.52e6a9"
-msgstr "Style : artisan"
+msgstr "Style : craftsman"
 
 msgid "editor.toolHint.styleDoubleHung.1lg8pkg"
-msgstr "Style : guillotine double"
+msgstr "Style : double guillotine"
 
 msgid "editor.toolHint.styleFrench.1ue3j64"
-msgstr "Style : à la française"
+msgstr "Style : porte-fenêtre"
 
 msgid "editor.toolHint.styleGlass.qudnb4"
-msgstr "Style : vitré"
+msgstr "Style : vitrage"
 
 msgid "editor.toolHint.styleGrid.1vuq4po"
-msgstr "Style : petits bois"
+msgstr "Style : grille"
 
 msgid "editor.toolHint.styleHalfLouvered.13b1few"
-msgstr "Style : demi-persienne"
+msgstr "Style : mi-persiennée"
 
 msgid "editor.toolHint.styleHorizontalBands.12ethxk"
 msgstr "Style : bandes horizontales"
@@ -7408,7 +7444,7 @@ msgid "editor.toolHint.stylePanel.922jze"
 msgstr "Style : panneau"
 
 msgid "editor.toolHint.stylePaneledGlass.17a17en"
-msgstr "Style : vitré à panneaux"
+msgstr "Style : vitrée à panneaux"
 
 msgid "editor.toolHint.styleShaker.49z17k"
 msgstr "Style : shaker"
@@ -7420,19 +7456,19 @@ msgid "editor.toolHint.styleSixPanel.u49laj"
 msgstr "Style : six panneaux"
 
 msgid "editor.toolHint.styleSliding.q81s0i"
-msgstr "Style : coulissant"
+msgstr "Style : coulissante"
 
 msgid "editor.toolHint.styleTallGrid.1eotg3x"
-msgstr "Style : petits bois hauts"
+msgstr "Style : grille haute"
 
 msgid "editor.toolHint.styleTransom.kb9bh6"
 msgstr "Style : imposte"
 
 msgid "editor.toolHint.styleTripleHung.pxnqi3"
-msgstr "Style : guillotine triple"
+msgstr "Style : triple guillotine"
 
 msgid "editor.toolHint.styleWideGrid.12n27et"
-msgstr "Style : petits bois larges"
+msgstr "Style : grille large"
 
 msgid "editor.toolHint.switchRotationAxisYXZ.15lohm6"
 msgstr "Changer l’axe de rotation (Y → X → Z)"
@@ -7459,19 +7495,19 @@ msgid "editor.toolHint.typeAwning.1cj59al"
 msgstr "Type : à l’italienne"
 
 msgid "editor.toolHint.typeBarn.sbnygq"
-msgstr "Type : grange"
+msgstr "Type : coulissante de grange"
 
 msgid "editor.toolHint.typeBay.1200hc1"
-msgstr "Type : oriel"
+msgstr "Type : fenêtre en baie"
 
 msgid "editor.toolHint.typeBow.14s2t9p"
-msgstr "Type : bow-window"
+msgstr "Type : fenêtre en arc"
 
 msgid "editor.toolHint.typeCabinet.1r68je5"
 msgstr "Type : placard"
 
 msgid "editor.toolHint.typeCasement.176uo9j"
-msgstr "Type : battant"
+msgstr "Type : fenêtre battante"
 
 msgid "editor.toolHint.typeDouble.af7w4i"
 msgstr "Type : double"
@@ -7486,7 +7522,7 @@ msgid "editor.toolHint.typeFolding.sxxyng"
 msgstr "Type : pliante"
 
 msgid "editor.toolHint.typeFrench.1y57z1b"
-msgstr "Type : à la française"
+msgstr "Type : porte-fenêtre"
 
 msgid "editor.toolHint.typeHinged.1xrcfju"
 msgstr "Type : battante"
@@ -7495,10 +7531,10 @@ msgid "editor.toolHint.typeIsland.ufr3ce"
 msgstr "Type : îlot"
 
 msgid "editor.toolHint.typeLouvered.oxl1cz"
-msgstr "Type : à persiennes"
+msgstr "Type : à lames"
 
 msgid "editor.toolHint.typePocket.hc65x9"
-msgstr "Type : galandage"
+msgstr "Type : à galandage"
 
 msgid "editor.toolHint.typeSingleHung.p53pyl"
 msgstr "Type : guillotine simple"
@@ -23258,6 +23294,39 @@ msgstr "Utiliser ce module comme source de la série"
 
 msgid "node.cabinet.runPanel.waterfallEnds"
 msgstr "Retombées en cascade"
+
+msgid "node.cabinet.tool.blockedBesideNeighbor"
+msgstr "Bloqué à côté de {name} · {side, select, left {côté gauche} other {côté droit}} · profondeur alignée"
+
+msgid "node.cabinet.tool.cornerSnap"
+msgstr "Accroché à l’angle"
+
+msgid "node.cabinet.tool.edgeSnap"
+msgstr "Accroché au bord d’un meuble"
+
+msgid "node.cabinet.tool.joinNeighbor"
+msgstr "Joindre à {name} · {side, select, left {côté gauche} other {côté droit}} · profondeur alignée"
+
+msgid "node.cabinet.tool.noSpaceInKitchenRun"
+msgstr "Pas de place dans cette ligne de cuisine"
+
+msgid "node.cabinet.tool.noSpaceToInsert"
+msgstr "Pas de place dans cette ligne pour insérer ce meuble"
+
+msgid "node.cabinet.tool.placeCabinet"
+msgstr "Poser le meuble"
+
+msgid "node.cabinet.tool.placeNamed"
+msgstr "Poser : {name}"
+
+msgid "node.cabinet.tool.placementBlockedOverlap"
+msgstr "Pose impossible : chevauche un objet ou une ouverture du mur"
+
+msgid "node.cabinet.tool.runProgress"
+msgstr "{legs, plural, one {# tronçon} other {# tronçons}} · {modules, plural, one {# module} other {# modules}} · Cliquez pour continuer · Double-clic ou Échap pour terminer"
+
+msgid "node.cabinet.tool.wallSnap"
+msgstr "Accroché au mur"
 
 msgid "node.cabinetModule.description"
 msgstr "Module modifiable dans une rangée de meubles modulaires."
