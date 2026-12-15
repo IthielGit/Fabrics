@@ -7,7 +7,7 @@ import {
   duplicateProject,
   type DesignFormatId,
 } from '../features/documents/createProject'
-import { defaultProjectName, displayProjectName, uniqueName } from '../features/documents/projectName'
+import { displayProjectName, newProjectName, uniqueName } from '../features/documents/projectName'
 import { rememberCreated } from '../features/persistence/justCreated'
 import { repository } from '../features/persistence/repository'
 import type { ProjectRepository, ProjectSummary } from '../features/persistence/types'
@@ -19,9 +19,12 @@ interface ProjectsState {
   status: 'idle' | 'loading' | 'ready' | 'error'
 
   refresh: () => Promise<void>
-  /** Crée un projet et renvoie son identifiant (pour ouvrir l'éditeur). */
-  createDesign: (formatId: DesignFormatId) => Promise<string>
-  createPlan: () => Promise<string>
+  /**
+   * Crée un projet et renvoie son identifiant (pour ouvrir l'éditeur). `name` : nom tapé à la
+   * création ; vide ou absent, le projet prend le nom daté « Plan du 16 nov. à 14:32 ».
+   */
+  createDesign: (formatId: DesignFormatId, name?: string) => Promise<string>
+  createPlan: (name?: string) => Promise<string>
   /** Crée une copie du plan d'exemple et renvoie son identifiant. */
   createExample: () => Promise<string>
   /** Crée une copie de l'exemple « grande maison R+3 » et renvoie son identifiant. */
@@ -63,13 +66,13 @@ export function createProjectsStore(repo: ProjectRepository) {
         }
       },
 
-      createDesign: async (formatId) => {
-        const project = createDesignProject(formatId, defaultProjectName('design', new Date()))
+      createDesign: async (formatId, name) => {
+        const project = createDesignProject(formatId, newProjectName('design', name, new Date()))
         return saveNew(project)
       },
 
-      createPlan: async () => {
-        const project = createPlanProject(defaultProjectName('plan', new Date()))
+      createPlan: async (name) => {
+        const project = createPlanProject(newProjectName('plan', name, new Date()))
         return saveNew(project)
       },
 

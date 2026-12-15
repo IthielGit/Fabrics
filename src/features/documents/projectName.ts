@@ -20,6 +20,15 @@ export function defaultProjectName(
   return uniqueName(base, existingNames)
 }
 
+/**
+ * Nom d'un nouveau projet d'après le champ « Nom du projet » de la création (M24 quater B7) : le nom
+ * tapé, sans espaces autour ; s'il est vide, le nom daté « Plan du 16 nov. à 14:32 ».
+ */
+export function newProjectName(kind: Project['kind'], typed: string | undefined, date: Date): string {
+  const trimmed = (typed ?? '').trim()
+  return trimmed || defaultProjectName(kind, date)
+}
+
 /** `base` s'il est libre, sinon `base (2)`, `base (3)`… */
 export function uniqueName(base: string, existingNames: readonly string[]): string {
   const taken = new Set(existingNames)

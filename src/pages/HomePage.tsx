@@ -6,6 +6,7 @@ import DeleteDialog from '../components/home/DeleteDialog'
 import ImportLocalDialog from '../components/home/ImportLocalDialog'
 import LeaveDialog from '../components/home/LeaveDialog'
 import NewDesignDialog from '../components/home/NewDesignDialog'
+import NewPlanDialog from '../components/home/NewPlanDialog'
 import ProjectCard from '../components/home/ProjectCard'
 import RenameDialog from '../components/home/RenameDialog'
 import SharedProjectCard from '../components/home/SharedProjectCard'
@@ -30,6 +31,7 @@ type Dialog =
   | { type: 'rename'; project: ProjectSummary }
   | { type: 'delete'; project: ProjectSummary }
   | { type: 'leave'; project: SharedProjectSummary }
+  | { type: 'newPlan' }
   | { type: 'newDesign' }
   | { type: 'importIfc' }
   | { type: 'restoreBackup' }
@@ -101,7 +103,7 @@ export default function HomePage() {
           className={PRIMARY_PILL}
           disabled={opening !== null}
           aria-busy={opening === 'plan'}
-          onClick={() => void openNew('plan', createPlan)}
+          onClick={() => setDialog({ type: 'newPlan' })}
         >
           {opening === 'plan' ? <Loader2 size={16} aria-hidden="true" className="animate-spin" /> : <Plus size={16} aria-hidden="true" />}
           {t('home.newPlan')}
@@ -144,7 +146,7 @@ export default function HomePage() {
                 type="button"
                 className={PRIMARY_PILL}
                 disabled={opening !== null}
-                onClick={() => void openNew('plan', createPlan)}
+                onClick={() => setDialog({ type: 'newPlan' })}
             >
                 <Plus size={16} aria-hidden="true" />
                 {t('home.plan.title')}
@@ -295,9 +297,18 @@ export default function HomePage() {
       {dialog?.type === 'newDesign' && (
         <NewDesignDialog
           onClose={closeDialog}
-          onSelect={(formatId) => {
+          onSelect={(formatId, name) => {
             closeDialog()
-            void openNew('design', () => createDesign(formatId))
+            void openNew('design', () => createDesign(formatId, name))
+          }}
+        />
+      )}
+      {dialog?.type === 'newPlan' && (
+        <NewPlanDialog
+          onClose={closeDialog}
+          onCreate={(name) => {
+            closeDialog()
+            void openNew('plan', () => createPlan(name))
           }}
         />
       )}

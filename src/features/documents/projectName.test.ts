@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { defaultProjectName, displayProjectName, uniqueName } from './projectName'
+import { defaultProjectName, displayProjectName, newProjectName, uniqueName } from './projectName'
 
 const date = new Date(2026, 10, 16, 14, 32) // 16 novembre 2026, 14:32 (heure locale)
 
@@ -11,6 +11,19 @@ describe('defaultProjectName', () => {
 
   it('ajoute un numéro si le nom existe déjà', () => {
     expect(defaultProjectName('plan', date, ['Plan du 16 nov. à 14:32'])).toBe('Plan du 16 nov. à 14:32 (2)')
+  })
+})
+
+describe('newProjectName', () => {
+  it('garde le nom tapé, sans espaces autour', () => {
+    expect(newProjectName('plan', '  Maison Rabe  ', date)).toBe('Maison Rabe')
+    expect(newProjectName('design', 'Affiche été', date)).toBe('Affiche été')
+  })
+
+  it('reprend le nom daté si le champ est vide', () => {
+    expect(newProjectName('plan', '', date)).toBe('Plan du 16 nov. à 14:32')
+    expect(newProjectName('plan', '   ', date)).toBe('Plan du 16 nov. à 14:32')
+    expect(newProjectName('design', undefined, date)).toBe('Visuel du 16 nov. à 14:32')
   })
 })
 

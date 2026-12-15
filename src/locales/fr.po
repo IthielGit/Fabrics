@@ -20670,6 +20670,9 @@ msgstr "Espace"
 msgid "fabrics.projects.copySuffix"
 msgstr "(copie)"
 
+msgid "fabrics.projects.createPlan"
+msgstr "Créer le plan"
+
 msgid "fabrics.projects.datedName"
 msgstr "{kind, select, plan {Plan} other {Visuel}} du {day} à {time}"
 
@@ -20702,6 +20705,12 @@ msgstr "Actions du projet"
 
 msgid "fabrics.projects.nameLabel"
 msgstr "Nom du projet"
+
+msgid "fabrics.projects.newNameHint"
+msgstr "Laissé vide, le projet s’appellera « {name} »."
+
+msgid "fabrics.projects.newNamePlaceholder"
+msgstr "Ex. : Maison Rabe, villa R+1…"
 
 msgid "fabrics.projects.rename"
 msgstr "Renommer"

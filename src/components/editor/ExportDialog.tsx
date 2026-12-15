@@ -1,3 +1,4 @@
+import { Info, Lock } from 'lucide-react'
 import { useCallback, useMemo, useState } from 'react'
 import type { Drawing } from '../../features/building/views/drawing'
 import type { SheetTab } from '../../features/sheets/sheetViews'
@@ -327,6 +328,7 @@ function ExportForm({
                 title={option.allowed ? undefined : t('export.resolutionTooBig')}
                 onSelect={() => setMultiplier(option.multiplier)}
               >
+                {!option.allowed && <Lock size={12} aria-hidden="true" className="shrink-0 text-slate-500" />}
                 <span className="font-medium">{t('export.multiplier', { value: String(option.multiplier).replace('.', ',') })}</span>
                 <span className="text-xs text-slate-500">
                   {t('export.pixelSize', { width: option.size.width, height: option.size.height })}
@@ -334,6 +336,13 @@ function ExportForm({
               </Choice>
             ))}
           </Group>
+        )}
+        {/* Raison visible des résolutions grisées (M24 quater B7) : l'infobulle seule passait inaperçue. */}
+        {(type === 'png' || type === 'jpg') && region && options.some((option) => !option.allowed) && (
+          <p className="flex items-start gap-1.5 text-xs text-slate-600">
+            <Info size={14} aria-hidden="true" className="mt-px shrink-0 text-slate-500" />
+            {t('export.resolutionTooBig')}
+          </p>
         )}
         {tooBig && <p className="text-sm text-red-600">{t('export.tooBig')}</p>}
 
