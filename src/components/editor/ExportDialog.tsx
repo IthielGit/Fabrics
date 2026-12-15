@@ -3,7 +3,7 @@ import type { Drawing } from '../../features/building/views/drawing'
 import type { SheetTab } from '../../features/sheets/sheetViews'
 import { useSheetView } from '../views/useSheetView'
 import type { DxfScope } from '../../features/export/dxfFiles'
-import type { ExportFileType } from '../../features/export/fileName'
+import { sanitizeFileName, type ExportFileType } from '../../features/export/fileName'
 import { resolutionOptions } from '../../features/export/limits'
 import {
   defaultOrientation,
@@ -94,7 +94,8 @@ function ExportForm({
   )
 
   const [type, setType] = useState<ExportFileType>('png')
-  const [fileName, setFileName] = useState(project?.name ?? '')
+  // B4 : le champ montre déjà le nom qui sera écrit (sans « : » ni autre caractère interdit).
+  const [fileName, setFileName] = useState(sanitizeFileName(project?.name ?? '', ''))
   const [multiplier, setMultiplier] = useState<number>(() =>
     options.find((o) => o.multiplier === 1 && o.allowed)
       ? 1
@@ -237,7 +238,39 @@ function ExportForm({
   ]
 
   return (
-    <Modal title={t('export.title')} onClose={onClose}>
+    <Modal
+      title={t('export.title')}
+      onClose={onClose}
+      // B7 : titre et boutons fixes, seul le contenu défile sur un petit écran.
+      footer={
+        <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
+          {/* Sauvegarde complète du projet (M24, 24.3, D24-3), relisible par « Restaurer » sur l'accueil. */}
+          <Button type="button" variant="outline"
+            className="mr-auto"
+            title={t('backup.downloadHint')}
+            onClick={() => {
+              const current = useEditorStore.getState().project
+              if (!current) return
+              void downloadProjectBackup(current)
+                .then(() => {
+                  useEditorStore.getState().setNotice(t('backup.downloaded'), 'success')
+                  void logAuditEvent('backup', current.id)
+                })
+                .catch((error: unknown) => {
+                  console.error('Sauvegarde :', error)
+                  useEditorStore.getState().setNotice(t('backup.failed'), 'error')
+                })
+            }}
+          >
+            {t('backup.download')}
+          </Button>
+          <Button type="button" variant="outline" onClick={onClose}>{t('common.cancel')}</Button>
+          <Button type="button" variant="default" onClick={handleSubmit} disabled={!canSubmit}>
+            {busy ? t('export.working') : t('export.submit')}
+          </Button>
+        </div>
+      }
+    >
       <div className="space-y-4">
         <Group label={t('export.format')} columns>
           {types.map((item) => (
@@ -280,6 +313,7 @@ function ExportForm({
                 name="export-resolution"
                 checked={multiplier === option.multiplier}
                 disabled={!option.allowed}
+                title={option.allowed ? undefined : t('export.resolutionTooBig')}
                 onSelect={() => setMultiplier(option.multiplier)}
               >
                 <span className="font-medium">{t('export.multiplier', { value: String(option.multiplier).replace('.', ',') })}</span>
@@ -490,33 +524,6 @@ function ExportForm({
             </ul>
           </div>
         )}
-
-        <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
-          {/* Sauvegarde complète du projet (M24, 24.3, D24-3), relisible par « Restaurer » sur l'accueil. */}
-          <Button type="button" variant="outline"
-            className="mr-auto"
-            title={t('backup.downloadHint')}
-            onClick={() => {
-              const current = useEditorStore.getState().project
-              if (!current) return
-              void downloadProjectBackup(current)
-                .then(() => {
-                  useEditorStore.getState().setNotice(t('backup.downloaded'), 'success')
-                  void logAuditEvent('backup', current.id)
-                })
-                .catch((error: unknown) => {
-                  console.error('Sauvegarde :', error)
-                  useEditorStore.getState().setNotice(t('backup.failed'), 'error')
-                })
-            }}
-          >
-            {t('backup.download')}
-          </Button>
-          <Button type="button" variant="outline" onClick={onClose}>{t('common.cancel')}</Button>
-          <Button type="button" variant="default" onClick={handleSubmit} disabled={!canSubmit}>
-            {busy ? t('export.working') : t('export.submit')}
-          </Button>
-        </div>
       </div>
     </Modal>
   )
