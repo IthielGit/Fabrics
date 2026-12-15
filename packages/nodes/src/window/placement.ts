@@ -43,7 +43,9 @@ type WindowPlacementState = {
 const next = <T>(list: readonly T[], value: T) => list[(list.indexOf(value) + 1) % list.length]!
 
 export const useWindowPlacement = create<WindowPlacementState>((set, get) => ({
-  type: 'fixed',
+  // Une nouvelle fenêtre est battante par défaut (M24 quater B3, UX-08) ; « Fixe » reste au choix.
+  // Seules les fenêtres créées ici changent : une fenêtre enregistrée sans type reste fixe (schéma).
+  type: 'casement',
   style: 'single',
   cycleType: () =>
     set({

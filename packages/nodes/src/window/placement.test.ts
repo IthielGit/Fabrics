@@ -69,3 +69,16 @@ test('new casement and awning placement writes outward; tilt-turn has no directi
   expect(placedWindowFields().openingShape).toBe('rectangle')
   expect(windowTakesStyle('tilt-turn')).toBe(false)
 })
+
+// M24 quater B3 (UX-08) : une fenêtre neuve est battante ; une fenêtre déjà enregistrée sans type
+// reste fixe, pour ne changer ni la 3D, ni l'IFC, ni les métrés des projets existants.
+test('a newly placed window is casement, a saved window without a type stays fixed', () => {
+  expect(useWindowPlacement.getState().type).toBe('casement')
+  const placed = WindowNode.parse({ ...placedWindowFields() })
+  expect(placed.windowType).toBe('casement')
+  expect(placed.openingDirection).toBe('outward')
+  expect(placed.sill).toBe(true)
+
+  const saved = WindowNode.parse({ id: 'window_saved', type: 'window' })
+  expect(saved.windowType).toBe('fixed')
+})
