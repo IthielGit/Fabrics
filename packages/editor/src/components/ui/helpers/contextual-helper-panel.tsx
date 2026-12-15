@@ -5,7 +5,7 @@ import {
   useEditorI18n,
 } from '@fabrics/core'
 import { Icon } from '@iconify/react'
-import type { ToolHint } from '@fabrics/core'
+import { type AnyNodeId, type ToolHint, useScene } from '@fabrics/core'
 import { Fragment, useEffect, useId, useState, useSyncExternalStore } from 'react'
 import {
   CONTINUATION_PROFILES,
@@ -24,7 +24,9 @@ import {
   type SnapContext,
 } from '../../../lib/snapping-mode'
 import { cn } from '../../../lib/utils'
+import { OPENING_SNAP_STEP_M } from '../../../lib/opening-snap'
 import useEditor, { type GridSnapStep } from '../../../store/use-editor'
+import useInteractionScope from '../../../store/use-interaction-scope'
 import useFenceCurveDraft from '../../../store/use-fence-curve-draft'
 import { IconRefGlyph } from '../icon-ref'
 import { ShortcutToken } from '../primitives/shortcut-token'
@@ -189,10 +191,27 @@ function nextGridSnapStep(step: GridSnapStep): GridSnapStep {
   return GRID_SNAP_STEPS[(index + 1) % GRID_SNAP_STEPS.length] ?? GRID_SNAP_STEPS[0]!
 }
 
+const isOpeningType = (type: string | undefined): boolean => type === 'door' || type === 'window'
+
+// Whether the active interaction places or moves a door / window: those snap at
+// the fixed 5 cm opening step, not at the editor grid step (M24 quinquies D1).
+function useOpeningSnapActive(): boolean {
+  const toolOpening = useEditor(
+    (s) => s.mode === 'build' && isOpeningType(s.tool ?? undefined),
+  )
+  const scopeOpening = useInteractionScope((s) => {
+    const scope = s.scope as { nodeType?: string; nodeId?: string }
+    if (scope.nodeType) return isOpeningType(scope.nodeType)
+    return scope.nodeId ? isOpeningType(useScene.getState().nodes[scope.nodeId as AnyNodeId]?.type) : false
+  })
+  return toolOpening || scopeOpening
+}
+
 // The active interaction's snapping controls, scoped to its context (wall / item
 // / polygon) so each action shows only the modes that make sense for it.
 function SnappingChips({ context }: { context: SnapContext }) {
   const i18n = useEditorI18n()
+  const openingActive = useOpeningSnapActive()
   const snappingMode = useEditor((s) => s.snappingModeByContext[context])
   const setSnappingMode = useEditor((s) => s.setSnappingMode)
   const gridSnapStep = useEditor((s) => s.gridSnapStep)
@@ -215,7 +234,18 @@ function SnappingChips({ context }: { context: SnapContext }) {
         shortcut="Shift"
         tooltip={i18n._({ id: 'editor.helpers.contextualHelperPanel.snappingModeClickOrPressShift', message: 'Snapping mode — click or press Shift to cycle' })}
       />
-      {gridActive ? (
+      {gridActive && openingActive ? (
+        // Doors / windows: fixed 5 cm step along the wall, still caught by
+        // wall ends and other openings; Ctrl's grid step does not apply.
+        <ChipRow
+          guideTarget="snap-grid-step"
+          label={i18n._({
+            id: 'editor.helpers.contextualHelperPanel.openingStep',
+            message: 'Doors and windows: {length} step, caught by wall ends',
+            values: { length: formatLinearMeasurement(OPENING_SNAP_STEP_M, 'metric') },
+          })}
+        />
+      ) : gridActive ? (
         <ChipRow
           ariaLabel={i18n._({
             id: 'editor.helpers.contextualHelperPanel.gridStepLength',
@@ -233,10 +263,11 @@ function SnappingChips({ context }: { context: SnapContext }) {
             sfxEmitter.emit('sfx:grid-snap')
           }}
           shortcut="Ctrl"
-          // B5 : le pas réel et le suivant (« Grille : 50 cm · Ctrl pour 25 cm »).
+          // B5, D3 de M24 quinquies : le pas réel et ce que fait Ctrl — un appui
+          // passe au pas suivant (50 → 25 → 10 → 5 cm, puis retour à 50 cm).
           tooltip={i18n._({
             id: 'editor.helpers.contextualHelperPanel.gridStepNext',
-            message: 'Grid: {length} · Ctrl for {next}',
+            message: 'Grid: {length} · Ctrl: next step ({next})',
             values: { length: gridLengthLabel, next: formatLinearMeasurement(nextGridSnapStep(gridSnapStep), 'metric') },
           })}
         />

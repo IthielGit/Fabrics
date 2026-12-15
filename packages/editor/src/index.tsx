@@ -292,7 +292,9 @@ export { MoveTool } from './components/tools/item/move-tool'
 export {
   calculateItemRotation,
   getSideFromNormal,
+  isOpeningAlignmentPullActive,
   isValidWallSideFace,
+  snapOpeningPosition,
   snapToGrid,
   snapToHalf,
   snapUpToGridStep,
@@ -901,6 +903,11 @@ export {
   type SlabPlanSnapInput,
   type SlabPlanSnapResult,
 } from './lib/slab-plan-snap'
+export {
+  OPENING_SNAP_STEP_M,
+  resolveOpeningSnap,
+  snapOpeningEdgeToStep,
+} from './lib/opening-snap'
 export {
   cycleSnappingModeIn,
   getSnappingModeLabel,

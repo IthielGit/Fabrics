@@ -36,10 +36,12 @@ import {
   EDITOR_LAYER,
   getSideFromNormal,
   isGridSnapActive,
-  isMagneticSnapActive,
+  OPENING_SNAP_STEP_M,
+  isOpeningAlignmentPullActive,
   isTypingTarget,
   isValidWallSideFace,
   publishPlacementSurface,
+  snapOpeningPosition,
   snapToHalf,
   stripPlacementMetadataFlags,
   triggerSFX,
@@ -245,7 +247,7 @@ const MoveWindowTool: React.FC<{ node: WindowNode }> = ({ node: movingWindowNode
     let altHeld = false
     // Movement SFX: ONE soft `sfx:grid-snap` click each time the window's PLACED
     // position crosses a step. Keyed on the SNAPPED value (passed by the caller),
-    // quantized by the live grid step in grid mode, else a gentle fixed cadence —
+    // quantized by the 5 cm opening step in grid mode, else a gentle fixed cadence —
     // so grid mode ticks once per cell (not on every micro mouse-move while the
     // window sits in a cell) while lines/off still tick as the window moves.
     // Guards: `lastStepKey` (cell change) + `lastTickFrame` (one per pointermove).
@@ -254,7 +256,7 @@ const MoveWindowTool: React.FC<{ node: WindowNode }> = ({ node: movingWindowNode
     let lastTickFrame = -1
     const tickGridStep = (frame: number, ...coords: number[]) => {
       if (frame === lastTickFrame) return
-      const step = isGridSnapActive() ? useEditor.getState().gridSnapStep : FREE_STEP_M
+      const step = isGridSnapActive() ? OPENING_SNAP_STEP_M : FREE_STEP_M
       const key = coords.map((c) => Math.round(c / step)).join(',')
       if (key === lastStepKey) return
       lastStepKey = key
@@ -421,16 +423,16 @@ const MoveWindowTool: React.FC<{ node: WindowNode }> = ({ node: movingWindowNode
           rawX: rawLocalX,
           rawY: rawLocalY,
           startX: preserveGrab ? original.position[0] : rawLocalX,
-          startY: preserveGrab ? original.position[1] : snapToHalf(rawLocalY),
+          startY: preserveGrab ? original.position[1] : snapOpeningPosition(rawLocalY, movingWindowNode.height),
         }
       }
       const targetLocalX = dragAnchor.startX + (rawLocalX - dragAnchor.rawX)
       const targetRawLocalY = dragAnchor.startY + (rawLocalY - dragAnchor.rawY)
-      // Vertical sill alignment (snap + guide) is the magnetic ("lines")
-      // component for Y: a sibling's sill/centre/top wins over the grid when
-      // within threshold, so it runs only when magnetic snap is on; otherwise
-      // the mode-aware `snapToHalf` decides Y.
-      const sillSnapped = isMagneticSnapActive()
+      // Vertical sill alignment (snap + guide) is the alignment component for
+      // Y: a sibling's sill/centre/top wins over the 5 cm step when within
+      // threshold (grid and "lines" modes); otherwise the 5 cm opening step
+      // (grid mode, sill on the step) or the raw cursor decides Y.
+      const sillSnapped = isOpeningAlignmentPullActive()
         ? resolveSillSnap({
             wall: event.node,
             movingId: movingWindowNode.id,
@@ -441,16 +443,16 @@ const MoveWindowTool: React.FC<{ node: WindowNode }> = ({ node: movingWindowNode
             nodes: useScene.getState().nodes,
           })
         : null
-      const targetLocalY = sillSnapped ?? snapToHalf(targetRawLocalY)
+      const targetLocalY = sillSnapped ?? snapOpeningPosition(targetRawLocalY, movingWindowNode.height)
       const localX = resolveWallSlideAlignment({
         wallNode: event.node,
         rawLocalX: targetLocalX,
         width: movingWindowNode.width,
         candidates: alignmentCandidates,
         // Along-wall alignment guides display in every snapping mode; the
-        // magnetic pull onto them lands only in "lines" mode. The grid
-        // component lives in `snapToHalf` (itself mode-aware).
-        applySnap: isMagneticSnapActive(),
+        // pull onto them lands in grid and "lines" modes. Otherwise the 5 cm
+        // opening step applies in grid mode (raw when off).
+        applySnap: isOpeningAlignmentPullActive(),
       })
       const nodes = useScene.getState().nodes
       const slid = clampToWall(

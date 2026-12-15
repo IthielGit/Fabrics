@@ -31,7 +31,8 @@ import {
   EDITOR_LAYER,
   getSideFromNormal,
   isGridSnapActive,
-  isMagneticSnapActive,
+  OPENING_SNAP_STEP_M,
+  isOpeningAlignmentPullActive,
   isValidWallSideFace,
   publishPlacementSurface,
   stripPlacementMetadataFlags,
@@ -212,7 +213,7 @@ const MoveDoorTool: React.FC<{ node: DoorNode }> = ({ node: movingDoorNode }) =>
     let altHeld = false
     // Movement SFX: ONE soft `sfx:grid-snap` click each time the door's PLACED
     // position crosses a step. Keyed on the SNAPPED value (passed by the caller),
-    // quantized by the live grid step in grid mode, else a gentle fixed cadence —
+    // quantized by the 5 cm opening step in grid mode, else a gentle fixed cadence —
     // so grid mode ticks once per cell (not on every micro mouse-move while the
     // door sits in a cell) while lines/off still tick as the door moves. Two
     // guards prevent a doubled cue: `lastStepKey` (cell change) + `lastTickFrame`
@@ -222,7 +223,7 @@ const MoveDoorTool: React.FC<{ node: DoorNode }> = ({ node: movingDoorNode }) =>
     let lastTickFrame = -1
     const tickGridStep = (frame: number, ...coords: number[]) => {
       if (frame === lastTickFrame) return
-      const step = isGridSnapActive() ? useEditor.getState().gridSnapStep : FREE_STEP_M
+      const step = isGridSnapActive() ? OPENING_SNAP_STEP_M : FREE_STEP_M
       const key = coords.map((c) => Math.round(c / step)).join(',')
       if (key === lastStepKey) return
       lastStepKey = key
@@ -374,9 +375,9 @@ const MoveDoorTool: React.FC<{ node: DoorNode }> = ({ node: movingDoorNode }) =>
         width: getDoorOpeningSize(movingDoorNode).width,
         candidates: alignmentCandidates,
         // Along-wall alignment guides display in every snapping mode; the
-        // magnetic pull onto them lands only in "lines" mode. The grid
-        // component lives in `snapToHalf` (itself mode-aware).
-        applySnap: isMagneticSnapActive(),
+        // pull onto them lands in grid and "lines" modes. Otherwise the 5 cm
+        // opening step applies in grid mode (raw when off).
+        applySnap: isOpeningAlignmentPullActive(),
       })
       const { clampedX, clampedY, fits, transomHeight } = clampToWall(
         event.node,

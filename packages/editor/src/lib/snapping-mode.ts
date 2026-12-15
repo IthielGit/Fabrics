@@ -8,9 +8,10 @@ import {
 /**
  * Snapping mode is a single global, user-cyclable control that maps onto the
  * two pre-existing snap knobs (`gridSnapStep` grid snap + `magneticSnap`).
- * Each context chooses its own default. Item movement defaults to magnetic
- * alignment so a picked-up group catches neighboring geometry; grid and off
- * remain explicit alternatives in the contextual chip.
+ * Each context chooses its own default. Items, doors and windows default to
+ * the grid (M24 quinquies D1: doors and windows at a 5 cm step along the wall,
+ * still caught by wall ends and other openings); lines (free + alignment) and
+ * off remain explicit alternatives in the contextual chip (Shift).
  */
 export type SnappingMode = 'grid' | 'lines' | 'angles' | 'off'
 
@@ -84,9 +85,10 @@ type SnapModeSet = { modes: SnappingMode[]; default: SnappingMode }
 const SNAP_PROFILES: Record<SnapContext, SnapModeSet> = {
   // Wall / fence drafting + endpoint reshape: direction matters → angle lock.
   wall: { modes: ['grid', 'lines', 'angles', 'off'], default: 'grid' },
-  // Item placement / move: magnetic alignment by default; grid is an explicit
-  // alternative, and angle lock is meaningless for a footprint.
-  item: { modes: ['lines', 'grid', 'off'], default: 'lines' },
+  // Item / door / window placement and move: grid by default (M24 quinquies
+  // D1); Shift goes to lines (free + alignment), then off. Angle lock is
+  // meaningless for a footprint.
+  item: { modes: ['grid', 'lines', 'off'], default: 'grid' },
   // Structural / surface, no direction to set: slab / ceiling / roof draft+move,
   // whole wall/fence translate, curve reshape, polygon boundary edit. Grid by
   // default, NO angle lock.

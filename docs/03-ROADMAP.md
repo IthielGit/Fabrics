@@ -1670,12 +1670,13 @@ Aujourd'hui, ouvertures et objets glissent librement (grille seulement après Ma
 mur ne se joint à un autre qu'à moins de 5 cm, au tracé comme au déplacement. Les métrés des plans existants ne changent
 pas : seuls les nouveaux tracés et déplacements sont concernés. Pas de fusion automatique de murs alignés.
 
-- [ ] **D1** Ouvertures et objets sur la grille par défaut (plan et 3D) ; portes et fenêtres au pas de 5 cm le long du
+- [x] **D1** Ouvertures et objets sur la grille par défaut (plan et 3D) ; portes et fenêtres au pas de 5 cm le long du
       mur (choix de l'utilisateur), objets au pas de la grille ; l'accroche aux bouts de mur et aux autres ouvertures
-      reste ; Maj passe toujours en mode libre
-- [ ] **D2** Murs : grille et jonction ensemble ; un bout tracé ou déplacé près d'un autre mur (~30 cm, ou quelques
+      reste ; Maj passe toujours en mode libre — fait le 2026-12-15
+- [x] **D2** Murs : grille et jonction ensemble ; un bout tracé ou déplacé près d'un autre mur (~30 cm, ou quelques
       pixels à l'écran) s'y accroche et se joint seul (angle, ou T qui coupe le mur touché) ; sinon il suit la grille
-- [ ] **D3** Infobulle de la grille juste : Ctrl fait défiler le pas (50 → 25 → 10 → 5 cm)
+      — fait le 2026-12-15 (rayon : 30 cm ou 10 pixels, en mode grille)
+- [x] **D3** Infobulle de la grille juste : Ctrl fait défiler le pas (50 → 25 → 10 → 5 cm) — fait le 2026-12-15
 
 **Critères d'acceptation** : tracer une pièce mur par mur la ferme sans « Joindre les murs » ; un mur déplacé contre un
 autre s'y raccorde ; une porte se pose au pas de 5 cm ; métrés des fixtures identiques (baseline) ; `check:all` vert.

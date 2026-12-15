@@ -37,10 +37,11 @@ import {
   clearPlacementSurface,
   EDITOR_LAYER,
   getSideFromNormal,
-  isMagneticSnapActive,
+  isOpeningAlignmentPullActive,
   isTypingTarget,
   isValidWallSideFace,
   publishPlacementSurface,
+  snapOpeningPosition,
   snapToHalf,
   triggerSFX,
   useAlignmentGuides,
@@ -436,9 +437,9 @@ const WindowTool: React.FC = () => {
     }
 
     // Sill alignment (snap + guide): a sibling sill/centre/top wins over the
-    // grid when within threshold — it's the magnetic ("lines") component for the
-    // vertical axis, so it runs only when magnetic snap is on; otherwise the
-    // grid `snapToHalf` (itself mode-aware) decides Y. `movingId` is the draft's
+    // 5 cm step when within threshold — it's the alignment component for the
+    // vertical axis, so it runs in grid and "lines" modes; otherwise the 5 cm
+    // opening step (grid mode, sill on the step) or the raw cursor decides Y. `movingId` is the draft's
     // id once it exists (so it's excluded from the sibling scan), or '' before
     // the draft is created (nothing to exclude yet).
     const resolvePlacementY = (args: {
@@ -449,7 +450,7 @@ const WindowTool: React.FC = () => {
       width: number
       height: number
     }): number => {
-      const sillY = isMagneticSnapActive()
+      const sillY = isOpeningAlignmentPullActive()
         ? resolveSillSnap({
             wall: args.wall,
             movingId: args.movingId,
@@ -460,7 +461,7 @@ const WindowTool: React.FC = () => {
             nodes: useScene.getState().nodes,
           })
         : null
-      return sillY ?? snapToHalf(args.rawLocalY)
+      return sillY ?? snapOpeningPosition(args.rawLocalY, args.height)
     }
 
     // Settle a wall target: alignment snap → sill clamp → overlap check.
@@ -475,8 +476,8 @@ const WindowTool: React.FC = () => {
       ignoreId?: string,
     ) => {
       // Along-wall alignment guides are DISPLAYED in every snapping mode; the
-      // magnetic pull onto them is applied only when `applySnap` (magnetic
-      // "lines" mode). The grid component lives in `snapToHalf` (mode-aware).
+      // pull onto them is applied only when `applySnap` (grid or "lines" mode).
+      // Otherwise the 5 cm opening step applies in grid mode (raw when off).
       const localX = resolveWallSlideAlignment({
         wallNode: wall,
         rawLocalX,
@@ -810,7 +811,7 @@ const WindowTool: React.FC = () => {
         side,
         itemRotation,
         cursorRotationY: cursorRotation,
-        applySnap: isMagneticSnapActive(),
+        applySnap: isOpeningAlignmentPullActive(),
         cornerSnapOn: cornerSnapOn(),
       })
       event.stopPropagation()
@@ -837,7 +838,7 @@ const WindowTool: React.FC = () => {
         event.localPosition[1],
         draftRef.current.width,
         draftRef.current.height,
-        isMagneticSnapActive(),
+        isOpeningAlignmentPullActive(),
         event.nativeEvent?.altKey !== true && cornerSnapOn(),
         draftRef.current.id,
       )

@@ -5,7 +5,7 @@ import {
   resolveAlignment,
   type WallNode,
 } from '@fabrics/core'
-import { snapToHalf, useAlignmentGuides } from '@fabrics/editor'
+import { snapOpeningPosition, useAlignmentGuides } from '@fabrics/editor'
 
 /** Figma-style alignment-snap threshold (meters), matching the move tools. */
 export const WALL_OPENING_ALIGNMENT_THRESHOLD_M = 0.08
@@ -45,9 +45,10 @@ const MIN_AXIS_COMPONENT = 0.5
  * bypass / no-match. Returns the localX to use (X-clamped to the wall given
  * `width`). `bypass` disables alignment entirely (guide + pull). `applySnap`
  * splits display from pull: the guide is always published while alignment is
- * active, but the along-wall pull is applied only when `applySnap` (magnetic
- * "lines" mode) — pass `false` to show the guide passively without moving the
- * opening. The grid component lives in `snapToHalf`, itself mode-aware.
+ * active, but the along-wall pull is applied only when `applySnap` (grid or
+ * "lines" mode, `isOpeningAlignmentPullActive`) — pass `false` to show the
+ * guide passively without moving the opening. Without a pull, the 5 cm opening
+ * step applies in grid mode (`snapOpeningPosition`, raw otherwise).
  */
 export function resolveWallSlideAlignment(args: {
   wallNode: WallNode
@@ -58,7 +59,7 @@ export function resolveWallSlideAlignment(args: {
   applySnap?: boolean
 }): number {
   const { wallNode, rawLocalX, width, candidates, bypass, applySnap } = args
-  const base = snapToHalf(rawLocalX)
+  const base = snapOpeningPosition(rawLocalX, width)
 
   if (bypass || candidates.length === 0) {
     useAlignmentGuides.getState().clear()
@@ -130,6 +131,6 @@ export function resolveWallSlideAlignment(args: {
     useAlignmentGuides.getState().set(published.guides)
   }
   // Guides are published above in every alignment-active mode; the along-wall
-  // pull onto them only lands in magnetic ("lines") mode.
+  // pull onto them only lands when `applySnap` (grid or "lines" mode).
   return applySnap === false ? base : clampedX
 }

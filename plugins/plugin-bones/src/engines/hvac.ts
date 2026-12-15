@@ -228,9 +228,9 @@ function condenserStandoff(wallThickness: number): number {
  * exhibit: azimuth atan2(2,3), world residuals 0.153/0.496).
  * Step basis: `useEditor.gridSnapStep` defaults to **0.5 m**, cyclable
  * through [0.5, 0.25, 0.1, 0.05] (store/use-editor.tsx). The host's
- * DEFAULT item snapping mode is 'lines' (getGridSnapStep() returns 0
- * unless the mode is 'grid' — placement-math.ts), i.e. interactive
- * placement is free + line-snap until the user opts into the grid; AUTO
+ * DEFAULT item snapping mode is 'grid' since M24 quinquies D1 (the user can
+ * still pick a finer step or 'lines' / 'off' — getGridSnapStep() returns 0
+ * unless the mode is 'grid', placement-math.ts); AUTO
  * placement has no gesture to align to, so the machine picks the tidy
  * default a user would — the 0.5 m world grid, the COARSEST host step
  * (every finer option divides it, so the spot sits on a grid line at

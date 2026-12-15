@@ -2251,7 +2251,7 @@ msgid "editor.helpers.contextualHelperPanel.gridLength"
 msgstr "Grille : {length}"
 
 msgid "editor.helpers.contextualHelperPanel.gridStepNext"
-msgstr "Grille : {length} · Ctrl pour {next}"
+msgstr "Grille : {length} · Ctrl : pas suivant ({next})"
 
 msgid "editor.helpers.contextualHelperPanel.gridStepLength"
 msgstr "Pas de grille : {length}"
@@ -2267,6 +2267,9 @@ msgstr "Survolez une surface pour prélever son matériau"
 
 msgid "editor.helpers.contextualHelperPanel.moreShortcuts"
 msgstr "Plus de raccourcis"
+
+msgid "editor.helpers.contextualHelperPanel.openingStep"
+msgstr "Portes et fenêtres : pas de {length}, accroche aux bouts de mur"
 
 msgid "editor.helpers.contextualHelperPanel.paintScope"
 msgstr "Peindre : {scope}"

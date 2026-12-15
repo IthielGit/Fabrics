@@ -28,7 +28,7 @@ import { placedDoorFace } from '@fabrics/core/building'
 import {
   EDITOR_LAYER,
   getSideFromNormal,
-  isMagneticSnapActive,
+  isOpeningAlignmentPullActive,
   isValidWallSideFace,
   triggerSFX,
   useAlignmentGuides,
@@ -326,9 +326,8 @@ const DoorTool: React.FC = () => {
       rotationY = 0,
     ) => {
       // Along-wall alignment guides are DISPLAYED in every snapping mode; the
-      // magnetic pull onto them is applied only when `applySnap` (magnetic
-      // "lines" mode). The grid component lives in `snapToHalf`, which is itself
-      // mode-aware (raw cursor when grid is off).
+      // pull onto them is applied only when `applySnap` (grid or "lines" mode).
+      // Otherwise the 5 cm opening step applies in grid mode (raw when off).
       const draft = draftRef.current
       const size = getDoorOpeningSize({ ...draft, width, height })
       const offset = size.leafOffsetX * openingHostFacing({ rotation: [0, rotationY, 0] })
@@ -601,7 +600,7 @@ const DoorTool: React.FC = () => {
         itemRotation,
         swingSide,
         cursorRotationY: cursorRotation,
-        applySnap: isMagneticSnapActive(),
+        applySnap: isOpeningAlignmentPullActive(),
       })
       event.stopPropagation()
     }
@@ -626,7 +625,7 @@ const DoorTool: React.FC = () => {
         event.localPosition[0],
         draftRef.current.width,
         draftRef.current.height,
-        isMagneticSnapActive(),
+        isOpeningAlignmentPullActive(),
         draftRef.current.id,
         itemRotation,
       )

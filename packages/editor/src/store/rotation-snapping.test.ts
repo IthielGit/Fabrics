@@ -3,6 +3,7 @@ import { GROUP_ROTATE_DRAG_LABEL, ROTATE_HANDLE_DRAG_LABEL } from '../lib/contex
 import useEditor, {
   getActiveSnapContext,
   isAngleSnapActive,
+  migratePersistedSnapDefaults,
   normalizePersistedEditorLayoutState,
 } from './use-editor'
 import useInteractionScope from './use-interaction-scope'
@@ -50,4 +51,27 @@ test('persisted rotation mode is retained when valid and reset when invalid', ()
     normalizePersistedEditorLayoutState({ snappingModeByContext: { rotation: 'grid' } })
       .snappingModeByContext.rotation,
   ).toBe('angles')
+})
+
+// M24 quinquies D1: preferences stored before version 1 lose their item mode
+// once (the old `lines` default), so items, doors and windows open on the grid.
+test('version 0 preferences reset the item mode to the new grid default', () => {
+  const migrated = migratePersistedSnapDefaults(
+    { gridSnapStep: 0.25, snappingModeByContext: { wall: 'off', item: 'lines', polygon: 'grid' } },
+    0,
+  ) as Parameters<typeof normalizePersistedEditorLayoutState>[0]
+  const merged = normalizePersistedEditorLayoutState(migrated)
+  expect(merged.snappingModeByContext).toEqual({
+    wall: 'off',
+    item: 'grid',
+    polygon: 'grid',
+    rotation: 'angles',
+  })
+  expect(merged.gridSnapStep).toBe(0.25)
+})
+
+test('version 1 preferences keep an item mode chosen by the user', () => {
+  const stored = { snappingModeByContext: { item: 'lines' } }
+  expect(migratePersistedSnapDefaults(stored, 1)).toBe(stored)
+  expect(migratePersistedSnapDefaults(null, 0)).toBeNull()
 })

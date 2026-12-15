@@ -14,10 +14,10 @@ import {
 } from '@fabrics/core'
 import {
   isGridSnapActive,
-  isMagneticSnapActive,
-  snapToHalf,
+  OPENING_SNAP_STEP_M,
+  isOpeningAlignmentPullActive,
+  snapOpeningPosition,
   triggerSFX,
-  useEditor,
   usePlacementPreview,
 } from '@fabrics/editor'
 import { createFloorplanCursorResolver } from '../shared/floorplan-cursor'
@@ -123,13 +123,13 @@ export const doorFloorplanMoveTarget: FloorplanMoveTarget<DoorNode> = ({ node })
 
   // Move SFX — parity with the 3D `MoveDoorTool`: ONE soft `sfx:grid-snap` click
   // each time the door's PLACED position crosses a step. Keyed on the SNAPPED
-  // position, quantized by the live grid step in grid mode else a gentle fixed
+  // position, quantized by the 5 cm opening step in grid mode else a gentle fixed
   // cadence — so grid mode ticks once per cell (not on every micro mouse-move
   // while the door sits in a cell) while lines/off still tick as the door moves.
   const FREE_STEP_M = 0.1
   let lastStepKey: string | null = null
   const tickGridStep = (...coords: number[]) => {
-    const step = isGridSnapActive() ? useEditor.getState().gridSnapStep : FREE_STEP_M
+    const step = isGridSnapActive() ? OPENING_SNAP_STEP_M : FREE_STEP_M
     const key = coords.map((c) => Math.round(c / step)).join(',')
     if (key !== lastStepKey) {
       lastStepKey = key
@@ -205,14 +205,14 @@ export const doorFloorplanMoveTarget: FloorplanMoveTarget<DoorNode> = ({ node })
       }
 
       // Figma-style along-wall alignment first (edge-to-edge with other
-      // openings / wall ends); it competes with — and wins over — the grid
-      // snap. Follows the magnetic ("lines") mode; the grid component lives in
-      // `snapToHalf` (mode-aware → raw when grid is off).
+      // openings / wall ends); it competes with — and wins over — the 5 cm
+      // opening step. Runs in grid and "lines" modes; the step lives in
+      // `snapOpeningPosition` (mode-aware → raw unless grid).
       const facingX = doorPositionForFacing(
         { ...node, position: [hit.localX, node.position[1], node.position[2]] },
         [0, hit.itemRotation + (flipped ? Math.PI : 0), 0],
       )[0]
-      const neighborX = !isMagneticSnapActive()
+      const neighborX = !isOpeningAlignmentPullActive()
         ? null
         : snapLocalXToNeighbors({
             wall: hit.wall,
@@ -229,7 +229,7 @@ export const doorFloorplanMoveTarget: FloorplanMoveTarget<DoorNode> = ({ node })
         openingHostFacing({ rotation: [0, hit.itemRotation + (flipped ? Math.PI : 0), 0] })
       const snappedLocalX =
         neighborX === null
-          ? snapToHalf(facingX - offset) + offset
+          ? snapOpeningPosition(facingX - offset, getDoorOpeningSize(node).width) + offset
           : neighborX +
             getDoorOpeningSize(node).leafOffsetX *
               openingHostFacing({ rotation: [0, hit.itemRotation + (flipped ? Math.PI : 0), 0] })

@@ -59,13 +59,14 @@ describe('per-context snapping', () => {
     expect(cycleSnappingModeIn('rotation', 'angles')).toBe('off')
     expect(cycleSnappingModeIn('rotation', 'off')).toBe('angles')
   })
-  it('items default to magnetic alignment with no angle lock', () => {
-    expect(defaultSnappingModeFor('item')).toBe('lines')
-    expect(snappingModesFor('item')).toEqual(['lines', 'grid', 'off'])
+  // M24 quinquies D1: items, doors and windows default to the grid.
+  it('items default to the grid with no angle lock', () => {
+    expect(defaultSnappingModeFor('item')).toBe('grid')
+    expect(snappingModesFor('item')).toEqual(['grid', 'lines', 'off'])
     expect(snappingModesFor('item')).not.toContain('angles')
   })
 
-  it('group moves use the magnetic item context by default', () => {
+  it('group moves use the item context, on the grid by default', () => {
     const context = snapContextOf({
       scope: { kind: 'handle-drag', handle: GROUP_MOVE_DRAG_LABEL },
       mode: 'select',
@@ -74,7 +75,7 @@ describe('per-context snapping', () => {
     })
 
     expect(context).toBe('item')
-    expect(resolveSnapFlags(defaultSnappingModeFor(context!)).magnetic).toBe(true)
+    expect(resolveSnapFlags(defaultSnappingModeFor(context!)).grid).toBe(true)
   })
 
   it('walls default to grid and expose the angle lock; polygons do NOT', () => {
@@ -87,10 +88,12 @@ describe('per-context snapping', () => {
   })
 
   it('cycles within the context set and clamps a foreign value', () => {
-    expect(cycleSnappingModeIn('item', 'lines')).toBe('grid')
-    expect(cycleSnappingModeIn('item', 'off')).toBe('lines')
+    // Shift from the grid goes to free + alignment, then off, then back.
+    expect(cycleSnappingModeIn('item', 'grid')).toBe('lines')
+    expect(cycleSnappingModeIn('item', 'lines')).toBe('off')
+    expect(cycleSnappingModeIn('item', 'off')).toBe('grid')
     // 'angles' isn't an item mode → restart at the first entry
-    expect(cycleSnappingModeIn('item', 'angles')).toBe('lines')
+    expect(cycleSnappingModeIn('item', 'angles')).toBe('grid')
   })
 })
 

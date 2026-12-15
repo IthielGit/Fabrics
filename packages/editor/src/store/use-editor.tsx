@@ -870,6 +870,22 @@ function migrateSnappingMode(value: unknown, context: SnapContext): SnappingMode
     : defaultSnappingModeFor(context)
 }
 
+/**
+ * Persisted-preferences migration (zustand `persist` `version`). Before
+ * version 1 the item context (items, doors, windows) defaulted to `lines`; from
+ * version 1 it defaults to `grid` (M24 quinquies D1), so the stored item mode is
+ * dropped once and falls back to the new default. Other contexts are untouched.
+ */
+export function migratePersistedSnapDefaults(persistedState: unknown, version: number): unknown {
+  if (version >= 1 || !persistedState || typeof persistedState !== 'object') return persistedState
+  const state = persistedState as { snappingModeByContext?: Record<string, unknown> }
+  if (!state.snappingModeByContext || typeof state.snappingModeByContext !== 'object') {
+    return persistedState
+  }
+  const { item: _legacyItemMode, ...otherModes } = state.snappingModeByContext
+  return { ...state, snappingModeByContext: otherModes }
+}
+
 type LegacyContinuationState = {
   continuationByContext?: Partial<Record<ContinuationContext, unknown>>
   wallChainMode?: unknown
@@ -1694,6 +1710,12 @@ const useEditor = create<EditorState>()(
     }),
     {
       name: 'fabrics-editor-ui-preferences',
+      // Version 1 (M24 quinquies D1): items, doors and windows now default to
+      // the grid. A stored item mode from before (almost always the old
+      // `lines` default, never chosen on purpose) is reset once so the new
+      // default really applies; a mode picked after that is kept.
+      version: 1,
+      migrate: (persistedState, version) => migratePersistedSnapDefaults(persistedState, version),
       storage: hydrationGatedStorage((): boolean => useEditor.persist.hasHydrated()),
       merge: (persistedState, currentState) => {
         const uiState = editorUiStateOnOpen(persistedState as Partial<PersistedEditorState>)

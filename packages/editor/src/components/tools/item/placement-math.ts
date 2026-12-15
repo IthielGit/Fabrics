@@ -1,12 +1,13 @@
 import { type AssetInput, isObject } from '@fabrics/core'
 import { Euler, Matrix3, type Matrix4, Quaternion, Vector3 } from 'three'
+import { openingAlignmentPullActive, resolveOpeningSnap } from '../../../lib/opening-snap'
 import { resolveSnapFlags } from '../../../lib/snapping-mode'
 import useEditor, { getActiveSnappingMode } from '../../../store/use-editor'
 
 // Sentinel returned when the active context's snapping mode disables grid snap.
 // The snap helpers below treat any `step <= 0` as "no grid snap" and pass the
-// raw value through. For items the default mode is now `lines` (grid off), so
-// item placement/move is free + line-snap unless the user opts into `grid`.
+// raw value through. Items, doors and windows default to `grid` (M24 quinquies
+// D1); Shift moves them to `lines` (free + alignment) or `off`.
 function getGridSnapStep(): number {
   return resolveSnapFlags(getActiveSnappingMode()).grid ? useEditor.getState().gridSnapStep : 0
 }
@@ -43,6 +44,28 @@ export function snapToGrid(position: number, dimension: number, step = getGridSn
 export function snapToHalf(value: number, step = getGridSnapStep()): number {
   if (step <= 0) return value
   return Math.round(value / step) * step
+}
+
+/**
+ * Mode-aware position of a wall opening (door / window) along its wall, or of a
+ * window's centre height (pass the height as `size`): in `grid` mode the
+ * opening's edges land on the fixed 5 cm step, unless `aligned` (a wall end or a
+ * neighbour's edge / centre within the pull threshold) wins; raw otherwise.
+ */
+export function snapOpeningPosition(raw: number, size: number, aligned: number | null = null): number {
+  return resolveOpeningSnap({
+    raw,
+    size,
+    aligned,
+    mode: getActiveSnappingMode(),
+    magneticEnabled: useEditor.getState().magneticSnap,
+  })
+}
+
+/** Whether an opening is pulled onto wall ends / neighbours for the active
+ *  mode: in `grid` (together with the 5 cm step) and in `lines`. */
+export function isOpeningAlignmentPullActive(): boolean {
+  return openingAlignmentPullActive(getActiveSnappingMode(), useEditor.getState().magneticSnap)
 }
 
 /**

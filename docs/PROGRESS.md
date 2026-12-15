@@ -63,6 +63,25 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 - Dans les propriétés, les boutons Type et Style affichent un dessin SVG au-dessus du libellé traduit. Les noms longs peuvent passer sur plusieurs lignes.
 - La feuille de route prévoyait 12 portes et 20 fenêtres. Les panneaux proposent en réalité 10 types de portes (7 ordinaires et 3 de garage), 10 styles de portes, 10 types de fenêtres et 10 styles de fenêtres. Les 40 choix sont illustrés, sans modification des modèles ni de la pose.
 
+### 2026-12-15 — M24 quinquies · Aimantation : fait (essai de l'utilisateur en fin de jalon)
+
+Deux agents en parallèle, relus ; build, lint, `check:unified`, tests ciblés (560 de l'application, 652 des modules) OK.
+- **D2 Murs** : en mode grille (défaut), un bout de mur tracé (outil mur et rectangle, 2D et 3D), tiré ou déplacé
+  s'accroche à un mur à moins de 30 cm (ou 10 pixels à l'écran, le plus grand) : sommet d'abord, puis corps du mur
+  (direction gardée, murs parallèles ignorés), sinon la grille. La jonction (angle ou T qui coupe le mur touché) se
+  fait à la validation ; un mur déplacé se raccorde avec la logique de « Joindre les murs ». Maj (libre) et le mode
+  angles gardent les 5 cm. Rayon de validation laissé à 5 cm (le bout est déjà posé sur le mur). Tests : 4 dans le
+  moteur (`planWallEndRejoins` à 30 cm), 11 dans l'éditeur.
+- **D1 Ouvertures et objets** : contexte « objet » sur la grille par défaut (2D et 3D, pose et déplacement). Portes et
+  fenêtres au pas de 5 cm le long du mur (bords sur des multiples de 5 cm depuis le début du mur), allège au pas de
+  5 cm, accroche de 8 cm aux bouts de mur et aux autres ouvertures gardée et prioritaire. Meubles au pas de la grille.
+  Maj : grille → lignes → libre. Préférences enregistrées : version 1, l'ancien mode « lignes » des objets est remis
+  une fois sur la grille. Lucarnes et fenêtres de toit inchangées (pas de la grille). `opening-snap.ts` (testé).
+- **D3** : infobulle « Grille : 50 cm · Ctrl : pas suivant (25 cm) » ; aide « Portes et fenêtres : pas de 5 cm ».
+- Garde des doublons : 3 doublons porte/fenêtre existants modifiés pareil des deux côtés ; empreintes mises à jour
+  (`check:unified -- --update`), nombre de doublons inchangé (1087).
+- Échecs connus inchangés dans les tests des modules (`wall-frame`, `history`, `glb-export`, rendu 3D sous Vitest).
+
 ### 2026-12-15 — M24 quater · Fin du lot B : étiquettes des outils de pose
 
 - Les pastilles des outils Porte et Fenêtre étaient déjà traduites à l'affichage (`editor.toolHint.*`) ; 19 textes

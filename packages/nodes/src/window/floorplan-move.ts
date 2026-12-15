@@ -14,10 +14,10 @@ import {
 } from '@fabrics/core'
 import {
   isGridSnapActive,
-  isMagneticSnapActive,
-  snapToHalf,
+  OPENING_SNAP_STEP_M,
+  isOpeningAlignmentPullActive,
+  snapOpeningPosition,
   triggerSFX,
-  useEditor,
   usePlacementPreview,
 } from '@fabrics/editor'
 import { createFloorplanCursorResolver } from '../shared/floorplan-cursor'
@@ -121,13 +121,13 @@ export const windowFloorplanMoveTarget: FloorplanMoveTarget<WindowNode> = ({ nod
 
   // Move SFX — parity with the 3D `MoveWindowTool` (see `doorFloorplanMoveTarget`):
   // ONE soft `sfx:grid-snap` click each time the window's PLACED position crosses
-  // a step. Keyed on the SNAPPED value, quantized by the live grid step in grid
+  // a step. Keyed on the SNAPPED value, quantized by the 5 cm opening step in grid
   // mode else a gentle fixed cadence — grid mode ticks once per cell, lines/off
   // tick as the window moves.
   const FREE_STEP_M = 0.1
   let lastStepKey: string | null = null
   const tickGridStep = (...coords: number[]) => {
-    const step = isGridSnapActive() ? useEditor.getState().gridSnapStep : FREE_STEP_M
+    const step = isGridSnapActive() ? OPENING_SNAP_STEP_M : FREE_STEP_M
     const key = coords.map((c) => Math.round(c / step)).join(',')
     if (key !== lastStepKey) {
       lastStepKey = key
@@ -198,10 +198,10 @@ export const windowFloorplanMoveTarget: FloorplanMoveTarget<WindowNode> = ({ nod
       }
 
       // Figma-style along-wall alignment first (edge-to-edge with other
-      // openings / wall ends), winning over the grid snap; falls back to grid
-      // when nothing aligns. Follows the magnetic ("lines") mode; the grid
-      // component lives in `snapToHalf` (mode-aware → raw when grid is off).
-      const neighborX = !isMagneticSnapActive()
+      // openings / wall ends), winning over the 5 cm opening step; falls back
+      // to that step when nothing aligns. Runs in grid and "lines" modes; the
+      // step lives in `snapOpeningPosition` (mode-aware → raw unless grid).
+      const neighborX = !isOpeningAlignmentPullActive()
         ? null
         : snapLocalXToNeighbors({
             wall: hit.wall,
@@ -210,7 +210,7 @@ export const windowFloorplanMoveTarget: FloorplanMoveTarget<WindowNode> = ({ nod
             selfId: nodeId,
             nodes,
           })
-      const snappedLocalX = neighborX ?? snapToHalf(hit.localX)
+      const snappedLocalX = neighborX ?? snapOpeningPosition(hit.localX, node.width)
       const slid = clampToWall(hit.wall, snappedLocalX, startLocalY, node.width, node.height, nodes)
       const { clampedY } = slid
       let clampedX = slid.clampedX
