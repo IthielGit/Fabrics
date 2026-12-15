@@ -108,7 +108,7 @@ describe('cotes Exécution', () => {
   it('pièce : nom et surface seulement (D20-9 ; altitudes dans les métrés)', () => {
     const r = room('r', 'Cuisine', [100, 100, 5700, 100, 5700, 3900, 100, 3900])
     const ground = run([box, r], [L0, L1]).labels.find((l) => l.id === 'room-r')!
-    expect(ground.lines).toEqual(['Cuisine', '21,28 m²'])
+    expect(ground.lines).toEqual(['Cuisine', '21,3 m²'])
   })
 
   it('escalier : contremarches, hauteur et giron ; trémie cotée au niveau du dessus', () => {
@@ -139,7 +139,7 @@ describe('cotes d’un niveau selon le réglage', () => {
 
   it('Client : nom, dimensions et surface ; repère de l’ouverture comme en Technique (2026-12-13)', () => {
     const { labels } = levelAnnotations(doc, 'L0', 'client', LABELS)
-    expect(labels.find((l) => l.id === 'room-r')!.lines).toEqual(['Chambre', '400 × 300', '12,00 m²'])
+    expect(labels.find((l) => l.id === 'room-r')!.lines).toEqual(['Chambre', '400 × 300', '12,0 m²'])
     expect(labels.find((l) => l.id === 'opening-f')!.lines[0]).toBe('1200 x 1350')
   })
 

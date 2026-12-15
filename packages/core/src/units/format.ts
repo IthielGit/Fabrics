@@ -4,7 +4,9 @@
  * exports passent tous par ici ; la garde `check:unified` (1) refuse toute mise en forme écrite à la main.
  * Convention (choix de l'utilisateur du 2026-12-05, remplace les mm entiers) :
  * - longueurs : centimètres, une décimale au besoin (`280 cm`, `280,5 cm`) ;
- * - surfaces : mètres carrés, 2 décimales (`12,40 m²`) ;
+ * - surfaces : mètres carrés, 2 décimales (`12,40 m²`) dans les tableaux, exports et DQE ; une décimale
+ *   (`12,4 m²`) sur les étiquettes du plan et dans les panneaux de pièce (M24 ter B1, choix de
+ *   l'utilisateur du 2026-12-14 : deux décimales sur un plan coté au cm sont une fausse précision) ;
  * - volumes (plus tard) : mètres cubes.
  * Le stockage reste en mm / mm². Le centimètre et le mètre ne servent qu'à la saisie (`parseLength`).
  * Exception (M18, D79) : la scène des projets Plan est en mètres ; `mmToM` / `mToMm` sont les
@@ -82,6 +84,14 @@ export function formatArea(mm2: number): string {
   return `${formatDecimal(mm2ToM2(mm2))} m²`
 }
 
+/** Décimales des surfaces écrites sur les étiquettes du plan et dans les panneaux de pièce (B1). */
+export const AREA_LABEL_DECIMALS = 1
+
+/** Surface en mm² arrondie au dixième de m², pour une étiquette du plan : `12,4 m²` (B1). */
+export function formatAreaShort(mm2: number): string {
+  return `${formatDecimal(mm2ToM2(mm2), AREA_LABEL_DECIMALS)} m²`
+}
+
 /** Volume en mm³ affiché en mètres cubes : `1,35 m³`. */
 export function formatVolume(mm3: number): string {
   return `${formatDecimal(mm3ToM3(mm3))} m³`
@@ -95,6 +105,11 @@ export function formatSceneLength(m: number): string {
 /** Surface de la scène (en m²) affichée en mètres carrés : `12,40 m²`. */
 export function formatSceneArea(m2: number): string {
   return `${formatDecimal(m2)} m²`
+}
+
+/** Surface de la scène (en m²) au dixième, pour une étiquette du plan : `12,4 m²` (B1). */
+export function formatSceneAreaShort(m2: number): string {
+  return `${formatDecimal(m2, AREA_LABEL_DECIMALS)} m²`
 }
 
 /** Volume de la scène (en m³) affiché en mètres cubes : `1,35 m³`. */

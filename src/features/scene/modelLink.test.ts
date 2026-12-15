@@ -81,7 +81,7 @@ describe('ROOMIT-RDC : le plan suit le modèle Fabrics (20.1a étape 4)', () => 
     expect(roomWidth(editor.document, 'SDB')).toBe(1475)
     expect(roomArea(editor.document, 'SDB')).toBe(6.47)
     expect(roomArea(editor.document, 'Séjour')).toBe(36.18)
-    expect(roomLabel(editor.document, 'SDB').join(' ')).toContain('6,47')
+    expect(roomLabel(editor.document, 'SDB').join(' ')).toContain('6,5 m²') // étiquette au dixième (M24 ter B1)
   })
 
   it('mur déplacé de 500 mm dans Fabrics : cote, étiquette et surfaces suivent, sans autre action', async () => {
@@ -92,8 +92,8 @@ describe('ROOMIT-RDC : le plan suit le modèle Fabrics (20.1a étape 4)', () => 
     // 500 mm × 4389 mm de hauteur de pièce = 2,19 m² passés de la SDB au Séjour
     expect(roomArea(doc, 'SDB')).toBe(4.28)
     expect(roomArea(doc, 'Séjour')).toBe(38.37)
-    expect(roomLabel(doc, 'SDB').join(' ')).toContain('4,28')
-    expect(roomLabel(doc, 'Séjour').join(' ')).toContain('38,37')
+    expect(roomLabel(doc, 'SDB').join(' ')).toContain('4,3 m²')
+    expect(roomLabel(doc, 'Séjour').join(' ')).toContain('38,4 m²')
   })
 
   it('annuler (Ctrl+Z) remet la cote et les surfaces d’avant', async () => {

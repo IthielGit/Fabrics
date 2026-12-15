@@ -14,7 +14,7 @@ import { createExamplePlanProject } from '../documents/createProject'
 import { fabricsToScene } from '../scene/migrate/fromFabrics'
 import { settleScene } from '../scene/settle'
 import { readPlan } from '../scene/view/planReading'
-import { formatArea } from '../units/format'
+import { formatArea, formatAreaShort } from '../units/format'
 import { computeBuildingMeasurements } from './measurements'
 import { ROOM_AREA_MODES, roomAreaIn, roomAreaModeOf, roomAreaReadings, roomAreasByZone } from './roomArea'
 
@@ -95,12 +95,21 @@ describe('surface d’une pièce (M24 ter A1)', () => {
           for (const room of document.elements) {
             if (room.type !== 'room' || room.levelId !== level.id) continue
             const label = labels.find((l) => l.id === `room-${room.id}`)
-            expect(label?.lines, `${version} ${room.name}`).toContain(formatArea(panel.get(room.id)!))
+            expect(label?.lines, `${version} ${room.name}`).toContain(formatAreaShort(panel.get(room.id)!))
           }
         }
       }
     })
   }
+
+  it('B1 : les étiquettes écrivent la surface au dixième, les Métrés gardent deux décimales', () => {
+    const document = examplePlan('interior')
+    const sejour = panelAreas(document).get(roomNamed(document, 'Séjour').id)!
+    expect(formatArea(sejour)).toBe('31,85 m²')
+    expect(formatAreaShort(sejour)).toBe('31,9 m²')
+    const { labels } = levelAnnotations(document, roomNamed(document, 'Séjour').levelId!, 'client', EXECUTION_LABELS)
+    expect(labels.find((l) => l.id === `room-${roomNamed(document, 'Séjour').id}`)?.lines).toContain('31,9 m²')
+  })
 
   it('l’axe des murs et l’intérieur diffèrent bien (sinon les tests ci-dessus ne prouvent rien)', () => {
     const sejourArea = (mode: RoomAreaMode) => {
@@ -139,7 +148,7 @@ describe('affichages de la surface d’une pièce', () => {
     ]) {
       const source = readFileSync(file, 'utf8')
       expect(source, file).toMatch(/roomArea/)
-      expect(source, file).not.toMatch(/formatArea\(\s*(measure\.netArea|measure\.area|polygonArea\(room)/)
+      expect(source, file).not.toMatch(/formatArea(Short)?\(\s*(measure\.netArea|measure\.area|polygonArea\(room)/)
     }
   })
 })

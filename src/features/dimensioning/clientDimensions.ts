@@ -4,7 +4,7 @@ import { wallOutlines } from '../scene/wallOutlines'
 import type { RoomMeasure } from '../measurements/measurements'
 import { roomDimensionsText } from '../measurements/clientView'
 import { DEFAULT_ROOM_AREA_MODE, roomAreaIn, roomAreas } from '../measurements/roomArea'
-import { formatArea } from '../units/format'
+import { formatAreaShort } from '../units/format'
 import { openingLabels, type OpeningLabelTexts } from './openingLabels'
 import type { AutoAnnotations, AutoDimension, AutoLabel } from './types'
 
@@ -111,7 +111,7 @@ export function clientDimensions(
     const lines = [room.name]
     if (measure.dimensions) lines.push(roomDimensionsText(measure.dimensions))
     else dimensions.push(...roomSideDimensions(room, options.roomInset))
-    lines.push(formatArea(roomAreaIn(roomAreas(measure, room), options.areaMode ?? DEFAULT_ROOM_AREA_MODE)))
+    lines.push(formatAreaShort(roomAreaIn(roomAreas(measure, room), options.areaMode ?? DEFAULT_ROOM_AREA_MODE)))
     const xs = room.points.filter((_, i) => i % 2 === 0)
     const ys = room.points.filter((_, i) => i % 2 === 1)
     const bounds = { minX: Math.min(...xs), minY: Math.min(...ys), maxX: Math.max(...xs), maxY: Math.max(...ys) }

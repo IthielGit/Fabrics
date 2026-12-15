@@ -5,7 +5,7 @@ import { roomDimensionsText } from '../measurements/clientView'
 import { DEFAULT_ROOM_AREA_MODE, roomAreaIn, roomAreas } from '../measurements/roomArea'
 import { stairFootprint } from '../stairs/stairs'
 import type { StairVoid } from '../stairs/voids'
-import { formatArea, formatCmValue } from '../units/format'
+import { formatAreaShort, formatCmValue } from '../units/format'
 import { wallsOuterBox } from './clientDimensions'
 import { DEFAULT_FACADE_OPTIONS, facadeChains, type FacadeChainOptions } from './facadeChains'
 import { openingLabels } from './openingLabels'
@@ -152,7 +152,7 @@ export function executionDimensions(
       id: `room-${room.id}`,
       x: centre.x,
       y: centre.y,
-      lines: [room.name, formatArea(roomAreaIn(roomAreas(measure, room), context.areaMode ?? DEFAULT_ROOM_AREA_MODE))],
+      lines: [room.name, formatAreaShort(roomAreaIn(roomAreas(measure, room), context.areaMode ?? DEFAULT_ROOM_AREA_MODE))],
       bounds: pointsBox(room.points),
     })
     for (const direction of ['horizontal', 'vertical'] as const) {

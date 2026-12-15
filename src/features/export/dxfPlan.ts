@@ -27,7 +27,7 @@ import { getSymbol } from '../library/catalog'
 import { drawSymbol } from '../library/drawing'
 import { arcPoints } from '../library/primitives'
 import type { Primitive } from '../library/types'
-import { formatArea, formatCmValue } from '../units/format'
+import { formatAreaShort, formatCmValue } from '../units/format'
 import { writeDxf, type DxfEntity, type DxfLayer } from './dxf'
 
 /** Calques du DXF exporté (docs/02-ARCHITECTURE.md, « Import et export »). */
@@ -179,7 +179,7 @@ function roomEntities(
       x: centroid.x,
       y: centroid.y + fontMm * 1.25,
       height: fontMm,
-      text: formatArea(area),
+      text: formatAreaShort(area),
       anchor: 'middle',
     })
   }

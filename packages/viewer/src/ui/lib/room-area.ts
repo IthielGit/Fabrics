@@ -1,8 +1,8 @@
-import { formatAreaLabel, type LinearUnit, useRoomAreaShown } from '@fabrics/core'
+import { AREA_LABEL_DECIMALS, formatAreaLabel, type LinearUnit, useRoomAreaShown } from '@fabrics/core'
 
-/** Surface d'une pièce : `12,40 m²`, par la mise en forme unique (M24 bis, U4). */
+/** Surface d'une pièce sur une étiquette : `12,4 m²` (au dixième, M24 ter B1), par la mise en forme unique. */
 export function formatRoomArea(squareMeters: number, unit: LinearUnit, _locale?: string): string {
-  return formatAreaLabel(squareMeters, unit)
+  return formatAreaLabel(squareMeters, unit, AREA_LABEL_DECIMALS)
 }
 
 /**

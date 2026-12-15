@@ -1,6 +1,15 @@
 import { formatNumber, parseLocalizedNumber } from '../i18n/format'
 import type { MeasurementPoint } from '../schema'
-import { formatSceneArea, formatSceneLength, formatSceneVolume } from '../units/format'
+import {
+  AREA_LABEL_DECIMALS,
+  formatSceneArea,
+  formatSceneAreaShort,
+  formatSceneLength,
+  formatSceneVolume,
+} from '../units/format'
+
+/** Décimales d'une surface sur une étiquette du plan (M24 ter B1), pour l'éditeur 2D/3D. */
+export { AREA_LABEL_DECIMALS }
 
 export type LinearUnit = 'metric' | 'imperial'
 export type MetricNotation = 'meters' | 'centimeters' | 'millimeters'
@@ -190,8 +199,10 @@ export function formatAreaLabel(
   fractionDigits = measurementDisplayDefaults.areaFractionDigits,
 ): string {
   if (!Number.isFinite(squareMeters)) return '--'
-  // Fabrics : toujours `12,40 m²`, par la mise en forme unique (M24 bis, U4).
-  if (unit === 'metric') return formatSceneArea(squareMeters)
+  // Fabrics : `12,40 m²`, ou `12,4 m²` pour une étiquette (1 décimale, B1), par la mise en forme
+  // unique (M24 bis, U4).
+  if (unit === 'metric')
+    return fractionDigits === AREA_LABEL_DECIMALS ? formatSceneAreaShort(squareMeters) : formatSceneArea(squareMeters)
 
   return `${formatNumber(squareMetersToAreaUnit(squareMeters, unit), {
     min: fractionDigits,

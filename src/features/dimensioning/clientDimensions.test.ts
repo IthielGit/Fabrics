@@ -36,12 +36,12 @@ describe('cotes Client', () => {
     }
   })
 
-  it('pièce rectangulaire : nom, 4000 × 3000 et 12,00 m², sans autre cote à l’intérieur', () => {
+  it('pièce rectangulaire : nom, 4000 × 3000 et 12,0 m² (au dixième, B1), sans autre cote à l’intérieur', () => {
     const chambre = room('r1', 'Chambre', [100, 100, 4100, 100, 4100, 3100, 100, 3100])
     const { dimensions, labels } = run([box, chambre])
     expect(labels).toEqual([
       {
-        id: 'room-r1', x: 2100, y: 1600, lines: ['Chambre', '400 × 300', '12,00 m²'],
+        id: 'room-r1', x: 2100, y: 1600, lines: ['Chambre', '400 × 300', '12,0 m²'],
         bounds: { minX: 100, minY: 100, maxX: 4100, maxY: 3100 },
       },
     ])
@@ -52,7 +52,7 @@ describe('cotes Client', () => {
     // L de 4000 × 4000 amputé d'un carré de 2000 × 2000 en haut à droite (12,00 m²).
     const l = room('l', 'Séjour', [0, 0, 2000, 0, 2000, 2000, 4000, 2000, 4000, 4000, 0, 4000])
     const { dimensions, labels } = run([l])
-    expect(labels[0].lines).toEqual(['Séjour', '12,00 m²'])
+    expect(labels[0].lines).toEqual(['Séjour', '12,0 m²'])
     expect(dimensions.map(length)).toEqual([2000, 2000, 2000, 2000, 4000, 4000])
     // Le côté du bas (y = 4000) a sa cote au-dessus, donc dans la pièce.
     const bottom = dimensions.find((d) => d.points[1] === 4000 && d.points[3] === 4000)!
@@ -68,7 +68,7 @@ describe('cotes Client', () => {
   it('la surface affichée est celle des métrés (trémie déduite)', () => {
     const chambre = room('r1', 'Chambre', [0, 0, 4000, 0, 4000, 3000, 0, 3000])
     const measures = computeMeasurements([chambre]).rooms.map((r) => ({ ...r, netArea: 10_000_000 }))
-    expect(clientDimensions([chambre], measures).labels[0].lines[2]).toBe('10,00 m²')
+    expect(clientDimensions([chambre], measures).labels[0].lines[2]).toBe('10,0 m²')
   })
 
   it('ignore les éléments masqués ; rien à coter sans mur ni pièce', () => {

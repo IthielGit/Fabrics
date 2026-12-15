@@ -78,8 +78,8 @@ describe('Villa ROOMIT, RDC + R+1 dans une seule scène', () => {
     expect(texts).toContain('PP: 150 x 210')
     expect(texts).toContain('All. 80')
     expect(texts).toContain('Balcon')
-    expect(texts).toContain('18,63 m²')
-    expect(texts).toContain('5,65 m²')
+    expect(texts).toContain('18,6 m²')
+    expect(texts).toContain('5,6 m²')
     expect(symbols!.cutPolygons).toHaveLength(21)
   })
 

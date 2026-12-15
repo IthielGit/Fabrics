@@ -73,7 +73,7 @@ describe('levelDxfEntities', () => {
     const list = onLayer(entities([room]), DXF_LAYERS.rooms)
     expect(list[0]).toMatchObject({ kind: 'polyline', closed: true })
     const texts = list.flatMap((e) => (e.kind === 'text' ? [e.text] : []))
-    expect(texts).toEqual(['Cuisine', '12,00 m²'])
+    expect(texts).toEqual(['Cuisine', '12,0 m²'])
   })
 
   it('cote : longueur en mm entiers, sans unité', () => {

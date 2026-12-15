@@ -14,7 +14,7 @@ import {
 } from '../../features/export/pdfLayout'
 import { computeMeasurements } from '../../features/measurements/measurements'
 import { EXECUTION_LABELS } from '../../i18n/labels'
-import { formatArea } from '../../features/units/format'
+import { formatAreaShort } from '../../features/units/format'
 import { t } from '../../i18n/t'
 import { exportIfcTexts, exportCartoucheTexts } from '../../i18n/labels'
 import { dataUrlToBlob } from '../../lib/dataUrl'
@@ -223,7 +223,7 @@ async function exportPlanDrawing(
   const levelName = doc.levels?.find((l) => l.id === activeLevelId)?.name
   const areaText =
     measurements.rooms.length > 0
-      ? t('export.cartouche.area', { area: formatArea(measurements.totals.roomArea) })
+      ? t('export.cartouche.area', { area: formatAreaShort(measurements.totals.roomArea) })
       : undefined
   const blob = await buildDrawingPdf(drawing, sheet, placement.rect, placement.scale, {
     projectName: project.name,
