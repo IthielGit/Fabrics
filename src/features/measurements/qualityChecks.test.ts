@@ -49,6 +49,18 @@ describe('contrôles qualité (M21, 21.7)', () => {
     expect(kinds([room([0, 0, 1000, 0, 1000, 1000, 0, 1000], '')])).toContain('roomNoName')
   })
 
+  it('pièce au nom automatique (M24 quater A1, UX-01) : signalée sous le nom que montrent les métrés', () => {
+    const square = [0, 0, 1000, 0, 1000, 1000, 0, 1000]
+    const auto = { ...room(square, 'Pièce 2'), autoNamed: true }
+    const document = { elements: [auto, room(square, '')], levels: [level] }
+    const building = computeBuildingMeasurements(document)
+    expect(building.levels[0]!.measurements.rooms.map((r) => r.name)).toEqual(['Pièce 2', 'Pièce 1'])
+    const names = metresWarnings(document, building).flatMap((w) => (w.kind === 'roomNoName' ? [w.roomName] : []))
+    expect(names).toEqual(['Pièce 2', 'Pièce 1'])
+    // Une pièce nommée par l'utilisateur, même « Pièce 2 », n'est pas signalée.
+    expect(kinds([room(square, 'Pièce 2')])).not.toContain('roomNoName')
+  })
+
   it('géométrie incohérente : ouverture plus haute que son mur', () => {
     const wall = wallOf([0, 0, 4000, 0], { height: 2500 })
     expect(kinds([wall, openingOn(wall, { height: 2400, sillHeight: 200 })])).toEqual(['openingTooTall'])

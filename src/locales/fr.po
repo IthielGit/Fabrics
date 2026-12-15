@@ -7869,6 +7869,9 @@ msgstr "{count} éléments portent le même identifiant ({id}) : leurs métrés 
 msgid "fabrics.controls.groupTitle.other"
 msgstr "{count} points du même genre"
 
+msgid "fabrics.controls.groupTitle.roomNoName"
+msgstr "{count} pièces sans nom choisi"
+
 msgid "fabrics.controls.groupTitle.wallNoMaterial"
 msgstr "{count} murs sans matériau ni composition"
 
@@ -9460,7 +9463,7 @@ msgid "fabrics.guide.c.roomNoName.where"
 msgstr "Le bouton sélectionne la pièce et centre le plan sur elle. Son panneau « Pièce » s’ouvre en haut à droite : s’il est replié, cliquez sur son en-tête."
 
 msgid "fabrics.guide.c.roomNoName.why"
-msgstr "Le nom de la pièce s’affiche sur le plan, dans les métrés et dans les documents remis au client. Sans nom, le lecteur ne sait pas de quelle pièce il s’agit."
+msgstr "Le nom de la pièce s’affiche sur le plan, dans les métrés et dans les documents remis au client. Sans nom choisi, elle y figure sous un nom automatique (« Pièce 2 ») : le lecteur ne sait pas de quelle pièce il s’agit."
 
 msgid "fabrics.guide.c.roomOverlap.how1"
 msgstr "Décidez quelle pièce doit s’arrêter au bord de l’autre."
@@ -18907,7 +18910,7 @@ msgid "fabrics.measurements.warnings.roomFixed"
 msgstr "Pièce ajustée aux murs."
 
 msgid "fabrics.measurements.warnings.roomNoName"
-msgstr "La pièce {name} n’a pas de nom (propriété manquante)."
+msgstr "La pièce « {name} » n’a pas de nom choisi : elle part sous ce nom automatique dans les métrés et les documents."
 
 msgid "fabrics.measurements.warnings.roomOverlap"
 msgstr "Pièces superposées ({names}) : la surface commune est comptée deux fois."

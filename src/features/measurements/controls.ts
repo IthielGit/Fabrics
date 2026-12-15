@@ -35,7 +35,8 @@ export const WARNING_GROUP: Record<MetresWarning['kind'], ControlGroup> = {
   wallNoMaterial: 'check',
   suspiciousUnit: 'check',
   hiddenRoom: 'info',
-  roomNoName: 'info',
+  // M24 quater A1 (UX-01) : une pièce sans nom choisi part ainsi dans les métrés du client : à vérifier.
+  roomNoName: 'check',
 }
 
 /** Points du projet qui ne viennent pas d'un contrôle de géométrie. */

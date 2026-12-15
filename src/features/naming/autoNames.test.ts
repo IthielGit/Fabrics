@@ -180,3 +180,17 @@ describe('displayNames et withDisplayNames', () => {
     expect(renamed[2].name).toBe('Mur Cuisine / Séjour')
   })
 })
+
+describe('noms des pièces sans nom (M24 quater A1, UX-01)', () => {
+  it('une pièce sans nom reçoit « Pièce N » par niveau et est marquée nom automatique', () => {
+    const a = room('a', '', [0, 0, 1000, 0, 1000, 1000, 0, 1000])
+    const b = room('b', 'Salon', [2000, 0, 3000, 0, 3000, 1000, 2000, 1000])
+    const c = room('c', '  ', [4000, 0, 5000, 0, 5000, 1000, 4000, 1000])
+    const d = room('d', '', [0, 0, 1000, 0, 1000, 1000, 0, 1000], { levelId: 'L2' })
+    const named = withDisplayNames([a, b, c, d]) as RoomElement[]
+    expect(named.map((r) => r.name)).toEqual(['Pièce 1', 'Salon', 'Pièce 2', 'Pièce 1'])
+    expect(named.map((r) => r.autoNamed ?? false)).toEqual([true, false, true, true])
+    // Une pièce nommée garde le même objet.
+    expect(named[1]).toBe(b)
+  })
+})

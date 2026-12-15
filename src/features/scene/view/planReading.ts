@@ -57,9 +57,14 @@ export function isNativeElementNode(node: SceneNodeData): boolean {
  * natif, ils sont laissés vides : les noms automatiques de Fabrics (« Mur 1 ») les remplacent.
  */
 const FABRICS_DEFAULT_NAME = /^(Wall|Door|Window|Room|Zone|Level) \d+$/
+/** Nom par défaut d'une pièce dans la scène (« Room 2 », « Zone 1 ») ou nom vide : pas choisi par l'utilisateur. */
+const DEFAULT_ROOM_NAME = /^\s*((Room|Zone)( \d+)?)?\s*$/
 
 export function nativeElementName(node: SceneNodeData): string {
   const name = node.name ?? ''
+  // M24 quater A1 (UX-01) : une pièce garde son nom par défaut traduit (« Room 2 » → « Pièce 2 »), celui que
+  // le plan affiche ; les métrés, exports et le DQE montrent ainsi le même nom que le plan.
+  if (node.type === 'zone') return sceneDisplayName(name)
   // Autres noms anglais de Fabrics (pièces de son catalogue : « Bedroom 2 ») : en français (M19 B7).
   return FABRICS_DEFAULT_NAME.test(name) ? '' : sceneDisplayName(name)
 }
@@ -218,6 +223,7 @@ export function readPlan(scene: PlanScene): FabricsDocument {
           zoneId: node.id,
           axisPoints: planPointsToFlat(node.polygon as Vec2[]),
           ...labelOffsetOf(node.labelOffset),
+          ...(DEFAULT_ROOM_NAME.test(node.name ?? '') ? { autoNamed: true } : {}),
         } as CanvasElement)
         break
       }

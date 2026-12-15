@@ -198,7 +198,9 @@ function metresWarningsOnce(
     if (levelId && level.id !== levelId) continue
     const elements = elementsOfLevel(document.elements, level.id)
     const rooms = elements.filter((el): el is RoomElement => el.type === 'room')
-    const names = new Map(rooms.map((room, i) => [room.id, roomLabel(room, i)]))
+    // Nom affiché des pièces : celui des métrés (« Pièce 2 » pour une pièce sans nom, M24 quater A1).
+    const measured = new Map(measurements.rooms.map((room) => [room.id, room.name]))
+    const names = new Map(rooms.map((room, i) => [room.id, measured.get(room.id) || roomLabel(room, i)]))
 
     const overlap = overlappingRoomIds(rooms)
     if (overlap.size > 0) {

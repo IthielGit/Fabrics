@@ -58,6 +58,19 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-15 — M24 quater · A1 Noms de pièces dans les métrés : fait (essai de l'utilisateur en fin de jalon)
+
+- Cause (UX-01) : le moteur nomme une nouvelle pièce « Room 2 » dans la scène et le plan l'affiche « Pièce 2 », mais la
+  lecture du plan pour les métrés effaçait ce nom par défaut ; la vue Client renumérotait seule (« Pièce 1, 2, 3 »),
+  Technique, Excel, CSV et DQE restaient vides.
+- Correctif : la lecture du plan garde le nom traduit (« Pièce 2 ») et marque la pièce `autoNamed` ; `withDisplayNames`
+  (propriétaire unique des noms affichés) donne « Pièce N » par niveau à une pièce au nom vide. Tous les tableaux,
+  exports et le DQE en héritent.
+- Contrôles : « pièce sans nom » passe de « Pour information » à « À vérifier », compte aussi les noms automatiques et
+  se regroupe en « N pièces sans nom choisi », chaque nom cliquable.
+- Fichiers : `planReading.ts`, `autoNames.ts`, `qualityChecks.ts`, `warnings.ts`, `controls.ts`, `ControlGroupRow.tsx`,
+  `document.ts`, `fr.po` ; tests ajoutés (`autoNames`, `qualityChecks`, `edit3d`). Build, lint, tests ciblés OK.
+
 ### 2026-12-15 — M24 ter · Lot C Plans constructibles : fait (essai de l'utilisateur en fin de jalon)
 
 - **C1 Chaînes de cotes.** En Exécution, le menu « Cotation » a une section « Chaînes des façades » : chaîne des baies, chaîne des murs et axes, cote totale, à cocher une par une, et « Remettre les chaînes à leur place ». Sur le plan, une poignée ronde au début de chaque chaîne la fait glisser à la main (pas de 1 cm ; double-clic : place d'origine). Réglage du plan `dimensionChains` (`hidden`, `offsets` en mm par `côté-chaîne`), suivi par les planches et les exports (`placedFacadeChains`, `PlanChainHandles.tsx`). Écart avec l'audit : réglage dans « Cotation » et non dans « Affichage », là où se trouvent déjà les autres choix de cotes.

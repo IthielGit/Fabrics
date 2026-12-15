@@ -1627,9 +1627,9 @@ création de projet). Le moteur de calcul ne change pas : aucun métré existant
 Ordre : lot A, lot B, puis lot C (le plus long, reportable).
 
 **Lot A — Bloquant**
-- [ ] **A1** Noms de pièces : une pièce sans nom porte partout le même nom automatique (« Pièce 2 ») : plan,
+- [x] **A1** Noms de pièces : une pièce sans nom porte partout le même nom automatique (« Pièce 2 ») : plan,
       Métrés Technique et Client, exports Excel/CSV, DQE ; règle Contrôles « N pièces sans nom » dans « À vérifier »,
-      avec « Sélectionner » (UX-01 ; aujourd'hui seule la vue Client numérote les pièces sans nom)
+      avec « Sélectionner » (UX-01 ; aujourd'hui seule la vue Client numérote les pièces sans nom) — fait le 2026-12-15
 - [ ] **A2** Porte et Fenêtre : mur visé surligné tant que l'outil est armé, curseur interdit hors d'un mur,
       message court « Posez la porte sur un mur » au clic hors cible (UX-02)
 - [ ] **A3** Sauvegarde : trouver pourquoi le plan passe « Hors ligne » dès la première pièce chez un utilisateur

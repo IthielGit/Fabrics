@@ -271,7 +271,17 @@ export function displayNames(
   auto: Map<string, string> = computeAutoNames(elements, labels),
 ): Map<string, string> {
   const result = new Map<string, string>()
+  // Pièces (M24 quater A1, UX-01) : un nom vide devient « Pièce 1 », « Pièce 2 »… par niveau, dans l'ordre des
+  // éléments, comme les noms de pièce repris dans les noms de murs (`roomInfos`).
+  const unnamedRooms = new Map<string | undefined, number>()
   for (const el of elements) {
+    if (el.type === 'room') {
+      if (el.name.trim() !== '') continue
+      const n = (unnamedRooms.get(el.levelId) ?? 0) + 1
+      unnamedRooms.set(el.levelId, n)
+      result.set(el.id, `${labels.unnamedRoom} ${n}`)
+      continue
+    }
     if (el.type !== 'wall' && el.type !== 'opening') continue
     const automatic = auto.get(el.id)
     result.set(el.id, automatic !== undefined && isAutoName(el.name, labels) ? automatic : el.name)
@@ -280,7 +290,7 @@ export function displayNames(
 }
 
 /**
- * Les mêmes éléments, murs et ouvertures portant leur nom affiché. Un élément inchangé garde le même
+ * Les mêmes éléments, murs, ouvertures et pièces portant leur nom affiché. Un élément inchangé garde le même
  * objet. Sert aux métrés et aux exports : ils montrent les mêmes noms que les calques.
  */
 export function withDisplayNames(
@@ -290,6 +300,8 @@ export function withDisplayNames(
   const names = displayNames(elements, labels)
   return elements.map((el) => {
     const name = names.get(el.id)
-    return name === undefined || name === el.name ? el : ({ ...el, name } as Named)
+    if (name === undefined || name === el.name) return el
+    // Pièce sans nom : nom de secours, marquée « nom automatique » pour le contrôle des pièces sans nom.
+    return el.type === 'room' ? { ...el, name, autoNamed: true } : ({ ...el, name } as Named)
   })
 }

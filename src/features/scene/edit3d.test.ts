@@ -173,4 +173,15 @@ describe('B2 : objets dessinés avec les outils de Fabrics', () => {
     expect(m.rooms.find((r) => r.id === 'zone_native1')?.area).toBe(12_000_000)
   })
 
+  it('pièce au nom par défaut (M24 quater A1, UX-01) : « Room 2 » arrive « Pièce 2 » dans les métrés, nom automatique', () => {
+    const scene = withNative()
+    const nodes = { ...scene.nodes, zone_native1: { ...scene.nodes.zone_native1, name: 'Room 2' } as SceneNodeData }
+    const document = readPlan({ ...scene, nodes })
+    const room = document.elements.find((el) => el.id === 'zone_native1')
+    expect(room).toMatchObject({ name: 'Pièce 2', autoNamed: true })
+    expect(computeBuildingMeasurements(document).levels.flatMap((l) => l.measurements.rooms).find((r) => r.id === 'zone_native1')?.name).toBe('Pièce 2')
+    // Un nom choisi n'est pas un nom automatique.
+    expect(readPlan(scene).elements.find((el) => el.id === 'zone_native1')).not.toHaveProperty('autoNamed')
+  })
+
 })

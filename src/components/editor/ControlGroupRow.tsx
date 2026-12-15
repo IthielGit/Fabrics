@@ -18,9 +18,18 @@ const BUTTON =
 const GUIDE_BUTTON =
   'rounded border border-primary/60 bg-primary px-1.5 py-px text-xs font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-ring'
 
-/** Référence courte d'un point dans un groupe : le repère du mur, sinon le texte du point. */
+/** Référence courte d'un point dans un groupe : le repère du mur, le nom de la pièce, sinon le texte du point. */
 function refOf(item: GroupEntry['items'][number], t: Translate): string {
-  return item.warning.kind === 'wallNoMaterial' ? item.warning.wallRef || item.warning.wallId : controlText(item, t)
+  if (item.warning.kind === 'wallNoMaterial') return item.warning.wallRef || item.warning.wallId
+  if (item.warning.kind === 'roomNoName') return item.warning.roomName
+  return controlText(item, t)
+}
+
+/** Titre d'un groupe : propre aux murs sans matériau et aux pièces sans nom (M24 quater A1), sinon générique. */
+function groupTitle(kind: GroupEntry['kind'], count: number, t: Translate): string {
+  if (kind === 'wallNoMaterial') return t('controls.groupTitle.wallNoMaterial', { count })
+  if (kind === 'roomNoName') return t('controls.groupTitle.roomNoName', { count })
+  return t('controls.groupTitle.other', { count })
 }
 
 /**
@@ -37,6 +46,8 @@ export default function ControlGroupRow({ entry, tone, t }: { entry: GroupEntry;
   const first = entry.items[0]!
   const count = entry.items.length
   const isWallMaterial = entry.kind === 'wallNoMaterial'
+  // Références courtes (repères de murs, noms de pièces) : boutons côte à côte.
+  const compact = isWallMaterial || entry.kind === 'roomNoName'
   const refs = entry.items.map((item) => refOf(item, t))
 
   const applyBulk = () => {
@@ -50,17 +61,17 @@ export default function ControlGroupRow({ entry, tone, t }: { entry: GroupEntry;
     <li className={`rounded-md border p-2 text-xs ${tone}`}>
       <details>
         <summary className="cursor-pointer font-medium text-foreground">
-          {isWallMaterial ? t('controls.groupTitle.wallNoMaterial', { count }) : t('controls.groupTitle.other', { count })}
+          {groupTitle(entry.kind, count, t)}
         </summary>
         <p className="mt-1 text-muted-foreground">
           <span className="font-semibold">{t('controls.whatToDo')}</span> {controlAdvice(first, t)}
         </p>
-        <ul className={isWallMaterial ? 'mt-1.5 flex flex-wrap gap-1' : 'mt-1.5 space-y-1'}>
+        <ul className={compact ? 'mt-1.5 flex flex-wrap gap-1' : 'mt-1.5 space-y-1'}>
           {entry.items.map((item, i) => (
             <li key={i}>
               <button
                 type="button"
-                className={isWallMaterial ? BUTTON : `${BUTTON} text-left`}
+                className={compact ? BUTTON : `${BUTTON} text-left`}
                 title={t('controls.seeOnPlan')}
                 onClick={() => focusWarning(item.warning)}
               >

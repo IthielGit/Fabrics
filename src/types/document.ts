@@ -230,6 +230,9 @@ export interface RoomElement extends BaseElement {
   // `axisPoints` : son contour à l'axe des murs (`points` est le sol intérieur). Absents : pièce hors scène.
   zoneId?: string;
   axisPoints?: number[];
+  // M24 quater A1 (UX-01) : vrai quand le nom n'a pas été choisi par l'utilisateur (nom par défaut de
+  // l'éditeur, « Pièce 2 », ou nom vide complété à l'affichage). Calculé, jamais écrit.
+  autoNamed?: boolean;
 }
 
 export interface DimensionElement extends BaseElement {

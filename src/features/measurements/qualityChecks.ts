@@ -96,11 +96,13 @@ export function qualityChecks(
       out.push({ kind: 'openingTooTall', levelId, openingId: opening.id, openingRef, wallRef: ref(wall.id, wall.name) })
     }
   }
+  // Nom affiché (celui des métrés) ; une pièce au nom automatique (« Pièce 2 ») compte comme sans nom (M24 quater A1).
+  const measuredNames = new Map(measurements.rooms.map((room) => [room.id, room.name]))
   elements
     .filter((el): el is RoomElement => el.type === 'room')
     .forEach((room, index) => {
-      const roomName = room.name.trim() || `#${index + 1}`
-      if (!room.name.trim()) out.push({ kind: 'roomNoName', levelId, roomId: room.id, roomName })
+      const roomName = measuredNames.get(room.id) || room.name.trim() || `#${index + 1}`
+      if (!room.name.trim() || room.autoNamed) out.push({ kind: 'roomNoName', levelId, roomId: room.id, roomName })
       if (isSelfIntersecting(room.points)) out.push({ kind: 'roomSelfIntersecting', levelId, roomId: room.id, roomName })
     })
   for (const roof of measurements.roofs) {
