@@ -1622,9 +1622,9 @@ vérifier ; aucun format d'export cassé (baseline identique, ou écarts voulus 
 ## M24 quater — Corrections du rapport UX du 2026-12-15 (décidé le 2026-12-15, placé avant M25)
 
 But : corriger les 14 anomalies d'interface relevées le 2026-12-15 sur le site en ligne (parcours complet de
-création de projet), et alléger l'éditeur en retirant tous les plugins, réalité virtuelle comprise (demande de
-l'utilisateur du 2026-12-15). Le moteur de calcul ne change pas : aucun métré existant ne doit bouger.
-Ordre : lot A, lot B, lot D, puis lot C (le plus long, reportable).
+création de projet). Le moteur de calcul ne change pas : aucun métré existant ne doit bouger. Les plugins restent
+(choix de l'utilisateur du 2026-12-15 : retrait envisagé puis écarté).
+Ordre : lot A, lot B, puis lot C (le plus long, reportable).
 
 **Lot A — Bloquant**
 - [ ] **A1** Noms de pièces : une pièce sans nom porte partout le même nom automatique (« Pièce 2 ») : plan,
@@ -1641,7 +1641,8 @@ Ordre : lot A, lot B, lot D, puis lot C (le plus long, reportable).
       revérifier d'abord UX-04, réglé en M24 ter B6)
 - [ ] **B2** Vue : trois boutons 2D · 3D · Côte à côte ; chaque groupe ne pilote que son panneau (UX-06)
 - [ ] **B3** Fenêtre « Battante » par défaut pour les nouvelles fenêtres ; « Fixe » reste proposé (UX-08)
-- [ ] **B4** Panneau Peinture en français : catégories et nuancier (UX-09)
+- [ ] **B4** Panneau Peinture en français : catégories et nuancier (UX-09) ; message de réalité virtuelle en
+      français, affiché seulement quand on demande la VR (UX-10)
 - [ ] **B5** Aide des raccourcis derrière un bouton « ? », une seule fois en vue scindée, position mémorisée (UX-11)
 - [ ] **B6** Métrés, tableau Murs : colonne Nom lisible (largeur adaptée, infobulle, nom complet à l'export) (UX-12)
 - [ ] **B7** Nom demandé à la création d'un projet (le nom de fichier d'export le reprend déjà) ; revérifier la
@@ -1650,23 +1651,12 @@ Ordre : lot A, lot B, lot D, puis lot C (le plus long, reportable).
 **Lot C — Vignettes (reportable)**
 - [ ] **C1** Une vignette pour chaque style de porte (12) et chaque type de fenêtre (20), libellé dessous (UX-07)
 
-**Lot D — Retrait des plugins (demande de l'utilisateur du 2026-12-15)**
-- [ ] **D1** Retirer les 8 plugins de `plugins/` (ossature, salle de bain, environnement, aménagement extérieur,
-      piscine, rue, arbres, réalité virtuelle), leur chargement (`src/editor-host/bootstrap.ts`), le panneau
-      « Plugins » et les fichiers liés à la VR (`PlanWebXR.tsx`, `WebXRFeatureGate.tsx`, `webxrWandBindings.ts`,
-      `useWebXRInstalled.ts`) ; mettre à jour `package.json`, `tsconfig.app.json`, `vite.config.ts`,
-      `docs/capabilities.md`, `THIRD_PARTY_NOTICES.md`, les références des tests de modules. Le message VR (UX-10)
-      disparaît avec elle.
-- [ ] **D2** À décider avant D1 : garder ou non le ciel et l'éclairage de la 3D (aujourd'hui fournis par le plugin
-      Environnement) ; sort des éléments de plugin déjà présents dans des plans enregistrés (retirés avec un
-      message, ou gardés sans être affichés)
-
 **Hors jalon** (« Idées » de `docs/PROGRESS.md`) : export de la 3D (décision produit) ; deux boutons « Partager »
 voisins dans la barre du haut. La TVA à 20 % du DQE est le taux de Madagascar : pas une anomalie.
 
 **Critères d'acceptation** : aucune ligne de métré ni d'export sans nom de pièce ; une porte se pose du premier coup
 ou un message dit pourquoi ; l'état de sauvegarde est toujours visible ; plus aucun texte anglais dans les panneaux
-corrigés ; les plans existants s'ouvrent sans erreur après le retrait des plugins ; métrés des fixtures identiques
+corrigés ; métrés des fixtures identiques
 (baseline) ; `check:all` vert.
 
 ## M25 — Assistant IA (gate G8)
