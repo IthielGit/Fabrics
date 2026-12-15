@@ -1,6 +1,7 @@
 import { ArrowLeft, FileDown, FileUp, Plus } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
+import { sanitizeFileName } from '../features/export/fileName'
 import { libraryTabFromQuery } from '../features/pricing/setupSteps'
 import AccountButton from '../components/home/AccountButton'
 import CreateWorkspaceForm from '../components/pricing/CreateWorkspaceForm'
@@ -133,7 +134,7 @@ export default function PriceLibraryPage() {
                       const bytes = buildLibraryWorkbook(library, priceItems, workItems)
                       downloadBlob(
                         new Blob([bytes as Uint8Array<ArrayBuffer>], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }),
-                        `${library.name.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'bibliotheque'} - bibliothèque ${new Date().toISOString().slice(0, 10)}.xlsx`,
+                        `${sanitizeFileName(library.name, 'bibliotheque')} - bibliothèque ${new Date().toISOString().slice(0, 10)}.xlsx`,
                       )
                     }}
                   >

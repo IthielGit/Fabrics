@@ -134,7 +134,7 @@ describe('visibility default', () => {
 
 describe('ifcFileName', () => {
   test('uses a filesystem-safe project name', () => {
-    expect(ifcFileName('House: v2/final', 'model')).toBe('House- v2-final.ifc')
+    expect(ifcFileName('House: v2/final', 'model')).toBe('House v2 final.ifc')
     expect(ifcFileName('  ', 'model_2026-09-30')).toBe('model_2026-09-30.ifc')
     expect(ifcFileName(undefined, 'model')).toBe('model.ifc')
   })

@@ -55,10 +55,11 @@ describe('architecture de Fabrics', () => {
   // (U5c, B7) `@fabrics/core/defaults`, les valeurs par défaut partagées, et (U5e, B14)
   // `@fabrics/core/values`, l'égalité de valeurs unique, et (U6, C9) `@fabrics/core/shortcuts`, la table
   // unique des raccourcis. (U9) La coque de l'éditeur (`src/components/editor-shell/`, ex-`apps/editor`) aussi.
+  // M24 ter (B4) : `@fabrics/core/files`, le nettoyage unique des noms de fichiers téléchargés.
   it("n'importe @fabrics/core que depuis src/features/scene/, src/i18n/, src/editor-host/ et la coque de l'éditeur", () => {
     const offenders = files.flatMap(([file, text]) =>
       importsOf(text)
-        .filter((spec) => spec.startsWith('@fabrics/core') && spec !== '@fabrics/core/units' && spec !== '@fabrics/core/defaults' && spec !== '@fabrics/core/values' && spec !== '@fabrics/core/shortcuts' && !file.startsWith('./features/scene/') && !file.startsWith('./i18n/') && !file.startsWith('./editor-host/') && !file.startsWith('./components/editor-shell/'))
+        .filter((spec) => spec.startsWith('@fabrics/core') && spec !== '@fabrics/core/units' && spec !== '@fabrics/core/defaults' && spec !== '@fabrics/core/values' && spec !== '@fabrics/core/shortcuts' && spec !== '@fabrics/core/files' && !file.startsWith('./features/scene/') && !file.startsWith('./i18n/') && !file.startsWith('./editor-host/') && !file.startsWith('./components/editor-shell/'))
         .map((spec) => `${file} → ${spec}`),
     )
     expect(offenders).toEqual([])

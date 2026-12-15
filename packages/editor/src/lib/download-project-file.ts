@@ -1,4 +1,4 @@
-import { getProjectFileSink, type ProjectFileSink } from '@fabrics/core'
+import { getProjectFileSink, type ProjectFileSink, safeDownloadName } from '@fabrics/core'
 
 /** Persist before reporting a successful download; a failed save is shown by the export UI. */
 export async function downloadProjectFile(
@@ -6,6 +6,8 @@ export async function downloadProjectFile(
   name: string,
   sink: ProjectFileSink | null = getProjectFileSink(),
 ) {
+  // Nom toujours nettoyé (M24 ter B4) : aucun format ne produit un nom refusé par Windows.
+  name = safeDownloadName(name)
   await sink?.({ blob, name })
   if (typeof document === 'undefined') return
   const url = URL.createObjectURL(blob)

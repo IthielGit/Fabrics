@@ -1,16 +1,7 @@
-/**
- * Nom de fichier sûr : sans caractères interdits par Windows (`\ / : * ? " < > |`), sans
- * caractères de contrôle ni points ou espaces en fin de nom. `fallback` sert si rien ne reste.
- */
-export function sanitizeFileName(name: string, fallback: string): string {
-  const cleaned = name
-    // eslint-disable-next-line no-control-regex -- les caractères de contrôle sont interdits dans un nom de fichier
-    .replace(/[\\/:*?"<>|\u0000-\u001f]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-    .replace(/[. ]+$/, '')
-  return cleaned || fallback
-}
+import { sanitizeFileName } from '@fabrics/core/files'
+
+// Nettoyage du nom : la fonction unique vit dans le module de base (M24 ter B4), partagée avec l'éditeur.
+export { sanitizeFileName }
 
 export type ExportFileType = 'png' | 'jpg' | 'pdf' | 'csv' | 'xlsx' | 'dxf' | 'ifc' | 'zip' | 'glb'
 

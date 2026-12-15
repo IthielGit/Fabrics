@@ -7,6 +7,7 @@
 import { strFromU8, strToU8, unzipSync, zipSync } from 'fflate'
 import type { Project } from '../../types/document'
 import { migrateProject, toStoredProject, type StoredProject } from '../documents/migrations'
+import { sanitizeFileName } from '../export/fileName'
 import { IMPORT_LIMITS, sniffKind } from '../imports/fileGuard'
 import { duplicateIds } from '../measurements/controls'
 import type { EstimateVersion, FrozenEstimate, ProjectEstimateRecord } from '../pricing/estimateVersions'
@@ -158,6 +159,6 @@ export function restoredProject(project: Project, now: Date = new Date()): Proje
 
 /** Nom du fichier de sauvegarde : « Maison - sauvegarde 2026-11-28.fabrics ». */
 export function backupFileName(projectName: string, now: Date = new Date()): string {
-  const safe = projectName.replace(/[\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim() || 'projet'
+  const safe = sanitizeFileName(projectName, 'projet')
   return `${safe} - sauvegarde ${now.toISOString().slice(0, 10)}${BACKUP_EXTENSION}`
 }

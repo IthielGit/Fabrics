@@ -1,4 +1,4 @@
-import { type AnyNode, bakePolicyOf, type Collection, sceneRegistry } from '@fabrics/core'
+import { type AnyNode, bakePolicyOf, type Collection, sanitizeFileName, sceneRegistry } from '@fabrics/core'
 import {
   buildIfcExport,
   type IfcExportExtensions,
@@ -186,8 +186,7 @@ export function setIfcExportHost(host: IfcExportHost | null): void {
 }
 
 export function ifcFileName(projectName: string | undefined, fallback: string): string {
-  const base = projectName?.replace(/[\\/:*?"<>|]+/g, '-').trim()
-  return `${base || fallback}.ifc`
+  return `${sanitizeFileName(projectName ?? '', fallback)}.ifc`
 }
 
 export function exportPreparedSceneToIfc(

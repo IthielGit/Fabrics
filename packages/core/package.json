@@ -160,6 +160,11 @@
       "types": "./dist/shortcuts.d.ts",
       "import": "./dist/shortcuts.js",
       "default": "./dist/shortcuts.js"
+    },
+    "./files": {
+      "types": "./dist/utils/file-name.d.ts",
+      "import": "./dist/utils/file-name.js",
+      "default": "./dist/utils/file-name.js"
     }
   },
   "files": [
