@@ -58,6 +58,11 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-15 — M24 quater · Lot C — Vignettes des portes et fenêtres (UX-07)
+
+- Dans les propriétés, les boutons Type et Style affichent un dessin SVG au-dessus du libellé traduit. Les noms longs peuvent passer sur plusieurs lignes.
+- La feuille de route prévoyait 12 portes et 20 fenêtres. Les panneaux proposent en réalité 10 types de portes (7 ordinaires et 3 de garage), 10 styles de portes, 10 types de fenêtres et 10 styles de fenêtres. Les 40 choix sont illustrés, sans modification des modèles ni de la pose.
+
 ### 2026-12-15 — M24 quater · Fin du lot B : étiquettes des outils de pose
 
 - Les pastilles des outils Porte et Fenêtre étaient déjà traduites à l'affichage (`editor.toolHint.*`) ; 19 textes

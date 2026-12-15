@@ -1653,7 +1653,7 @@ Ordre : lot A, lot B, puis lot C (le plus long, reportable).
       raison affichée des ×2 / ×3 (réglée en M24 ter B7) (UX-13, UX-14) — lot B fait le 2026-12-15 (voir le journal)
 
 **Lot C — Vignettes (reportable)**
-- [ ] **C1** Une vignette pour chaque style de porte (12) et chaque type de fenêtre (20), libellé dessous (UX-07)
+- [x] **C1** Une vignette avec libellé dessous pour chaque choix des panneaux Type et Style (UX-07). Le catalogue compte 10 types de portes, dont 3 de garage, et 10 styles de portes, ainsi que 10 types et 10 styles de fenêtres.
 
 **Hors jalon** (« Idées » de `docs/PROGRESS.md`) : export de la 3D (décision produit) ; deux boutons « Partager »
 voisins dans la barre du haut. La TVA à 20 % du DQE est le taux de Madagascar : pas une anomalie.

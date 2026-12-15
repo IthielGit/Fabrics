@@ -31,7 +31,7 @@ import {
   useEditor,
 } from '@fabrics/editor'
 import { useViewer } from '@fabrics/viewer'
-import { Copy, DoorOpen, FlipHorizontal2, Move, Trash2 } from 'lucide-react'
+import { Copy, FlipHorizontal2, Move, Trash2 } from 'lucide-react'
 import { useCallback, useEffect, useMemo } from 'react'
 import { AuthoredParams } from '../item/authored-params'
 import { constrainCurtainOpening, curtainOpeningLimits } from '../shared/curtain-opening-limits'
@@ -40,6 +40,7 @@ import { OpeningDepthPositionControl } from '../shared/opening-depth-position'
 import { DOOR_STYLE_MESSAGES } from '../shared/opening-labels'
 import { createOpeningPropertyPreview } from '../shared/opening-property-preview'
 import { openingPropertyPreviewHost } from '../shared/opening-property-preview-host'
+import { DoorStyleThumbnail, DoorTypeThumbnail } from '../shared/opening-thumbnail'
 import { scaleHandleHeight } from './door-math'
 import { doorTypeOptions } from './placement'
 import { hingesSidePatch } from './swing'
@@ -379,7 +380,7 @@ export default function DoorPanel() {
                 return (
                   <button
                     className={cn(
-                      'flex min-h-12 items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left text-xs transition-colors',
+                      'flex min-w-0 flex-col items-center gap-1 rounded-lg border px-1 py-2 text-center text-xs transition-colors',
                       isSelected
                         ? 'border-orange-400/60 bg-orange-400/10 text-foreground'
                         : 'border-border/50 bg-black/4 dark:bg-[#2C2C2E] text-muted-foreground hover:bg-black/8 dark:hover:bg-[#3e3e3e] hover:text-foreground',
@@ -387,12 +388,13 @@ export default function DoorPanel() {
                         'cursor-not-allowed opacity-45 hover:bg-black/4 dark:hover:bg-[#2C2C2E] hover:text-muted-foreground',
                     )}
                     disabled={!option.available}
+                    aria-pressed={isSelected}
                     key={option.value}
                     onClick={() => handleUpdate(getDoorTypeUpdates(option.value))}
                     type="button"
                   >
-                    <DoorOpen className="h-4 w-4 shrink-0" />
-                    <span className="truncate font-medium">
+                    <DoorTypeThumbnail type={option.value} />
+                    <span className="font-medium [overflow-wrap:anywhere]">
                       {i18n._(DOOR_TYPE_LABELS[option.value])}
                     </span>
                   </button>
@@ -410,7 +412,7 @@ export default function DoorPanel() {
               <button
                 aria-pressed={doorStyles.includes(style)}
                 className={cn(
-                  'flex min-h-10 items-center rounded-lg border px-3 py-2 text-left text-xs transition-colors',
+                  'flex min-w-0 flex-col items-center gap-1 rounded-lg border px-1 py-2 text-center text-xs transition-colors',
                   doorStyles.includes(style)
                     ? 'border-orange-400/60 bg-orange-400/10 text-foreground'
                     : 'border-border/50 bg-black/4 dark:bg-[#2C2C2E] text-muted-foreground hover:bg-black/8 dark:hover:bg-[#3e3e3e] hover:text-foreground',
@@ -419,7 +421,8 @@ export default function DoorPanel() {
                 onClick={() => handleUpdate(doorStyleLook(style))}
                 type="button"
               >
-                <span className="truncate font-medium">{i18n._(DOOR_STYLE_MESSAGES[style])}</span>
+                <DoorStyleThumbnail style={style} />
+                <span className="font-medium [overflow-wrap:anywhere]">{i18n._(DOOR_STYLE_MESSAGES[style])}</span>
               </button>
             ))}
           </div>
