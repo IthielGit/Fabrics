@@ -1161,6 +1161,21 @@ msgstr "Zoom"
 msgid "editor.cameraHint.select"
 msgstr "Cadre de sélection"
 
+msgid "editor.controlsHelp.close"
+msgstr "Masquer l’aide des commandes de la vue"
+
+msgid "editor.controlsHelp.open"
+msgstr "Afficher l’aide des commandes de la vue"
+
+msgid "editor.controlsHelp.plan"
+msgstr "Plan 2D"
+
+msgid "editor.controlsHelp.scene"
+msgstr "Vue 3D"
+
+msgid "editor.controlsHelp.title"
+msgstr "Commandes de la vue"
+
 msgid "editor.floorplanZoom.fit"
 msgstr "Ajuster le plan à la fenêtre (ZF)"
 

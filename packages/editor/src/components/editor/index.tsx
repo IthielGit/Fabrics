@@ -89,6 +89,7 @@ import {
   writePersistedSelection,
 } from '../../lib/scene'
 import { disposeSFXBus, initSFXBus } from '../../lib/sfx-bus'
+import { controlsHelpPositionFromPixels, useControlsHelp } from '../../lib/controls-help'
 import { useUnitFocusRules } from '../../lib/units'
 import { cn } from '../../lib/utils'
 import { type CameraHintAction, useCameraHintFocus } from '../../store/use-camera-hint-focus'
@@ -107,7 +108,6 @@ import { ZoneSystem } from '../systems/zone/zone-system'
 import { BoxSelectTool } from '../tools/select/box-select-tool'
 import { ToolManager } from '../tools/tool-manager'
 import { ActionMenu } from '../ui/action-menu'
-import { TOP_MENU_CLEARANCE } from '../ui/action-menu/placement'
 import { CommandPalette, type CommandPaletteEmptyAction } from '../ui/command-palette'
 import { EditorCommands } from '../ui/command-palette/editor-commands'
 import { FloatingLevelSelector } from '../ui/floating-level-selector'
@@ -158,8 +158,6 @@ import { WallMoveSideHandles } from './wall-move-side-handles'
 import { WallOpeningHighlights } from './wall-opening-highlights'
 import { WallRegionHandles } from './wall-region-handles'
 
-const CAMERA_CONTROLS_HINT_DISMISSED_STORAGE_KEY = 'editor-camera-controls-hint-dismissed:v1'
-const PLAN_CONTROLS_HINT_DISMISSED_STORAGE_KEY = 'editor-plan-controls-hint-dismissed:v1'
 const PREVIEW_STAGE_SWITCHER_POSITION =
   'top-28 right-4 left-auto translate-x-0 md:top-4 md:right-auto md:left-1/2 md:-translate-x-1/2'
 const DELETE_CURSOR_BADGE_COLOR = '#ef4444'
@@ -583,36 +581,6 @@ const CAMERA_SHORTCUT_KEY_META: Record<
   },
 }
 
-function readCameraControlsHintDismissed(storageKey = CAMERA_CONTROLS_HINT_DISMISSED_STORAGE_KEY): boolean {
-  if (typeof window === 'undefined') {
-    return false
-  }
-
-  try {
-    return window.localStorage.getItem(storageKey) === '1'
-  } catch {
-    return false
-  }
-}
-
-function writeCameraControlsHintDismissed(
-  dismissed: boolean,
-  storageKey = CAMERA_CONTROLS_HINT_DISMISSED_STORAGE_KEY,
-) {
-  if (typeof window === 'undefined') {
-    return
-  }
-
-  try {
-    if (dismissed) {
-      window.localStorage.setItem(storageKey, '1')
-      return
-    }
-
-    window.localStorage.removeItem(storageKey)
-  } catch {}
-}
-
 /** Key names shared with the tool HUD (`editor.toolHint.key.*`). */
 function hintKeyName(key: (typeof HINT_KEY_NAMES)[number]): MessageDescriptor {
   return toolHintKeyDescriptor(key) ?? { id: key, message: key }
@@ -664,14 +632,15 @@ function ShortcutSequence({ keys }: { keys: ShortcutKey[] }) {
   )
 }
 
-function CameraControlHintItem({ hint }: { hint: CameraControlHint }) {
+/** Une ligne compacte de l'aide : le geste nommé à gauche, ses touches à droite. */
+function ControlsHelpRow({ hint }: { hint: CameraControlHint }) {
   const i18n = useEditorI18n()
   return (
-    <div className="flex min-w-0 flex-col items-center gap-1.5 px-4 text-center first:pl-0 last:pr-0">
-      <span className="font-medium text-[10px] text-muted-foreground/60 tracking-[0.03em]">
+    <li className="flex items-center justify-between gap-3 py-1">
+      <span className="text-[11px] text-muted-foreground">
         {i18n._(CAMERA_HINT_ACTION_LABELS[hint.action])}
       </span>
-      <div className="flex flex-wrap items-center justify-center gap-1.5">
+      <div className="flex flex-wrap items-center justify-end gap-1.5">
         <ShortcutSequence keys={hint.keys} />
         {hint.alternativeKeys ? (
           <>
@@ -680,77 +649,202 @@ function CameraControlHintItem({ hint }: { hint: CameraControlHint }) {
           </>
         ) : null}
       </div>
-    </div>
+    </li>
   )
 }
 
-function ViewerCanvasControlsHint({
-  belowTopMenu = false,
-  hints: shown = CAMERA_CONTROL_HINTS,
-  onDismiss,
+/**
+ * Fabrics (M24 quater B5, UX-11) : l'aide des commandes de la vue, cachée par défaut derrière un
+ * bouton « ? » posé une seule fois sur la zone des vues (pas une par vue en 2D / 3D scindée). Le
+ * panneau, compact, nomme les gestes des vues affichées ; on le déplace en glissant son titre.
+ * Ouvert ou fermé, et sa place, sont gardés d'une session à l'autre (`lib/controls-help.ts`).
+ */
+function ViewerControlsHelp({
+  areaRef,
+  className,
+  panelClassName,
+  planHints,
+  sceneHints,
 }: {
-  belowTopMenu?: boolean
-  /** The gestures named: the 3D camera's by default, the plan's in the 2D pane. */
-  hints?: CameraControlHint[]
-  onDismiss: () => void
+  areaRef: React.RefObject<HTMLDivElement | null>
+  /** Place du bouton « ? » (au-dessus des boutons de zoom du plan). */
+  className?: string
+  /** Place par défaut du panneau, juste au-dessus du bouton, tant qu'il n'a pas été déplacé. */
+  panelClassName?: string
+  /** Gestes du plan, ou `null` quand le plan n'est pas affiché. */
+  planHints: CameraControlHint[] | null
+  /** Gestes de la vue 3D, ou `null` quand elle n'est pas affichée. */
+  sceneHints: CameraControlHint[] | null
 }) {
   const i18n = useEditorI18n()
-  const all = shown
+  const open = useControlsHelp((state) => state.open)
+  const position = useControlsHelp((state) => state.position)
+  const panelRef = useRef<HTMLElement>(null)
+  const [panelHeight, setPanelHeight] = useState(0)
+  const [drag, setDrag] = useState<{ left: number; top: number } | null>(null)
+  const grab = useRef<{ dx: number; dy: number; pointerId: number } | null>(null)
   // A host teaching one gesture at a time narrows this to the one it is asking
   // for, and to nothing once it is done. Null — the default — is all of them.
   const focus = useCameraHintFocus((state) => state.actions)
-  const hints = focus === null ? all : all.filter((hint) => focus.includes(hint.action))
+  const narrow = (hints: CameraControlHint[] | null) =>
+    hints === null || focus === null ? hints : hints.filter((hint) => focus.includes(hint.action))
+  const sections = [
+    {
+      id: 'plan',
+      title: i18n._({ id: 'editor.controlsHelp.plan', message: '2D plan' }),
+      hints: narrow(planHints),
+    },
+    {
+      id: 'scene',
+      title: i18n._({ id: 'editor.controlsHelp.scene', message: '3D view' }),
+      hints: narrow(sceneHints),
+    },
+  ].filter((section) => section.hints !== null && section.hints.length > 0)
 
-  if (hints.length === 0) {
-    return null
+  useLayoutEffect(() => {
+    if (!open) return
+    const panel = panelRef.current
+    if (!panel) return
+    setPanelHeight(panel.offsetHeight)
+  }, [open, sections.length])
+
+  if (sections.length === 0) return null
+
+  const title = i18n._({ id: 'editor.controlsHelp.title', message: 'View controls' })
+  const openLabel = i18n._({ id: 'editor.controlsHelp.open', message: 'Show the view controls' })
+  const closeLabel = i18n._({ id: 'editor.controlsHelp.close', message: 'Hide the view controls' })
+
+  const onGrabDown = (event: React.PointerEvent<HTMLElement>) => {
+    const panel = panelRef.current
+    const area = areaRef.current
+    if (!panel || !area || event.button !== 0) return
+    event.preventDefault()
+    const rect = panel.getBoundingClientRect()
+    grab.current = {
+      dx: event.clientX - rect.left,
+      dy: event.clientY - rect.top,
+      pointerId: event.pointerId,
+    }
+    event.currentTarget.setPointerCapture(event.pointerId)
+    const areaRect = area.getBoundingClientRect()
+    setDrag({ left: rect.left - areaRect.left, top: rect.top - areaRect.top })
+  }
+  const pixelsUnder = (event: React.PointerEvent<HTMLElement>) => {
+    const panel = panelRef.current
+    const area = areaRef.current
+    const held = grab.current
+    if (!panel || !area || !held || held.pointerId !== event.pointerId) return null
+    const areaRect = area.getBoundingClientRect()
+    const fraction = controlsHelpPositionFromPixels(
+      event.clientX - areaRect.left - held.dx,
+      event.clientY - areaRect.top - held.dy,
+      { width: areaRect.width, height: areaRect.height },
+      { width: panel.offsetWidth, height: panel.offsetHeight },
+    )
+    return { fraction, left: fraction.x * areaRect.width, top: fraction.y * areaRect.height }
+  }
+  const onGrabMove = (event: React.PointerEvent<HTMLElement>) => {
+    const next = pixelsUnder(event)
+    if (next) setDrag({ left: next.left, top: next.top })
+  }
+  const onGrabEnd = (event: React.PointerEvent<HTMLElement>) => {
+    const next = pixelsUnder(event)
+    grab.current = null
+    setDrag(null)
+    if (next) useControlsHelp.getState().setPosition(next.fraction)
   }
 
+  // Saved place: a fraction of the area, kept inside it by CSS when the window shrinks.
+  const panelStyle: CSSProperties | undefined = drag
+    ? { left: drag.left, top: drag.top }
+    : position
+      ? {
+          left: `clamp(0px, ${position.x * 100}%, calc(100% - 16rem))`,
+          top: `clamp(0px, ${position.y * 100}%, calc(100% - ${panelHeight}px))`,
+        }
+      : undefined
+
   return (
-    <div
-      className={cn(
-        'pointer-events-none absolute left-1/2 z-40 max-w-[calc(100%-2rem)] -translate-x-1/2',
-        !belowTopMenu && 'top-14',
-      )}
-      style={belowTopMenu ? { top: TOP_MENU_CLEARANCE } : undefined}
-    >
-      <section
-        aria-label={i18n._({ id: 'editor.cameraControlsHint', message: 'Camera controls hint' })}
-        className="pointer-events-auto flex items-start gap-3 rounded-2xl border border-border/35 bg-background/90 px-3.5 py-2.5 shadow-elevation-4 backdrop-blur-xl"
-      >
-        <div
-          className="grid min-w-0 flex-1 items-start divide-x divide-border/18"
-          style={{ gridTemplateColumns: `repeat(${hints.length}, minmax(0, 1fr))` }}
+    <>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <button
+            aria-expanded={open}
+            aria-label={open ? closeLabel : openLabel}
+            className={cn(
+              'pointer-events-auto absolute right-3 z-30 flex h-8 w-8 items-center justify-center rounded-full border border-border bg-card/90 font-semibold text-foreground/80 text-sm shadow-sm backdrop-blur-md transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 pointer-coarse:h-10 pointer-coarse:w-10',
+              open && 'bg-accent text-foreground',
+              className,
+            )}
+            data-controls-help-toggle=""
+            onClick={() => useControlsHelp.getState().setOpen(!open)}
+            type="button"
+          >
+            ?
+          </button>
+        </TooltipTrigger>
+        <TooltipContent side="left" sideOffset={8}>
+          {open ? closeLabel : openLabel}
+        </TooltipContent>
+      </Tooltip>
+      {open ? (
+        <section
+          aria-label={title}
+          className={cn(
+            'pointer-events-auto absolute z-40 w-64 max-w-[calc(100%-1.5rem)] rounded-xl border border-border/35 bg-background/95 shadow-elevation-4 backdrop-blur-xl',
+            !panelStyle && cn('right-3', panelClassName),
+          )}
+          data-controls-help=""
+          ref={panelRef}
+          style={panelStyle}
         >
-          {hints.map((hint) => (
-            <CameraControlHintItem hint={hint} key={hint.action} />
-          ))}
-        </div>
-        <Tooltip>
-          <TooltipTrigger asChild>
+          <header
+            className={cn(
+              'flex touch-none select-none items-center gap-2 border-border/30 border-b py-1.5 pr-1.5 pl-3',
+              drag ? 'cursor-grabbing' : 'cursor-grab',
+            )}
+            onPointerCancel={onGrabEnd}
+            onPointerDown={onGrabDown}
+            onPointerMove={onGrabMove}
+            onPointerUp={onGrabEnd}
+          >
+            <Icon
+              aria-hidden="true"
+              className="shrink-0 text-muted-foreground/60"
+              color="currentColor"
+              height={12}
+              icon="lucide:grip-vertical"
+              width={12}
+            />
+            <span className="flex-1 font-medium text-xs">{title}</span>
             <button
-              aria-label={i18n._({
-                id: 'editor.dismissCameraControlsHint',
-                message: 'Dismiss camera controls hint',
-              })}
-              className="flex h-5 shrink-0 items-center justify-center self-center border-border/18 border-l pl-3 text-muted-foreground/70 transition-colors hover:text-foreground"
-              onClick={onDismiss}
+              aria-label={closeLabel}
+              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-muted-foreground/70 transition-colors hover:bg-accent hover:text-foreground"
+              onClick={() => useControlsHelp.getState().setOpen(false)}
+              onPointerDown={(event) => event.stopPropagation()}
+              title={closeLabel}
               type="button"
             >
-              <Icon
-                aria-hidden="true"
-                color="currentColor"
-                height={14}
-                icon="lucide:x"
-                width={14}
-              />
+              <Icon aria-hidden="true" color="currentColor" height={14} icon="lucide:x" width={14} />
             </button>
-          </TooltipTrigger>
-          <TooltipContent side="bottom" sideOffset={8}>
-            {i18n._({ id: 'editor.dismiss', message: 'Dismiss' })}
-          </TooltipContent>
-        </Tooltip>
-      </section>
-    </div>
+          </header>
+          <div className="flex flex-col gap-2 px-3 py-2">
+            {sections.map((section) => (
+              <div key={section.id}>
+                <h3 className="font-medium text-[10px] text-muted-foreground/70 uppercase tracking-[0.04em]">
+                  {section.title}
+                </h3>
+                <ul className="divide-y divide-border/18">
+                  {section.hints?.map((hint) => (
+                    <ControlsHelpRow hint={hint} key={hint.action} />
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
+    </>
   )
 }
 
@@ -1252,7 +1346,6 @@ const ViewerCanvas = memo(function ViewerCanvas({
   floorplanSceneSlot,
   disablePostFx = false,
   immersive,
-  hintBelowTopMenu = false,
 }: {
   isVersionPreviewMode: boolean
   isLoading: boolean
@@ -1272,7 +1365,6 @@ const ViewerCanvas = memo(function ViewerCanvas({
   floorplanSceneSlot?: ReactNode
   disablePostFx?: boolean
   immersive?: ViewerImmersiveSession
-  hintBelowTopMenu?: boolean
 }) {
   const layout = useActiveViewLayout()
   const views = useEditorViews()
@@ -1293,10 +1385,6 @@ const ViewerCanvas = memo(function ViewerCanvas({
   useEditorLevelDisplay(wholeBuilding)
   const presetIsolation = useEditor((s) =>
     s.captureMode.mode === 'preset' ? s.captureMode.isolated : null,
-  )
-
-  const [isCameraControlsHintVisible, setIsCameraControlsHintVisible] = useState<boolean | null>(
-    null,
   )
 
   const viewerAreaRef = useRef<HTMLDivElement>(null)
@@ -1337,23 +1425,6 @@ const ViewerCanvas = memo(function ViewerCanvas({
     }
   }, [])
 
-  useEffect(() => {
-    setIsCameraControlsHintVisible(!readCameraControlsHintDismissed())
-    setIsPlanControlsHintVisible(!readCameraControlsHintDismissed(PLAN_CONTROLS_HINT_DISMISSED_STORAGE_KEY))
-  }, [])
-
-  const dismissCameraControlsHint = useCallback(() => {
-    setIsCameraControlsHintVisible(false)
-    writeCameraControlsHintDismissed(true)
-  }, [])
-
-  // Fabrics (M24 ter A3): the plan shows its own gestures, dismissed on their own.
-  const [isPlanControlsHintVisible, setIsPlanControlsHintVisible] = useState(false)
-  const dismissPlanControlsHint = useCallback(() => {
-    setIsPlanControlsHintVisible(false)
-    writeCameraControlsHintDismissed(true, PLAN_CONTROLS_HINT_DISMISSED_STORAGE_KEY)
-  }, [])
-
   const pane2d = paneOfView(layout, VIEW_2D)
   const pane3d = paneOfView(layout, VIEW_3D)
   const show3d = pane3d !== null
@@ -1386,6 +1457,14 @@ const ViewerCanvas = memo(function ViewerCanvas({
       <div className="relative h-full" ref={setViewerAreaNode}>
         {sceneDataPending ? <SceneDataPendingNotice /> : null}
         <QuickMeasurementHud />
+        {/* M24 quater B5 : une seule aide des commandes pour toutes les vues, derrière « ? ». */}
+        <ViewerControlsHelp
+          areaRef={viewerAreaRef}
+          className={planOnRight ? 'bottom-[6.25rem]' : 'bottom-14'}
+          panelClassName={planOnRight ? 'bottom-[9rem]' : 'bottom-[6.25rem]'}
+          planHints={pane2d !== null && !isSceneDataLoading ? FLOORPLAN_CONTROL_HINTS : null}
+          sceneHints={show3d && !showLoader && !isFirstPersonMode ? CAMERA_CONTROL_HINTS : null}
+        />
         <DeleteConfirmationDialog />
         <div
           className="absolute inset-0 grid"
@@ -1408,13 +1487,6 @@ const ViewerCanvas = memo(function ViewerCanvas({
           >
             <div className="relative isolate h-full w-full overflow-hidden">
               <FloorplanPanel compassHost={viewerAreaEl} floorplanSceneSlot={floorplanSceneSlot} />
-              {!isSceneDataLoading && isPlanControlsHintVisible ? (
-                <ViewerCanvasControlsHint
-                  belowTopMenu={hintBelowTopMenu}
-                  hints={FLOORPLAN_CONTROL_HINTS}
-                  onDismiss={dismissPlanControlsHint}
-                />
-              ) : null}
             </div>
             {isSceneDataLoading && loadingOverlay}
           </div>
@@ -1439,12 +1511,6 @@ const ViewerCanvas = memo(function ViewerCanvas({
                 isVersionPreviewMode={isVersionPreviewMode}
               />
               {!isVersionPreviewMode && <PointAskLayer />}
-              {!showLoader && isCameraControlsHintVisible && !isFirstPersonMode ? (
-                <ViewerCanvasControlsHint
-                  belowTopMenu={hintBelowTopMenu}
-                  onDismiss={dismissCameraControlsHint}
-                />
-              ) : null}
               <SelectionPersistenceManager enabled={hasLoadedInitialScene && !showLoader} />
               <Viewer
                 defaultRender={EDITOR_DEFAULT_RENDER}
@@ -1985,7 +2051,6 @@ function EditorContent({
   const viewerCanvas = (
     <ViewerCanvas
       disablePostFx={disablePostFx}
-      hintBelowTopMenu={topMenuShown}
       hasLoadedInitialScene={hasLoadedInitialScene}
       isFirstPersonMode={isFirstPersonMode}
       isLoading={isLoading}
