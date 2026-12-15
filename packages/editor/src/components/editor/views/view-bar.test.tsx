@@ -1,7 +1,9 @@
-import { afterEach, expect, test } from 'vitest'
+import { afterEach, describe, expect, test } from 'vitest'
 import { useViewer } from '@fabrics/viewer'
 import { renderCurrentMarkup } from '../../../test-utils/render-current-markup'
-import { GroundModeToggle } from './view-bar'
+import { SCENE_VIEWS, type EditorViewDescriptor } from '../../../lib/editor-views'
+import { sceneLayout, type ViewLayout } from '../../../store/view-layout'
+import { GroundModeToggle, paneTabs } from './view-bar'
 
 const saved = useViewer.getState()
 
@@ -51,4 +53,32 @@ test("a hillside in the eye's way over a level at grade says only that the groun
   expect(renderCurrentMarkup(<GroundModeToggle />)).toContain('Ground veiled')
   useViewer.setState({ groundMode: 'solid' })
   expect(renderCurrentMarkup(<GroundModeToggle />)).toContain('Ground solid')
+})
+
+// Fabrics (M24 quater B2, UX-06) : chaque panneau ne propose que ce qui change ce panneau.
+describe('les onglets d’un panneau', () => {
+  const gallery: EditorViewDescriptor = {
+    id: 'gallery',
+    label: 'Galerie',
+    icon: { kind: 'iconify', name: 'lucide:image' },
+    defaultPinned: true,
+  }
+  const views = [...SCENE_VIEWS, gallery]
+  const ids = (layout: ViewLayout, pane: 0 | 1, sceneSwitch: boolean) =>
+    paneTabs(views, layout, pane, {}, sceneSwitch).map((view) => view.id)
+
+  test('côte à côte, la vue de l’autre panneau n’est jamais proposée (plus d’échange)', () => {
+    const split = sceneLayout('split')
+    expect(ids(split, 0, false)).toEqual(['2d', 'gallery'])
+    expect(ids(split, 1, false)).toEqual(['3d', 'gallery'])
+    expect(ids(split, 1, true)).toEqual(['3d', 'gallery'])
+  })
+
+  test('une seule vue au bureau : 2D et 3D sont laissées aux commandes de la barre', () => {
+    expect(ids(sceneLayout('3d'), 0, false)).toEqual(['3d', 'gallery'])
+  })
+
+  test('sur mobile (pas de commandes), les onglets 2D et 3D restent', () => {
+    expect(ids(sceneLayout('3d'), 0, true)).toEqual(['3d', '2d', 'gallery'])
+  })
 })

@@ -7206,6 +7206,21 @@ msgstr "Épingler {label}"
 msgid "editor.views.viewBar.pinToTheViewBar"
 msgstr "Épingler à la barre de vues"
 
+msgid "editor.views.viewBar.show2dOnly"
+msgstr "Plan 2D seul"
+
+msgid "editor.views.viewBar.show3dOnly"
+msgstr "Vue 3D seule"
+
+msgid "editor.views.viewBar.shownInOtherPane"
+msgstr "Déjà affichée dans l’autre panneau"
+
+msgid "editor.views.viewBar.sideBySide"
+msgstr "Côte à côte"
+
+msgid "editor.views.viewBar.sideBySideTitle"
+msgstr "Plan et 3D côte à côte (\\)"
+
 msgid "editor.views.viewBar.solid"
 msgstr "Plein"
 
@@ -7216,7 +7231,7 @@ msgid "editor.views.viewBar.split2"
 msgstr "Partager"
 
 msgid "editor.views.viewBar.swapPanes"
-msgstr "Inverser les volets"
+msgstr "Inverser les panneaux"
 
 msgid "editor.views.viewBar.unpinFromTheViewBar"
 msgstr "Désépingler de la barre de vues"
@@ -7226,6 +7241,9 @@ msgstr "Désépingler {label}"
 
 msgid "editor.views.viewBar.veilTheGroundOverALevel"
 msgstr "Voiler le sol au-dessus d’un niveau sous le terrain"
+
+msgid "editor.views.viewBar.viewMode"
+msgstr "Vue"
 
 msgid "editor.views.viewBar.views"
 msgstr "Vues"

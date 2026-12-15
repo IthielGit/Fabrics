@@ -16,7 +16,14 @@ import { type ReactNode, useEffect, useRef } from 'react'
 import { type EditorViewDescriptor, isSceneView, isViewPinned } from '../../../lib/editor-views'
 import { cn } from '../../../lib/utils'
 import useEditor from '../../../store/use-editor'
-import { VIEW_2D, VIEW_3D, type ViewPaneIndex } from '../../../store/view-layout'
+import {
+  activeViewModeCommand,
+  VIEW_2D,
+  VIEW_3D,
+  type ViewLayout,
+  type ViewModeCommand,
+  type ViewPaneIndex,
+} from '../../../store/view-layout'
 import { IconRefGlyph } from '../../ui/icon-ref'
 import { PLUGINS_VIEW_ID, useActiveViewLayout, useEditorViews } from './use-editor-views'
 
@@ -39,13 +46,46 @@ function viewLabel(view: EditorViewDescriptor, i18n: EditorI18n): string {
   return view.label
 }
 
-export function ViewTabs({ pane, className }: { pane: ViewPaneIndex; className?: string }) {
+/**
+ * Fabrics (M24 quater B2, UX-06) : les onglets d'un panneau. La vue de l'autre panneau n'y figure
+ * pas (un clic n'échange plus les panneaux) ; avec `sceneSwitch` à faux, hors vue côte à côte, la
+ * 2D et la 3D sont laissées aux commandes 2D · 3D · Côte à côte de la barre.
+ */
+export function paneTabs(
+  views: readonly EditorViewDescriptor[],
+  layout: ViewLayout,
+  pane: ViewPaneIndex,
+  pinnedViews: Readonly<Record<string, boolean>>,
+  sceneSwitch: boolean,
+): EditorViewDescriptor[] {
+  const current = layout.panes[pane]
+  const other = layout.split ? layout.panes[pane === 0 ? 1 : 0] : null
+  return views.filter(
+    (view) =>
+      view.id === current ||
+      (isViewPinned(view, pinnedViews) &&
+        view.id !== other &&
+        (sceneSwitch || layout.split || !isSceneView(view.id))),
+  )
+}
+
+export function ViewTabs({
+  pane,
+  className,
+  sceneSwitch = true,
+}: {
+  pane: ViewPaneIndex
+  className?: string
+  /** Faux quand la barre montre déjà les commandes 2D · 3D · Côte à côte (bureau). */
+  sceneSwitch?: boolean
+}) {
   const i18n = useEditorI18n()
   const layout = useActiveViewLayout()
   const views = useEditorViews()
   const pinnedViews = useEditor((s) => s.pinnedViews)
   const current = layout.panes[pane]
-  const tabs = views.filter((view) => view.id === current || isViewPinned(view, pinnedViews))
+  const otherPaneView = layout.split ? layout.panes[pane === 0 ? 1 : 0] : null
+  const tabs = paneTabs(views, layout, pane, pinnedViews, sceneSwitch)
   const activeIndex = tabs.findIndex((view) => view.id === current)
   const tabList = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -140,7 +180,7 @@ export function ViewTabs({ pane, className }: { pane: ViewPaneIndex; className?:
           </div>
         ))}
       </div>
-      <MoreViewsMenu current={current} pane={pane} views={views} />
+      <MoreViewsMenu current={current} pane={pane} taken={otherPaneView} views={views} />
     </div>
   )
 }
@@ -226,12 +266,64 @@ export function GroundModeToggle() {
   )
 }
 
-/** Split toggle and, split, the swap — at the right end of the last pane's bar. */
-function SplitControls() {
+const VIEW_MODE_COMMANDS = [
+  {
+    command: '2d',
+    label: /* i18n */ { id: 'editor.views.view2d', message: '2D' },
+    title: /* i18n */ { id: 'editor.views.viewBar.show2dOnly', message: '2D plan only' },
+  },
+  {
+    command: '3d',
+    label: /* i18n */ { id: 'editor.views.view3d', message: '3D' },
+    title: /* i18n */ { id: 'editor.views.viewBar.show3dOnly', message: '3D view only' },
+  },
+  {
+    command: 'split',
+    label: /* i18n */ { id: 'editor.views.viewBar.sideBySide', message: 'Side by side' },
+    title: /* i18n */ {
+      id: 'editor.views.viewBar.sideBySideTitle',
+      message: 'Plan and 3D side by side (\\)',
+    },
+  },
+] as const satisfies ReadonlyArray<{
+  command: ViewModeCommand
+  label: MessageDescriptor
+  title: MessageDescriptor
+}>
+
+/**
+ * Fabrics (M24 quater B2, UX-06) : trois commandes nommées à la droite de la barre, 2D · 3D ·
+ * Côte à côte, et en vue côte à côte l'échange des panneaux. 2D et 3D ramènent toujours à une
+ * seule vue ; avant, un unique bouton « Partager » ouvrait et fermait la vue partagée.
+ */
+function ViewModeControls() {
   const i18n = useEditorI18n()
-  const split = useActiveViewLayout().split
+  const layout = useActiveViewLayout()
+  const split = layout.split
+  const active = activeViewModeCommand(layout)
   return (
-    <div className={GROUP}>
+    <div
+      aria-label={i18n._({ id: 'editor.views.viewBar.viewMode', message: 'View' })}
+      className={GROUP}
+      role="group"
+    >
+      <span className="flex items-center px-2.5 text-muted-foreground text-xs">
+        {i18n._({ id: 'editor.views.viewBar.viewMode', message: 'View' })}
+      </span>
+      {VIEW_MODE_COMMANDS.map(({ command, label, title }) => (
+        <button
+          aria-pressed={active === command}
+          className={cn(SEGMENT, active === command ? ACTIVE : IDLE)}
+          data-view-mode={command}
+          key={command}
+          onClick={() => useEditor.getState().runViewModeCommand(command)}
+          title={i18n._(title)}
+          type="button"
+        >
+          {command === 'split' && <Columns2 className="h-3 w-3" />}
+          <span>{i18n._(label)}</span>
+        </button>
+      ))}
       {split && (
         <button
           aria-label={i18n._({ id: 'editor.views.viewBar.swapPanes', message: 'Swap panes' })}
@@ -243,20 +335,6 @@ function SplitControls() {
           <ArrowLeftRight className="h-3 w-3" />
         </button>
       )}
-      <button
-        aria-pressed={split}
-        className={cn(SEGMENT, split ? ACTIVE : IDLE)}
-        onClick={() => useEditor.getState().toggleSplit()}
-        title={
-          split
-            ? i18n._({ id: 'editor.views.viewBar.closeSplit', message: 'Close split (\\)' })
-            : i18n._({ id: 'editor.views.viewBar.split', message: 'Split (\\)' })
-        }
-        type="button"
-      >
-        <Columns2 className="h-3 w-3" />
-        <span>{i18n._({ id: 'editor.views.viewBar.split2', message: 'Split' })}</span>
-      </button>
     </div>
   )
 }
@@ -264,7 +342,7 @@ function SplitControls() {
 /**
  * The bar row above the stage: one bar per pane, aligned with it — the pane's
  * views on the left (the first pane followed by the host's `leading` content),
- * the split controls at the right end of the last pane.
+ * the view commands (2D · 3D · Côte à côte) at the right end of the last pane.
  */
 export function ViewBarRow({ start, leading }: { start?: ReactNode; leading?: ReactNode }) {
   const layout = useActiveViewLayout()
@@ -285,11 +363,11 @@ export function ViewBarRow({ start, leading }: { start?: ReactNode; leading?: Re
             style={{ left: `${left * 100}%`, width: `${(right - left) * 100}%` }}
           >
             {pane === 0 && start}
-            <ViewTabs pane={pane} />
+            <ViewTabs pane={pane} sceneSwitch={isMobile} />
             {isSceneView(layout.panes[pane]) && <GroundModeToggle />}
             {pane === 0 && leading}
             <span className="flex-1" />
-            {isLast && !isMobile && <SplitControls />}
+            {isLast && !isMobile && <ViewModeControls />}
           </div>
         )
       })}
@@ -325,10 +403,13 @@ export function useSplitShortcut(enabled: boolean) {
 function MoreViewsMenu({
   pane,
   current,
+  taken,
   views,
 }: {
   pane: ViewPaneIndex
   current: string
+  /** La vue de l'autre panneau en vue côte à côte : grisée ici (Fabrics, M24 quater B2). */
+  taken: string | null
   views: EditorViewDescriptor[]
 }) {
   const i18n = useEditorI18n()
@@ -358,8 +439,17 @@ function MoreViewsMenu({
           return (
             <DropdownMenuItem
               className="gap-2.5"
+              disabled={view.id === taken}
               key={view.id}
               onSelect={() => setPaneView(pane, view.id)}
+              title={
+                view.id === taken
+                  ? i18n._({
+                      id: 'editor.views.viewBar.shownInOtherPane',
+                      message: 'Already shown in the other pane',
+                    })
+                  : undefined
+              }
             >
               <IconRefGlyph icon={view.icon} size={16} />
               <span className="min-w-0 flex-1 truncate">{viewLabel(view, i18n)}</span>

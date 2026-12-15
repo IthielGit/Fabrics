@@ -89,6 +89,7 @@ import {
   swapped,
   VIEW_3D,
   type ViewLayout,
+  type ViewModeCommand,
   type ViewPaneIndex,
   type VisibleScene,
   viewLayoutFromLegacy,
@@ -97,6 +98,7 @@ import {
   withPaneView,
   withSplitToggled,
   withView,
+  withViewModeCommand,
 } from './view-layout'
 
 const DEFAULT_ACTIVE_SIDEBAR_PANEL = 'build'
@@ -489,6 +491,8 @@ type EditorState = {
    */
   setViewMode: (mode: ViewMode) => void
   toggleSplit: () => void
+  /** Fabrics (M24 quater B2) : commande 2D, 3D ou Côte à côte de la barre de vues. */
+  runViewModeCommand: (command: ViewModeCommand) => void
   swapPanes: () => void
   setViewPaneRatio: (ratio: number) => void
   focusViewPane: (pane: ViewPaneIndex) => void
@@ -1538,6 +1542,8 @@ const useEditor = create<EditorState>()(
       viewMode: '3d',
       setViewMode: (mode) => commitViewLayout(sceneLayout(mode)),
       toggleSplit: () => commitViewLayout(withSplitToggled(storedViewLayout(get()))),
+      runViewModeCommand: (command) =>
+        commitViewLayout(withViewModeCommand(storedViewLayout(get()), command)),
       swapPanes: () => commitViewLayout(swapped(storedViewLayout(get()))),
       setViewPaneRatio: (ratio) =>
         commitViewLayout({ ...storedViewLayout(get()), ratio: clampViewPaneRatio(ratio) }),

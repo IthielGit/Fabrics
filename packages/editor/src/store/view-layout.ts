@@ -65,12 +65,18 @@ export function paneOfView(layout: ViewLayout, viewId: string): ViewPaneIndex | 
   return null
 }
 
-/** Put `viewId` in `pane`; if the other pane holds it, the two trade places. */
+/**
+ * Put `viewId` in `pane`. Fabrics (M24 quater B2, UX-06) : en vue côte à côte, chaque groupe ne
+ * pilote que son panneau ; une vue déjà affichée dans l'autre panneau ne change rien (avant, les
+ * deux panneaux s'échangeaient). Hors vue côte à côte, la vue cachée du second panneau (ce que
+ * « Côte à côte » ouvrira) cède sa place.
+ */
 export function withPaneView(layout: ViewLayout, pane: ViewPaneIndex, viewId: string): ViewLayout {
   const target: ViewPaneIndex = layout.split ? pane : 0
   const other: ViewPaneIndex = target === 0 ? 1 : 0
   const panes: [string, string] = [layout.panes[0], layout.panes[1]]
   if (panes[target] === viewId) return { ...layout, focus: target }
+  if (panes[other] === viewId && layout.split) return layout
   if (panes[other] === viewId) panes[other] = panes[target]
   panes[target] = viewId
   return { ...layout, panes, focus: target }
@@ -105,6 +111,34 @@ export function withSplitToggled(layout: ViewLayout): ViewLayout {
   }
   const kept = layout.focus === 1 ? swapped(layout) : layout
   return { ...kept, split: false, focus: 0 }
+}
+
+/** Fabrics (M24 quater B2) : les trois commandes de la barre de vues, 2D · 3D · Côte à côte. */
+export type ViewModeCommand = '2d' | '3d' | 'split'
+
+/**
+ * La commande allumée pour cette disposition : 2D ou 3D seule, ou côte à côte ; `null` quand un
+ * seul panneau montre une autre vue (document, module).
+ */
+export function activeViewModeCommand(layout: ViewLayout): ViewModeCommand | null {
+  if (layout.split) return 'split'
+  if (layout.panes[0] === VIEW_2D) return '2d'
+  if (layout.panes[0] === VIEW_3D) return '3d'
+  return null
+}
+
+/**
+ * La disposition après un clic sur une commande. « 2D » et « 3D » montrent toujours une seule vue,
+ * y compris depuis la vue côte à côte (le chemin de retour évident) ; « Côte à côte » place le plan
+ * à gauche et la 3D à droite, la vue affichée gardant la main. La largeur des panneaux est gardée.
+ */
+export function withViewModeCommand(layout: ViewLayout, command: ViewModeCommand): ViewLayout {
+  if (command === '2d') return { ...layout, split: false, panes: [VIEW_2D, VIEW_3D], focus: 0 }
+  if (command === '3d') return { ...layout, split: false, panes: [VIEW_3D, VIEW_2D], focus: 0 }
+  if (layout.split) return layout
+  const shown = layout.panes[0]
+  if (shown !== VIEW_2D && shown !== VIEW_3D) return { ...layout, split: true, focus: 0 }
+  return { ...layout, split: true, panes: [VIEW_2D, VIEW_3D], focus: shown === VIEW_2D ? 0 : 1 }
 }
 
 /**

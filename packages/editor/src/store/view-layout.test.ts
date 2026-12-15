@@ -8,12 +8,16 @@ import {
 import useEditor, { normalizePersistedEditorUiState } from './use-editor'
 import {
   activeViewLayout,
+  activeViewModeCommand,
   DEFAULT_VIEW_LAYOUT,
   isViewVisible,
   sceneLayout,
   VIEW_2D,
   VIEW_3D,
+  type ViewLayout,
+  type ViewModeCommand,
   visibleScene,
+  withViewModeCommand,
 } from './view-layout'
 
 function layout() {
@@ -29,11 +33,18 @@ afterEach(() => {
 })
 
 describe('the stage layout', () => {
-  test('a view sits in one pane: picking the other pane’s view swaps them', () => {
+  // Fabrics (M24 quater B2, UX-06) : chaque panneau ne pilote que lui-même, jamais d'échange.
+  test('a view sits in one pane: picking the other pane’s view changes nothing (no swap)', () => {
     useEditor.getState().setViewLayout(sceneLayout('split'))
     useEditor.getState().setPaneView(0, VIEW_3D)
-    expect(layout().panes).toEqual([VIEW_3D, VIEW_2D])
+    expect(layout().panes).toEqual([VIEW_2D, VIEW_3D])
     expect(layout().split).toBe(true)
+  })
+
+  test('in split, a pane’s own pick changes that pane only', () => {
+    useEditor.getState().setViewLayout(sceneLayout('split'))
+    useEditor.getState().setPaneView(1, 'gallery')
+    expect(layout()).toMatchObject({ split: true, panes: [VIEW_2D, 'gallery'], focus: 1 })
   })
 
   test('a view opened beside the scene splits next to the focused pane', () => {
@@ -91,6 +102,47 @@ describe('the stage layout', () => {
     expect(visibleScene(useEditor.getState())).toBe('3d')
     useEditor.getState().setCaptureMode(false)
     expect(visibleScene(useEditor.getState())).toBe('2d')
+  })
+})
+
+// Fabrics (M24 quater B2, UX-06) : 2D · 3D · Côte à côte, trois commandes explicites.
+describe('les commandes 2D · 3D · Côte à côte', () => {
+  const single3d = sceneLayout('3d')
+  const single2d = sceneLayout('2d')
+  const split = { ...sceneLayout('split'), ratio: 0.4 }
+  const gallery: ViewLayout = { split: false, panes: ['gallery', VIEW_3D], ratio: 0.5, focus: 0 }
+
+  test.each<[string, ViewLayout, ViewModeCommand, Partial<ViewLayout>]>([
+    ['3D seule → 2D : la 2D seule, sans partage', single3d, '2d', { split: false, panes: [VIEW_2D, VIEW_3D] }],
+    ['2D seule → 3D : la 3D seule', single2d, '3d', { split: false, panes: [VIEW_3D, VIEW_2D] }],
+    ['3D seule → Côte à côte : plan à gauche, la 3D garde la main', single3d, 'split', { split: true, panes: [VIEW_2D, VIEW_3D], focus: 1 }],
+    ['2D seule → Côte à côte : le plan garde la main', single2d, 'split', { split: true, panes: [VIEW_2D, VIEW_3D], focus: 0 }],
+    ['Côte à côte → 2D : retour à une seule vue', split, '2d', { split: false, panes: [VIEW_2D, VIEW_3D], focus: 0 }],
+    ['Côte à côte → 3D : retour à une seule vue', split, '3d', { split: false, panes: [VIEW_3D, VIEW_2D], focus: 0 }],
+    ['Côte à côte → Côte à côte : rien ne bouge', split, 'split', split],
+    ['2D seule → 2D : rien ne bouge', single2d, '2d', { split: false, panes: [VIEW_2D, VIEW_3D] }],
+    ['une autre vue seule → Côte à côte : elle reste, à gauche', gallery, 'split', { split: true, panes: ['gallery', VIEW_3D] }],
+    ['une autre vue seule → 2D : le plan seul', gallery, '2d', { split: false, panes: [VIEW_2D, VIEW_3D] }],
+  ])('%s', (_name, from, command, expected) => {
+    const next = withViewModeCommand(from, command)
+    expect(next).toMatchObject(expected)
+    expect(next.ratio).toBe(from.ratio)
+    expect(activeViewModeCommand(next)).toBe(command)
+  })
+
+  test('la commande allumée suit la disposition', () => {
+    expect(activeViewModeCommand(single3d)).toBe('3d')
+    expect(activeViewModeCommand(single2d)).toBe('2d')
+    expect(activeViewModeCommand(split)).toBe('split')
+    expect(activeViewModeCommand(gallery)).toBeNull()
+  })
+
+  test('par le magasin : la commande est gardée pour l’espace de travail', () => {
+    useEditor.getState().runViewModeCommand('split')
+    expect(visibleScene(useEditor.getState())).toBe('split')
+    useEditor.getState().runViewModeCommand('2d')
+    expect(visibleScene(useEditor.getState())).toBe('2d')
+    expect(useEditor.getState().viewLayouts.edit).toMatchObject({ split: false, panes: [VIEW_2D, VIEW_3D] })
   })
 })
 
