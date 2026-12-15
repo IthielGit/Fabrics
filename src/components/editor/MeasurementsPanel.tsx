@@ -61,6 +61,12 @@ function clientColumnOrder(columns: readonly { header: string; align: string }[]
   return [...left, ...surfaces, ...others]
 }
 const NUMBER = 'whitespace-nowrap px-1 py-1 text-right tabular-nums'
+/**
+ * Colonne « Nom » (pièces, murs, plafonds) : seule colonne qui identifie la ligne, elle prend la place
+ * dont elle a besoin et passe à la ligne au lieu d'être coupée (« Mur ext… » rendait les murs
+ * impossibles à distinguer). Le nom complet reste aussi dans l'infobulle.
+ */
+const NAME = 'min-w-24 break-words px-1 py-1'
 
 /** Panneau « Métrés » d'un plan : tableau des pièces, tableau des murs, totaux, export Excel et CSV. */
 export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?: () => void } = {}) {
@@ -298,7 +304,7 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
             {rooms.map((room) => (
               <Fragment key={room.id}>
                 <tr onClick={() => setSelection([room.id])} className={rowClass(room.id)}>
-                  <td className="max-w-24 truncate px-1 py-1">{room.name}</td>
+                  <td className={NAME} title={room.name}>{room.name}</td>
                   <td className={NUMBER}>{formatArea(roomAreaIn(areasOf(room.id), areaMode))}</td>
                   <td className={NUMBER}>{formatLength(room.perimeter)}</td>
                 </tr>
@@ -349,7 +355,11 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
               {ceilingTable.rows.map((cells, i) => (
                 <tr key={i} className="border-t border-slate-100">
                   {cells.slice(1).map((cell, j) => (
-                    <td key={j} className={ceilingTable.columns[j + 1].align === 'right' ? NUMBER : 'max-w-24 truncate px-1 py-1'}>
+                    <td
+                      key={j}
+                      className={ceilingTable.columns[j + 1].align === 'right' ? NUMBER : NAME}
+                      title={ceilingTable.columns[j + 1].align === 'right' ? undefined : cellText(cell)}
+                    >
                       {cellText(cell)}
                     </td>
                   ))}
@@ -384,7 +394,7 @@ export default function MeasurementsPanel({ onOpenControls }: { onOpenControls?:
           <tbody>
             {walls.map((wall) => (
               <tr key={wall.id} onClick={() => setSelection([wall.id])} className={rowClass(wall.id)}>
-                <td className="max-w-16 truncate px-1 py-1">{wall.name}</td>
+                <td className={NAME} title={wall.name}>{wall.name}</td>
                 <td className={NUMBER}>{formatLength(wall.length)}</td>
                 <td className={NUMBER}>{formatArea(wall.wallArea)}</td>
                 <td className={NUMBER}>{formatArea(wall.netArea)}</td>
