@@ -1619,6 +1619,56 @@ gardent deux décimales) ; convention de surface par défaut : intérieur (aucun
 l'étiquette d'une pièce et les Métrés donnent toujours le même chiffre ; le projet d'exemple s'ouvre avec 0 point à
 vérifier ; aucun format d'export cassé (baseline identique, ou écarts voulus documentés) ; `check:all` vert.
 
+## M24 quater — Corrections du rapport UX du 2026-12-15 (décidé le 2026-12-15, placé avant M25)
+
+But : corriger les 14 anomalies d'interface relevées le 2026-12-15 sur le site en ligne (parcours complet de
+création de projet), et alléger l'éditeur en retirant tous les plugins, réalité virtuelle comprise (demande de
+l'utilisateur du 2026-12-15). Le moteur de calcul ne change pas : aucun métré existant ne doit bouger.
+Ordre : lot A, lot B, lot D, puis lot C (le plus long, reportable).
+
+**Lot A — Bloquant**
+- [ ] **A1** Noms de pièces : une pièce sans nom porte partout le même nom automatique (« Pièce 2 ») : plan,
+      Métrés Technique et Client, exports Excel/CSV, DQE ; règle Contrôles « N pièces sans nom » dans « À vérifier »,
+      avec « Sélectionner » (UX-01 ; aujourd'hui seule la vue Client numérote les pièces sans nom)
+- [ ] **A2** Porte et Fenêtre : mur visé surligné tant que l'outil est armé, curseur interdit hors d'un mur,
+      message court « Posez la porte sur un mur » au clic hors cible (UX-02)
+- [ ] **A3** Sauvegarde : trouver pourquoi le plan passe « Hors ligne » dès la première pièce chez un utilisateur
+      connecté ; puis un seul état chiffré (« Hors ligne · 3 modifications en attente », « Synchronisé il y a 2 s »)
+      et une ligne qui dit où les modifications sont gardées (UX-03)
+
+**Lot B — Confort**
+- [ ] **B1** Échap désarme l'outil sans fermer le panneau ; ouvrir Construire n'arme aucun outil (UX-04, UX-05 ;
+      revérifier d'abord UX-04, réglé en M24 ter B6)
+- [ ] **B2** Vue : trois boutons 2D · 3D · Côte à côte ; chaque groupe ne pilote que son panneau (UX-06)
+- [ ] **B3** Fenêtre « Battante » par défaut pour les nouvelles fenêtres ; « Fixe » reste proposé (UX-08)
+- [ ] **B4** Panneau Peinture en français : catégories et nuancier (UX-09)
+- [ ] **B5** Aide des raccourcis derrière un bouton « ? », une seule fois en vue scindée, position mémorisée (UX-11)
+- [ ] **B6** Métrés, tableau Murs : colonne Nom lisible (largeur adaptée, infobulle, nom complet à l'export) (UX-12)
+- [ ] **B7** Nom demandé à la création d'un projet (le nom de fichier d'export le reprend déjà) ; revérifier la
+      raison affichée des ×2 / ×3 (réglée en M24 ter B7) (UX-13, UX-14)
+
+**Lot C — Vignettes (reportable)**
+- [ ] **C1** Une vignette pour chaque style de porte (12) et chaque type de fenêtre (20), libellé dessous (UX-07)
+
+**Lot D — Retrait des plugins (demande de l'utilisateur du 2026-12-15)**
+- [ ] **D1** Retirer les 8 plugins de `plugins/` (ossature, salle de bain, environnement, aménagement extérieur,
+      piscine, rue, arbres, réalité virtuelle), leur chargement (`src/editor-host/bootstrap.ts`), le panneau
+      « Plugins » et les fichiers liés à la VR (`PlanWebXR.tsx`, `WebXRFeatureGate.tsx`, `webxrWandBindings.ts`,
+      `useWebXRInstalled.ts`) ; mettre à jour `package.json`, `tsconfig.app.json`, `vite.config.ts`,
+      `docs/capabilities.md`, `THIRD_PARTY_NOTICES.md`, les références des tests de modules. Le message VR (UX-10)
+      disparaît avec elle.
+- [ ] **D2** À décider avant D1 : garder ou non le ciel et l'éclairage de la 3D (aujourd'hui fournis par le plugin
+      Environnement) ; sort des éléments de plugin déjà présents dans des plans enregistrés (retirés avec un
+      message, ou gardés sans être affichés)
+
+**Hors jalon** (« Idées » de `docs/PROGRESS.md`) : export de la 3D (décision produit) ; deux boutons « Partager »
+voisins dans la barre du haut. La TVA à 20 % du DQE est le taux de Madagascar : pas une anomalie.
+
+**Critères d'acceptation** : aucune ligne de métré ni d'export sans nom de pièce ; une porte se pose du premier coup
+ou un message dit pourquoi ; l'état de sauvegarde est toujours visible ; plus aucun texte anglais dans les panneaux
+corrigés ; les plans existants s'ouvrent sans erreur après le retrait des plugins ; métrés des fixtures identiques
+(baseline) ; `check:all` vert.
+
 ## M25 — Assistant IA (gate G8)
 
 À commencer seulement quand le modèle, les métrés et le DQE sont stables.
