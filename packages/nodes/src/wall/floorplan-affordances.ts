@@ -17,6 +17,7 @@ import {
 import {
   alignFloorplanDraftPoint,
   getSegmentGridStep,
+  getWallEndJoinRadius,
   isAlignmentGuideActive,
   isAngleSnapActive,
   isMagneticSnapActive,
@@ -276,6 +277,8 @@ export const wallMoveEndpointAffordance: FloorplanAffordance<WallNode> = {
           magnetic: isMagneticSnapActive(),
           gridSnap: (p) => snapBuildingLocalToWorldGrid(p, getSegmentGridStep()),
           captureWallBodies: true,
+          // On the grid the dragged end joins a wall it comes near.
+          joinRadius: getWallEndJoinRadius('plan'),
         })
         // Figma-style alignment on the dragged corner — snaps it onto another
         // object's edge / wall face and publishes a guide. The guide is

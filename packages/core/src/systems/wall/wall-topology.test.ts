@@ -1036,6 +1036,87 @@ describe('planJoinOpenWallEnd', () => {
     ).toEqual({ create: [], delete: [], update })
   })
 
+  // Grid mode joins a moved wall within the auto-join reach (30 cm), not just 5 cm.
+  describe('drop rejoins within the grid auto-join reach', () => {
+    const AUTO_JOIN = 0.3
+    const moveSource = (
+      nodes: Record<AnyNodeId, AnyNode>,
+      start: [number, number],
+      end: [number, number],
+      radius: number,
+    ) => {
+      const moved = { id: 'wall_source', data: { start, end } } as const
+      const changes = planWallEndRejoins(nodes, ['wall_source'], radius, {
+        create: [],
+        delete: [],
+        update: [moved],
+      })
+      return { changes, after: apply(nodes, changes) }
+    }
+
+    test('an end moved 20 cm off a corner joins the corner', () => {
+      const nodes = nodeMap([
+        wall('wall_source', [6, 0.5], [6, 3]),
+        wall('wall_bottom', [0, 0], [4, 0]),
+      ])
+      const near = moveSource(nodes, [4, 0.2], [4, 2.7], 0.05)
+      expect(near.after.wall_source).toMatchObject({ start: [4, 0.2], end: [4, 2.7] })
+      const { after } = moveSource(nodes, [4, 0.2], [4, 2.7], AUTO_JOIN)
+      const source = after.wall_source as WallNode
+      expect(source.start[0]).toBeCloseTo(4, 9)
+      expect(source.start[1]).toBeCloseTo(0, 9)
+      expect(source.end).toEqual([4, 2.7])
+    })
+
+    test('an end moved 20 cm short of a wall body T-joins it and splits the host', () => {
+      const nodes = nodeMap([
+        wall('wall_source', [2, 1], [2, 3]),
+        wall('wall_host', [0, 0], [4, 0]),
+      ])
+      expect(moveSource(nodes, [2, 0.2], [2, 2.2], 0.05).changes.delete).toHaveLength(0)
+      const { changes, after } = moveSource(nodes, [2, 0.2], [2, 2.2], AUTO_JOIN)
+      expect(after.wall_source).toMatchObject({ start: [2, 0], end: [2, 2.2] })
+      expect(changes.delete).toEqual(['wall_host'])
+      const halves = Object.values(after).filter(
+        (node): node is WallNode => node.type === 'wall' && node.id !== 'wall_source',
+      )
+      expect(halves.map((half) => [half.start, half.end])).toEqual(
+        expect.arrayContaining([
+          [
+            [0, 0],
+            [2, 0],
+          ],
+          [
+            [2, 0],
+            [4, 0],
+          ],
+        ]),
+      )
+    })
+
+    test('an end beyond the reach stays where it was dropped', () => {
+      const nodes = nodeMap([
+        wall('wall_source', [2, 1], [2, 3]),
+        wall('wall_host', [0, 0], [4, 0]),
+      ])
+      const { changes, after } = moveSource(nodes, [2, 0.36], [2, 2.36], AUTO_JOIN)
+      expect(changes.delete).toHaveLength(0)
+      expect(after.wall_source).toMatchObject({ start: [2, 0.36], end: [2, 2.36] })
+    })
+
+    test('a wall moved alongside a parallel wall is not joined to it', () => {
+      const nodes = nodeMap([
+        wall('wall_source', [1, 1], [3, 1]),
+        wall('wall_host', [0, 0], [4, 0]),
+      ])
+      const { changes, after } = moveSource(nodes, [1, 0.2], [3, 0.2], AUTO_JOIN)
+      expect(changes.delete).toHaveLength(0)
+      expect(changes.create).toHaveLength(0)
+      expect(after.wall_source).toMatchObject({ start: [1, 0.2], end: [3, 0.2] })
+      expect(after.wall_host).toMatchObject({ start: [0, 0], end: [4, 0] })
+    })
+  })
+
   test('refuses stale endpoints and cross-level repair targets', () => {
     const source = wall('wall_source', [0, 0], [2, 0])
     const target = wall('wall_target', [2.05, 0], [4, 0])

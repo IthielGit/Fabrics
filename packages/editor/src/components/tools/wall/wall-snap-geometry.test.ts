@@ -3,8 +3,12 @@ import type { WallNode } from '@fabrics/core'
 import {
   chainEndJoinsExistingWall,
   findWallBodySnapTarget,
+  findWallEndpointFromRaw,
   findWallSnapTarget,
   findWallSpecialPointSnap,
+  resolveWallEndJoinRadius,
+  WALL_AUTO_JOIN_RADIUS,
+  WALL_CONNECT_SNAP_RADIUS,
   type WallPlanPoint,
 } from './wall-snap-geometry'
 
@@ -239,5 +243,30 @@ describe('findWallBodySnapTarget (a wall end aimed into a wall)', () => {
     // Clear of the corner block each wall T-joins as before.
     expect(findWallBodySnapTarget([2.4, 0.08], [whole, stem])).toEqual([2.4, 0])
     expect(findWallBodySnapTarget([2.06, 0.3], [whole, stem])).toEqual([2, 0.3])
+  })
+})
+
+describe('resolveWallEndJoinRadius', () => {
+  test('the grid joins within 30 cm, or 10 screen pixels when zoomed out', () => {
+    expect(resolveWallEndJoinRadius({ grid: true })).toBe(WALL_AUTO_JOIN_RADIUS)
+    expect(WALL_AUTO_JOIN_RADIUS).toBe(0.3)
+    // Zoomed in (1 cm a pixel): the 30 cm floor.
+    expect(resolveWallEndJoinRadius({ grid: true }, 0.01)).toBe(0.3)
+    // Zoomed out (5 cm a pixel): 10 pixels, 50 cm.
+    expect(resolveWallEndJoinRadius({ grid: true }, 0.05)).toBeCloseTo(0.5, 12)
+    expect(resolveWallEndJoinRadius({ grid: true }, Number.NaN)).toBe(0.3)
+  })
+
+  test('every other mode keeps the tight connect radius', () => {
+    expect(resolveWallEndJoinRadius({ grid: false })).toBe(WALL_CONNECT_SNAP_RADIUS)
+    expect(resolveWallEndJoinRadius({ grid: false }, 0.05)).toBe(WALL_CONNECT_SNAP_RADIUS)
+  })
+})
+
+describe('findWallEndpointFromRaw excludePoint', () => {
+  test('never folds an end back onto the excluded corner', () => {
+    const wall = makeWall([0, 0], [4, 0])
+    expect(findWallEndpointFromRaw([3.8, 0.1], [wall], [], 0.3)).toEqual([4, 0])
+    expect(findWallEndpointFromRaw([3.8, 0.1], [wall], [], 0.3, [4, 0])).toBeNull()
   })
 })

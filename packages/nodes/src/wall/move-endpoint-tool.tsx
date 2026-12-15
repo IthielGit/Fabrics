@@ -22,6 +22,7 @@ import {
   CursorSphere,
   getAngleToSegmentReference,
   getSegmentAngleReferenceAtPoint,
+  getWallEndJoinRadius,
   isAlignmentGuideActive,
   isAngleSnapActive,
   isMagneticSnapActive,
@@ -408,6 +409,8 @@ export const MoveWallEndpointTool: React.FC<{ target: MovingWallEndpoint }> = ({
         angleSnap: isAngleSnapActive(),
         magnetic: isMagneticSnapActive(),
         captureWallBodies: true,
+        // On the grid the dragged end joins a wall it comes near.
+        joinRadius: getWallEndJoinRadius(),
       })
       const snappedPoint = snapResult.point
 

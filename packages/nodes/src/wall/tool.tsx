@@ -40,6 +40,7 @@ import {
   getSegmentAngleReferenceAtPoint,
   getSegmentGridStep,
   getWallDrawVariant,
+  getWallEndJoinRadius,
   getWallLineKind,
   type HorizontalConstructionPlane,
   invisibleWallDraftSnapLines,
@@ -873,6 +874,13 @@ const LineWallTool: React.FC = () => {
           magnetic: isMagneticSnapActive(),
           captureWallBodies: true,
           bodyWalls,
+          // On the grid an end near another wall joins it (the plan view's
+          // reach when the event comes from there).
+          joinRadius: getWallEndJoinRadius(fromCanvas(event) ? '3d' : 'plan'),
+          draftOrigin:
+            buildingState.current === 1
+              ? [startingPoint.current.x, startingPoint.current.z]
+              : undefined,
         })
         // A point locked onto a wall stays on it: alignment only shows its guides.
         gridPosition = alignPoint(snapResult.point, {
@@ -927,6 +935,7 @@ const LineWallTool: React.FC = () => {
           magnetic: isMagneticSnapActive(),
           captureWallBodies: true,
           bodyWalls,
+          joinRadius: getWallEndJoinRadius(fromCanvas(event) ? '3d' : 'plan'),
         })
         const snappedStart = alignPoint(snapResult.point, {
           applySnap: snapResult.snap === null,
@@ -994,6 +1003,8 @@ const LineWallTool: React.FC = () => {
                   magnetic: isMagneticSnapActive(),
                   captureWallBodies: true,
                   bodyWalls,
+                  joinRadius: getWallEndJoinRadius(fromCanvas(event) ? '3d' : 'plan'),
+                  draftOrigin: [startingPoint.current.x, startingPoint.current.z],
                 }).point,
                 { applySnap: !angleLocked },
               ))

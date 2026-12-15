@@ -358,6 +358,7 @@ export {
   createWallOnCurrentLevel,
   findWallSnapTarget,
   getSegmentGridStep,
+  getWallEndJoinRadius,
   isSegmentLongEnough,
   resolveEndpointWallSplit,
   snapPointToGrid,

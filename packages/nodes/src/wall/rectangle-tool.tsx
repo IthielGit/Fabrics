@@ -14,6 +14,7 @@ import {
   DRAFT_LABEL_Y_OFFSET,
   DraftMeasurementLabel,
   EDITOR_LAYER,
+  getWallEndJoinRadius,
   isMagneticSnapActive,
   markToolCancelConsumed,
   NO_RAYCAST,
@@ -67,8 +68,10 @@ export default function RectangleWallTool() {
           (n): n is WallNode => n.type === 'wall' && n.parentId === activeLevelId,
         ),
         magnetic: isMagneticSnapActive(),
-        // A corner aimed into an existing wall's body joins it.
+        // A corner aimed into an existing wall's body, or on the grid near
+        // another wall, joins it.
         captureWallBodies: true,
+        joinRadius: getWallEndJoinRadius(),
       })
       useWallSnapIndicator.getState().set(
         result.snap

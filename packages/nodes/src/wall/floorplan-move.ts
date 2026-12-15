@@ -20,13 +20,13 @@ import {
 import {
   getFloorplanWallThickness,
   getSegmentGridStep,
+  getWallEndJoinRadius,
   isSegmentLongEnough,
   isWallRunFree,
   nearestWallParallelTarget,
   publishWallParallelGuide,
   snapScalarToGrid,
   useWallMoveGhosts,
-  WALL_CONNECT_SNAP_RADIUS,
   type WallMoveGhostBridge,
   type WallParallelTarget,
   wallParallelTargets,
@@ -444,7 +444,8 @@ export const wallFloorplanMoveTarget: FloorplanMoveTarget<WallNode> = ({ node })
           planWallEndRejoins(
             sceneState.nodes,
             commitUpdates.map(({ id }) => id),
-            WALL_CONNECT_SNAP_RADIUS,
+            // On the grid a moved end joins a wall it lands near.
+            getWallEndJoinRadius('plan'),
             {
               update: [
                 ...(commitUpdates as Array<{ id: AnyNodeId; data: Partial<AnyNode> }>),

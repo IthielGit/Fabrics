@@ -287,7 +287,9 @@ import {
   createInvisibleWallOnCurrentLevel,
   createWallOnCurrentLevel,
   getSegmentGridStep,
+  getWallEndJoinRadius,
   isSegmentLongEnough,
+  setFloorplanWallJoinScale,
   snapWallDraftPoint,
   snapWallDraftPointDetailed,
   snapPointToGrid as snapWallPointToGrid,
@@ -7238,6 +7240,8 @@ export function FloorplanPanel({
   const liveFloorplanUnitsPerPixel = viewBox.width / Math.max(surfaceSize.width, 1)
   const floorplanUnitsPerPixel = floorplanRenderUnitsPerPixel ?? liveFloorplanUnitsPerPixel
   latestFloorplanRenderUnitsPerPixelRef.current = floorplanUnitsPerPixel
+  // A wall end joins a wall within a few screen pixels at this zoom.
+  setFloorplanWallJoinScale(floorplanUnitsPerPixel)
 
   useEffect(() => {
     setReferenceScaleUnit(unit === 'imperial' ? 'feet' : 'meters')
@@ -9810,8 +9814,10 @@ export function FloorplanPanel({
           start: draftStart ?? undefined,
           angleSnap: wallAngleSnap,
           magnetic: isMagneticSnapActive(),
-          // Same as the click: an end aimed into a wall's body joins it.
+          // Same as the click: an end aimed into a wall's body, or on the
+          // grid within the join reach of a wall, joins it.
           captureWallBodies: true,
+          joinRadius: getWallEndJoinRadius('plan'),
         })
         const wallSnapped = wallSnap.point
         // Locked onto existing geometry (corner / midpoint / crossing / edge) →
@@ -10270,7 +10276,12 @@ export function FloorplanPanel({
       angleSnap?: boolean
       bypassSnap?: boolean
       step?: number
-    }) => snapWallDraftPoint({ ...args, magnetic: isMagneticSnapActive() }),
+    }) =>
+      snapWallDraftPoint({
+        ...args,
+        magnetic: isMagneticSnapActive(),
+        joinRadius: getWallEndJoinRadius('plan'),
+      }),
     [],
   )
   // What the click needs to snap an open run's segment as the move did.

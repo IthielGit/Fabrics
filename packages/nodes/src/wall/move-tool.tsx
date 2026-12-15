@@ -26,6 +26,7 @@ import {
   CursorSphere,
   EDITOR_LAYER,
   getSegmentGridStep,
+  getWallEndJoinRadius,
   isSegmentLongEnough,
   isTypingTarget,
   isWallRunFree,
@@ -36,7 +37,6 @@ import {
   snapScalarToGrid,
   triggerSFX,
   useEditor,
-  WALL_CONNECT_SNAP_RADIUS,
   type WallParallelTarget,
   wallParallelTargets,
 } from '@fabrics/editor'
@@ -650,7 +650,8 @@ export const MoveWallTool: React.FC<{ node: WallNode }> = ({ node }) => {
         planWallEndRejoins(
           sceneState.nodes,
           commitUpdates.map(({ id }) => id),
-          WALL_CONNECT_SNAP_RADIUS,
+          // On the grid a moved end joins a wall it lands near.
+          getWallEndJoinRadius(),
           {
             update: [...wallUpdates, ...attachedChanges],
             create: wallCreates,

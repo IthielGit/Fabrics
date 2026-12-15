@@ -39,7 +39,9 @@ import useInteractionScope from '../../../store/use-interaction-scope'
 import {
   createWallOnCurrentLevel,
   getSegmentGridStep,
+  getWallEndJoinRadius,
   resolveEndpointWallSplit,
+  setFloorplanWallJoinScale,
   snapWallDraftPoint,
   snapWallDraftPointDetailed,
 } from './wall-drafting'
@@ -1374,3 +1376,138 @@ for (const pose of BUILDING_POSES) {
     })
   })
 }
+
+// Grid mode joins walls on its own (M24 quinquies D2): a wall end within the
+// join reach of another wall snaps onto its corner, else into its body, ahead
+// of the grid; beyond it, the end stays on the grid.
+describe('grid auto-join of wall ends', () => {
+  const host = makeWall([0, 0], [4, 0], 'wall_host')
+  const snapEnd = (
+    point: WallPlanPoint,
+    start: WallPlanPoint | undefined,
+    joinRadius?: number,
+    walls: WallNode[] = [host],
+  ) =>
+    snapWallDraftPointDetailed({
+      point,
+      walls,
+      start,
+      magnetic: false,
+      step: 0.5,
+      captureWallBodies: true,
+      joinRadius,
+    })
+
+  beforeEach(() => {
+    useViewer.setState({
+      selection: {
+        buildingId: 'building_test',
+        levelId: LEVEL_ID,
+        zoneId: null,
+        selectedIds: [],
+      },
+    } as never)
+    useInteractionScope
+      .getState()
+      .begin({ kind: 'reshaping', nodeId: 'wall_host', reshape: 'endpoint', driver: 'tool' })
+    useEditor.getState().setSnappingMode('wall', 'grid')
+    setFloorplanWallJoinScale(0)
+    seedLevel([host])
+    useScene.temporal.getState().clear()
+    useScene.temporal.getState().resume()
+  })
+
+  afterEach(() => {
+    setFloorplanWallJoinScale(0)
+  })
+
+  test('the join reach follows the snapping mode and the plan zoom', () => {
+    expect(getWallEndJoinRadius()).toBe(0.3)
+    setFloorplanWallJoinScale(0.05)
+    expect(getWallEndJoinRadius('plan')).toBeCloseTo(0.5, 12)
+    expect(getWallEndJoinRadius('3d')).toBe(0.3)
+    useEditor.getState().setSnappingMode('wall', 'off')
+    expect(getWallEndJoinRadius('plan')).toBe(0.05)
+    useEditor.getState().setSnappingMode('wall', 'angles')
+    expect(getWallEndJoinRadius()).toBe(0.05)
+  })
+
+  test('an end 25 cm from a wall corner snaps onto the corner', () => {
+    const result = snapEnd([4.2, 0.15], [4.2, 3], 0.3)
+    expect(result.point).toEqual([4, 0])
+    expect(result.snap).toBe('endpoint')
+    expect(result.targetWallIds).toEqual(['wall_host'])
+  })
+
+  test('an end 25 cm short of a wall face lands on the wall, keeping its direction', () => {
+    const result = snapEnd([2.1, 0.3], [2, 3], 0.3)
+    expect(result.point[0]).toBeCloseTo(2, 12)
+    expect(result.point[1]).toBeCloseTo(0, 12)
+    expect(result.snap).toBe('wall')
+  })
+
+  test('beyond the reach, or without it (Off), the end follows the grid', () => {
+    expect(snapEnd([2.1, 0.6], [2, 3], 0.3)).toEqual({
+      point: [2, 0.5],
+      snap: null,
+      targetWallIds: [],
+    })
+    expect(snapEnd([2.1, 0.3], [2, 3])).toEqual({
+      point: [2, 0.5],
+      snap: null,
+      targetWallIds: [],
+    })
+  })
+
+  test('the first click near a wall starts on it', () => {
+    const result = snapEnd([1.1, 0.2], undefined, 0.3)
+    expect(result.point[0]).toBeCloseTo(1, 12)
+    expect(result.point[1]).toBeCloseTo(0, 12)
+    expect(result.snap).toBe('wall')
+  })
+
+  test('a short segment never folds back onto its own start corner', () => {
+    const result = snapWallDraftPointDetailed({
+      point: [4.2, 0.1],
+      walls: [host],
+      start: [4, 0],
+      magnetic: false,
+      step: 0,
+      captureWallBodies: true,
+      joinRadius: 0.3,
+    })
+    expect(result.point).toEqual([4.2, 0.1])
+    expect(result.snap).toBeNull()
+  })
+
+  test('a wall drawn alongside a parallel wall is not pulled onto it', () => {
+    const result = snapWallDraftPointDetailed({
+      point: [3.5, 0.25],
+      walls: [host],
+      start: [0.5, 0.25],
+      magnetic: false,
+      step: 0,
+      captureWallBodies: true,
+      joinRadius: 0.3,
+    })
+    expect(result.point).toEqual([3.5, 0.25])
+    expect(result.snap).toBeNull()
+  })
+
+  test('drawing a room wall by wall closes it with T and corner joins', () => {
+    // A second wall up the right side, then the snapped ends of the third.
+    const right = makeWall([4, 0], [4, 3], 'wall_right')
+    seedLevel([host, right])
+    const walls = levelWalls()
+    const start = snapEnd([0.1, 2.8], undefined, 0.3, walls).point
+    const end = snapEnd([3.8, 2.85], start, 0.3, walls).point
+    expect(end).toEqual([4, 3])
+    expect(createWallOnCurrentLevel(start, end)?.end).toEqual([4, 3])
+    const tee = snapEnd([2.1, 0.25], [2, 3], 0.3, levelWalls()).point
+    expect(tee[1]).toBeCloseTo(0, 12)
+    createWallOnCurrentLevel([2, 3], tee)
+    // Both ends T-joined: the host and the top wall are each split in two.
+    expect(useScene.getState().nodes['wall_host' as AnyNodeId]).toBeUndefined()
+    expect(levelWalls()).toHaveLength(6)
+  })
+})

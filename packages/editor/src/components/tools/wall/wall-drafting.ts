@@ -25,6 +25,7 @@ import useEditor, { getActiveSnappingMode, isMagneticSnapActive } from '../../..
 import {
   distanceSquared,
   findWallBodySnapTarget,
+  findWallEndpointFromRaw,
   findWallSnapTarget,
   findWallSpecialPointSnap,
   WALL_CONNECT_SNAP_RADIUS,
@@ -32,6 +33,7 @@ import {
   type WallDraftSnapResult,
   type WallPlanPoint,
   type WallSnapRadii,
+  resolveWallEndJoinRadius,
   wallIdsAtSnapPoint,
 } from './wall-snap-geometry'
 
@@ -40,6 +42,9 @@ import {
 export {
   chainEndJoinsExistingWall,
   findWallSnapTarget,
+  resolveWallEndJoinRadius,
+  WALL_AUTO_JOIN_RADIUS,
+  WALL_AUTO_JOIN_SCREEN_PX,
   WALL_CONNECT_SNAP_RADIUS,
   WALL_JOIN_SNAP_RADIUS,
   type WallDraftSnapKind,
@@ -66,6 +71,27 @@ export function snapScalarToGrid(value: number, step = WALL_GRID_STEP): number {
 
 export function snapPointToGrid(point: WallPlanPoint, step = WALL_GRID_STEP): WallPlanPoint {
   return [snapScalarToGrid(point[0], step), snapScalarToGrid(point[1], step)]
+}
+
+// The plan view's zoom (metres per screen pixel), published as it renders so
+// the wall-end join reach covers a few pixels there whatever the zoom.
+let floorplanMetersPerPixel = 0
+
+export function setFloorplanWallJoinScale(metersPerPixel: number): void {
+  floorplanMetersPerPixel =
+    Number.isFinite(metersPerPixel) && metersPerPixel > 0 ? metersPerPixel : 0
+}
+
+/**
+ * How far a drawn or dragged wall end reaches to join another wall in the
+ * active snapping mode (see `resolveWallEndJoinRadius`): the plan view adds
+ * its few-pixel reach; the 3D view keeps the metric floor.
+ */
+export function getWallEndJoinRadius(view: 'plan' | '3d' = '3d'): number {
+  return resolveWallEndJoinRadius(
+    resolveSnapFlags(getActiveSnappingMode()),
+    view === 'plan' ? floorplanMetersPerPixel : 0,
+  )
 }
 
 export function resolveEndpointWallSplit(args: {
@@ -142,6 +168,19 @@ type SnapWallDraftArgs = {
    * serve the corner and edge snaps.
    */
   bodyWalls?: WallNode[]
+  /**
+   * With `captureWallBodies`, how far the end reaches to join another wall in
+   * the non-magnetic modes (`getWallEndJoinRadius()`): within it the end
+   * snaps onto a wall corner first, then into the wall's body, ahead of the
+   * grid. Defaults to the tight connect radius.
+   */
+  joinRadius?: number
+  /**
+   * The drafted segment's fixed end when `start` isn't given (the 3D tool
+   * passes `start` only under the angle lock): the join never folds the end
+   * back onto it. Defaults to `start`.
+   */
+  draftOrigin?: WallPlanPoint
 }
 
 export function snapWallDraftPointDetailed(args: SnapWallDraftArgs): WallDraftSnapResult {
@@ -158,7 +197,11 @@ export function snapWallDraftPointDetailed(args: SnapWallDraftArgs): WallDraftSn
     snapRadii,
     captureWallBodies = false,
     bodyWalls = walls,
+    draftOrigin = start,
   } = args
+  const joinRadius = captureWallBodies
+    ? Math.max(WALL_CONNECT_SNAP_RADIUS, args.joinRadius ?? WALL_CONNECT_SNAP_RADIUS)
+    : WALL_CONNECT_SNAP_RADIUS
 
   if (bypassSnap) return { point, snap: null, targetWallIds: [] }
 
@@ -195,6 +238,22 @@ export function snapWallDraftPointDetailed(args: SnapWallDraftArgs): WallDraftSn
     return { point: basePoint, snap: null, targetWallIds: [] }
   }
 
+  // A wall end within the join reach of a corner of a wall it can join
+  // (`bodyWalls`) joins it there: the corner nearest the raw cursor, else the
+  // one nearest its grid / angle placement. Never the segment's own fixed end.
+  if (joinRadius > WALL_CONNECT_SNAP_RADIUS) {
+    const corner =
+      findWallEndpointFromRaw(point, bodyWalls, ignoreWallIds, joinRadius, draftOrigin) ??
+      findWallEndpointFromRaw(basePoint, bodyWalls, ignoreWallIds, joinRadius, draftOrigin)
+    if (corner) {
+      return {
+        point: [corner[0], corner[1]],
+        snap: 'endpoint',
+        targetWallIds: wallIdsAtSnapPoint(corner, walls, ignoreWallIds),
+      }
+    }
+  }
+
   // Non-magnetic modes (grid / off / angles): connectivity still sticks so a
   // room can close, but only within a tight radius — placement elsewhere is left
   // to the mode (grid quantise / angle lock / free). Snap from the already
@@ -208,14 +267,14 @@ export function snapWallDraftPointDetailed(args: SnapWallDraftArgs): WallDraftSn
   }
   const connectSpecial = findWallSpecialPointSnap(basePoint, walls, ignoreWallIds, connectRadii)
   if (connectSpecial) return connectSpecial
-  // A wall end aimed into a wall's body joins it, whichever lattice point or
-  // ray station the mode picked near its face.
+  // A wall end aimed into a wall's body, or within the join reach of a face,
+  // joins it, whichever lattice point or ray station the mode picked there.
   const bodySnap = captureWallBodies
     ? findWallBodySnapTarget(point, bodyWalls, {
         ignoreWallIds,
         placed: basePoint,
         start,
-        margin: WALL_CONNECT_SNAP_RADIUS,
+        margin: joinRadius,
       })
     : null
   if (bodySnap) {

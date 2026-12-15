@@ -43,6 +43,27 @@ export const WALL_JOIN_SNAP_RADIUS = 0.35
 // only the last few cm near a wall stick, well above the room-detection junction
 // tolerance so a captured endpoint always registers as connected.
 export const WALL_CONNECT_SNAP_RADIUS = 0.05
+// Grid mode joins walls on its own: a wall end drawn or dragged this close to
+// another wall (its corner, or its body) snaps onto it and joins there, so a
+// room closes without "Join walls". Zoomed out, the reach grows to a few
+// screen pixels so the catch stays visible; the floor keeps it at 30 cm.
+export const WALL_AUTO_JOIN_RADIUS = 0.3
+export const WALL_AUTO_JOIN_SCREEN_PX = 10
+
+/**
+ * How far a wall end reaches to join another wall in the active snapping mode:
+ * the grid's auto-join (`WALL_AUTO_JOIN_RADIUS`, or `WALL_AUTO_JOIN_SCREEN_PX`
+ * at the view's zoom when that is larger); every other mode keeps the tight
+ * connect radius (magnetic mode has its own radii, Off stays free).
+ */
+export function resolveWallEndJoinRadius(
+  flags: { grid: boolean },
+  metersPerPixel = 0,
+): number {
+  if (!flags.grid) return WALL_CONNECT_SNAP_RADIUS
+  const screen = Number.isFinite(metersPerPixel) ? metersPerPixel * WALL_AUTO_JOIN_SCREEN_PX : 0
+  return Math.max(WALL_AUTO_JOIN_RADIUS, screen)
+}
 // Generous radius for snapping to an *existing* wall's endpoint while
 // drafting. Larger than `WALL_JOIN_SNAP_RADIUS` because endpoint snap
 // is the strongest user intent (closing a polygon, attaching to a
@@ -320,6 +341,8 @@ export function findWallEndpointFromRaw(
   walls: WallNode[],
   ignoreWallIds?: string[],
   radius = WALL_ENDPOINT_SNAP_RADIUS,
+  /** A corner the end must not fold back onto (the drafted segment's fixed end). */
+  excludePoint?: WallPlanPoint,
 ): WallPlanPoint | null {
   const ignored = new Set(ignoreWallIds ?? [])
   const radiusSquared = radius ** 2
@@ -329,6 +352,7 @@ export function findWallEndpointFromRaw(
   for (const wall of walls) {
     if (ignored.has(wall.id)) continue
     for (const corner of [wall.start, wall.end] as WallPlanPoint[]) {
+      if (excludePoint && distanceSquared(corner, excludePoint) <= 1e-12) continue
       const d = distanceSquared(point, corner)
       if (d <= radiusSquared && d < bestDistSq) {
         best = corner
