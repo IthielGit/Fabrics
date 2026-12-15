@@ -1608,12 +1608,12 @@ gardent deux décimales) ; convention de surface par défaut : intérieur (aucun
       désactivés — fait le 2026-12-15
 
 **Lot C — Plans constructibles**
-- [ ] **C1** Chaînes de cotes réglables une par une et déplaçables à la main
-- [ ] **C2** Murs porteurs et cloisons (propriété, rendu 2D distinct, IFC `LoadBearing`)
-- [ ] **C3** Indice de révision dans le cartouche de l'export principal
-- [ ] **C4** Étiquettes de pièce posées dans le plan (échelle du dessin, déplaçables, absentes de la 3D)
-- [ ] **C5** Escalier : ligne de coupure et « ↑ MONTANT » / « ↓ DESCENDANT » en français, aussi à l'impression
-- [ ] **C6** Export depuis la 3D : vue exportée indiquée et aperçu
+- [x] **C1** Chaînes de cotes réglables une par une et déplaçables à la main — fait le 2026-12-15 (cases dans le menu « Cotation » en Exécution, pas dans « Affichage » ; poignée ronde au début de chaque chaîne, double-clic pour la remettre)
+- [x] **C2** Murs porteurs et cloisons (propriété, rendu 2D distinct, IFC `LoadBearing`) — fait le 2026-12-15 (le rôle n'est jamais deviné : « Non précisé » par défaut)
+- [x] **C3** Indice de révision dans le cartouche de l'export principal — fait le 2026-12-15
+- [x] **C4** Étiquettes de pièce posées dans le plan (échelle du dessin, déplaçables, absentes de la 3D) — fait le 2026-12-15 (la planche suit l'étiquette déplacée)
+- [x] **C5** Escalier : ligne de coupure et « ↑ MONTANT » / « ↓ DESCENDANT » en français, aussi à l'impression — fait le 2026-12-15 (à l'impression, la flèche est dessinée et le texte écrit sans le signe ↑/↓, absent de la police du PDF)
+- [x] **C6** Export depuis la 3D : vue exportée indiquée et aperçu — fait le 2026-12-15
 
 **Critères d'acceptation** : un utilisateur sur portable sans souris cadre son plan en moins de 5 secondes ;
 l'étiquette d'une pièce et les Métrés donnent toujours le même chiffre ; le projet d'exemple s'ouvre avec 0 point à
