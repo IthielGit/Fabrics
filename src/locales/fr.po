@@ -453,12 +453,6 @@ msgstr "Repères de portes et fenêtres"
 msgid "app.viewerToolbar.editing"
 msgstr "Édition"
 
-msgid "app.viewerToolbar.enterVr"
-msgstr "Entrer en VR"
-
-msgid "app.viewerToolbar.exitVr"
-msgstr "Quitter la VR"
-
 msgid "app.viewerToolbar.expandSidebar"
 msgstr "Développer la barre latérale"
 
@@ -7793,159 +7787,6 @@ msgstr "Personnalisé"
 
 msgid "editor.wallTypeMenu.wallTypesOf"
 msgstr "Types de mur : créer, modifier ou dupliquer {label}"
-
-msgid "editor.webxr.connectHeadset"
-msgstr "Branchez un casque compatible et ouvrez l’éditeur en HTTPS dans un navigateur compatible WebXR."
-
-msgid "editor.webxr.couldNotEnter"
-msgstr "Impossible de passer en réalité virtuelle"
-
-msgid "editor.webxr.couldNotExit"
-msgstr "Impossible de quitter la réalité virtuelle"
-
-msgid "editor.webxr.couldNotInitialize"
-msgstr "Impossible de préparer la réalité virtuelle"
-
-msgid "editor.webxr.couldNotRender"
-msgstr "La session de réalité virtuelle n’a pas pu s’afficher"
-
-msgid "editor.webxr.enter"
-msgstr "Passer en réalité virtuelle"
-
-msgid "editor.webxr.entering"
-msgstr "Passage en réalité virtuelle…"
-
-msgid "editor.webxr.entry.cancel"
-msgstr "Annuler l’entrée"
-
-msgid "editor.webxr.entry.chooseFloor"
-msgstr "Choisissez un sol dégagé dans le casque"
-
-msgid "editor.webxr.entry.enterPlaced"
-msgstr "Entrer à l’endroit choisi"
-
-msgid "editor.webxr.entry.placeFirst"
-msgstr "Placez d’abord la cible dans le casque"
-
-msgid "editor.webxr.entry.replace"
-msgstr "Déplacer la cible"
-
-msgid "editor.webxr.entry.retarget"
-msgstr "Choisir un autre endroit"
-
-msgid "editor.webxr.exit"
-msgstr "Quitter la réalité virtuelle"
-
-msgid "editor.webxr.guide.god"
-msgstr "Tenez la poignée d’une manette pour déplacer la maquette. Tenez les deux poignées et écartez ou tournez les mains pour la mettre à l’échelle et la faire pivoter."
-
-msgid "editor.webxr.guide.godTitle"
-msgstr "Vue maquette"
-
-msgid "editor.webxr.guide.human"
-msgstr "Le joystick gauche sert à avancer, le joystick droit à tourner."
-
-msgid "editor.webxr.guide.humanTitle"
-msgstr "Vue à hauteur d’homme"
-
-msgid "editor.webxr.guide.move"
-msgstr "Attrapez la poignée du panneau avec la gâchette ou en pinçant, puis déplacez-le."
-
-msgid "editor.webxr.guide.moveTitle"
-msgstr "Déplacer le panneau"
-
-msgid "editor.webxr.guide.scroll"
-msgstr "Maintenez la gâchette ou pincez au-dessus d’une liste, puis faites glisser. Touchez le titre d’une section pour la replier."
-
-msgid "editor.webxr.guide.scrollTitle"
-msgstr "Faire défiler les réglages"
-
-msgid "editor.webxr.guide.select"
-msgstr "Visez un objet ou une commande, puis appuyez sur la gâchette. Avec le suivi des mains, pincez pour sélectionner."
-
-msgid "editor.webxr.guide.selectTitle"
-msgstr "Sélectionner et placer"
-
-msgid "editor.webxr.guide.switch"
-msgstr "Utilisez la commande d’échelle dans les réglages VR, ou appuyez sur X sur une manette gauche compatible. Pour passer à hauteur d’homme, placez une cible sur un sol dégagé, puis confirmez l’entrée."
-
-msgid "editor.webxr.guide.switchTitle"
-msgstr "Changer de vue"
-
-msgid "editor.webxr.guide.title"
-msgstr "Guide des commandes"
-
-msgid "editor.webxr.mode.changeHint"
-msgstr "Changez de vue depuis les réglages VR."
-
-msgid "editor.webxr.mode.god"
-msgstr "Maquette"
-
-msgid "editor.webxr.mode.godHint"
-msgstr "Vous commencez au-dessus de la maquette. Déplacez-la, faites-la pivoter et changez son échelle avec les manettes."
-
-msgid "editor.webxr.mode.human"
-msgstr "Hauteur d’homme"
-
-msgid "editor.webxr.mode.humanHint"
-msgstr "Choisissez un sol dégagé dans le casque, puis confirmez la cible pour visiter à l’échelle réelle."
-
-msgid "editor.webxr.mode.resetGod"
-msgstr "Recentrer la vue maquette"
-
-msgid "editor.webxr.mode.switchToGod"
-msgstr "Passer en vue maquette"
-
-msgid "editor.webxr.mode.switchToHuman"
-msgstr "Passer à hauteur d’homme"
-
-msgid "editor.webxr.openPreview"
-msgstr "Ouvrir l’aperçu en réalité virtuelle"
-
-msgid "editor.webxr.preparing"
-msgstr "Préparation de la réalité virtuelle"
-
-msgid "editor.webxr.startingView"
-msgstr "Vue de départ"
-
-msgid "editor.webxr.status.active"
-msgstr "Session de réalité virtuelle en cours"
-
-msgid "editor.webxr.status.couldNotStart"
-msgstr "Impossible de démarrer la réalité virtuelle"
-
-msgid "editor.webxr.status.preparing"
-msgstr "Préparation de la réalité virtuelle…"
-
-msgid "editor.webxr.status.ready"
-msgstr "Prêt pour la réalité virtuelle"
-
-msgid "editor.webxr.status.starting"
-msgstr "Démarrage de la réalité virtuelle…"
-
-msgid "editor.webxr.status.unsupported"
-msgstr "La réalité virtuelle n’est pas prise en charge sur cet appareil"
-
-msgid "editor.webxr.title"
-msgstr "Réalité virtuelle"
-
-msgid "editor.webxr.transition.rearm"
-msgstr "Relâchez les poignées, les pincements et les boutons, et recentrez les joysticks pour continuer."
-
-msgid "editor.webxr.transition.switching"
-msgstr "Changement de vue…"
-
-msgid "editor.webxr.unavailable"
-msgstr "Réalité virtuelle indisponible"
-
-msgid "editor.webxr.unavailableEnable"
-msgstr "Réalité virtuelle indisponible. Branchez un casque et activez WebXR."
-
-msgid "editor.webxr.unavailableHint"
-msgstr "Réalité virtuelle indisponible : branchez un casque et ouvrez l’éditeur en HTTPS."
-
-msgid "editor.webxr.unavailableShort"
-msgstr "Réalité virtuelle indisponible"
 
 msgid "editor.youCanRetryTheSceneOr"
 msgstr "Vous pouvez relancer la scène ou revenir à l’accueil sans recharger toute l’application."
@@ -19817,9 +19658,6 @@ msgstr "Largeur"
 
 msgid "fabrics.planEditor.duplicateIds"
 msgstr "Ce plan ne peut pas être ouvert : deux de ses éléments portent le même identifiant, et ses métrés compteraient certains éléments deux fois. Rien n’a été modifié. Le fichier du projet est abîmé : gardez-le tel quel et signalez-le ; une version précédente pourra être restaurée."
-
-msgid "fabrics.planEditor.enterVr"
-msgstr "Entrer en réalité virtuelle"
 
 msgid "fabrics.planEditor.export"
 msgstr "Exporter"

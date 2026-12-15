@@ -67,7 +67,6 @@ MIT** (fichier `LICENSE` conservé dans chaque dossier).
 | `plugin-landscape` (paysage) | `pascalorg/plugin-landscape` | — (modèles inclus) |
 | `plugin-bath-space` (salle de bain) | `pascalorg/plugin-bath-space` | Liens vers des fiches de fabricants (simples liens) |
 | `plugin-streetscape` (rues) | `pascalorg/plugin-streetscape` | Fonds de carte CARTO (`basemaps.cartocdn.com`) |
-| `plugin-webxr` (réalité virtuelle) | `sudhir9297/webxr-pascal-plugin` ; dépend de `@react-three/xr` (MIT), `iwer` et `@iwer/devui` (MIT, émulateur de casque) | — |
 | `@mint/pascal-plugin` (génération d'objets 3D) | **Non repris** : essayé puis retiré à la demande de l'utilisateur (2026-11-18) | `api.mint.gg` |
 
 Le moteur charge aussi les objets de son catalogue depuis le CDN de Pascal (`editor.pascal.app`,

@@ -163,7 +163,7 @@ describe('resolveSelectedIdsForNodeClick', () => {
 })
 
 describe('emitCanvasNodeSelection', () => {
-  // Plugins (the WebXR plugin) listen for canvas selections on this event.
+  // Plugins listen for canvas selections on this event.
   test('a canvas node click publishes the node once', () => {
     const node = { id: 'wall_1', type: 'wall' } as unknown as AnyNode
     const received: AnyNode[] = []

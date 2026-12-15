@@ -1,7 +1,7 @@
 import { Editor, showSidebarPanel } from '@fabrics/editor'
 import { EditorViewerToolbarLeft, EditorViewerToolbarRight } from '@shell/ViewerToolbar'
 import { Calculator, Coins, History, ListChecks, MessageSquare, ScrollText } from 'lucide-react'
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type ComponentType } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, type ComponentType } from 'react'
 import { Link, useParams } from 'react-router'
 import HistoryPanel from '../components/editor/HistoryPanel'
 import ControlsPanel from '../components/editor/ControlsPanel'
@@ -21,12 +21,10 @@ import { commentsAvailable } from '../features/comments/commentsApi'
 import { versionsAvailable } from '../features/versions/versionsApi'
 import { useT } from '../i18n/useT'
 import '../editor-host/bootstrap'
-import type { WebXRFeature } from '../editor-host/PlanWebXR'
 import PlanCommentsTab from '../editor-host/PlanCommentsTab'
 import PlanNavbar, { CONTROLS_TAB_ID, METRES_TAB_ID } from '../editor-host/PlanNavbar'
 import { planTabs, type PlanTab } from '../editor-host/planTabs'
 import { usePlanThumbnail } from '../editor-host/usePlanThumbnail'
-import { useWebXRInstalled } from '../editor-host/useWebXRInstalled'
 import { EditorPage } from './lazyPages'
 import { useAuthStore } from '../stores/authStore'
 import { useEditorStore } from '../stores/editorStore'
@@ -40,9 +38,6 @@ import { useRoomAreaBridge } from '../editor-host/useRoomAreaBridge'
 // Façades, coupes et planche : chargées quand on ouvre les Vues (lot Performance).
 const ViewsScreen = lazy(() => import('../components/views/ViewsScreen'))
 
-// Réalité virtuelle (A6) : chargée seulement quand le module WebXR est installé dans le projet.
-const FabricsWebXRRuntime = lazy(() => import('../editor-host/PlanWebXR'))
-const FabricsVrButton = lazy(() => import('../editor-host/PlanWebXR').then((m) => ({ default: m.FabricsVrButton })))
 
 
 /** Panneau de Fabrics dans la barre latérale de Fabrics, ses couleurs claires passées en sombre. */
@@ -95,8 +90,6 @@ export default function PlanEditorPage({ isOwner = true }: { isOwner?: boolean }
   useEffect(() => (ready ? setPlanFocusHost(showOnScenePlan) : undefined), [ready])
   const handleThumbnail = usePlanThumbnail(projectId, ready)
   const viewsOpen = useViewsStore((state) => state.open)
-  const webXRInstalled = useWebXRInstalled()
-  const [vr, setVr] = useState<WebXRFeature | null>(null)
 
   // Un seul historique et un seul enregistrement : chaque geste est écrit dans la scène du projet,
   // annuler / rétablir passent par l'historique de la scène (M24 bis U7).
@@ -194,28 +187,11 @@ export default function PlanEditorPage({ isOwner = true }: { isOwner?: boolean }
         projectName={projectName}
         sidebarTabs={sidebarTabs}
         viewerToolbarLeft={<EditorViewerToolbarLeft />}
-        viewerToolbarRight={
-          <EditorViewerToolbarRight
-            vrLabel={t('planEditor.enterVr')}
-            vrButton={
-              vr ? (
-                <Suspense fallback={null}>
-                  <FabricsVrButton feature={vr} />
-                </Suspense>
-              ) : null
-            }
-          />
-        }
-        immersive={vr?.session ? vr.immersive : undefined}
+        viewerToolbarRight={<EditorViewerToolbarRight />}
         onLoad={handleLoad}
         onSave={saveFromEditor}
         onThumbnailCapture={handleThumbnail}
       />
-      {webXRInstalled && (
-        <Suspense fallback={null}>
-          <FabricsWebXRRuntime onFeature={setVr} />
-        </Suspense>
-      )}
       {viewsOpen && (
         <Suspense fallback={null}>
           <ViewsScreen />

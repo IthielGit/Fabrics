@@ -95,7 +95,6 @@
     "plugins/plugin-pool",
     "plugins/plugin-streetscape",
     "plugins/plugin-trees",
-    "plugins/plugin-webxr",
     "tooling/typescript"
   ],
   "overrides": {

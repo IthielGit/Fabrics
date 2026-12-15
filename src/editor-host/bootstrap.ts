@@ -51,13 +51,8 @@ async function loadExternalPlugins(): Promise<void> {
 
 // Modules de Fabrics, comme dans Fabrics lancé seul (D81).
 // Mint (objets 3D générés, service externe) : retiré à la demande de l'utilisateur le 2026-11-18.
-// Réalité virtuelle (A6) : module chargé à la découverte des modules, son environnement seulement
-// quand il est installé dans le projet (`PlanEditorPage`).
-extendPluginDiscovery(async () => {
-  const { webXRHostPanel, webXRPlugin } = await import('@fabrics/plugin-webxr')
-  registerEditorHostPanel(webXRHostPanel)
-  return [webXRPlugin]
-})
+// Réalité virtuelle : retirée à la demande de l'utilisateur le 2026-12-15 (M24 quater) ; un projet qui
+// l'avait installée garde l'identifiant dans sa liste, sans effet.
 extendPluginDiscovery(async () => [treesPlugin])
 registerEditorHostPanel(treesHostPanel)
 extendPluginDiscovery(async () => [environmentPlugin])

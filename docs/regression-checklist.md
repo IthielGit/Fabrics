@@ -277,7 +277,7 @@ comparaison côte à côte, D81).
 | Rendu WebGPU, repli WebGL2 | Auto : `viewer/src/lib/renderer-capability*` ; Nav. (deux navigateurs) |
 | Effets : occlusion ambiante, bloom, anticrénelage, contours encrés, surlignage, lumière du jour, HDRI, animation de construction | Nav. (comparaison côte à côte) |
 | Sons (`howler`) et réglage pour les couper | Nav. |
-| Navigation : perspective / orthographique, première personne, suivi de caméra, WebXR, niveaux empilés / éclatés / seuls, coupe 3D | Auto : `viewer/src/xr`, `editor/.../first-person*` ; Nav. |
+| Navigation : perspective / orthographique, première personne, suivi de caméra, niveaux empilés / éclatés / seuls, coupe 3D | Auto : `viewer/src/xr`, `editor/.../first-person*` ; Nav. |
 | Plan 2D en lecture seule (`viewer/ui`) | Auto : `packages/viewer` |
 | Parcours de découverte et aide | Nav. |
 

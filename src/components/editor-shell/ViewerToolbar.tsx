@@ -899,36 +899,6 @@ function PreviewButton() {
   )
 }
 
-function VRButton({
-  active,
-  disabled,
-  label,
-  onToggle,
-}: {
-  active: boolean
-  disabled: boolean
-  label: string
-  onToggle: () => void
-}) {
-  return (
-    <ToolbarTooltip label={label}>
-      <button
-        aria-label={label}
-        aria-pressed={active}
-        className={cn(TOOLBAR_BTN, active && 'bg-sky-500/15 text-sky-400 hover:bg-sky-500/20')}
-        disabled={disabled}
-        onClick={onToggle}
-        type="button"
-      >
-        <IconifyIcon
-          className={cn('h-4 w-4', disabled && 'animate-pulse opacity-45')}
-          icon="mdi:virtual-reality"
-        />
-      </button>
-    </ToolbarTooltip>
-  )
-}
-
 export function EditorViewerToolbarLeft() {
   return (
     <>
@@ -937,25 +907,7 @@ export function EditorViewerToolbarLeft() {
   )
 }
 
-export function EditorViewerToolbarRight({
-  onVRToggle,
-  vrButton,
-  vrActive = false,
-  vrDisabled = false,
-  vrLabel,
-}: {
-  onVRToggle?: () => void
-  vrButton?: ReactNode
-  vrActive?: boolean
-  vrDisabled?: boolean
-  vrLabel?: string
-}) {
-  const i18n = useEditorI18n()
-  const label =
-    vrLabel ??
-    (vrActive
-      ? i18n._({ id: 'app.viewerToolbar.exitVr', message: 'Exit VR' })
-      : i18n._({ id: 'app.viewerToolbar.enterVr', message: 'Enter VR' }))
+export function EditorViewerToolbarRight() {
   return (
     <div className={TOOLBAR_CONTAINER}>
       <LevelModeToggle />
@@ -964,12 +916,6 @@ export function EditorViewerToolbarRight({
       <DisplayMenu />
       <div className="my-1.5 w-px bg-border/50" />
       <WalkthroughButton />
-      {onVRToggle || vrButton
-        ? (vrButton ??
-          (onVRToggle ? (
-            <VRButton active={vrActive} disabled={vrDisabled} label={label} onToggle={onVRToggle} />
-          ) : null))
-        : null}
       <PreviewButton />
     </div>
   )

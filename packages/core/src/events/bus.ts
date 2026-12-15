@@ -412,7 +412,7 @@ type SelectionEvents = {
    * A node click accepted by an editor canvas selection path (2D or 3D) after
    * proxy routing. Hosts can react to the user's selection intent without
    * treating programmatic selection changes as canvas clicks. Part of the
-   * plugin-facing bus: the WebXR plugin listens for it.
+   * plugin-facing bus: plugins can listen for it.
    */
   'selection:canvas-node-click': AnyNode
   /**

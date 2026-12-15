@@ -105,11 +105,7 @@ export default defineConfig({
         find: /^@shell\/(.*)$/,
         replacement: `${fileURLToPath(new URL('./src/components/editor-shell/', import.meta.url))}$1`,
       },
-      // Modules d'extension (arbres, environnement, piscine, réalité virtuelle…, M19 A5, U2b) : plugins/.
-      {
-        find: /^@fabrics\/plugin-webxr\/editor$/,
-        replacement: fileURLToPath(new URL('./plugins/plugin-webxr/src/integrations/editor/index.ts', import.meta.url)),
-      },
+      // Modules d'extension (arbres, environnement, piscine…, M19 A5, U2b) : plugins/.
       {
         find: /^@fabrics\/plugin-([a-z-]+)$/,
         replacement: `${fileURLToPath(new URL('./plugins/', import.meta.url))}plugin-$1/src/index.ts`,

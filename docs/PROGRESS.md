@@ -58,6 +58,17 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-15 — M24 quater · Réalité virtuelle retirée (demande de l'utilisateur)
+
+- Retirés : le plugin `plugins/plugin-webxr`, son branchement dans l'application (`PlanWebXR.tsx`, `useWebXRInstalled.ts`,
+  `WebXRFeatureGate.tsx`, `webxrWandBindings.ts`, `buildPanelModel.ts`, qui ne servaient qu'à la VR), le bouton VR de la
+  barre de la 3D, les alias de `tsconfig.app.json` et `vite.config.ts`, le module dans `package.json`, le correctif `iwer`
+  (`patches/`), 54 textes du catalogue, la ligne de `THIRD_PARTY_NOTICES.md`.
+- Un projet qui avait installé la VR garde son identifiant (`webxr:core`) dans sa liste de modules : sans effet.
+- Laissé : le support « immersif » générique du moteur (`immersive`, `ImmersiveXRPresentationProvider`), inerte sans le
+  plugin ; les versions épinglées dans `overrides` de `package.json` (sans effet sans les paquets).
+- Build de l'application (`tsc`), lint, `check:unified`, tests ciblés OK.
+
 ### 2026-12-15 — M24 quater · Lot B Confort : fait (essai de l'utilisateur en fin de jalon)
 
 Fait par quatre agents en parallèle, relu, textes fusionnés dans `fr.po` ; un commit par tâche. Tests ciblés (212 de

@@ -58,7 +58,7 @@ fabrics/
 ├── public/                    # fichiers servis : objets 3D (items/), matières, icônes, sons, ciel, polices
 ├── baseline/                  # références anti-régression (métrés, DQE, IFC, tests des modules, gardes)
 ├── scripts/                   # check:all, gardes (check-unified.mjs), tests des modules, correctifs
-├── patches/                   # correctifs appliqués après npm install (three, three-bvh-csg, iwer)
+├── patches/                   # correctifs appliqués après npm install (three, three-bvh-csg)
 ├── tooling/                   # configurations TypeScript et Vitest communes
 ├── packages/                  # modules @fabrics/*
 │   ├── core/                  # scène (nœuds, store, systèmes), géométrie, unités (units/format.ts), défauts
@@ -861,7 +861,7 @@ sont remplacées à partir de M18 par la scène Pascal (après migration testée
 - **Monorepo** : workspaces npm (depuis M24 bis U2a ; une installation Bun séparée de M17 à U1) ;
   l'application Fabrics reste à la racine (Vite, qui lit les sources TypeScript des paquets). Versions figées
   par `package-lock.json` et les `overrides` (reprises du `bun.lock` de Pascal au lot U2a) ;
-  correctifs (`three`, `three-bvh-csg`, `iwer`, dossier `patches/`) appliqués après `npm install` par
+  correctifs (`three`, `three-bvh-csg`, dossier `patches/`) appliqués après `npm install` par
   `scripts/apply-patches.mjs` (`git apply`, sans `patch-package`). Tests des modules sous Vitest
   (`npm run test:modules`, `vitest.modules.config.ts`) et lint sous oxlint depuis le lot U3. `next/image` remplacé
   par un alias Vite ; Lingui reçoit un catalogue français.
@@ -886,7 +886,7 @@ sont remplacées à partir de M18 par la scène Pascal (après migration testée
   Visuel reste à part, habillé dans le même style. Les anciens composants d'interface de Fabrics sont
   retirés au fur et à mesure (règle anti-duplication) : jamais deux interfaces actives pour un même écran.
   **D81** : effets visuels et sonores, navigation, options de navigation et UX de Pascal gardés tels
-  quels (WebGPU et post-traitement, `howler`, `motion`, modes de caméra et de niveaux, WebXR, palette
+  quels (WebGPU et post-traitement, `howler`, `motion`, modes de caméra et de niveaux, palette
   de commandes, modes d'accrochage).
 - **Ce qui n'est pas repris** : persistance SQLite et routes serveur Next de Pascal (Supabase fait ce
   travail) ; la page de connexion de Pascal est reprise mais branchée sur Supabase Auth. Le code

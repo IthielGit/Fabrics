@@ -1623,7 +1623,8 @@ vérifier ; aucun format d'export cassé (baseline identique, ou écarts voulus 
 
 But : corriger les 14 anomalies d'interface relevées le 2026-12-15 sur le site en ligne (parcours complet de
 création de projet). Le moteur de calcul ne change pas : aucun métré existant ne doit bouger. Les plugins restent
-(choix de l'utilisateur du 2026-12-15 : retrait envisagé puis écarté).
+(choix de l'utilisateur du 2026-12-15 : retrait envisagé puis écarté), sauf la réalité virtuelle, retirée le même jour
+à sa demande.
 Ordre : lot A, lot B, puis lot C (le plus long, reportable).
 
 **Lot A — Bloquant**
@@ -1645,7 +1646,7 @@ Ordre : lot A, lot B, puis lot C (le plus long, reportable).
 - [x] **B2** Vue : trois boutons 2D · 3D · Côte à côte ; chaque groupe ne pilote que son panneau (UX-06)
 - [x] **B3** Fenêtre « Battante » par défaut pour les nouvelles fenêtres ; « Fixe » reste proposé (UX-08)
 - [x] **B4** Panneau Peinture en français : catégories et nuancier (UX-09) ; message de réalité virtuelle en
-      français, affiché seulement quand on demande la VR (UX-10)
+      français, affiché seulement quand on demande la VR (UX-10) — VR ensuite retirée de Fabrics (demande de l'utilisateur du 2026-12-15) : UX-10 sans objet
 - [x] **B5** Aide des raccourcis derrière un bouton « ? », une seule fois en vue scindée, position mémorisée (UX-11)
 - [x] **B6** Métrés, tableau Murs : colonne Nom lisible (largeur adaptée, infobulle, nom complet à l'export) (UX-12)
 - [x] **B7** Nom demandé à la création d'un projet (le nom de fichier d'export le reprend déjà) ; revérifier la

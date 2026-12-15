@@ -90,7 +90,7 @@ tournent sous Vitest (`npm run test:modules`) et le lint sous oxlint.
 
 Depuis le 2026-12-05 (M24 bis, lot U2a), **une seule installation** suffit : `npm install` installe
 aussi les modules (`packages/*`, `plugins/*`) et applique
-les correctifs de `patches/` (`three`, `three-bvh-csg`, `iwer`) par `node scripts/apply-patches.mjs`.
+les correctifs de `patches/` (`three`, `three-bvh-csg`) par `node scripts/apply-patches.mjs`.
 Il n'y a plus de `npm run install:pascal` ni de `npm run build:pascal` : `npm run dev` lit directement le
 code source des modules (une modification est prise en compte au rechargement, sans `--force`), et
 `npm run build` compile les modules avec le reste.

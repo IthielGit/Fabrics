@@ -35,9 +35,7 @@
       "@fabrics/editor/*": ["./src/editor-host/editor-types.d.ts"],
       "@fabrics/nodes": ["./packages/nodes/dist/index.d.ts"],
       "@fabrics/plugin-*": ["./src/editor-host/plugin-types.d.ts"],
-      "@shell/*": ["./src/editor-host/shell-types.d.ts"],
-      "@fabrics/plugin-webxr": ["./src/editor-host/plugin-types.d.ts"],
-      "@fabrics/plugin-webxr/editor": ["./src/editor-host/plugin-types.d.ts"]
+      "@shell/*": ["./src/editor-host/shell-types.d.ts"]
     }
   },
   "include": ["src"],
