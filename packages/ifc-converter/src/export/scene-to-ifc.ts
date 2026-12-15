@@ -1011,7 +1011,11 @@ export function buildIfcExport(input: IfcExportInput): IfcExportResult {
       model.propertySet(
         wall.id,
         'Pset_WallCommon',
-        [['IsExternal', isExternal === undefined ? null : bool(isExternal)]],
+        [
+          ['IsExternal', isExternal === undefined ? null : bool(isExternal)],
+          // Porteur ou cloison, quand l'utilisateur l'a dit (M24 ter, C2).
+          ['LoadBearing', typeof wall.loadBearing === 'boolean' ? bool(wall.loadBearing) : null],
+        ],
         [wallRef],
       )
 

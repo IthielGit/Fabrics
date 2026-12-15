@@ -116,3 +116,19 @@ describe('mur témoin du gate G4', () => {
     expect(ifc).toMatch(/IFCPROPERTYSINGLEVALUE\('QuantityRules',\$,IFCLABEL\('geo-2026\.1'\)/)
   })
 })
+
+describe('porteurs et cloisons dans l’IFC (M24 ter, C2)', () => {
+  it('Pset_WallCommon.LoadBearing : vrai pour les murs extérieurs, faux pour les cloisons de l’exemple', () => {
+    const { scene } = viaScene(createExamplePlanProject(NOW).document)
+    const { ifc } = buildFabricsIfc(scene, { projectName: 'Exemple', labels: LABELS })
+    const values = [...ifc.matchAll(/IFCPROPERTYSINGLEVALUE\('LoadBearing',\$,IFCBOOLEAN\(\.([TF])\.\)/g)].map((m) => m[1])
+    expect(values.filter((v) => v === 'T').length).toBeGreaterThan(0)
+    expect(values.filter((v) => v === 'F').length).toBeGreaterThan(0)
+  })
+
+  it('rôle non précisé : aucune valeur écrite (jamais devinée)', () => {
+    const { scene } = viaScene(house01())
+    const { ifc } = buildFabricsIfc(scene, { projectName: 'H1', labels: LABELS })
+    expect(ifc).not.toContain("'LoadBearing'")
+  })
+})

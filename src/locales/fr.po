@@ -8934,6 +8934,15 @@ msgstr "Niveaux"
 msgid "fabrics.export.failed"
 msgstr "L’export a échoué. Essayez une résolution plus basse, puis recommencez."
 
+msgid "fabrics.export.preview.hint"
+msgstr "La vue 3D n'est pas exportée : c'est toujours le plan 2D du niveau affiché, avec sa cotation. Changez de niveau dans l'éditeur pour en exporter un autre."
+
+msgid "fabrics.export.preview.sheet"
+msgstr "Aperçu de la feuille"
+
+msgid "fabrics.export.preview.title"
+msgstr "Exporté : plan 2D du niveau « {level} »"
+
 msgid "fabrics.export.revision"
 msgstr "Indice de révision"
 
@@ -27653,6 +27662,18 @@ msgstr "Voir le code"
 
 msgid "node.wall.panel.wall"
 msgstr "Mur"
+
+msgid "node.wall.panel.loadBearing"
+msgstr "Porteur"
+
+msgid "node.wall.panel.partition"
+msgstr "Cloison"
+
+msgid "node.wall.panel.roleUnset"
+msgstr "Non précisé"
+
+msgid "node.wall.panel.structuralRole"
+msgstr "Rôle du mur"
 
 msgid "node.wall.panel.wallType"
 msgstr "Type de mur"

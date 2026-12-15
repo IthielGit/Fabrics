@@ -111,6 +111,8 @@ export type WallFloorplanLevelData = {
 // Curved walls are skipped: the offset miter is a straight-line construction
 // and a curved wall's layers would need arc offsets. Stated plainly rather
 // than approximated — a curved wall draws exactly as it does today.
+const WALL_FILL_LOAD_BEARING = '#111827'
+const WALL_FILL_PARTITION = '#cbd5e1'
 const LAYER_LINE_STROKE = '#1f2937'
 const LAYER_LINE_WIDTH_DOCUMENT = 0.008
 const LAYER_LINE_WIDTH_EDIT = 0.006
@@ -348,12 +350,18 @@ export function buildWallFloorplan(node: WallNode, ctx: GeometryContext): Floorp
         : '#1f2937'
   // A railing is an outline round its posts, with no poché.
   const railing = isRailingWall(node)
+  // Porteur ou cloison (M24 ter, C2) : porteur en plein foncé, cloison en gris clair ; sans rôle précisé,
+  // le gris d'avant.
   const fill =
     node.wallType === 'curtain' || railing
       ? 'transparent'
       : showSelectedChrome
         ? '#ffffff'
-        : '#374151'
+        : node.loadBearing === true
+          ? WALL_FILL_LOAD_BEARING
+          : node.loadBearing === false
+            ? WALL_FILL_PARTITION
+            : '#374151'
 
   const children: FloorplanGeometry[] = [
     {

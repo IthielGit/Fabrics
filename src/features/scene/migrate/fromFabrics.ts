@@ -285,6 +285,7 @@ export function fabricsToScene(doc: FabricsDocument): FabricsToSceneResult {
             end,
             thickness: mmToM(el.thickness),
             height: mmToM(el.height),
+            ...(el.loadBearing === undefined ? {} : { loadBearing: el.loadBearing }),
             children: [],
             metadata: meta(defined({ props, segment: index, degenerate })),
           }),

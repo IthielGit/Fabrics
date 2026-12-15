@@ -68,13 +68,14 @@ export function buildExampleElements({ levels, thickness, height }: ExampleBuild
   const [ground, upper] = levels
   const wall = (name: string, points: number[]) => createWallElement(name, points, thickness, height)
   // Cloisons en brique (M24 ter A4) : le projet d'exemple s'ouvre sans « mur sans matériau » à vérifier.
-  const partition = (points: number[]): WallElement => ({ ...wall(t('examplePlan.partition'), points), material: 'brick' })
+  // Rôles précisés (M24 ter C2) : murs extérieurs porteurs, cloisons non porteuses, dessinés à part.
+  const partition = (points: number[]): WallElement => ({ ...wall(t('examplePlan.partition'), points), material: 'brick', loadBearing: false })
   const outline = [X0, Y0, X1, Y0, X1, Y1, X0, Y1, X0, Y0]
   const names = new Map<string, number>()
   const onLevel = (levelId: string, elements: CanvasElement[]) => elements.map((el) => ({ ...el, levelId }))
 
   // --- Rez-de-chaussée ---------------------------------------------------------------------
-  const outer0: WallElement = { ...wall(t('examplePlan.outerWall'), outline), material: 'masonry' }
+  const outer0: WallElement = { ...wall(t('examplePlan.outerWall'), outline), material: 'masonry', loadBearing: true }
   const split0 = partition([MID_X, Y0, MID_X, Y1])
   const kitchenWall = partition([MID_X, MID_Y, X1, MID_Y])
   const wcWall = partition([FOOT_X, MID_Y, FOOT_X, Y1])
@@ -146,7 +147,7 @@ export function buildExampleElements({ levels, thickness, height }: ExampleBuild
   )
 
   // --- Étage -------------------------------------------------------------------------------
-  const outer1: WallElement = { ...wall(t('examplePlan.outerWall'), outline), material: 'masonry' }
+  const outer1: WallElement = { ...wall(t('examplePlan.outerWall'), outline), material: 'masonry', loadBearing: true }
   const split1 = partition([MID_X, Y0, MID_X, Y1])
   const left1 = partition([X0, MID_Y, MID_X, MID_Y]) // sépare les deux chambres
   const right1 = partition([MID_X, MID_Y, X1, MID_Y])

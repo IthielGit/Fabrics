@@ -339,6 +339,35 @@ export default function WallPanel() {
         />
       </PanelSection>
       {node.wallType !== 'curtain' && !railing && (
+        // Porteur ou cloison (M24 ter, C2) : dit par l'utilisateur, jamais deviné ; exporté en IFC.
+        <PanelSection
+          title={i18n._({ id: 'node.wall.panel.structuralRole', message: 'Structural role' })}
+        >
+          <SegmentedControl
+            onChange={(role) =>
+              handleUpdate({
+                loadBearing: role === 'bearing' ? true : role === 'partition' ? false : undefined,
+              })
+            }
+            options={[
+              {
+                label: i18n._({ id: 'node.wall.panel.loadBearing', message: 'Load-bearing' }),
+                value: 'bearing',
+              },
+              {
+                label: i18n._({ id: 'node.wall.panel.partition', message: 'Partition' }),
+                value: 'partition',
+              },
+              {
+                label: i18n._({ id: 'node.wall.panel.roleUnset', message: 'Not stated' }),
+                value: 'unset',
+              },
+            ]}
+            value={node.loadBearing === true ? 'bearing' : node.loadBearing === false ? 'partition' : 'unset'}
+          />
+        </PanelSection>
+      )}
+      {node.wallType !== 'curtain' && !railing && (
         <WallAssemblySection node={node} onUpdate={handleUpdate} unit={unit} />
       )}
       <PanelSection title={i18n._({ id: 'node.wall.panel.dimensions', message: 'Dimensions' })}>

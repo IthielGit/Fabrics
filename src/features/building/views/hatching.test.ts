@@ -179,3 +179,24 @@ describe('hachures dans les plans de niveau', () => {
     expect(moved[2] - firstHatch[2]).toBeCloseTo(second.x)
   })
 })
+
+describe('porteurs et cloisons sur le plan (M24 ter, C2)', () => {
+  const fillsOf = (loadBearing: boolean | undefined) => {
+    const wall = { ...wallOn(ground, [0, 0, 4000, 0], 'brick'), ...(loadBearing === undefined ? {} : { loadBearing }) }
+    const drawing = levelPlanDrawing(buildBuildingModel({ elements: [wall], levels: [ground] }), ground, 100)!
+    return drawing.polygons.filter((p) => p.category === 'walls').map((p) => p.fill)
+  }
+
+  it('porteur en noir plein, même avec un matériau', () => {
+    expect(fillsOf(true)).toEqual(['black'])
+  })
+
+  it('cloison en gris clair', () => {
+    expect(fillsOf(false)).toEqual(['light'])
+  })
+
+  it('rôle non précisé : la hachure de son matériau, comme avant', () => {
+    expect(fillsOf(undefined)).not.toContain('black')
+    expect(fillsOf(undefined)).not.toContain('light')
+  })
+})

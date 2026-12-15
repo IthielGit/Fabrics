@@ -24,6 +24,8 @@ export interface WallPiece {
   rotationY: number
   /** Matériau du mur (hachure en coupe) ; absent : rendu neutre. */
   material?: WallMaterial
+  /** Mur porteur (true) ou cloison (false), M24 ter C2 ; absent : non précisé. */
+  loadBearing?: boolean
 }
 
 /** Forme d'un volume d'objet : la boîte est la règle, les formes rondes servent aux objets ronds. */

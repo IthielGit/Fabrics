@@ -266,6 +266,9 @@ export const WallNode = BaseNode.extend({
   id: objectId('wall'),
   type: nodeType('wall'),
   wallType: z.enum(['standard', 'curtain', 'railing']).optional(),
+  // Structural role (M24 ter, C2): true = load-bearing, false = partition, absent = not stated.
+  // Drawn apart on the plan and exported to IFC as `Pset_WallCommon.LoadBearing`. Never guessed.
+  loadBearing: z.boolean().optional(),
   curtainWall: CurtainWallConfig.optional(),
   // How a railing wall's guard is built — see RailingWallConfig.
   railing: RailingWallConfig.optional(),

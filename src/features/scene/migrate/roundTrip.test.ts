@@ -13,7 +13,7 @@ function everyTypeDocument(): FabricsDocument {
   const L0 = 'lvl-0'
   const L1 = 'lvl-1'
   const elements: CanvasElement[] = [
-    { ...BASE, id: 'w1', type: 'wall', name: 'Mur 1', levelId: L0, points: [100, 100, 7900.5, 100, 7900.5, 9900, 100, 9900], thickness: 200, height: 3000, fill: '#ccc', material: 'brick' },
+    { ...BASE, id: 'w1', type: 'wall', name: 'Mur 1', levelId: L0, points: [100, 100, 7900.5, 100, 7900.5, 9900, 100, 9900], thickness: 200, height: 3000, fill: '#ccc', material: 'brick', loadBearing: true },
     { ...BASE, id: 'w2', type: 'wall', name: 'Cloison', levelId: L1, points: [0, 0, 3333.333333, 1234.567891], thickness: 70, height: 2575, fill: '#ddd', locked: true },
     { ...BASE, id: 'w3', type: 'wall', name: 'Point', levelId: L0, points: [50, 50], thickness: 100, height: 2500, fill: '#eee' },
     { ...BASE, id: 'o1', type: 'opening', name: 'P01', levelId: L0, kind: 'door', style: 'double', wallId: 'w1', segmentIndex: 0, offset: 2200, width: 1000, height: 2155, sillHeight: 0, hinge: 'end', side: 'right' },

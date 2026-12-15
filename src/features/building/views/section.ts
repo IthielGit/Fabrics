@@ -50,6 +50,8 @@ export interface Prism {
   levelId: string
   /** Matériau d'un mur : hachure de la matière coupée. */
   material?: WallMaterial
+  /** Mur porteur (true) ou cloison (false), M24 ter C2 ; absent : non précisé. */
+  loadBearing?: boolean
 }
 
 /** Contour d'une boîte orientée (morceau de mur, marche, cheminée), dans le plan. */
@@ -85,6 +87,7 @@ export function prismsOf(model: BuildingModel): Prism[] {
         sourceId: piece.sourceId,
         levelId: piece.levelId,
         ...(kind === 'wall' && piece.material ? { material: piece.material } : {}),
+        ...(kind === 'wall' && piece.loadBearing !== undefined ? { loadBearing: piece.loadBearing } : {}),
       })
     }
   }

@@ -80,6 +80,12 @@ function wallLayersOf(node: SceneNodeData): { layers?: WallLayer[] } {
  * (`core`, sinon la première couche `structure`). Sur les plans, un mur coupé avec un matériau est
  * hachuré selon ce matériau ; sans composition ou matériau reconnu : rien (noir plein, D20-2).
  */
+/** Porteur ou cloison d'un mur (M24 ter, C2) : la valeur du premier tronçon qui la donne ; rien sinon. */
+export function loadBearingOf(segments: readonly object[]): { loadBearing?: boolean } {
+  const stated = segments.map((s) => (s as { loadBearing?: unknown }).loadBearing).find((v) => typeof v === 'boolean')
+  return typeof stated === 'boolean' ? { loadBearing: stated } : {}
+}
+
 export function wallMaterialOfAssembly(assembly: unknown): { material?: WallMaterial } {
   const layers = (assembly as { layers?: { role?: string; core?: boolean; material?: string }[] } | undefined)?.layers ?? []
   const core = layers.find((l) => l.core) ?? layers.find((l) => l.role === 'structure')
@@ -301,6 +307,8 @@ export function readPlan(scene: PlanScene): FabricsDocument {
       ...(meta.props as { fill: string; material?: WallElement['material'] }),
       ...wallLayersOf(first),
       ...((meta.props as { material?: unknown }).material ? {} : wallMaterialOfAssembly(first.assembly)),
+      // Porteur ou cloison (C2) : le premier tronçon qui le dit.
+      ...loadBearingOf(segments.map((s) => s.node)),
     }
     elements.push({ order: meta.order, element: wall })
   }

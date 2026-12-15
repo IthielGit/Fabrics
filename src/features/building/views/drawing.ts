@@ -370,6 +370,14 @@ export function levelPlanDrawing(
   const polygons: DrawPolygon[] = items.map(({ prism, role }, index) => {
     const points = prism.rings[0].map((pt) => [pt.x - minX + margin, pt.y - minY + margin] as [number, number])
     if (role === 'cut') cutIndices.push(index)
+    // Porteur ou cloison (M24 ter, C2) : le porteur en noir plein, la cloison en gris clair cerné d'un trait
+    // fin, quel que soit son matériau. Un mur sans rôle précisé garde le rendu de son matériau.
+    if (role === 'cut' && prism.kind === 'wall' && prism.loadBearing === true) {
+      return { points, fill: 'black', edges: points.map(() => false), layer: 0, category: 'walls' }
+    }
+    if (role === 'cut' && prism.kind === 'wall' && prism.loadBearing === false) {
+      return { points, fill: 'light', layer: 0, category: 'walls' }
+    }
     if (role === 'cut' && prism.material) {
       // Mur coupé avec un matériau : blanc hachuré, cerné de son contour sans coutures.
       hatchedIndices.push(index)

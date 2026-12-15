@@ -188,6 +188,9 @@ export interface WallElement extends BaseElement {
   // Couches (M19 B3) : composition du mur dans Fabrics, de la face de référence vers l'intérieur. Lues
   // dans la scène, jamais écrites depuis ce document (la scène est la seule source, D79).
   layers?: WallLayer[];
+  // Mur porteur (true) ou cloison (false), M24 ter C2. Absent : non précisé (jamais deviné). Lu dans la
+  // scène ; dessiné à part sur les plans et exporté en IFC.
+  loadBearing?: boolean;
 }
 
 // Couche d'un mur (M19 B3), d'après `AssemblyLayer` de Fabrics ; épaisseur en mm.
