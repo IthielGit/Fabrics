@@ -31,6 +31,7 @@ import { VERSION_FILE_SUFFIX, type MetresFormat, type MetresScope, type MetresVe
 import ExportProgressBar from './ExportProgressBar'
 import { suggestPdfPerLevel } from '../../features/export/levelFiles'
 import { useActivePlanLevelId } from '../../editor-host/planLevel'
+import ExportPreview from './ExportPreview'
 import { DEFAULT_SHEET_SET } from '../../features/sheets/sheetSet'
 
 /** Fenêtre « Exporter » : PNG, JPG, PDF et, pour un plan, CSV des métrés. */
@@ -71,10 +72,11 @@ function ExportForm({
   const activeLevelId = useActivePlanLevelId()
 
   // Un plan s'exporte niveau par niveau : le dessin du niveau affiché. Le CSV couvre tout le bâtiment.
-  const extent = useMemo(() => {
-    const drawing = isPlan ? (planDrawing?.() ?? null) : null
-    return drawing ? { x: 0, y: 0, width: drawing.width, height: drawing.height } : null
-  }, [isPlan, planDrawing])
+  const previewDrawing = useMemo(() => (isPlan ? (planDrawing?.() ?? null) : null), [isPlan, planDrawing])
+  const extent = useMemo(
+    () => (previewDrawing ? { x: 0, y: 0, width: previewDrawing.width, height: previewDrawing.height } : null),
+    [previewDrawing],
+  )
   const measurements = useMemo(
     () => computeBuildingMeasurements({ elements: document?.elements ?? [], levels: document?.levels, sceneQuantities: document?.sceneQuantities }),
     [document?.elements, document?.levels, document?.sceneQuantities],
@@ -511,6 +513,15 @@ function ExportForm({
               <p className="text-xs text-slate-500">{t('export.revisionHint')}</p>
             </div>
           </>
+        )}
+
+        {/* C6 : ce qui sera produit (le plan 2D du niveau affiché, jamais la vue 3D) et son aperçu. */}
+        {isPlan && previewDrawing && (type === 'png' || type === 'jpg' || type === 'pdf') && (
+          <ExportPreview
+            drawing={previewDrawing}
+            levelName={document?.levels?.find((l) => l.id === activeLevelId)?.name ?? ''}
+            page={type === 'pdf' && planPlacement ? { sheet: sheetSize(sheet, orientation), rect: planPlacement.rect } : null}
+          />
         )}
 
         {emptyMessage === null && (
