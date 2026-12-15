@@ -1640,16 +1640,16 @@ Ordre : lot A, lot B, puis lot C (le plus long, reportable).
       dernier état de chaque projet ; « Synchronisé il y a 2 s » non fait)
 
 **Lot B — Confort**
-- [ ] **B1** Échap désarme l'outil sans fermer le panneau ; ouvrir Construire n'arme aucun outil (UX-04, UX-05 ;
+- [x] **B1** Échap désarme l'outil sans fermer le panneau ; ouvrir Construire n'arme aucun outil (UX-04, UX-05 ;
       revérifier d'abord UX-04, réglé en M24 ter B6)
-- [ ] **B2** Vue : trois boutons 2D · 3D · Côte à côte ; chaque groupe ne pilote que son panneau (UX-06)
-- [ ] **B3** Fenêtre « Battante » par défaut pour les nouvelles fenêtres ; « Fixe » reste proposé (UX-08)
-- [ ] **B4** Panneau Peinture en français : catégories et nuancier (UX-09) ; message de réalité virtuelle en
+- [x] **B2** Vue : trois boutons 2D · 3D · Côte à côte ; chaque groupe ne pilote que son panneau (UX-06)
+- [x] **B3** Fenêtre « Battante » par défaut pour les nouvelles fenêtres ; « Fixe » reste proposé (UX-08)
+- [x] **B4** Panneau Peinture en français : catégories et nuancier (UX-09) ; message de réalité virtuelle en
       français, affiché seulement quand on demande la VR (UX-10)
-- [ ] **B5** Aide des raccourcis derrière un bouton « ? », une seule fois en vue scindée, position mémorisée (UX-11)
-- [ ] **B6** Métrés, tableau Murs : colonne Nom lisible (largeur adaptée, infobulle, nom complet à l'export) (UX-12)
-- [ ] **B7** Nom demandé à la création d'un projet (le nom de fichier d'export le reprend déjà) ; revérifier la
-      raison affichée des ×2 / ×3 (réglée en M24 ter B7) (UX-13, UX-14)
+- [x] **B5** Aide des raccourcis derrière un bouton « ? », une seule fois en vue scindée, position mémorisée (UX-11)
+- [x] **B6** Métrés, tableau Murs : colonne Nom lisible (largeur adaptée, infobulle, nom complet à l'export) (UX-12)
+- [x] **B7** Nom demandé à la création d'un projet (le nom de fichier d'export le reprend déjà) ; revérifier la
+      raison affichée des ×2 / ×3 (réglée en M24 ter B7) (UX-13, UX-14) — lot B fait le 2026-12-15 (voir le journal)
 
 **Lot C — Vignettes (reportable)**
 - [ ] **C1** Une vignette pour chaque style de porte (12) et chaque type de fenêtre (20), libellé dessous (UX-07)

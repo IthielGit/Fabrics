@@ -58,6 +58,27 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-15 — M24 quater · Lot B Confort : fait (essai de l'utilisateur en fin de jalon)
+
+Fait par quatre agents en parallèle, relu, textes fusionnés dans `fr.po` ; un commit par tâche. Tests ciblés (212 de
+l'application, 333 des modules), build, lint et `check:unified` OK.
+- **B1** (UX-04, UX-05) : Échap fermait le panneau quand le focus restait sur la tuile cliquée (écouteur de
+  `editor-layout-v2.tsx`) ; désormais un outil armé n'est jamais fermé par Échap (`panel-escape.ts`, testé). Construire
+  armait le Rectangle à chaque ouverture (`BuildTab.tsx`) : retiré. Exception gardée : la Peinture, dont l'outil est le panneau.
+- **B2** (UX-06) : groupe « Vue 2D | 3D | Côte à côte » dans la barre des vues ; 2D et 3D donnent toujours une vue seule,
+  un panneau ne permute plus l'autre (`view-layout.ts`, testé). `\` ouvre et ferme toujours le côte à côte.
+- **B3** (UX-08) : nouvelle fenêtre « battante » (outil de pose) ; une fenêtre enregistrée sans type reste « fixe ».
+  Non changé : défaut « fixe » des opérations de l'assistant (`wall-openings.ts`), lié aux fixtures : à décider.
+- **B4** (UX-09, UX-10) : Peinture traduite à l'affichage (138 matériaux, 17 catégories, 4 origines ; noms enregistrés
+  inchangés). VR : textes en français, message d'indisponibilité seulement après un clic sur le bouton VR. Restent en
+  anglais : l'interface dans le casque et la description du plugin.
+- **B5** (UX-11) : une seule aide « Commandes de la vue » derrière un bouton « ? » (en bas à droite), fermée par défaut,
+  déplaçable, état et position mémorisés.
+- **B6** (UX-12) : noms des murs, pièces et plafonds complets (retour à la ligne, infobulle) ; Excel et CSV étaient déjà
+  complets ; le PDF coupe encore (Idée « PDF des tableaux »).
+- **B7** (UX-13, UX-14) : « Nouveau plan » et « Nouveau visuel » demandent un nom (vide : nom daté). ×2 / ×3 grisés :
+  cadenas et note visible (limite de taille d'image du navigateur, pas une offre payante).
+
 ### 2026-12-15 — M24 quater · A3 Témoin de sauvegarde : fait (essai de l'utilisateur connecté en fin de jalon) — lot A terminé
 
 - Cause (UX-03) : le « Hors ligne, modifications gardées » orange venait du témoin du direct (collaboration), pas de
