@@ -3,6 +3,11 @@
 import { getMaterialSwatch, type MaterialTarget, toLibraryMaterialRef, useEditorI18n } from '@fabrics/core'
 import { Plus } from 'lucide-react'
 import { useMaterialCatalogModel } from '../../../lib/material-catalog-model'
+import {
+  materialCategoryLabel,
+  materialItemLabel,
+  materialSourceLabel,
+} from '../../../lib/material-label'
 import { materialSwatchStyle } from '../../../lib/material-swatch-style'
 import { triggerSFX } from '../../../lib/sfx-bus'
 
@@ -17,10 +22,6 @@ export type MaterialPickerProps = {
   onCreateMaterialRequest?: () => void
   /** Whether switching category tabs selects the tab's first material (paint mode does). */
   selectOnCategoryChange?: boolean
-}
-
-function getCategoryLabel(category: string) {
-  return category.charAt(0).toUpperCase() + category.slice(1)
 }
 
 /**
@@ -72,7 +73,7 @@ export function MaterialPicker({
             }}
             type="button"
           >
-            {getCategoryLabel(category)}
+            {materialCategoryLabel(category, i18n)}
           </button>
         ))}
       </div>
@@ -95,7 +96,7 @@ export function MaterialPicker({
             onMouseEnter={() => triggerSFX('sfx:menu-hover')}
             type="button"
           >
-            {filter.label}
+            {materialSourceLabel(filter.id, filter.label, i18n)}
           </button>
         ))}
       </div>
@@ -124,6 +125,7 @@ export function MaterialPicker({
         ) : null}
         {catalogItems.map((item) => {
           const isSelected = selectedMaterialPreset === toLibraryMaterialRef(item.id)
+          const label = materialItemLabel(item, i18n)
           return (
             <button
               className={`group relative flex flex-col gap-1.5 rounded-xl p-1.5 transition-colors hover:cursor-pointer hover:bg-sidebar-accent ${
@@ -138,13 +140,13 @@ export function MaterialPicker({
               type="button"
             >
               <div
-                aria-label={item.label}
+                aria-label={label}
                 className="relative aspect-square w-full overflow-hidden rounded-lg"
                 role="img"
                 style={materialSwatchStyle(getMaterialSwatch(item))}
               />
               <span className="truncate px-0.5 text-left font-medium text-[11px] text-muted-foreground group-hover:text-foreground">
-                {item.label}
+                {label}
               </span>
             </button>
           )

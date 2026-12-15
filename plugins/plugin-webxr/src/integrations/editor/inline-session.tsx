@@ -1,5 +1,6 @@
 'use client'
 
+import { useEditorI18n } from '@fabrics/core'
 import { useEditor } from '@fabrics/editor'
 import { BATCHED_LAYER, OVERLAY_LAYER, useViewer, ZONE_LAYER } from '@fabrics/viewer'
 import { RectangleGoggles, Orbit, PersonStanding, RotateCcw } from 'lucide-react'
@@ -88,17 +89,28 @@ export function FabricsWebXRButton({
   const inputLocked = useXRPlayerMode((state) => state.inputLocked)
   const transitionPhase = useXRPlayerMode((state) => state.transitionPhase)
   const entryMessage = useXRPlayerMode((state) => state.entryMessage)
+  const i18n = useEditorI18n()
   const active = !!feature.session
-  const label = active ? 'Exit VR' : feature.entering ? 'Entering VR' : 'Enter VR'
+  const label = active
+    ? i18n._({ id: 'editor.webxr.exit', message: 'Exit VR' })
+    : feature.entering
+      ? i18n._({ id: 'editor.webxr.entering', message: 'Entering VR…' })
+      : i18n._({ id: 'editor.webxr.enter', message: 'Enter VR' })
+  // Le bouton reste cliquable quand la VR est impossible : c'est ce clic, et lui seul, qui
+  // affiche pourquoi (M24 quater B4, UX-10).
+  const canRequest = feature.ready || feature.unavailable || feature.runtime.status === 'error'
   return (
     <>
       <button
         aria-label={label}
         aria-pressed={active}
         className={className}
-        disabled={!feature.ready || feature.entering}
+        disabled={!canRequest || feature.entering}
         onClick={() => void (active ? feature.exit() : feature.enter())}
-        title={feature.error ?? (feature.ready ? label : 'Preparing VR')}
+        title={
+          feature.error ??
+          (canRequest ? label : i18n._({ id: 'editor.webxr.preparing', message: 'Preparing VR' }))
+        }
         type="button"
       >
         <RectangleGoggles className="h-4 w-4" />
@@ -106,7 +118,15 @@ export function FabricsWebXRButton({
       {active && (
         <>
           <button
-            aria-label={entryRequested ? (entryPlaced ? 'Enter placed target' : 'Place target in VR first') : `Switch to ${mode === XR_PLAYER_MODES.GOD ? 'Human' : 'God'} mode`}
+            aria-label={
+              entryRequested
+                ? entryPlaced
+                  ? i18n._({ id: 'editor.webxr.entry.enterPlaced', message: 'Enter placed target' })
+                  : i18n._({ id: 'editor.webxr.entry.placeFirst', message: 'Place target in VR first' })
+                : mode === XR_PLAYER_MODES.GOD
+                  ? i18n._({ id: 'editor.webxr.mode.switchToHuman', message: 'Switch to Human mode' })
+                  : i18n._({ id: 'editor.webxr.mode.switchToGod', message: 'Switch to God mode' })
+            }
             disabled={inputLocked || (entryRequested && !entryPlaced)}
             className={className}
             onClick={toggleXRPlayerMode}
@@ -119,14 +139,14 @@ export function FabricsWebXRButton({
             )}
           </button>
           {entryRequested && <>
-            <span role="status">{entryMessage ?? 'Choose a safe floor in VR'}</span>
-            <button disabled={inputLocked} className={className} onClick={() => useXRPlayerMode.getState().retargetEntry()} type="button">{entryPlaced ? 'Replace target' : 'Retarget entry'}</button>
-            <button disabled={inputLocked} className={className} onClick={() => useXRPlayerMode.getState().cancelEntry()} type="button">Cancel entry</button>
+            <span role="status">{entryMessage ?? i18n._({ id: 'editor.webxr.entry.chooseFloor', message: 'Choose a safe floor in VR' })}</span>
+            <button disabled={inputLocked} className={className} onClick={() => useXRPlayerMode.getState().retargetEntry()} type="button">{entryPlaced ? i18n._({ id: 'editor.webxr.entry.replace', message: 'Replace target' }) : i18n._({ id: 'editor.webxr.entry.retarget', message: 'Retarget entry' })}</button>
+            <button disabled={inputLocked} className={className} onClick={() => useXRPlayerMode.getState().cancelEntry()} type="button">{i18n._({ id: 'editor.webxr.entry.cancel', message: 'Cancel entry' })}</button>
           </>}
-          {inputLocked && <span role="status" data-xr-transition-phase={transitionPhase}>{transitionPhase === 'rearm' ? 'Release grips, pinches and buttons; center sticks to continue.' : `Switching mode (${transitionPhase})…`}</span>}
+          {inputLocked && <span role="status" data-xr-transition-phase={transitionPhase}>{transitionPhase === 'rearm' ? i18n._({ id: 'editor.webxr.transition.rearm', message: 'Release grips, pinches and buttons; center sticks to continue.' }) : i18n._({ id: 'editor.webxr.transition.switching', message: 'Switching mode…' })}</span>}
           {mode === XR_PLAYER_MODES.GOD && (
             <button
-              aria-label="Reset God view"
+              aria-label={i18n._({ id: 'editor.webxr.mode.resetGod', message: 'Reset God view' })}
               disabled={inputLocked}
               className={className}
               onClick={requestGodScaleReset}

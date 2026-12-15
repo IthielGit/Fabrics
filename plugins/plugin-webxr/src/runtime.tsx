@@ -1,6 +1,6 @@
 'use client'
 
-import { useScene } from '@fabrics/core'
+import { defaultI18n, useScene } from '@fabrics/core'
 import { createXRStore, type XRStore, type XRStoreOptions } from '@react-three/xr'
 import type { XRDevice } from 'iwer'
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
@@ -230,7 +230,13 @@ export function useWebXRRuntime(enabled: boolean): WebXRRuntimeState {
       .catch((error: unknown) => {
         if (cancelled) return
         setRuntime({
-          message: error instanceof Error ? error.message : 'Could not initialize WebXR',
+          message:
+            error instanceof Error
+              ? error.message
+              : defaultI18n._({
+                  id: 'editor.webxr.couldNotInitialize',
+                  message: 'Could not initialize WebXR',
+                }),
           status: 'error',
         })
       })
@@ -245,7 +251,10 @@ export function useWebXRRuntime(enabled: boolean): WebXRRuntimeState {
 }
 
 export async function requestWebXRSession(store: WebXRStore): Promise<XRSession> {
-  if (!navigator.xr) throw new Error('Immersive VR is unavailable')
+  if (!navigator.xr)
+    throw new Error(
+      defaultI18n._({ id: 'editor.webxr.unavailable', message: 'Immersive VR is unavailable' }),
+    )
 
   const domOverlayRoot = store.getState().domOverlayRoot
   return navigator.xr.requestSession('immersive-vr', {
@@ -331,7 +340,12 @@ export function useWebXRFeature(createStore: WebXRStoreFactory = createWebXRStor
     try {
       const runtimeSource = await prepareXRPlatform()
       if (runtimeSource === 'unsupported') {
-        throw new Error('Immersive VR is unavailable. Connect a headset and enable WebXR.')
+        throw new Error(
+          defaultI18n._({
+            id: 'editor.webxr.unavailableEnable',
+            message: 'Immersive VR is unavailable. Connect a headset and enable WebXR.',
+          }),
+        )
       }
       const nextSession = await requestWebXRSession(store)
       if (runtimeSource === 'emulated') {
@@ -344,7 +358,11 @@ export function useWebXRFeature(createStore: WebXRStoreFactory = createWebXRStor
       setStatus('active')
     } catch (cause) {
       setStatus('error')
-      setError(cause instanceof Error ? cause.message : 'Could not enter immersive VR.')
+      setError(
+        cause instanceof Error
+          ? cause.message
+          : defaultI18n._({ id: 'editor.webxr.couldNotEnter', message: 'Could not enter VR' }),
+      )
     }
   }, [enabled, session, status, store])
 

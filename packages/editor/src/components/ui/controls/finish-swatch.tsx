@@ -13,6 +13,7 @@ import {
 } from '@fabrics/core'
 import { useState } from 'react'
 import { materialSwatchStyle } from '../../../lib/material-swatch-style'
+import { materialItemLabel } from '../../../lib/material-label'
 import { Popover, PopoverContent, PopoverTrigger } from '@fabrics/viewer/ui'
 import { MaterialPicker } from './material-picker'
 
@@ -38,7 +39,7 @@ function describe(
   if (library) {
     const swatch = getMaterialSwatch(library)
     return {
-      label: library.label,
+      label: materialItemLabel(library, i18n),
       color: swatch.color,
       image: swatch.imageUrl,
       tinted: swatch.tinted,

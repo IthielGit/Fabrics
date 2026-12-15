@@ -1,5 +1,6 @@
 'use client'
 
+import { useEditorI18n } from '@fabrics/core'
 import type { ComponentType, ReactNode } from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -66,6 +67,7 @@ export function createWebXRViewerSession(
 
 export function useWebXRSession(qualityPreset: XRQualityPreset = 'balanced') {
   const runtime = useWebXRRuntime(true)
+  const i18n = useEditorI18n()
   const [session, setSession] = useState<XRSession>()
   const [entering, setEntering] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -93,6 +95,19 @@ export function useWebXRSession(qualityPreset: XRQualityPreset = 'balanced') {
   }, [runtime, session])
 
   const enter = useCallback(async () => {
+    // Réalité virtuelle impossible ici : on ne le dit que quand l'utilisateur la demande (M24 quater
+    // B4, UX-10), jamais en permanence. Un second clic referme le message.
+    if (runtime.status === 'unsupported' || runtime.status === 'error') {
+      const message =
+        runtime.status === 'error'
+          ? runtime.message
+          : i18n._({
+              id: 'editor.webxr.unavailableHint',
+              message: 'Immersive VR is unavailable. Connect a headset and open the editor over HTTPS.',
+            })
+      setError((current) => (current ? null : message))
+      return
+    }
     if (runtime.status !== 'ready' || pending.current || activeSession.current) return
     const owner = lifetime.current
     pending.current = true
@@ -125,26 +140,44 @@ export function useWebXRSession(qualityPreset: XRQualityPreset = 'balanced') {
       setSession(next)
     } catch (cause) {
       if (lifetime.current === owner) {
-        setError(cause instanceof Error ? cause.message : 'Could not enter VR')
+        setError(
+          cause instanceof Error
+            ? cause.message
+            : i18n._({ id: 'editor.webxr.couldNotEnter', message: 'Could not enter VR' }),
+        )
       }
     } finally {
       pending.current = false
       if (lifetime.current === owner) setEntering(false)
     }
-  }, [runtime])
+  }, [i18n, runtime])
 
   const exit = useCallback(async () => {
     try {
       await activeSession.current?.end()
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Could not exit VR')
+      setError(
+        cause instanceof Error
+          ? cause.message
+          : i18n._({ id: 'editor.webxr.couldNotExit', message: 'Could not exit VR' }),
+      )
     }
-  }, [])
+  }, [i18n])
 
-  const fail = useCallback((cause: unknown) => {
-    setError(cause instanceof Error ? cause.message : 'The VR session could not render')
-    void activeSession.current?.end().catch(() => undefined)
-  }, [])
+  const fail = useCallback(
+    (cause: unknown) => {
+      setError(
+        cause instanceof Error
+          ? cause.message
+          : i18n._({
+              id: 'editor.webxr.couldNotRender',
+              message: 'The VR session could not render',
+            }),
+      )
+      void activeSession.current?.end().catch(() => undefined)
+    },
+    [i18n],
+  )
 
   const immersive = useMemo(
     () =>
@@ -156,11 +189,8 @@ export function useWebXRSession(qualityPreset: XRQualityPreset = 'balanced') {
 
   const ready = runtime.status === 'ready'
   const unavailable = runtime.status === 'unsupported'
-  const sessionError = error ?? (runtime.status === 'error'
-    ? runtime.message
-    : runtime.status === 'unsupported'
-      ? 'Immersive VR is unavailable. Connect a headset and open the editor over HTTPS.'
-      : null)
+  // Plus de message permanent : l'erreur n'apparaît qu'après une demande de l'utilisateur (`enter`).
+  const sessionError = error
   const controlsOwner = useRef({})
   useEffect(() => {
     useWebXRSessionControls.getState().publish(controlsOwner.current, {
@@ -172,5 +202,16 @@ export function useWebXRSession(qualityPreset: XRQualityPreset = 'balanced') {
     return () => useWebXRSessionControls.getState().clear(owner)
   }, [])
 
-  return { enter, exit, entering, fail, immersive, runtime, session, ready, error: sessionError }
+  return {
+    enter,
+    exit,
+    entering,
+    fail,
+    immersive,
+    runtime,
+    session,
+    ready,
+    unavailable,
+    error: sessionError,
+  }
 }

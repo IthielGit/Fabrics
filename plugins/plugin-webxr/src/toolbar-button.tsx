@@ -1,5 +1,6 @@
 'use client'
 
+import { useEditorI18n } from '@fabrics/core'
 import type { WebXRFeature } from './runtime'
 
 export function WebXRToolbarButton({
@@ -9,11 +10,18 @@ export function WebXRToolbarButton({
   feature: WebXRFeature
   onEnter?: () => void
 }) {
+  const i18n = useEditorI18n()
   if (!feature.enabled) return null
 
   const active = feature.status === 'active'
   const entering = feature.status === 'entering'
-  const label = feature.error ?? (active ? 'Exit VR' : onEnter ? 'Open VR preview' : 'Enter VR')
+  const label =
+    feature.error ??
+    (active
+      ? i18n._({ id: 'editor.webxr.exit', message: 'Exit VR' })
+      : onEnter
+        ? i18n._({ id: 'editor.webxr.openPreview', message: 'Open VR preview' })
+        : i18n._({ id: 'editor.webxr.enter', message: 'Enter VR' }))
 
   return (
     <button

@@ -4083,6 +4083,483 @@ msgstr "Pièce rectangulaire"
 msgid "editor.lib.wallDrawVariant.walls"
 msgstr "Murs"
 
+msgid "editor.materialLibrary.categories.brick"
+msgstr "Brique"
+
+msgid "editor.materialLibrary.categories.carpet"
+msgstr "Moquette"
+
+msgid "editor.materialLibrary.categories.colors"
+msgstr "Couleurs"
+
+msgid "editor.materialLibrary.categories.concrete"
+msgstr "Béton"
+
+msgid "editor.materialLibrary.categories.fabric"
+msgstr "Tissu"
+
+msgid "editor.materialLibrary.categories.glass"
+msgstr "Verre"
+
+msgid "editor.materialLibrary.categories.ground"
+msgstr "Sol extérieur"
+
+msgid "editor.materialLibrary.categories.leather"
+msgstr "Cuir"
+
+msgid "editor.materialLibrary.categories.metal"
+msgstr "Métal"
+
+msgid "editor.materialLibrary.categories.other"
+msgstr "Autre"
+
+msgid "editor.materialLibrary.categories.plastic"
+msgstr "Plastique"
+
+msgid "editor.materialLibrary.categories.roofing"
+msgstr "Toiture"
+
+msgid "editor.materialLibrary.categories.siding"
+msgstr "Bardage"
+
+msgid "editor.materialLibrary.categories.stone"
+msgstr "Pierre"
+
+msgid "editor.materialLibrary.categories.tile"
+msgstr "Carrelage"
+
+msgid "editor.materialLibrary.categories.wallpaper"
+msgstr "Papier peint"
+
+msgid "editor.materialLibrary.categories.wood"
+msgstr "Bois"
+
+msgid "editor.materialLibrary.items.concrete-drywall"
+msgstr "Plaque de plâtre préparée"
+
+msgid "editor.materialLibrary.items.concrete-plaster"
+msgstr "Enduit peint"
+
+msgid "editor.materialLibrary.items.concrete-plate"
+msgstr "Plaque de béton"
+
+msgid "editor.materialLibrary.items.concrete-polished"
+msgstr "Béton poli"
+
+msgid "editor.materialLibrary.items.concrete-raw"
+msgstr "Béton brut"
+
+msgid "editor.materialLibrary.items.concrete-stucco"
+msgstr "Stuc blanc"
+
+msgid "editor.materialLibrary.items.fabric-boucle"
+msgstr "Bouclette"
+
+msgid "editor.materialLibrary.items.fabric-cotton"
+msgstr "Coton"
+
+msgid "editor.materialLibrary.items.fabric-linen"
+msgstr "Lin"
+
+msgid "editor.materialLibrary.items.fabric-suede"
+msgstr "Daim"
+
+msgid "editor.materialLibrary.items.fabric-velvet"
+msgstr "Velours"
+
+msgid "editor.materialLibrary.items.fabric-wool"
+msgstr "Laine"
+
+msgid "editor.materialLibrary.items.flooring-agedbrick"
+msgstr "Brique ancienne"
+
+msgid "editor.materialLibrary.items.flooring-ceramic53"
+msgstr "Mosaïque céramique"
+
+msgid "editor.materialLibrary.items.flooring-darkceramic22"
+msgstr "Céramique foncée vieillie"
+
+msgid "editor.materialLibrary.items.flooring-garagedoor"
+msgstr "Panneau de garage"
+
+msgid "editor.materialLibrary.items.flooring-greenlabradorite"
+msgstr "Labradorite verte"
+
+msgid "editor.materialLibrary.items.flooring-greenquartzitea"
+msgstr "Quartzite verte A"
+
+msgid "editor.materialLibrary.items.flooring-ground13"
+msgstr "Terre"
+
+msgid "editor.materialLibrary.items.flooring-lightceramic24"
+msgstr "Céramique claire vieillie"
+
+msgid "editor.materialLibrary.items.flooring-pooltiles"
+msgstr "Carreaux de piscine"
+
+msgid "editor.materialLibrary.items.flooring-rusticbrick"
+msgstr "Brique rustique"
+
+msgid "editor.materialLibrary.items.flooring-statuarettowhite"
+msgstr "Marbre Statuaretto blanc"
+
+msgid "editor.materialLibrary.items.flooring-terrazzo19"
+msgstr "Terrazzo"
+
+msgid "editor.materialLibrary.items.flooring-tile20"
+msgstr "Carreau mosaïque"
+
+msgid "editor.materialLibrary.items.flooring-tile68"
+msgstr "Carreau à motifs"
+
+msgid "editor.materialLibrary.items.flooring-tile79"
+msgstr "Carreau de pierre"
+
+msgid "editor.materialLibrary.items.flooring-tile85a"
+msgstr "Carreau de grès"
+
+msgid "editor.materialLibrary.items.flooring-tile86"
+msgstr "Carreau de terre cuite"
+
+msgid "editor.materialLibrary.items.flooring-tiles3"
+msgstr "Carreaux en damier"
+
+msgid "editor.materialLibrary.items.flooring-tiles4"
+msgstr "Carreaux quadrillés"
+
+msgid "editor.materialLibrary.items.flooring-wallstone1"
+msgstr "Mur en pierre"
+
+msgid "editor.materialLibrary.items.flooring-weatheredbrick"
+msgstr "Brique patinée"
+
+msgid "editor.materialLibrary.items.flooring-woodenceramic2"
+msgstr "Céramique effet bois 2"
+
+msgid "editor.materialLibrary.items.flooring-woodenceramic3"
+msgstr "Céramique effet bois 3"
+
+msgid "editor.materialLibrary.items.flooring-woodparquet76"
+msgstr "Parquet bois"
+
+msgid "editor.materialLibrary.items.leather-black"
+msgstr "Cuir noir"
+
+msgid "editor.materialLibrary.items.leather-calf"
+msgstr "Cuir de veau"
+
+msgid "editor.materialLibrary.items.metal-black"
+msgstr "Noir mat"
+
+msgid "editor.materialLibrary.items.metal-brass"
+msgstr "Laiton"
+
+msgid "editor.materialLibrary.items.metal-bronze"
+msgstr "Bronze huilé"
+
+msgid "editor.materialLibrary.items.metal-chrome"
+msgstr "Chrome"
+
+msgid "editor.materialLibrary.items.metal-copper"
+msgstr "Cuivre"
+
+msgid "editor.materialLibrary.items.metal-polished"
+msgstr "Métal poli"
+
+msgid "editor.materialLibrary.items.metal-steel"
+msgstr "Acier brossé"
+
+msgid "editor.materialLibrary.items.preset-aubergine"
+msgstr "Aubergine"
+
+msgid "editor.materialLibrary.items.preset-beige"
+msgstr "Beige"
+
+msgid "editor.materialLibrary.items.preset-berry"
+msgstr "Baie"
+
+msgid "editor.materialLibrary.items.preset-blush"
+msgstr "Rose poudré"
+
+msgid "editor.materialLibrary.items.preset-brickred"
+msgstr "Rouge brique"
+
+msgid "editor.materialLibrary.items.preset-burntorange"
+msgstr "Orange brûlé"
+
+msgid "editor.materialLibrary.items.preset-charcoal"
+msgstr "Anthracite"
+
+msgid "editor.materialLibrary.items.preset-clay"
+msgstr "Argile"
+
+msgid "editor.materialLibrary.items.preset-cream"
+msgstr "Crème"
+
+msgid "editor.materialLibrary.items.preset-deepteal"
+msgstr "Bleu canard profond"
+
+msgid "editor.materialLibrary.items.preset-dustyrose"
+msgstr "Vieux rose"
+
+msgid "editor.materialLibrary.items.preset-espresso"
+msgstr "Expresso"
+
+msgid "editor.materialLibrary.items.preset-forest"
+msgstr "Vert forêt"
+
+msgid "editor.materialLibrary.items.preset-glass"
+msgstr "Verre"
+
+msgid "editor.materialLibrary.items.preset-glass-frosted"
+msgstr "Verre dépoli"
+
+msgid "editor.materialLibrary.items.preset-glass-tinted"
+msgstr "Verre teinté"
+
+msgid "editor.materialLibrary.items.preset-gold"
+msgstr "Or"
+
+msgid "editor.materialLibrary.items.preset-greige"
+msgstr "Grège"
+
+msgid "editor.materialLibrary.items.preset-lavender"
+msgstr "Lavande"
+
+msgid "editor.materialLibrary.items.preset-lightgrey"
+msgstr "Gris clair"
+
+msgid "editor.materialLibrary.items.preset-metal"
+msgstr "Métal"
+
+msgid "editor.materialLibrary.items.preset-midgrey"
+msgstr "Gris moyen"
+
+msgid "editor.materialLibrary.items.preset-mint"
+msgstr "Menthe"
+
+msgid "editor.materialLibrary.items.preset-mustard"
+msgstr "Moutarde"
+
+msgid "editor.materialLibrary.items.preset-navy"
+msgstr "Bleu marine"
+
+msgid "editor.materialLibrary.items.preset-nearblack"
+msgstr "Presque noir"
+
+msgid "editor.materialLibrary.items.preset-ochre"
+msgstr "Ocre"
+
+msgid "editor.materialLibrary.items.preset-olive"
+msgstr "Olive"
+
+msgid "editor.materialLibrary.items.preset-oxblood"
+msgstr "Sang-de-bœuf"
+
+msgid "editor.materialLibrary.items.preset-paleteal"
+msgstr "Bleu canard pâle"
+
+msgid "editor.materialLibrary.items.preset-paleyellow"
+msgstr "Jaune pâle"
+
+msgid "editor.materialLibrary.items.preset-peach"
+msgstr "Pêche"
+
+msgid "editor.materialLibrary.items.preset-petal"
+msgstr "Pétale"
+
+msgid "editor.materialLibrary.items.preset-plum"
+msgstr "Prune"
+
+msgid "editor.materialLibrary.items.preset-powderblue"
+msgstr "Bleu poudré"
+
+msgid "editor.materialLibrary.items.preset-rose"
+msgstr "Rose"
+
+msgid "editor.materialLibrary.items.preset-royalblue"
+msgstr "Bleu roi"
+
+msgid "editor.materialLibrary.items.preset-sage"
+msgstr "Vert sauge"
+
+msgid "editor.materialLibrary.items.preset-sand"
+msgstr "Sable"
+
+msgid "editor.materialLibrary.items.preset-seattlegrey"
+msgstr "Gris Seattle"
+
+msgid "editor.materialLibrary.items.preset-sky"
+msgstr "Bleu ciel"
+
+msgid "editor.materialLibrary.items.preset-slateblue"
+msgstr "Bleu ardoise"
+
+msgid "editor.materialLibrary.items.preset-softblue"
+msgstr "Bleu doux"
+
+msgid "editor.materialLibrary.items.preset-softwhite"
+msgstr "Blanc doux"
+
+msgid "editor.materialLibrary.items.preset-tan"
+msgstr "Fauve"
+
+msgid "editor.materialLibrary.items.preset-taupe"
+msgstr "Taupe"
+
+msgid "editor.materialLibrary.items.preset-teal"
+msgstr "Bleu canard"
+
+msgid "editor.materialLibrary.items.preset-terracotta"
+msgstr "Terre cuite"
+
+msgid "editor.materialLibrary.items.preset-tomato"
+msgstr "Tomate"
+
+msgid "editor.materialLibrary.items.preset-white"
+msgstr "Blanc"
+
+msgid "editor.materialLibrary.items.roof-classicshingles"
+msgstr "Bardeaux classiques"
+
+msgid "editor.materialLibrary.items.roof-claytiles"
+msgstr "Tuiles d’argile"
+
+msgid "editor.materialLibrary.items.roof-greyshingles"
+msgstr "Bardeaux gris"
+
+msgid "editor.materialLibrary.items.roof-terracottatiles"
+msgstr "Tuiles en terre cuite"
+
+msgid "editor.materialLibrary.items.roof-weatheredshingles"
+msgstr "Bardeaux patinés"
+
+msgid "editor.materialLibrary.items.siding-batten-charcoal"
+msgstr "Bardage à couvre-joints — anthracite"
+
+msgid "editor.materialLibrary.items.siding-batten-cream"
+msgstr "Bardage à couvre-joints — crème"
+
+msgid "editor.materialLibrary.items.siding-batten-olive"
+msgstr "Bardage à couvre-joints — olive"
+
+msgid "editor.materialLibrary.items.siding-batten-sand"
+msgstr "Bardage à couvre-joints — sable"
+
+msgid "editor.materialLibrary.items.siding-lap-cedar"
+msgstr "Bardage à clin — cèdre"
+
+msgid "editor.materialLibrary.items.siding-lap-clay"
+msgstr "Bardage à clin — argile"
+
+msgid "editor.materialLibrary.items.siding-lap-forest"
+msgstr "Bardage à clin — vert forêt"
+
+msgid "editor.materialLibrary.items.siding-lap-gray"
+msgstr "Bardage à clin — gris"
+
+msgid "editor.materialLibrary.items.siding-lap-greige"
+msgstr "Bardage à clin — grège"
+
+msgid "editor.materialLibrary.items.siding-lap-navy"
+msgstr "Bardage à clin — bleu marine"
+
+msgid "editor.materialLibrary.items.siding-lap-nearblack"
+msgstr "Bardage à clin — presque noir"
+
+msgid "editor.materialLibrary.items.siding-lap-sage"
+msgstr "Bardage à clin — vert sauge"
+
+msgid "editor.materialLibrary.items.siding-lap-white"
+msgstr "Bardage à clin — blanc"
+
+msgid "editor.materialLibrary.items.siding-lap-yellow"
+msgstr "Bardage à clin — jaune"
+
+msgid "editor.materialLibrary.items.siding-vinyl-almond"
+msgstr "Bardage PVC à clin — amande"
+
+msgid "editor.materialLibrary.items.siding-vinyl-gray"
+msgstr "Bardage PVC à clin — gris"
+
+msgid "editor.materialLibrary.items.siding-vinyl-vertical-white"
+msgstr "Bardage PVC vertical — blanc"
+
+msgid "editor.materialLibrary.items.siding-vinyl-white"
+msgstr "Bardage PVC à clin — blanc"
+
+msgid "editor.materialLibrary.items.wood-finewood27"
+msgstr "Bois fin 27"
+
+msgid "editor.materialLibrary.items.wood-floorplank1"
+msgstr "Lame de plancher 1"
+
+msgid "editor.materialLibrary.items.wood-hungarianparquet10"
+msgstr "Parquet point de Hongrie 10"
+
+msgid "editor.materialLibrary.items.wood-hungarianparquet2"
+msgstr "Parquet point de Hongrie 2"
+
+msgid "editor.materialLibrary.items.wood-squareparquet21"
+msgstr "Parquet en damier 21"
+
+msgid "editor.materialLibrary.items.wood-squareparquet23"
+msgstr "Parquet en damier 23"
+
+msgid "editor.materialLibrary.items.wood-woodenparquet11"
+msgstr "Parquet en bois 11"
+
+msgid "editor.materialLibrary.items.wood-woodfine1"
+msgstr "Bois fin 1"
+
+msgid "editor.materialLibrary.items.wood-woodfine11"
+msgstr "Bois fin 11"
+
+msgid "editor.materialLibrary.items.wood-woodfine13"
+msgstr "Bois fin 13"
+
+msgid "editor.materialLibrary.items.wood-woodfine2"
+msgstr "Bois fin 2"
+
+msgid "editor.materialLibrary.items.wood-woodfine22"
+msgstr "Bois fin 22"
+
+msgid "editor.materialLibrary.items.wood-woodfine24"
+msgstr "Bois fin 24"
+
+msgid "editor.materialLibrary.items.wood-woodparquet121"
+msgstr "Parquet bois 121"
+
+msgid "editor.materialLibrary.items.wood-woodparquet14"
+msgstr "Parquet bois 14"
+
+msgid "editor.materialLibrary.items.wood-woodparquet56"
+msgstr "Parquet bois 56"
+
+msgid "editor.materialLibrary.items.wood-woodparquet65"
+msgstr "Parquet bois 65"
+
+msgid "editor.materialLibrary.items.wood-woodparquet99"
+msgstr "Parquet bois 99"
+
+msgid "editor.materialLibrary.items.wood-woodplank19"
+msgstr "Planche de bois 19"
+
+msgid "editor.materialLibrary.items.wood-woodplank48"
+msgstr "Planche de bois 48"
+
+msgid "editor.materialLibrary.sources.community"
+msgstr "Communauté"
+
+msgid "editor.materialLibrary.sources.fabrics"
+msgstr "Fabrics"
+
+msgid "editor.materialLibrary.sources.mine"
+msgstr "Les miens"
+
+msgid "editor.materialLibrary.sources.workspace"
+msgstr "Espace de travail"
+
 msgid "editor.mechanismAction"
 msgstr "{action, select, close {Fermer} open {Ouvrir} stop {Arrêter} other {Lancer}}"
 
@@ -7301,6 +7778,159 @@ msgstr "Personnalisé"
 
 msgid "editor.wallTypeMenu.wallTypesOf"
 msgstr "Types de mur : créer, modifier ou dupliquer {label}"
+
+msgid "editor.webxr.connectHeadset"
+msgstr "Branchez un casque compatible et ouvrez l’éditeur en HTTPS dans un navigateur compatible WebXR."
+
+msgid "editor.webxr.couldNotEnter"
+msgstr "Impossible de passer en réalité virtuelle"
+
+msgid "editor.webxr.couldNotExit"
+msgstr "Impossible de quitter la réalité virtuelle"
+
+msgid "editor.webxr.couldNotInitialize"
+msgstr "Impossible de préparer la réalité virtuelle"
+
+msgid "editor.webxr.couldNotRender"
+msgstr "La session de réalité virtuelle n’a pas pu s’afficher"
+
+msgid "editor.webxr.enter"
+msgstr "Passer en réalité virtuelle"
+
+msgid "editor.webxr.entering"
+msgstr "Passage en réalité virtuelle…"
+
+msgid "editor.webxr.entry.cancel"
+msgstr "Annuler l’entrée"
+
+msgid "editor.webxr.entry.chooseFloor"
+msgstr "Choisissez un sol dégagé dans le casque"
+
+msgid "editor.webxr.entry.enterPlaced"
+msgstr "Entrer à l’endroit choisi"
+
+msgid "editor.webxr.entry.placeFirst"
+msgstr "Placez d’abord la cible dans le casque"
+
+msgid "editor.webxr.entry.replace"
+msgstr "Déplacer la cible"
+
+msgid "editor.webxr.entry.retarget"
+msgstr "Choisir un autre endroit"
+
+msgid "editor.webxr.exit"
+msgstr "Quitter la réalité virtuelle"
+
+msgid "editor.webxr.guide.god"
+msgstr "Tenez la poignée d’une manette pour déplacer la maquette. Tenez les deux poignées et écartez ou tournez les mains pour la mettre à l’échelle et la faire pivoter."
+
+msgid "editor.webxr.guide.godTitle"
+msgstr "Vue maquette"
+
+msgid "editor.webxr.guide.human"
+msgstr "Le joystick gauche sert à avancer, le joystick droit à tourner."
+
+msgid "editor.webxr.guide.humanTitle"
+msgstr "Vue à hauteur d’homme"
+
+msgid "editor.webxr.guide.move"
+msgstr "Attrapez la poignée du panneau avec la gâchette ou en pinçant, puis déplacez-le."
+
+msgid "editor.webxr.guide.moveTitle"
+msgstr "Déplacer le panneau"
+
+msgid "editor.webxr.guide.scroll"
+msgstr "Maintenez la gâchette ou pincez au-dessus d’une liste, puis faites glisser. Touchez le titre d’une section pour la replier."
+
+msgid "editor.webxr.guide.scrollTitle"
+msgstr "Faire défiler les réglages"
+
+msgid "editor.webxr.guide.select"
+msgstr "Visez un objet ou une commande, puis appuyez sur la gâchette. Avec le suivi des mains, pincez pour sélectionner."
+
+msgid "editor.webxr.guide.selectTitle"
+msgstr "Sélectionner et placer"
+
+msgid "editor.webxr.guide.switch"
+msgstr "Utilisez la commande d’échelle dans les réglages VR, ou appuyez sur X sur une manette gauche compatible. Pour passer à hauteur d’homme, placez une cible sur un sol dégagé, puis confirmez l’entrée."
+
+msgid "editor.webxr.guide.switchTitle"
+msgstr "Changer de vue"
+
+msgid "editor.webxr.guide.title"
+msgstr "Guide des commandes"
+
+msgid "editor.webxr.mode.changeHint"
+msgstr "Changez de vue depuis les réglages VR."
+
+msgid "editor.webxr.mode.god"
+msgstr "Maquette"
+
+msgid "editor.webxr.mode.godHint"
+msgstr "Vous commencez au-dessus de la maquette. Déplacez-la, faites-la pivoter et changez son échelle avec les manettes."
+
+msgid "editor.webxr.mode.human"
+msgstr "Hauteur d’homme"
+
+msgid "editor.webxr.mode.humanHint"
+msgstr "Choisissez un sol dégagé dans le casque, puis confirmez la cible pour visiter à l’échelle réelle."
+
+msgid "editor.webxr.mode.resetGod"
+msgstr "Recentrer la vue maquette"
+
+msgid "editor.webxr.mode.switchToGod"
+msgstr "Passer en vue maquette"
+
+msgid "editor.webxr.mode.switchToHuman"
+msgstr "Passer à hauteur d’homme"
+
+msgid "editor.webxr.openPreview"
+msgstr "Ouvrir l’aperçu en réalité virtuelle"
+
+msgid "editor.webxr.preparing"
+msgstr "Préparation de la réalité virtuelle"
+
+msgid "editor.webxr.startingView"
+msgstr "Vue de départ"
+
+msgid "editor.webxr.status.active"
+msgstr "Session de réalité virtuelle en cours"
+
+msgid "editor.webxr.status.couldNotStart"
+msgstr "Impossible de démarrer la réalité virtuelle"
+
+msgid "editor.webxr.status.preparing"
+msgstr "Préparation de la réalité virtuelle…"
+
+msgid "editor.webxr.status.ready"
+msgstr "Prêt pour la réalité virtuelle"
+
+msgid "editor.webxr.status.starting"
+msgstr "Démarrage de la réalité virtuelle…"
+
+msgid "editor.webxr.status.unsupported"
+msgstr "La réalité virtuelle n’est pas prise en charge sur cet appareil"
+
+msgid "editor.webxr.title"
+msgstr "Réalité virtuelle"
+
+msgid "editor.webxr.transition.rearm"
+msgstr "Relâchez les poignées, les pincements et les boutons, et recentrez les joysticks pour continuer."
+
+msgid "editor.webxr.transition.switching"
+msgstr "Changement de vue…"
+
+msgid "editor.webxr.unavailable"
+msgstr "Réalité virtuelle indisponible"
+
+msgid "editor.webxr.unavailableEnable"
+msgstr "Réalité virtuelle indisponible. Branchez un casque et activez WebXR."
+
+msgid "editor.webxr.unavailableHint"
+msgstr "Réalité virtuelle indisponible : branchez un casque et ouvrez l’éditeur en HTTPS."
+
+msgid "editor.webxr.unavailableShort"
+msgstr "Réalité virtuelle indisponible"
 
 msgid "editor.youCanRetryTheSceneOr"
 msgstr "Vous pouvez relancer la scène ou revenir à l’accueil sans recharger toute l’application."
