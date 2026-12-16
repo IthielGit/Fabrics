@@ -2,10 +2,12 @@ import {
   type AnyNode,
   type AnyNodeId,
   emitter,
-  justifyWallsInsidePolygon,
+  justifyOutlineWalls,
+  justifyWallsAlongExisting,
   planWallInsertion,
   resolveWallConstruction,
   runAsSingleSceneHistoryStep,
+  uncoveredWallSegments,
   useScene,
   type WallConstructionOptions,
   type WallNode,
@@ -131,11 +133,17 @@ function planPolygon(
   let last: WallNode | undefined
   const joinRadius = isMagneticSnapActive() ? WALL_JOIN_SNAP_RADIUS : WALL_CONNECT_SNAP_RADIUS
   const wallDefaults = useEditor.getState().toolDefaults.wall ?? {}
-  for (let index = 0; index < corners.length - 1; index++) {
+  // Fabrics (2026-12-16): a side drawn along an existing wall and past its
+  // end adds only the overhang, as a Rectangle side does, so the existing wall
+  // is reused rather than doubled.
+  const pieces = corners.slice(0, -1).flatMap((start, index) =>
+    uncoveredWallSegments(start, corners[index + 1]!, levelWallsOf(nodes, levelId)),
+  )
+  for (const [start, end] of pieces) {
     const result = planWallInsertion(virtual, {
       levelId,
-      start: corners[index]!,
-      end: corners[index + 1]!,
+      start,
+      end,
       joinRadius,
       wallDefaults,
     })
@@ -262,10 +270,14 @@ export function commitWallPolygonDraft(): WallNode[] {
     current.construction,
   )
   // Fabrics: a closed polygon is the OUTSIDE of its walls; their thickness goes inside.
+  // A side lined up with an existing wall keeps that wall's side, so the line stays straight.
   const first = corners[0]!
   const last = corners.at(-1)!
   const closed = corners.length >= 4 && first[0] === last[0] && first[1] === last[1]
-  if (closed) construction.walls = justifyWallsInsidePolygon(construction.walls, corners.slice(0, -1))
+  const existing = levelWallsOf(scene.nodes, current.levelId)
+  construction.walls = closed
+    ? justifyOutlineWalls(construction.walls, corners.slice(0, -1), existing)
+    : justifyWallsAlongExisting(construction.walls, existing)
   const finalized = new Map(construction.walls.map((wall) => [wall.id, wall]))
   const created = Object.values(virtual).filter((node) => !scene.nodes[node.id])
   const update = Object.values(virtual)

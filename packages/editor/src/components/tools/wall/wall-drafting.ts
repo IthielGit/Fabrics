@@ -3,6 +3,7 @@ import {
   DEFAULT_ANGLE_STEP,
   finishWallEdit,
   generateId,
+  justifyWallsAlongExisting,
   planSeparatorInsertion,
   planWallInsertion,
   planWallSplitAtPoint,
@@ -390,7 +391,14 @@ export function createWallOnCurrentLevel(
     const { plan } = result
 
     const construction = resolveWallConstruction(nodes, currentLevelId, plan.insertedWalls, options)
-    const finalizedWalls = construction.walls
+    // Fabrics (2026-12-16): a wall drawn on from, or over, an existing straight
+    // wall keeps that wall's side, so the line stays flush with it.
+    const finalizedWalls = justifyWallsAlongExisting(
+      construction.walls,
+      Object.values(nodes).filter(
+        (node): node is WallNode => node.type === 'wall' && node.parentId === currentLevelId,
+      ),
+    )
     const finalizedWallsById = new Map(finalizedWalls.map((wall) => [wall.id, wall]))
     const sourceUpdate = construction.sourceSupportUpdate
     const sourceAlreadyUpdated = sourceUpdate

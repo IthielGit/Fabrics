@@ -1,6 +1,6 @@
 import {
   acquireSceneHistoryPause,
-  justifyWallsInsidePolygon,
+  justifyOutlineWalls,
   useScene,
   type WallNode,
   type WallPlanPoint,
@@ -23,7 +23,13 @@ export function justifyClosedWallChain(chainWallIds: readonly string[]): void {
   })
   if (walls.length < 3) return
   const outline: WallPlanPoint[] = walls.map((wall) => wall.start)
-  const justified = justifyWallsInsidePolygon(walls, outline)
+  // A wall lined up with a wall outside the run keeps that wall's side (Fabrics, 2026-12-16).
+  const chain = new Set(walls.map((wall) => wall.id))
+  const existing = Object.values(nodes).filter(
+    (node): node is WallNode =>
+      node.type === 'wall' && node.parentId === walls[0]!.parentId && !chain.has(node.id),
+  )
+  const justified = justifyOutlineWalls(walls, outline, existing)
   const updates = justified
     .filter((wall, index) => wall !== walls[index])
     .map((wall) => ({ id: wall.id, data: { justification: wall.justification } }))

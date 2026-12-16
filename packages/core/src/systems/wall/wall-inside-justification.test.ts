@@ -4,7 +4,8 @@ import { type AnyNode, type AnyNodeId, LevelNode, WallNode as WallSchema } from 
 import { getWallBodyLine } from './wall-frame'
 import {
   justificationInsidePolygon,
-  justifyRectangleWalls,
+  justifyOutlineWalls,
+  justifyWallsAlongExisting,
   justifyWallsInsidePolygon,
 } from './wall-inside-justification'
 import { planWallRectangle } from './wall-operations'
@@ -51,7 +52,7 @@ describe('justificationInsidePolygon (Fabrics)', () => {
   })
 })
 
-describe('justifyRectangleWalls (Fabrics)', () => {
+describe('justifyOutlineWalls (Fabrics)', () => {
   const level = LevelNode.parse({ id: 'level_rect', children: [] })
   const map = (nodes: AnyNode[]) =>
     Object.fromEntries([level, ...nodes].map((n) => [n.id, n])) as Record<AnyNodeId, AnyNode>
@@ -70,7 +71,7 @@ describe('justifyRectangleWalls (Fabrics)', () => {
       wallDefaults: { thickness: 0.22 },
     })
     const existing = nodes.filter((n): n is WallNode => n.type === 'wall')
-    return justifyRectangleWalls(plan.walls, outline(a, b), existing)
+    return justifyOutlineWalls(plan.walls, outline(a, b), existing)
   }
   const bodyX = (w: WallNode) => getWallBodyLine(w).start.x
 
@@ -111,5 +112,19 @@ describe('justifyRectangleWalls (Fabrics)', () => {
     const walls = drawRectangle([apart], [0, 0], [9, 6])
     const right = walls.find((w) => w.start[0] === 9 && w.end[0] === 9)!
     expect(bodyX(right)).toBeCloseTo(9 - 0.11, 6)
+  })
+})
+
+describe('justifyWallsAlongExisting (Fabrics)', () => {
+  const existing = wall([0, 0], [4, 0], { id: 'wall_old', justification: 'b' })
+  test('a wall drawn over part of an existing wall and past it keeps its side', () => {
+    const drawn = wall([2, 0], [6, 0], { id: 'wall_new' })
+    expect(justifyWallsAlongExisting([drawn], [existing])[0]!.justification).toBe('b')
+  })
+  test('a parallel wall off the line, or one already justified, is left as it is', () => {
+    const apart = wall([4, 0.3], [6, 0.3], { id: 'wall_new' })
+    expect(justifyWallsAlongExisting([apart], [existing])[0]).toBe(apart)
+    const set = wall([4, 0], [6, 0], { id: 'wall_new', justification: 'a' })
+    expect(justifyWallsAlongExisting([set], [existing])[0]).toBe(set)
   })
 })

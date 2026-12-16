@@ -1,6 +1,6 @@
 import {
   type AnyNodeId,
-  justifyRectangleWalls,
+  justifyOutlineWalls,
   planWallRectangle,
   resolveWallConstruction,
   runAsSingleSceneHistoryStep,
@@ -29,7 +29,7 @@ export function createWallRectangle(
   const levelWalls = Object.values(scene.nodes).filter(
     (node): node is WallNode => node.type === 'wall' && node.parentId === levelId,
   )
-  construction.walls = justifyRectangleWalls(construction.walls, outline, levelWalls)
+  construction.walls = justifyOutlineWalls(construction.walls, outline, levelWalls)
   const walls = new Map(construction.walls.map((w) => [w.id, w]))
   const changes = {
     ...plan.changes,

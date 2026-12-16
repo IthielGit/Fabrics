@@ -190,6 +190,24 @@ describe('createWallOnCurrentLevel', () => {
     useScene.temporal.getState().resume()
   })
 
+  describe('lined up with an existing wall (Fabrics, 2026-12-16)', () => {
+    const seedJustified = () => {
+      seedLevel([{ ...makeWall([0, 0], [4, 0], 'wall_a'), justification: 'b' } as WallNode])
+      useScene.temporal.getState().clear()
+      useScene.temporal.getState().resume()
+    }
+    test('a wall drawn on from an existing wall keeps its side, whatever the direction', () => {
+      seedJustified()
+      expect(createWallOnCurrentLevel([4, 0], [6, 0])?.justification).toBe('b')
+      seedJustified()
+      expect(createWallOnCurrentLevel([6, 0], [4, 0])?.justification).toBe('a')
+    })
+    test('a wall that lines up with no wall stays centred', () => {
+      seedJustified()
+      expect(createWallOnCurrentLevel([4, 0], [4, 3])?.justification).toBeUndefined()
+    })
+  })
+
   describe('on a level below grade', () => {
     const seedBasement = (thickness?: number) => {
       const basement = LevelSchema.parse({

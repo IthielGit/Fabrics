@@ -1310,7 +1310,8 @@ export {
 } from './systems/wall/wall-frame'
 export {
   justificationInsidePolygon,
-  justifyRectangleWalls,
+  justifyOutlineWalls,
+  justifyWallsAlongExisting,
   justifyWallsInsidePolygon,
 } from './systems/wall/wall-inside-justification'
 export {
@@ -1365,6 +1366,7 @@ export {
   planWallEndRejoins,
   planWallInsertion,
   planWallSplitAtPoint,
+  uncoveredWallSegments,
   type WallInsertionPlan,
   type WallJoinResult,
   type WallTopologyChanges,

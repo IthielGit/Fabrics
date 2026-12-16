@@ -24,6 +24,7 @@ import {
   startWallPolygonDraft,
   wallPolygonDraftWalls,
 } from './wall-polygon-draft'
+import type { WallPlanPoint } from '../components/tools/wall/wall-snap-geometry'
 
 // Node updates batch their dirty marks on the next frame.
 ;(
@@ -247,6 +248,32 @@ describe('Polygon room draft', () => {
       expect(wall.height).toBe(2)
       expect(wall.supportOffset).toBe(2)
     }
+  })
+
+  test('a side drawn along an existing wall and past it adds only the overhang, on the same side', () => {
+    useScene.getState().updateNodes([{ id: existing.id, data: { justification: 'b' } }])
+    clearSceneHistory()
+    startWallPolygonDraft(levelId, [10, 0])
+    for (const corner of [
+      [16, 0],
+      [16, 3],
+      [10, 3],
+    ] as WallPlanPoint[])
+      addWallPolygonDraftCorner(corner)
+    expect(addWallPolygonDraftCorner([10, 0])).toBe('closed')
+    const created = commitWallPolygonDraft()
+
+    // The existing 10 → 14 stretch is reused, not doubled.
+    const alongBottom = walls().filter((wall) => wall.start[1] === 0 && wall.end[1] === 0)
+    expect(alongBottom).toHaveLength(2)
+    const overhang = created.find((wall) => wall.start[1] === 0 && wall.end[1] === 0)!
+    expect([overhang.start[0], overhang.end[0]].sort((a, b) => a - b)).toEqual([14, 16])
+    // Its thickness lies on the existing wall's side: the line stays straight.
+    const sameDirection = overhang.end[0] > overhang.start[0]
+    expect(overhang.justification).toBe(sameDirection ? 'b' : 'a')
+    // The other sides keep their thickness inside the polygon.
+    const right = created.find((wall) => wall.start[0] === 16 && wall.end[0] === 16)!
+    expect(right.justification).toBeDefined()
   })
 
   test('commit and discard are no-ops without an open draft', () => {

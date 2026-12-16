@@ -58,6 +58,14 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-16 — Hors jalon (demande de l'utilisateur) · Même règle pour le mode Polygone et l'outil Murs
+
+- Demande de l'utilisateur : appliquer au mode Polygone et à l'outil Murs la correction du Rectangle accolé.
+- Constat : en Polygone, un côté qui longeait un mur existant et allait plus loin créait un mur superposé à l'ancien sur toute la longueur. À l'outil Murs, le mur neuf était centré, donc décalé de 11 cm par rapport à un mur existant justifié ; à la fermeture de la boucle, son épaisseur passait côté nouvelle pièce et l'ancienne pièce prenait un cran.
+- Fait : règle commune dans `packages/core/src/systems/wall/wall-inside-justification.ts` : `justifyWallsAlongExisting` (un mur neuf qui prolonge un mur droit existant, ou est tracé par-dessus, garde son côté d'épaisseur ; centré s'il est centré) et `justifyOutlineWalls` (cette règle, sinon l'épaisseur à l'intérieur du contour ; remplace `justifyRectangleWalls`). Polygone : seule la partie non couverte de chaque côté est créée (`uncoveredWallSegments`, comme Rectangle), puis la règle, que le polygone soit fermé ou non. Murs : la règle à chaque mur posé (`createWallOnCurrentLevel`) et à la fermeture de la boucle (`justifyClosedWallChain`). Vues 2D et 3D.
+- Vérifié : build, oxlint, `check:unified`, 841 tests des murs (dont 7 nouveaux). Seul échec : `wall-frame.test.ts` (« pre-kernel golden »), déjà connu.
+- Essai navigateur à faire par l'utilisateur.
+
 ### 2026-12-16 — Hors jalon (demande de l'utilisateur) · Rectangle accolé : mur commun droit, sans cran
 
 - Problème signalé : en dessinant une pièce rectangle contre le bâtiment existant et plus haute que lui (900 × 600 cm, puis 800 × 700 cm à droite), le mur commun faisait un cran de 22 × 78 cm dans la nouvelle pièce. Le bout neuf du mur prenait son épaisseur côté nouvelle pièce, alors que le mur existant l'a de l'autre côté.
@@ -3332,7 +3340,6 @@ Docs mises à jour : `CLAUDE.md`, `docs/01-PRODUIT.md`, `docs/02-ARCHITECTURE.md
 
 ## Idées (hors jalon en cours)
 
-- (2026-12-16) Appliquer la même règle « mur prolongé = même côté d'épaisseur » au mode Polygone et à l'outil Murs, s'ils montrent le même cran.
 
 - **Exemples de vitrine (2026-12-16)** : remplacer les exemples de l'accueil par des maisons dessinées dans Fabrics avec les vrais objets 3D, peintures et matériaux, ouvertes comme des projets modifiables (les 5 maisons écrites en code ont été retirées).
 - **Avertissements de pose (M24 quater)** : « Too large for {room} », « Blocks the door to… », « Opening clearance… » (`item/placement-notice.ts`, `cabinet/placement-notice.ts`) encore en anglais, tailles en m : changer le type `PlacementNotice` du moteur pour les traduire.
