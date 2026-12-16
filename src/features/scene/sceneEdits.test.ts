@@ -35,6 +35,16 @@ describe('modifications écrites dans la scène (U5a)', () => {
     expect(withPlanSettings(next, { gridSize: 200 })).toBe(next)
   })
 
+  it('enregistre puis retire le filigrane des PDF (M24 sexies)', () => {
+    const scene = planWith([])
+    const watermark = { image: 'data:image/png;base64,AAAA', enabled: true, size: 'large' as const, opacity: 0.2 }
+    const next = withPlanSettings(scene, { watermark })
+    expect(readPlan(next).plan?.watermark).toEqual(watermark)
+    const removed = withPlanSettings(next, { watermark: undefined })
+    expect(readPlan(removed).plan).not.toHaveProperty('watermark')
+    expect(readPlan(removed).plan?.gridSize).toBe(readPlan(scene).plan?.gridSize)
+  })
+
   it('déplace un sommet partagé par deux côtés d’un mur', () => {
     const scene = planWith([wall('w1', [0, 0, 4000, 0, 4000, 3000])])
     const next = withWallPointMoved(scene, 'w1', 1, { x: 4100, y: 0 })

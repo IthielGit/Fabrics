@@ -63,6 +63,23 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 - Dans les propriétés, les boutons Type et Style affichent un dessin SVG au-dessus du libellé traduit. Les noms longs peuvent passer sur plusieurs lignes.
 - La feuille de route prévoyait 12 portes et 20 fenêtres. Les panneaux proposent en réalité 10 types de portes (7 ordinaires et 3 de garage), 10 styles de portes, 10 types de fenêtres et 10 styles de fenêtres. Les 40 choix sont illustrés, sans modification des modèles ni de la pose.
 
+### 2026-12-16 — M24 sexies · Filigrane (logo) dans les PDF : fait (essai de l'utilisateur en fin de jalon)
+
+Build, lint, `check:unified`, `npm test` (232 fichiers, 3 382 tests) OK.
+- **F1 Dessin** : `src/features/export/watermark.ts`, seul propriétaire (registre des capacités) : logo centré,
+  proportions gardées, 30 / 45 / 60 % de la feuille, opacité bornée de 5 à 30 % (10 % par défaut). Posé
+  **par-dessus** le contenu, en transparence, sur chaque page : jsPDF ne sait faire que l'opacité (pas de mode de
+  fusion), et un logo posé dessous serait caché par les fonds des pièces et les masques blancs des textes. L'image
+  n'est intégrée qu'une fois quel que soit le nombre de pages. Branché dans `buildDesignPdf`, `buildDrawingPdf`,
+  `buildPlanPdf` et `buildMetresPdf` (donc aussi le DQE). Sans filigrane, PDF inchangés (test).
+- **F2 Projet** : champ facultatif `watermark` (image PNG en data URL, activé, taille, opacité) ; Plan :
+  `plan.watermark` dans la scène (une clé retirée disparaît de la scène) ; Visuel : `document.watermark`. Action
+  `setWatermark` (une étape d'annulation). Logo réduit à 1 000 pixels au plus, transparence gardée, SVG converti
+  en PNG (`components/editor/watermarkImage.ts`). Les exports lisent le réglage dans le projet (`projectWatermark`).
+- **F3 Fenêtres** : bloc « Filigrane » (`WatermarkOptions.tsx`) dans l'export principal (plan, Visuel, métrés en
+  PDF), l'export PDF des vues et planches et la section Export du DQE : choisir / changer / retirer le logo, case
+  « Ajouter le filigrane sur les PDF », taille, curseur d'opacité (enregistré au lâcher). 16 textes dans `fr.po`.
+
 ### 2026-12-15 — M24 quinquies · Aimantation : fait (essai de l'utilisateur en fin de jalon)
 
 Deux agents en parallèle, relus ; build, lint, `check:unified`, tests ciblés (560 de l'application, 652 des modules) OK.

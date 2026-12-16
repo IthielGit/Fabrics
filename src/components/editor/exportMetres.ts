@@ -1,4 +1,5 @@
 import { buildMetresPdf, type PlanThumbnail } from '../../features/export/metresPdf'
+import { projectWatermark } from '../../features/export/watermark'
 import { exportFileName } from '../../features/export/fileName'
 import { sheetSize, type Orientation, type SheetFormat } from '../../features/export/pdfLayout'
 import { elementsOfLevel, sortLevels } from '../../features/documents/levels'
@@ -174,6 +175,7 @@ export async function exportMetres(project: Project, options: MetresExportOption
           sheet: options.sheet.toUpperCase(),
           pageLabel: t('measurements.pdf.pageLabel'),
         },
+        watermark: projectWatermark(project.document),
       }, client ? planThumbnails(project, part.building) : [], onProgress)
 
     const levels = sortLevels(project.document.levels ?? [])

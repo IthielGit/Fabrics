@@ -1681,6 +1681,26 @@ pas : seuls les nouveaux tracés et déplacements sont concernés. Pas de fusion
 **Critères d'acceptation** : tracer une pièce mur par mur la ferme sans « Joindre les murs » ; un mur déplacé contre un
 autre s'y raccorde ; une porte se pose au pas de 5 cm ; métrés des fixtures identiques (baseline) ; `check:all` vert.
 
+## M24 sexies — Filigrane (logo) dans les PDF (décidé le 2026-12-16, placé avant M25)
+
+But : pouvoir poser un grand logo en filigrane sur les PDF (demande de l'utilisateur du 2026-12-16). Choix de
+l'utilisateur : logo enregistré **dans le projet** (suit le projet et les collaborateurs), **tous les PDF** (plan, vues et
+planches, métrés, DQE, Visuel), **centré et réglable** (taille, opacité). Sans réglage, aucun PDF ne change.
+
+- [x] **F1** Dessin du filigrane : une seule fonction (`src/features/export/watermark.ts`, testée) pour les 4 sortes de
+      PDF ; logo centré, proportions gardées, posé sous le dessin et le cartouche ; tailles petite / moyenne / grande
+      (30, 45, 60 % de la feuille), opacité 5 à 30 % (10 % par défaut) — fait le 2026-12-16 (logo posé **par-dessus**,
+      en transparence, sur chaque page : jsPDF n'a que l'opacité, et dessous il serait caché par les fonds blancs)
+- [x] **F2** Logo dans le projet : champ facultatif `watermark` du document (image, activé, taille, opacité), image
+      réduite à 1 000 pixels au plus avant l'enregistrement ; anciens projets inchangés — fait le 2026-12-16 (Plan :
+      réglages du plan dans la scène ; Visuel : document ; action `setWatermark`, une étape d'annulation)
+- [x] **F3** Option « Filigrane » dans les fenêtres d'export (plan et Visuel, vues et planches, métrés, DQE) : case,
+      choix du logo avec aperçu, taille, opacité ; textes dans `fr.po` — fait le 2026-12-16 (métrés : dans la fenêtre
+      d'export principale ; essai de l'utilisateur en fin de jalon)
+
+**Critères d'acceptation** : un PDF de plan, de métrés et du DQE porte le logo choisi, centré et clair, sans masquer le
+dessin ; le réglage reste après rechargement ; sans filigrane, PDF identiques à avant ; `check:all` vert.
+
 ## M25 — Assistant IA (gate G8)
 
 À commencer seulement quand le modèle, les métrés et le DQE sont stables.

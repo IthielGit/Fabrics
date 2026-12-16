@@ -4,6 +4,7 @@ import { columnCartoucheCells, SHEET_STATUSES, type SheetInfo, type SheetStatus 
 import { DEFAULT_SHEET_SET } from '../../features/sheets/sheetSet'
 import type { SheetSetSettings } from '../../types/document'
 import { buildDrawingPdf } from '../../features/export/pdf'
+import { projectWatermark } from '../../features/export/watermark'
 import { drawingToSvg } from '../../features/export/svg'
 import { exportFileName } from '../../features/export/fileName'
 import {
@@ -23,6 +24,7 @@ import { downloadBlob } from '../../lib/download'
 import { blockingSurfaceWarnings } from '../../features/measurements/warnings'
 import { useEditorStore } from '../../stores/editorStore'
 import MetresWarningList from '../editor/MetresWarningList'
+import WatermarkOptions from '../editor/WatermarkOptions'
 import { Button } from '@fabrics/viewer/primitives'
 import Choice from '../ui/Choice'
 import Group from '../ui/ChoiceGroup'
@@ -161,6 +163,7 @@ export default function ViewsPdfDialog({
         northAngle: showNorth ? northAngle : undefined,
         northLabel: t('viewer3d.cardinal.north'),
         note: execution ? t('dimensioning.baysNote') : undefined,
+        watermark: projectWatermark(useEditorStore.getState().project?.document),
       })
       downloadBlob(blob, exportFileName(fileName, 'pdf', t('views.pdfFallbackName')))
       saveSheetInfo()
@@ -311,6 +314,7 @@ export default function ViewsPdfDialog({
           <p className="text-sm text-slate-600">{t('export.scaleFitNote', { scale: Math.round(placement.scale) })}</p>
         )}
         {scale !== 'fit' && <p className="text-xs text-slate-500">{t('export.printHint')}</p>}
+        <WatermarkOptions idPrefix="views-pdf" />
         {failed && (
           <p role="alert" className="text-sm text-red-600">
             {t('export.failed')}

@@ -45,6 +45,8 @@ export function withPlanSettings(scene: PlanScene, patch: Partial<PlanSettings>)
   const { northAngle, ...rest } = patch
   const changed: Record<string, SceneNodeData> = {}
   const plan = { ...settings.plan, ...planSettingsToScene(rest) }
+  // Réglage retiré (filigrane, M24 sexies) : la clé disparaît de la scène.
+  for (const key of Object.keys(rest) as (keyof typeof rest)[]) if (rest[key] === undefined) delete plan[key]
   // Nord : rangé sur le site, seule source (B6) ; l'ancien réglage du plan est retiré.
   if (northAngle !== undefined) delete plan.northAngle
   if (!deepEqual(plan, settings.plan)) {

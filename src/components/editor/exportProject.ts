@@ -3,6 +3,7 @@ import type { DxfScope } from '../../features/export/dxfFiles'
 import { imageExportSize, pdfRasterSize } from '../../features/export/limits'
 import { cartoucheFields } from '../../features/export/cartouche'
 import { buildDesignPdf, buildDrawingPdf } from '../../features/export/pdf'
+import { projectWatermark } from '../../features/export/watermark'
 import { formatDate } from '../../lib/date'
 import {
   designPdfPlacement,
@@ -182,7 +183,7 @@ export async function exportProject(project: Project, options: ExportOptions): P
     mimeType: 'image/png',
     background,
   })
-  downloadBlob(await buildDesignPdf(dataUrl, sheet, placement, project.name), fileName)
+  downloadBlob(await buildDesignPdf(dataUrl, sheet, placement, project.name, projectWatermark(doc)), fileName)
 }
 
 /**
@@ -244,6 +245,7 @@ async function exportPlanDrawing(
     northLabel: t('viewer3d.cardinal.north'),
     // Note sur les baies : imprimée sur tout document d'exécution (D39).
     note: dimensioningMode === 'execution' ? t('dimensioning.baysNote') : undefined,
+    watermark: projectWatermark(doc),
   })
   downloadBlob(blob, fileName)
 }

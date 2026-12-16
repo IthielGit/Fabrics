@@ -8,6 +8,7 @@ import { useT } from '../../i18n/useT'
 import { useEditorStore } from '../../stores/editorStore'
 import { Button } from '@fabrics/viewer/primitives'
 import { exportEstimate } from './exportEstimate'
+import WatermarkOptions from '../editor/WatermarkOptions'
 
 interface DqeExportSectionProps {
   estimate: Estimate
@@ -63,6 +64,8 @@ export default function DqeExportSection(props: DqeExportSectionProps) {
         </Button>
       </div>
       {failed && <p className="text-red-600">{t('dqe.export.error')}</p>}
+      {/* Filigrane du PDF (M24 sexies) : le même réglage que les autres PDF du projet. */}
+      <WatermarkOptions idPrefix="dqe" />
     </section>
   )
 }

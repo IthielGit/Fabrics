@@ -1,4 +1,6 @@
 import { buildMetresPdf } from '../../features/export/metresPdf'
+import { projectWatermark } from '../../features/export/watermark'
+import { useEditorStore } from '../../stores/editorStore'
 import { exportFileName } from '../../features/export/fileName'
 import { sheetSize } from '../../features/export/pdfLayout'
 import { RULESET_VERSION } from '../../features/measurements/quantities/rules'
@@ -127,6 +129,8 @@ export async function exportEstimate(format: 'xlsx' | 'pdf', estimate: Estimate,
       sheet: 'A4',
       pageLabel: tr('measurements.pdf.pageLabel'),
     },
+    // Filigrane du projet ouvert (M24 sexies).
+    watermark: projectWatermark(useEditorStore.getState().project?.document),
   })
   downloadBlob(blob, exportFileName(name, 'pdf', t('dqe.export.fileName')))
 }

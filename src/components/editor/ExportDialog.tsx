@@ -33,6 +33,7 @@ import ExportProgressBar from './ExportProgressBar'
 import { suggestPdfPerLevel } from '../../features/export/levelFiles'
 import { useActivePlanLevelId } from '../../editor-host/planLevel'
 import ExportPreview from './ExportPreview'
+import WatermarkOptions from './WatermarkOptions'
 import { DEFAULT_SHEET_SET } from '../../features/sheets/sheetSet'
 
 /** Fenêtre « Exporter » : PNG, JPG, PDF et, pour un plan, CSV des métrés. */
@@ -464,6 +465,7 @@ function ExportForm({
                 {t('export.landscape')}
               </Choice>
             </Group>
+            <WatermarkOptions idPrefix="export" />
           </>
         )}
 

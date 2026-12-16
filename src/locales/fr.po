@@ -9705,6 +9705,54 @@ msgstr " Essayez 1:{fitting}, ou « Ajuster à la page »."
 msgid "fabrics.export.sheet"
 msgstr "Feuille"
 
+msgid "fabrics.export.watermark.title"
+msgstr "Filigrane"
+
+msgid "fabrics.export.watermark.choose"
+msgstr "Choisir un logo…"
+
+msgid "fabrics.export.watermark.hint"
+msgstr "PNG, JPG ou SVG. Le logo est posé au centre de chaque page du PDF, en transparence, et gardé avec le projet."
+
+msgid "fabrics.export.watermark.enabled"
+msgstr "Ajouter le filigrane sur les PDF"
+
+msgid "fabrics.export.watermark.preview"
+msgstr "Logo du filigrane"
+
+msgid "fabrics.export.watermark.change"
+msgstr "Changer…"
+
+msgid "fabrics.export.watermark.remove"
+msgstr "Retirer"
+
+msgid "fabrics.export.watermark.size"
+msgstr "Taille du logo"
+
+msgid "fabrics.export.watermark.sizes.small"
+msgstr "Petite"
+
+msgid "fabrics.export.watermark.sizes.medium"
+msgstr "Moyenne"
+
+msgid "fabrics.export.watermark.sizes.large"
+msgstr "Grande"
+
+msgid "fabrics.export.watermark.opacity"
+msgstr "Opacité : {percent} %"
+
+msgid "fabrics.export.watermark.loading"
+msgstr "Préparation du logo…"
+
+msgid "fabrics.export.watermark.unsupported"
+msgstr "Ce fichier n’est pas une image acceptée (PNG, JPG ou SVG)."
+
+msgid "fabrics.export.watermark.tooLarge"
+msgstr "Ce logo dépasse {maxMegabytes} Mo."
+
+msgid "fabrics.export.watermark.unreadable"
+msgstr "Ce logo n’a pas pu être lu. Essayez un autre fichier."
+
 msgid "fabrics.export.submit"
 msgstr "Exporter"
 

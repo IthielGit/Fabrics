@@ -370,3 +370,16 @@ describe('setPageSize', () => {
     expect(store().project!.document.page.width).toBe(width)
   })
 })
+
+describe('setWatermark (M24 sexies)', () => {
+  it('enregistre le filigrane d’un Visuel dans son document, puis le retire, une étape chacun', () => {
+    store().loadProject(createDesignProject('post-square', 'Visuel'))
+    const watermark = { image: 'data:image/png;base64,AAAA', enabled: true, size: 'medium' as const, opacity: 0.1 }
+    store().setWatermark(watermark)
+    expect(store().project!.document.watermark).toEqual(watermark)
+    store().setWatermark(null)
+    expect(store().project!.document).not.toHaveProperty('watermark')
+    store().undo()
+    expect(store().project!.document.watermark).toEqual(watermark)
+  })
+})

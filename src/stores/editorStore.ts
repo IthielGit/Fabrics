@@ -16,7 +16,7 @@ import type { Guide } from '../features/geometry/guides'
 import { translateElement } from '../features/geometry/transform'
 import { fitToScreen, type Size } from '../features/geometry/viewport'
 import { pxPerUnit } from '../features/units/scale'
-import type { CanvasElement, FabricsDocument, PlanSettings, Project } from '../types/document'
+import type { CanvasElement, FabricsDocument, PlanSettings, Project, WatermarkSettings } from '../types/document'
 
 /** Outils de l'éditeur Visuel (Konva). Les plans ont leurs outils dans leur éditeur 2D (M24 bis, U6). */
 export type EditorTool =
@@ -122,6 +122,11 @@ interface EditorState {
   endLiveEdit: () => void
   /** Modifie les réglages du plan (échelle, grille, murs par défaut), écrits dans sa scène ; sans effet dans un visuel. */
   updatePlanSettings: (patch: Partial<PlanSettings>) => void
+  /**
+   * Filigrane des PDF du projet (M24 sexies) : dans la scène d'un Plan, dans le document d'un Visuel ;
+   * `null` le retire. Une étape d'annulation.
+   */
+  setWatermark: (watermark: WatermarkSettings | null) => void
   /** Change la taille de la page (dans les limites de l'unité) ; les éléments ne bougent pas. */
   setPageSize: (width: number, height: number) => void
   /** Sélectionne tout ce qui est visible et déverrouillé. */
@@ -496,6 +501,23 @@ export const useEditorStore = create<EditorState>()((set, get) => {
 
     // Projet Plan : réglages écrits dans la scène, seule source (U5a).
     updatePlanSettings: (patch: Partial<PlanSettings>) => editPlanScene((scene) => withPlanSettings(scene, patch)),
+
+    setWatermark: (watermark) => {
+      const project = get().project
+      if (!project) return
+      if (project.kind === 'plan') {
+        get().updatePlanSettings({ watermark: watermark ?? undefined })
+        return
+      }
+      commit((doc) => {
+        if (!watermark) {
+          if (!doc.watermark) return doc
+          const { watermark: _removed, ...rest } = doc
+          return rest
+        }
+        return { ...doc, watermark }
+      })
+    },
 
     selectAll: () => {
       const { project } = get()
