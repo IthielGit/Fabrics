@@ -1,4 +1,6 @@
 import { cellText, type MetresCell, type MetresTable } from '../measurements/tables'
+import type { WatermarkSettings } from '../../types/document'
+import { drawWatermark } from './watermark'
 import type { Drawing } from '../building/views/drawing'
 import { createPdf, drawCartouche, drawDrawing, pdfText, textWidth, truncate, type Pdf, type PlanPdfLabels } from './pdf'
 import { cartoucheArea, PDF_MARGIN_MM, type SheetSize } from './pdfLayout'
@@ -102,6 +104,8 @@ export interface MetresPdfLabels {
     sheet: string
     pageLabel: string
   }
+  /** Filigrane du projet (M24 sexies), posé sur chaque page ; absent ou désactivé : aucun. */
+  watermark?: WatermarkSettings | null
 }
 
 interface Layout {
@@ -386,6 +390,7 @@ export async function buildMetresPdf(
       fields,
     })
   }
+  drawWatermark(pdf, sheet, labels.watermark)
   const blob = pdf.output('blob')
   onProgress?.(1)
   return blob

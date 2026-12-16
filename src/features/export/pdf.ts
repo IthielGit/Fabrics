@@ -3,6 +3,8 @@ import { lineWeights, textMask } from '../building/views/graphicStyles'
 import { embedSheetFonts, setSheetFont } from './pdfFonts'
 import { printedTextSize } from './printedText'
 import { formatCmValue, formatLength } from '../units/format'
+import type { WatermarkSettings } from '../../types/document'
+import { drawWatermark } from './watermark'
 import {
   cartoucheArea,
   columnArea,
@@ -34,10 +36,13 @@ export async function buildDesignPdf(
   sheet: SheetSize,
   placement: Rect,
   title: string,
+  /** Filigrane du projet (M24 sexies) ; absent ou désactivé : aucun. */
+  watermark?: WatermarkSettings | null,
 ): Promise<Blob> {
   const pdf = await createPdf(sheet)
   pdf.setProperties({ title, creator: 'Fabrics' })
   pdf.addImage(imageDataUrl, 'PNG', placement.x, placement.y, placement.width, placement.height)
+  drawWatermark(pdf, sheet, watermark)
   return pdf.output('blob')
 }
 
@@ -78,6 +83,8 @@ export interface PlanPdfLabels {
    * cartouche en bande en bas (gabarit `band`).
    */
   column?: ColumnSheet
+  /** Filigrane du projet (M24 sexies), posé sur chaque page ; absent ou désactivé : aucun. */
+  watermark?: WatermarkSettings | null
 }
 
 /** Contenu de la colonne de droite et du cartouche du gabarit `column` (textes déjà en français). */
@@ -458,6 +465,7 @@ export async function buildPlanPdf(
   pdf.setProperties({ title: labels.projectName, subject: labels.subtitle ?? '', creator: 'Fabrics' })
   pdf.addImage(imageDataUrl, 'PNG', placement.x, placement.y, placement.width, placement.height)
   drawCartouche(pdf, sheet, scale, labels)
+  drawWatermark(pdf, sheet, labels.watermark)
   return pdf.output('blob')
 }
 
@@ -492,6 +500,7 @@ export async function buildDrawingPdf(
   drawDrawing(pdf, drawing, placement)
   if (labels.column) drawColumnSheet(pdf, sheet, scale, labels, labels.column)
   else drawCartouche(pdf, sheet, scale, labels)
+  drawWatermark(pdf, sheet, labels.watermark)
   return pdf.output('blob')
 }
 

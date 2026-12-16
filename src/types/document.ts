@@ -31,6 +31,15 @@ export interface FabricsDocument {
   // pans, pente sous 1°), en toitures dérivées pour les façades et coupes. Vue calculée, jamais écrite ni
   // comptée dans les métrés (leurs quantités sont dans `sceneQuantities`).
   nativeRoofs?: RoofElement[];
+  watermark?: WatermarkSettings; // M24 sexies : filigrane des PDF d'un Visuel (Plan : `plan.watermark`) ; absent = aucun
+}
+
+// Filigrane (logo) posé sur les PDF du projet (M24 sexies). Enregistré avec le projet.
+export interface WatermarkSettings {
+  image: string;             // data URL PNG, 1 000 pixels au plus de côté
+  enabled: boolean;          // faux : le logo reste choisi mais n'est pas imprimé
+  size: 'small' | 'medium' | 'large'; // 30, 45 ou 60 % de la feuille
+  opacity: number;           // 0,05 → 0,30
 }
 
 export interface SceneQuantities {
@@ -99,6 +108,7 @@ export interface PlanSettings {
   takeoff?: { thresholds?: Partial<Record<'masonry' | 'plaster' | 'paint', number>> }; // M21 21.2 : seuils de déduction des vides du métré, en mm² (scène : m²) ; absent = 0, tout est déduit
   areaMode?: RoomAreaMode;      // M24 ter A1 : convention de la surface des pièces affichée partout ; absent = 'interior'
   dimensionChains?: DimensionChainSettings; // M24 ter C1 : chaînes de cotes des façades (Exécution) ; absent = toutes, à leur place
+  watermark?: WatermarkSettings; // M24 sexies : filigrane des PDF ; absent = aucun
 }
 
 // Chaînes de cotes d'une façade (M24 ter C1) : baies, murs et axes, longueur totale.
