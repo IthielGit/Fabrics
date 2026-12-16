@@ -58,6 +58,15 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-16 — Hors jalon (demande de l'utilisateur) · Cinq nouvelles maisons d'exemple d'après photos
+
+- Demande : refaire les maisons d'exemple d'après 8 images (5 maisons différentes). Choix de l'utilisateur : ajouter les 5 maisons et garder les 2 anciennes (elles servent de référence à 23 fichiers de tests) ; l'accueil montre les 7. La maison à étage de la 1re image n'avait pas de plan : plan dessiné par Claude d'après la façade.
+- Maisons (`src/features/documents/exampleHouses.ts`, créées par `createExampleHouseProject`) : studio minimaliste de 400 × 600 cm avec terrasse couverte ; petite maison à toit plat de 900 × 800 cm (chambre, salle d'eau, WC, séjour-cuisine en L, deux baies) ; maison à toit à un pan en tôle (pente 10°) avec porche en bois de 300 × 800 cm ; maison de plain-pied 3 chambres avec salle de bains, salle d'eau et garage intégré ; maison moderne R+1 aux toits plats (escalier droit, suite parentale avec balcon en retrait, ligne de coupe). Murs extérieurs de 20 cm, cloisons de 10 cm, toutes avec matériau ; meubles posés pièce par pièce.
+- Mesures des plans d'origine en pieds converties en cm et arrondies à des tailles de pièces courantes (ex. 9'-10" → 300 cm).
+- Tests (`exampleHouses.test.ts`, 34) : chaque maison s'ouvre sans aucune alerte de métrés, ouvertures sur un mur du même niveau, meubles dans une pièce ou sur une terrasse et sans chevauchement, toits que la 3D sait construire, conversion en scène. Un toit plat en L de la maison avec garage n'apparaissait pas en 3D (la 3D ne construit que des toits rectangulaires) : remplacé par deux toits rectangulaires, et le test l'empêche de revenir.
+- Vérifié dans Chromium (mode local) : les 5 maisons s'ouvrent depuis l'accueil sans erreur, plans 2D et vues 3D cohérents.
+- Limites : pas de poteaux ni de garde-corps (le balcon et le porche n'en ont pas) ; le toit du porche n'a pas de support visible en 3D.
+
 ### 2026-12-15 — M24 quater · Lot C — Vignettes des portes et fenêtres (UX-07)
 
 - Dans les propriétés, les boutons Type et Style affichent un dessin SVG au-dessus du libellé traduit. Les noms longs peuvent passer sur plusieurs lignes.
