@@ -51,3 +51,65 @@ export function justifyWallsInsidePolygon<T extends WallNode>(
     return justification ? { ...wall, justification } : wall
   })
 }
+
+/** How close two points or a point and a line must be to count as touching (metres). */
+const TOUCH = 0.001
+
+/**
+ * The existing straight wall that `wall` continues in a straight line: on the
+ * same line, sharing one end with it, and lying beyond it (not over it).
+ */
+function continuedWall<T extends WallNode>(
+  wall: Pick<WallNode, 'start' | 'end'>,
+  existing: readonly T[],
+): T | undefined {
+  const [ax, az] = wall.start
+  const [bx, bz] = wall.end
+  const length = Math.hypot(bx - ax, bz - az)
+  if (length < 1e-9) return undefined
+  const ux = (bx - ax) / length
+  const uz = (bz - az) / length
+  const offLine = (p: readonly number[]) => Math.abs((p[0]! - ax) * uz - (p[1]! - az) * ux)
+  const along = (p: readonly number[]) => (p[0]! - ax) * ux + (p[1]! - az) * uz
+  return existing.find((other) => {
+    if (other.curveOffset) return false
+    if (offLine(other.start) > TOUCH || offLine(other.end) > TOUCH) return false
+    const [s, e] = [along(other.start), along(other.end)].sort((p, q) => p - q) as [number, number]
+    // Touches the new wall's start from behind, or its end from beyond.
+    return Math.abs(e) <= TOUCH || Math.abs(s - length) <= TOUCH
+  })
+}
+
+/**
+ * Fabrics (2026-12-16): the walls of a drawn rectangle. A wall that continues
+ * an existing straight wall in a straight line (a rectangle side drawn along
+ * that wall and past its end) keeps that wall's side, so the line stays flush
+ * instead of stepping by one wall thickness; a centred wall is continued
+ * centred. Every other wall gets `justificationInsidePolygon`.
+ */
+export function justifyRectangleWalls<T extends WallNode>(
+  walls: readonly T[],
+  polygon: readonly Point2D[],
+  existing: readonly WallNode[],
+): T[] {
+  return walls.map((wall) => {
+    if (wall.justification !== undefined) return wall
+    if (wall.wallType && wall.wallType !== 'standard') return wall
+    const before = continuedWall(wall, existing)
+    if (!before) {
+      const justification = justificationInsidePolygon(wall, polygon)
+      return justification ? { ...wall, justification } : wall
+    }
+    if (!before.justification) return wall
+    const sameDirection =
+      (wall.end[0] - wall.start[0]) * (before.end[0] - before.start[0]) +
+        (wall.end[1] - wall.start[1]) * (before.end[1] - before.start[1]) >
+      0
+    const justification: WallJustification = sameDirection
+      ? before.justification
+      : before.justification === 'a'
+        ? 'b'
+        : 'a'
+    return { ...wall, justification }
+  })
+}

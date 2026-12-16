@@ -58,6 +58,13 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-16 — Hors jalon (demande de l'utilisateur) · Rectangle accolé : mur commun droit, sans cran
+
+- Problème signalé : en dessinant une pièce rectangle contre le bâtiment existant et plus haute que lui (900 × 600 cm, puis 800 × 700 cm à droite), le mur commun faisait un cran de 22 × 78 cm dans la nouvelle pièce. Le bout neuf du mur prenait son épaisseur côté nouvelle pièce, alors que le mur existant l'a de l'autre côté.
+- Fait (option A choisie par l'utilisateur) : `justifyRectangleWalls` (`packages/core/src/systems/wall/wall-inside-justification.ts`), appelée par `createWallRectangle` (outils Rectangle 2D et 3D). Un mur neuf qui prolonge en ligne droite un mur existant reprend son côté d'épaisseur (centré s'il est centré). Les autres côtés gardent l'épaisseur à l'intérieur du rectangle. La pièce reste un vrai rectangle ; le décalage de 22 cm passe à l'extérieur, au coin.
+- Vérifié : build, oxlint, `check:unified`, 5 nouveaux tests (dont le cas exact de l'utilisateur) et 736 tests des murs. Seul échec : `wall-frame.test.ts` (« pre-kernel golden »), déjà dans les échecs connus et présent sans la modification.
+- Essai navigateur à faire par l'utilisateur.
+
 ### 2026-12-16 — Hors jalon (demande de l'utilisateur) · Nez de dalle à la couleur des murs
 
 - Demande de l'utilisateur : quand la maison est colorée, les bandes de dalle entre les étages doivent prendre la même couleur (elles restaient en béton gris).
@@ -3324,6 +3331,8 @@ Docs mises à jour : `CLAUDE.md`, `docs/01-PRODUIT.md`, `docs/02-ARCHITECTURE.md
 - Correctif : `image.crossOrigin = 'anonymous'` dans `useAssetImage.ts` (Supabase Storage renvoie bien `Access-Control-Allow-Origin: *`). La cause d'un échec est désormais écrite dans la console (`ExportDialog.tsx`). Build, lint, 2978 tests OK.
 
 ## Idées (hors jalon en cours)
+
+- (2026-12-16) Appliquer la même règle « mur prolongé = même côté d'épaisseur » au mode Polygone et à l'outil Murs, s'ils montrent le même cran.
 
 - **Exemples de vitrine (2026-12-16)** : remplacer les exemples de l'accueil par des maisons dessinées dans Fabrics avec les vrais objets 3D, peintures et matériaux, ouvertes comme des projets modifiables (les 5 maisons écrites en code ont été retirées).
 - **Avertissements de pose (M24 quater)** : « Too large for {room} », « Blocks the door to… », « Opening clearance… » (`item/placement-notice.ts`, `cabinet/placement-notice.ts`) encore en anglais, tailles en m : changer le type `PlacementNotice` du moteur pour les traduire.

@@ -1,6 +1,6 @@
 import {
   type AnyNodeId,
-  justifyWallsInsidePolygon,
+  justifyRectangleWalls,
   planWallRectangle,
   resolveWallConstruction,
   runAsSingleSceneHistoryStep,
@@ -25,7 +25,11 @@ export function createWallRectangle(
   const construction = resolveWallConstruction(scene.nodes, levelId, plan.walls, options)
   // Fabrics: the drawn rectangle is the OUTSIDE of the walls; their thickness goes inside.
   const outline: WallPlanPoint[] = [start, [end[0], start[1]], end, [start[0], end[1]]]
-  construction.walls = justifyWallsInsidePolygon(construction.walls, outline)
+  // A side that runs on past an existing wall keeps that wall's side, so the line stays straight.
+  const levelWalls = Object.values(scene.nodes).filter(
+    (node): node is WallNode => node.type === 'wall' && node.parentId === levelId,
+  )
+  construction.walls = justifyRectangleWalls(construction.walls, outline, levelWalls)
   const walls = new Map(construction.walls.map((w) => [w.id, w]))
   const changes = {
     ...plan.changes,

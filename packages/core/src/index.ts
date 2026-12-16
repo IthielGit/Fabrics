@@ -1310,6 +1310,7 @@ export {
 } from './systems/wall/wall-frame'
 export {
   justificationInsidePolygon,
+  justifyRectangleWalls,
   justifyWallsInsidePolygon,
 } from './systems/wall/wall-inside-justification'
 export {
