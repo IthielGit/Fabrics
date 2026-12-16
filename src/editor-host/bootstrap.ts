@@ -58,6 +58,8 @@ registerEditorHostPanel(treesHostPanel)
 extendPluginDiscovery(async () => [environmentPlugin])
 registerEditorHostPanel(environmentHostPanel)
 registerViewerPresentation(environmentPresentation as never)
+// Nez de dalle entre les étages des plans venus de Fabrics (3D seulement, sans rien écrire dans la scène).
+registerViewerPresentation({ id: 'fabrics:slab-edges:presentation', component: () => import('./SlabEdgesPresentation') })
 extendPluginDiscovery(async () => [bonesPlugin])
 // Comme dans Fabrics : Bones (ossature) n'est pas installé par défaut, on l'ajoute par projet.
 registerEditorHostPanel({ ...bonesHostPanel, defaultInstalled: false })

@@ -58,6 +58,13 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-16 — Hors jalon (demande de l'utilisateur) · Nez de dalle entre les étages en 3D
+
+- Constat de l'utilisateur : une bande sombre entre les étages de la maison R+3 (et sous son toit). Cause : un mur de Fabrics a sa hauteur sous plafond (250 cm) et le niveau sa hauteur d'étage (270 cm) ; la dalle de 20 cm entre les deux n'est pas un nœud de la scène, la 3D montrait un vide.
+- Choix de l'utilisateur : dessiner la dalle en 3D sans changer les métrés (l'autre option, des murs de 270 cm, changeait les références des maisons R+1 et R+3 et l'aller-retour IFC des dalles).
+- Fait : `src/features/scene/slabEdges.ts` (fonction pure, testée) calcule, pour chaque mur venu de Fabrics qui s'arrête sous le haut de son niveau d'au plus l'épaisseur de dalle, une bande du haut du mur au haut du niveau ; un muret (garde-corps, mur de jardin) reste tel quel. `src/editor-host/SlabEdgesPresentation.tsx` la dessine en béton dans le repère de chaque niveau (suit les étages empilés, éclatés ou masqués), traversée par les clics, masquée pendant l'animation de construction. **Rien n'est écrit dans la scène** : métrés, IFC et exports inchangés. Inscrit au registre des capacités (ligne Dalles).
+- Vérifié : build, oxlint, gardes, tests ; vignette et vue 3D de la maison R+3 dans Chromium (bandes continues, plus de vide).
+
 ### 2026-12-16 — Hors jalon (demande de l'utilisateur) · Cinq maisons d'exemple retirées
 
 - Constat de l'utilisateur : les 5 maisons d'exemple ajoutées le jour même sont inutilisables et pas présentables (meubles en boîtes au lieu des objets 3D de la bibliothèque, aucune peinture, éléments liés difficiles à modifier).
