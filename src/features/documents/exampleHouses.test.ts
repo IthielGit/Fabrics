@@ -88,6 +88,13 @@ describe('maisons d’exemple dessinées d’après photo', () => {
         expect(roofs.filter((roof) => !canConvertRoof(roof)).map((roof) => roof.name)).toEqual([])
       })
 
+      it('monte les murs du dernier niveau jusqu’au toit (sans vide sous le toit en 3D)', () => {
+        const { levels, elements } = project().document
+        const top = levels![levels!.length - 1]
+        const short = elements.flatMap((e) => (e.type === 'wall' && e.levelId === top.id && e.height !== top.height ? [e.name] : []))
+        expect(short).toEqual([])
+      })
+
       it('se convertit en scène', () => {
         const { scene } = fabricsToScene(project().document)
         expect(Object.keys(scene.nodes ?? scene).length).toBeGreaterThan(10)

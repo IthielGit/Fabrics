@@ -429,6 +429,7 @@ export {
   getRevealPlanSpeed,
   getRevealPlanState,
   getRevealTurn,
+  isConstructionRevealBusy,
   isNodeRevealing,
   isRevealAssembling,
   type RetractResult,

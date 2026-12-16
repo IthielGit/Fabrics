@@ -58,6 +58,13 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-16 — Hors jalon (demande de l'utilisateur) · Vignettes de l'accueil prises pendant l'animation de construction
+
+- Constat de l'utilisateur (« c'est quoi ces rendus ») : vignettes de l'accueil avec un toit qui flotte (studio), des taches rouges (R+1) ou une maison « éclatée », meubles et toit en l'air (R+3).
+- Cause : la photo automatique d'un plan est prise 20 s après l'ouverture, et rien n'attendait la fin de l'**animation de construction** ni le chargement de la scène (seules les planches attendaient la scène construite). Sur une grosse maison ou un PC lent, la photo tombait en pleine animation.
+- Correction (`thumbnail-generator.tsx`) : la photo automatique attend que l'animation n'ait plus rien à jouer (`isConstructionRevealBusy`, nouvelle fonction du système d'animation, 60 s au plus), puis la scène construite, puis deux images. Les objets sans modèle 3D (symboles du catalogue Fabrics, dessinés en blocs gris) sont masqués **sur la photo seulement** : une chaise de jardin ou une jardinière devant la maison faisait des boîtes parasites sur la carte. La vue 3D de l'éditeur ne change pas.
+- Limite : un projet garde sa vignette déjà enregistrée tant qu'il n'est pas modifié ; recréer l'exemple (ou modifier le projet) en prend une nouvelle.
+
 ### 2026-12-16 — Hors jalon (demande de l'utilisateur) · Cinq nouvelles maisons d'exemple d'après photos
 
 - Demande : refaire les maisons d'exemple d'après 8 images (5 maisons différentes). Choix de l'utilisateur : ajouter les 5 maisons et garder les 2 anciennes (elles servent de référence à 23 fichiers de tests) ; l'accueil montre les 7. La maison à étage de la 1re image n'avait pas de plan : plan dessiné par Claude d'après la façade.

@@ -507,6 +507,26 @@ export function isNodeRevealing(id: string): boolean {
 }
 
 /**
+ * Whether the construction animation still has anything to play, move or hold: a node waiting its
+ * turn, moving in or out, a lifted storey, a ghosted roof. A picture taken meanwhile shows the house
+ * half built (the home page's thumbnails once caught roofs and furniture in mid-air, 2026-12-16).
+ */
+export function isConstructionRevealBusy(): boolean {
+  return (
+    pending.size > 0 ||
+    active.size > 0 ||
+    lifts.size > 0 ||
+    liftWanted.size > 0 ||
+    retracts.size > 0 ||
+    held.size > 0 ||
+    glides.size > 0 ||
+    ghosts.size > 0 ||
+    levelHolds.size > 0 ||
+    changeQueue.length > 0
+  )
+}
+
+/**
  * A `cut` node leaves its host: the host, built whole while it waited, rebuilds with the opening.
  */
 function released(candidate: RevealCandidate) {

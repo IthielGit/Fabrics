@@ -16,6 +16,7 @@ import {
   GRID_LAYER,
   heroCameraPose,
   holdLiveFrame,
+  isConstructionRevealBusy,
   itemLightsForCapture,
   pendingSceneBuildCount,
   presentLevelsForCapture,
@@ -412,6 +413,43 @@ async function untilSceneBuilt(): Promise<number> {
     }
   }
   return pending
+}
+
+/** However long the construction animation plays, an automatic thumbnail waits no longer than this. */
+const REVEAL_SETTLE_MAX_MS = 60_000
+
+/**
+ * Until the construction animation has nothing left to play: an automatic thumbnail taken during it
+ * caught roofs and furniture in mid-air (the home page's cards, 2026-12-16). Then two real frames, so
+ * the last poses are drawn.
+ */
+async function untilRevealSettled(): Promise<void> {
+  const started = performance.now()
+  while (isConstructionRevealBusy() && performance.now() - started < REVEAL_SETTLE_MAX_MS) {
+    if (isTabHidden()) throw new Error(HIDDEN_TAB)
+    await new Promise((resolve) => setTimeout(resolve, 100))
+  }
+  for (let i = 0; i < 2; i++) await new Promise((resolve) => requestAnimationFrame(resolve))
+}
+
+/**
+ * Objects with no 3D model (a Fabrics catalog symbol, drawn as a plain grey block) hidden for an
+ * automatic thumbnail: a garden chair or a planter in front of the house read as stray boxes on the
+ * home page's card. The returned function shows them again.
+ */
+function hideModelLessItems(): () => void {
+  const hidden: THREE.Object3D[] = []
+  const nodes = useScene.getState().nodes
+  sceneRegistry.byType.item?.forEach((id) => {
+    const node = nodes[id as keyof typeof nodes] as { asset?: { src?: string } } | undefined
+    const object = sceneRegistry.nodes.get(id)
+    if (!object?.visible || !node?.asset?.src?.startsWith('asset://')) return
+    object.visible = false
+    hidden.push(object)
+  })
+  return () => {
+    for (const object of hidden) object.visible = true
+  }
 }
 
 /** `promise`, or a rejection with `message` after `ms` — a wait that must not hold the capture queue for good. */
@@ -919,6 +957,11 @@ export const ThumbnailGenerator = ({ onThumbnailCapture }: ThumbnailGeneratorPro
               ...(isOrtho && { zoom: (mainCamera as THREE.OrthographicCamera).zoom }),
             }
 
+            if (snapLevels && !pose) {
+              // the automatic thumbnail: the house as built, never mid-animation or half loaded
+              await untilRevealSettled()
+              await untilSceneBuilt()
+            }
             if (pose) {
               // a sheet's capture: the house as built — never a half-built scene
               // or an item's loading placeholder (the cover once showed striped
@@ -946,6 +989,7 @@ export const ThumbnailGenerator = ({ onThumbnailCapture }: ThumbnailGeneratorPro
                   useViewer.getState().setLevelMode('stacked')
                 }
                 restore(snapLevelsToTruePositions())
+                restore(hideModelLessItems())
               }
               // Hide scan, guide, and spawn nodes (and what the caller asks) so
               // they are excluded from the thumbnail regardless of whether the

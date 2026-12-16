@@ -86,6 +86,7 @@ function overallDimensions(x1: number, y1: number, x2: number, y2: number) {
 
 export interface ExampleHouseInput {
   levels: readonly Level[]
+  /** Hauteur des murs d'un niveau surmonté d'un autre (sous sa dalle) ; le dernier niveau monte jusqu'au toit. */
   wallHeight: number
 }
 
@@ -93,8 +94,9 @@ export interface ExampleHouseInput {
  * Studio minimaliste de 400 × 600 cm hors tout : chambre et salle d'eau au fond, pièce de vie avec
  * coin repas et kitchenette, terrasse couverte devant l'entrée. Toit plat.
  */
-function studio({ levels: [ground], wallHeight }: ExampleHouseInput): CanvasElement[] {
-  const { outer, partition, opening } = levelKit(wallHeight)
+function studio({ levels: [ground] }: ExampleHouseInput): CanvasElement[] {
+  // Un seul niveau sous le toit : les murs montent jusqu'au toit, posé en haut du niveau.
+  const { outer, partition, opening } = levelKit(ground.height)
   // Axes : x de 4100 à 7900, y de 4100 à 9900. Nus intérieurs : x 4200 à 7800, y 4200 à 9800.
   const walls = outer(closed([4100, 4100, 7900, 4100, 7900, 9900, 4100, 9900]))
   const back = partition([4100, 6450, 7900, 6450]) // sépare la chambre et la salle d'eau du séjour
@@ -151,8 +153,9 @@ function studio({ levels: [ground], wallHeight }: ExampleHouseInput): CanvasElem
  * Petite maison de 900 × 800 cm : chambre, salle d'eau et WC au fond, séjour-cuisine en L ouvert sur
  * la terrasse par deux baies. Toit plat.
  */
-function squareHouse({ levels: [ground], wallHeight }: ExampleHouseInput): CanvasElement[] {
-  const { outer, partition, opening } = levelKit(wallHeight)
+function squareHouse({ levels: [ground] }: ExampleHouseInput): CanvasElement[] {
+  // Un seul niveau sous le toit : les murs montent jusqu'au toit, posé en haut du niveau.
+  const { outer, partition, opening } = levelKit(ground.height)
   // Axes : x de 4100 à 12900, y de 4100 à 11900.
   const walls = outer(closed([4100, 4100, 12900, 4100, 12900, 11900, 4100, 11900]))
   const bedroom = partition([8050, 4100, 8050, 8050, 4100, 8050]) // en L : segment 0 vertical, 1 horizontal
@@ -220,8 +223,9 @@ function squareHouse({ levels: [ground], wallHeight }: ExampleHouseInput): Canva
  * Maison de plain-pied de 1120 × 1120 cm : trois chambres (dont une avec salle d'eau), salle de
  * bains, grand séjour-cuisine traversant et garage intégré qui avance sur le jardin. Toit plat.
  */
-function garageHouse({ levels: [ground], wallHeight }: ExampleHouseInput): CanvasElement[] {
-  const { outer, partition, opening } = levelKit(wallHeight)
+function garageHouse({ levels: [ground] }: ExampleHouseInput): CanvasElement[] {
+  // Un seul niveau sous le toit : les murs montent jusqu'au toit, posé en haut du niveau.
+  const { outer, partition, opening } = levelKit(ground.height)
   // Segments : 0 nord, 1 est, 2 façade du garage, 3 flanc ouest du garage, 4 façade sud, 5 ouest.
   const walls = outer(closed([4100, 4100, 15100, 4100, 15100, 15100, 11650, 15100, 11650, 12500, 4100, 12500]))
   const left = partition([7550, 4100, 7550, 12500])
@@ -325,8 +329,9 @@ function garageHouse({ levels: [ground], wallHeight }: ExampleHouseInput): Canva
  * Maison de 600 × 800 cm et son porche couvert de 300 × 800 cm, sous un toit à un pan en tôle :
  * séjour-cuisine traversant, deux chambres et une salle d'eau.
  */
-function shedHouse({ levels: [ground], wallHeight }: ExampleHouseInput): CanvasElement[] {
-  const { outer, partition, opening } = levelKit(wallHeight)
+function shedHouse({ levels: [ground] }: ExampleHouseInput): CanvasElement[] {
+  // Un seul niveau sous le toit : les murs montent jusqu'au toit, posé en haut du niveau.
+  const { outer, partition, opening } = levelKit(ground.height)
   // Axes : x de 7100 à 12900, y de 4100 à 11900. Segments : 0 nord, 1 est, 2 sud, 3 ouest (porche).
   const walls = outer(closed([7100, 4100, 12900, 4100, 12900, 11900, 7100, 11900]))
   const middle = partition([10050, 4100, 10050, 11900])
@@ -501,7 +506,8 @@ function modernHouse({ levels: [ground, upper], wallHeight }: ExampleHouseInput)
 
   // --- Étage : balcon en retrait au sud-est. Segments 0 nord, 1 est, 2 fond du balcon, 3 flanc du
   // balcon, 4 sud, 5 ouest. ---------------------------------------------------------------------
-  const u = levelKit(wallHeight)
+  // Dernier niveau : murs jusqu'au toit, posé en haut du niveau (le rez s'arrête sous la dalle de l'étage).
+  const u = levelKit(upper.height)
   const walls1 = u.outer(closed([4100, 4100, 15900, 4100, 15900, 10900, 11550, 10900, 11550, 12900, 4100, 12900]))
   const west1 = u.partition([8450, 4100, 8450, 12900])
   const beds1 = u.partition([4100, 8050, 8450, 8050])
