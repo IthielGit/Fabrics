@@ -58,6 +58,12 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-16 — Hors jalon (demande de l'utilisateur) · Nez de dalle à la couleur des murs
+
+- Demande de l'utilisateur : quand la maison est colorée, les bandes de dalle entre les étages doivent prendre la même couleur (elles restaient en béton gris).
+- Fait : dans `src/editor-host/SlabEdgesPresentation.tsx`, chaque bande reprend à chaque image les matériaux affichés de son mur (face a côté normale, face b de l'autre côté et aux bouts, tranches dessus et dessous). Elle suit donc peinture, enduit, mode coloré, transparence et coupe du mur. Le béton gris ne sert plus qu'en attendant que le mur soit monté. Ces matériaux appartiennent au mur et ne sont jamais libérés par la bande.
+- Vérifié : build, oxlint, tests de `slabEdges`.
+
 ### 2026-12-16 — Hors jalon (demande de l'utilisateur) · Nez de dalle entre les étages en 3D
 
 - Constat de l'utilisateur : une bande sombre entre les étages de la maison R+3 (et sous son toit). Cause : un mur de Fabrics a sa hauteur sous plafond (250 cm) et le niveau sa hauteur d'étage (270 cm) ; la dalle de 20 cm entre les deux n'est pas un nœud de la scène, la 3D montrait un vide.
