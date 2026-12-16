@@ -58,6 +58,13 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-16 — Hors jalon (demande de l'utilisateur) · Cinq maisons d'exemple retirées
+
+- Constat de l'utilisateur : les 5 maisons d'exemple ajoutées le jour même sont inutilisables et pas présentables (meubles en boîtes au lieu des objets 3D de la bibliothèque, aucune peinture, éléments liés difficiles à modifier).
+- Retirées du projet : `exampleHouses.ts`, `exampleHouses.test.ts`, `createExampleHouseProject`, `createExampleHouse`, les 5 cartes de l'accueil et 40 textes (`fabrics.exampleHouses.*`, `fabrics.home.exampleHouses.*`). Les 2 exemples d'origine (Maison R+1 et Maison R+3) restent : ils servent de référence aux tests.
+- Gardé : la vignette prise après l'animation de construction (entrée suivante), utile à tous les plans.
+- Idée notée : de vrais exemples de vitrine dessinés dans Fabrics avec les objets 3D, peintures et matériaux.
+
 ### 2026-12-16 — Hors jalon (demande de l'utilisateur) · Vignettes de l'accueil prises pendant l'animation de construction
 
 - Constat de l'utilisateur (« c'est quoi ces rendus ») : vignettes de l'accueil avec un toit qui flotte (studio), des taches rouges (R+1) ou une maison « éclatée », meubles et toit en l'air (R+3).
@@ -3305,6 +3312,7 @@ Docs mises à jour : `CLAUDE.md`, `docs/01-PRODUIT.md`, `docs/02-ARCHITECTURE.md
 
 ## Idées (hors jalon en cours)
 
+- **Exemples de vitrine (2026-12-16)** : remplacer les exemples de l'accueil par des maisons dessinées dans Fabrics avec les vrais objets 3D, peintures et matériaux, ouvertes comme des projets modifiables (les 5 maisons écrites en code ont été retirées).
 - **Avertissements de pose (M24 quater)** : « Too large for {room} », « Blocks the door to… », « Opening clearance… » (`item/placement-notice.ts`, `cabinet/placement-notice.ts`) encore en anglais, tailles en m : changer le type `PlacementNotice` du moteur pour les traduire.
 
 - **Portes et fenêtres (M24 quater A2)** : message « La porte ne tient pas à cet endroit » quand le mur visé est trop court ou déjà occupé ; message de pose hors mur aussi en 3D.

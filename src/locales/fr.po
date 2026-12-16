@@ -9225,96 +9225,6 @@ msgstr "Commencez votre plan"
 msgid "fabrics.emptyPlan.units"
 msgstr "Toutes les longueurs sont en centimètres."
 
-msgid "fabrics.exampleHouses.names.garageHouse"
-msgstr "Exemple : maison 3 chambres avec garage"
-
-msgid "fabrics.exampleHouses.names.modernHouse"
-msgstr "Exemple : maison moderne à étage"
-
-msgid "fabrics.exampleHouses.names.shedHouse"
-msgstr "Exemple : maison à toit à un pan et porche"
-
-msgid "fabrics.exampleHouses.names.squareHouse"
-msgstr "Exemple : petite maison à toit plat"
-
-msgid "fabrics.exampleHouses.names.studio"
-msgstr "Exemple : studio minimaliste"
-
-msgid "fabrics.exampleHouses.outerWall"
-msgstr "Mur extérieur"
-
-msgid "fabrics.exampleHouses.overallDepth"
-msgstr "Profondeur hors tout"
-
-msgid "fabrics.exampleHouses.overallWidth"
-msgstr "Largeur hors tout"
-
-msgid "fabrics.exampleHouses.partition"
-msgstr "Cloison"
-
-msgid "fabrics.exampleHouses.roof"
-msgstr "Toiture"
-
-msgid "fabrics.exampleHouses.rooms.balcony"
-msgstr "Balcon"
-
-msgid "fabrics.exampleHouses.rooms.bathroom"
-msgstr "Salle de bains"
-
-msgid "fabrics.exampleHouses.rooms.bedroom"
-msgstr "Chambre"
-
-msgid "fabrics.exampleHouses.rooms.bedroom1"
-msgstr "Chambre 1"
-
-msgid "fabrics.exampleHouses.rooms.bedroom2"
-msgstr "Chambre 2"
-
-msgid "fabrics.exampleHouses.rooms.bedroom3"
-msgstr "Chambre 3"
-
-msgid "fabrics.exampleHouses.rooms.coveredTerrace"
-msgstr "Terrasse couverte"
-
-msgid "fabrics.exampleHouses.rooms.entrance"
-msgstr "Entrée"
-
-msgid "fabrics.exampleHouses.rooms.garage"
-msgstr "Garage"
-
-msgid "fabrics.exampleHouses.rooms.guestRoom"
-msgstr "Chambre d’amis"
-
-msgid "fabrics.exampleHouses.rooms.landing"
-msgstr "Palier"
-
-msgid "fabrics.exampleHouses.rooms.livingKitchen"
-msgstr "Séjour-cuisine"
-
-msgid "fabrics.exampleHouses.rooms.masterSuite"
-msgstr "Suite parentale"
-
-msgid "fabrics.exampleHouses.rooms.office"
-msgstr "Bureau"
-
-msgid "fabrics.exampleHouses.rooms.porch"
-msgstr "Porche"
-
-msgid "fabrics.exampleHouses.rooms.showerRoom"
-msgstr "Salle d’eau"
-
-msgid "fabrics.exampleHouses.rooms.terrace"
-msgstr "Terrasse"
-
-msgid "fabrics.exampleHouses.rooms.wc"
-msgstr "WC"
-
-msgid "fabrics.exampleHouses.section"
-msgstr "Coupe A"
-
-msgid "fabrics.exampleHouses.stair"
-msgstr "Escalier"
-
 msgid "fabrics.examplePlan.bathroom"
 msgstr "Salle de bains"
 
@@ -11018,36 +10928,6 @@ msgstr "Une maison à étage déjà dessinée (meubles, escalier, toit, cotes), 
 
 msgid "fabrics.home.example.title"
 msgstr "Maison R+1"
-
-msgid "fabrics.home.exampleHouses.garageHouse.text"
-msgstr "Une maison de plain-pied avec trois chambres, salle de bains, salle d’eau, grand séjour-cuisine et garage intégré."
-
-msgid "fabrics.home.exampleHouses.garageHouse.title"
-msgstr "Maison 3 chambres avec garage"
-
-msgid "fabrics.home.exampleHouses.modernHouse.text"
-msgstr "Une maison R+1 aux toits plats : séjour-cuisine, bureau et chambre d’amis en bas ; suite parentale avec balcon et deux chambres en haut."
-
-msgid "fabrics.home.exampleHouses.modernHouse.title"
-msgstr "Maison moderne à étage"
-
-msgid "fabrics.home.exampleHouses.shedHouse.text"
-msgstr "Deux chambres, une salle d’eau et un séjour-cuisine traversant, avec un porche en bois de 300 × 800 cm sous un toit en tôle."
-
-msgid "fabrics.home.exampleHouses.shedHouse.title"
-msgstr "Maison à toit à un pan"
-
-msgid "fabrics.home.exampleHouses.squareHouse.text"
-msgstr "Une maison de plain-pied de 900 × 800 cm : une chambre, salle d’eau, WC et séjour-cuisine ouvert sur la terrasse par deux baies."
-
-msgid "fabrics.home.exampleHouses.squareHouse.title"
-msgstr "Petite maison à toit plat"
-
-msgid "fabrics.home.exampleHouses.studio.text"
-msgstr "Un studio de 400 × 600 cm : chambre, salle d’eau, coin repas, kitchenette et terrasse couverte sous un toit plat."
-
-msgid "fabrics.home.exampleHouses.studio.title"
-msgstr "Studio minimaliste"
 
 msgid "fabrics.home.examplesFamily"
 msgstr "Maisons d’exemple à ouvrir"

@@ -1,14 +1,12 @@
 import { create } from 'zustand'
 import {
   createDesignProject,
-  createExampleHouseProject,
   createExamplePlanProject,
   createLargeHouseProject,
   createPlanProject,
   duplicateProject,
   type DesignFormatId,
 } from '../features/documents/createProject'
-import type { ExampleHouseId } from '../features/documents/exampleHouses'
 import { displayProjectName, newProjectName, uniqueName } from '../features/documents/projectName'
 import { rememberCreated } from '../features/persistence/justCreated'
 import { repository } from '../features/persistence/repository'
@@ -31,8 +29,6 @@ interface ProjectsState {
   createExample: () => Promise<string>
   /** Crée une copie de l'exemple « grande maison R+3 » et renvoie son identifiant. */
   createLargeHouse: () => Promise<string>
-  /** Crée une copie d'une maison d'exemple dessinée d'après photo et renvoie son identifiant. */
-  createExampleHouse: (id: ExampleHouseId) => Promise<string>
   /** Enregistre un projet importé (IFC, M22) et renvoie son identifiant. */
   importPlan: (project: Project) => Promise<string>
   rename: (id: string, name: string) => Promise<void>
@@ -87,11 +83,6 @@ export function createProjectsStore(repo: ProjectRepository) {
 
       createLargeHouse: async () => {
         const project = createLargeHouseProject()
-        return saveNew(project)
-      },
-
-      createExampleHouse: async (id) => {
-        const project = createExampleHouseProject(id)
         return saveNew(project)
       },
 

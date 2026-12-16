@@ -1,7 +1,6 @@
 import { t } from '../../i18n/t'
 import type { FabricsDocument, PlanSettings, Project } from '../../types/document'
 import { buildExampleElements } from './examplePlan'
-import { EXAMPLE_HOUSES, type ExampleHouseId } from './exampleHouses'
 import { buildLargeHouseElements } from './largeHousePlan'
 import { createLevel } from './levels'
 import { CURRENT_DOCUMENT_VERSION } from './migrations'
@@ -103,24 +102,6 @@ export function createLargeHouseProject(now: Date = new Date()): Project {
     thickness: DEFAULT_PLAN_SETTINGS.defaultWallThickness,
     height: DEFAULT_PLAN_SETTINGS.defaultWallHeight,
   })
-  return project
-}
-
-/**
- * Maisons d'exemple dessinées d'après des photos (studio, petite maison, maison à toit à un pan,
- * maison avec garage, maison moderne R+1), voir `exampleHouses.ts`.
- */
-export function createExampleHouseProject(id: ExampleHouseId, now: Date = new Date()): Project {
-  const spec = EXAMPLE_HOUSES[id]
-  const project = createPlanProject(t(`exampleHouses.names.${id}`), now)
-  if (spec.page) project.document.page = { ...project.document.page, ...spec.page }
-  const levels = [{ ...project.document.levels![0], height: EXAMPLE_LEVEL_HEIGHT }]
-  for (let n = 1; n < spec.levels; n++) {
-    const below = levels[n - 1]
-    levels.push(createLevel(t('levels.floorName', { n }), below.elevation + below.height, below.height, below.slabThickness))
-  }
-  project.document.levels = levels
-  project.document.elements = spec.build({ levels, wallHeight: DEFAULT_PLAN_SETTINGS.defaultWallHeight })
   return project
 }
 

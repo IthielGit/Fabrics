@@ -1,23 +1,4 @@
-import {
-  ArchiveRestore,
-  BookOpen,
-  Building,
-  Building2,
-  Car,
-  ChevronRight,
-  Coins,
-  FileUp,
-  Home,
-  House,
-  Image,
-  Loader2,
-  Plus,
-  Ruler,
-  Search,
-  Settings,
-  Sun,
-  type LucideIcon,
-} from 'lucide-react'
+import { ArchiveRestore, BookOpen, Building2, ChevronRight, Coins, FileUp, Image, Loader2, Plus, Ruler, Search, Settings } from 'lucide-react'
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import AccountButton from '../components/home/AccountButton'
@@ -31,7 +12,6 @@ import RenameDialog from '../components/home/RenameDialog'
 import SharedProjectCard from '../components/home/SharedProjectCard'
 import { useSharedProjects } from '../components/home/useSharedProjects'
 import { AppHeader, AppShell, ICON_BUTTON, PRIMARY_PILL, SECONDARY_PILL } from '../components/shell/AppShell'
-import { EXAMPLE_HOUSE_IDS, type ExampleHouseId } from '../features/documents/exampleHouses'
 import { displayProjectName } from '../features/documents/projectName'
 import { filterProjectsByName } from '../features/persistence/filterProjects'
 import { wasImportAsked } from '../features/persistence/importPrompt'
@@ -44,15 +24,6 @@ import { useAuthStore } from '../stores/authStore'
 import { useProjectsStore } from '../stores/projectsStore'
 
 // Fenêtres rarement ouvertes (lot Performance 2) : chargées au clic, pas avec l'accueil.
-/** Icône de la carte d'accueil de chaque maison d'exemple dessinée d'après photo. */
-const EXAMPLE_HOUSE_ICONS: Record<ExampleHouseId, LucideIcon> = {
-  studio: Home,
-  squareHouse: House,
-  shedHouse: Sun,
-  garageHouse: Car,
-  modernHouse: Building,
-}
-
 const ImportIfcDialog = lazy(() => import('../components/home/ImportIfcDialog'))
 const RestoreBackupDialog = lazy(() => import('../components/home/RestoreBackupDialog'))
 
@@ -69,7 +40,7 @@ type Dialog =
 export default function HomePage() {
   const t = useT()
   const navigate = useNavigate()
-  const { projects, status, refresh, createPlan, createDesign, createExample, createLargeHouse, createExampleHouse, importPlan, rename, duplicate, remove } =
+  const { projects, status, refresh, createPlan, createDesign, createExample, createLargeHouse, importPlan, rename, duplicate, remove } =
     useProjectsStore()
   const [dialog, setDialog] = useState<Dialog | null>(null)
   const [query, setQuery] = useState('')
@@ -120,13 +91,6 @@ export default function HomePage() {
       text: t('home.largeHouse.text'),
       create: createLargeHouse,
     },
-    ...EXAMPLE_HOUSE_IDS.map((id) => ({
-      key: id,
-      Icon: EXAMPLE_HOUSE_ICONS[id],
-      title: t(`home.exampleHouses.${id}.title`),
-      text: t(`home.exampleHouses.${id}.text`),
-      create: () => createExampleHouse(id),
-    })),
   ]
 
   const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
