@@ -1,5 +1,6 @@
 import {
   type AnyNodeId,
+  attachRectangleToWalls,
   justifyOutlineWalls,
   planWallRectangle,
   resolveWallConstruction,
@@ -12,13 +13,18 @@ import {
 
 export function createWallRectangle(
   levelId: AnyNodeId,
-  start: WallPlanPoint,
-  end: WallPlanPoint,
+  drawnStart: WallPlanPoint,
+  drawnEnd: WallPlanPoint,
   defaults: Partial<WallNode> = {},
   options?: WallConstructionOptions,
 ) {
   const scene = useScene.getState()
   if (scene.readOnly) throw Error('This scene is read-only.')
+  const levelWalls = Object.values(scene.nodes).filter(
+    (node): node is WallNode => node.type === 'wall' && node.parentId === levelId,
+  )
+  // Fabrics (2026-12-17): a side drawn against an existing wall is laid onto it, so the walls merge.
+  const { start, end } = attachRectangleToWalls(drawnStart, drawnEnd, levelWalls)
   const plan = planWallRectangle(scene.nodes, { levelId, start, end, wallDefaults: defaults })
   if (!plan.changes.create.length && !plan.changes.update.length && !plan.changes.delete.length)
     return []
@@ -26,9 +32,6 @@ export function createWallRectangle(
   // Fabrics: the drawn rectangle is the OUTSIDE of the walls; their thickness goes inside.
   const outline: WallPlanPoint[] = [start, [end[0], start[1]], end, [start[0], end[1]]]
   // A side that runs on past an existing wall keeps that wall's side, so the line stays straight.
-  const levelWalls = Object.values(scene.nodes).filter(
-    (node): node is WallNode => node.type === 'wall' && node.parentId === levelId,
-  )
   construction.walls = justifyOutlineWalls(construction.walls, outline, levelWalls)
   const walls = new Map(construction.walls.map((w) => [w.id, w]))
   const changes = {

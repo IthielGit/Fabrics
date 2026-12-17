@@ -1,5 +1,6 @@
 import {
   type AnyNodeId,
+  axisDraftToReference,
   DEFAULT_ANGLE_STEP,
   finishWallEdit,
   generateId,
@@ -21,6 +22,7 @@ import {
 import { useViewer } from '@fabrics/viewer'
 import { sfxEmitter } from '../../../lib/sfx-bus'
 import { resolveSnapFlags } from '../../../lib/snapping-mode'
+import { wallsToolDrawsOnAxis } from '../../../lib/wall-axis-draft'
 import { getWallLineKind } from '../../../lib/wall-draw-variant'
 import useEditor, { getActiveSnappingMode, isMagneticSnapActive } from '../../../store/use-editor'
 import {
@@ -346,16 +348,27 @@ export function createInvisibleWallOnCurrentLevel(
 }
 
 export function createWallOnCurrentLevel(
-  start: WallPlanPoint,
-  end: WallPlanPoint,
+  draftStart: WallPlanPoint,
+  draftEnd: WallPlanPoint,
   options?: WallConstructionOptions,
 ): WallNode | null {
   const currentLevelId = useViewer.getState().selection.levelId
   const { nodes, applyNodeChanges } = useScene.getState()
 
-  if (!(currentLevelId && isSegmentLongEnough(start, end))) {
+  if (!(currentLevelId && isSegmentLongEnough(draftStart, draftEnd))) {
     return null
   }
+  // Fabrics (2026-12-17): the Walls tool drafts on the walls' axis; the wall goes back onto their
+  // stored lines here, so the corners it meets stay joined.
+  const { start, end } = wallsToolDrawsOnAxis()
+    ? axisDraftToReference(
+        draftStart,
+        draftEnd,
+        Object.values(nodes).filter(
+          (node): node is WallNode => node.type === 'wall' && node.parentId === currentLevelId,
+        ),
+      )
+    : { start: draftStart, end: draftEnd }
 
   const joinRadius = isMagneticSnapActive() ? WALL_JOIN_SNAP_RADIUS : WALL_CONNECT_SNAP_RADIUS
 

@@ -58,6 +58,16 @@ Tenu à jour par Claude à la fin de chaque tâche (voir `CLAUDE.md`).
 
 ## Journal
 
+### 2026-12-17 — Hors jalon (demande de l'utilisateur) · Outil Murs sur l'axe, Rectangle collé aux murs voisins
+
+- Demandes de l'utilisateur (essai en ligne de la version 474afbc) : 1) en démarrant un mur sur un coin, le curseur s'accrochait au coin extérieur (le mur est enregistré par sa face) et l'aperçu débordait d'une demi-épaisseur ; il veut l'accroche au milieu du mur, **pour l'outil Murs seulement**. 2) Une pièce Rectangle dessinée contre une autre ne se raccordait pas quand le premier coin tombait à quelques centimètres du coin existant (mur doublé côte à côte, ou décalé de quelques cm).
+- Reproduit dans Chromium à la souris : Rectangle B dont le premier clic tombe 13 cm au-dessus et 8 cm à droite du coin de A.
+- Fait, Rectangle : `attachRectangleToWalls` (`packages/core/src/systems/wall/wall-rectangle-attach.ts`, appelée par `createWallRectangle`) : un côté à moins d'une épaisseur de mur (+ 2 cm) d'un mur parallèle existant, le long de lui ou dans son prolongement, se pose sur sa ligne ; les murs se confondent ou se raccordent bout à bout. Un côté plus loin (30 cm) reste où il a été dessiné.
+- Fait, outil Murs : il s'accroche au squelette des axes (`wallAxisSkeleton`, `packages/core/src/systems/wall/wall-axis-draft.ts` : chaque mur sur son axe, ses coins au milieu des blocs d'angle), en 2D et en 3D (`wallDraftSnapTargets`, `packages/editor/src/lib/wall-axis-draft.ts`). À la pose, `axisDraftToReference` remet le mur sur les lignes enregistrées pour que les coins restent soudés (prolongement : sur la ligne du mur prolongé, même côté d'épaisseur ; angle : au bout enregistré ; T : sur la ligne du mur). Le mur suivant d'une suite part du bout sur l'axe (`wallRunNextStart`). Un tracé à moins de 4° de l'horizontale ou de la verticale reste droit (`squareAxisDraftEnd`, l'axe étant à une demi-épaisseur de la grille).
+- Conséquence : une suite de Murs refermée sur son premier point ne pousse plus l'épaisseur à l'intérieur (`justifyClosedWallChain` retiré) : avec l'outil Murs, on dessine l'axe. Rectangle et Polygone gardent la face extérieure (règle du 2026-12-04).
+- Vérifié : build, oxlint, `check:unified`, `npm test` (3 386), 14 nouveaux tests (5 Rectangle, 9 axe), tests des murs des modules (seuls échecs déjà connus ou présents sans la modification). Chromium : Rectangle B posé sur le coin de A (un seul mur commun) ; Murs depuis le coin : accroche au milieu, aperçu droit, mur prolongé aligné ; coin en L propre.
+- Essai navigateur à faire par l'utilisateur.
+
 ### 2026-12-16 — Hors jalon (demande de l'utilisateur) · Même règle pour le mode Polygone et l'outil Murs
 
 - Demande de l'utilisateur : appliquer au mode Polygone et à l'outil Murs la correction du Rectangle accolé.

@@ -1314,6 +1314,12 @@ export {
   justifyWallsAlongExisting,
   justifyWallsInsidePolygon,
 } from './systems/wall/wall-inside-justification'
+export { attachRectangleToWalls } from './systems/wall/wall-rectangle-attach'
+export {
+  axisDraftToReference,
+  wallAxisEnd,
+  wallAxisSkeleton,
+} from './systems/wall/wall-axis-draft'
 export {
   getWallLayerBands,
   type WallLayerBand,

@@ -18,6 +18,7 @@ import { alignFloorplanDraftPoint } from '../../lib/floorplan'
 import { resolveGenericFloorplanGridEventPoint } from '../../lib/floorplan-grid-event-point'
 import { snapRegisteredDraftPoint } from '../../lib/registered-draft-snap'
 import { resolveSlabPlanPointSnap } from '../../lib/slab-plan-snap'
+import { squareAxisDraftEnd, wallDraftSnapTargets } from '../../lib/wall-axis-draft'
 import { commitWallPolygonDraft, wallPolygonDraftWalls } from '../../lib/wall-polygon-draft'
 import { wallDraftIsRun } from '../../lib/wall-pull'
 import { isWallRunFree, snapWallRunDraftPoint } from '../../lib/wall-run-snap'
@@ -368,7 +369,7 @@ export function useFloorplanBackgroundPlacement({
             start: draftStart,
             runStart: run.runStart ?? draftStart,
             reference: run.reference,
-            walls: [...walls, ...wallPolygonDraftWalls()],
+            walls: [...wallDraftSnapTargets(walls), ...wallPolygonDraftWalls()],
             free: isWallRunFree(event),
           }).point
         } else {
@@ -376,7 +377,7 @@ export function useFloorplanBackgroundPlacement({
           const wallAngleSnap = draftStart !== null && isAngleSnapActive()
           const wallSnapped = snapWallDraftPoint({
             point: planPoint,
-            walls: [...walls, ...wallPolygonDraftWalls()],
+            walls: [...wallDraftSnapTargets(walls), ...wallPolygonDraftWalls()],
             start: draftStart ?? undefined,
             angleSnap: wallAngleSnap,
             gridSnap: (p) => worldGridSnap(p, wallStep),
@@ -395,6 +396,8 @@ export function useFloorplanBackgroundPlacement({
               applySnap: isMagneticSnapActive() && !wallAngleSnap,
             })
           }
+          // A Walls segment from an axis point stays square (Fabrics, 2026-12-17).
+          snappedPoint = squareAxisDraftEnd(draftStart, snappedPoint, wallLocked)
         }
 
         emitFloorplanGridEvent('click', snappedPoint, event)

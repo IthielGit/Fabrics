@@ -995,7 +995,12 @@ export {
   startWallPolygonDraft,
   wallPolygonDraftWalls,
 } from './lib/wall-polygon-draft'
-export { justifyClosedWallChain } from './lib/wall-chain-inside'
+export {
+  squareAxisDraftEnd,
+  wallDraftSnapTargets,
+  wallRunNextStart,
+  wallsToolDrawsOnAxis,
+} from './lib/wall-axis-draft'
 export {
   endWallPullRun,
   releaseWallPullDrag,

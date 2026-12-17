@@ -30,7 +30,6 @@ import {
   createWallOnCurrentLevel,
   DraftMeasurementLabel,
   discardWallPolygonDraft,
-  justifyClosedWallChain,
   EDITOR_LAYER,
   endWallPullRun,
   formatWallDraftHeading,
@@ -73,6 +72,9 @@ import {
   useFloorplanDraftPreview,
   usePlacementTyping,
   useSegmentDraftChain,
+  squareAxisDraftEnd,
+  wallDraftSnapTargets,
+  wallRunNextStart,
   useWallDraftThickness,
   useWallDrawVariant,
   useWallPullRun,
@@ -505,10 +507,12 @@ export function getWallDraftSnapWalls(): {
 } {
   const walls = getCurrentLevelWalls()
   const draftWalls = [...wallPolygonDraftWalls(), ...invisibleWallDraftSnapLines()]
+  // The Walls tool snaps to the walls' axis (Fabrics, 2026-12-17).
+  const targets = wallDraftSnapTargets(walls)
   return {
     walls,
-    snapWalls: [...walls, ...getBelowLevelWalls(), ...draftWalls],
-    bodyWalls: [...walls, ...draftWalls],
+    snapWalls: [...targets, ...getBelowLevelWalls(), ...draftWalls],
+    bodyWalls: [...targets, ...draftWalls],
   }
 }
 
@@ -886,6 +890,12 @@ const LineWallTool: React.FC = () => {
         gridPosition = alignPoint(snapResult.point, {
           applySnap: !angleLocked && snapResult.snap === null,
         })
+        // A Walls segment from an axis point stays square (Fabrics, 2026-12-17).
+        gridPosition = squareAxisDraftEnd(
+          buildingState.current === 1 ? [startingPoint.current.x, startingPoint.current.z] : null,
+          gridPosition,
+          snapResult.snap !== null,
+        )
         // Stand the magnetic beacon at the endpoint when it locked onto an
         // existing wall corner / wall point; clear it for plain grid/angle moves.
         useWallSnapIndicator
@@ -992,8 +1002,8 @@ const LineWallTool: React.FC = () => {
           typedCommit ??
           (wallDraftIsRun()
             ? snapRun(localClick, event).point
-            : alignPoint(
-                snapWallDraftPointDetailed({
+            : (() => {
+                const endSnap = snapWallDraftPointDetailed({
                   point: localClick,
                   walls: snapWalls,
                   start: angleLocked
@@ -1005,9 +1015,14 @@ const LineWallTool: React.FC = () => {
                   bodyWalls,
                   joinRadius: getWallEndJoinRadius(fromCanvas(event) ? '3d' : 'plan'),
                   draftOrigin: [startingPoint.current.x, startingPoint.current.z],
-                }).point,
-                { applySnap: !angleLocked },
-              ))
+                })
+                // A Walls segment from an axis point stays square (Fabrics, 2026-12-17).
+                return squareAxisDraftEnd(
+                  [startingPoint.current.x, startingPoint.current.z],
+                  alignPoint(endSnap.point, { applySnap: !angleLocked }),
+                  endSnap.snap !== null,
+                )
+              })())
         const dx = snappedEnd[0] - startingPoint.current.x
         const dz = snappedEnd[1] - startingPoint.current.z
         if (dx * dx + dz * dz < 0.01 * 0.01) return
@@ -1078,9 +1093,14 @@ const LineWallTool: React.FC = () => {
             return
           }
 
+          // The Walls tool goes on from the wall's axis end (Fabrics, 2026-12-17).
+          const levelWalls = getCurrentLevelWalls()
+          const runEnd =
+            createdWall.type === 'wall'
+              ? wallRunNextStart(createdWall, levelWalls)
+              : (createdWall.end as WallPlanPoint)
           const closedToChainStart =
-            chainFirstVertex.current &&
-            isWithinWallJoinSnapRadius(createdWall.end, chainFirstVertex.current)
+            chainFirstVertex.current && isWithinWallJoinSnapRadius(runEnd, chainFirstVertex.current)
 
           // Auto-close also fires when the segment seals a room against the
           // existing wall network (e.g. a bay closed onto the middle of another
@@ -1090,18 +1110,15 @@ const LineWallTool: React.FC = () => {
           // terminates even without an enclosed room — nobody continues drawing
           // from a T-junction into an existing wall; a dead end in free space
           // keeps the chain going.
-          const levelWalls = getCurrentLevelWalls()
           if (
             closedToChainStart ||
             chainEndJoinsExistingWall(createdWall.end, levelWalls, chainWallIds.current) ||
             (createdWall.type === 'wall' && wallClosesRoom(levelWalls, createdWall))
           ) {
-            // Fabrics: a run closed on its first corner puts its walls' thickness inside.
-            if (closedToChainStart) justifyClosedWallChain(chainWallIds.current)
             stopDrafting()
             return
           }
-          nextStart = createdWall.end
+          nextStart = runEnd
         }
         // Publish the resolved chain start so the 2D floor-plan draft
         // chains its next segment from the same point (its own snap

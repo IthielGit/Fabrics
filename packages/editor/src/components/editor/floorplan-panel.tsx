@@ -184,7 +184,11 @@ import {
   startWallPolygonDraft,
   wallPolygonDraftWalls,
 } from '../../lib/wall-polygon-draft'
-import { justifyClosedWallChain } from '../../lib/wall-chain-inside'
+import {
+  squareAxisDraftEnd,
+  wallDraftSnapTargets,
+  wallRunNextStart,
+} from '../../lib/wall-axis-draft'
 import {
   endWallPullRun,
   releaseWallPullDrag,
@@ -9790,8 +9794,9 @@ export function FloorplanPanel({
       // (`'off'` is the bypass); Alt frees a run's segment. An invisible wall
       // draft catches the invisible walls already drawn as well.
       let snappedPoint: WallPlanPoint
+      // The Walls tool snaps to the walls' axis (Fabrics, 2026-12-17).
       const draftSnapWalls = [
-        ...walls,
+        ...wallDraftSnapTargets(walls),
         ...wallPolygonDraftWalls(),
         ...invisibleWallDraftSnapLines(),
       ]
@@ -9833,6 +9838,8 @@ export function FloorplanPanel({
             applySnap: isMagneticSnapActive() && !wallAngleSnap,
           })
         }
+        // A Walls segment from an axis point stays square (Fabrics, 2026-12-17).
+        snappedPoint = squareAxisDraftEnd(draftStart, snappedPoint, lockedToWall)
         useWallSnapIndicator
           .getState()
           .set(
@@ -10194,15 +10201,21 @@ export function FloorplanPanel({
       // 2D-only, otherwise the 3D tool's published chain start. Both views
       // then draft from the same start.
       const publishedNextStart = useSegmentDraftChain.getState().wall
+      // The Walls tool goes on from the wall's axis end (Fabrics, 2026-12-17).
       const nextStart: WallPlanPoint = createdWall
-        ? (createdWall.end as WallPlanPoint)
+        ? createdWall.type === 'wall'
+          ? wallRunNextStart(
+              createdWall,
+              Object.values(useScene.getState().nodes).filter(
+                (node): node is WallNode => node?.type === 'wall' && node.parentId === levelId,
+              ),
+            )
+          : (createdWall.end as WallPlanPoint)
         : (publishedNextStart ?? point)
 
       const closesRun =
         !!wallChainFirstVertex && isWithinWallJoinSnapRadius(nextStart, wallChainFirstVertex)
       if (!wallDraftIsRun() || closesRun) {
-        // Fabrics: a run closed on its first corner puts its walls' thickness inside.
-        if (closesRun && createdWall) justifyClosedWallChain(wallChainWallIdsRef.current)
         clearWallPlacementDraft()
         setCursorPoint(null)
         return
